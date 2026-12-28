@@ -138,16 +138,16 @@ function OpenBible({ shelf, opening, call }: OpenBibleProps) {
         layout={notes.layout}
         samePlaces={samePlaces}
         arrival={arrival}
-        versionName={nameVersions(reading.bible, second?.reading.bible ?? null)}
-        onChooseVersion={() => openSheet('versions')}
         onOpen={openChapter}
         header={
           <BibleHeader
             chapterName={chapterName}
+            versionName={nameVersions(reading.bible, second?.reading.bible ?? null)}
             isBookmarked={hasBookmark(notes, samePlaces.chapter)}
             onSearch={() => router.navigate('/bible/recherche')}
             onOptions={() => openSheet('options')}
             onChooseChapter={() => openSheet('books')}
+            onChooseVersion={() => openSheet('versions')}
             onBookmark={() =>
               changeBibleNotes((current) => toggleBookmark(current, samePlaces.chapter, Date.now()))
             }

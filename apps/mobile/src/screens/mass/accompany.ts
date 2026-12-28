@@ -80,8 +80,19 @@ const NOTE_KINDS: Readonly<Record<'g' | 'n' | 'r' | 's', NoteKind>> = {
 
 type Shown = MassPageBlock | EngravingBlock | CompanionBlock;
 
-/** Français d'une oraison, en attente de sa conclusion. */
-type Deferred = { readonly block: MassPageBlock; readonly paragraphs: readonly string[] };
+/** Français d'une oraison, en attente de sa conclusion ; `id` : celui du bloc latin. */
+type Deferred = {
+  readonly id: string;
+  readonly block: MassPageBlock;
+  readonly paragraphs: readonly string[];
+};
+
+/** Conclusions d'une oraison, en lettres seules (`keyOf`) : « Per Dóminum nostrum », « Per eúndem », « Qui vivis »… */
+const CONCLUSION =
+  /^(?:per(?:eundem|eumdem)?(?:christum)?dominumnostrum|quitecumvivit|quivivisetregnas|quicumpatre)/u;
+
+const isConclusion = (block: MassPageBlock): boolean =>
+  block.kind === 'text' && CONCLUSION.test(keyOf(block));
 
 type Accompaniment = {
   readonly blocks: readonly Shown[];
@@ -97,6 +108,13 @@ function selectForm(block: MassPageBlock): FrenchForm {
 }
 
 const isLatinRubric = ({ kind }: MassPageBlock) => kind === 'rubric';
+
+/** Aides d'un bloc : pour chaque morceau, son nombre de lettres et ce qui se pose devant lui. */
+type BlockAids = MassWords['aids'][string];
+
+/** Vrai : cette aide se montre à cette messe, basse ou chantée. */
+const isForMass = ([, mass]: MassAid, massForm: AppSettings['massForm']) =>
+  mass === '' || (mass === 'b') === (massForm === 'low');
 
 /**
  * Pose le français et les aides.
@@ -133,6 +151,13 @@ export function accompany(
   };
   const addFrench = (id: string, latin: MassPageBlock, paragraphs: readonly string[]) => {
     if (language === 'latin') return;
+    if (isLatinRubric(latin)) {
+      const text = paragraphs.join(' ');
+      const place = { id: `${id}-fr`, partId: latin.partId, isPartTitle: false };
+      const spoken = readFrenchWords(text);
+      add({ ...place, kind: 'frenchRubric', text, spoken, spaceBefore: SPACE_EM.frenchRubric });
+      return;
+    }
     const isAlone = language === 'french';
     add({
       ...{ id: `${id}-fr`, partId: latin.partId, isPartTitle: false, kind: 'french' },
@@ -143,7 +168,7 @@ export function accompany(
     });
   };
   const addAids = (id: string, partId: string, aids: readonly MassAid[]) => {
-    const placed = aids.filter((aid) => aid[1] === '' || (aid[1] === 'b') === (massForm === 'low'));
+    const placed = aids.filter((aid) => isForMass(aid, massForm));
     placed.forEach((aid, rank) => {
       const place = { id: `${id}-aid-${rank}`, partId, isPartTitle: false };
       if (aid[0] === -1) {
@@ -161,6 +186,16 @@ export function accompany(
     });
   };
 
+  /** Vrai : une rubrique française prend la place de cette rubrique latine. Sans elle, le latin reste. */
+  const hasFrenchRubric = (aids: BlockAids) =>
+    language !== 'latin' &&
+    aids.some(([, own]) => own.some((aid) => isForMass(aid, massForm) && words.notes[aid[0]]?.kind === 'r'));
+
+  /** Pose sous son latin le français d'une oraison que sa conclusion ne suit pas (deux oraisons, une conclusion). */
+  const release = (held: Deferred | null) => {
+    if (held !== null) addFrench(held.id, held.block, held.paragraphs);
+  };
+
   for (const [place, anchor] of anchors.entries()) {
     const { id, partId } = anchor;
     if (massForm === 'sung' && partId === 'leonine-prayers') continue;
@@ -171,28 +206,31 @@ export function accompany(
       words.aids[`${key}|${rank}`] ?? words.aids[`${key}|${rank - 1 - (totals.get(key) ?? 0)}`] ?? [];
     const french = words.french[key] ?? findDatedFrench(words, key, anchor, anchors[place + 1]);
     const shown = shownById.get(id);
-    const isHidden =
-      shown === undefined ||
-      (isLatinRubric(anchor) && ((hasNotes && language !== 'latin') || !settings.showRubrics));
+    const isHidden = shown === undefined || (isLatinRubric(anchor) && hasFrenchRubric(aids));
     const pieces = isHidden ? [undefined] : cutBlock(hasNotes ? nameCommunion(shown) : shown, aids);
     const isCut = pieces.length > 1;
+    const joined = joinFrench(french);
     // Le français d'une oraison attend la fin de sa conclusion : les deux ne font qu'une phrase.
-    const held = conclusion.awaited;
+    const endsOration = !isHidden && !isCut && (joined?.[1] ?? null) === null && isConclusion(anchor);
+    const held = endsOration ? conclusion.awaited : null;
+    if (!endsOration) release(conclusion.awaited);
     conclusion.awaited = null;
     waiting.push(id);
     pieces.forEach((piece, index) => {
       const pieceId = index === 0 ? id : `${id}-${index}`;
       addAids(pieceId, partId, aids[index]?.[1] ?? []);
       if (piece === undefined) return;
-      const [, own = null, isAfter] = (isCut ? french?.[index] : joinFrench(french)) ?? [];
-      const paragraphs = held !== null && index === 0 ? held.paragraphs : own;
+      const [, own = null, isAfter] = (isCut ? french?.[index] : joined) ?? [];
+      const { block, paragraphs } = held ?? { block: piece, paragraphs: own };
       const isTranslated = paragraphs !== null && language === 'french';
       if (!isTranslated) add({ ...piece, id: pieceId });
       if (paragraphs === null) return;
-      if (isAfter === 1) conclusion.awaited = { block: piece, paragraphs };
-      else addFrench(pieceId, held !== null && index === 0 ? held.block : piece, paragraphs);
+      const waits = held === null && isAfter === 1 && index === pieces.length - 1;
+      if (waits) conclusion.awaited = { id: pieceId, block, paragraphs };
+      else addFrench(pieceId, block, paragraphs);
     });
   }
+  release(conclusion.awaited);
   return { blocks, standIns };
 }
 
@@ -260,7 +298,7 @@ function describeNote({ kind, text, latin }: MassNote, settings: AccompanySettin
   const isShown = {
     g: settings.showGestures,
     n: settings.showExplanations,
-    r: settings.language !== 'latin',
+    r: settings.showRubrics && settings.language !== 'latin',
     s: settings.showServerCues,
   }[kind];
   if (!isShown) return null;

@@ -5,10 +5,9 @@
   "edition": "Quatre chapelets : grains, prières et leur ordre, décembre 2026. Sans les méditations des mystères (fiche chapelet-documents).",
   "url": "https://github.com/noasman971/vigilia",
   "license": "Prières traditionnelles ; textes écrits par Claude à la demande de Nadleycode",
-  "rightsStatus": "retenu_par_nadleycode",
-  "repositoryRightsStatus": "retenu_par_nadleycode",
-  "proof": "Écrit ou traduit par Claude (Anthropic) à la demande de Nadleycode, pour sa maquette.",
-  "digitalFile": "Textes : content/bibliotheque/chapelets/, dans le dépôt.",
+  "rightsStatus": "a_clarifier",
+  "proof": "Mise en pas : écrit ou traduit par Claude (Anthropic) à la demande de Nadleycode, pour sa maquette. Chapelet de la Miséricorde : ses deux prières d'ouverture et ses grains sont, mot pour mot ou presque, ceux des documents du propriétaire (fiche chapelet-documents ; comparaison du 28 décembre 2026).",
+  "digitalFile": "Bibliothèque d'essai, document « rosaries ». Textes : content/private/bibliotheque/chapelets/, hors du dépôt.",
   "toProve": "Relecture par un prêtre, et l'origine de chaque traduction française, dont celle des prières du chapelet de la Miséricorde.",
-  "note": "Retenu par Nadleycode, le 27 décembre 2026."
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026."
 }

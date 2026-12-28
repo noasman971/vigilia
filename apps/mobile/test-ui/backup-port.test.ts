@@ -91,6 +91,24 @@ it('ôter les copies n’emporte rien d’autre, et passe s’il n’y en a pas'
   expect([...mockFiles.keys()]).toEqual(['file:///cache/autre.bin']);
 });
 
+it('pendant le partage, la copie sert encore : elle part à la fermeture de la feuille, si on l’a demandé', async () => {
+  const uri = 'file:///cache/sauvegarde/s.json';
+  const share = async (duringShare: () => void) => {
+    let close: () => void = () => undefined;
+    jest.mocked(shareAsync).mockReturnValueOnce(new Promise((resolve) => (close = resolve)));
+    const sharing = backupPort.share('s.json', 'texte en clair');
+    duringShare();
+    expect(mockFiles.get(uri)).toBe('texte en clair');
+    close();
+    await sharing;
+  };
+  await share(() => backupPort.removeCopies());
+  expect([...mockFiles.keys()]).toEqual(['file:///cache/autre.bin']);
+  // Rien demandé : l'app choisie lit peut-être encore. Le retour dans Vigilia l'ôtera.
+  await share(() => undefined);
+  expect(mockFiles.get(uri)).toBe('texte en clair');
+});
+
 describe('une création qui échoue ne laisse aucun texte en clair dans le cache', () => {
   const failure = new Error('plus de place');
   const refuseSheet = () => jest.mocked(shareAsync).mockRejectedValueOnce(failure);

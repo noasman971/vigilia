@@ -1,5 +1,6 @@
 // « Mes données » : créer une sauvegarde, la restaurer, tout effacer. Le résultat se dit, et rien ne se promet.
 import { act, userEvent } from '@testing-library/react-native';
+import { Directory, Paths } from 'expo-file-system';
 import { screen } from 'expo-router/testing-library';
 import { formatBackup, readBackup, type BackupContent } from '../src/backup/backup-file';
 import type { Novena } from '../src/devotions/novena';
@@ -8,6 +9,9 @@ import { DEFAULT_SETTINGS } from '../src/preferences/settings';
 import { loadSettings, SETTINGS_KEY } from '../src/preferences/stored-settings';
 import { PERSONAL_KEY } from '../src/personal/personal';
 import { reloadPersonal } from '../src/personal/use-personal';
+import { DIARY_CONTENT } from '../src/companion/diary-secrets';
+import { DIARY_KEY } from '../src/companion/diary';
+import { reloadDiary } from '../src/companion/use-diary';
 import { DEFAULT_REMINDER_SETTINGS } from '../src/reminders/reminders';
 import { loadReminders } from '../src/reminders/stored-reminders';
 import { BIBLE_NOTES_KEY } from '../src/screens/bible/bible-notes';
@@ -15,7 +19,7 @@ import { FORMER_NOTES_KEY } from '../src/screens/bible/former-notes';
 import { PSALMS } from '../src/screens/bible/shelf';
 import { reloadBibleNotes } from '../src/screens/bible/use-bible-notes';
 import { COLORS } from '../src/theme/tokens';
-import { CONTENT } from '../test/backup/backup-content';
+import { CONFESSION, CONTENT } from '../test/backup/backup-content';
 import { backupPort, openApp, preferences, takeReadyPhone } from './support/phone';
 import { diaryVault } from './support/fake-diary-vault';
 
@@ -27,6 +31,9 @@ const BACKUP: BackupContent<Novena> = {
   // Prénom « Anne », deux favoris, deux intentions, trois marques.
   personal: CONTENT.personal,
   bibleNotes: CONTENT.bibleNotes,
+  // Lectio, commentaire, rappel de confession et lieu.
+  diary: CONTENT.diary,
+  confession: null,
 };
 /** Enregistrements d'un téléphone qui a tout ce que `BACKUP` porte. */
 const KEPT = {
@@ -34,6 +41,7 @@ const KEPT = {
   'novenas.v1': JSON.stringify([NOVENA]),
   [PERSONAL_KEY]: JSON.stringify(BACKUP.personal),
   [BIBLE_NOTES_KEY]: JSON.stringify(BACKUP.bibleNotes),
+  [DIARY_KEY]: JSON.stringify(BACKUP.diary),
 };
 const REMINDER = {
   id: 'reminder-1',
@@ -79,7 +87,7 @@ describe('« Créer une sauvegarde »', () => {
     await openWithData();
     expect(
       screen.getByText(
-        /vos intentions, .*vos versets et leurs notes\. .*n’est pas protégé par un mot de passe/,
+        /vos intentions, .*vos versets, leurs notes, votre lectio divina.*n’est pas protégé par un mot de passe/,
       ),
     ).toBeOnTheScreen();
     await press('Créer une sauvegarde');
@@ -144,6 +152,57 @@ describe('« Créer une sauvegarde »', () => {
     expect(preferences.get(FORMER_NOTES_KEY)).toBeNull();
   });
 
+  describe('l’examen et le cahier', () => {
+    const SECRETS_SWITCH = 'Y mettre aussi mon examen et mon cahier';
+    const WARNING = /^Qui ouvrira ce fichier pourra lire votre examen, votre cahier/;
+    const queryChoice = () => screen.queryByRole('switch', { name: SECRETS_SWITCH });
+    const fillVault = () => {
+      diaryVault.kept = DIARY_CONTENT.serialize(CONFESSION);
+      reloadDiary();
+    };
+    const readSaved = () => readBackup(backupPort.saved?.text ?? '', readNovenas);
+
+    it('sans rien d’écrit, rien n’est demandé ; l’écran dit seulement ce qui n’y est pas', async () => {
+      await openWithData();
+      expect(queryChoice()).toBeNull();
+      expect(
+        screen.getByText(/Votre examen, la date de votre dernière confession et votre cahier n’y sont pas\./),
+      ).toBeOnTheScreen();
+    });
+
+    it('écrits, ils restent dehors tant que la personne ne le demande pas', async () => {
+      fillVault();
+      await openWithData();
+      await press('Créer une sauvegarde');
+      expect(readSaved()).toMatchObject({ content: { diary: BACKUP.diary, confession: null } });
+      expect(backupPort.saved?.text).not.toMatch(/faults|notebook|lastConfession/);
+    });
+
+    it('demandés, l’écran prévient d’abord qu’ils s’y liront, puis les y met', async () => {
+      fillVault();
+      await openWithData();
+      expect(queryChoice()).not.toBeChecked();
+      expect(screen.queryByText(WARNING)).toBeNull();
+      await userEvent.setup().press(screen.getByRole('switch', { name: SECRETS_SWITCH }));
+      expect(screen.getByText(WARNING)).toBeOnTheScreen();
+      expect(screen.queryByText(/n’y sont pas/)).toBeNull();
+      expect(backupPort.saved).toBeNull();
+      await press('Créer une sauvegarde');
+      expect(readSaved()).toMatchObject({ content: { confession: CONFESSION } });
+      // Le choix ne se garde pas, et rien ne s'écrit en clair sur le téléphone.
+      expect(Object.values(readAll()).join()).not.toMatch(/faults|notebook/);
+    });
+
+    it('le coffre ne s’ouvre pas : rien ne se propose, plutôt qu’un cahier vide', async () => {
+      jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+      fillVault();
+      diaryVault.failure = { state: 'unavailable', code: 'KEY_UNREAD' };
+      reloadDiary();
+      await openWithData();
+      expect(queryChoice()).toBeNull();
+    });
+  });
+
   it('la copie du cache part à l’ouverture suivante de l’app', async () => {
     backupPort.copy = { name: 'vigilia-sauvegarde-2026-12-22.json', text: '{}' };
     await openApp('/');
@@ -164,9 +223,12 @@ describe('« Restaurer une sauvegarde »', () => {
     expect(screen.getByRole('header', { name: 'Restaurer cette sauvegarde ?' })).toBeOnTheScreen();
     expect(screen.getByText('Sauvegarde du dimanche 20 décembre 2026.')).toBeOnTheScreen();
     expect(
-      screen.getByText(/^Elle remplacera vos réglages, .* vos neuvaines, .* vos versets et leurs notes\./),
+      screen.getByText(
+        /^Elle remplacera vos réglages, .* vos neuvaines, .* vos versets, leurs notes, votre lectio divina/,
+      ),
     ).toBeOnTheScreen();
-    expect(screen.queryByText(/rappel|Illisible|plus ancien/)).toBeNull();
+    expect(screen.getByText(/^Votre examen, .* ne sont pas dans ce fichier, et restent/)).toBeOnTheScreen();
+    expect(screen.queryByText(/vos rappels|Illisible|plus ancien/)).toBeNull();
     // Rien n'a encore changé.
     expect(JSON.parse(preferences.get('novenas.v1') ?? '[]')).toMatchObject([{ id: 'old' }]);
 
@@ -180,15 +242,40 @@ describe('« Restaurer une sauvegarde »', () => {
     expect(getProfile()).toHaveAccessibleName('Mon profil Anne');
     expect(JSON.parse(preferences.get(PERSONAL_KEY) ?? 'null')).toEqual(BACKUP.personal);
     expect(JSON.parse(preferences.get(BIBLE_NOTES_KEY) ?? 'null')).toEqual(BACKUP.bibleNotes);
+    expect(JSON.parse(preferences.get(DIARY_KEY) ?? 'null')).toEqual(BACKUP.diary);
     // Les places restent : le fichier n'en parle pas.
     expect(preferences.get('rosary-place.v1')).toBe(PLACES['rosary-place.v1']);
+  });
+
+  it('l’examen et le cahier du fichier reviennent dans le coffre, jamais en clair', async () => {
+    await openApp('/reglages');
+    await chooseFile(formatBackup({ ...BACKUP, confession: CONFESSION }, '2026-12-28'));
+    expect(screen.getByText(/^Elle remplacera .*votre examen, .* et votre cahier\./)).toBeOnTheScreen();
+    await press('Oui, restaurer');
+    expect(await screen.findByText('Votre sauvegarde est restaurée.')).toBeOnTheScreen();
+    expect(DIARY_CONTENT.parse(diaryVault.kept ?? '')).toEqual(CONFESSION);
+    expect(preferences.get(DIARY_KEY)).not.toMatch(/faults|notebook|lastConfession/);
+  });
+
+  it('le coffre ne s’ouvre pas : le reste revient, et l’app dit que l’examen n’est pas revenu', async () => {
+    silenceWarnings();
+    diaryVault.failure = { state: 'unavailable', code: 'KEY_UNREAD' };
+    reloadDiary();
+    await openApp('/reglages');
+    await chooseFile(formatBackup({ ...BACKUP, confession: CONFESSION }, '2026-12-28'));
+    await press('Oui, restaurer');
+    expect(
+      await screen.findByText(/^Votre sauvegarde est restaurée, sauf votre examen et votre cahier/),
+    ).toBeOnTheScreen();
+    expect(loadSettings(preferences)).toEqual(BACKUP.settings);
+    expect(diaryVault.kept).toBeNull();
   });
 
   it('un fichier d’avant « Moi » et la Bible : l’app dit qu’il ne les a pas, et garde ceux du téléphone', async () => {
     keepLive(KEPT);
     await openApp('/reglages');
     await chooseFile(
-      formatBackup({ ...BACKUP, novenas: [], personal: null, bibleNotes: null }, '2026-12-20'),
+      formatBackup({ ...BACKUP, novenas: [], personal: null, bibleNotes: null, diary: null }, '2026-12-20'),
     );
     expect(
       screen.getByText(/^Elle remplacera vos réglages, les noms .* et vos neuvaines\./),
@@ -201,6 +288,7 @@ describe('« Restaurer une sauvegarde »', () => {
     expect(preferences.get('novenas.v1')).toBe('[]');
     expect(preferences.get(PERSONAL_KEY)).toBe(KEPT[PERSONAL_KEY]);
     expect(preferences.get(BIBLE_NOTES_KEY)).toBe(KEPT[BIBLE_NOTES_KEY]);
+    expect(JSON.parse(preferences.get(DIARY_KEY) ?? 'null')).toEqual(BACKUP.diary);
     expect(getProfile()).toHaveAccessibleName('Mon profil Anne');
   });
 
@@ -305,8 +393,10 @@ describe('« Restaurer une sauvegarde »', () => {
 describe('« Effacer mes données »', () => {
   const DONE =
     'Vos réglages, votre prénom, votre image, vos favoris, vos intentions, vos jours de prière, vos versets, ' +
-    'votre examen, la date de votre dernière confession, votre rappel, votre cahier, votre lectio divina, ' +
-    'vos neuvaines et votre place dans la messe, l’office et le chapelet sont effacés.';
+    'leurs notes, votre lectio divina, le commentaire choisi, votre rappel de confession, le lieu d’où vous ' +
+    'cherchez une église, votre examen, la date de votre dernière confession, votre cahier, les noms saisis au ' +
+    'canon, vos neuvaines, les horaires de confession mis à jour et votre place dans la messe, dans la Bible, dans ' +
+    'l’office et dans le chapelet sont effacés.';
 
   it('nomme avant tout ce qui part, puis vide tout, copie de sauvegarde comprise', async () => {
     keepLive({ ...PLACES, ...KEPT, 'theme-before-church.v1': '"dark"', [FORMER_NOTES_KEY]: '{}' });
@@ -322,10 +412,11 @@ describe('« Effacer mes données »', () => {
     for (const name of [
       /noms/,
       /Votre prénom, votre image, vos favoris, vos intentions, vos jours de prière/,
-      /vos versets et leurs notes/,
+      /vos versets, leurs notes/,
+      /votre lectio divina, .*votre rappel de confession/,
+      /votre examen, .*votre cahier/,
       /vos neuvaines/,
-      /votre place dans la messe/,
-      /dans l’office et dans le chapelet/,
+      /votre place dans la messe, dans la Bible, dans l’office et dans le chapelet/,
     ]) {
       expect(question).toHaveTextContent(name);
     }
@@ -338,6 +429,18 @@ describe('« Effacer mes données »', () => {
     expect(screen.queryByDisplayValue('Leonem')).toBeNull();
     expect(getNames()).toHaveAccessibleName(/Pape : N\./);
     expect(getProfile()).toHaveAccessibleName('Mon profil Prénom et image');
+  });
+
+  it('l’image d’un verset envoyé, dans le cache, part à l’ouverture de l’app et avec tout le reste', async () => {
+    const images = new Directory(Paths.cache, 'images');
+    images.create();
+    await openApp('/reglages');
+    expect(images.exists).toBe(false);
+    images.create();
+    await press('Effacer mes données');
+    await press('Oui, tout effacer');
+    expect(await screen.findByText(DONE)).toBeOnTheScreen();
+    expect(images.exists).toBe(false);
   });
 
   it('dit le résultat une fois la feuille partie, et le redit la fois suivante', async () => {

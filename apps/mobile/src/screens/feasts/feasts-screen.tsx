@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { Fragment, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { nameDay } from '../../companion/texts';
@@ -11,6 +12,7 @@ import { useDayGround } from '../../theme/use-ground';
 import { ColorDot } from '../../ui/color-dot';
 import { formatLongDate } from '../../ui/liturgical-words';
 import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
+import { RoundButton } from '../../ui/pills';
 import { Row, RowDate, RowGroup } from '../../ui/rows';
 import { Screen } from '../../ui/screen';
 import { selectFeastPicture } from './use-feast-picture';
@@ -28,9 +30,21 @@ export function FeastsScreen() {
 }
 
 function FeastsPage({ today }: { readonly today: string }) {
+  const router = useRouter();
   const months = groupByMonth(useComingFeasts(today));
   return (
-    <ScrollPage bottom="alone" header={<PageHeader title="Grandes fêtes" />}>
+    <ScrollPage
+      bottom="alone"
+      header={
+        <PageHeader title="Grandes fêtes">
+          <RoundButton
+            icon="calendar"
+            label="Ouvrir le calendrier"
+            onPress={() => router.navigate('/calendrier')}
+          />
+        </PageHeader>
+      }
+    >
       {months.map(({ month, feasts }) => (
         <Fragment key={month}>
           <SectionTitle>{formatMonth(month)}</SectionTitle>

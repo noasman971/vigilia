@@ -17,6 +17,12 @@ it('la liste montre chaque prière du catalogue, sous le nom de son groupe', asy
   expect(screen.queryByText(/plus tard|prochainement/)).toBeNull();
 });
 
+it('« Dévotions » vient en tête des listes', async () => {
+  await openApp('/prieres');
+  const names = screen.getAllByRole('header').flatMap(({ children }) => children);
+  expect(names.slice(0, 3)).toEqual(['Prières', 'Dévotions', 'Chaque jour']);
+});
+
 it.each([
   ['Chapelet', '/chapelet'],
   ['Angélus et Regina cæli', '/angelus'],
@@ -40,17 +46,36 @@ it('l’écran n’a pas d’onglet : on l’atteint par sa carte de Découvrir,
 });
 
 it.each([
-  ['Prière du matin', 'matin', 'Soir', 'Prière du soir'],
-  ['Prière du soir', 'soir', 'Matin', 'Prière du matin'],
-] as const)('« %s » ouvre son moment ; l’autre est à une touche', async (title, moment, otherWord, other) => {
-  const user = userEvent.setup();
+  ['Prière du matin', 'matin', 'Jam lucis', 'Soir', 'Prière du soir'],
+  ['Prière du soir', 'soir', 'Te lucis', 'Matin', 'Prière du matin'],
+] as const)(
+  '« %s » ouvre son moment ; l’autre est à une touche',
+  async (title, moment, own, otherWord, other) => {
+    const user = userEvent.setup();
+    await openApp('/prieres');
+    await user.press(screen.getByRole('button', { name: new RegExp(`^${title}`) }));
+    expect(screen).toHavePathname(`/moment/${moment}`);
+    expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Signe de la croix' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: own })).toBeOnTheScreen();
+    await user.press(screen.getByRole('radio', { name: `Moment : ${otherWord}` }));
+    expect(screen.getByRole('header', { name: other })).toBeOnTheScreen();
+    expect(screen.queryByRole('header', { name: own })).toBeNull();
+  },
+);
+
+it('la prière du moment a un cadre rouge ; le lecteur d’écran le dit d’un mot', async () => {
+  const listNames = () =>
+    ['Prière du matin', 'Prière du soir'].map(
+      (title) => screen.getByRole('button', { name: new RegExp(`^${title}`) }).props.accessibilityLabel,
+    );
+  jest.setSystemTime(new Date(2026, 11, 23, 8));
   await openApp('/prieres');
-  await user.press(screen.getByRole('button', { name: new RegExp(`^${title}`) }));
-  expect(screen).toHavePathname(`/moment/${moment}`);
-  expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
-  expect(screen.getByRole('header', { name: 'Signe de la croix' })).toBeOnTheScreen();
-  await user.press(screen.getByRole('radio', { name: `Moment : ${otherWord}` }));
-  expect(screen.getByRole('header', { name: other })).toBeOnTheScreen();
+  expect(listNames()).toEqual([expect.stringMatching(/^Prière du matin, .+, maintenant$/), undefined]);
+  await screen.unmount();
+  jest.setSystemTime(new Date(2026, 11, 23, 21));
+  await openApp('/prieres');
+  expect(listNames()).toEqual([undefined, expect.stringMatching(/^Prière du soir, .+, maintenant$/)]);
 });
 
 it('une prière s’ouvre, se lit en entier, et « Retour » ramène à la liste', async () => {
@@ -92,13 +117,13 @@ it('le cœur garde la prière, et l’ôte d’une seconde touche', async () => 
   expect(readFavourites()).toEqual([]);
 });
 
-it('« Source » dit d’où vient le texte, « Aa » ouvre les réglages de lecture', async () => {
+it('« Source » dit d’où vient le texte, le bouton du haut ouvre les réglages de lecture', async () => {
   const user = userEvent.setup();
   await openApp('/priere/salve-regina');
   await user.press(screen.getByRole('button', { name: 'Source : Salve Regina' }));
   expect(screen.getByText(/Psalterium\/Mariaant \[Postpentecost\]/)).toBeOnTheScreen();
   await user.press(screen.getByRole('button', { name: 'Fermer' }));
-  await user.press(screen.getByRole('button', { name: 'Aa, réglages de lecture' }));
+  await user.press(screen.getByRole('button', { name: 'Réglages de lecture' }));
   expect(screen.getByRole('header', { name: 'Réglages' })).toBeOnTheScreen();
 });
 

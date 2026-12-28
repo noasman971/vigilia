@@ -1,8 +1,8 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { findPrayer, nameDay } from '../../companion/texts';
-import { useDayWords, useDevotions } from '../../companion/use-texts';
+import { nameDay } from '../../companion/texts';
+import { useDayWords } from '../../companion/use-texts';
 import { findDayMoment } from '../../gravures/choose-gravure';
 import { Engraving } from '../../gravures/engraving';
 import type { ScreenShape } from '../../layout/screen-shape';
@@ -23,12 +23,14 @@ import { Fade } from '../../ui/fade';
 import { formatLongDate } from '../../ui/liturgical-words';
 import { PillButton, RoundButton } from '../../ui/pills';
 import { resolveTitleSize } from '../../ui/title-size';
+import { Touchable } from '../../ui/touchable';
 import { MISSING_TITLE_TEXT } from '../calendar/day-words';
 import { toggleChurchTheme } from './church-theme';
 import { isEvening, selectFirstPrayer } from './day-moment';
 import { HERO_PADDING, resolveHeroColumn } from './hero-sizes';
 import { useHourLink } from './hour-link';
 import type { TodayContent } from './today-content';
+import { useAngelus } from './use-angelus';
 
 /** Le titre remonte sur le pied de la gravure, déjà à la couleur du jour. */
 const TITLE_RISE = 34;
@@ -113,26 +115,33 @@ function TopLine({ ground }: { readonly ground: Ground }) {
 
 type OnGroundProps = { readonly today: TodayContent; readonly ground: Ground };
 
-/** « Samedi 26 décembre, rouge, 2ᵉ classe ». */
+/** « Samedi 26 décembre 2026, rouge, 2ᵉ classe ». Une touche ouvre le calendrier. */
 function DayPill({ today: { day }, ground }: OnGroundProps) {
+  const router = useRouter();
   const { colors } = useAppTheme();
   const [line] = describeDayLines(day);
-  const date = formatLongDate(day.date, false);
+  const date = formatLongDate(day.date);
   const join = (words: string | undefined) =>
     words === undefined ? date : `${date}, ${words.charAt(0).toLowerCase()}${words.slice(1)}`;
   return (
-    <View style={[styles.pill, { backgroundColor: colors.rim + ALPHA.pill }]}>
-      {line !== undefined && <ColorDot color={line.color} allowed={line.allowedColor} size={PILL_DOT} />}
-      <AppText
-        type="small"
-        family={FONT.text}
-        numerals="lining"
-        accessibilityLabel={join(line?.spoken)}
-        style={[styles.shrink, { color: ground.onGround }]}
-      >
-        {join(line?.written)}
-      </AppText>
-    </View>
+    <Touchable
+      accessibilityLabel={join(line?.spoken)}
+      accessibilityHint="Ouvre le calendrier."
+      onPress={() => router.navigate('/calendrier')}
+      style={styles.date}
+    >
+      <View style={[styles.pill, { backgroundColor: colors.rim + ALPHA.pill }]}>
+        {line !== undefined && <ColorDot color={line.color} allowed={line.allowedColor} size={PILL_DOT} />}
+        <AppText
+          type="small"
+          family={FONT.text}
+          numerals="lining"
+          style={[styles.shrink, { color: ground.onGround }]}
+        >
+          {join(line?.written)}
+        </AppText>
+      </View>
+    </Touchable>
   );
 }
 
@@ -165,11 +174,7 @@ function FrenchTitle({ date, color }: { readonly date: string; readonly color: s
 /** La prière du moment, et la messe du jour. */
 function FirstButtons({ today: { day, celebration }, ground }: OnGroundProps) {
   const router = useRouter();
-  const { label, address } = selectFirstPrayer(
-    usePhoneHour(),
-    useHourLink(),
-    findPrayer(useDevotions(), 'angelus') !== null,
-  );
+  const { label, address } = selectFirstPrayer(usePhoneHour(), useHourLink(), useAngelus());
   const plain = {
     ground: 'transparent',
     ink: ground.onGround,
@@ -205,10 +210,11 @@ const styles = StyleSheet.create({
   },
   words: { gap: SPACE[3], paddingHorizontal: HERO_PADDING, paddingBottom: SPACE[6] },
   risen: { marginTop: -TITLE_RISE },
+  // La touche dépasse la pastille en haut et en bas : la page garde ses distances.
+  date: { alignSelf: 'flex-start', marginVertical: -SPACE[2] },
   pill: {
     flexDirection: 'row',
     alignItems: 'center',
-    alignSelf: 'flex-start',
     gap: SPACE[2],
     paddingVertical: SPACE[1],
     paddingLeft: SPACE[3],

@@ -99,6 +99,8 @@ export type FantasyOptions = {
   readonly paragraphEnds?: readonly string[];
   /** Livres qu'une Bible n'a pas, « tours si ». */
   readonly missingBooks?: readonly string[];
+  /** Documents, par nom : commentaires (`fantasy-commentaries.ts`), introductions. Sans eux, la bibliothèque n'en a pas. */
+  readonly documents?: Readonly<Record<string, unknown>>;
 };
 
 function fillVerses(database: DatabaseSync, options: FantasyOptions): void {
@@ -136,6 +138,10 @@ export function createFantasyLibrary(options: FantasyOptions = {}): Library {
   // Une seule transaction : quelques milliers de versets.
   database.exec('BEGIN');
   fillVerses(database, options);
+  const insertDocument = database.prepare('INSERT INTO documents VALUES (?, ?)');
+  for (const [name, content] of Object.entries(options.documents ?? {})) {
+    insertDocument.run(name, JSON.stringify(content));
+  }
   database.exec(`COMMIT; PRAGMA user_version = ${LIBRARY_DATABASE_SCHEMA_VERSION}`);
   return createOpenLibrary(createNodeConnection(database), 'fantaisie.sqlite');
 }

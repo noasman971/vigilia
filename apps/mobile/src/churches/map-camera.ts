@@ -8,6 +8,7 @@ import {
   unprojectLon,
   type Point,
 } from './church-geometry.ts';
+import type { Box } from './church-types.ts';
 
 /** Centre, et demi-largeur en km. */
 export type Camera = Point & { readonly reach: number };
@@ -37,6 +38,14 @@ export const readPoint = ({ width, height, x, y, scale }: MapScale, left: number
   lat: unprojectLat(y - (top - height / 2) / scale),
   lon: unprojectLon(x + (left - width / 2) / scale),
 });
+
+/** Lieux que montre un cadre, à tant de fois sa taille. */
+export function readBox(camera: Camera, size: MapSize, times = 1): Box {
+  const map = describeScale(camera, size);
+  const [wide, high] = [((times - 1) * size.width) / 2, ((times - 1) * size.height) / 2];
+  const [first, last] = [readPoint(map, -wide, -high), readPoint(map, size.width + wide, size.height + high)];
+  return [last.lat, first.lon, first.lat, last.lon];
+}
 
 const limit = (value: number, least: number, most: number) => Math.min(most, Math.max(least, value));
 

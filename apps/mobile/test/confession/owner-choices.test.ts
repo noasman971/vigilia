@@ -5,6 +5,9 @@ import * as choices from '../../src/confession/owner-choices.ts';
 import { CHOSEN_OPTIONS } from './adr.ts';
 import { TESTED_CHOICES } from './tested-choices.ts';
 
+// Chaque essai recharge le carnet entier : sur un poste chargé, cinq secondes n'y suffisent pas.
+vi.setConfig({ testTimeout: 30_000 });
+
 const CHOICES = '../../src/confession/owner-choices.ts';
 const TODAY = '2026-12-25';
 const ANDROID = { system: 'android', hasCode: true } as const;

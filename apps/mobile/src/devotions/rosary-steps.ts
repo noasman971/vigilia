@@ -7,10 +7,10 @@ import {
   type BeadCount,
   type RosaryForm,
   type RosaryFormId,
-  type SaidPrayers,
+  type RosaryPrayer,
 } from './rosary-forms.ts';
 
-/** Séries de mystères, dans l'ordre des choix. Celle du jour reste l'une des trois premières (`rosary-days.ts`). */
+/** Séries de mystères, dans l'ordre des choix. La dernière n'est là que si le réglage le veut (`rosary-days.ts`). */
 export const MYSTERY_SERIES = ['joyful', 'sorrowful', 'glorious', 'luminous'] as const;
 
 /** Série de mystères. */
@@ -38,13 +38,13 @@ export const MEDAL_BEAD = FIRST_DECADE_BEAD + DECADES.length * BEADS_IN_DECADE;
 /** Page d'un mystère, avant les grains de sa dizaine. */
 export type MysteryStep = { readonly kind: 'mystery'; readonly decade: Decade };
 
-/** Prière à dire, ou plusieurs qui se suivent. */
+/** Une prière à dire, et une seule. */
 export type PrayerStep = {
   readonly kind: 'prayer';
   readonly moment: 'opening' | 'decade' | 'closing';
   /** `null` avant et après les dizaines. */
   readonly decade: Decade | null;
-  readonly prayers: SaidPrayers;
+  readonly prayer: RosaryPrayer;
   /** Rang du grain dans sa suite ; `null` : rien à compter. */
   readonly count: BeadCount | null;
   /** Rang du grain allumé. Une prière sans grain à elle garde celui d'avant. */
@@ -56,26 +56,26 @@ export type RosaryStep = MysteryStep | PrayerStep;
 
 function listDecadeSteps(form: RosaryForm, decade: Decade): RosaryStep[] {
   const largeBead = FIRST_DECADE_BEAD + (decade - 1) * BEADS_IN_DECADE;
-  const pray = (prayers: SaidPrayers, bead: number, count: BeadCount | null = null): PrayerStep => ({
-    ...{ kind: 'prayer', moment: 'decade', decade, prayers, count, bead },
+  const pray = (prayer: RosaryPrayer, bead: number, count: BeadCount | null = null): PrayerStep => ({
+    ...{ kind: 'prayer', moment: 'decade', decade, prayer, count, bead },
   });
   return [
     ...(form.hasMysteries ? [{ kind: 'mystery', decade } as const] : []),
-    pray([form.largeBead], largeBead),
+    pray(form.largeBead, largeBead),
     ...Array.from({ length: AVES_IN_DECADE }, (_, index) =>
-      pray([form.smallBead], largeBead + index + 1, { rank: index + 1, of: AVES_IN_DECADE }),
+      pray(form.smallBead, largeBead + index + 1, { rank: index + 1, of: AVES_IN_DECADE }),
     ),
-    ...form.decadeEnd.map((prayers) => pray(prayers, largeBead + AVES_IN_DECADE)),
+    ...form.decadeEnd.map((prayer) => pray(prayer, largeBead + AVES_IN_DECADE)),
   ];
 }
 
 /** Tous les pas d'une forme, dans l'ordre. */
 export function listRosarySteps(form: RosaryForm): RosaryStep[] {
-  const opening = form.opening.map(({ prayers, bead, count = null }): PrayerStep => ({
-    ...{ kind: 'prayer', moment: 'opening', decade: null, prayers, count, bead },
+  const opening = form.opening.map(({ prayer, bead, count = null }): PrayerStep => ({
+    ...{ kind: 'prayer', moment: 'opening', decade: null, prayer, count, bead },
   }));
-  const closing = form.closing.map((prayers): PrayerStep => ({
-    ...{ kind: 'prayer', moment: 'closing', decade: null, prayers, count: null, bead: MEDAL_BEAD },
+  const closing = form.closing.map((prayer): PrayerStep => ({
+    ...{ kind: 'prayer', moment: 'closing', decade: null, prayer, count: null, bead: MEDAL_BEAD },
   }));
   return [...opening, ...DECADES.flatMap((decade) => listDecadeSteps(form, decade)), ...closing];
 }

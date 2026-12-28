@@ -4,27 +4,17 @@ import { readChurchDirectory } from '../../churches/church-directory';
 import type { Place } from '../../churches/church-types';
 import { useDiary } from '../../companion/use-diary';
 import { useLibrary } from '../../library/library-context';
+import { useConfessioUpdate } from './confessio-updates';
 
-/** Annuaire des églises ; `null` si la bibliothèque n'en a pas. */
+/** Annuaire des églises, avec les derniers horaires reçus ; `null` si la bibliothèque n'en a pas. */
 export function useChurchDirectory() {
   const library = useLibrary();
-  return useMemo(() => readChurchDirectory(library), [library]);
+  const update = useConfessioUpdate(library);
+  return useMemo(() => readChurchDirectory(library, update), [library, update]);
 }
 
-/** Sans le relevé de Montréal, qui donne ses quartiers. */
-const DOWNTOWN = ['Centre-ville', 45.5, -73.57] as const;
-
-/** Lieu d'où l'on cherche : celui qu'on a choisi, sinon le premier de la liste. */
-export function useChurchPlace(): Place {
-  const directory = useChurchDirectory();
-  const { place } = useDiary();
-  const [first] = directory?.hand.places ?? [];
-  return useMemo(() => {
-    if (place !== null) return place;
-    const [name, lat, lon] = first ?? DOWNTOWN;
-    return { name: `${name}, Montréal`, lat, lon };
-  }, [place, first]);
-}
+/** Lieu d'où l'on cherche : la position du téléphone ou une ville choisie. `null` : aucun, et l'app n'en suppose pas. */
+export const useChurchPlace = (): Place | null => useDiary().place;
 
 const MINUTE = 60_000;
 

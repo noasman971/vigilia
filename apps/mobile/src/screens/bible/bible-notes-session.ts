@@ -1,14 +1,17 @@
 /** Surlignages, signets et notes vivants, écrits à chaque changement. Module pur, le stockage en argument. */
 import type { PreferencesStore } from '../../preferences/store.ts';
 import { readStoredJson, writeStoredJson } from '../../preferences/stored-json.ts';
-import { BIBLE_NOTES_KEY, parseBibleNotes, type BibleNotes } from './bible-notes.ts';
+import { BIBLE_NOTES_KEY, outgrows, parseBibleNotes, type BibleNotes } from './bible-notes.ts';
 import { addFormerNotes, FORMER_NOTES_KEY, type LineNumbers } from './former-notes.ts';
 
 export type BibleNotesSession = {
   get(): BibleNotes;
   /** @returns De quoi se désabonner. */
   subscribe(listener: () => void): () => void;
-  /** @returns Faux si le changement n'a pas pu être gardé : il ne vaut alors que cette fois. */
+  /**
+   * @returns Faux si le changement n'a pas pu être gardé : il ne vaut alors que cette fois ; ou s'il est refusé, la réserve
+   * étant pleine : rien ne change alors, et `onFull` le dit.
+   */
   change(edit: (notes: BibleNotes) => BibleNotes): boolean;
   /**
    * Reprend le premier enregistrement, s'il y en a un, puis l'ôte. Sans effet ensuite. Un psaume marqué qui ne se lit
@@ -19,7 +22,11 @@ export type BibleNotesSession = {
   reload(): void;
 };
 
-export function createBibleNotesSession(store: PreferencesStore): BibleNotesSession {
+/** @param onFull Prévenu quand une marque de plus est refusée. */
+export function createBibleNotesSession(
+  store: PreferencesStore,
+  onFull: () => void = () => {},
+): BibleNotesSession {
   const load = () => parseBibleNotes(readStoredJson(store, BIBLE_NOTES_KEY));
   let notes = load();
   const listeners = new Set<() => void>();
@@ -27,12 +34,17 @@ export function createBibleNotesSession(store: PreferencesStore): BibleNotesSess
     notes = next;
     for (const listener of listeners) listener();
   };
-  const change = (edit: (notes: BibleNotes) => BibleNotes) => {
-    const next = edit(notes);
+  const keep = (next: BibleNotes): boolean => {
     if (next === notes) return true;
     const isKept = writeStoredJson(store, BIBLE_NOTES_KEY, next);
     publish(next);
     return isKept;
+  };
+  const change = (edit: (notes: BibleNotes) => BibleNotes): boolean => {
+    const next = edit(notes);
+    if (!outgrows(notes, next)) return keep(next);
+    onFull();
+    return false;
   };
   return {
     get: () => notes,
@@ -52,7 +64,7 @@ export function createBibleNotesSession(store: PreferencesStore): BibleNotesSess
       };
       const next = addFormerNotes(notes, former, listReadNumbers);
       // Ôté seulement une fois le nouveau gardé : un téléphone plein ne fait rien perdre.
-      if (!isWhole || !change(() => next)) return;
+      if (!isWhole || !keep(next)) return;
       try {
         store.remove(FORMER_NOTES_KEY);
       } catch (error) {

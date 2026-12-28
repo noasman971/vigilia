@@ -3,9 +3,7 @@ import type { TextLookup } from '@vigilia/content-reader';
 import type { CalendarData } from '@vigilia/content-schema';
 import { describeTaskFailure } from '../../content/failure-detail.ts';
 import { describeDay } from '../../liturgy/day-view.ts';
-import { hasMassNotes, NO_MASS_WORDS, type MassWords } from '../../companion/mass-words.ts';
 import type { AppEngine } from '../../liturgy/engine.ts';
-import type { AppSettings } from '../../preferences/settings.ts';
 import { readPrefaceTitle } from '../../liturgy/preface-title.ts';
 import { describeChants, describeMassHeading, type MassHeading } from './mass-heading.ts';
 import { buildMassPage, type MassPage, type MassPageSettings } from './mass-page.ts';
@@ -34,8 +32,6 @@ export type MassSources = {
   readonly engine: AppEngine;
   readonly data: CalendarData;
   readonly texts: TextLookup;
-  /** Français, gestes et notes ; vides : la messe est en latin. */
-  readonly words?: MassWords;
 };
 
 function readHeading({ engine, data }: MassSources, { date, massNumber }: FollowedMass): MassHeading {
@@ -49,28 +45,19 @@ function readHeading({ engine, data }: MassSources, { date, massNumber }: Follow
 export function readMassContent(
   sources: MassSources,
   followed: FollowedMass,
-  settings: MassPageSettings & Partial<Pick<AppSettings, 'language'>>,
+  settings: MassPageSettings,
 ): MassContent {
   let heading: MassHeading | null = null;
   try {
     heading = readHeading(sources, followed);
     const mass = sources.engine.ordinary(heading.date, heading.massNumber);
-    // Les rubriques latines se cachent quand la bibliothèque les dit en français.
-    const showRubrics =
-      settings.showRubrics &&
-      (!hasMassNotes(sources.words ?? NO_MASS_WORDS) || settings.language === 'latin');
-    const buildPage = () =>
+    const buildPage = (showRubrics: boolean) =>
       buildMassPage(mass, sources.texts, { ...settings, showRubrics }, followed.isToday);
     return {
       status: 'ready',
       heading: { ...heading, chants: describeChants(mass) },
-      page: buildPage(),
-      companionAnchors: buildMassPage(
-        mass,
-        sources.texts,
-        { ...settings, showRubrics: true },
-        followed.isToday,
-      ).blocks,
+      page: buildPage(settings.showRubrics),
+      companionAnchors: buildPage(true).blocks,
     };
   } catch (error) {
     console.warn('Messe non préparée.', error);

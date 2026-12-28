@@ -1,10 +1,15 @@
 // Mots du chapelet : chaque série et chaque mystère a son nom.
 import { expect, test } from 'vitest';
 import { DECADES, MYSTERY_SERIES } from '../../../src/devotions/rosary-steps.ts';
-import { nameMystery, SERIES_CHOICES, SERIES_NAMES } from '../../../src/screens/rosary/rosary-words.ts';
+import { listSeriesChoices, nameMystery, SERIES_NAMES } from '../../../src/screens/rosary/rosary-words.ts';
 
-test('quatre séries, dans l’ordre des choix', () => {
-  expect(SERIES_CHOICES.map(({ label }) => label)).toEqual(['Joyeux', 'Douloureux', 'Glorieux', 'Lumineux']);
+test('trois séries à choisir ; la quatrième, seulement si le réglage la demande', () => {
+  const listLabels = (showsLuminous: boolean) => listSeriesChoices(showsLuminous).map(({ label }) => label);
+  expect(listLabels(false)).toEqual(['Joyeux', 'Douloureux', 'Glorieux']);
+  expect(listLabels(true)).toEqual(['Joyeux', 'Douloureux', 'Glorieux', 'Lumineux']);
+});
+
+test('chaque série a son nom', () => {
   expect(MYSTERY_SERIES.map((series) => SERIES_NAMES[series])).toEqual([
     ...['Mystères joyeux', 'Mystères douloureux', 'Mystères glorieux', 'Mystères lumineux'],
   ]);

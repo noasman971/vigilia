@@ -1,8 +1,9 @@
 import { useCallback } from 'react';
 import { isNewLectio, LECTIO_DAYS } from '../../companion/diary';
+import { getLectioPlan } from '../../companion/lectio-plan';
 import { toGravure } from '../../companion/texts';
 import { useDiary } from '../../companion/use-diary';
-import { useLectioPlan } from '../../companion/use-texts';
+import { useHasLectio } from '../../companion/use-texts';
 import type { GravureName } from '../../gravures/gravure-names';
 import { useLibrary } from '../../library/library-context';
 import type { BookId } from '../../library/library-types';
@@ -21,15 +22,19 @@ export type LectioSummary = {
   readonly text: string;
 };
 
-/** Où en est la lectio, pour une tuile ou un bandeau ; `null` si l'app n'a pas le plan. */
+/**
+ * Où en est la lectio, pour une tuile ou un bandeau ; `null` si la bibliothèque n'a pas de Bible où la lire. Le plan ne se
+ * lit, ou ne se calcule, que pour une lectio en cours : ni avant le premier jour, ni après le dernier.
+ */
 export function useLectioSummary(): LectioSummary | null {
-  const plan = useLectioPlan();
+  const library = useLibrary();
+  const hasLectio = useHasLectio();
   const diary = useDiary();
   const findBook = useFindBook();
-  if (plan === null) return null;
+  if (!hasLectio) return null;
   if (isNewLectio(diary)) return { gravure: 'cahier', text: 'Prier avec la Bible, un passage par jour' };
   if (diary.lectio.day > LECTIO_DAYS) return { gravure: 'christ-roi', text: 'Toute la Bible est lue' };
-  const day = readLectioDay(plan, diary.lectio.day);
+  const day = readLectioDay(getLectioPlan(library), diary.lectio.day);
   if (day === null) return null;
   return {
     gravure: toGravure(day.gravure, isPortrait),

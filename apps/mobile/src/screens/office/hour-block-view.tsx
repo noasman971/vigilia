@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 import { PrayerBlockView } from '../../prayer-text/prayer-block-view';
 import { OmissionLine, PreviousVersionRow } from '../../reading/page-lines';
 import type { HourScreenBlock } from './hour-blocks';
+import { HourEngraving } from './hour-engraving';
 import { HourHeadingView } from './hour-heading-view';
 import { HourPartTitle, HourTextTitle } from './hour-titles';
 
@@ -16,6 +17,8 @@ export function renderHourBlock(block: HourScreenBlock): JSX.Element {
       return <HourPartTitle block={block} />;
     case 'heading':
       return <HourTextTitle block={block} />;
+    case 'engraving':
+      return <HourEngraving block={block} />;
     case 'omission':
       return <OmissionLine block={block} />;
     default:

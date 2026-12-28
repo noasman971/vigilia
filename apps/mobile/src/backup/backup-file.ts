@@ -3,12 +3,15 @@
  * fichiers ni aux préférences.
  *
  * Dedans : réglages, rappels, neuvaines, « Moi » (prénom, image, favoris, intentions, jours de prière), marques et notes
- * de la Bible. Jamais dedans : places dans la messe, l'office et le chapelet, et le carnet de confession à venir, que
- * `excluded` nomme déjà. Le fichier n'est pas chiffré ; l'écran le dit avant l'envoi.
+ * de la Bible, lectio divina et choix qui l'accompagnent. Jamais dedans : places dans la messe, l'office et le chapelet.
+ * L'examen, le cahier et la date de confession n'y entrent que si la personne le demande ; sinon `excluded` le dit. Le
+ * fichier n'est pas chiffré ; l'écran le dit avant l'envoi.
  *
  * Lire un fichier ne change rien : `readBackup` refuse, ou rend un contenu prêt pour `restoreBackup`.
  */
 import { formatCivilDate, parseCivilDate } from '@vigilia/liturgy-engine';
+import { omitSecrets, readSecrets, type DiarySecrets } from '../companion/diary-secrets.ts';
+import { parseDiary, type Diary, type Lectio } from '../companion/diary.ts';
 import { parsePersonal, type Personal } from '../personal/personal.ts';
 import { isPortrait } from '../personal/personal-session.ts';
 import {
@@ -37,6 +40,9 @@ export const BACKUP_VERSION = 1;
  */
 export const MAX_BACKUP_BYTES = 20_000_000;
 
+/** Lectio divina, commentaire choisi, lieu et rappel de confession : ce que `Diary` garde hors du coffre chiffré. */
+export type DiaryRest = Omit<Diary, keyof DiarySecrets>;
+
 /** Ce qu'une sauvegarde contient. `Novena` : la forme gardée par les neuvaines, que ce module ne connaît pas. */
 export type BackupContent<Novena> = {
   readonly settings: AppSettings;
@@ -46,6 +52,10 @@ export type BackupContent<Novena> = {
   readonly personal: Personal | null;
   /** Bible : version choisie, dernier chapitre, surlignages, signets et notes. `null` : idem. */
   readonly bibleNotes: BibleNotes | null;
+  /** `null` : un fichier d'avant le 28 décembre 2026 n'en dit rien. */
+  readonly diary: DiaryRest | null;
+  /** Examen, cahier et date de confession, en clair dans le fichier. `null` : la personne ne les y a pas mis. */
+  readonly confession: DiarySecrets | null;
 };
 
 /** Pourquoi un fichier est refusé. Un fichier vide, coupé ou abîmé est « not-a-backup ». */
@@ -62,6 +72,12 @@ export type LeftAsideCount = {
   readonly prayedDays: number;
   /** Surlignages, signets et notes de la Bible. */
   readonly marks: number;
+  /** Jours, versets et notes de la lectio divina. */
+  readonly lectio: number;
+  /** Points de l'examen. */
+  readonly faults: number;
+  /** Notes du cahier. */
+  readonly notes: number;
 };
 
 export type BackupReading<Novena> =
@@ -82,23 +98,26 @@ export function nameBackupFile(createdOn: string): string {
   return `${BACKUP_FORMAT}-${createdOn}.json`;
 }
 
+/** Une partie `null` ne s'écrit pas : elle manque alors, comme dans un fichier plus ancien. */
+const omitMissing = (parts: Readonly<Record<string, object | null>>) =>
+  Object.fromEntries(Object.entries(parts).filter(([, part]) => part !== null));
+
 /**
  * Texte du fichier, en JSON lisible. Seuls les réglages connus y entrent.
  * @param createdOn Jour civil du téléphone : « 2026-12-25 ».
  */
 export function formatBackup<Novena>(content: BackupContent<Novena>, createdOn: string): string {
-  const { settings, reminders, novenas, personal, bibleNotes } = content;
+  const { settings, reminders, novenas, personal, bibleNotes, diary, confession } = content;
   const file = {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
     createdOn,
-    excluded: ['confession'],
+    excluded: confession === null ? ['confession'] : [],
     data: {
       settings: parseSettings(settings),
       reminders,
       novenas,
-      ...(personal === null ? {} : { personal }),
-      ...(bibleNotes === null ? {} : { bibleNotes }),
+      ...omitMissing({ personal, bibleNotes, diary, confession }),
     },
   };
   return `${JSON.stringify(file, null, 2)}\n`;
@@ -174,17 +193,63 @@ function readBibleNotes(stored: unknown) {
   return { bibleNotes, marks: countLost((stored as Readonly<BibleNotes>).marks, bibleNotes.marks) };
 }
 
-/** Vrai si une partie facultative est absente, ou entière : une liste perdue viderait celle du téléphone. */
-const isWholePart = (stored: unknown, lists: readonly string[]): boolean =>
-  stored === undefined || (isRecord(stored) && lists.every((name) => Array.isArray(stored[name])));
+const LECTIO_RECORDS = ['read', 'kept', 'notes', 'steps'] as const satisfies readonly (keyof Lectio)[];
+
+/** Combien d'entrées d'un objet n'ont pas pu se lire. */
+const countLostEntries = (stored: unknown, kept: object): number =>
+  isRecord(stored) ? Object.keys(stored).length - Object.keys(kept).length : 0;
+
+/** Lectio divina et ses choix, et ce qui n'a pas pu s'y lire. `undefined` : le fichier n'a pas cette partie. */
+function readDiaryRest(stored: unknown): { readonly diary: DiaryRest | null; readonly lectio: number } {
+  if (stored === undefined) return { diary: null, lectio: 0 };
+  const diary = omitSecrets(parseDiary(stored));
+  const { lectio } = stored as Readonly<Record<'lectio', Readonly<Record<string, unknown>>>>;
+  const lost = LECTIO_RECORDS.map((name) => countLostEntries(lectio[name], diary.lectio[name]));
+  return { diary, lectio: lost.reduce((total, count) => total + count, 0) };
+}
+
+/** Examen, cahier et date, et ce qui n'a pas pu s'y lire. `undefined` : le fichier n'a pas cette partie. */
+function readConfession(stored: unknown) {
+  if (stored === undefined) return { confession: null, faults: 0, notes: 0 };
+  const confession = readSecrets(parseDiary(stored));
+  const { faults, notebook } = stored as Readonly<Record<keyof DiarySecrets, unknown>>;
+  return {
+    confession,
+    faults: countLostEntries(faults, confession.faults),
+    notes: countLost(notebook, confession.notebook),
+  };
+}
+
+/** Listes et objets qu'une partie facultative a toujours : s'il en manque un, le fichier est abîmé. */
+const PART_SHAPES = {
+  personal: { lists: ['favourites', 'intentions', 'prayedDays'], records: [] },
+  bibleNotes: { lists: ['marks'], records: [] },
+  diary: { lists: [], records: ['lectio'] },
+  confession: { lists: ['notebook'], records: ['faults'] },
+} as const satisfies Record<
+  string,
+  { readonly lists: readonly string[]; readonly records: readonly string[] }
+>;
+
+/** Vrai si chaque partie facultative est absente, ou entière : une liste perdue viderait celle du téléphone. */
+const areWholeParts = (data: Readonly<Record<string, unknown>>): boolean =>
+  Object.entries(PART_SHAPES).every(([name, { lists, records }]) => {
+    const part = data[name];
+    if (part === undefined) return true;
+    return (
+      isRecord(part) &&
+      lists.every((list) => Array.isArray(part[list])) &&
+      records.every((record) => isRecord(part[record]))
+    );
+  });
 
 const refuse = (reason: BackupRefusal) => ({ kind: 'refused', reason }) as const;
 
 /**
  * Contrôle un fichier choisi par la personne, et en lit le contenu. Le format d'abord, puis la version, puis les trois
  * parties et la liste des rappels, que `formatBackup` écrit toujours : s'il en manque une, le fichier est abîmé et
- * refusé, car la restaurer viderait ce que le téléphone garde. « Moi » et la Bible peuvent manquer (fichier plus ancien) :
- * ceux du téléphone restent alors.
+ * refusé, car la restaurer viderait ce que le téléphone garde. « Moi », la Bible et la lectio peuvent manquer (fichier plus
+ * ancien), l'examen et le cahier aussi (la personne ne les y a pas mis) : ceux du téléphone restent alors.
  * Dans une partie, un réglage faux reprend sa valeur de départ ; un rappel, une neuvaine, une intention ou une marque de
  * forme inconnue est laissé de côté et compté.
  * @param text Texte du fichier.
@@ -207,8 +272,7 @@ export function readBackup<Novena>(
     !isRecord(data.reminders) ||
     !Array.isArray(data.reminders.reminders) ||
     !Array.isArray(data.novenas) ||
-    !isWholePart(data.personal, ['favourites', 'intentions', 'prayedDays']) ||
-    !isWholePart(data.bibleNotes, ['marks'])
+    !areWholeParts(data)
   ) {
     return refuse('not-a-backup');
   }
@@ -217,10 +281,18 @@ export function readBackup<Novena>(
   const novenas = readNovenas(data.novenas);
   const { personal, ...lost } = readPersonal(data.personal);
   const { bibleNotes, marks } = readBibleNotes(data.bibleNotes);
+  const { diary, lectio } = readDiaryRest(data.diary);
+  const { confession, faults, notes } = readConfession(data.confession);
   return {
     kind: 'ready',
     createdOn: readDate(file.createdOn),
-    content: { settings, reminders: reminders.settings, novenas: novenas.kept, personal, bibleNotes },
-    leftAside: { reminders: reminders.leftAside, novenas: novenas.leftAside, names, ...lost, marks },
+    content: {
+      ...{ settings, reminders: reminders.settings, novenas: novenas.kept },
+      ...{ personal, bibleNotes, diary, confession },
+    },
+    leftAside: {
+      ...{ reminders: reminders.leftAside, novenas: novenas.leftAside, names, ...lost, marks },
+      ...{ lectio, faults, notes },
+    },
   };
 }

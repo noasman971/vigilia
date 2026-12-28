@@ -133,20 +133,6 @@
     "chapterCount": 16
   },
   {
-    "id": "1m",
-    "name": "1 Maccabées",
-    "latinName": "I Machabæorum",
-    "section": "history",
-    "chapterCount": 16
-  },
-  {
-    "id": "2m",
-    "name": "2 Maccabées",
-    "latinName": "II Machabæorum",
-    "section": "history",
-    "chapterCount": 15
-  },
-  {
     "id": "jb",
     "name": "Job",
     "latinName": "Job",
@@ -320,6 +306,20 @@
     "latinName": "Malachias",
     "section": "prophets",
     "chapterCount": 4
+  },
+  {
+    "id": "1m",
+    "name": "1 Maccabées",
+    "latinName": "I Machabæorum",
+    "section": "history",
+    "chapterCount": 16
+  },
+  {
+    "id": "2m",
+    "name": "2 Maccabées",
+    "latinName": "II Machabæorum",
+    "section": "history",
+    "chapterCount": 15
   },
   {
     "id": "mt",

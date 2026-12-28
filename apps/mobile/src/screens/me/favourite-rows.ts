@@ -5,20 +5,29 @@ import { findPrayer } from '../../devotions/prayer-catalogue.ts';
 import { MYSTERY_SERIES } from '../../devotions/rosary-steps.ts';
 import type { Favourite } from '../../personal/personal.ts';
 import { findHour, formatHourAddress, nameHour } from '../office/hours.ts';
+import { addressCompanionPrayer, ANGELUS_TITLE } from '../prayers/prayer-list.ts';
 import { MERCY_NAME, SERIES_NAMES } from '../rosary/rosary-words.ts';
 
 export type FavouriteRow = {
   readonly key: string;
+  /** Le favori tel qu'il est gardé, pour l'ôter. */
+  readonly favourite: Favourite;
   readonly title: string;
   readonly text: string;
   readonly href: Href;
 };
 
-type RowWords = Omit<FavouriteRow, 'key'>;
+type RowWords = Omit<FavouriteRow, 'key' | 'favourite'>;
 
 /** Nom d'une prière de la bibliothèque, ou `null` si elle n'y est pas. */
 export type NameCompanion = (id: string) => string | null;
-const NO_COMPANION: NameCompanion = () => null;
+
+/** Ce que l'app sait montrer en ce moment. */
+export type FavouriteWords = {
+  readonly nameCompanion: NameCompanion;
+  /** Réglage « Mystères lumineux » : éteint, leur chapelet ne s'ouvre pas. */
+  readonly showsLuminous: boolean;
+};
 
 function describePrayer(id: string): RowWords | null {
   const prayer = findPrayer(id);
@@ -34,7 +43,8 @@ function describeHour(id: string): RowWords | null {
   return { title: nameHour(hour), text: 'Office divin', href: { pathname: '/office', params: { heure } } };
 }
 
-function describeRosary(id: string): RowWords {
+function describeRosary(id: string, showsLuminous: boolean): RowWords | null {
+  if (id === 'luminous' && !showsLuminous) return null;
   if (id === 'mercy') {
     return {
       title: MERCY_NAME,
@@ -64,13 +74,13 @@ function describeCompanion(id: string, title: string): RowWords {
   if (kind === 'moment' && key !== undefined) {
     return { title, text: 'Prière', href: { pathname: '/moment/[id]', params: { id: key } } };
   }
-  return { title, text: 'Prière', href: { pathname: '/oraison/[id]', params: { id } } };
+  return { title, text: 'Prière', href: addressCompanionPrayer(id) };
 }
 
-function describe({ kind, id }: Favourite, nameCompanion: NameCompanion): RowWords | null {
+function describe({ kind, id }: Favourite, words: FavouriteWords): RowWords | null {
   switch (kind) {
     case 'companion': {
-      const title = nameCompanion(id);
+      const title = words.nameCompanion(id);
       return title === null ? null : describeCompanion(id, title);
     }
     case 'prayer':
@@ -78,18 +88,18 @@ function describe({ kind, id }: Favourite, nameCompanion: NameCompanion): RowWor
     case 'hour':
       return describeHour(id);
     case 'angelus':
-      return { title: 'L’Angélus', text: 'Prière', href: '/angelus' };
+      return { title: ANGELUS_TITLE, text: 'Prière', href: '/angelus' };
     case 'rosary':
-      return describeRosary(id);
+      return describeRosary(id, words.showsLuminous);
   }
 }
 
-/** Lignes des favoris, le plus récent en tête. Une prière que cette version n'a pas se saute. */
+/** Lignes des favoris, le plus récent en tête. Ce que l'app ne montre pas en ce moment se saute, sans s'effacer. */
 export const listFavouriteRows = (
   favourites: readonly Favourite[],
-  nameCompanion: NameCompanion = NO_COMPANION,
+  words: FavouriteWords,
 ): readonly FavouriteRow[] =>
   [...favourites].reverse().flatMap((favourite) => {
-    const words = describe(favourite, nameCompanion);
-    return words === null ? [] : [{ key: `${favourite.kind} ${favourite.id}`, ...words }];
+    const row = describe(favourite, words);
+    return row === null ? [] : [{ key: `${favourite.kind} ${favourite.id}`, favourite, ...row }];
   });

@@ -14,7 +14,7 @@ export type {
   RosaryTexts,
 } from '@vigilia/content-schema';
 
-/** Bible : « vulgate », « fillion », « tours », « crampon ». */
+/** Bible : « fillion », « vulgate », « tours », « crampon-1894 », « glaire », « crampon » (la Néo-Crampon). */
 export type BibleId = string;
 
 /** Livre : « gn », « ps », « jn ». Clés de la table `books`. */
@@ -29,7 +29,7 @@ export type Bible = {
   readonly language: 'la' | 'fr';
   /** Numéros des psaumes : ceux de la Vulgate, ou ceux de l'hébreu. */
   readonly psalmNumbering: 'vulgate' | 'hebrew';
-  /** Mention que la licence demande sous un texte partagé ; vide sinon. */
+  /** Mention jointe à un verset partagé : la licence, ou l’édition ; vide sinon. */
   readonly credit: string;
 };
 

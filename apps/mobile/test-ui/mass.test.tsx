@@ -2,6 +2,7 @@
 import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
 import { screen, testRouter } from 'expo-router/testing-library';
 import { AccessibilityInfo, Platform } from 'react-native';
+import { chooseDay } from '../src/liturgy/chosen-day';
 import { loadResumablePosition, saveReadingPosition } from '../src/preferences/reading-position';
 import * as massPage from '../src/screens/mass/mass-page';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
@@ -51,6 +52,44 @@ it('« Parties » dit le propre, l’omis et la partie en cours ; un second appu
   expect(screen.getByRole('button', { name: /^Introït/ })).not.toBeSelected();
   expect(screen.getAllByText('pas aujourd’hui')).toHaveLength(2);
   expect(screen.getAllByText(/ici$/)).toHaveLength(1);
+});
+
+describe('en tête', () => {
+  it('la mémoire et la préface du jour se lisent', async () => {
+    // Le 25 décembre 2026 : la deuxième messe a la mémoire de sainte Anastasie.
+    await openApp('/messe?date=2026-12-25&messe=2');
+    expect(screen.getByText('Mémoire :')).toBeOnTheScreen();
+    expect(screen.getByText(/Anastasi/)).toBeOnTheScreen();
+    expect(screen.getByText('Préface :')).toBeOnTheScreen();
+    expect(screen.getByText('de Nativitate Domini')).toBeOnTheScreen();
+  });
+
+  it('« Changer de date » ouvre le calendrier', async () => {
+    await openApp('/messe');
+    await press('Changer de date, ouvrir le calendrier');
+    expect(screen).toHavePathname('/calendrier');
+  });
+});
+
+describe('minuit', () => {
+  const passMidnight = async () => {
+    jest.setSystemTime(new Date(2026, 11, 23, 23, 59, 59));
+    // Le minuteur de l'app attendait depuis midi.
+    await act(async () => void jest.advanceTimersByTime(12 * 3_600_000 + 60_000));
+  };
+
+  it('la messe d’un jour choisi à l’accueil reste sous les yeux ; quittée, elle rend la messe du jour', async () => {
+    chooseDay('2026-12-25', '2026-12-23');
+    await openApp('/messe');
+    expect(screen.getByText('Vendredi 25 décembre 2026')).toBeOnTheScreen();
+    await passMidnight();
+    expect(screen.getByText('Vendredi 25 décembre 2026')).toBeOnTheScreen();
+    const user = userEvent.setup();
+    await user.press(screen.getByRole('tab', { name: 'Accueil' }));
+    await user.press(screen.getByRole('tab', { name: 'Messe' }));
+    expect(screen.queryByText('Vendredi 25 décembre 2026')).toBeNull();
+    expect(screen.getByText('Jeudi 24 décembre 2026')).toBeOnTheScreen();
+  });
 });
 
 it('Noël : choisir la deuxième messe ouvre sa page', async () => {

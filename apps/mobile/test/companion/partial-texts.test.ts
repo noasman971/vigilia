@@ -29,6 +29,34 @@ describe('prières et saints', () => {
   });
 });
 
+describe('latin sans source', () => {
+  const DOUBTFUL = ['fatima', 'ange', 'memorare', 'suscipe', 'etude', 'adoro', 'angelus'];
+  const complete = (prayers: readonly object[]) =>
+    completeDevotions(
+      readDevotions(openWith('devotions', { prayers, morning: [[], []], evening: [[], []], groups: [] })),
+      COMMON,
+    ).prayers;
+  const write = (id: string, french: string) => ({ id, title: id, latin: 'Verba', french, note: '' });
+
+  it('ne se montre pas : la prière reste, en français', () => {
+    const prayers = complete([...DOUBTFUL, 'anima'].map((id) => write(id, 'Des mots')));
+    for (const id of DOUBTFUL) {
+      expect(
+        prayers.find((prayer) => prayer.id === id),
+        id,
+      ).toEqual({ ...write(id, 'Des mots'), latin: '' });
+    }
+    expect(prayers.find(({ id }) => id === 'anima')?.latin).toBe('Verba');
+  });
+
+  it('sans son français, elle n’a plus rien de sûr à montrer : elle n’est pas dans la liste', () => {
+    expect(complete([write('memorare', ''), write('anima', '')]).map(({ id }) => id)).toEqual([
+      'anima',
+      'pater',
+    ]);
+  });
+});
+
 describe('chapelets', () => {
   const common = readPublicRosaries(null, 'simple');
   const chain = { beads: 'xg', steps: [] };
@@ -47,8 +75,10 @@ describe('chapelets', () => {
       joyful: [{ name: 'Un', fruit: '', passage: ['Texte'], reference: '', paragraphs: [] }],
     };
     const found = completeRosaries(readRosaries(openWith('rosaries', { mysteries })), common);
-    expect(found.rosaries).toEqual(common.rosaries);
-    expect(found.mysteries.joyful).toEqual(mysteries.joyful);
+    expect(found.rosaries.map(({ id }) => id)).toEqual(['rosaire']);
+    expect(found.rosaries[0]?.series.glorious).toEqual(common.rosaries[0]?.series.glorious);
+    // Mystère par mystère : ceux que le document n'a pas gardent leur nom.
+    expect(found.mysteries.joyful).toEqual([mysteries.joyful[0], ...common.mysteries.joyful!.slice(1)]);
     expect(found.mysteries.glorious).toEqual(common.mysteries.glorious);
   });
 });

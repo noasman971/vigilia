@@ -10,10 +10,11 @@ import {
   writeRange,
   writeRule,
   writeSentence,
-  writeVerified,
+  writeSurveyDate,
 } from '../../churches/church-times';
 import type { Church, ChurchSource, Slot } from '../../churches/church-types';
 import { foldName } from '../../churches/church-geometry';
+import { describeRite } from '../../churches/communities';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -25,7 +26,9 @@ import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { countWords } from '../confession/fault-words';
-import { CreditLink } from './church-credits';
+import { CreditLink, MAP_COPYRIGHT } from './church-credits';
+import { ASK_THERE } from './church-list';
+import { RouteButton } from './route-button';
 import { useChurchDirectory, useMinute } from './use-churches';
 
 const SOURCE_NAMES: Readonly<Record<ChurchSource, string>> = {
@@ -34,7 +37,9 @@ const SOURCE_NAMES: Readonly<Record<ChurchSource, string>> = {
   l: 'LocalMass',
   e: 'Ember',
   i: 'Ember',
+  o: 'OpenStreetMap',
 };
+const NO_DATE = 'Aucune date à venir dans ce relevé';
 const SHOWN_DAYS = 7;
 const SHOWN_SENTENCES = 8;
 
@@ -47,10 +52,7 @@ function describeTown({ town, region, country }: Church, { hand: { countries } }
 
 /** Adresse d'une église, en une ligne. */
 export const writeAddress = (church: Church, directory: ChurchDirectory): string =>
-  [
-    church.address,
-    church.postcode === undefined ? describeTown(church, directory) : `${church.postcode} ${church.town}`,
-  ]
+  [church.address, `${church.postcode ?? ''} ${describeTown(church, directory)}`.trim()]
     .filter((words) => words !== '')
     .join(', ');
 
@@ -76,8 +78,9 @@ function ChurchPage({ church, directory }: ChurchPageProps) {
   const router = useRouter();
   const now = readLocalTime(church.timeZone, useMinute());
   const slots = listComingSlots(church, now, directory.releaseDate);
-  const { indication, rules } = church;
-  const rite = church.source === 'm' ? '. Rite de 1962' : '. Messe traditionnelle célébrée ici';
+  const { indication, rules, source, sentences = [], note = '' } = church;
+  const isSilent = slots.length + sentences.length === 0 && !rules?.length && note === '';
+  const rite = describeRite(church);
   const others = directory.findOthers(church.id);
   return (
     <>
@@ -86,30 +89,35 @@ function ChurchPage({ church, directory }: ChurchPageProps) {
           {church.name}
         </AppText>
         <AppText type="ui" family={FONT.text} tone="inkSoft">
-          {writeAddress(church, directory) + (church.isTraditional ? rite : '')}
+          {writeAddress(church, directory)}
         </AppText>
+        {rite !== '' && (
+          <AppText type="ui" family={FONT.text}>
+            {rite}
+          </AppText>
+        )}
       </View>
-      <ChurchLinks church={church} address={writeAddress(church, directory)} />
+      <ChurchLinks church={church} />
       {indication !== undefined && (
-        <NoticeCard title={rules?.length ? 'Ce qu’indique l’annuaire' : 'Pas d’heure fixe connue'}>
+        <NoticeCard
+          title={rules?.length ? 'Confessions : ce qu’indique l’annuaire' : 'Confessions sans heure fixe'}
+        >
           <AppText type="ui" family={FONT.text}>{`« ${indication} »`}</AppText>
         </NoticeCard>
       )}
-      {(indication === undefined || slots.length > 0) && <ComingSlots slots={slots} today={now.date} />}
+      {source !== 'o' && (indication === undefined || slots.length > 0) && (
+        <ComingSlots slots={slots} today={now.date} emptyWords={isSilent ? ASK_THERE : NO_DATE} />
+      )}
       <UsualHours church={church} />
-      <CheckNotice church={church} today={now.date} releaseDate={directory.releaseDate} />
+      <CheckNotice {...{ church, isSilent }} today={now.date} timesDate={directory.timesDate} />
       {others.length > 0 && (
         <View style={styles.others}>
           <RowGroup>
             {others.map((other) => (
               <Row
                 key={other.id}
-                title={
-                  other.indication === undefined
-                    ? 'Un autre horaire est connu'
-                    : 'Une autre indication est connue'
-                }
-                text={`Selon ${SOURCE_NAMES[other.source]}${other.verified ? `, vérifié le ${writeVerified(other)}` : ''}`}
+                title={nameOther(other)}
+                text={`Selon ${SOURCE_NAMES[other.source]}${other.verified ? `, vérifié le ${writeDate(other.verified)}` : ''}`}
                 onPress={() => router.push({ pathname: '/eglise/[id]', params: { id: other.id } })}
               />
             ))}
@@ -123,33 +131,41 @@ function ChurchPage({ church, directory }: ChurchPageProps) {
   );
 }
 
+/** Ce que donne la fiche d'un autre relevé. */
+function nameOther({ source, indication }: Church): string {
+  if (source === 'o') return 'Une fiche de la messe traditionnelle';
+  return indication === undefined
+    ? 'Un autre horaire de confession est connu'
+    : 'Une autre indication est connue';
+}
+
 /** Itinéraire dans l'app de cartes, et site de la paroisse. */
-function ChurchLinks({ church, address }: { readonly church: Church; readonly address: string }) {
-  const { lat, lon, name, url, rules } = church;
-  const target = encodeURIComponent(rules === undefined ? `${name}, ${address}` : `${lat},${lon}`);
-  const open = (link: string) => void Linking.openURL(link);
+function ChurchLinks({ church }: { readonly church: Church }) {
+  const { url } = church;
   return (
     <ButtonLine>
-      <PillButton
-        isMain
-        label="Itinéraire"
-        onPress={() => open(`https://www.google.com/maps/dir/?api=1&destination=${target}`)}
-        style={WIDE_BUTTON}
-      />
+      <RouteButton church={church} />
       {/^https?:/u.test(url) && (
-        <PillButton label="Site internet" onPress={() => open(url)} style={WIDE_BUTTON} />
+        <PillButton label="Site internet" onPress={() => void Linking.openURL(url)} style={WIDE_BUTTON} />
       )}
     </ButtonLine>
   );
 }
 
-function ComingSlots({ slots, today }: { readonly slots: readonly Slot[]; readonly today: string }) {
+type ComingSlotsProps = {
+  readonly slots: readonly Slot[];
+  readonly today: string;
+  /** Dit quand aucune date ne vient. */
+  readonly emptyWords: string;
+};
+
+function ComingSlots({ slots, today, emptyWords }: ComingSlotsProps) {
   const days = [...new Set(slots.map(([day]) => day))].slice(0, SHOWN_DAYS);
   return (
     <>
       <SectionTitle>Prochaines confessions</SectionTitle>
       {days.length === 0 ? (
-        <EmptyCard>Aucune date à venir dans ce relevé.</EmptyCard>
+        <EmptyCard>{`${emptyWords}.`}</EmptyCard>
       ) : (
         <RowGroup>
           {days.map((day) => (
@@ -182,11 +198,11 @@ function ComingSlots({ slots, today }: { readonly slots: readonly Slot[]; readon
 }
 
 /** Règles de l'annuaire, ou phrases du site de la paroisse. */
-function UsualHours({ church: { rules, sentences = [], note } }: { readonly church: Church }) {
+function UsualHours({ church: { source, rules, sentences = [], note } }: { readonly church: Church }) {
   if (rules !== undefined && rules.length > 0) {
     return (
       <>
-        <SectionTitle>Horaires habituels</SectionTitle>
+        <SectionTitle>Confessions, horaires habituels</SectionTitle>
         <HourLines lines={rules.map((rule) => ({ words: writeRule(rule), note: rule[5] }))} />
       </>
     );
@@ -196,7 +212,7 @@ function UsualHours({ church: { rules, sentences = [], note } }: { readonly chur
     const hidden = lines.slice(SHOWN_SENTENCES);
     return (
       <>
-        <SectionTitle>Horaires annoncés</SectionTitle>
+        <SectionTitle>{source === 'o' ? 'Offices annoncés' : 'Confessions annoncées'}</SectionTitle>
         <HourLines lines={lines.slice(0, SHOWN_SENTENCES)} />
         {hidden.length > 0 && (
           <Fold title={hidden.length === 1 ? '1 autre date' : `${countWords(hidden.length, 'autre')} dates`}>
@@ -237,12 +253,15 @@ function HourLines({ lines }: HourLinesProps) {
 type CheckNoticeProps = {
   readonly church: Church;
   readonly today: string;
-  readonly releaseDate: string;
+  /** Vrai : aucun horaire n'est connu. */
+  readonly isSilent: boolean;
+  /** Jour des horaires de Confessio. */
+  readonly timesDate: string;
 };
 
 /** « Vérifiez avant de partir » : l'âge de l'horaire, sa source, et où le corriger. */
-function CheckNotice({ church, today, releaseDate }: CheckNoticeProps) {
-  const { source, page = '', id, indication } = church;
+function CheckNotice({ church, today, isSilent, timesDate }: CheckNoticeProps) {
+  const { source, page = '', indication, sentences = [] } = church;
   const age = !isOld(church, today)
     ? ''
     : indication === undefined
@@ -256,20 +275,35 @@ function CheckNotice({ church, today, releaseDate }: CheckNoticeProps) {
   const isLocalMass = source === 'l';
   return (
     <NoticeCard title="Vérifiez avant de partir">
-      {source === 'm' && words('Horaires relevés à la main le 23 décembre 2026.')}
+      {source === 'm' && words(`${writeSurveyDate(church, timesDate)}.`)}
       {source === 'c' && (
         <>
           {words(
-            `Confessio a lu ces horaires sur le site de la paroisse. Relevé du ${writeDate(releaseDate)}.`,
+            isSilent
+              ? `Confessio ne connaît pas d’horaire pour cette église, au ${writeDate(timesDate)}.`
+              : `Confessio a lu ces horaires sur le site de la paroisse. Relevé du ${writeDate(timesDate)}.`,
           )}
-          <CreditLink address={`https://confessio.fr/church/${id}`}>
+          <CreditLink address={`https://confessio.fr/church/${page}`}>
             Signaler une erreur sur Confessio
           </CreditLink>
         </>
       )}
-      {source !== 'm' && source !== 'c' && (
+      {source === 'o' && (
         <>
-          {words(`${age}Dernière vérification : ${writeVerified(church)}.`)}
+          {words(
+            sentences.length > 0
+              ? 'Demandez sur place les heures des confessions, et si ces offices ont changé.'
+              : 'Heures de la messe et des confessions inconnues : demandez-les sur place.',
+          )}
+          <CreditLink address={MAP_COPYRIGHT.address}>{`Lieu : ${MAP_COPYRIGHT.words}`}</CreditLink>
+          <CreditLink address={`https://www.openstreetmap.org/${page}`}>
+            Voir ou corriger sur OpenStreetMap
+          </CreditLink>
+        </>
+      )}
+      {(isLocalMass || source === 'e' || source === 'i') && (
+        <>
+          {words(`${age}${writeSurveyDate(church, timesDate)}.`)}
           <CreditLink address={isLocalMass ? 'https://localmass.org/data' : 'https://ember.dpgu.me/app/'}>
             {isLocalMass
               ? 'Data from LocalMass.org contributors and © OpenStreetMap contributors, ODbL'

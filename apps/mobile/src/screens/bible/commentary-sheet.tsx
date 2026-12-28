@@ -1,39 +1,41 @@
 import { useRouter } from 'expo-router';
-import { useRef, type ReactNode } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { StyleSheet, View, type ScrollViewInstance } from 'react-native';
-import { COMMENTATORS, type Commentator } from '../../companion/diary';
+import type { Commentator } from '../../companion/diary';
+import type { CommentaryNote } from '../../companion/texts';
 import { changeDiary, useDiary } from '../../companion/use-diary';
-import type { Book } from '../../library/library-types';
+import type { BibleId, Book, BookId } from '../../library/library-types';
 import { useLibrary } from '../../library/library-context';
-import { useSettings } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
-import { RADIUS, SPACE, STROKE, TARGET } from '../../theme/tokens';
-import { FONT } from '../../theme/typography';
-import { AppText, TextSpan } from '../../ui/app-text';
+import { SPACE } from '../../theme/tokens';
 import { BottomSheet } from '../../ui/bottom-sheet';
 import { WIDE_BUTTON } from '../../ui/button-line';
-import { capitalize } from '../../ui/liturgical-words';
-import { PillButton } from '../../ui/pills';
+import { Chips, PillButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
-import { Touchable } from '../../ui/touchable';
-import { layoutFathers, layoutNotes } from './commentary-text';
+import { linkToIntroduction } from './bible-address';
+import { countCitations, describeOtherNumbers, describePassage, describeSilence } from './comment-marks';
+import { layoutNotes } from './commentary-text';
 import { CommentaryView } from './commentary-view';
 import {
-  chooseCommentator,
+  chooseIntroducer,
+  chooseOpened,
   COMMENTATOR_WORDS,
+  findCommentaryChapter,
   findPassage,
-  isGospel,
-  readCommentaryBook,
+  listCommentators,
   readCommentaryChapter,
+  type CommentaryPassage,
 } from './commentators';
+import { FathersCards } from './fathers-cards';
+import { PassageLine, Quotation } from './passage-head';
 import { formatReference } from './reference';
 import type { ReadVerse } from './shelf';
-
-/** Versets cités en tête, au plus. */
-const MOST_QUOTED = 4;
+import { useShelf } from './use-shelf';
 
 type CommentarySheetProps = {
   readonly visible: boolean;
+  /** Bible qu'on lit : ses numéros ne sont pas toujours ceux du commentaire. Sans elle : ceux de la Vulgate. */
+  readonly bible?: BibleId;
   readonly book: Book;
   readonly chapter: number;
   readonly verse: number;
@@ -43,145 +45,182 @@ type CommentarySheetProps = {
   readonly onClose: () => void;
 };
 
-/** Commentaire d'un verset : le commentateur, le texte expliqué, l'explication, puis le verset d'avant et d'après. */
-export function CommentarySheet(props: CommentarySheetProps) {
-  const { visible, book, chapter, verse, verses, onVerse, onClose } = props;
-  const router = useRouter();
+/**
+ * Commentateur de la feuille. Dans un évangile, elle s'ouvre toujours sur les Pères ; un autre s'y choisit pour cette fois,
+ * et reste d'un verset à l'autre. Ailleurs, le choix est celui du réglage.
+ */
+function useSheetCommentator(book: BookId, visible: boolean) {
   const library = useLibrary();
-  const scroll = useRef<ScrollViewInstance>(null);
-  const commentator = chooseCommentator(useDiary().commentator, book.id);
-  const notes = readCommentaryChapter(library, commentator, book.id, chapter);
-  const passage = findPassage(notes, commentator, verse, verses.at(-1)?.number ?? verse);
-  const quoted = verses.filter(({ number }) => number >= passage.first && number <= passage.last);
-  const own = passage.at === null ? null : (notes?.[passage.at] ?? null);
-  const read = (bible: string) =>
-    (library?.readChapter(bible, book.id, chapter) ?? []).map(({ text }) => text).join(' ');
-  const words = `${read('vulgate')} ${commentator === 'fillion' ? '' : read('fillion')}`;
-  const introduction = readCommentaryBook(library, commentator, book.id)?.introduction ?? [];
-  const show = (next: number) => {
-    scroll.current?.scrollTo({ y: 0, animated: false });
-    onVerse(next);
+  const { commentator: chosen } = useDiary();
+  const [picked, setPicked] = useState<Commentator | null>(null);
+  const [wasVisible, setWasVisible] = useState(visible);
+  if (visible !== wasVisible) {
+    setWasVisible(visible);
+    if (visible) setPicked(null);
+  }
+  const opened = chooseOpened(library, chosen, book);
+  const isForNow = opened === 'peres';
+  return {
+    commentator: isForNow ? (picked ?? opened) : opened,
+    choose: (commentator: Commentator) =>
+      isForNow ? setPicked(commentator) : changeDiary((diary) => ({ ...diary, commentator })),
   };
-  const range = [passage.first, passage.last];
-  const title = formatReference(book, chapter, listBetween(range[0] ?? verse, range[1] ?? verse));
-  return (
-    <BottomSheet visible={visible} title={title} variant="tall" scrollRef={scroll} onClose={onClose}>
-      <View style={styles.content}>
-        <View accessibilityRole="radiogroup" style={styles.names}>
-          {COMMENTATORS.filter((name) => name !== 'peres' || isGospel(book.id)).map((name) => (
-            <NameChip key={name} commentator={name} isChosen={name === commentator} />
-          ))}
-        </View>
-        {quoted.length > 0 && <Quotation verses={quoted} />}
-        {own === null ? (
-          <AppText type="small" family={FONT.text} tone="inkSoft">
-            {`${commentator === 'peres' ? 'La Chaîne d’or' : capitalize(COMMENTATOR_WORDS[commentator].by)} ne dit rien sur ce verset.`}
-          </AppText>
-        ) : (
-          <CommentaryView blocks={commentator === 'peres' ? layoutFathers(own) : layoutNotes(own, words)} />
-        )}
-        <View style={styles.neighbours}>
-          <NeighbourButton verse={passage.previous} onPress={show} />
-          <NeighbourButton verse={passage.next} onPress={show} />
-        </View>
-      </View>
-      {(commentator === 'fillion' || introduction.length > 0) && (
-        <View style={styles.introduction}>
-          <RowGroup>
-            <Row
-              title="Introduction du livre"
-              text={`Par ${COMMENTATOR_WORDS[commentator].by}`}
-              onPress={() => {
-                onClose();
-                router.navigate({ pathname: '/bible/introduction', params: { livre: book.id } });
-              }}
-            />
-          </RowGroup>
-        </View>
-      )}
-    </BottomSheet>
-  );
 }
 
 const listBetween = (first: number, last: number): readonly number[] =>
   Array.from({ length: last - first + 1 }, (_, index) => first + index);
 
-function NameChip({
-  commentator,
-  isChosen,
-}: {
-  readonly commentator: Commentator;
-  readonly isChosen: boolean;
-}) {
-  const { colors } = useAppTheme();
-  const { name } = COMMENTATOR_WORDS[commentator];
+/** Commentaire d'un verset : sa référence, son texte, puis ce qu'en disent les Pères ou un autre commentateur. */
+export function CommentarySheet(props: CommentarySheetProps) {
+  const { visible, bible, book, chapter, verse, verses, onVerse, onClose } = props;
+  const library = useLibrary();
+  const shelf = useShelf();
+  const scroll = useRef<ScrollViewInstance>(null);
+  const { commentator, choose } = useSheetCommentator(book.id, visible);
+  if (commentator === null) return null;
+  const commented = findCommentaryChapter(shelf, commentator, { bible, book: book.id, chapter });
+  const notes = readCommentaryChapter(library, commentator, book.id, commented);
+  const passage = findPassage(notes, commentator, verse, verses.at(-1)?.number ?? verse);
+  const show = (next: number) => {
+    scroll.current?.scrollTo({ y: 0, animated: false });
+    onVerse(next);
+  };
   return (
-    <Touchable
-      accessibilityRole="radio"
-      accessibilityLabel={name}
-      accessibilityState={{ checked: isChosen }}
-      onPress={() => changeDiary((diary) => ({ ...diary, commentator }))}
-      style={[
-        styles.name,
-        { borderColor: isChosen ? colors.ink : colors.hairline },
-        isChosen && { backgroundColor: colors.ink },
-      ]}
+    <BottomSheet
+      visible={visible}
+      title={formatReference(book, chapter, listBetween(passage.first, passage.last))}
+      variant="tall"
+      scrollRef={scroll}
+      onClose={onClose}
     >
-      <AppText type="label" family={FONT.touch} style={isChosen && { color: colors.background }}>
-        {name}
-      </AppText>
-    </Touchable>
+      <PassageComment
+        book={book}
+        chapter={commented}
+        commentator={commentator}
+        passage={passage}
+        notes={passage.at === null ? null : (notes?.[passage.at] ?? null)}
+        verses={verses}
+        onChoose={choose}
+        onShow={show}
+      />
+      <IntroductionRow book={book} commentator={commentator} onClose={onClose} />
+    </BottomSheet>
   );
 }
 
-function Quotation({ verses }: { readonly verses: readonly ReadVerse[] }) {
-  const { colors } = useAppTheme();
-  const { settings } = useSettings();
-  const size = settings.prayerSize * 0.95;
-  const pieces: ReactNode[] = verses
-    .slice(0, MOST_QUOTED)
-    .flatMap(({ number, text }) => [
-      <TextSpan key={number} tone="rubric" family={FONT.text}>{`${number} `}</TextSpan>,
-      `${text} `,
-    ]);
+type PassageCommentProps = Pick<CommentarySheetProps, 'book' | 'verses'> & {
+  readonly commentator: Commentator;
+  /** Chapitre du commentaire ; `null` : ses versets n'ont pas les numéros de ceux qu'on lit. */
+  readonly chapter: number | null;
+  readonly passage: CommentaryPassage;
+  /** Ce qu'il en dit ; `null` : rien. */
+  readonly notes: readonly CommentaryNote[] | null;
+  readonly onChoose: (commentator: Commentator) => void;
+  readonly onShow: (verse: number) => void;
+};
+
+/** En tête de la feuille : ce que ce commentateur explique ici, ou pourquoi il n'y a rien. */
+function describeNotes({ commentator, chapter, passage, notes }: PassageCommentProps): string {
+  if (chapter === null) return describeOtherNumbers(commentator);
+  if (notes === null) return describeSilence(commentator);
+  return describePassage(commentator, passage, commentator === 'peres' ? countCitations(notes) : 0);
+}
+
+/** Contenu de la feuille, monté seulement quand elle est ouverte. */
+function PassageComment(props: PassageCommentProps) {
+  const { book, chapter, commentator, passage, notes, verses, onChoose, onShow } = props;
+  const library = useLibrary();
+  const { margins } = useAppTheme();
+  const offered = useMemo(() => listCommentators(library, book.id), [library, book.id]);
+  const quoted = verses.filter(({ number }) => number >= passage.first && number <= passage.last);
   return (
-    <View style={[styles.quotation, { borderColor: colors.rubric }]}>
-      <AppText type="ui" family={FONT.textItalic} style={{ fontSize: size, lineHeight: size * 1.42 }}>
-        {pieces}
-        {verses.length > MOST_QUOTED ? '[…]' : ''}
-      </AppText>
+    <View style={styles.content}>
+      <PassageLine passage={passage} sentence={describeNotes(props)} onShow={onShow} />
+      {quoted.length > 0 && <Quotation key={`versets ${passage.first}`} verses={quoted} />}
+      {offered.length > 1 && (
+        <View style={{ marginHorizontal: -margins.margin }}>
+          <Chips
+            label="Commentaire"
+            choices={offered.map((value) => ({ value, label: COMMENTATOR_WORDS[value].name }))}
+            value={commentator}
+            onChange={onChoose}
+          />
+        </View>
+      )}
+      {notes !== null &&
+        chapter !== null &&
+        (commentator === 'peres' ? (
+          <FathersCards key={`citations ${passage.first}`} notes={notes} />
+        ) : (
+          <Explanation book={book} chapter={chapter} commentator={commentator} notes={notes} />
+        ))}
+      <Neighbours passage={passage} onShow={onShow} />
     </View>
   );
 }
 
-function NeighbourButton({
-  verse,
-  onPress,
-}: {
-  readonly verse: number | null;
-  readonly onPress: (verse: number) => void;
+/** Explication d'un commentateur, dont les mots repris du texte ressortent. */
+function Explanation({
+  book,
+  chapter,
+  commentator,
+  notes,
+}: Pick<PassageCommentProps, 'book' | 'commentator'> & {
+  readonly chapter: number;
+  readonly notes: readonly CommentaryNote[];
 }) {
+  const library = useLibrary();
+  const blocks = useMemo(() => {
+    const read = (bible: string) =>
+      (library?.readChapter(bible, book.id, chapter) ?? []).map(({ text }) => text).join(' ');
+    return layoutNotes(notes, `${read('vulgate')} ${commentator === 'fillion' ? '' : read('fillion')}`);
+  }, [library, notes, commentator, book.id, chapter]);
+  return <CommentaryView blocks={blocks} />;
+}
+
+/** Les mêmes passages voisins qu'en haut, à la fin de la lecture. */
+function Neighbours({ passage, onShow }: Pick<PassageCommentProps, 'passage' | 'onShow'>) {
+  const draw = (verse: number | null) =>
+    verse === null ? (
+      <View style={WIDE_BUTTON} />
+    ) : (
+      <PillButton label={`Verset ${verse}`} onPress={() => onShow(verse)} style={WIDE_BUTTON} />
+    );
   return (
-    <PillButton
-      label={verse === null ? 'Verset' : `Verset ${verse}`}
-      isDisabled={verse === null}
-      onPress={() => verse !== null && onPress(verse)}
-      style={WIDE_BUTTON}
-    />
+    <View style={styles.neighbours}>
+      {draw(passage.previous)}
+      {draw(passage.next)}
+    </View>
+  );
+}
+
+function IntroductionRow({
+  book,
+  commentator,
+  onClose,
+}: Pick<CommentarySheetProps, 'book' | 'onClose'> & { readonly commentator: Commentator }) {
+  const router = useRouter();
+  // Celle du commentateur montré, ou rien.
+  if (chooseIntroducer(useLibrary(), commentator, book.id) !== commentator) return null;
+  return (
+    // La carte garde ses marges de page : la feuille a déjà les siennes.
+    <View style={styles.introduction}>
+      <RowGroup>
+        <Row
+          title="Introduction du livre"
+          text={`Par ${COMMENTATOR_WORDS[commentator].by}`}
+          onPress={() => {
+            onClose();
+            router.navigate(linkToIntroduction(book.id, commentator));
+          }}
+        />
+      </RowGroup>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   content: { gap: SPACE[4] },
-  names: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE[2] },
-  name: {
-    minHeight: TARGET.minimum,
-    paddingHorizontal: SPACE[4],
-    borderWidth: STROKE.hair,
-    borderRadius: RADIUS.round,
-  },
-  quotation: { paddingLeft: SPACE[4], borderLeftWidth: STROKE.medium },
   neighbours: { flexDirection: 'row', gap: SPACE[3] },
-  // La carte garde ses marges de page : la feuille a déjà les siennes.
   introduction: { marginHorizontal: -SPACE[4], paddingTop: SPACE[4] },
 });

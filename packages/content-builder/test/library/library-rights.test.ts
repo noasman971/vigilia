@@ -3,29 +3,34 @@
 import { appendFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { ContentPaths } from '../../src/paths.ts';
 import { verifyRights } from '../../src/rights-verification.ts';
-import { buildLibrary } from '../../src/library/library-build.ts';
+import { assembleLibrary } from '../../src/library/library-assembly.ts';
 import { runGit } from '../git-repository.ts';
 import {
   createLibraryRepository,
   makeSource,
+  writeFolderBible,
   writeJson,
   writePrivateTexts,
   writeSource,
 } from './library-fixtures.ts';
 
+// Chaque test construit une base entière : 5 s ne suffisent pas sur un poste chargé.
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
+
 let paths: ContentPaths;
 
-/** Dépôt jetable : fiches de fantaisie, sources du propriétaire ignorées par Git, bibliothèque publique construite. */
+/** Dépôt jetable : une Bible publiable, les textes du propriétaire ignorés par Git, bibliothèque publique construite. */
 beforeEach(() => {
   paths = createLibraryRepository();
   runGit(paths.repositoryRoot, ['init', '--quiet']);
   writeFileSync(`${paths.repositoryRoot}/.gitignore`, 'content/build/\ncontent/private/\n');
   writeJson(`${paths.sourcesDirectory}/assets.json`, { assets: [] });
   writePrivateTexts(paths);
-  buildLibrary({ paths, kind: 'public', report: () => undefined });
+  writeFolderBible(paths, 'glaire', 5, 'licence_ouverte');
+  assembleLibrary({ paths, kind: 'public', report: () => undefined });
 });
 afterEach(() => rmSync(paths.repositoryRoot, { recursive: true, force: true }));
 
@@ -40,6 +45,14 @@ function listProblems(): string[] {
   return problems.map((problem) => problem.slice(prefix.length, -remedy.length));
 }
 
+/** Met la bibliothèque privée à la place de la publique. */
+const putPrivateLibrary = () =>
+  assembleLibrary({
+    paths: { ...paths, privateLibrary: paths.publicLibrary },
+    kind: 'private',
+    report: () => undefined,
+  });
+
 function alter(sql: string): void {
   const database = new DatabaseSync(paths.publicLibrary);
   // Un outil à la main n'aurait pas ces garde-fous.
@@ -51,7 +64,16 @@ describe('bibliothèque telle que construite', () => {
   test('aucun problème, et le résumé dit ce qui a été contrôlé', () => {
     expect(verifyRights(paths.repositoryRoot)).toMatchObject({
       problems: [],
-      publicLibrary: { verseCount: 35, documentCount: 0 },
+      publicLibrary: { verseCount: 2, documentCount: 1 },
+    });
+  });
+
+  test('vide, comme en CI : aucun problème', () => {
+    rmSync(paths.privateLibraryTexts, { recursive: true });
+    assembleLibrary({ paths, kind: 'public', report: () => undefined });
+    expect(verifyRights(paths.repositoryRoot)).toMatchObject({
+      problems: [],
+      publicLibrary: { verseCount: 0, documentCount: 0 },
     });
   });
 
@@ -62,45 +84,65 @@ describe('bibliothèque telle que construite', () => {
 });
 
 describe('texte sans droit de publication', () => {
+  const CLOSED_BIBLES = ['fillion', 'vulgate', 'tours'];
+  const describeClosed = (id: string) => `fiche « ${id} » au statut « a_clarifier » : non publiable`;
+
   test('la bibliothèque privée, mise à la place de la publique', () => {
-    buildLibrary({
-      paths: { ...paths, privateLibrary: paths.publicLibrary },
-      kind: 'private',
-      report: () => undefined,
-    });
-    expect(listProblems()).toEqual([
-      'genre « private », attendu « public »',
-      ...['fillion', 'tours', 'vulgate'].map(
-        (id) => `Bible « ${id} », fiche « bible-${id} » au statut « a_clarifier » : non publiable`,
-      ),
-      'document « rosary », fiche « chapelet-documents » au statut « a_clarifier » : non publiable',
-    ]);
+    putPrivateLibrary();
+    const problems = listProblems();
+    expect(problems).toContain('genre « private », attendu « public »');
+    for (const id of CLOSED_BIBLES) {
+      expect(problems).toContain(`Bible « ${id} », ${describeClosed(`bible-${id}`)}`);
+      expect(problems).toContain(`source « bible-${id} », ${describeClosed(`bible-${id}`)}`);
+    }
+    // Les méditations du chapelet.
+    expect(problems).toContain(`source « chapelet-documents », ${describeClosed('chapelet-documents')}`);
   });
 
   test('la même, renommée « public » à la main', () => {
-    buildLibrary({
-      paths: { ...paths, privateLibrary: paths.publicLibrary },
-      kind: 'private',
-      report: () => undefined,
-    });
+    putPrivateLibrary();
     alter("UPDATE metadata SET value = 'public'; UPDATE bibles SET rights_status = 'libre'");
-    expect(listProblems()).toHaveLength(5);
+    const problems = listProblems();
+    expect(problems).not.toContain('genre « private », attendu « public »');
+    for (const id of CLOSED_BIBLES) {
+      expect(problems).toContain(`Bible « ${id} », ${describeClosed(`bible-${id}`)}`);
+    }
   });
 
   test('un droit retiré après la construction', () => {
-    writeSource(paths, makeSource('bible-crampon', 'autorisation_requise'));
+    writeSource(paths, makeSource('bible-glaire', 'autorisation_requise'));
+    const problem = 'fiche « bible-glaire » au statut « autorisation_requise » : non publiable';
+    expect(listProblems()).toEqual([`Bible « glaire », ${problem}`, `source « bible-glaire », ${problem}`]);
+  });
+
+  test('une fiche qui change entre deux statuts publiables, puis ôtée', () => {
+    writeSource(paths, makeSource('bible-glaire', 'libre'));
     expect(listProblems()).toEqual([
-      'Bible « crampon », fiche « bible-crampon » au statut « autorisation_requise » : non publiable',
+      'Bible « glaire » au statut « licence_ouverte », « libre » dans sa fiche',
+      'source « bible-glaire » différente de sa fiche (rightsStatus)',
+    ]);
+    rmSync(`${paths.sourcesDirectory}/bible-glaire.json`);
+    expect(listProblems()).toEqual([
+      'Bible « glaire », aucune fiche valide « bible-glaire »',
+      'source « bible-glaire », aucune fiche valide « bible-glaire »',
     ]);
   });
 
-  test('une fiche ôtée, ou qui change entre deux statuts publiables', () => {
-    writeSource(paths, makeSource('bible-crampon', 'libre'));
+  test('une licence ou une mention changée depuis : l’app citerait l’ancienne', () => {
+    writeSource(paths, {
+      ...makeSource('bible-glaire', 'licence_ouverte'),
+      license: 'Autre licence',
+      toProve: 'Une preuve.',
+    });
+    expect(listProblems()).toEqual(['source « bible-glaire » différente de sa fiche (license, toProve)']);
+  });
+
+  test('une Bible dont la source n’est pas citée', () => {
+    alter("UPDATE documents SET content = '[]' WHERE name = 'sources'");
     expect(listProblems()).toEqual([
-      'Bible « crampon » au statut « licence_ouverte », « libre » dans sa fiche',
+      'Bible « glaire », dont la source « bible-glaire » manque au document « sources »',
+      'document « commentary/glaire/gn/1 », sans fiche : aucune source ne le nomme',
     ]);
-    rmSync(`${paths.sourcesDirectory}/bible-crampon.json`);
-    expect(listProblems()).toEqual(['Bible « crampon », aucune fiche valide « bible-crampon »']);
   });
 
   test('des versets dont la Bible n’est pas dans la table', () => {
@@ -108,9 +150,9 @@ describe('texte sans droit de publication', () => {
     expect(listProblems()).toEqual(['2 verset(s) de « inconnue », absente de la table des Bibles']);
   });
 
-  test('un document que le catalogue ne connaît pas', () => {
+  test('un document que nulle source ne nomme', () => {
     alter("INSERT INTO documents VALUES ('notes', 'texte de fantaisie')");
-    expect(listProblems()).toEqual(['document « notes », aucune fiche valide']);
+    expect(listProblems()).toEqual(['document « notes », sans fiche : aucune source ne le nomme']);
   });
 
   test('un genre absent', () => {

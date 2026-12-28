@@ -1,13 +1,18 @@
 // « Moi » : ce qui se garde, ce qui s'ajoute et s'ôte, et un enregistrement abîmé qui ne fait pas perdre le reste.
 import { describe, expect, test, vi } from 'vitest';
+import { formatBackup, readBackup } from '../../src/backup/backup-file.ts';
+import { readNovenas } from '../../src/devotions/stored-novenas.ts';
 import { createPersonalSession } from '../../src/personal/personal-session.ts';
 import {
   addIntention,
+  ANGELUS_FAVOURITE,
   EMPTY_PERSONAL,
   isFavourite,
+  isIntentionListFull,
   markPrayed,
   MAX_FIRST_NAME,
   MAX_INTENTION,
+  MAX_INTENTIONS,
   parsePersonal,
   PERSONAL_KEY,
   removeIntention,
@@ -15,6 +20,7 @@ import {
   toggleFavourite,
   type Personal,
 } from '../../src/personal/personal.ts';
+import { CONTENT } from '../backup/backup-content.ts';
 import { createMemoryStore } from '../preferences/memory-store.ts';
 
 const KNOWN = 'f-joseph';
@@ -48,6 +54,27 @@ describe('parsePersonal', () => {
     };
     expect(parse(stored)).toEqual({ ...KEPT, portrait: EMPTY_PERSONAL.portrait });
   });
+
+  test('une prière de la bibliothèque se relit, une barre dans sa clé ; jamais une autre adresse', () => {
+    const companions = ['memorare', 'moment/soir', 'chapelet/rosaire'].map(
+      (id) => ({ kind: 'companion', id }) as const,
+    );
+    expect(parse({ ...KEPT, favourites: companions }).favourites).toEqual(companions);
+    const broken = ['moment/', '/soir', 'moment/soir/x', '../soir', '', 3].map((id) => ({
+      ...{ kind: 'companion', id },
+    }));
+    const others = [{ kind: 'prayer', id: 'moment/soir' }];
+    expect(parse({ ...KEPT, favourites: [...broken, ...others] }).favourites).toEqual([]);
+  });
+
+  test.each([
+    { kind: 'companion', id: 'angelus' },
+    { kind: 'prayer', id: 'regina-caeli' },
+  ])('l’ancien favori « $kind $id » devient celui de leur page, une seule fois', (former) => {
+    const read = (favourites: readonly unknown[]) => parse({ ...KEPT, favourites }).favourites;
+    expect(read([former, COMPLINE])).toEqual([ANGELUS_FAVOURITE, COMPLINE]);
+    expect(read([ANGELUS_FAVOURITE, COMPLINE, former])).toEqual([ANGELUS_FAVOURITE, COMPLINE]);
+  });
 });
 
 describe('changements', () => {
@@ -73,6 +100,17 @@ describe('changements', () => {
     expect(addIntention(KEPT, 'i3', 'x'.repeat(MAX_INTENTION + 1)).intentions[0]?.text).toHaveLength(
       MAX_INTENTION,
     );
+  });
+
+  test('200 intentions, pas une de plus : la plus ancienne ne part jamais sans qu’on le demande', () => {
+    const intentions = Array.from({ length: MAX_INTENTIONS }, (_, rank) => ({
+      ...{ id: `i${rank}`, text: 'Pour la paix', isGranted: false },
+    }));
+    const full = { ...KEPT, intentions };
+    expect(isIntentionListFull(full)).toBe(true);
+    expect(addIntention(full, 'une de plus', 'Pour un ami')).toBe(full);
+    const { intentions: next } = addIntention(removeIntention(full, 'i7'), 'une de plus', 'Pour un ami');
+    expect([next.length, next[0]?.id, next.at(-1)?.id]).toEqual([MAX_INTENTIONS, 'une de plus', 'i199']);
   });
 
   test('un jour de prière se note une fois, à sa place ; au-delà de 400, le plus ancien part', () => {
@@ -104,6 +142,24 @@ describe('createPersonalSession', () => {
     session.reload();
     expect(session.get()).toEqual(EMPTY_PERSONAL);
     expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  test('chaque genre de favori se retrouve à l’ouverture suivante, et dans une sauvegarde', () => {
+    const { store } = createMemoryStore();
+    const favourites = [
+      ...[ANGELUS_FAVOURITE, COMPLINE],
+      ...(['memorare', 'moment/soir', 'chapelet/rosaire'] as const).map(
+        (id) => ({ kind: 'companion', id }) as const,
+      ),
+    ];
+    const session = createPersonalSession(store);
+    for (const favourite of favourites) {
+      session.change((personal) => toggleFavourite(personal, favourite));
+    }
+    expect(createPersonalSession(store).get().favourites).toEqual(favourites);
+    const file = formatBackup({ ...CONTENT, personal: session.get() }, '2026-12-28');
+    const read = readBackup(file, readNovenas);
+    expect(read).toMatchObject({ content: { personal: { favourites } }, leftAside: { favourites: 0 } });
   });
 
   test('un geste sans effet n’écrit rien', () => {

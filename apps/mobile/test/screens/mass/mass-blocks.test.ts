@@ -1,7 +1,11 @@
 // La page à plat : ce qui précède le texte, le texte entier, et des repères qui ont tous un bloc.
 import { describe, expect, test } from 'vitest';
 import { findMarkAt, findMarkBlocks } from '../../../src/reading/reading-marks.ts';
-import { buildMassBlocks, type MassBlocksOptions } from '../../../src/screens/mass/mass-blocks.ts';
+import {
+  buildMassBlocks,
+  listShownParts,
+  type MassBlocksOptions,
+} from '../../../src/screens/mass/mass-blocks.ts';
 import { buildMassPage, type MassPage } from '../../../src/screens/mass/mass-page.ts';
 import { DEFAULT_SETTINGS } from '../../../src/preferences/settings.ts';
 import { NO_MASS_WORDS } from '../../../src/companion/mass-words.ts';
@@ -78,6 +82,27 @@ describe('buildMassBlocks', () => {
     const { marks, blocks } = build();
     expect(marks).toEqual(page.marks);
     expect(findMarkBlocks(marks, blocks)).not.toContain(-1);
+  });
+});
+
+describe('listShownParts', () => {
+  const listFor = (massForm: 'low' | 'sung') => {
+    const words = { ...NO_MASS_WORDS, notes: [{ kind: 'n', text: 'Note inventée.' }] } as const;
+    const companion = { anchors: page.blocks, words, settings: { ...DEFAULT_SETTINGS, massForm } };
+    return listShownParts(page, build({ companion })).map(({ id }) => id);
+  };
+
+  test('à la messe basse, toutes les parties, même omises', () => {
+    expect(listFor('low')).toEqual(['introit', 'gloria', 'leonine-prayers']);
+  });
+
+  test('à la messe chantée, sans les prières que la page n’a plus', () => {
+    expect(listFor('sung')).toEqual(['introit', 'gloria']);
+  });
+
+  test('une partie omise sans ligne sur la page reste dans la liste', () => {
+    const silent = { ...page, blocks: page.blocks.filter(({ partId }) => partId !== 'gloria') };
+    expect(listShownParts(silent, build({ page: silent })).map(({ id }) => id)).toContain('gloria');
   });
 });
 

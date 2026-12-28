@@ -2,6 +2,7 @@
 import type { LectioPlan, Passage } from '../../companion/texts.ts';
 import type { Book, BookId } from '../../library/library-types.ts';
 import { nameBook, nameChapter } from '../bible/reference.ts';
+import { PSALMS } from '../bible/shelf.ts';
 
 export const LECTIO_STEPS = ['Lire', 'Méditer', 'Prier', 'Contempler'] as const;
 
@@ -19,15 +20,25 @@ export const MEDITATION_QUESTIONS = [
   { title: 'Qu’est-ce qu’il me demande ?', text: 'Une chose simple, à faire aujourd’hui.' },
 ] as const;
 
+/** Ce qu'est la lectio, avant le premier jour. Un plan peut laisser les psaumes à l'office : la phrase le dit. */
+export function presentPlan({ days }: LectioPlan): string {
+  const hasPsalms = days.some(({ passages }) => passages.some(({ book }) => book === PSALMS));
+  const whole = `En ${days.length} jours, toute la Bible est lue`;
+  return [
+    'Prier avec la Bible : un passage de l’Ancien Testament, un chapitre du Nouveau, puis le silence.',
+    hasPsalms ? `${whole}, psaumes compris.` : `${whole}. Les psaumes sont dans les heures de l’office.`,
+  ].join(' ');
+}
+
 export type BookFinder = (id: BookId) => Book | undefined;
 
-/** « Genèse 1 à 4 », « Tobie 1 et 2 ». */
+/** « Genèse 1 à 4 », « Tobie 1 et 2 », « Psaumes 9 à 16 ». */
 export function namePassage({ book: id, first, last }: Passage, findBook: BookFinder): string {
   const book = findBook(id);
   if (book === undefined) return '';
-  const name = nameChapter(book, first);
-  if (last === first) return name;
-  return `${name}${last === first + 1 ? ' et ' : ' à '}${last}`;
+  if (last === first) return nameChapter(book, first);
+  const name = id === PSALMS ? 'Psaumes' : nameBook(book);
+  return `${name} ${first}${last === first + 1 ? ' et ' : ' à '}${last}`;
 }
 
 export type LectioDay = {

@@ -1,35 +1,32 @@
 import { usePathname } from 'expo-router';
 import { useEffect } from 'react';
-import { Alert, AppState } from 'react-native';
-import type { DiaryTrouble } from '../../companion/diary-store';
-import { eraseDiary, listenToDiaryTrouble, openDiary, useDiaryTrouble } from '../../companion/use-diary';
+import { AppState } from 'react-native';
+import { listenToDiaryTrouble, openDiary, readDiaryProtection } from '../../companion/use-diary';
 import { say } from '../../ui/brief-notice';
-import { DIARY_WORDS } from './diary-trouble-words';
+import { CHANGE_WORDS, PROTECTION_WORDS } from './diary-trouble-words';
+import { removeBackupCopies } from './remove-backup-copies';
 
 const NOTICE_MS = 6000;
 
-/** Écrans vides si le coffre ne s'ouvre pas : ils le disent. L'accueil, lui, se tait. */
-const PAGES = ['/confession', '/examen', '/examen/liste', '/cahier'];
+/** Écrans où l'on écrit son examen ou son cahier. */
+const PAGES = ['/examen', '/cahier'];
+/** Une fois par lancement : le redire à chaque page lasserait. */
+let isProtectionTold = false;
 
-const startAgain = () => void eraseDiary();
-
-function tell(trouble: DiaryTrouble) {
-  if (trouble !== 'unreadable') return say(DIARY_WORDS[trouble], NOTICE_MS);
-  Alert.alert(DIARY_WORDS.unreadableTitle, DIARY_WORDS.unreadable, [
-    { text: DIARY_WORDS.later, style: 'cancel' },
-    { text: DIARY_WORDS.startAgain, style: 'destructive', onPress: startAgain },
-  ]);
-}
-
-/** Ouvre le coffre de l'examen et du cahier, réessaie au retour de l'app, et dit ce qui a échoué. Ne dessine rien. */
+/**
+ * Ouvre le coffre de l'examen et du cahier, réessaie au retour de l'app, et dit en bas de l'écran un changement qui n'est
+ * pas gardé, où que l'on soit. Au retour, ôte aussi la copie en clair d'une sauvegarde envoyée. Ne dessine rien. Ce qui
+ * dure se lit sur les écrans concernés (`DiaryNotice`) ; l'accueil, lui, se tait.
+ */
 export function DiaryKeeper() {
-  const trouble = useDiaryTrouble();
-  const isHere = PAGES.includes(usePathname());
+  const isWriting = PAGES.includes(usePathname());
   useEffect(() => {
-    const forget = listenToDiaryTrouble(tell);
+    const forget = listenToDiaryTrouble((trouble) => say(CHANGE_WORDS[trouble], NOTICE_MS));
     void openDiary();
     const subscription = AppState.addEventListener('change', (state) => {
-      if (state === 'active') void openDiary();
+      if (state !== 'active') return;
+      removeBackupCopies();
+      void openDiary();
     });
     return () => {
       forget();
@@ -37,7 +34,10 @@ export function DiaryKeeper() {
     };
   }, []);
   useEffect(() => {
-    if (isHere && trouble !== null) tell(trouble);
-  }, [isHere, trouble]);
+    const words = PROTECTION_WORDS[readDiaryProtection()];
+    if (words === null || !isWriting || isProtectionTold) return;
+    isProtectionTold = true;
+    say(words, NOTICE_MS);
+  }, [isWriting]);
   return null;
 }

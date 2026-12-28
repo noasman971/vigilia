@@ -80,6 +80,8 @@ export type LectioPlan = {
   readonly scenes: Readonly<Record<string, { readonly gravure: string; readonly title: string }>>;
 };
 
+export type LectioScenes = LectioPlan['scenes'];
+
 /** Un pas d'un chapelet : ce qu'on dit, et le grain allumé. */
 export type RosaryBeadStep = {
   readonly title: string;
@@ -171,7 +173,14 @@ function readParts<T>(library: Library | null, name: string): Partial<T> | null 
 export const readDevotions = (library: Library | null) => readParts<Devotions>(library, 'devotions');
 export const readExamination = (library: Library | null) =>
   read<Examination>(library, 'examination', 'parts');
-export const readLectioPlan = (library: Library | null) => read<LectioPlan>(library, 'lectio', 'days');
+/**
+ * Plan de lectio divina et gravures des chapitres, tels qu'ils sont dans la bibliothèque, sans contrôle. Un écran prend le
+ * plan par `getLectioPlan` (`lectio-plan.ts`), qui les contrôle.
+ */
+export function readLectioDocument(library: Library): { readonly days?: unknown; readonly scenes?: unknown } {
+  const document = library.readDocument('lectio');
+  return isRecord(document) ? document : {};
+}
 export const readRosaries = (library: Library | null) => readParts<Rosaries>(library, 'rosaries');
 export const readDayWords = (library: Library | null) => read<DayWords>(library, 'days', 'names');
 

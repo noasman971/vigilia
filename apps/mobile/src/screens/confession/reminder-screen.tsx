@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AppState, Linking, StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Linking, StyleSheet, View } from 'react-native';
 import { SpokenStatus } from '../../accessibility/spoken-status';
 import {
   hasOwnWeekday,
@@ -18,13 +18,16 @@ import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
+import { say } from '../../ui/brief-notice';
 import { PAGE_MARGIN, PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { Chips, PillButton } from '../../ui/pills';
 import { Segments } from '../../ui/segments';
 import { useChurchDirectory, useChurchPlace, useMinute } from '../churches/use-churches';
-import { nameNearestChurch, REMINDER_TITLE } from './reminder-words';
+import { writeReminder } from './reminder-words';
 import { TimeField } from './time-field';
+import { useIsAllowed } from './use-is-allowed';
 
+const NOTICE_MS = 6000;
 const STATES = [
   { value: 'on', label: 'Activé' },
   { value: 'off', label: 'Arrêté' },
@@ -39,25 +42,15 @@ const WEEKDAYS = [
   { value: 0, label: 'Dimanche' },
 ] as const;
 
-const change = (edit: (reminder: ConfessionReminder) => ConfessionReminder) =>
-  changeDiary((diary) => ({ ...diary, reminder: edit(diary.reminder) }));
+const WORDINGS = [
+  { value: 'discreet', label: 'Discret' },
+  { value: 'named', label: 'Précis' },
+] as const;
+const NOT_KEPT = 'Votre téléphone n’a pas pu garder ce choix. Refaites-le plus tard.';
 
-/** Vrai tant que le téléphone laisse l'app rappeler ; relu au retour des réglages du téléphone. */
-function useIsAllowed(isOn: boolean) {
-  const [isAllowed, setAllowed] = useState(true);
-  useEffect(() => {
-    if (!isOn) return;
-    const read = () => {
-      notificationPort
-        .isAllowed()
-        .then(setAllowed)
-        .catch((error: unknown) => console.warn('Autorisation illisible.', error));
-    };
-    read();
-    const subscription = AppState.addEventListener('change', (state) => state === 'active' && read());
-    return () => subscription.remove();
-  }, [isOn]);
-  return { isAllowed, setAllowed };
+/** Un refus se dit : le rappel reviendrait à l'ancien choix au lancement suivant. */
+function change(edit: (reminder: ConfessionReminder) => ConfessionReminder): void {
+  if (!changeDiary((diary) => ({ ...diary, reminder: edit(diary.reminder) }))) say(NOT_KEPT, NOTICE_MS);
 }
 
 /** « Rappel de confession » : un rythme, un jour, une heure, et ce que le prochain dira. */
@@ -93,13 +86,12 @@ export function ReminderScreen() {
         <>
           <Refusal isRefused={!isAllowed} />
           <Choices reminder={reminder} today={today} />
+          <Wording reminder={reminder} />
           <NextReminder reminder={reminder} />
         </>
       ) : (
         <View style={styles.words}>
-          <PageText>
-            Un rappel discret, au rythme que vous choisissez, avec l’église qui confesse le plus près de vous.
-          </PageText>
+          <PageText>Un rappel discret, au rythme que vous choisissez.</PageText>
         </View>
       )}
     </ScrollPage>
@@ -154,6 +146,33 @@ function Choices({ reminder, today }: ChoicesProps) {
   );
 }
 
+/** Ce que les autres peuvent lire. Un rappel précis nomme une église : il lui faut un lieu, que la personne choisit. */
+function Wording({ reminder: { wording } }: { readonly reminder: ConfessionReminder }) {
+  const router = useRouter();
+  const hasChurches = useChurchDirectory() !== null;
+  const hasPlace = useChurchPlace() !== null;
+  return (
+    <>
+      <SectionTitle>Sur l’écran verrouillé</SectionTitle>
+      <View style={styles.states}>
+        <Segments
+          label="Sur l’écran verrouillé"
+          value={wording}
+          choices={WORDINGS}
+          onChange={(next) => change((current) => ({ ...current, wording: next }))}
+        />
+      </View>
+      {wording === 'named' && hasChurches && !hasPlace && (
+        <PillButton
+          label="Choisir un lieu pour nommer l’église"
+          onPress={() => router.navigate('/eglises')}
+          style={styles.button}
+        />
+      )}
+    </>
+  );
+}
+
 /** Le rappel tel que le téléphone le montrera. */
 function NextReminder({ reminder }: { readonly reminder: ConfessionReminder }) {
   const { colors } = useAppTheme();
@@ -162,7 +181,8 @@ function NextReminder({ reminder }: { readonly reminder: ConfessionReminder }) {
   const place = useChurchPlace();
   const [date] = listReminderDays(reminder, readWallMoment(useMinute()), 1);
   if (date === undefined) return null;
-  const church = nameNearestChurch({ directory, place, onlyTraditional }, toInstant(date, reminder.time));
+  const moment = toInstant(date, reminder.time);
+  const { title, body } = writeReminder(reminder, { directory, place, onlyTraditional }, moment);
   return (
     <>
       <SectionTitle>Le prochain rappel</SectionTitle>
@@ -170,10 +190,10 @@ function NextReminder({ reminder }: { readonly reminder: ConfessionReminder }) {
         <AppText type="small" family={FONT.text} tone="inkSoft">
           {`Vigilia, ${writeReminderDay(date)}, ${writeWallTime(reminder.time)}`}
         </AppText>
-        <AppText type="label">{REMINDER_TITLE}</AppText>
-        {church !== '' && (
+        <AppText type="label">{title}</AppText>
+        {body !== '' && (
           <AppText type="ui" family={FONT.text}>
-            {church}
+            {body}
           </AppText>
         )}
       </View>

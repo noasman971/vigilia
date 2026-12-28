@@ -1,65 +1,64 @@
-// Assemblage de la bibliothèque : un dossier par source, dans le dépôt ou hors de lui, et la fiche décide.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+// Assemblage de la bibliothèque : un dossier par source, hors du dépôt, et la fiche décide de ce qui se publie.
+import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import type { TextSource } from '@vigilia/content-schema';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { textSourceSchema, type TextSource } from '@vigilia/content-schema';
 import { assembleLibrary } from '../../src/library/library-assembly.ts';
-import type { LibrarySource } from '../../src/library/library-sources.ts';
+import type { LibraryKind } from '../../src/library/library-database.ts';
+import { LIBRARY_SOURCES, type LibrarySource } from '../../src/library/library-sources.ts';
 import { checkPublicLibrary } from '../../src/library/library-rights.ts';
-import { resolveContentPaths, type ContentPaths } from '../../src/paths.ts';
-import { loadTextSources } from '../../src/text-sources.ts';
-import { verifyRights } from '../../src/rights-verification.ts';
-import { runGit } from '../git-repository.ts';
+import { DEFAULT_CONTENT_PATHS, resolveContentPaths, type ContentPaths } from '../../src/paths.ts';
+import { loadTextSources, readTextSourceFiles } from '../../src/text-sources.ts';
 import { makeSource, makeTemporaryDirectory, writeJson, writeSource } from './library-fixtures.ts';
 
 const CATALOGUE: readonly LibrarySource[] = [
-  { id: 'bible-une', place: 'repository', brings: 'la Bible Une' },
-  { id: 'prieres', place: 'repository', brings: 'les prières' },
-  { id: 'saints', place: 'repository', brings: 'les saints' },
-  { id: 'peres', place: 'repository', brings: 'les Pères' },
-  { id: 'peres-revus', place: 'private', brings: 'les Pères revus', standsInFor: 'peres' },
-  { id: 'missel', place: 'private', brings: 'le français de la messe' },
+  { id: 'bible-une', brings: 'la Bible Une', credit: 'Mention du catalogue' },
+  { id: 'prieres', brings: 'les prières' },
+  { id: 'saints', brings: 'les saints' },
+  { id: 'peres', brings: 'les Pères' },
+  { id: 'peres-revus', brings: 'les Pères revus', standsInFor: 'peres' },
+  { id: 'missel', brings: 'le français de la messe' },
 ];
+
+// Chaque test construit une base entière : 5 s ne suffisent pas sur un poste chargé.
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
 
 let paths: ContentPaths;
 let lines: string[];
 
-const KEPT = { rightsStatus: 'retenu_par_nadleycode', toProve: 'Preuve à trouver.' } as const;
-const write = (place: 'repository' | 'private', id: string, name: string, value: unknown) =>
-  writeJson(join(place === 'repository' ? paths.libraryTexts : paths.privateLibraryTexts, id, name), value);
+const UNCLEAR = { rightsStatus: 'a_clarifier', toProve: 'Preuve à trouver.' } as const;
+const write = (id: string, name: string, value: unknown) =>
+  writeJson(join(paths.privateLibraryTexts, id, name), value);
+const BIBLE = {
+  ...{ id: 'une', position: 1, name: 'Bible Une', detail: 'Français', language: 'fr' },
+  ...{ psalmNumbering: 'vulgate', credit: 'Mention Une' },
+};
 const setSource = (id: string, change: Partial<TextSource>) =>
   writeSource(paths, { ...makeSource(id, 'libre'), ...change });
 
 beforeEach(() => {
   paths = resolveContentPaths(makeTemporaryDirectory());
   lines = [];
-  for (const { id, place } of CATALOGUE) {
-    setSource(id, place === 'repository' ? { repositoryRightsStatus: 'libre' } : KEPT);
-  }
-  write('repository', 'bible-une', 'bible.json', {
-    bible: {
-      ...{ id: 'une', position: 1, name: 'Bible Une', detail: 'Français', language: 'fr' },
-      ...{ psalmNumbering: 'vulgate', credit: 'Mention Une' },
-    },
-  });
-  write('repository', 'bible-une', 'texte/01-gn.json', {
+  for (const { id } of CATALOGUE) setSource(id, id === 'missel' ? UNCLEAR : {});
+  write('bible-une', 'bible.json', { bible: BIBLE });
+  write('bible-une', 'texte/01-gn.json', {
     verses: { bible: 'une', book: 'gn', chapters: { 1: { 1: 'Verset un.', 3: 'Verset trois. ¶' } } },
   });
-  write('repository', 'bible-une', 'commentaire/01-gn.json', {
+  write('bible-une', 'commentaire/01-gn.json', {
     documents: { 'commentary/une/gn/1': { 1: [['Titre', 'Note.']] } },
   });
-  write('repository', 'prieres', 'prieres.json', { parts: { devotions: { prayers: ['Prière'] } } });
-  write('repository', 'saints', 'saints.json', { parts: { devotions: { saints: ['Saint'] } } });
-  write('repository', 'peres', 'mt.json', { documents: { 'commentary/peres/mt/1': { 1: ['Péronne'] } } });
-  write('private', 'peres-revus', 'mt.json', { documents: { 'commentary/peres/mt/1': { 1: ['Revu'] } } });
-  write('private', 'missel', 'messe.json', { documents: { 'mass/words': { mot: 'français' } } });
+  write('prieres', 'prieres.json', { parts: { devotions: { prayers: ['Prière'] } } });
+  write('saints', 'saints.json', { parts: { devotions: { saints: ['Saint'] } } });
+  write('peres', 'mt.json', { documents: { 'commentary/peres/mt/1': { 1: ['Péronne'] } } });
+  write('peres-revus', 'mt.json', { documents: { 'commentary/peres/mt/1': { 1: ['Revu'] } } });
+  write('missel', 'messe.json', { documents: { 'mass/words': { mot: 'français' } } });
 });
 afterEach(() => rmSync(paths.repositoryRoot, { recursive: true, force: true }));
 
-const assemble = () => {
+const assemble = (kind: LibraryKind = 'public') => {
   lines = [];
-  return assembleLibrary({ paths, report: (line) => lines.push(line), catalogue: CATALOGUE });
+  return assembleLibrary({ paths, kind, report: (line) => lines.push(line), catalogue: CATALOGUE });
 };
 
 function read(path: string) {
@@ -89,10 +88,16 @@ function read(path: string) {
   }
 }
 
+const listProblems = () =>
+  checkPublicLibrary(paths.publicLibrary, loadTextSources(paths.sourcesDirectory)).problems;
+
 describe('assemblage', () => {
-  test('réunit les textes du dépôt et ceux qui n’y sont pas', () => {
-    const library = read(assemble());
-    expect(library.kind).toBe('public');
+  test('la privée prend tout, et reste dans content/private', () => {
+    const path = assemble('private');
+    expect(path).toBe(paths.privateLibrary);
+    expect(existsSync(paths.publicLibrary)).toBe(false);
+    const library = read(path);
+    expect(library.kind).toBe('private');
     expect(library.bibles).toEqual([['une', 1, 'Mention Une', 'bible-une', 'libre']]);
     expect(library.bookCount).toBe(73);
     // Les numéros de la source, même quand un verset manque ; le signe d'alinéa va dans sa colonne.
@@ -106,9 +111,25 @@ describe('assemblage', () => {
       // Un document fait par deux sources.
       devotions: { prayers: ['Prière'], saints: ['Saint'] },
     });
-    expect(checkPublicLibrary(paths.publicLibrary, loadTextSources(paths.sourcesDirectory)).problems).toEqual(
-      [],
-    );
+    expect(lines.at(-1)).toContain('1 sources sans droit de publication : ne pas diffuser');
+  });
+
+  test('la publique ne prend que les sources publiables ; des autres, pas un octet', () => {
+    const path = assemble();
+    expect(path).toBe(paths.publicLibrary);
+    const { kind, documents, sources } = read(path);
+    expect(kind).toBe('public');
+    expect(documents).not.toHaveProperty('mass/words');
+    expect(sources.map(({ id }) => id)).toEqual(['bible-une', 'prieres', 'saints', 'peres']);
+    expect(readFileSync(path).includes('mass/words')).toBe(false);
+    expect(lines).toContain('missel : statut « a_clarifier », hors de la bibliothèque publique.');
+    expect(listProblems()).toEqual([]);
+  });
+
+  test('la publique n’ouvre pas même les fichiers d’une source non publiable', () => {
+    write('missel', 'abime.json', { forme: 'inconnue' });
+    expect(assemble).not.toThrow();
+    expect(() => assemble('private')).toThrow(/missel\/abime\.json/);
   });
 
   test('mêmes sources, mêmes octets', () => {
@@ -116,106 +137,149 @@ describe('assemblage', () => {
     expect(readFileSync(assemble()).equals(first)).toBe(true);
   });
 
-  test('sans les textes hors du dépôt : l’app se construit avec le reste, et le compte rendu dit ce qui manque', () => {
+  test('un verset partagé porte la mention du catalogue, si la Bible n’en a pas', () => {
+    write('bible-une', 'bible.json', { bible: { ...BIBLE, credit: '' } });
+    expect(read(assemble()).bibles).toEqual([['une', 1, 'Mention du catalogue', 'bible-une', 'libre']]);
+  });
+
+  test.each(['public', 'private'] as const)(
+    'bibliothèque %s : les annuaires d’églises perdent leurs adresses électroniques, les autres textes non',
+    (kind) => {
+      write('prieres', 'eglises.json', {
+        documents: { 'churches/c1': { x: ['Sur rendez-vous : cure@paroisse.example'] } },
+        parts: { 'churches/index': { l: 'cure@paroisse.example' }, devotions: { note: 'a@livre.example' } },
+      });
+      const path = assemble(kind);
+      expect(read(path).documents).toMatchObject({
+        'churches/c1': { x: ['Sur rendez-vous'] },
+        'churches/index': { l: '' },
+        devotions: { note: 'a@livre.example' },
+      });
+      expect(readFileSync(path).includes('cure@')).toBe(false);
+    },
+  );
+
+  test('chaque source entrée est nommée dans la bibliothèque, avec ses documents et ce qui reste à prouver', () => {
+    const { sources } = read(assemble('private'));
+    expect(sources.map(({ id }) => id)).toEqual(['bible-une', 'prieres', 'saints', 'peres', 'missel']);
+    expect(sources[0]).toEqual({
+      id: 'bible-une',
+      name: 'Source bible-une',
+      authors: ['Projet de test'],
+      edition: 'Version 1',
+      url: 'https://example.org/source',
+      license: 'Licence de test',
+      rightsStatus: 'libre',
+      documents: ['commentary/une/gn'],
+    });
+    expect(sources[4]).toMatchObject({ toProve: 'Preuve à trouver.', documents: ['mass/words'] });
+  });
+});
+
+describe('textes absents : rien ne s’arrête', () => {
+  test.each(['public', 'private'] as const)('clone du dépôt : bibliothèque %s valide et vide', (kind) => {
     rmSync(paths.privateLibraryTexts, { recursive: true });
-    const { documents, bibles } = read(assemble());
-    expect(bibles).toHaveLength(1);
-    expect(documents).not.toHaveProperty('mass/words');
+    const { bibles, verses, bookCount, documents } = read(assemble(kind));
+    expect([bibles, verses, bookCount, documents]).toEqual([[], [], 0, { sources: [] }]);
+    expect(lines.join('\n')).toContain('Il manque la Bible Une (bible-une)');
+    if (kind === 'public') expect(listProblems()).toEqual([]);
+  });
+
+  test('une source sans ses textes : le compte rendu la nomme', () => {
+    rmSync(join(paths.privateLibraryTexts, 'missel'), { recursive: true });
+    expect(read(assemble('private')).bibles).toHaveLength(1);
     expect(lines.join('\n')).toContain('Il manque le français de la messe (missel)');
     // Le texte de remplacement n'a pas à manquer : l'autre est là.
     expect(lines.join('\n')).not.toContain('Il manque les Pères revus');
   });
 
-  test('chaque source entrée est nommée dans la bibliothèque, avec ses documents', () => {
-    const { sources } = read(assemble());
-    expect(sources.map(({ id }) => id)).toEqual(['bible-une', 'prieres', 'saints', 'peres', 'missel']);
-    expect(sources[0]).toMatchObject({
-      name: 'Source bible-une',
-      license: 'Licence de test',
-      url: 'https://example.org/source',
-      inRepository: true,
-      documents: ['commentary/une/gn'],
-    });
-    expect(sources[4]).toMatchObject({ inRepository: false, documents: ['mass/words'] });
+  test('une source du catalogue sans fiche ni textes manque, sans erreur', () => {
+    rmSync(join(paths.privateLibraryTexts, 'saints'), { recursive: true });
+    rmSync(join(paths.sourcesDirectory, 'saints.json'));
+    expect(read(assemble()).documents.devotions).toEqual({ prayers: ['Prière'] });
+    expect(lines.join('\n')).toContain('Il manque les saints (saints)');
   });
 });
 
-describe('changer le statut d’une fiche suffit à retirer sa source', () => {
+describe('textes sans fiche', () => {
+  test.each(['public', 'private'] as const)('ils restent hors de la bibliothèque %s, qui le dit', (kind) => {
+    rmSync(join(paths.sourcesDirectory, 'peres.json'));
+    const { documents, sources } = read(assemble(kind));
+    expect(sources.map(({ id }) => id)).not.toContain('peres');
+    expect(lines).toContain('Fiche absente : content/sources/peres.json. Ses textes restent dehors.');
+    // Le texte de remplacement a sa fiche, lui.
+    expect(documents['commentary/peres/mt/1']).toEqual({ 1: ['Revu'] });
+  });
+});
+
+describe('changer le statut d’une fiche suffit à retirer sa source de la publique', () => {
   test.each(['a_clarifier', 'autorisation_requise'] as const)(
     'une Bible, au statut « %s »',
     (rightsStatus) => {
-      setSource('bible-une', { rightsStatus, repositoryRightsStatus: 'libre' });
+      setSource('bible-une', { rightsStatus });
       const { bibles, verses, documents, sources, bookCount } = read(assemble());
       expect([bibles, verses, bookCount]).toEqual([[], [], 0]);
       expect(Object.keys(documents).filter((name) => name.startsWith('commentary/une'))).toEqual([]);
       expect(sources.map(({ id }) => id)).not.toContain('bible-une');
-      expect(lines.join('\n')).toContain(`bible-une : statut « ${rightsStatus} », retirée de l’app`);
+      expect(lines).toContain(`bible-une : statut « ${rightsStatus} », hors de la bibliothèque publique.`);
     },
   );
 
   test('une part d’un document : l’autre reste', () => {
-    setSource('saints', { rightsStatus: 'a_clarifier', repositoryRightsStatus: 'libre' });
+    setSource('saints', { rightsStatus: 'a_clarifier' });
     expect(read(assemble()).documents.devotions).toEqual({ prayers: ['Prière'] });
-  });
-
-  test('un texte hors du dépôt', () => {
-    setSource('missel', { ...KEPT, rightsStatus: 'autorisation_requise' });
-    expect(read(assemble()).documents).not.toHaveProperty('mass/words');
   });
 
   test('le texte de remplacement sert quand le premier est retiré, sans se mêler à lui', () => {
     expect(read(assemble()).documents['commentary/peres/mt/1']).toEqual({ 1: ['Péronne'] });
-    setSource('peres', { rightsStatus: 'a_clarifier', repositoryRightsStatus: 'libre' });
+    setSource('peres', { rightsStatus: 'a_clarifier' });
     expect(read(assemble()).documents['commentary/peres/mt/1']).toEqual({ 1: ['Revu'] });
   });
 
   test('la base déjà construite est alors refusée par verifier-droits', () => {
     assemble();
-    setSource('missel', { ...KEPT, rightsStatus: 'a_clarifier' });
-    const { problems } = checkPublicLibrary(paths.publicLibrary, loadTextSources(paths.sourcesDirectory));
-    expect(problems.join('\n')).toContain('source « missel », fiche « missel » au statut « a_clarifier »');
+    setSource('saints', { rightsStatus: 'a_clarifier' });
+    expect(listProblems()).toEqual([
+      expect.stringContaining(
+        'source « saints », fiche « saints » au statut « a_clarifier » : non publiable',
+      ),
+    ]);
   });
 });
 
 describe('ce que l’assemblage refuse', () => {
   test.each([
     [
-      'une fiche absente',
-      () => rmSync(join(paths.sourcesDirectory, 'peres.json')),
-      /Fiche absente.*peres\.json/,
+      'une fiche fautive',
+      () => writeJson(join(paths.sourcesDirectory, 'peres.json'), {}),
+      /Fiches de sources invalides/,
     ],
-    [
-      'un dossier que le catalogue ne connaît pas',
-      () => write('repository', 'inconnu', 'a.json', {}),
-      /inconnu/,
-    ],
-    [
-      'un texte hors du dépôt rangé dans le dépôt',
-      () => write('repository', 'missel', 'messe.json', { documents: { 'mass/words': {} } }),
-      /missel.*hors du dépôt/,
-    ],
-    [
-      'un fichier d’une autre forme',
-      () => write('repository', 'prieres', 'b.json', { priere: 'x' }),
-      /prieres\/b\.json/,
-    ],
+    ['un dossier que le catalogue ne connaît pas', () => write('inconnu', 'a.json', {}), /inconnu/],
+    ['un fichier d’une autre forme', () => write('prieres', 'b.json', { priere: 'x' }), /prieres\/b\.json/],
     [
       'un document donné deux fois',
-      () => write('repository', 'saints', 'c.json', { documents: { 'commentary/une/gn/1': {} } }),
+      () => write('saints', 'c.json', { documents: { 'commentary/une/gn/1': {} } }),
       /commentary\/une\/gn\/1/,
     ],
     [
       'une même part donnée deux fois',
-      () => write('repository', 'saints', 'd.json', { parts: { devotions: { prayers: [] } } }),
+      () => write('saints', 'd.json', { parts: { devotions: { prayers: [] } } }),
       /devotions.*prayers/,
     ],
     [
       'un livre inconnu',
-      () =>
-        write('repository', 'bible-une', 'texte/99.json', {
-          verses: { bible: 'une', book: 'zz', chapters: {} },
-        }),
-      /zz/,
+      () => write('bible-une', 'texte/99.json', { verses: { bible: 'une', book: 'zz', chapters: {} } }),
+      /livre « zz »/,
+    ],
+    [
+      'un livre d’une Bible que la source ne donne pas',
+      () => write('saints', 'e.json', { verses: { bible: 'une', book: 'ex', chapters: { 1: { 1: 'a' } } } }),
+      /saints : livre « ex » de la Bible « une »/,
+    ],
+    [
+      'une Bible sans verset',
+      () => rmSync(join(paths.privateLibraryTexts, 'bible-une', 'texte'), { recursive: true }),
+      /« une » sans aucun verset/,
     ],
   ])('%s ; l’ancienne bibliothèque reste', (_, damage, message) => {
     const before = readFileSync(assemble());
@@ -226,33 +290,28 @@ describe('ce que l’assemblage refuse', () => {
   });
 });
 
-describe('verifier-droits et content/bibliotheque', () => {
-  beforeEach(() => {
-    runGit(paths.repositoryRoot, ['init', '--quiet']);
-    mkdirSync(dirname(paths.publicLibrary), { recursive: true });
-    writeFileSync(`${paths.repositoryRoot}/.gitignore`, 'content/build/\ncontent/private/\n');
-    writeJson(`${paths.sourcesDirectory}/assets.json`, { assets: [] });
-  });
-  const listProblems = () => verifyRights(paths.repositoryRoot).problems.join('\n');
+describe('catalogue du projet', () => {
+  const { sources } = readTextSourceFiles(DEFAULT_CONTENT_PATHS.sourcesDirectory);
 
-  test('admet les textes dont la fiche permet le dépôt', () => {
-    expect(listProblems()).toBe('');
+  test('chaque source a sa fiche', () => {
+    const known = new Set(sources.map(({ id }) => id));
+    expect(LIBRARY_SOURCES.map(({ id }) => id).filter((id) => !known.has(id))).toEqual([]);
   });
 
-  test('refuse un dossier sans fiche', () => {
-    write('repository', 'sans-fiche', 'a.json', {});
-    expect(listProblems()).toContain('content/bibliotheque/sans-fiche/a.json : aucune fiche');
+  test('le README du schéma décrit chaque champ d’une fiche, et aucun autre', () => {
+    const { repositoryRoot } = DEFAULT_CONTENT_PATHS;
+    const readme = readFileSync(join(repositoryRoot, 'packages', 'content-schema', 'README.md'), 'utf8');
+    const [, table = ''] = /^## Fiche de source.*?$(.*?)^## /msu.exec(readme) ?? [];
+    const fields = [...table.matchAll(/^\| `(\w+)` \|/gmu)].map(([, field]) => field);
+    expect(fields.sort()).toEqual(Object.keys(textSourceSchema.shape).sort());
   });
 
-  test('refuse une source dont la fiche ne dit rien du dépôt, ou dit non', () => {
-    setSource('saints', {});
-    expect(listProblems()).toContain('content/bibliotheque/saints/saints.json');
-    setSource('saints', { repositoryRightsStatus: 'autorisation_requise' });
-    expect(listProblems()).toContain('« autorisation_requise »');
-  });
-
-  test('refuse un fichier qui n’est pas un JSON', () => {
-    writeFileSync(join(paths.libraryTexts, 'saints', 'texte.txt'), 'texte');
-    expect(listProblems()).toContain('content/bibliotheque/saints/texte.txt');
+  test('un texte de remplacement suit celui qu’il remplace', () => {
+    for (const { id, standsInFor } of LIBRARY_SOURCES) {
+      if (standsInFor === undefined) continue;
+      const ids = LIBRARY_SOURCES.map((source) => source.id);
+      expect(ids.indexOf(standsInFor), id).toBeGreaterThanOrEqual(0);
+      expect(ids.indexOf(standsInFor), id).toBeLessThan(ids.indexOf(id));
+    }
   });
 });

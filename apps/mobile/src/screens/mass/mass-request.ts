@@ -18,6 +18,24 @@ export function readMassRequest(params: { readonly date?: Param; readonly messe?
   return { date: readDateParam(params.date), massNumber: isNumber ? Number(messe) : null };
 }
 
+/** Jour du téléphone, et jour choisi à l'accueil ; le même s'il n'y a pas de choix. */
+export type MassDays = { readonly today: string; readonly chosen: string };
+
+/**
+ * Jours que la messe suit. Minuit fait périmer le choix de l'accueil : sous les yeux de qui lit, rien ne bouge avant qu'il
+ * ne quitte l'écran.
+ * @param isWatched Vrai : l'écran de la messe est devant.
+ * @returns `shown` lui-même si rien ne change.
+ */
+export function followDays(shown: MassDays, now: MassDays, isWatched: boolean): MassDays {
+  if (isWatched && shown.today !== now.today) return shown;
+  return shown.today === now.today && shown.chosen === now.chosen ? shown : now;
+}
+
+/** Un jour choisi à l'accueil est aussi celui de la messe, sauf si l'adresse en demande un autre. */
+export const askForDay = (request: MassRequest, { today, chosen }: MassDays): MassRequest =>
+  request.date === null && chosen !== today ? { ...request, date: chosen } : request;
+
 /** Ce que l'écran montre, et la date demandée qui l'y a mené. */
 export type FollowedMass = {
   readonly requestedDate: string | null;

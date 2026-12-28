@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router';
-import { useChurchDirectory } from '../churches/use-churches';
 import { Fragment, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { finishConfession, toggleFault } from '../../companion/diary';
+import { finishConfession, removeFault } from '../../companion/diary';
+import { isDiaryClosed } from '../../companion/diary-store';
 import { PrayerWords } from '../../companion/prayer-words';
 import { findPrayer } from '../../companion/texts';
-import { changeDiary, useDiary } from '../../companion/use-diary';
+import { changeDiary, useDiary, useDiaryTrouble } from '../../companion/use-diary';
 import { useDevotions, useExamination } from '../../companion/use-texts';
 import { useToday } from '../../liturgy/use-today';
 import { SPACE } from '../../theme/tokens';
@@ -17,9 +17,12 @@ import { EmptyCard, NoticeCard } from '../../ui/notice-card';
 import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { PillButton, RoundButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
+import { useChurchDirectory } from '../churches/use-churches';
+import { DiaryNotice } from './diary-notice';
 import { FaultCount } from './fault-count';
-import { listFaults, type CheckedFault } from './fault-words';
+import { listFaults, shortenWords, type CheckedFault } from './fault-words';
 import { PageFooter } from './page-footer';
+import { removeBackupCopies } from './remove-backup-copies';
 
 /** « Ma liste » : ce que le lecteur a coché, les fautes graves d'abord. */
 export function FaultsScreen() {
@@ -28,10 +31,15 @@ export function FaultsScreen() {
   const [isAsking, setAsking] = useState(false);
   const faults = listFaults(useExamination(), useDiary().faults);
   const contrition = findPrayer(useDevotions(), 'contr');
+  // La liste gardée ne se voit pas : ni « vide », ni à effacer sans l'avoir relue.
+  const isClosed = isDiaryClosed(useDiaryTrouble());
   if (faults.length === 0) {
     return (
       <ScrollPage bottom="alone" header={<PageHeader title="Ma liste" />}>
-        <EmptyCard>Votre liste est vide. Ce que vous cochez pendant l’examen s’inscrit ici.</EmptyCard>
+        <DiaryNotice />
+        {!isClosed && (
+          <EmptyCard>Votre liste est vide. Ce que vous cochez pendant l’examen s’inscrit ici.</EmptyCard>
+        )}
         <ButtonLine>
           <PillButton
             isMain
@@ -45,12 +53,19 @@ export function FaultsScreen() {
   }
   const footer = (
     <PageFooter>
-      <PillButton isMain label="Je me suis confessé" onPress={() => setAsking(true)} style={WIDE_BUTTON} />
+      <PillButton
+        isMain
+        label="Je me suis confessé"
+        isDisabled={isClosed}
+        onPress={() => setAsking(true)}
+        style={WIDE_BUTTON}
+      />
     </PageFooter>
   );
   return (
     <>
       <ScrollPage bottom="alone" header={<PageHeader title="Ma liste" />} footer={footer}>
+        <DiaryNotice />
         <FaultGroup
           title="À dire en premier"
           text="Matière grave. Dites le nombre de fois, même approximatif."
@@ -94,20 +109,20 @@ function FaultGroup({ title, text, faults }: FaultGroupProps) {
         <PageText isSoft>{text}</PageText>
       </View>
       <RowGroup>
-        {faults.map(({ id, text: fault, count }) => (
-          <View key={id}>
+        {faults.map((fault) => (
+          <View key={fault.id}>
             <View style={styles.fault}>
               <AppText type="ui" family={FONT.text} style={styles.grow}>
-                {fault}
+                {fault.text}
               </AppText>
               <RoundButton
                 icon="close"
-                label="Retirer"
-                onPress={() => changeDiary((diary) => toggleFault(diary, id))}
+                label={`Retirer : ${shortenWords(fault.text)}`}
+                onPress={() => changeDiary((diary) => removeFault(diary, fault))}
               />
             </View>
             <View style={styles.count}>
-              <FaultCount id={id} count={count} />
+              <FaultCount fault={fault} />
             </View>
           </View>
         ))}
@@ -122,7 +137,8 @@ function EraseSheet({ visible, onClose }: { readonly visible: boolean; readonly 
   const hasThanks = findPrayer(useDevotions(), 'apresconf') !== null;
   const today = useToday();
   const erase = () => {
-    changeDiary((diary) => finishConfession(diary, today));
+    if (!changeDiary((diary) => finishConfession(diary, today))) return;
+    removeBackupCopies();
     onClose();
     router.dismissTo('/confession');
     if (hasThanks) router.push({ pathname: '/oraison/[id]', params: { id: 'apresconf' } });

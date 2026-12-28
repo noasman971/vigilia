@@ -2,7 +2,6 @@ import { useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { ChosenPageProvider } from '../../accessibility/chosen-page';
 import { useContentState, type ContentState } from '../../content/content-context';
-import { useMassWords } from '../../companion/use-texts';
 import { useEngine } from '../../liturgy/engine-context';
 import { useSettings } from '../../preferences/settings-context';
 import { Screen } from '../../ui/screen';
@@ -54,25 +53,13 @@ function FollowedMassPage({ state }: { readonly state: ReadyContent }) {
 /** Messe préparée une fois ; seuls les réglages qui changent les blocs la font refaire. */
 function usePreparedMass({ content }: ReadyContent, followed: FollowedMass): MassContent {
   const engine = useEngine();
-  const words = useMassWords();
   const { settings } = useSettings();
-  const { showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName, language } = settings;
+  const { showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName } = settings;
   return useMemo(
     () =>
-      readMassContent({ engine, data: content.data, texts: content.texts, words }, followed, {
-        ...{ showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName, language },
+      readMassContent({ engine, data: content.data, texts: content.texts }, followed, {
+        ...{ showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName },
       }),
-    [
-      engine,
-      content,
-      words,
-      followed,
-      showRubrics,
-      showVerseNumbers,
-      showLowMassPrayers,
-      popeName,
-      bishopName,
-      language,
-    ],
+    [engine, content, followed, showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName],
   );
 }

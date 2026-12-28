@@ -1,9 +1,12 @@
 # Parcours utilisateur
 
-État : la maquette finale est le seul dessin de l'app ([ADR 0015](decisions/0015-maquette-finale.md), décidé par Nadleycode). Elle part
-de la maquette D, acceptée par le propriétaire le 26 décembre 2026, puis essayée sur son téléphone
-([ADR 0014](decisions/0014-design-de-la-maquette-d.md)). Aucun autre usage n'a été observé : les besoins ci-dessous sont des
-**hypothèses**, à vérifier pendant la bêta.
+État au 28 décembre 2026 : le propriétaire a choisi, écran par écran, entre la maquette D et la version de Nadleycode
+([ADR 0016](decisions/0016-le-melange-des-deux-versions.md), qui fait foi ; avant lui, [0014](decisions/0014-design-de-la-maquette-d.md)
+et [0015](decisions/0015-maquette-finale.md)). La maquette D a été essayée sur son téléphone. Aucun autre usage n'a été observé : les
+besoins ci-dessous sont des **hypothèses**, à vérifier pendant la bêta.
+
+« Si l'app l'a » : ce texte vient de la bibliothèque, dont rien n'est dans le dépôt. Sans lui, l'app montre celui de la base publique, en
+latin ; s'il n'y en a pas, l'élément ne paraît pas.
 
 ## Objectif
 
@@ -19,10 +22,10 @@ Cinq onglets, avec icône **et** nom : **Accueil · Bible · Découvrir · Messe
 
 - L'**office** et les **prières** n'ont pas d'onglet. Ils s'ouvrent depuis Accueil et Découvrir. La barre du bas reste là, et
   Découvrir y est allumé.
-- Le **calendrier** est une carte de l'accueil. Il s'ouvre en grand par « Voir le mois », par « Changer de date » dans la
-  messe, et en touchant la date de l'office.
-- Les **réglages** : bouton en haut de l'accueil et de Moi. Ceux de la lecture (« Aa ») : en bas du texte ; en haut de la
-  page d'une prière.
+- Le **calendrier** est une carte de l'accueil, d'une semaine ; « Voir le mois » la déplie sur place. En grand, il s'ouvre en touchant
+  la date de l'accueil ou celle de l'office, par « Changer de date » dans la messe, et depuis « Grandes fêtes ».
+- Les **réglages** : bouton en haut de l'accueil et de Moi. Ceux de la lecture, au même dessin : en bas du texte, dans la barre de
+  lecture ; en haut de la page d'une prière. Le chapelet n'en a pas.
 - La **recherche** : en haut de Découvrir.
 - **« Retour »** est en haut à gauche ; à droite dans l'office, en bas dans le calendrier. Il ramène à l'écran d'avant, ou à
   l'accueil s'il n'y en a pas.
@@ -31,9 +34,10 @@ Cinq onglets, avec icône **et** nom : **Accueil · Bible · Découvrir · Messe
 - Quand le texte est grand, les onglets passent sur deux rangées : aucun nom n'est coupé.
 - Écarté : un menu caché (un geste de plus à chaque prière).
 
-**La barre de lecture**, au-dessus des onglets, dans la messe et dans une heure : une flèche vers le passage précédent, le lieu
-lu avec ce qui suit (« Kyrie », « puis Gloria »), une flèche vers le passage suivant, « Aa ». Toucher le lieu ouvre la liste des
-parties. Dans la messe, toucher l'onglet Messe déjà allumé l'ouvre aussi.
+**La barre de lecture**, une pastille au-dessus des onglets, dans la messe et dans une heure : une flèche vers le passage précédent, le
+lieu lu avec l'attitude du moment et ce qui suit (« Kyrie », « Debout, puis Gloria »), une flèche vers le passage suivant, les réglages
+de lecture. L'attitude ne se dit que si l'app a les gestes de la messe. Toucher le lieu ouvre la liste des parties. Dans la messe,
+toucher l'onglet Messe déjà allumé l'ouvre aussi.
 
 ## L'accueil
 
@@ -41,17 +45,22 @@ De haut en bas :
 
 1. **La gravure du moment** (matin, midi, soir, nuit), à la couleur du jour. « Bonjour, [prénom] », et les boutons « Église » et
    « Réglages ».
-2. **Le jour** : la date, la couleur, la classe, et le titre latin.
-3. **Deux boutons pour prier** : la prière du moment, et la messe du jour. Le matin, la prière du matin ; à midi, l'angélus,
-   ou l'heure de l'office si l'app n'a pas son texte ; le soir et la nuit, la prière du soir.
-4. **Quatre tuiles** : Messe, Chapelet, l'heure de l'office du moment, Prières. Au temps pascal, *Regina cæli* prend la place de
-   Prières.
+2. **Le jour** : la date entière, année comprise, la couleur, la classe, et le titre latin ; dessous, le nom français de la fête, si
+   l'app l'a. Toucher la date ouvre le calendrier.
+3. **Deux boutons pour prier** : la prière du moment, et la messe du jour. Le matin, la prière du matin ; à midi, l'angélus
+   (*Regina cæli* au temps pascal), ou l'heure de l'office si l'app n'a pas son texte ; le soir et la nuit, la prière du soir.
+4. **Quatre tuiles** : Messe, Chapelet, l'heure de l'office du moment, et une quatrième. C'est *Regina cæli* au temps pascal, sauf à
+   midi, où le premier bouton y mène déjà ; sinon l'examen, si l'app l'a ; sinon Prières.
 5. **Le calendrier**, une semaine ou un mois. Chaque jour est posé sur sa couleur. Toucher un jour montre sa fête, sa classe, ses
-   mémoires, et « Lire la messe ».
-6. **« Aujourd'hui »** : la messe, l'évangile, la fête. Puis trois prières du matin ou du soir, et le lendemain.
+   mémoires, et « Lire la messe ». Toute la page passe à ce jour ; « Aujourd'hui » y ramène. « Grandes fêtes » ouvre les douze mois.
+6. **Une phrase de l'évangile du jour**, et « Lire l'évangile du jour ». C'est celle que la bibliothèque a choisie pour ce jour, si
+   elle est de l'évangile de la messe montrée ; sinon le premier verset de cet évangile, entier, dans une Bible française : celle que
+   lit la personne, si elle a ce passage. La Bible est nommée. Sans Bible française qui ait ce passage, rien ne se montre.
+7. **« Aujourd'hui »**, ou la date du jour choisi : la messe, l'évangile, la fête ou le saint du jour, et la lectio divina. Puis « Le
+   matin » ou « Le soir », avec leurs prières, et le lendemain. Rien n'y dit ce qui a été coché à l'examen. La lectio divina ne se
+   montre qu'aujourd'hui : elle suit la personne, pas le jour choisi.
 
-La date du haut ne se touche pas : le calendrier est plus bas, sur la même page. Les premiers mots de l'introït ne sont plus à
-l'accueil.
+Les premiers mots de l'introït ne sont plus à l'accueil.
 
 ## Chemins
 
@@ -62,15 +71,18 @@ l'accueil.
 | Dire une autre heure du jour | Accueil, l'heure du moment, puis l'heure voulue dans la grille | 2 |
 | Passer à une autre heure | La grille des huit heures, en haut de la page | 1 |
 | Dire Complies passé minuit, quand on ne les a pas commencées | Accueil, « Matines », puis « Complies d'hier » sous la grille (jusqu'à 3 h) | 2 |
-| Dire la prière du matin ou du soir | Accueil : le premier bouton le matin, « Le soir » plus bas | 1 |
+| Dire la prière du matin ou du soir | Accueil, le premier bouton, à son heure | 1 |
 | Dire le chapelet | Accueil, « Chapelet » : il s'ouvre aux mystères du jour | 1 |
 | Lire l'évangile du jour | Accueil, « L'évangile du jour » | 1 |
 | Lire la Bible | Onglet Bible : le dernier chapitre lu | 1 |
+| Faire sa lectio du jour | Accueil, « Lectio divina », puis « Commencer » ou « Reprendre » | 2 |
+| Préparer sa confession | Découvrir, « Confession », puis « Examen de conscience » ; ou la tuile « Examen » de l'accueil | 3 ; 1 |
+| Savoir où se confesser | Découvrir, « Confession » : l'église la plus proche | 2 |
 | Reprendre après une interruption | Ouverte par son icône, l'app rouvre la messe du jour, l'heure de l'office ou le chapelet, au même endroit, si on l'a quitté depuis moins de trois heures ; une heure lue jusqu'au bout ne se rouvre pas | 0 |
 | Savoir la fête, la classe, la couleur | Accueil | 0 |
 | Savoir les mémoires et le nombre de messes | Accueil, sous le calendrier | 0, en descendant |
 | Passer en thème Église | Bouton en haut de l'accueil ; le même bouton ramène au thème d'avant | 1 |
-| Le même, en priant | « Aa », « Église » | 2 |
+| Le même, en priant | Les réglages de lecture, « Église » | 2 |
 | Aller à une partie | Le lieu lu, au milieu de la barre, puis la partie | 2 |
 | Voir d'où vient un texte | Garder le doigt sur le titre de sa partie ; pour une prière seule, « Source », après elle | 1 |
 | Savoir le temps liturgique (Avent, Carême…) | Accueil, au-dessus du calendrier ; plus long dans Découvrir | 0 |
@@ -78,10 +90,13 @@ l'accueil.
 | Trouver une grande fête | Découvrir, « Grandes fêtes » : douze mois | 2 |
 | Choisir une autre messe du jour (Noël) | Messe, puis son nom | 2 |
 | Garder une prière sous la main | Le cœur, en haut de sa page ; elle se retrouve dans Moi | 1 |
-| Chercher un texte ou une fête | Découvrir, « Un mot, une fête, une prière » ; le clavier est déjà ouvert | 2, puis écrire |
+| Chercher un texte ou une fête | Découvrir, « Une prière, un livre, un saint » ; le clavier est déjà ouvert | 2, puis écrire |
 | Ouvrir la messe où ce texte se dit | Le résultat | 1 de plus |
 
 ## Ce que la messe dit d'elle-même
+
+En tête, un feuillet : la gravure de la fête, son titre latin, la date, la couleur, la classe, Gloria et Credo. Dessous, les mémoires, la
+préface et « Changer de date ».
 
 La page explique ce qui change ce jour-là, en français, à sa place. Elle ne le déduit que du texte composé.
 
@@ -93,6 +108,12 @@ La page explique ce qui change ce jour-là, en français, à sa place. Elle ne l
 - **Un texte absent** : « Ce passage manque dans nos textes. Prenez votre missel pour celui-ci. » Une partie
   vide le dit aussi, sous son titre : elle ne disparaît jamais sans un mot. Une partie qui n'a que des rubriques s'efface si
   on les masque : rien n'y manque.
+
+## L'évangile du jour
+
+Une page à part, depuis l'accueil : une gravure, la date, le nom latin de la fête, puis le texte. En latin ; en français aussi, si l'app
+l'a, et la langue se choisit alors sur la page. Le français vient du missel, si l'app l'a ; sinon d'une Bible, qui est nommée. « Voir
+dans la Bible » ouvre le même passage ; un bouton mène à la messe. À Noël, on choisit la messe.
 
 ## Reprendre la messe
 
@@ -182,12 +203,12 @@ Les textes sont livrés avec l'app (environ 19 Mo). Le téléphone doit les copi
 2. **Contrôle** : la copie n'entre en service que si son empreinte (MD5) est celle des textes de l'app. Une coupure ne
    laisse rien d'à moitié fait : l'app recommence au lancement suivant.
 3. **Ensuite** : l'app s'ouvre sur l'accueil. Aux lancements suivants, cet écran n'apparaît plus.
-4. **Les Bibles et les textes français du chapelet** s'installent après, pendant qu'on prie déjà. L'onglet Bible montre où ils en
-   sont, et le psautier latin se lit en attendant. S'ils manquent, le reste de l'app marche.
+4. **La bibliothèque** (Bibles, textes français, églises) s'installe après, pendant qu'on prie déjà. L'onglet Bible montre où elle en
+   est, et le psautier latin se lit en attendant. Si elle manque, le reste de l'app marche, avec le même dessin.
 
-Il faut environ 30 Mo libres. S'il en manque, l'écran dit combien en libérer. « Réessayer » est toujours là. Pour une
-autre panne, « Voir le détail » ouvre un texte technique, à copier ou à partager soi-même. Il ne dit rien de la prière,
-et rien ne part seul.
+Il faut environ 30 Mo libres, et 160 pour la bibliothèque. S'il en manque, l'écran dit combien en libérer. « Réessayer » est
+toujours là. Pour une autre panne, « Voir le détail » ouvre un texte technique, à copier ou à partager soi-même. Il ne dit rien
+de la prière, et rien ne part seul.
 
 Si de **nouveaux** textes ne s'installent pas, les anciens restent en service. L'accueil, la page de la messe et celle de
 l'office le disent, avec « Réessayer » et « Voir le détail ».
@@ -230,20 +251,94 @@ avant qu'il soit prêt.
 - L'onglet ouvre le dernier chapitre lu ; la première fois, le premier chapitre de S. Jean.
 - **Changer de passage** : le nom du chapitre, en haut, ouvre les livres et leurs chapitres. En bas de page, le chapitre d'avant et
   celui d'après.
-- **Changer de Bible** : son nom, en haut. On peut en lire deux ensemble : chaque verset, puis le même dans l'autre.
-- **Toucher un verset** le choisit : cinq couleurs de surlignage, une note, un partage. Le signet garde un chapitre.
+- **Changer de Bible** : son nom, en haut, à côté du chapitre. On peut en lire deux ensemble : chaque verset, puis le même dans l'autre.
+- **Introduction du livre** : un mot sous le titre du chapitre, quand un commentateur en a écrit une.
+- **Commentaires** : une petite icône rouge suit le dernier verset de chaque passage commenté. La toucher ouvre la feuille : la
+  référence, les versets, puis le commentaire. De là, on passe au passage commenté d'avant ou d'après sans fermer.
+  - Dans les quatre évangiles, elle porte le nombre de citations et ouvre la **Chaîne d'or** de S. Thomas d'Aquin (*Catena aurea*) : une
+    carte par citation, avec le nom du Père et son ouvrage s'il est connu. Un alinéa que le livre ne signe pas reste sans nom, sauf
+    s'il suit une phrase coupée : il est alors la suite de la même carte.
+  - Les Pères commentent souvent plusieurs versets ensemble : la feuille le dit, et chacun de ces versets y mène, une fois choisi, par
+    « Commentaire ».
+  - Un autre commentateur se choisit en haut de la feuille. Dans un évangile, pour cette fois seulement ; ailleurs, l'app le retient.
+  - Chaque commentaire suit les numéros de sa propre Bible. Dans une Bible numérotée autrement, l'app cherche le chapitre qui répond
+    verset à verset : le psaume 23 de l'hébreu montre le commentaire du psaume 22. Quand rien n'est sûr, il n'y a ni icône ni sommaire.
+  - Les options de lecture, en haut, cachent ou remontrent les icônes. Le commentateur choisi et l'introduction du livre restent.
+- **Toucher un verset** le choisit : cinq couleurs de surlignage, une note, un partage. Le signet garde un chapitre. Un verset
+  partagé, en texte ou en image, dit sa référence, sa Bible, et la mention que porte la fiche de cette Bible.
+- **Une note** commencée se garde quand on quitte la page ; vidée, l'ancienne reste, et seul « Supprimer » l'ôte. Dans le texte, une
+  plume marque la note du lecteur, la bulle un commentaire.
+- **À 3 000 marques**, l'app refuse la suivante et le dit ; elle n'en ôte jamais une ancienne.
 - **« Mes versets »** réunit surlignages, signets et notes. Ils restent sur le téléphone, et entrent dans la sauvegarde.
 - Quelles Bibles : celles que l'app contient. Leurs droits : [ADR 0011](decisions/0011-choix-de-la-bible-francaise.md).
+
+## Lectio divina
+
+Si l'app a une Bible en français. Une lecture de la Bible en 260 jours, sans date : « Rien ne presse ». Un jour manqué ne se dit pas.
+
+- **Le plan** est celui de la bibliothèque, s'il est entier et si la Bible lue a tous ses passages. Sinon l'app calcule le sien : un
+  chapitre du Nouveau Testament par jour, l'Ancien Testament à côté.
+- **Quatre temps**, l'un après l'autre : lire (l'Ancien Testament, puis le Nouveau ; toucher un verset le garde), méditer (des questions,
+  et une note), prier, contempler (un silence de 3, 5 ou 10 minutes).
+- **« Terminer »** : la note va dans le cahier, les versets gardés dans « Mes versets », et le jour est lu.
+- « Continuer d'ici » reprend le plan à un autre jour.
+
+## Confession
+
+Depuis Découvrir, Moi (le cahier et le rappel) et la tuile « Examen ».
+
+- **L'examen de conscience**, si l'app l'a : des questions à cocher, chacune avec sa gravité et un nombre. On peut écrire une faute à
+  soi. « Ma liste » les réunit, les graves d'abord.
+- **« Je me suis confessé »** demande confirmation, puis efface les fautes pour de bon. Il ne reste que la date.
+- **« Se confesser pas à pas »** suit le déroulement.
+- **Mon cahier** : résolutions, conseils reçus, pénitences, notes. 500 au plus ; plein, l'écran le dit et n'ôte rien. Supprimer une
+  note demande confirmation.
+- **Le rappel** : éteint au départ. Rythme, jour et heure au choix. Sur l'écran verrouillé, il est **discret** au départ : « Le moment que
+  vous avez choisi ». **Précis**, il nomme la confession, et l'église la plus proche si un lieu a été choisi. L'écran montre d'avance
+  ce que le téléphone affichera.
+
+L'examen, le cahier et la date de la dernière confession vont dans un coffre chiffré ([vie-privee.md](vie-privee.md)). Android ne l'a pas
+encore : quand on ouvre l'examen ou le cahier, l'app dit qu'ils ne sont pas chiffrés. Pas encore de verrou.
+
+## Où se confesser
+
+Si l'app a les églises. Règles et sources : [eglises.md](eglises.md).
+
+- À la première ouverture, le téléphone demande si l'app peut lire la position. L'écran le dit : elle ne quitte pas ce téléphone. Après un
+  refus, l'app ne la redemande pas d'elle-même : « Autour de moi », ou une ville, écrite à la main.
+- **L'église la plus proche où l'on confesse bientôt** vient d'abord. Si une autre est plus proche, elle est dite dans la même carte,
+  sous les boutons, avec son heure ou « Heures de confession à demander sur place ». Puis les autres, pour un jour au choix.
+- **Toutes les églises de Confessio**, même sans horaire connu. « Confession : » précède chaque heure de la liste, et la date du relevé
+  est écrite.
+- **Sans fond de carte dans la bibliothèque** (c'est le cas aujourd'hui), l'écran n'a que la liste, avec « Chercher plus loin ». La
+  carte revient avec le fond.
+- **« Messe traditionnelle »** ne garde que les églises connues pour elle.
+- **Aucun lieu de la FSSPX** : ni liste, ni carte, ni recherche, ni proposition (choix du propriétaire).
+- La page d'une église : l'itinéraire, son site, les prochaines confessions, les horaires habituels, d'où ils viennent, et
+  « Vérifiez avant de partir ».
+- Les horaires changés viennent de Confessio, une fois par jour ; une mise à jour coupée reprend à l'ouverture suivante. Hors ligne,
+  l'app garde ceux qu'elle a.
 
 ## Moi
 
 - **Un prénom et une image**, si l'on veut. Le prénom se lit à l'accueil, ici et dans Réglages.
 - **« Votre cierge »** : les jours de la semaine où l'on a prié avec l'app, et « 3 jours de suite ». Point ouvert, plus bas.
-- **Favoris**, posés par le cœur d'une prière, d'une heure ou d'un chapelet.
+- **Favoris**, posés par le cœur d'une prière ou d'un chapelet. Une heure de l'office n'a plus de cœur.
 - **Mes intentions** : une phrase. On peut la marquer exaucée.
-- **Mes écrits** : les versets gardés.
+- **Mes écrits** : le cahier, les versets gardés, le rappel de confession.
 
-Rien ne quitte le téléphone, sauf dans une sauvegarde que l'on crée : elle contient tout cela, et l'écran le dit. « Effacer mes données » efface tout.
+Rien ne quitte le téléphone, sauf dans une sauvegarde que l'on crée : l'écran dit ce qu'elle contient. L'examen, le cahier et la date de
+la dernière confession n'y entrent que si on le demande, chaque fois. « Effacer mes données » efface tout.
+
+## Réglages
+
+De haut en bas : « Clair ou sombre, comme le téléphone » ; lumière, taille du texte et interligne, avec un exemple ; la langue ; la
+messe ; Moi ; les heures ; le chapelet ; le confort ; mes données ; à propos.
+
+- **Une seule police de lecture** : aucun choix de lettre.
+- Un réglage qui ne changerait rien ne se montre pas : la langue sans texte français, les gestes et les notes sans le missel, la forme du
+  chapelet sans ses textes.
+- « Mystères lumineux », sur « Non » au départ. Tant qu'il y reste, l'app n'en parle nulle part ailleurs.
 
 ## États
 
@@ -261,7 +356,14 @@ Rien ne quitte le téléphone, sauf dans une sauvegarde que l'on crée : elle co
 | Texte absent | « Ce passage manque dans nos textes. Prenez votre missel pour celui-ci. » |
 | Bibles pas encore installées | « Les Bibles s'installent sur votre téléphone. », avec le pourcentage ; le psautier latin se lit dessous |
 | Place insuffisante pour les Bibles | « Il manque de la place pour installer les Bibles. », avec « Réessayer » |
-| App construite sans aucune Bible | Le psautier latin seul, sans un mot |
+| App construite sans aucune Bible | Le psautier latin seul, sans un mot ; la lectio divina n'est pas dans Découvrir |
+| App construite sans les églises | « Cette version de l'app n'a pas la liste des églises. » |
+| Examen et cahier qui ne s'ouvrent pas | « Ils ne s'ouvrent pas pour l'instant, et rien n'est effacé. », avec « Réessayer ». Ce qu'on ajoute reste à l'écran d'ici là |
+| Examen et cahier illisibles (clé perdue) | L'écran le dit, avec « Repartir de zéro », qui demande confirmation |
+| Téléphone sans coffre (Android) | « Sur ce téléphone, votre examen et votre cahier ne sont pas encore chiffrés. », une fois par ouverture de l'app |
+| Changement que le téléphone n'a pas gardé | « Votre dernier changement n'est qu'à l'écran. Réessayez avant de fermer l'app. » |
+| Cahier plein | « Votre cahier est plein : 500 notes. », et la demande d'en supprimer une |
+| Marques de la Bible au complet | « Vous avez déjà 3 000 marques. Ôtez-en une pour en ajouter une autre. » |
 | Jour que l'accueil ne calcule pas | « Nous n'avons pas pu préparer ce jour. », avec « Ouvrir le calendrier » |
 | Évangile qui ne se prépare pas | « Nous n'avons pas pu préparer cet évangile. » |
 | Erreur du calcul de la messe | « Nous n'avons pas pu préparer cette messe. », avec un détail technique à copier, sans donnée de prière |
@@ -274,7 +376,8 @@ Rien ne quitte le téléphone, sauf dans une sauvegarde que l'on crée : elle co
 
 Codé : la liste des prières, la page d'une prière, le chapelet, l'écran de l'Angélus et du *Regina cæli*,
 les neuvaines sans rappel, la sauvegarde. Les rappels sont décidés, pas encore codés : aucun écran n'en
-propose ; Réglages ne les nomme que s'ils viennent d'une sauvegarde.
+propose ; Réglages ne les nomme que s'ils viennent d'une sauvegarde. Le rappel de confession est à part, et il
+sonne (« Confession », plus haut).
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes, et prières de chaque pas du chapelet :
 [devotions.md](devotions.md). Les phrases entre guillemets sont à valider.
@@ -282,29 +385,39 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes, et pri�
 | Besoin | Chemin | Gestes |
 |---|---|---|
 | Dire le chapelet | Accueil, « Chapelet » : les mystères du jour | 1 |
-| Choisir une autre série | Découvrir, « Chapelets », puis la série | 3 |
+| Choisir une autre série | Accueil, « Chapelet », puis la série, au premier pas | 2 |
 | Méditer un seul mystère | Découvrir, « Chapelets », la série, puis le mystère | 4 ; 3 dans la série du jour |
 | Passer au grain suivant | Toucher n'importe où, sans regarder ; une vibration répond, l'écran reste allumé | 1 |
 | Revenir d'un grain | « Précédent », ou glisser | 1 |
 | Reprendre un chapelet interrompu | Ouverte par son icône, moins de trois heures après | 0 |
-| Dire une prière | Accueil, « Prières », puis son nom | 2 |
-| Dire l'Angélus ou le *Regina cæli* | Accueil, « Prières », puis son nom ; l'app montre celui du jour, l'autre est à une touche. Au temps pascal, une tuile de l'accueil | 2 ; 1 au temps pascal |
+| Dire une prière | Découvrir, « Prières », puis son nom | 3 |
+| Dire l'Angélus ou le *Regina cæli* | Le premier bouton de l'accueil, à midi, si l'app a son texte ; au temps pascal, à toute heure (une tuile hors de midi). Sinon « Prières », puis « Angélus et Regina cæli » : l'app montre celui du jour, l'autre est à une touche si la bibliothèque a l'Angélus | 1 ; 3 |
 | Ouvrir la prière d'un rappel | Toucher le rappel | 1 |
-| Commencer une neuvaine | « Prières », « Nouvelle neuvaine », la fête, « Commencer » ; ou, dans le calendrier, un jour puis « Neuvaine avant ce jour » | 4 |
-| Dire la prière de la neuvaine en cours | Accueil, « Prières », première ligne des dévotions | 2 |
+| Commencer une neuvaine | Découvrir, « Prières », « Nouvelle neuvaine », la fête, « Commencer » ; ou, dans le calendrier, un jour puis « Neuvaine avant ce jour » | 5 |
+| Dire la prière de la neuvaine en cours | Découvrir, « Prières », première ligne des dévotions | 3 |
 | Ajouter un rappel | Réglages, « Rappels », la prière, l'heure | 4 |
 | Garder ses réglages, ses intentions et ses notes dans un fichier | Réglages, « Créer une sauvegarde » | 2, puis le choix d'un dossier (Android) ou la feuille de partage (iOS) |
+| Y mettre aussi son examen et son cahier | Réglages, « Y mettre aussi mon examen et mon cahier », à chaque fois | 1 de plus |
 | Reprendre ses réglages sur un autre téléphone | Réglages, « Restaurer une sauvegarde », le fichier, « Oui, restaurer » | 4 |
 | Tout effacer | Réglages, « Effacer mes données », « Oui, tout effacer » | 3 |
 
-Une prière de la liste demande deux gestes, un de plus que l'objectif. Celles du matin et du soir sont à un geste, sur l'accueil.
+Une prière de la liste demande trois gestes, deux de plus que l'objectif. Celles du matin et du soir sont à un geste, sur l'accueil. Quand
+l'app n'a pas l'examen, « Prières » est une tuile de l'accueil : un geste de moins.
+
+**Prières**
+- En tête, celles du matin et du soir ; celle du moment est entourée de rouge. Puis les dévotions, les prières par occasion, si l'app
+  les a, et celles de la base, par groupe.
+- Une prière dont le latin n'a pas de source connue ne montre que son français.
 
 **Chapelet**
-- **Un pas à la fois** : le nom de la prière, son texte, le mystère, sa gravure et le passage de l'Écriture, si l'app les a.
-- **Mystères du jour** : joyeux, douloureux, glorieux, selon le jour et le temps liturgique. Les lumineux se choisissent dans
-  « Chapelets », l'app ne les propose jamais d'elle-même.
+- **Une prière par page, jamais deux** : son nom, son texte, et le grain allumé sur le chapelet dessiné.
+- **Une page par mystère**, avant sa dizaine : sa gravure et son nom ; si l'app les a, son fruit, le passage de l'Écriture et la
+  méditation. « Prier la dizaine » continue.
+- **Mystères du jour** : joyeux, douloureux, glorieux, selon le jour et le temps liturgique. Les lumineux se demandent dans Réglages ; ils
+  viennent alors le jeudi, et parmi les séries au choix. Sinon l'app n'en parle pas.
+- **Chapelet de la Miséricorde**, si l'app l'a : juste sous celui du jour, dans « Chapelets ».
 - **Langue** : celle des prières, dans Réglages. Une prière qui n'existe qu'en latin se montre en latin.
-- **Forme** : « Simplifié » ou « Complet », dans Réglages, si l'app a les documents du chapelet.
+- **Forme** : « Simplifié » ou « Complet », dans Réglages, si l'app a les documents du chapelet. En changer fait repartir du début.
 - Trois vibrations différentes, quand on avance : *Ave*, un coup bref ; *Pater*, deux coups ; *Glória Patri*, un coup long.
   Rien en reculant. Un réglage les coupe, dans Réglages. Force à essayer en main.
 - Une app ne sent pas les touches quand l'écran est éteint. « Sans regarder » veut dire écran allumé.
@@ -336,15 +449,18 @@ Une prière de la liste demande deux gestes, un de plus que l'objectif. Celles d
 
 | État | Ce que la personne voit |
 |---|---|
-| Angélus, hors du temps pascal | « Le texte de l'Angélus n'est pas dans l'app. Prenez votre livre. » Le *Regina cæli* est à une touche |
-| Mystère sans passage | Sa gravure et son nom |
+| Angélus et *Regina cæli* | Une seule page. Si la bibliothèque a l'Angélus : celui du jour d'abord, l'autre à une touche, toute l'année. Sinon : le *Regina cæli* seul, sans choix ; l'app ne dit pas qu'un texte manque |
+| Chapelet que l'app n'a pas, ouvert par un lien | « Ce chapelet n'est pas dans cette version de l'app. », avec « Prier le chapelet du jour » |
+| Mystère sans passage ni méditation | Sa gravure et son nom |
 | Autre prière sans texte | Rien : elle n'est pas dans la liste |
 | Neuvaine que le téléphone refuse de garder ou d'effacer | « Votre téléphone n'a rien enregistré : rien n'a changé. Libérez un peu de place, puis réessayez. » L'écran ne change pas |
 | Intention que le téléphone refuse de garder | « L'intention n'a pas pu être gardée. » La feuille reste ouverte, avec les mots tapés |
+| Liste d'intentions pleine | « Votre liste est pleine : 200 intentions. Supprimez-en une pour en confier une autre. » Les mots tapés restent |
 | Rappels refusés par le téléphone | « Votre téléphone n'autorise pas les rappels de l'app. », avec un bouton vers ses réglages |
 | Toujours, en bas de l'écran « Rappels » | Le téléphone peut retarder un rappel, et en taire si l'app reste longtemps fermée : l'ouvrir de temps en temps |
 | File des rappels pleine (pas avant les rappels de l'office) | « Rappels posés jusqu'au [date]. Ouvrez l'app avant ce jour pour poser les suivants. » |
-| Avant de créer une sauvegarde | Ce que le fichier contient, puis « Ce fichier n'est pas protégé par un mot de passe : gardez-le où vous seul pouvez le lire. » |
+| Avant de créer une sauvegarde | Ce que le fichier contient, ce qui n'y est pas, puis « Ce fichier n'est pas protégé par un mot de passe : gardez-le où vous seul pouvez le lire. » |
+| Examen et cahier ajoutés à la sauvegarde | « Qui ouvrira ce fichier pourra lire votre examen, votre cahier et la date de votre dernière confession. Aucun mot de passe ne les protège. » |
 | Sauvegarde écrite dans le dossier choisi (Android) | « Votre sauvegarde est dans le dossier que vous avez choisi. » Rien si la personne renonce au dossier |
 | Dossier qui refuse le fichier | « La sauvegarde n'a pas pu être écrite dans ce dossier. Choisissez-en un autre, ou libérez un peu de place. » |
 | Après l'envoi à une autre app | Rien : le téléphone ne dit pas à l'app si le fichier a été gardé |
@@ -369,12 +485,12 @@ les « séries à ne pas casser » (question plus bas).
 - **« Votre cierge »** : la carte compte les jours de suite, ce que la spécification écarte. (a) Garder les sept cierges de la
   semaine et ôter le compte : **recommandé**, la carte reste belle et ne met personne en dette. (b) Garder le compte, et changer la
   règle de la spécification.
-- Titres français des fêtes : aucun dans la base. Une liste traduite et relue est à prévoir.
+- Titres français des fêtes : aucun dans la base publique. Ceux de la bibliothèque sont à relire par un prêtre.
 - Explications courtes pour les novices : qui les écrit, qui les relit ? D'ici là, l'app n'en promet pas.
 - « Signaler une erreur » : adresse de réception.
 - Chapelet : les noms des mystères sont ceux de la maquette acceptée. Restent les droits des textes français
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), 1.1).
 - Phase 6 : vingt et un points, chacun avec deux options et une recommandation
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11). Le premier : le texte de l'Angélus.
-- Phase 8, confession : écrans et parcours proposés, dix-huit points, aucune maquette
+- Phase 8, confession : l'examen, le cahier et le rappel sont là ; le verrou et le coffre d'Android restent à faire. Dix-huit points
   ([ADR 0013](decisions/0013-carnet-de-confession.md), sections 8 et 13).

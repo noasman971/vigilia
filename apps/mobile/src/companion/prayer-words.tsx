@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSettings } from '../preferences/settings-context';
-import { LETTER_FAMILIES } from '../prayer-text/letter-faces';
+import { resolvePrayerSize } from '../prayer-text/prayer-size';
+import { useAppTheme } from '../theme/app-theme';
 import { SPACE } from '../theme/tokens';
 import { FONT } from '../theme/typography';
 import { AppText, TextSpan } from '../ui/app-text';
@@ -32,7 +33,7 @@ const breakLines = (text: string): string =>
     .replace(/\s*(Orémus\.|Prions\.)\s*/gu, '\n$1 ')
     .trim();
 
-/** Texte de prière à la taille du réglage. */
+/** Texte de prière à la taille du réglage, agrandie comme le téléphone le demande. */
 export function PrayerWords({
   text,
   language = 'fr',
@@ -45,11 +46,12 @@ export function PrayerWords({
   readonly isItalic?: boolean;
 }) {
   const { settings } = useSettings();
-  const size = settings.prayerSize * (isSoft ? SETTING_TEXT_SCALE.soft : 1);
+  const { shape } = useAppTheme();
+  const size = resolvePrayerSize(shape, settings.prayerSize) * (isSoft ? SETTING_TEXT_SCALE.soft : 1);
   return (
     <AppText
       type="ui"
-      family={LETTER_FAMILIES[settings.letter][isItalic ? 'italic' : 'regular']}
+      family={isItalic ? FONT.textItalic : FONT.text}
       language={language}
       tone={isSoft ? 'inkSoft' : 'ink'}
       style={{ fontSize: size, lineHeight: size * SETTING_TEXT_SCALE.leading * LINE_SPACE[settings.leading] }}

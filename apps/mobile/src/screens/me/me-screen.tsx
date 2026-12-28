@@ -1,6 +1,5 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { useDiary } from '../../companion/use-diary';
 import { usePersonal } from '../../personal/use-personal';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -11,7 +10,6 @@ import { PictureBand } from '../../ui/picture-cards';
 import { RoundButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { Touchable } from '../../ui/touchable';
-import { countWords } from '../confession/fault-words';
 import { useReminderWords } from '../confession/use-reminder-words';
 import { CandleCard } from './candle-card';
 import { Favourites } from './favourites';
@@ -44,11 +42,10 @@ export function MeScreen() {
   );
 }
 
-/** « Mon cahier ». */
+/** « Mon cahier ». Rien de ce qu'il contient ne se lit ici, pas même un nombre de notes. */
 function NotebookBand() {
   const router = useRouter();
   const ground = useSectionGround('gold');
-  const { notebook } = useDiary();
   return (
     <View style={styles.notebook}>
       <PictureBand
@@ -56,9 +53,7 @@ function NotebookBand() {
         focus={[50, 60]}
         ground={ground}
         title="Mon cahier"
-        text={
-          notebook.length === 0 ? 'Résolutions, conseils, pénitence' : countWords(notebook.length, 'note')
-        }
+        text="Résolutions, conseils, pénitence"
         onPress={() => router.navigate('/cahier')}
       />
     </View>

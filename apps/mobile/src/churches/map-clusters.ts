@@ -1,5 +1,6 @@
 /** Églises serrées, réunies en un rond qui les compte. Pur. */
 import { projectLat, projectLon, unprojectLat, unprojectLon, EARTH_RADIUS } from './church-geometry.ts';
+import type { Box } from './church-types.ts';
 import type { Camera, MapSize } from './map-camera.ts';
 
 /** Point projeté, avec l'église qui y est si on la connaît. */
@@ -25,8 +26,8 @@ export function measureClusterRadius(count: number): number {
   return count < 1000 ? 18 : 21;
 }
 
-type Box = Cluster['box'];
-const joinBoxes = (one: Box, other: Box): Box => [
+type ClusterBox = Cluster['box'];
+const joinBoxes = (one: ClusterBox, other: ClusterBox): ClusterBox => [
   Math.min(one[0], other[0]),
   Math.max(one[1], other[1]),
   Math.min(one[2], other[2]),
@@ -89,7 +90,10 @@ function mergeTouching(clusters: readonly Cluster[], cell: number, scale: number
 export function clusterPoints(points: Iterable<ProjectedPoint>, scale: number): readonly Cluster[] {
   const rounded = 2 ** (Math.floor(Math.log2(scale) * 2) / 2);
   const cell = CELL / rounded;
-  const cells = new Map<string, { x: number; y: number; count: number; id: string | null; box: Box }>();
+  const cells = new Map<
+    string,
+    { x: number; y: number; count: number; id: string | null; box: ClusterBox }
+  >();
   for (const { x, y, id } of points) {
     const key = cellOf(x, y, cell);
     const known = cells.get(key);
@@ -118,12 +122,17 @@ export function clusterPoints(points: Iterable<ProjectedPoint>, scale: number): 
   return clusters;
 }
 
-/** Tous les points du monde, projetés. */
-export function* projectEvery(lists: readonly Float64Array[]): Generator<ProjectedPoint> {
+/** Tous les points d'un cadre, projetés. */
+export function* projectEvery(
+  lists: readonly Float64Array[],
+  [south, west, north, east]: Box,
+): Generator<ProjectedPoint> {
   for (const list of lists) {
     for (let index = 0; index < list.length; index += 2) {
       const lat = list[index] ?? NaN;
-      if (!Number.isNaN(lat)) yield { x: projectLon(list[index + 1] ?? 0), y: projectLat(lat), id: null };
+      if (!(lat >= south && lat <= north)) continue;
+      const lon = list[index + 1] ?? NaN;
+      if (lon >= west && lon <= east) yield { x: projectLon(lon), y: projectLat(lat), id: null };
     }
   }
 }

@@ -621,6 +621,50 @@ Laquelle des messes d'un même jour montrer d'abord : `massNumbersShown`, déjà
   base seulement ; aucun jour réel.
 - DO ôte « allelúia » de tout texte affiché à partir de la Septuagésime (`setcell`) : non porté.
 
+## À l'écran
+
+L'app change l'affichage, jamais un texte ni une règle. Le choix du propriétaire, écran par écran :
+[ADR 0016](decisions/0016-le-melange-des-deux-versions.md).
+
+### La messe
+
+- **En tête** : le feuillet (gravure, titre latin, date, couleur, classe, Gloria et Credo), puis les mémoires, la préface et
+  « Changer de date », qui ouvre le calendrier. Les messes du jour viennent dessous, s'il y en a plusieurs.
+- **À minuit**, la messe ouverte sous les yeux ne change pas, celle du jour comme celle d'un jour choisi à l'accueil. Le nouveau
+  jour arrive quand on revient à l'écran ou à l'app ; le choix de la veille ne vaut plus (`mass-request.ts`).
+- **Rubriques** : le réglage « Rubriques » montre ou masque toutes les rubriques, latines et françaises. Une rubrique latine
+  ne laisse sa place qu'à une rubrique française de la bibliothèque, posée au même endroit pour cette forme de messe (basse ou
+  chantée). Sinon elle reste. En « Latin », aucune rubrique française ne se montre (`accompany.ts`).
+- **Le français d'une oraison** se pose après sa conclusion, si le bloc suivant est bien cette conclusion. Sinon (deux oraisons sous
+  une seule conclusion, une rubrique entre les deux), il se pose juste sous son latin.
+- **La feuille des parties** ne liste que les parties de la page. À la messe chantée, avec les notes, les prières après la messe
+  basse n'y sont pas. Une partie omise y reste, avec « pas aujourd'hui » ou « pas à cette messe ».
+- **Sans le français de la messe** : le latin entier, avec ses rubriques. Rien ne dit un manque. C'est le cas aujourd'hui : la
+  bibliothèque n'a pas ce texte.
+
+### L'évangile du jour
+
+- **De haut en bas** : la gravure de l'évangéliste, les messes du jour s'il y en a plusieurs, la date, le nom latin de la fête, le
+  choix de la langue, puis l'évangile comme à la messe : son annonce (« Sequéntia… »), sa référence, sa grande lettrine.
+- **Le français** est celui du missel, si la bibliothèque l'a en entier. Sinon, l'app prend les versets dans une Bible
+  française, d'après la référence latine montrée, et la nomme : « Saint Luc 2, 33-40 (Bible Fillion) ». Ce n'est jamais dit
+  être le texte du missel.
+- **Quelle Bible** : celle que la personne lit, si elle est française ; sinon la première de la bibliothèque. Une Bible ne sert que
+  si elle a tous les versets demandés. Cinq chapitres n'ont pas partout les mêmes numéros (Mt 17, Mc 4, Mc 9, Jn 6, Jn 11) : là,
+  elle doit avoir autant de versets que la Vulgate, sinon l'app prend la suivante (`bible-gospel.ts`).
+- **Versets entiers** : quand le latin de la messe s'arrête au milieu d'un verset (1er novembre, Matthieu 5, 1-12 ; 20 janvier,
+  Luc 6, 17-23 ; lundi de la Passion, Jean 7, 32-39 ; vigile de l'Ascension, Jean 17, 1-11 ; 9e dimanche après la Pentecôte,
+  Luc 19, 41-47), le français de la Bible va plus loin que lui. Rien n'est coupé.
+- **Sans français**, l'évangile est en latin, quel que soit le réglage, sous sa référence française (« Saint Luc 3, 1-6 »). Le choix
+  de la langue ne se montre pas.
+- **Sans évangile à part** (Vendredi et Samedi saints) : la page dit où il se lit.
+- **Mesuré** le 28 décembre 2026, sur les 195 références des messes de 2026 à 2028 : 194 ont leur français avec la Bible Fillion ou
+  celle de Tours. La dernière est une coquille de la base, « Joannes 21:15-10 » : elle reste en latin, et rien n'est corrigé.
+- **Supposé** : hors de ces cinq chapitres, les Bibles françaises ont les numéros de la Vulgate. Seul le nombre de versets de chaque
+  chapitre a été comparé.
+- **À minuit**, l'évangile ouvert sans date ne change pas sous les yeux. Le nouveau jour arrive quand on revient à l'écran ou à
+  l'app, comme à la messe (`useWatchedDays`).
+
 ## Orthographe : la base, pas la page de DO
 
 Vaut pour **tout** texte latin rendu : propres, parties ajoutées et ordinaire.

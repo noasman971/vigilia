@@ -1,6 +1,7 @@
 /** Heures de confession d'une église : celles qui viennent, et comment les dire. Pur, l'heure en argument. */
 import { capitalize } from '../ui/liturgical-words.ts';
 import type { Church, HourRule, Slot } from './church-types.ts';
+import { readWeeklyRules } from './weekly-sentences.ts';
 
 const DAY = 86_400_000;
 const DAY_NAMES = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'] as const;
@@ -43,55 +44,119 @@ export function readLocalTime(timeZone: string, now: Date): LocalTime {
   };
 }
 
-/** Vrai si une règle vaut ce jour-là. */
-export function isRuleOn(rule: HourRule, date: string): boolean {
+/** Un jour, et ce qu'une règle lui demande. */
+type CalendarDay = {
+  readonly date: string;
+  readonly weekday: number;
+  /** Rang de ce jour de la semaine dans le mois. */
+  readonly rank: number;
+  readonly isLast: boolean;
+  readonly month: number;
+};
+
+const describeDay = (date: string): CalendarDay => ({
+  ...{ date, weekday: readWeekday(date), month: Number(date.slice(5, 7)) },
+  rank: Math.ceil(Number(date.slice(8)) / 7),
+  isLast: addDays(date, 7).slice(5, 7) !== date.slice(5, 7),
+});
+
+function isRuleOnDay(rule: HourRule, day: CalendarDay): boolean {
   const [days, , , rank, months, , from, until, only, absences] = rule;
-  if (only) return only === date;
-  const week = Math.ceil(Number(date.slice(8)) / 7);
-  const isLast = addDays(date, 7).slice(5, 7) !== date.slice(5, 7);
+  if (only) return only === day.date;
   return (
-    ((days >> readWeekday(date)) & 1) === 1 &&
-    (!rank || (rank === -1 ? isLast : rank === week)) &&
-    (!months || ((months >> Number(date.slice(5, 7))) & 1) === 1) &&
-    (!from || date >= from) &&
-    (!until || date <= until) &&
-    absences?.some(([first, last]) => date >= first && date <= last) !== true
+    ((days >> day.weekday) & 1) === 1 &&
+    (!rank || (rank === -1 ? day.isLast : rank === day.rank)) &&
+    (!months || ((months >> day.month) & 1) === 1) &&
+    (!from || day.date >= from) &&
+    (!until || day.date <= until) &&
+    absences?.some(([first, last]) => day.date >= first && day.date <= last) !== true
   );
 }
 
-function listSlots(church: Church, today: string, releaseDate: string): Slot[] {
-  const { week, rules, dates = [] } = church;
-  if (week !== undefined) {
-    return Array.from({ length: HORIZON.week }, (_, day) => day).flatMap((day) =>
-      (week[(readWeekday(today) + day) % 7] ?? []).map(([start, end]): Slot => [
-        day,
-        Math.round(start * 60),
-        Math.round(end * 60),
-      ]),
-    );
+/** Vrai si une règle vaut ce jour-là. */
+export const isRuleOn = (rule: HourRule, date: string): boolean => isRuleOnDay(rule, describeDay(date));
+
+/** Une date par fuseau, au plus : hier, aujourd'hui et demain. */
+const KEPT_CALENDARS = 4;
+const calendars = new Map<string, readonly CalendarDay[]>();
+
+/** Les jours qui viennent, comptés une fois pour toutes les églises. */
+function readCalendar(today: string): readonly CalendarDay[] {
+  const known = calendars.get(today);
+  if (known !== undefined) return known;
+  const days = Array.from({ length: HORIZON.rules }, (_, day) => describeDay(addDays(today, day)));
+  if (calendars.size >= KEPT_CALENDARS) calendars.clear();
+  calendars.set(today, days);
+  return days;
+}
+
+function* walkRules(rules: readonly HourRule[], today: string): Generator<Slot> {
+  if (rules.length === 0) return;
+  for (const [day, own] of readCalendar(today).entries()) {
+    const slots = rules
+      .filter((rule) => isRuleOnDay(rule, own))
+      .map(([, start, end, , , note]): Slot => [day, start, end || 0, note]);
+    yield* slots.length > 1 ? slots.sort((one, other) => one[1] - other[1]) : slots;
   }
-  if (rules !== undefined) {
-    return Array.from({ length: HORIZON.rules }, (_, day) => day)
-      .flatMap((day) => {
-        const date = addDays(today, day);
-        return rules
-          .filter((rule) => isRuleOn(rule, date))
-          .map(([, start, end, , , note]): Slot => [day, start, end || 0, note]);
-      })
-      .sort((one, other) => one[0] - other[0] || one[1] - other[1]);
+}
+
+function* walkWeek(week: NonNullable<Church['week']>, today: string): Generator<Slot> {
+  const first = readWeekday(today);
+  for (let day = 0; day < HORIZON.week; day++) {
+    for (const [start, end] of week[(first + day) % 7] ?? [])
+      yield [day, Math.round(start * 60), Math.round(end * 60)];
   }
+}
+
+function* walkDates(dates: readonly number[], today: string, releaseDate: string): Generator<Slot> {
+  if (dates.length === 0) return;
   const elapsed = countDays(releaseDate, today);
-  return Array.from({ length: Math.floor(dates.length / 3) }, (_, index): Slot => {
-    const [day = 0, start = 0, end = 0] = dates.slice(3 * index, 3 * index + 3);
-    return [day - elapsed, start, end];
-  });
+  for (let at = 0; at + 2 < dates.length; at += 3)
+    yield [(dates[at] ?? 0) - elapsed, dates[at + 1] ?? 0, dates[at + 2] ?? 0];
 }
 
-/** Confessions qui restent à venir. */
-export function listComingSlots(church: Church, now: LocalTime, releaseDate: string): readonly Slot[] {
-  return listSlots(church, now.date, releaseDate).filter(
-    ([day, start, end]) => day > 0 || (day === 0 && (end || start) > now.minute),
-  );
+/** Heures d'une église, de la plus proche à la plus lointaine : qui ne veut que la première s'arrête à elle. */
+function* walkSlots({ week, rules, dates = [] }: Church, today: string, releaseDate: string) {
+  if (week !== undefined) yield* walkWeek(week, today);
+  else if (rules !== undefined) yield* walkRules(rules, today);
+  else yield* walkDates(dates, today, releaseDate);
+}
+
+const usualRules = new WeakMap<readonly string[], readonly HourRule[]>();
+
+/** Horaire habituel que disent les phrases d'une paroisse, lues une fois. */
+function readUsualRules(sentences: readonly string[] = []): readonly HourRule[] {
+  const known = usualRules.get(sentences) ?? readWeeklyRules(sentences);
+  usualRules.set(sentences, known);
+  return known;
+}
+
+/** Confessions qui restent à venir : les dates annoncées ; une fois passées, l'horaire habituel de la paroisse. */
+function* walkComing(church: Church, now: LocalTime, releaseDate: string): Generator<Slot> {
+  const isComing = ([day, start, end]: Slot) => day > 0 || (day === 0 && (end || start) > now.minute);
+  let hasSlot = false;
+  for (const slot of walkSlots(church, now.date, releaseDate)) {
+    if (!isComing(slot)) continue;
+    hasSlot = true;
+    yield slot;
+  }
+  if (hasSlot || church.dates === undefined) return;
+  for (const slot of walkRules(readUsualRules(church.sentences), now.date)) if (isComing(slot)) yield slot;
+}
+
+export const listComingSlots = (church: Church, now: LocalTime, releaseDate: string): readonly Slot[] => [
+  ...walkComing(church, now, releaseDate),
+];
+
+/** La première qui convient, sans calculer les suivantes. */
+export function findComingSlot(
+  church: Church,
+  now: LocalTime,
+  releaseDate: string,
+  accepts: (slot: Slot) => boolean,
+): Slot | undefined {
+  for (const slot of walkComing(church, now, releaseDate)) if (accepts(slot)) return slot;
+  return undefined;
 }
 
 export function writeMinute(minute: number): string {
@@ -129,6 +194,12 @@ export const writeSlot = ([day, start, end]: Slot, now: LocalTime): string =>
   day === 0 && end !== 0 && start <= now.minute
     ? `Maintenant, jusqu’à ${writeMinute(end)}`
     : `${nameSlotDay(now.date, day)} ${writeRange(start, end)}`;
+
+/** « Confession : aujourd'hui de 12 h 45 à 13 h 30 ». Seule sous le nom d'une église, une heure passerait pour une messe. */
+export function writeConfession(slot: Slot, now: LocalTime): string {
+  const words = writeSlot(slot, now);
+  return `Confession : ${words.charAt(0).toLowerCase()}${words.slice(1)}`;
+}
 
 const joinWords = (words: readonly string[]): string =>
   words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} et ${words.at(-1)}`;
@@ -187,12 +258,26 @@ export const writeSentence = (sentence: string): string =>
     )
     .replace(/\.$/u, '');
 
-/** Vrai si l'annuaire n'a pas vérifié cet horaire depuis longtemps. */
+/** Vrai si l'annuaire n'a pas vérifié cet horaire depuis longtemps, ou ne dit pas quand. */
 export const isOld = ({ rules, verified }: Church, today: string): boolean =>
   rules !== undefined && (!verified || countDays(verified, today) > OLD_DAYS);
 
+/** « Horaire vérifié le 3 mars 2026 », ou « Date de vérification inconnue ». */
 export const writeVerified = ({ verified }: Church): string =>
-  verified ? writeDate(verified) : 'date inconnue';
+  verified ? `Horaire vérifié le ${writeDate(verified)}` : 'Date de vérification inconnue';
+
+/** Jour du relevé de Montréal, fait à la main. */
+const HAND_DATE = '2026-12-23';
+
+/**
+ * D'où vient une heure et de quand elle est : « Horaire de Confessio au 28 décembre 2026 » ; vide pour un relevé qui n'en a pas.
+ * @param timesDate Jour des horaires de Confessio.
+ */
+export function writeSurveyDate(church: Church, timesDate: string): string {
+  if (church.source === 'c') return timesDate === '' ? '' : `Horaire de Confessio au ${writeDate(timesDate)}`;
+  if (church.source === 'm') return `Horaire relevé à la main le ${writeDate(HAND_DATE)}`;
+  return church.rules === undefined ? '' : writeVerified(church);
+}
 
 /** Jours où un horaire ordinaire ne vaut plus guère. */
 export const isFeastDay = (date: string): boolean => /-(12-2[45]|12-31|01-01|01-06)$/.test(date);

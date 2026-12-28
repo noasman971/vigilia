@@ -1,10 +1,11 @@
 // Écran d'une heure de l'office, avec la vraie base : la tête, les huit heures, les feuilles, la reprise, minuit.
 import { act, cleanup, fireEvent, userEvent, within } from '@testing-library/react-native';
 import { screen, testRouter } from 'expo-router/testing-library';
-import { AccessibilityInfo, StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet, type ViewStyle } from 'react-native';
 import type { WindowSize } from '../src/layout/screen-shape';
 import { saveHourPosition } from '../src/preferences/hour-position';
 import { createSettingsSession } from '../src/preferences/stored-settings';
+import * as hourBlocks from '../src/screens/office/hour-blocks';
 import * as hourHeading from '../src/screens/office/hour-heading';
 import * as hourPage from '../src/screens/office/hour-page';
 import { COLORS } from '../src/theme/tokens';
@@ -72,6 +73,44 @@ it('une heure du jour : sa tête et ses parties', async () => {
   // À midi, rien d'autre à proposer que ce jour ; et Complies n'est pas « maintenant ».
   expect(screen.queryByRole('button', { name: /^Complies d’/ })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Complies, maintenant' })).toBeNull();
+});
+
+it('la date est soulignée, et ouvre le calendrier', async () => {
+  await openApp(COMPLINE);
+  const date = queryDate(LAST_NIGHT)!;
+  const underline = date.queryAll(
+    ({ props }) => (StyleSheet.flatten(props.style as ViewStyle)?.borderBottomWidth ?? 0) !== 0,
+  );
+  expect(underline).toHaveLength(1);
+  expect(within(underline[0]!).getByText(/^Mercredi/)).toBeOnTheScreen();
+  await press(LAST_NIGHT);
+  expect(screen).toHavePathname('/calendrier');
+});
+
+describe('gravures', () => {
+  /** Images de la page, sans celle de la couverture. */
+  const countPictures = () => screen.root!.queryAll(({ type }) => type === 'Image').length - 1;
+
+  it('l’heure a les siennes ; « Dessins » les ôte et les rend', async () => {
+    await openApp(COMPLINE);
+    // Complies : la nuit à l'hymne, la Présentation au cantique de Siméon, l'Annonciation à l'antienne de la Vierge.
+    expect(countPictures()).toBe(3);
+    await press('Réglages de lecture');
+    await userEvent.setup().press(screen.getByRole('switch', { name: 'Dessins' }));
+    expect(countPictures()).toBe(0);
+    await userEvent.setup().press(screen.getByRole('switch', { name: 'Dessins' }));
+    expect(countPictures()).toBe(3);
+  });
+
+  it('le thème « Église » n’en a aucune, et ne laisse pas de bloc vide', async () => {
+    createSettingsSession(preferences).update({ theme: 'church' });
+    const build = jest.spyOn(hourBlocks, 'buildHourBlocks');
+    await openApp(COMPLINE);
+    const { blocks } = build.mock.results.at(-1)?.value as hourBlocks.HourBlocks;
+    build.mockRestore();
+    expect(blocks.filter(({ kind }) => kind === 'engraving')).toEqual([]);
+    expect(screen.root!.queryAll(({ type }) => type === 'Image')).toEqual([]);
+  });
 });
 
 it('la tête se dessine avant que l’heure ne se compose', async () => {
@@ -254,7 +293,7 @@ it('changer de thème pendant la lecture refait les titres : repeints à leur pl
     );
   // Le lieu lu, dans la barre de lecture, a un interligne serré lui aussi.
   const before = [...readTitles(), within(getParts()).getByText(/^Début/)];
-  await press('Aa, réglages de lecture');
+  await press('Réglages de lecture');
   await userEvent.setup().press(screen.getByRole('radio', { name: 'Thème : Sombre' }));
   for (const title of before) expect(title).not.toBeOnTheScreen();
   for (const title of readTitles()) expect(title).toHaveStyle({ color: COLORS.dark.ink });
@@ -268,7 +307,7 @@ it('changer de thème pendant la lecture refait les lettrines : repeintes à leu
       .getAllByText(/^\p{Lu}$/u, { includeHiddenElements: true })
       .find(({ props }) => StyleSheet.flatten(props.style).fontFamily === FONT.capital)!;
   const before = readCapital();
-  await press('Aa, réglages de lecture');
+  await press('Réglages de lecture');
   await userEvent.setup().press(screen.getByRole('radio', { name: 'Thème : Sombre' }));
   expect(before).not.toBeOnTheScreen();
   expect(readCapital()).toHaveStyle({ color: COLORS.dark.ink });

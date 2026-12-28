@@ -5,6 +5,7 @@ import {
   BIBLE_NOTES_KEY,
   EMPTY_NOTES,
   listHighlights,
+  MAX_MARKS,
   writeNote,
   type BibleNotes,
 } from '../../../src/screens/bible/bible-notes.ts';
@@ -195,6 +196,43 @@ describe('sur le téléphone', () => {
 });
 
 describe('session', () => {
+  const makeMarks = (count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      ...{ id: `b-${index}`, kind: 'bookmark', at: 1 },
+      ...{ bible: 'fillion', book: 'ps', chapter: index + 1 },
+    }));
+  const openFull = (more: Readonly<Record<string, string>> = {}) => {
+    const phone = createMemoryStore({
+      ...{ [BIBLE_NOTES_KEY]: JSON.stringify({ ...EMPTY_NOTES, marks: makeMarks(MAX_MARKS) }) },
+      ...more,
+    });
+    const onFull = vi.fn();
+    return { ...phone, onFull, session: createBibleNotesSession(phone.store, onFull) };
+  };
+
+  it('réserve pleine : une marque de plus est refusée, le dit, et ne change rien', () => {
+    const { values, onFull, session } = openFull();
+    const [before, stored] = [session.get(), values.get(BIBLE_NOTES_KEY)];
+    const write = (notes: BibleNotes) =>
+      writeNote(notes, [{ bible: 'fillion', book: 'jn', chapter: 3 }], [16], 'de trop', 5);
+    expect(session.change(write)).toBe(false);
+    expect(onFull).toHaveBeenCalledTimes(1);
+    expect(session.get()).toBe(before);
+    expect(values.get(BIBLE_NOTES_KEY)).toBe(stored);
+    // Une place faite, la même marque se pose.
+    session.change((notes) => ({ ...notes, marks: notes.marks.slice(1) }));
+    expect(session.change(write)).toBe(true);
+    expect(onFull).toHaveBeenCalledTimes(1);
+  });
+
+  it('réserve pleine : les marques du premier enregistrement se reprennent quand même', () => {
+    const { values, onFull, session } = openFull({ [FORMER_NOTES_KEY]: JSON.stringify(FORMER) });
+    session.takeFormerNotes(listNumbers);
+    expect(session.get().marks).toHaveLength(MAX_MARKS + 5);
+    expect(values.has(FORMER_NOTES_KEY)).toBe(false);
+    expect(onFull).not.toHaveBeenCalled();
+  });
+
   it('prévient les écrans à chaque changement, et dit si rien n’a pu être gardé', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const { store, values } = createMemoryStore();

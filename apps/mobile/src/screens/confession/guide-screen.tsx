@@ -10,6 +10,7 @@ import { useSectionGround } from '../../theme/use-ground';
 import { AppText, TextSpan } from '../../ui/app-text';
 import { PageHeader, ScrollPage } from '../../ui/page';
 import { PictureFigure } from '../../ui/picture-cards';
+import { DiaryNotice } from './diary-notice';
 import { describeSince, listFaults } from './fault-words';
 
 const Strong = ({ children }: { readonly children: string }) => (
@@ -58,6 +59,7 @@ export function ConfessionGuideScreen() {
   ];
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="Se confesser pas à pas" />}>
+      <DiaryNotice />
       <PictureFigure gravure="confession" focus={[50, 42]} ink={ink} />
       <View style={styles.steps}>
         {steps.map((step, index) => (

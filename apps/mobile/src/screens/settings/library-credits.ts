@@ -15,20 +15,18 @@ export type LibraryCredit = {
 const NO_ADDRESS = /\.invalid\/?$/u;
 const endSentence = (text: string): string => (text === '' || /[.!?]$/u.test(text) ? text : `${text}.`);
 
-/** L'ODbL demande de donner la base dérivée à qui la reçoit dans l'app. */
-function describeDerivedBase(id: string, isInRepository: boolean): string {
-  return isInRepository
-    ? `Cette base dérivée, sous la même licence : ${SOURCE_CODE_URL}/tree/main/content/bibliotheque/${id}`
-    : `Cette base dérivée, sous la même licence, se demande ici : ${SOURCE_CODE_URL}/issues`;
-}
+/** L'ODbL demande de donner la base dérivée à qui la reçoit dans l'app. Aucun texte n'est dans le dépôt : elle se demande. */
+const DERIVED_BASE = `Cette base dérivée, sous la même licence, se demande ici : ${SOURCE_CODE_URL}/issues`;
 
 function readCredit(source: unknown): LibraryCredit | null {
   if (!isRecord(source)) return null;
-  const { id, name, authors, edition, url, license, inRepository } = source;
+  const { id, name, authors, edition, url, license, toProve } = source;
   if (typeof id !== 'string' || typeof name !== 'string' || !Array.isArray(authors)) return null;
   if (typeof edition !== 'string' || typeof url !== 'string' || typeof license !== 'string') return null;
   const lines = [authors.join(', '), edition, license].map(endSentence).filter((line) => line !== '');
-  if (license.includes('ODbL')) lines.push(describeDerivedBase(id, inRepository === true));
+  if (license.includes('ODbL')) lines.push(DERIVED_BASE);
+  // Un texte pas encore relu, ou sans accord, le dit ici.
+  if (typeof toProve === 'string') lines.push(`Reste à faire : ${endSentence(toProve)}`);
   return { id, name, lines, url: NO_ADDRESS.test(url) ? '' : url };
 }
 

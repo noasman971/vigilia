@@ -42,6 +42,7 @@ type DayPageProps = {
 
 function DayPage({ today, day }: DayPageProps) {
   const { date } = day.day;
+  const isToday = date === today;
   const { scrollRef, calendarRef } = useCalendarRequest();
   return (
     <ScrollPage bottom="tabs" isFullBleed scrollRef={scrollRef}>
@@ -54,10 +55,10 @@ function DayPage({ today, day }: DayPageProps) {
         <CalendarCard today={today} chosenDate={date} onChoose={(next) => chooseDay(next, today)} />
       </View>
       <DayChange date={date}>
-        <DayVerse date={date} />
-        <TodaySection today={day} />
+        <DayVerse today={day} />
+        <TodaySection today={day} isToday={isToday} />
         <MomentSection date={date} />
-        {day.tomorrow !== null && <TomorrowSection day={day.tomorrow} />}
+        {day.tomorrow !== null && <TomorrowSection day={day.tomorrow} isTomorrow={isToday} />}
       </DayChange>
     </ScrollPage>
   );

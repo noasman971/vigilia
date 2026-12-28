@@ -56,6 +56,7 @@ describe('noms courts', () => {
       'Tours',
       'Crampon',
     ]);
+    expect(nameVersions(offered[0].bible, null)).toBe('Fillion');
     const both = nameVersions(offered[0].bible, offered[1]!.bible);
     expect(both.normalize('NFKC')).toBe('Fillion et Vulgate');
     expect(both).not.toContain(' ');

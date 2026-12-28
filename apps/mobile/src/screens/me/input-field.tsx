@@ -18,6 +18,8 @@ export type InputFieldProps = {
   /** Latin : ni correction, ni remplissage automatique. */
   readonly language?: 'fr' | 'la';
   readonly isName?: boolean;
+  /** Mots que personne d'autre ne doit lire : ni correction, ni vérification, ni suggestion du clavier. */
+  readonly isSecret?: boolean;
   readonly isMultiline?: boolean;
   /** Vrai : posé sur une carte, le champ prend le fond de la page. */
   readonly isOnBlock?: boolean;
@@ -26,11 +28,11 @@ export type InputFieldProps = {
 /** Champ de texte et son nom au-dessus. */
 export function InputField(props: InputFieldProps) {
   const { ref, label, spokenLabel, value, onChange, maxLength, example = null, language = 'fr' } = props;
-  const { isName = false, isMultiline = false, isOnBlock = false } = props;
+  const { isName = false, isSecret = false, isMultiline = false, isOnBlock = false } = props;
   const { colors, name, shape } = useAppTheme();
   const [isFocused, setFocused] = useState(false);
   const { fontSize } = resolveTypeSize('ui', shape.fontScale, shape.width);
-  const isPlain = isName || language === 'la';
+  const isPlain = isName || isSecret || language === 'la';
   return (
     <View style={styles.field}>
       <ControlName type="small" tone="inkSoft">
@@ -48,6 +50,7 @@ export function InputField(props: InputFieldProps) {
         allowFontScaling={false}
         autoCapitalize={isName ? 'words' : 'sentences'}
         autoComplete="off"
+        // Éteinte, elle ôte aussi les suggestions du clavier (Android : `TYPE_TEXT_FLAG_NO_SUGGESTIONS`).
         autoCorrect={!isPlain}
         disableFullscreenUI
         importantForAutofill="no"

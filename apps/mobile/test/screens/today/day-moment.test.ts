@@ -1,11 +1,13 @@
 import { expect, test } from 'vitest';
 import { findDayMoment } from '../../../src/gravures/choose-gravure.ts';
 import {
-  hasAngelusText,
+  hasReginaTile,
   isEvening,
+  selectAngelus,
   selectFirstPrayer,
   selectNightHour,
   writeHourAddress,
+  type AngelusName,
 } from '../../../src/screens/today/day-moment.ts';
 
 const DATE = '2026-12-26';
@@ -24,18 +26,17 @@ test('« Bonsoir » de 17 h à 5 h du matin', () => {
 });
 
 test('le premier bouton : la prière du matin, l’angélus à midi, la prière du soir et de la nuit', () => {
-  const read = (hour: number, hasAngelus = true) => selectFirstPrayer(hour, NOW, hasAngelus);
+  const read = (hour: number, angelus: AngelusName | null = 'Angélus') =>
+    selectFirstPrayer(hour, NOW, angelus);
   const goToMoment = (id: string) => ({ pathname: '/moment/[id]', params: { id } });
   expect(read(7)).toEqual({ label: 'Prière du matin', address: goToMoment('matin') });
-  expect(read(12)).toEqual({
-    label: 'L’angélus',
-    address: { pathname: '/oraison/[id]', params: { id: 'angelus' } },
-  });
+  expect(read(12)).toEqual({ label: 'L’angélus', address: '/angelus' });
+  expect(read(12, 'Regina cæli')).toEqual({ label: 'Regina cæli', address: '/angelus' });
   for (const hour of [20, 23, 1]) {
     expect(read(hour)).toEqual({ label: 'Prière du soir', address: goToMoment('soir') });
   }
   // Sans le texte de l'angélus, l'heure de l'office du moment.
-  expect(read(12, false)).toEqual({ label: 'Sexte', address: NOW.address });
+  expect(read(12, null)).toEqual({ label: 'Sexte', address: NOW.address });
 });
 
 test('l’heure qui finit la journée : les Complies ; passé minuit, les Matines du nouveau jour', () => {
@@ -48,8 +49,15 @@ test('l’heure qui finit la journée : les Complies ; passé minuit, les Matine
   });
 });
 
-test('le Regina cæli au temps pascal seulement : l’app n’a pas le texte de l’Angélus', () => {
+test('au temps pascal, le Regina cæli, que l’app ait ou non le texte de l’Angélus', () => {
   // Pâques 2026 : 5 avril. Il cesse le samedi après la Pentecôte, 30 mai.
   const dates = ['2026-04-04', '2026-04-05', '2026-05-30', '2026-05-31', '2026-12-26'];
-  expect(dates.map(hasAngelusText)).toEqual([false, true, true, false, false]);
+  const [regina, angelus] = ['Regina cæli', 'Angélus'];
+  expect(dates.map((date) => selectAngelus(date, true))).toEqual([angelus, regina, regina, angelus, angelus]);
+  expect(dates.map((date) => selectAngelus(date, false))).toEqual([null, regina, regina, null, null]);
+});
+
+test('la tuile du Regina cæli : à midi, le premier bouton y mène déjà', () => {
+  expect(HOURS.filter((hour) => !hasReginaTile('Regina cæli', hour))).toEqual([11, 12, 13, 14, 15, 16]);
+  expect(HOURS.some((hour) => hasReginaTile('Angélus', hour) || hasReginaTile(null, hour))).toBe(false);
 });

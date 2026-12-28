@@ -19,7 +19,6 @@ export const SETTING_CHOICES = {
   prayerSize: PRAYER_SIZES,
   leading: ['tight', 'normal', 'wide'],
   language: ['latin', 'french', 'both'],
-  letter: ['garamond', 'cormorant', 'simple'],
   massForm: ['low', 'sung'],
   hand: ['left', 'right'],
   bars: ['hide', 'stay'],
@@ -44,8 +43,6 @@ export type AppSettings = {
   readonly prayerSize: (typeof PRAYER_SIZES)[number];
   readonly leading: keyof typeof LEADINGS;
   readonly language: (typeof SETTING_CHOICES.language)[number];
-  /** Lettre du texte prié. */
-  readonly letter: (typeof SETTING_CHOICES.letter)[number];
   /** Messe basse, ou chantée : les attitudes et quelques gestes changent. */
   readonly massForm: (typeof SETTING_CHOICES.massForm)[number];
   readonly showRubrics: boolean;
@@ -74,6 +71,8 @@ export type AppSettings = {
   readonly rosaryForm: (typeof SETTING_CHOICES.rosaryForm)[number];
   /** Langue des prières du chapelet. Sans texte français dans l'app, il est en latin. */
   readonly rosaryLanguage: (typeof SETTING_CHOICES.rosaryLanguage)[number];
+  /** Les mystères lumineux (2002) sont proposés. Faux : l’app n’en parle pas. */
+  readonly showLuminousMysteries: boolean;
   readonly resumeReading: boolean;
   readonly popeName: NameForms;
   readonly bishopName: NameForms;
@@ -85,7 +84,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
   prayerSize: 20,
   leading: 'normal',
   language: 'both',
-  letter: 'garamond',
   massForm: 'low',
   showRubrics: true,
   showVerseNumbers: true,
@@ -103,6 +101,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   showRosaryText: true,
   rosaryForm: 'simple',
   rosaryLanguage: 'both',
+  showLuminousMysteries: false,
   resumeReading: true,
   popeName: { accusative: '', ablative: '' },
   bishopName: { accusative: '', ablative: '' },
@@ -123,9 +122,21 @@ function readField(key: keyof AppSettings, value: unknown): AppSettings[keyof Ap
   return choices.includes(value) ? (value as AppSettings[keyof AppSettings]) : initial;
 }
 
-/** Réglages lus depuis un enregistrement (JSON déjà analysé, forme inconnue). */
+/** Valeurs de départ d'avant les textes français de la messe. L'app les écrivait sans que personne les ait choisies. */
+const FORMER_STARTS: Partial<AppSettings> = { language: 'latin', showExplanations: false };
+
+/** Vrai : valeur de départ d'une ancienne version, reconnue à ce qu'elle ne garde pas `massForm`, venu avec le français. */
+const isFormerStart = (source: Readonly<Record<string, unknown>>, key: keyof AppSettings): boolean =>
+  !('massForm' in source) && FORMER_STARTS[key] !== undefined && source[key] === FORMER_STARTS[key];
+
+/**
+ * Réglages lus depuis un enregistrement (JSON déjà analysé, forme inconnue) ou une sauvegarde. Un réglage que l'app n'a
+ * plus, comme le choix de la lettre, s'ignore.
+ */
 export function parseSettings(stored: unknown): AppSettings {
   const source = isRecord(stored) ? stored : {};
   const keys = Object.keys(DEFAULT_SETTINGS) as (keyof AppSettings)[];
-  return Object.fromEntries(keys.map((key) => [key, readField(key, source[key])])) as AppSettings;
+  return Object.fromEntries(
+    keys.map((key) => [key, readField(key, isFormerStart(source, key) ? undefined : source[key])]),
+  ) as AppSettings;
 }

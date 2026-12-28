@@ -141,6 +141,16 @@ describe('buildHourBlocks', () => {
     expect(list().marks).toBe(page.marks);
   });
 
+  test('avec les gravures : celle de l’heure sous le titre de son hymne, sans repère à elle', () => {
+    const complines = buildPage([hourPart('hymn', [piece(LOREM)]), hourPart('oration', [piece(LOREM)])]);
+    const { blocks, marks } = list({ page: complines, showEngravings: true });
+    expect(blocks.map(({ kind }) => kind)).toEqual([
+      ...['hourHeading', 'partTitle', 'engraving', 'text', 'partTitle', 'text'],
+    ]);
+    expect(blocks[2]).toMatchObject({ partId: 'hymn', name: 'nuit' });
+    expect(marks).toBe(complines.marks);
+  });
+
   test('textes d’avant gardés : un encart, une fois, sous la tête', () => {
     expect(kinds({ keepsPreviousVersion: true })).toEqual([
       ...['hourHeading', 'previousVersion'],

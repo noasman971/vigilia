@@ -1,4 +1,5 @@
 /** Adresse du chapelet : `/chapelet?serie=joyful&mystere=2`, `/chapelet?forme=mercy`. Pur. */
+import { MARIAN, MERCY } from '../../devotions/rosary-forms.ts';
 import { DECADES, MYSTERY_SERIES, type Decade, type MysterySeries } from '../../devotions/rosary-steps.ts';
 import type { Param } from '../../navigation/address-params.ts';
 
@@ -11,6 +12,10 @@ export type RosaryRequest = {
   /** Autre chapelet de la bibliothèque : `douleurs`, `michel`… */
   readonly rosaryId?: string;
 };
+
+/** Clé du chapelet demandé ; sans rien de demandé, le Rosaire. */
+export const findAskedRosary = ({ isMercy, rosaryId }: RosaryRequest): string =>
+  isMercy ? MERCY : (rosaryId ?? MARIAN);
 
 /** Lit les paramètres ; une valeur inconnue ne demande rien. */
 export const readRosaryRequest = (

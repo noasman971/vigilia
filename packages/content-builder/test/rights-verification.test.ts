@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { appendFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { TextSource } from '@vigilia/content-schema';
 import { verifyRights } from '../src/rights-verification.ts';
 import {
@@ -18,6 +18,9 @@ import {
   runGit,
   writeRepositoryFile,
 } from './git-repository.ts';
+
+// Chaque essai lance Git plusieurs fois : sur un poste chargé, cinq secondes n'y suffisent pas.
+vi.setConfig({ testTimeout: 60_000 });
 
 const STANDARD_GITIGNORE = ['content/build/', 'content/private/', '.cache/', '*.sqlite', ''].join('\n');
 
@@ -206,13 +209,16 @@ describe('verifyRights', () => {
   test('sous content/, seules les fiches de content/sources sont admises', () => {
     writeRepositoryFile(repositoryRoot, 'content/original/12-08.txt', '[Introitus]\nGaudens gaudebo\n');
     writeRepositoryFile(repositoryRoot, 'content/sources/notes.txt', 'brouillon');
+    // Une source a beau être libre : son texte n'entre pas dans le dépôt pour autant (ADR 0016).
+    writeRepositoryFile(repositoryRoot, 'content/bibliotheque/exemple/gn.json', '{}');
     writeRepositoryFile(repositoryRoot, 'content/README.md', '# Contenu\n');
 
     const { problems } = verifyRights(repositoryRoot);
 
     expect(problems).toEqual([
-      'content/original/12-08.txt : fichier de contenu sans fiche. Sous content/, seuls les fiches content/sources/*.json et les textes de content/bibliotheque sont admis.',
-      'content/sources/notes.txt : fichier de contenu sans fiche. Sous content/, seuls les fiches content/sources/*.json et les textes de content/bibliotheque sont admis.',
+      'content/bibliotheque/exemple/gn.json : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises : les textes restent dans content/private.',
+      'content/original/12-08.txt : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises : les textes restent dans content/private.',
+      'content/sources/notes.txt : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises : les textes restent dans content/private.',
     ]);
   });
 

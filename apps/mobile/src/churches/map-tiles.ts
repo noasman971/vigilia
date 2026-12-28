@@ -1,6 +1,7 @@
 /** Fond de carte de la bibliothèque : tuiles OpenFreeMap simplifiées, à trois niveaux. */
 import type { Library } from '../library/library-types.ts';
 import { FAR } from './church-directory.ts';
+import { projectLat, projectLon, type Point } from './church-geometry.ts';
 import type { MapScale } from './map-camera.ts';
 
 /** Nom sur la carte : place dans la tuile, mot, importance (petit : important). */
@@ -52,6 +53,14 @@ function readTile(library: Library, key: string): MapTile | null {
   if (cache.size >= KEPT_TILES && oldest !== undefined) cache.delete(oldest);
   cache.set(key, tile);
   return tile;
+}
+
+/** Vrai si la bibliothèque a le fond de carte de ce lieu. Des ronds sur un fond nu ne diraient pas où sont les églises. */
+export function hasMapGround(library: Library, { lat, lon }: Point): boolean {
+  const [{ zoom }] = LEVELS;
+  const side = (2 * Math.PI) / 2 ** zoom;
+  const [column, row] = [(projectLon(lon) + Math.PI) / side, (Math.PI - projectLat(lat)) / side];
+  return readTile(library, `${zoom}/${Math.floor(column)}/${Math.floor(row)}`) !== null;
 }
 
 /** Tuiles de la vue, d'un fond à l'autre ; ce que la bibliothèque n'a pas reste nu. */

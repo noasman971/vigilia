@@ -1,7 +1,9 @@
 /**
- * Page de lecture d'une heure, à plat : la tête, les encarts, le texte. Tout est un enfant direct du défilement : la place de lecture et le fil comptent ces blocs-là. Pur.
+ * Page de lecture d'une heure, à plat : la tête, les encarts, le texte et ses gravures. Tout est un enfant direct du
+ * défilement : la place de lecture et le fil comptent ces blocs-là. Pur.
  */
 import type { ReadingBlock, ReadingMark } from '../../reading/reading-types.ts';
+import { addEngravings, type EngravingBlock } from './hour-engravings.ts';
 import type { HourHeading } from './hour-heading.ts';
 import type { HourPage, HourPageBlock } from './hour-page.ts';
 
@@ -11,7 +13,7 @@ type ScreenBlock =
   | { readonly kind: 'previousVersion' };
 
 /** Bloc de l'écran d'une heure. */
-export type HourScreenBlock = HourPageBlock | (ReadingBlock & ScreenBlock);
+export type HourScreenBlock = HourPageBlock | EngravingBlock | (ReadingBlock & ScreenBlock);
 
 export type HourBlocks = {
   readonly blocks: readonly HourScreenBlock[];
@@ -29,6 +31,8 @@ const createBlock = (partId: string, content: ScreenBlock): HourScreenBlock => (
 export type HourBlocksOptions = {
   readonly heading: HourHeading;
   readonly page: HourPage;
+  /** Vrai : les gravures se posent dans le texte. */
+  readonly showEngravings: boolean;
   readonly keepsPreviousVersion: boolean;
 };
 
@@ -41,9 +45,11 @@ function listHeadBlocks({ heading, keepsPreviousVersion }: HourBlocksOptions): H
   return contents.filter((content) => content !== null).map((content) => createBlock(HEAD_PART, content));
 }
 
-/** Blocs et repères de l'écran : le texte seul, comme sur la maquette. */
+/** Blocs et repères de l'écran. Les repères restent sur le texte : une gravure n'en porte pas. */
 export function buildHourBlocks(options: HourBlocksOptions): HourBlocks {
-  const { page } = options;
-  const blocks = page.parts.flatMap(({ id }) => page.blocks.filter(({ partId }) => partId === id));
+  const { heading, page, showEngravings } = options;
+  const color = heading.office?.colorLine?.color ?? null;
+  const texts = showEngravings ? addEngravings(page.blocks, { hour: heading.hour, color }) : page.blocks;
+  const blocks = page.parts.flatMap(({ id }) => texts.filter(({ partId }) => partId === id));
   return { blocks: [...listHeadBlocks(options), ...blocks], marks: page.marks };
 }

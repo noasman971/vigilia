@@ -8,6 +8,7 @@ import { SPACE } from '../../theme/tokens';
 import { BottomSheet } from '../../ui/bottom-sheet';
 import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { Row, RowGroup } from '../../ui/rows';
+import { linkToIntroduction, type IntroductionParams } from './bible-address';
 import { layoutIntroduction, readPieces } from './commentary-text';
 import { CommentaryView } from './commentary-view';
 import {
@@ -15,6 +16,7 @@ import {
   COMMENTATOR_WORDS,
   listGeneralIntroductions,
   readCommentaryBook,
+  readCommentatorName,
 } from './commentators';
 import { nameBook } from './reference';
 
@@ -30,10 +32,11 @@ function readNote(notes: unknown, number: number): string | null {
 
 /** Introduction d'un livre par son commentateur, puis les introductions générales de Fillion. */
 export function IntroductionScreen() {
-  const { livre = 'jn', partie } = useLocalSearchParams<{ livre?: string; partie?: string }>();
+  const { livre = 'jn', auteur, partie } = useLocalSearchParams<IntroductionParams>();
   const router = useRouter();
   const library = useLibrary();
-  const commentator = chooseCommentator(useDiary().commentator, livre);
+  const { commentator: chosen } = useDiary();
+  const commentator = readCommentatorName(auteur) ?? chooseCommentator(chosen, livre);
   const book = library?.books.find(({ id }) => id === livre) ?? null;
   const document = readCommentaryBook(library, commentator, livre);
   const own = document?.introduction ?? [];
@@ -50,11 +53,7 @@ export function IntroductionScreen() {
   const general = readGeneral(part);
   const ownTitle = book === null ? 'Introduction' : `Introduction, ${nameBook(book)}`;
   const paragraphs = general === null ? own : general.p;
-  const open = (next: string | undefined) =>
-    router.replace({
-      pathname: '/bible/introduction',
-      params: next === undefined ? { livre } : { livre, partie: next },
-    });
+  const open = (next: string | undefined) => router.replace(linkToIntroduction(livre, commentator, next));
   const openNote = (number: number) => {
     const text = readNote(general === null ? document?.notes : general.n, number);
     if (text === null) return;

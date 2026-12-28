@@ -559,6 +559,13 @@ La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `
   dimanches, et des fêtes de Iʳᵉ classe comme la Toussaint après le Christ Roi). Restent sans mention, outre les féries et les
   fêtes sans premières Vêpres : Pâques et les jours de son octave et de celle de la Pentecôte ; les dimanches dont la veille
   ne fait pas mémoire.
+- **En tête** : la date est soulignée ; la toucher ouvre le calendrier.
+- **Gravures** (`hour-engravings.ts`) : à Matines, sous l'invitatoire, devant la première référence d'un évangile
+  (l'évangéliste) et au *Te Deum*. Aux autres heures, sous le titre de l'hymne, ou de la psalmodie si l'heure n'a pas d'hymne ; à
+  Vêpres et à Complies, aussi au cantique de l'Évangile ; à Complies, aussi à l'antienne à la Vierge. Aucune sous une partie
+  omise ou absente. Le réglage « Dessins » les ôte toutes ; le thème « Église » n'en a aucune. Aucun texte ne change de place.
+- **Source** : un appui long sur le titre d'une partie ouvre la feuille qui dit d'où vient son texte. Un lecteur d'écran a l'action
+  « Voir la source ».
 - **Récitant** : « Dómine, exáudi », valeur par défaut du moteur (n. 247). L'app n'a pas encore de réglage « prêtre ou
   diacre » : ADR 0010, section 10, point 9.
 - **Vérifié** le 25 décembre 2026, sur 4 608 heures : les huit de chaque jour de 2026, celles de dix jours à part, et du premier

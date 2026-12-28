@@ -3,7 +3,7 @@ import { describeScreenShape } from '../../src/layout/screen-shape.ts';
 import {
   CHEVRON_GAP,
   CHEVRON_SIZE,
-  fitsOneLine,
+  fitsBeside,
   NAME_LEADING,
   READING_ROW_PADDING,
   READING_ROW_SIDE,
@@ -125,8 +125,14 @@ describe('describeRimLayout', () => {
       ...{ tabRowHeight: 60, tabRimHeight: 61, readingRimHeight: 131 },
     });
     expect(readingRow).toMatchObject({ height: 50, gapAbove: 8, gapBelow: 12, hasChevron: true });
-    expect(fitsOneLine('Introït', readingRow)).toBe(true);
-    expect(fitsOneLine('Prières au bas de l’autel', layoutOf(320, 568).readingRow)).toBe(false);
+    expect(fitsBeside('Introït', 'puis Kyrie', readingRow)).toBe(true);
+  });
+
+  it('n’écrit ce qui suit que s’il tient entier après le nom', () => {
+    const { readingRow } = layoutOf(411, 914);
+    expect(fitsBeside('Début', 'puis Hymne', readingRow)).toBe(true);
+    expect(fitsBeside('Prières au bas de l’autel', 'puis Introït', readingRow)).toBe(false);
+    expect(fitsBeside('Introït', 'Debout, puis Kyrie', layoutOf(360, 800, 2).readingRow)).toBe(false);
   });
 
   it('passe sur deux rangées de 48 dp à 200 %, et garde le nom du lieu entier', () => {

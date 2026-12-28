@@ -43,19 +43,8 @@ const FACES = {
   signs: { file: 'VigiliaSignes-Regular', characters: ['✠'], features: [] },
 };
 
-/** Les mêmes morceaux, dans les deux autres lettres du réglage. Une petite capitale garde EB Garamond. */
-const OTHER_LETTERS = {
-  cormorant: {
-    regular: { file: 'Cormorant_500Medium', characters: EVERYTHING, features: ['onum'] },
-    italic: { file: 'Cormorant_500Medium_Italic', characters: EVERYTHING, features: ['onum'] },
-  },
-  simple: {
-    regular: { file: 'NotoSans_400Regular', characters: EVERYTHING, features: [] },
-    italic: { file: 'NotoSans_400Regular_Italic', characters: EVERYTHING, features: [] },
-  },
-};
-/** Lettrine : la même dans les trois lettres. */
-const CAPITAL_FILE = 'Cormorant_500Medium';
+/** Lettrine. */
+const CAPITAL_FILE = 'EBGaramond_500Medium';
 
 /** Lettres des titres latins (test-content/screens/title-sizes.test.ts échoue s'il en manque une). */
 const TITLE_CHARACTERS = [...range('A', 'Z'), ...range('a', 'z'), ...'ÆŒæœéëñ.,'];
@@ -295,15 +284,7 @@ function describePrayerMetrics() {
   const heights = {
     text: measureHeights('EBGaramond_400Regular'),
     title: measureHeights(CAPITAL_FILE),
-    cormorant: measureHeights('Cormorant_500Medium'),
-    simple: measureHeights('NotoSans_400Regular'),
   };
-  const otherLetters = Object.fromEntries(
-    Object.entries(OTHER_LETTERS).map(([letter, files]) => [
-      letter,
-      Object.fromEntries(Object.entries(files).map(([name, face]) => [name, measureFace(face)])),
-    ]),
-  );
   return `
     /**
      * Mesures des polices, pour mille du corps. Fichier généré par scripts/build-font-metrics.mjs : ne pas le
@@ -319,10 +300,7 @@ function describePrayerMetrics() {
     /** Chasses et crénage. Les chiffres sont les elzéviriens ; « smallCaps » n'a que les lettres qui en ont une. */
     export const FACES = ${writeJson(faces)} as Readonly<Record<FaceName, FaceMetrics>>;
 
-    /** Les morceaux qui changent avec la lettre choisie ; les autres restent en EB Garamond. */
-    export const LETTER_FACES = ${writeJson(otherLetters)} as Readonly<Record<'cormorant' | 'simple', Readonly<Record<'regular' | 'italic', FaceMetrics>>>>;
-
-    /** Boîte d'une capitale de Cormorant 500. */
+    /** Boîte d'une capitale d’EB Garamond 500. */
     export type CapitalBox = { readonly xMin: number; readonly xMax: number; readonly yMin: number };
 
     /** Capitales qui peuvent servir de lettrine. */
@@ -331,8 +309,8 @@ function describePrayerMetrics() {
     /** Hauteurs d'une police, en part du corps. */
     export type FontHeights = { readonly ascent: number; readonly descent: number; readonly capHeight: number };
 
-    /** EB Garamond (« text »), la lettrine (« title »), et les deux autres lettres. */
-    export const FONT_HEIGHTS: Readonly<Record<'text' | 'title' | 'cormorant' | 'simple', FontHeights>> = ${JSON.stringify(heights)};
+    /** EB Garamond, texte et lettrines. */
+    export const FONT_HEIGHTS: Readonly<Record<'text' | 'title', FontHeights>> = ${JSON.stringify(heights)};
   `;
 }
 
@@ -356,10 +334,32 @@ function describeTitleMetrics() {
   `;
 }
 
+/** Une Bible française a des lettres que le latin n'a pas : tout le latin étendu d'Unicode, « ſ » compris. */
+const CARD_CHARACTERS = [
+  ...new Set([
+    ...EVERYTHING,
+    ...range(String.fromCharCode(0xa1), String.fromCharCode(0x17f)),
+    String.fromCharCode(0x202f),
+  ]),
+];
+
+/** Le texte de l'image se dessine sans crénage ni chiffres elzéviriens : les chasses seules suffisent. */
+function describeCardWidths() {
+  const { advances } = measureFace({ file: CAPITAL_FILE, characters: CARD_CHARACTERS, features: [] });
+  return `
+    /**
+     * Chasses d'EB Garamond 500, pour mille du corps, pour \`verse-card.ts\`. Fichier généré par
+     * scripts/build-font-metrics.mjs : ne pas le modifier à la main.
+     */
+    export const CARD_WIDTHS: Readonly<Record<string, number>> = ${JSON.stringify(advances)};
+  `;
+}
+
 const isCheck = process.argv.includes('--check');
 for (const [name, describe] of [
   ['prayer-text/font-metrics.generated.ts', describePrayerMetrics],
   ['ui/title-metrics.generated.ts', describeTitleMetrics],
+  ['screens/bible/card-widths.generated.ts', describeCardWidths],
 ]) {
   const path = fileURLToPath(new URL(name, SOURCES));
   const source = await format(describe(), { ...(await resolveConfig(path)), parser: 'typescript' });

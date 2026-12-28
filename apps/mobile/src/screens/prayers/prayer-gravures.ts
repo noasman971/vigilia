@@ -30,7 +30,6 @@ const PRAYER_GRAVURES: Partial<Readonly<Record<PrayerId, GravureName>>> = {
   'te-lucis': 'nuit',
   'salva-nos': 'nuit',
   'salve-regina': 'm-couronnement',
-  'regina-caeli': 'f-paques',
   'alma-advent': 'f-annonciation',
   'alma-christmas': 'f-noel',
   'ave-regina': 'f-assomption',

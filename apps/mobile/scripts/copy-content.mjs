@@ -3,11 +3,11 @@
  *
  * - content/build/public.sqlite vers assets/content/contenu.db. Seule une base publique, au schéma que lit l'app,
  *   peut entrer dans l'app.
- * - content/build/bibliotheque.sqlite (Bibles, messe en français, prières, églises), assemblée par
- *   « npm run contenu:bibliotheque », vers assets/content/bibliotheque.db. Absente, elle est remplacée par une
- *   bibliothèque vide. Avec « --prive », celle de content/private, l'autre construction : pour un essai sur son propre
+ * - content/build/bibliotheque.sqlite, les textes au statut publiable (« npm run contenu:bibliotheque »), vers
+ *   assets/content/bibliotheque.db. Absente, elle est remplacée par une bibliothèque vide. Avec « --prive », celle de
+ *   content/private, avec tous les textes (« npm run contenu:bibliotheque -- --prive ») : pour un essai sur son propre
  *   téléphone, jamais pour une app diffusée. Une fois en place, un lancement sans option est refusé : il l'effacerait.
- *   « --publique » remet la bibliothèque assemblée.
+ *   « --publique » remet la bibliothèque publique.
  *
  * Lancé avant « expo start » et avant tout « expo export » : sans ces fichiers, Metro échoue sans dire quoi
  * faire.
@@ -27,6 +27,8 @@ const LIBRARY_SCHEMA_FILE = toPath('../../../packages/content-schema/src/library
 const LIBRARY_DESTINATION = toPath('../assets/content/bibliotheque.db');
 
 const OPTIONS = ['--prive', '--publique'];
+/** Recopiés de packages/content-schema/src/rights-status.ts, que Node 22.14 ne charge pas ; un test les compare. */
+const PUBLISHABLE_RIGHTS_STATUSES = ['libre', 'licence_ouverte'];
 const options = process.argv.slice(2).filter((argument) => argument.startsWith('--'));
 const paths = process.argv.slice(2).filter((argument) => !argument.startsWith('--'));
 const isPrivate = options.includes('--prive');
@@ -118,6 +120,29 @@ function createEmptyLibrary(path) {
   }
 }
 
+/** Statuts des Bibles et des sources d'une bibliothèque. */
+function readLibraryStatuses(path) {
+  const database = new DatabaseSync(path, { readOnly: true });
+  try {
+    const bibles = database.prepare('SELECT rights_status FROM bibles').all();
+    const row = database.prepare("SELECT content FROM documents WHERE name = 'sources'").get();
+    const sources = row === undefined ? [] : JSON.parse(row.content);
+    return [...bibles.map((bible) => bible.rights_status), ...sources.map((source) => source.rightsStatus)];
+  } finally {
+    database.close();
+  }
+}
+
+/** Refuse un texte sans droit de publication : une bibliothèque « publique » a pu être faite avec d'autres règles. */
+function assertPublishableTexts(path, rebuildCommand) {
+  const closed = readLibraryStatuses(path).filter((status) => !PUBLISHABLE_RIGHTS_STATUSES.includes(status));
+  if (closed.length === 0) return;
+  const statuses = [...new Set(closed)].map((status) => `« ${status} »`).join(', ');
+  throw new Error(
+    `Bibliothèque refusée : textes au statut ${statuses} (${path}). Relancez : ${rebuildCommand}`,
+  );
+}
+
 /** Refuse une bibliothèque d'un autre schéma, et une bibliothèque privée sans « --prive ». */
 function assertLibrary(path, rebuildCommand) {
   const { kind, version } = describeDatabase(path, 'kind');
@@ -128,6 +153,7 @@ function assertLibrary(path, rebuildCommand) {
   if (version !== expected) {
     throw new Error(`Bibliothèque au schéma ${version}, attendu ${expected}. Relancez : ${rebuildCommand}`);
   }
+  if (kind === 'public') assertPublishableTexts(path, rebuildCommand);
 }
 
 /** Vrai si l'app a déjà la bibliothèque privée. Un fichier illisible n'est pas à garder. */

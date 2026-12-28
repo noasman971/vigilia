@@ -33,8 +33,8 @@ npm run contenu                 # copie de Divinum Officium (réseau, une fois),
 `npm run contenu` enchaîne `contenu:sources` et `contenu:construire`. `npm ci` sert en CI ou pour
 repartir du lockfile exact.
 
-Les Bibles et les méditations du chapelet ne viennent pas avec : leurs fichiers ne sont pas dans le dépôt. Sans eux, l'app
-s'ouvre et prie en latin ; l'onglet Bible montre le psautier (« La bibliothèque », plus bas).
+Les Bibles et les textes français ne viennent pas avec : aucun n'est dans le dépôt. Sans eux, l'app s'ouvre, garde le même dessin et
+prie en latin ; l'onglet Bible montre le psautier (« La bibliothèque », plus bas).
 
 ## Commandes
 
@@ -51,13 +51,14 @@ s'ouvre et prie en latin ; l'onglet Bible montre le psautier (« La bibliothèqu
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée | oui, la première fois | non |
 | `npm run contenu:construire` | Base publique et `public-report.json` ; ne télécharge jamais | non | la produit |
 | `npm run contenu:construire -- --prive` | Base privée et `prive-report.json` : **jamais diffusée** | non | la produit |
-| `npm run contenu:bibliotheque` | Bibliothèque de l'app, `content/build/bibliotheque.sqlite`, assemblée depuis `content/bibliotheque` et `content/private/bibliotheque` ; dit ce qui manque ; ne télécharge jamais | non | non |
-| `npm run contenu:bibliotheque -- --prive` | Autre construction, `content/private/bibliotheque.sqlite`, depuis `content/private/bibles` et `chapelets` : **jamais diffusée** | non | non |
+| `npm run contenu:bibliotheque` | Bibliothèque publique, `content/build/bibliotheque.sqlite`, assemblée depuis `content/private/bibliotheque` : sources `libre` et `licence_ouverte` seulement ; dit ce qui manque ; ne télécharge jamais | non | non |
+| `npm run contenu:bibliotheque -- --prive` | La même, avec toutes les sources, `content/private/bibliotheque.sqlite` : **jamais diffusée** | non | non |
+| `npm run contenu:eglises` | Relève les horaires de Confessio et les messes traditionnelles d'OpenStreetMap (ODbL 1.0), lentement, dans `content/private/bibliotheque/` ; relancer ensuite `contenu:bibliotheque` ; détail : [eglises.md](eglises.md) | oui | non |
 | `npm run test:contenu` | Tests de la base publique, et du code qui la lit (moteur, app) | non | **oui** |
 | `npm run test:ui` | Tests des écrans de l'app (Jest) | non | **oui** |
 | `npm run contenu:app` | Copie la base et la bibliothèque publiques dans les actifs de l'app (`apps/mobile/assets/content/contenu.db`, `bibliotheque.db`, jamais versionnés) ; sans bibliothèque construite, en met une vide ; lancé seul par `start`, `android` et `ios` de l'app | non | **oui** |
 | `npm run contenu:app -- --prive` | Le même, avec la bibliothèque **privée** : pour un essai sur son propre téléphone | non | **oui** |
-| `npm run contenu:app -- --publique` | Remet la bibliothèque assemblée à la place de la privée | non | **oui** |
+| `npm run contenu:app -- --publique` | Remet la bibliothèque publique à la place de la privée | non | **oui** |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium ; rapports dans `.cache/reference/fidelity` ; `-- --check` en CI (écarts classés, nombres et textes marqués de `tools/reference/expected-counts.json`) ; `-- --update-expected-counts` après un changement voulu | non | **oui** |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte (`--reference`, `--candidate`, `--output`) | non | **oui** (deux) |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe : ce que calcule le moteur Perl de Divinum Officium, jour par jour (2020-2050 par défaut ; `-- --propers --ordinary`, exigés par la comparaison, `--from`, `--to`, `--force`, `--compare-fingerprints <fichier>`) ; sorties dans `.cache/reference/liturgy/oracle/`, jamais versionnées ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | non (copie de Divinum Officium et Perl) |
@@ -69,7 +70,7 @@ s'ouvre et prie en latin ; l'onglet Bible montre le psautier (« La bibliothèqu
 | `npm start -w @vigilia/liturgy-cli -- mass <AAAA-MM-JJ>` | Messe du jour : messes, clés de l'Ordo, propres avec leurs sources et leurs textes ; `--mass-number <n>`, `--structure` (sans les textes), et les options de `day` | non | **oui** |
 | `npm start -w @vigilia/liturgy-cli -- hour <AAAA-MM-JJ> <heure>` | Heure de l'office (`matins`, `lauds`, `prime`, `terce`, `sext`, `none`, `vespers`, `compline`) : office choisi, parties avec leurs sources et leurs textes, et ce que le moteur ne compose pas encore ; `--priest`, `--structure`, et les options de `day` | non | **oui** |
 | `npm run start -w @vigilia/mobile` | Lance Metro et affiche un QR code pour Expo Go ; détail : [apps/mobile/README.md](../apps/mobile/README.md) | oui (local) | **oui** |
-| `npm run start:prive -w @vigilia/mobile` | Le même, avec la bibliothèque privée (Bibles, méditations) | oui (local) | **oui** |
+| `npm run start:prive -w @vigilia/mobile` | Le même, avec la bibliothèque privée (toutes les sources) | oui (local) | **oui** |
 | `npm run android -w @vigilia/mobile` | Ouvre l'app sur Android (Expo Go) | oui (local) | **oui** |
 
 Pour un seul paquet : `npm run test -w @vigilia/<paquet>`, `npm run typecheck -w @vigilia/<paquet>`,
@@ -88,18 +89,22 @@ phase qui touche à l'app, aussi `test:contenu` et `test:ui`, puis des captures 
 
 ### La bibliothèque
 
-Conception : [architecture.md](architecture.md), « La bibliothèque ». Droits : [sources-et-droits.md](sources-et-droits.md). Forme
-des fichiers : `content/bibliotheque/README.md`.
+Conception : [architecture.md](architecture.md), « La bibliothèque ». Décision :
+[ADR 0016](decisions/0016-le-melange-des-deux-versions.md). Droits : [sources-et-droits.md](sources-et-droits.md). Forme des
+fichiers : [modele-de-donnees.md](modele-de-donnees.md), « Fichiers de la bibliothèque ».
 
 ```powershell
 npm run contenu:bibliotheque   # assemble les textes, et dit ce qui manque
 npm run contenu:app            # la copie dans l'app
 ```
 
-- Un clone public n'a pas `content/private` : la Vulgate, le français de la messe, les méditations des mystères et le fond de carte y
-  manquent. L'app garde le même dessin, avec le latin.
-- `-- --prive` prend l'autre construction, depuis `content/private/bibles` et `chapelets`. Une fois dans l'app, `start`, `android` et
-  `ios` s'arrêtent plutôt que de l'effacer : `start:prive` la garde, `contenu:app -- --publique` remet la bibliothèque assemblée.
+- **Un clone n'a aucun de ces textes** : ils sont dans `content/private/bibliotheque/`, que Git ignore, un dossier par source. La
+  bibliothèque s'assemble quand même, valide et vide. L'app garde le même dessin, avec les textes de la base publique.
+- Ne jamais ajouter un texte de la bibliothèque au dépôt, même libre : seule sa fiche y entre (`content/sources/<id>.json`).
+- Une seule construction, deux versions. La publique ne prend que les sources `libre` et `licence_ouverte` ; `-- --prive` les prend
+  toutes, pour un essai sur son propre téléphone.
+- Une fois la bibliothèque privée dans l'app, `start`, `android` et `ios` s'arrêtent plutôt que de l'effacer : `start:prive` la garde,
+  `contenu:app -- --publique` remet la publique.
 - `npx expo start`, lancé à la main, ne copie rien : l'app garde les fichiers déjà en place.
 - Refaire la bibliothèque ne suffit pas : l'app lit sa copie. Relancer `contenu:app`.
 - Un test n'emploie jamais ces textes : une petite bibliothèque, avec des textes de fantaisie (« verset 1 »).
@@ -111,7 +116,7 @@ npm run contenu:app            # la copie dans l'app
 - Commits petits, au format Conventional Commits, avec le **pourquoi** dans le corps.
   Exemple : `feat(calendar): calcule le transfert de l'Annonciation`.
 - Avant chaque commit : format, lint, types et tests concernés passent.
-- **Jamais committé** : secrets, bases SQLite, `content/private/` (Bibles et méditations comprises), `.cache/`, textes ou médias aux droits
+- **Jamais committé** : secrets, bases SQLite, `content/private/` (textes de la bibliothèque compris), `.cache/`, textes ou médias aux droits
   non clarifiés, gros fichiers générés. Un fichier retiré reste dans l'historique : vérifier **avant**.
 - Pull request : quoi, pourquoi, comment tester, captures. Merge seulement quand la CI est verte. Le
   propriétaire merge, ou Claude Code, à qui il a délégué le merge le 3 décembre 2026 (voir `CLAUDE.md`).
@@ -119,8 +124,8 @@ npm run contenu:app            # la copie dans l'app
   (`.github/CODEOWNERS`), administrateurs exemptés, et la CI verte (« Qualité », « Contenu », « Liturgie »), sans
   exception.
 - Un tag par phase validée, et `CHANGELOG.md` à jour.
-- Règle du projet : dépôt **privé** jusqu'à la validation des droits du contenu. Il est public depuis le
-  18 décembre 2026, sans que cette validation soit notée : au propriétaire de confirmer (ADR 0006).
+- Le dépôt est **public** depuis le 18 décembre 2026. Le propriétaire a décidé le 28 décembre 2026 que le statut du latin y suffit
+  (ADR 0006). Ni base ni texte de la bibliothèque n'y est versionné.
 
 ## Code
 

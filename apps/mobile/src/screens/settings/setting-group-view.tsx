@@ -78,7 +78,7 @@ type NamedChoiceProps = {
 /** Un choix et son nom : à côté pour l'interligne, au-dessus pour un nom plus long. */
 function NamedChoice({ settingKey, label, isNamed }: NamedChoiceProps) {
   const { shape } = useAppTheme();
-  const isBeside = (settingKey === 'leading' || settingKey === 'letter') && !shape.isNarrow;
+  const isBeside = settingKey === 'leading' && !shape.isNarrow;
   return (
     <View style={[styles.choice, isBeside && styles.beside]}>
       {isNamed && (

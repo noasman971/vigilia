@@ -1,7 +1,7 @@
 # 0014. Design de la maquette D
 
 - Date : 2026-12-26
-- Statut : remplacée par l'ADR [0015](0015-maquette-finale.md) sur la branche de Nadleycode. Avant : acceptée par le propriétaire (maquette, puis app essayée sur son téléphone, le même jour)
+- Statut : remplacée en partie par l'ADR [0016](0016-le-melange-des-deux-versions.md). Avant : acceptée par le propriétaire (maquette, puis app essayée sur son téléphone, le même jour)
 - Phase : 3, « Design et socle de l'app » ; touche aussi la messe, l'office, les prières et le chapelet
 - Liens : ADR [0009](0009-architecture-de-l-app.md) (en partie remplacée ici),
   [0011](0011-choix-de-la-bible-francaise.md) (Bibles), [0012](0012-devotions-et-rappels.md) (prières et chapelet) ;

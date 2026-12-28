@@ -22,10 +22,15 @@ import { useBars } from '../reading/bars-context';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../theme/tokens';
 import { AppText } from './app-text';
+import { useKeyboardHeight } from './keyboard-room';
 import { RoundButton } from './pills';
 
-/** `half` : la page reste visible au-dessus, sans voile. `tall` : liste ou lecture, page voilée. */
-export type SheetVariant = 'half' | 'tall';
+/**
+ * `half` : la page reste visible au-dessus, sans voile. `tall` : liste ou lecture, page voilée. `full` : un champ à
+ * remplir ; toute la hauteur, le champ en haut. Ailleurs, le clavier le couvrirait : une fenêtre `Modal` bord à bord ne se
+ * réduit pas sous Android, et iOS pose le clavier par-dessus.
+ */
+export type SheetVariant = 'half' | 'tall' | 'full';
 
 /** Hauteur au plus, en part de l'écran. Sur un écran bas, une moitié ne montrerait rien. */
 const MAX_HEIGHT = { half: 0.6, tall: 0.84, tallOnTablet: 0.7, short: 0.92 } as const;
@@ -65,6 +70,7 @@ export function BottomSheet(props: BottomSheetProps) {
   const { bottom } = useSafeAreaInsets();
   const { isMounted, motion, opacity } = useSheetMotion(visible);
   const frame = useSheetFrame(variant);
+  const keyboard = useKeyboardHeight(variant === 'full');
   const titleRef = useRef<HostInstance>(null);
   useSteadyBars(visible);
   useClosedCall(isMounted, onClosed);
@@ -85,7 +91,7 @@ export function BottomSheet(props: BottomSheetProps) {
       onShow={focusTitle}
       onDismiss={onClosed}
     >
-      {variant === 'tall' && (
+      {variant !== 'half' && (
         <Animated.View
           style={[StyleSheet.absoluteFill, { backgroundColor: colors.rim + VEIL_ALPHA }, opacity]}
         />
@@ -110,12 +116,13 @@ export function BottomSheet(props: BottomSheetProps) {
           <RoundButton icon="close" label="Fermer" onPress={onClose} />
         </View>
         <ScrollView
+          testID="sheet-scroll"
           ref={scrollRef}
           style={styles.scroll}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={[
             styles.content,
-            { paddingHorizontal: margins.margin, paddingBottom: SPACE[6] + bottom },
+            { paddingHorizontal: margins.margin, paddingBottom: SPACE[6] + bottom + keyboard },
           ]}
         >
           {children}
@@ -174,7 +181,7 @@ function useSteadyBars(visible: boolean) {
 function useSheetFrame(variant: SheetVariant): ViewStyle {
   const { colors, shape } = useAppTheme();
   const { settings } = useSettings();
-  const { left, right } = useSafeAreaInsets();
+  const { top, left, right } = useSafeAreaInsets();
   const isLeftHand = settings.hand === 'left';
   return {
     ...styles.sheet,
@@ -183,14 +190,17 @@ function useSheetFrame(variant: SheetVariant): ViewStyle {
     ...(shape.isWide && (isLeftHand ? styles.columnLeft : styles.columnRight)),
     // En dp, jamais en « % » : Android ouvre la fenêtre sans la place des barres, puis l'agrandit, et la feuille ne
     // reprendrait sa part qu'au premier changement de son contenu. Elle montait alors sous le doigt.
-    maxHeight: Math.round(shape.height * selectHeightShare(variant, shape)),
+    ...(variant === 'full'
+      ? // Tenue par le haut : si l'écran se réduit devant le clavier, le champ ne descend pas dessous.
+        { top, bottom: 'auto', height: Math.round(shape.height - top) }
+      : { maxHeight: Math.round(shape.height * selectHeightShare(variant, shape)) }),
     backgroundColor: colors.background,
     borderColor: colors.hairline,
     ...(variant === 'half' && { boxShadow: `0 -10px 34px ${colors.rim}${SHADOW_ALPHA}` }),
   };
 }
 
-function selectHeightShare(variant: SheetVariant, shape: ScreenShape): number {
+function selectHeightShare(variant: Exclude<SheetVariant, 'full'>, shape: ScreenShape): number {
   if (shape.isShort) return MAX_HEIGHT.short;
   if (variant === 'half') return MAX_HEIGHT.half;
   return shape.isTablet ? MAX_HEIGHT.tallOnTablet : MAX_HEIGHT.tall;

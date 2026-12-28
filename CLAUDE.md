@@ -8,17 +8,16 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
-**Version de Nadleycode** (27 décembre 2026 ; branches `feature/maquette-finale`, puis `feature/pret-pour-main`) : décidée par Nadleycode, ADR 0015. Le
-propriétaire n'a pas encore relu. Règles qui changent pour cette version :
-- **La maquette finale est le seul dessin**, avec ou sans les textes de la bibliothèque (remplace la maquette D, ADR 0014). Un texte absent laisse la
-  place au texte public, latin compris ; sinon son élément se masque. Test : `apps/mobile/test-ui/without-texts.test.tsx`.
-- **Textes de la bibliothèque** : un dossier par source, une fiche par source. `content/bibliotheque/` (dépôt public) et
-  `content/private/bibliotheque/` (jamais versionné). `npm run contenu:bibliotheque` assemble les deux et dit ce qui manque. Changer
-  `rightsStatus` d'une fiche suffit à retirer sa source. Statuts admis en plus, pour la bibliothèque seulement : `autorisation_accordee` et
-  `retenu_par_nadleycode` (`docs/sources-et-droits.md`).
-- **Le français de la messe vient du missel du Barroux**, les 17 messes du jour comprises : hors du dépôt.
+**Le mélange des deux versions** (28 décembre 2026, branche `feature/app-melange`) : ADR 0016, choix du propriétaire écran par écran entre sa maquette D
+(ADR 0014) et la version de Nadleycode (PR `noasman971/vigilia#30`, ADR 0015). Le code vient de Nadleycode, sans ses textes.
+- **Aucun texte de la bibliothèque dans le dépôt.** Un dossier par source dans `content/private/bibliotheque/` (hors de Git), une fiche par source.
+  `npm run contenu:bibliotheque -- --prive` fait la bibliothèque d'essai, sans option la publique (`libre` et `licence_ouverte` seulement).
+  L'app d'essai : `npm run start:prive -w @vigilia/mobile`. Ne jamais merger les branches de Nadleycode : `content/bibliotheque/` y est versionné (83 Mo).
+- **Le même dessin avec ou sans textes.** Un texte absent laisse la place au texte public, latin compris ; sinon son élément se masque. Test :
+  `apps/mobile/test-ui/without-texts.test.tsx`. Le français de la messe manque (missel du Barroux, accord à demander).
 - **Examen, cahier et date de confession** : dans le coffre chiffré de l'ADR 0013, par `companion/diary-store.ts`. Les écrans passent par
   `useDiary` et `changeDiary`, jamais par le coffre. Un build Android les garde encore en clair (lot C6).
+- **Églises** : `docs/eglises.md`. Toutes celles de Confessio, même sans horaire, par morceaux (`churches/c<n>`). Un lieu d'OpenStreetMap sans communauté nommée reste dehors. La position ne quitte jamais le téléphone ; aucun lieu de la FSSPX dans l'app, ni carte ni liste (propriétaire, 28 décembre 2026).
 
 **Phase 8 préparée, carnet de confession** (25 décembre 2026), branche `feature/phase-8-carnet` : ADR 0013, proposé ; lots T (règles de transfert d'Android) et C1 (logique pure, `src/confession/`) codés, montrés nulle part, jamais essayés sur un
 téléphone. **Point 1 décidé par le propriétaire le 25 décembre 2026 : chiffrement du téléphone (AES-GCM, `expo-crypto`), plus SQLCipher.** Suite : C2, puis C3 et
@@ -338,7 +337,7 @@ ligne) ; à confirmer par `gh pr checks 2`.
   dans la base (règles d'exclusion), jamais ce qu'un texte dit.
 - **Rubriques** : ne jamais trancher seul. Citer la règle (*Rubricæ generales* 1960 ou fichier de
   Divinum Officium) et demander.
-- **Droits** : liste blanche `libre`, `licence_ouverte` (la bibliothèque en admet deux de plus, voir « Version de Nadleycode »). Rien sans fiche dans `content/sources/`.
+- **Droits** : liste blanche `libre`, `licence_ouverte`, sans exception, bibliothèque comprise (ADR 0016). Rien sans fiche dans `content/sources/`.
   `verifier-droits` doit passer.
 - **Téléchargements** : demander avant tout texte, audio, image, partition ou donnée (source, taille,
   licence). `npm run contenu:sources` ne récupère que le commit épinglé, sans le français ;
@@ -396,7 +395,8 @@ npm run liturgie:mesurer -- --hours --from 2026 --to 2026   # les huit heures de
 npm start -w @vigilia/liturgy-cli -- day 2026-10-07 --explain    # jour calculé, avec ses règles (exige la base publique)
 npm start -w @vigilia/liturgy-cli -- mass 2026-10-07             # messe du jour ; --json, --policy, --rubric id=option, --structure
 npm start -w @vigilia/liturgy-cli -- hour 2026-10-07 compline    # heure de l'office (matins … compline), et ce qui lui manque ; mêmes options, --priest
-npm run contenu:bibliotheque             # assemble les textes de la bibliothèque (dépôt, et content/private s'il est là) ; dit ce qui manque
+npm run contenu:bibliotheque             # assemble la bibliothèque depuis content/private/bibliotheque : sources publiables ; -- --prive : toutes. Dit ce qui manque
+npm run contenu:eglises                  # refait les relevés d'églises (Confessio, OpenStreetMap ; réseau) ; puis reconstruire la bibliothèque (docs/eglises.md)
 npm run contenu:app                      # copie la base publique dans l'app (assets/content/, ignoré) ; fait seul avant start et android
 npm run test:ui                          # tests des écrans de l'app (Jest ; exige la base copiée par contenu:app)
 npm run test:oracle                      # tests de l'oracle (Perl et copie exigés ; hors de npm test)
@@ -762,6 +762,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   l'ôter avant.
 - **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
 
+- **Commentaire d'un chapitre de la Bible** : ne jamais lire `commentary/<auteur>/<livre>/<chapitre>` au numéro de la Bible ouverte ; passer par
+  `findCommentaryChapter`, et donner `bible` à `useChapterComments` et à `CommentarySheet`.
+- **Vitest garde les modules transformés sur disque** (`fsModuleCache`) : une mutation faite par un greffon semble sans effet. Mettre
+  `test: { fsModuleCache: false }` dans la configuration de l'essai, et contrôler que la mutation s'applique.
 - **Coffre de l'examen et du cahier** : ne jamais ôter l'ancienne copie de `diary.v1` avant d'avoir relu le coffre (`dropFormer`). Les tests des
   écrans en ont un en mémoire (`test-ui/support/fake-diary-vault.ts`) ; le vrai s'essaie dans `diary-store.test.ts` et `device-vault.test.ts`.
 - **Ce qu'efface `clearAll`** : tout le contenu des préférences, quelle que soit la clé. Une donnée nouvelle se nomme dans `describeErasure` et
@@ -931,11 +935,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - Orthographe du latin à l'affichage (phase 3 ; `docs/messe.md`, « Orthographe ») : (a) celle de la base,
   ou (b) celle que DO affiche en 1960 (« i » pour « j »), base inchangée. Recommandation : (a) tant que le
   missel de référence n'est pas désigné.
-- Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium
-  avant toute publication ; noter la réponse dans `content/sources/do-latin.json`.
-  Le dépôt est public depuis le 18 décembre 2026, alors que l'option A le supposait privé : question ouverte, ADR 0006,
-  « Note du 23 décembre 2026 » (garder `licence_ouverte` provisoire, recommandé, ou repasser le dépôt en privé). Après la
-  réponse : corriger la note de `do-latin.json` (« dépôt privé »), qui entre dans la base, et reconstruire.
+- Droits des numérisations du latin : **décidé** le 28 décembre 2026, les réponses publiques de Divinum Officium suffisent au propriétaire
+  (ADR 0006, note du même jour). Pas de courrier. L'app doit rester gratuite : la numérisation de 1888 est annoncée non commerciale.
 - Rubriques relevées par la comparaison : « non rubrica 1960 » (10 clés) : avec le contexte complet du
   jour, notre moteur rend faux, comme DO ; proposition de clore (`nonRubrica1960Condition`, point écrit
   au lot P13, consulté 31 jours en 2020-2050 : chaque vigile de l'Ascension). Sens de la

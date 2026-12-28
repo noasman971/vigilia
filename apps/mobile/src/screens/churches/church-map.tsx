@@ -4,7 +4,7 @@ import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-g
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
-import { FAR, type ChurchDirectory } from '../../churches/church-directory';
+import type { ChurchDirectory } from '../../churches/church-directory';
 import { writeDistance } from '../../churches/church-geometry';
 import type { Church, Place } from '../../churches/church-types';
 import {
@@ -12,6 +12,7 @@ import {
   moveCamera,
   placePoint,
   placeProjected,
+  readBox,
   readPoint,
   zoomCamera,
   type Camera,
@@ -33,17 +34,15 @@ import { MAP_COLORS, RADIUS, type MapColors, type ThemeColors } from '../../them
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { Touchable } from '../../ui/touchable';
-import { projectVisits, type Visit } from './map-visits';
+import { DRAWN, projectChurches, type Visit } from './map-visits';
 
 const HEIGHT = 340;
-/** La carte se dessine plus grande que son cadre : un geste ne montre pas tout de suite un bord nu. */
-const OVERFLOW = 0.35;
 const ZOOM = { closer: 0.55, wider: 1.8 } as const;
 /** Doigt au plus loin d'un rond, en dp. */
 const TAP_REACH = 14;
 const NUMBERED = 20;
-/** Un numéro par église, tant qu'elles ne se touchent pas. */
-const CROWD = { near: 3, most: 26, wide: 8, gap: 13 } as const;
+/** Un numéro par église qui a une heure, un rond creux par autre, tant qu'ils ne se touchent pas. */
+const CROWD = { near: 3, most: 26, mostSilent: 80, wide: 8, gap: 13 } as const;
 
 type ChurchMapProps = {
   readonly library: Library;
@@ -53,18 +52,27 @@ type ChurchMapProps = {
   readonly place: Place;
   /** Églises de la vue qui ont une heure, de la plus proche du centre à la plus loin. */
   readonly visits: readonly Visit[];
-  /** Toutes celles qui en ont une, même hors de la vue. */
-  readonly known: readonly Visit[];
-  /** Églises de la vue sans heure à venir : un rond creux. */
+  /** Églises de la vue sans heure connue : un rond creux. */
   readonly silent: readonly Church[];
+  /** Toutes les églises à dessiner, avec ou sans heure, même un peu hors de la vue. */
+  readonly drawn: readonly Church[];
+  /** Celles de `drawn` sans heure connue. */
+  readonly silentIds: ReadonlySet<string>;
+  /** Vrai : de si loin, `drawn` est vide, et la carte compte tous les points. */
+  readonly isFar: boolean;
   readonly chosenId: string | null;
   readonly onMove: (camera: Camera) => void;
   readonly onChoose: (id: string) => void;
+  /** Ouvre les sources de la carte et des horaires. */
+  readonly onOpenSources: () => void;
 };
 
+type Crowd = Pick<ChurchMapProps, 'visits' | 'silent' | 'isFar' | 'camera'>;
+
 /** Vrai si les églises se serrent trop pour avoir chacune son numéro. */
-export function isCrowded(visits: readonly Visit[], camera: Camera, size: MapSize): boolean {
-  if (camera.reach > FAR || (camera.reach > CROWD.near && visits.length > CROWD.most)) return true;
+export function isCrowded({ visits, silent, isFar, camera }: Crowd, size: MapSize): boolean {
+  const isFull = visits.length > CROWD.most || silent.length > CROWD.mostSilent;
+  if (isFar || (camera.reach > CROWD.near && isFull)) return true;
   if (camera.reach <= CROWD.wide) return false;
   const map = describeScale(camera, size);
   const points = visits.map(({ church }) => placePoint(map, church));
@@ -77,18 +85,20 @@ export const describeMapSize = (width: number): MapSize => ({ width, height: HEI
 
 /** Carte des églises : on la glisse, on l'écarte à deux doigts, on touche un rond. */
 export function ChurchMap(props: ChurchMapProps) {
-  const { width, camera, visits, known, directory, chosenId, onMove, onChoose } = props;
+  const { width, camera, visits, silent, drawn, isFar, directory, chosenId, onMove, onChoose } = props;
   const { colors } = useAppTheme();
   const size = describeMapSize(width);
   const dx = useSharedValue(0);
   const dy = useSharedValue(0);
   const zoom = useSharedValue(1);
   const clusters = useMemo(() => {
-    if (!isCrowded(visits, camera, { width, height: HEIGHT })) return null;
-    const { scale } = describeScale(camera, { width, height: HEIGHT });
-    const isFar = camera.reach > FAR;
-    return clusterPoints(isFar ? projectEvery(directory.points) : projectVisits(known), scale);
-  }, [visits, known, camera, width, directory]);
+    const frame = { width, height: HEIGHT };
+    if (!isCrowded({ visits, silent, isFar, camera }, frame)) return null;
+    const points = isFar
+      ? projectEvery(directory.points, readBox(camera, frame, DRAWN))
+      : projectChurches(drawn);
+    return clusterPoints(points, describeScale(camera, frame).scale);
+  }, [visits, silent, drawn, isFar, camera, width, directory]);
 
   // Les gestes s'ajoutent les uns aux autres ; la carte n'avance que de ce qu'elle n'a pas encore suivi.
   const [followed] = useState(() => createFollowed());
@@ -104,9 +114,9 @@ export function ChurchMap(props: ChurchMapProps) {
       else onMove(openCluster(cluster, camera, size));
       return;
     }
-    if (camera.reach > FAR) onMove(zoomCamera({ ...readPoint(map, x, y), reach: camera.reach }, 0.35));
-    const near = visits
-      .map(({ church }) => {
+    if (isFar) onMove(zoomCamera({ ...readPoint(map, x, y), reach: camera.reach }, 0.35));
+    const near = [...visits.map(({ church }) => church), ...silent]
+      .map((church) => {
         const point = placePoint(map, church);
         return { id: church.id, distance: Math.hypot(point.x - x, point.y - y) };
       })
@@ -139,7 +149,7 @@ export function ChurchMap(props: ChurchMapProps) {
           <View
             accessible
             accessibilityRole="image"
-            accessibilityLabel="Carte des églises où l’on confesse. La liste est dessous."
+            accessibilityLabel="Carte des églises. La liste est dessous."
             style={StyleSheet.absoluteFill}
           >
             {/* Une vue neuve à chaque cadre : le geste est alors déjà dans le dessin. */}
@@ -151,7 +161,7 @@ export function ChurchMap(props: ChurchMapProps) {
           </View>
         </GestureDetector>
       </GestureHandlerRootView>
-      <MapLegend camera={camera} width={width} />
+      <MapLegend camera={camera} width={width} onOpenSources={props.onOpenSources} />
       <View style={styles.buttons}>
         <ZoomButton
           label="Agrandir la carte"
@@ -196,7 +206,7 @@ type MovingDrawingProps = ChurchMapProps & {
 
 /** Le dessin suit le doigt sans se refaire ; le cadre suivant repart de zéro. */
 function MovingDrawing({ dx, dy, zoom, clusters, ...props }: MovingDrawingProps) {
-  const { width, camera, visits, silent, place, chosenId, library } = props;
+  const { width, camera, visits, silent, silentIds, place, chosenId, library } = props;
   // Lus une seule fois, quand cette vue apparaît : un nouveau rendu ne déplace pas la carte sous le doigt.
   const startX = useSharedValue(() => dx.get());
   const startY = useSharedValue(() => dy.get());
@@ -208,8 +218,8 @@ function MovingDrawing({ dx, dy, zoom, clusters, ...props }: MovingDrawingProps)
       { scale: zoom.get() / startZoom.get() },
     ],
   }));
-  const wide = Math.round(width * (1 + 2 * OVERFLOW));
-  const high = Math.round(HEIGHT * (1 + 2 * OVERFLOW));
+  const wide = Math.round(width * DRAWN);
+  const high = Math.round(HEIGHT * DRAWN);
   const map = { ...describeScale(camera, { width, height: HEIGHT }), width: wide, height: high };
   return (
     <Animated.View
@@ -220,7 +230,7 @@ function MovingDrawing({ dx, dy, zoom, clusters, ...props }: MovingDrawingProps)
       ]}
     >
       <MapDrawing
-        {...{ library, map, visits, silent, place, clusters, chosenId }}
+        {...{ library, map, visits, silent, silentIds, place, clusters, chosenId }}
         reach={camera.reach}
         frameWidth={width}
       />
@@ -235,15 +245,19 @@ type MapDrawingProps = {
   readonly frameWidth: number;
   readonly visits: readonly Visit[];
   readonly silent: readonly Church[];
+  readonly silentIds: ReadonlySet<string>;
   readonly place: Place;
   readonly clusters: readonly Cluster[] | null;
   readonly chosenId: string | null;
 };
 
 const MapDrawing = memo(function MapDrawing(props: MapDrawingProps) {
-  const { library, map, reach, visits, silent, place, clusters, chosenId, frameWidth } = props;
+  const { library, map, reach, visits, silent, silentIds, place, clusters, chosenId, frameWidth } = props;
+  const isSilent = ({ id }: Cluster) => id !== null && silentIds.has(id);
   const hollows =
-    clusters === null ? silent.map((church) => ({ id: church.id, ...placePoint(map, church) })) : [];
+    clusters === null
+      ? silent.map((church) => ({ id: church.id, ...placePoint(map, church) }))
+      : clusters.filter(isSilent).map(({ id, x, y }) => ({ id, ...placeProjected(map, x, y) }));
   const { name, colors } = useAppTheme();
   const paint = MAP_COLORS[name];
   const levels = readLevels(library, map, reach);
@@ -255,12 +269,14 @@ const MapDrawing = memo(function MapDrawing(props: MapDrawingProps) {
           text: rank < NUMBERED ? String(rank + 1) : '',
           key: church.id,
         }))
-      : clusters.map(({ x, y, count, id }) => ({
-          ...placeProjected(map, x, y),
-          radius: measureClusterRadius(count) + (count === 1 && id !== null && id === chosenId ? 4 : 0),
-          text: count === 1 ? '' : writeCount(count),
-          key: `${x} ${y}`,
-        }));
+      : clusters
+          .filter((cluster) => !isSilent(cluster))
+          .map(({ x, y, count, id }) => ({
+            ...placeProjected(map, x, y),
+            radius: measureClusterRadius(count) + (count === 1 && id !== null && id === chosenId ? 4 : 0),
+            text: count === 1 ? '' : writeCount(count),
+            key: `${x} ${y}`,
+          }));
   const shown = marks.filter(({ x, y }) => x > -22 && x < map.width + 22 && y > -22 && y < map.height + 22);
   const own = placePoint(map, place);
   const names = placeNames(
@@ -294,7 +310,7 @@ const MapDrawing = memo(function MapDrawing(props: MapDrawingProps) {
           key={id}
           cx={x}
           cy={y}
-          r={6}
+          r={id === chosenId ? 9 : 6}
           fill={colors.background}
           stroke={colors.rubric}
           strokeWidth={2}
@@ -338,7 +354,7 @@ function listLegendFrames({ width, height }: MapScale, frameWidth: number): Fram
   return [
     [left + frameWidth - 62, bottom - 112, 62, 112],
     [left, bottom - 34, 96, 34],
-    [width / 2 - 52, bottom - 20, 104, 20],
+    [width / 2 - 78, bottom - 20, 156, 20],
   ];
 }
 
@@ -424,8 +440,14 @@ function NameOnMap({ place, colors }: { readonly place: MapName; readonly colors
   );
 }
 
-/** Échelle et mention d'OpenStreetMap : elles ne bougent pas avec la carte. */
-function MapLegend({ camera, width }: { readonly camera: Camera; readonly width: number }) {
+type MapLegendProps = {
+  readonly camera: Camera;
+  readonly width: number;
+  readonly onOpenSources: () => void;
+};
+
+/** Échelle et mention d'OpenStreetMap : elles ne bougent pas avec la carte. La mention ouvre les autres sources. */
+function MapLegend({ camera, width, onOpenSources }: MapLegendProps) {
   const { colors } = useAppTheme();
   const { distance, length } = chooseScaleBar(camera.reach, width);
   return (
@@ -436,10 +458,16 @@ function MapLegend({ camera, width }: { readonly camera: Camera; readonly width:
         </AppText>
         <View style={[styles.bar, { width: length, borderColor: colors.ink }]} />
       </View>
-      <View pointerEvents="none" style={styles.credit}>
-        <AppText type="tab" tone="inkSoft" style={styles.legend}>
-          © OpenStreetMap
-        </AppText>
+      <View pointerEvents="box-none" style={styles.creditLine}>
+        <Touchable
+          accessibilityLabel="© OpenStreetMap. Sources de la carte et des horaires"
+          onPress={onOpenSources}
+          style={styles.credit}
+        >
+          <AppText type="tab" tone="inkSoft" style={styles.legend}>
+            © OpenStreetMap · Sources
+          </AppText>
+        </Touchable>
       </View>
     </>
   );
@@ -471,5 +499,7 @@ const styles = StyleSheet.create({
   scale: { position: 'absolute', left: 12, bottom: 10, gap: 2 },
   bar: { height: 5, borderWidth: 1.6, borderTopWidth: 0 },
   legend: { fontSize: 11, lineHeight: 14 },
-  credit: { position: 'absolute', left: 0, right: 0, bottom: 3, alignItems: 'center' },
+  creditLine: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center' },
+  // Les mots restent au bas de la carte ; la touche monte au-dessus d'eux.
+  credit: { justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 3 },
 });

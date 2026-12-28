@@ -1,7 +1,7 @@
 # @vigilia/content-builder
 
-Construit la base de contenu à partir de Divinum Officium, la bibliothèque (Bibles, textes du chapelet), et contrôle les
-droits. Node seulement.
+Construit la base de contenu à partir de Divinum Officium, la bibliothèque (Bibles, commentaires, prières, églises), et contrôle
+les droits. Node seulement.
 Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-definitif-du-contenu.md`.
 
 ## Commandes (à la racine du dépôt)
@@ -14,8 +14,9 @@ Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-def
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée. Jamais en CI. |
 | `npm run contenu:construire` | Produit `content/build/public.sqlite` (publiable) et `content/build/public-report.json`. Ne télécharge jamais. |
 | `npm run contenu:construire -- --prive` | Produit `content/private/prive.sqlite` et `prive-report.json` : avec le français aux droits non clarifiés. **Jamais diffusée ni versionnée.** |
-| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite` : la bibliothèque de l'app, assemblée depuis `content/bibliotheque` et `content/private/bibliotheque`. La fiche de chaque source décide. Dit ce qui manque. Ne télécharge jamais. |
-| `npm run contenu:bibliotheque -- --prive` | Autre construction, depuis `content/private/bibles` et `chapelets` : `content/private/bibliotheque.sqlite`. **Jamais diffusée ni versionnée.** |
+| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite` : les sources de `content/private/bibliotheque` au statut publiable. Dit ce qui manque et ce qui reste dehors. Sans textes (clone, CI) : valide et vide. Ne télécharge jamais. |
+| `npm run contenu:bibliotheque -- --prive` | Produit `content/private/bibliotheque.sqlite` : toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée ni versionnée.** |
+| `npm run contenu:eglises` | Refait les relevés de Confessio et d'OpenStreetMap dans `content/private/bibliotheque` (réseau). Règles : `docs/eglises.md`. |
 | `npm run test:contenu` | Teste la base publique (`test-content/`). Échoue si elle n'est pas construite. |
 | `npm run verifier-droits` | Contrôle les fiches, les actifs, les fichiers versionnables, la base publique (droits, schéma, empreinte, exclusions, langue), la bibliothèque publique (droits, schéma) et les licences des dépendances. |
 | `npm run contenu:non-regression` | Compare la base publique à `.cache/reference/public-phase-0.sqlite`, texte par texte. En local seulement. Outil dans `tools/reference`. |
@@ -156,36 +157,47 @@ sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `
 
 ## La bibliothèque : `src/library/`
 
-Seconde base, à part du latin : Bibles et textes du chapelet. Conception : `docs/architecture.md`, « La bibliothèque » ;
-schéma : `docs/modele-de-donnees.md` ; droits : ADR 0011 et 0012.
+Seconde base, à part du latin. Conception : `docs/architecture.md`, « La bibliothèque » ; schéma et forme des fichiers :
+`docs/modele-de-donnees.md` ; droits : `docs/sources-et-droits.md`, ADR 0011, 0012 et 0016.
 
-Sources, toutes dans `content/private/`, ignoré par Git :
+Textes, tous dans `content/private/`, ignoré par Git :
 
-| Dossier | Fichiers |
-|---|---|
-| `bibles/` | `livres.json` (livres et chapitres), `b0.json` à `b10.json` (versets) |
-| `chapelets/` | `documents.json` (les cinq documents du propriétaire), `prieres.json` (signe de croix, Notre Père) |
+| Dossier | Fichiers | Entre dans |
+|---|---|---|
+| `bibliotheque/<id>/` | Un dossier par source, qui porte le nom de sa fiche | la publique si la fiche est publiable, et la privée |
+| `bibles/` | `livres.json` (livres et chapitres), `b0.json` à `b10.json` (versets) | la privée, si aucune autre source ne donne la même Bible |
+| `chapelets/` | `documents.json` (les cinq documents du propriétaire), `prieres.json` (signe de croix, Notre Père) | la privée : document `rosary` |
 
 | Module | Rôle |
 |---|---|
-| `build-library.ts`, `library-build.ts` | La commande, et la construction : choisir les sources selon leur statut, écrire, relire, dire les comptes, la taille et le SHA-256 |
-| `library-catalogue.ts` | Les quatre Bibles, leur ordre, leur mention ; ordre et sections des livres ; fiche de chaque document |
-| `bible-sources.ts` | Lecture des fichiers des Bibles, validée par zod |
+| `assemble-library.ts`, `library-assembly.ts` | La commande, et la construction, une seule pour les deux versions : choisir les sources selon leur fiche, écrire, relire, dire les comptes |
+| `library-sources.ts` | Le catalogue : chaque source, ce qu'elle apporte, sa mention |
+| `library-files.ts` | Lecture des fichiers d'une source, validée par zod |
+| `bible-books.json` | Les 73 livres, dans l'ordre de la Vulgate |
+| `church-emails.ts` | Ôte les adresses électroniques des documents `churches/…`, quelle que soit la source |
+| `stored-sources.ts` | Le document `sources` : ce que la base garde de chaque fiche |
+| `owner-texts.ts` | Les textes du propriétaire, mis sous la même forme. Version privée seulement |
+| `library-catalogue.ts` | Ses quatre Bibles : nom, rang, mention, fiche |
+| `bible-sources.ts` | Lecture des fichiers de ses Bibles, validée par zod |
 | `glued-words.ts` | Les seuls endroits où un blanc est remis entre deux mots collés, et la liste de ceux qui restent |
-| `word-documents.ts`, `typography.ts`, `rosary-*.ts` | Des documents au JSON du chapelet : seule la typographie change |
+| `word-documents.ts`, `typography.ts`, `rosary-*.ts` | De ses documents au JSON du chapelet : seule la typographie change |
 | `library-database.ts` | Écriture dans un fichier provisoire, en une transaction, puis renommage |
-| `library-check.ts`, `rosary-check.ts` | Relecture de ce qui est écrit, face aux sources |
+| `library-check.ts`, `rosary-check.ts` | Relecture de ses textes dans la base, face à leurs fichiers |
 | `library-rights.ts` | `checkPublicLibrary`, pour `verifier-droits` |
 
-- **Publique** : une source n'y entre que si sa fiche est `libre` ou `licence_ouverte`. La commande nomme celles qu'elle écarte.
-  Aujourd'hui, la néo-Crampon seule. Une fiche absente arrête tout.
-- **Rien n'est perdu ni changé** : chaque verset écrit est relu et comparé à sa source. À la première différence, la
-  commande échoue et l'ancien fichier reste en place.
+- **Publique** : une source n'y entre que si sa fiche est `libre` ou `licence_ouverte`. Les textes des autres ne sont pas même
+  ouverts. Les textes du propriétaire n'y entrent jamais, quel que soit leur statut.
+- **Textes absents** : la commande les nomme et continue. Des textes sans fiche restent dehors, et elle le dit. Un dossier que le
+  catalogue ne connaît pas arrête tout.
+- **Rien n'est perdu ni changé** : chaque verset des Bibles du propriétaire est relu et comparé à sa source ; à la première
+  différence, la commande échoue et l'ancien fichier reste en place. Les autres Bibles sont recopiées telles quelles et comptées.
+- **Annuaires d'églises** : leurs adresses électroniques sont ôtées, dans les deux bibliothèques ; les fichiers de
+  `content/private/` ne changent pas. Numéros de téléphone et noms de prêtres restent : au propriétaire d'en décider.
 - Mêmes sources, mêmes octets.
-- **Ajouter une Bible** : sa fiche dans `content/sources/`, ses fichiers dans `content/private/bibles`, une entrée dans
-  `library-catalogue.ts`. Aucun code de l'app ne change. Accord du propriétaire d'abord, comme pour toute source.
+- **Ajouter une source** : sa fiche dans `content/sources/`, une ligne dans `library-sources.ts`, ses fichiers dans
+  `content/private/bibliotheque/<id>/`. Accord du propriétaire d'abord, comme pour toute source.
 
-Mesuré le 26 décembre 2026 : publique 35 530 versets, 5 955 584 octets ; privée 142 953 versets et le chapelet, 23 044 096 octets.
+Mesures : `docs/modele-de-donnees.md`, « La bibliothèque ».
 
 ## Contrôle des droits : `src/verify-rights.ts`
 
@@ -218,8 +230,8 @@ Mesuré le 26 décembre 2026 : publique 35 530 versets, 5 955 584 octets ; priv�
     exceptions de `language-check-exceptions.json` (`exceptions` pour les textes, `calendarTitles` pour
     les titres ; une exception qui ne vise rien est aussi un problème) ;
 - `content/build/bibliotheque.sqlite` existe et : est illisible, d'un autre schéma, ou garde des pages libres ou des octets de trop
-  (`src/database-layout.ts`, commun aux deux bases) ; n'est pas du genre `public` ; a une Bible ou un
-  document sans fiche au statut admis, une Bible ou une source à un autre statut que sa fiche, ou des versets d'une Bible inconnue. La copie de
+  (`src/database-layout.ts`, commun aux deux bases) ; n'est pas du genre `public` ; a une Bible, une
+  source ou un document sans fiche publiable, une source citée autrement que sa fiche, ou des versets d'une Bible inconnue. La copie de
   l'app (`apps/mobile/assets/content/bibliotheque.db`) n'est **pas** contrôlée ;
 - `package-lock.json` existe et un paquet n'a pas de licence, a une licence illisible, ou n'est sous
   GPL, AGPL ou LGPL sans autre option (`src/dependency-licenses.ts`).

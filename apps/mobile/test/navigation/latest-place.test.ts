@@ -113,6 +113,16 @@ describe('takeLatestPlace', () => {
     });
   });
 
+  test('mystères lumineux éteints : une place gardée chez eux s’oublie, au lieu de rouvrir la croix du jour', () => {
+    const rosary = rosaryPlace(10, { series: 'luminous' });
+    expect(launch({ mass: massPlace(20), rosary })).toEqual({ resumed: MASS, keys: [MASS_KEY] });
+    const settings = { showLuminousMysteries: true };
+    expect(launch({ mass: massPlace(20), rosary, settings }).resumed).toEqual(ROSARY);
+    // Un autre chapelet n'a pas de mystères : sa série ne veut rien dire.
+    const mercy = rosaryPlace(10, { rosary: 'misericorde', series: 'luminous' });
+    expect(launch({ rosary: mercy }).keys).toEqual([ROSARY_KEY]);
+  });
+
   test('dès le premier geste, le chapelet se rouvre, prières d’ouverture comprises', () => {
     expect(launch({ rosary: rosaryPlace(10, { step: 1 }) }).resumed).toEqual(ROSARY);
   });

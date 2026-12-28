@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { formatBackup, nameBackupFile } from '../../backup/backup-file';
 import { backupPort } from '../../backup/backup-port';
 import { collectBackup } from '../../backup/collect-backup';
+import type { DiarySecrets } from '../../companion/diary-secrets';
 import { todayInPhoneTimeZone } from '../../liturgy/day-view';
 import type { AppSettings } from '../../preferences/settings';
 import { useSettings } from '../../preferences/settings-context';
@@ -15,17 +16,18 @@ import { Outcome, useOutcome } from './outcome';
 import { useTakeFormerNotes } from './use-take-former-notes';
 
 /** Nom et contenu du fichier. */
-function writeBackup(settings: AppSettings): [name: string, text: string] {
+function writeBackup(settings: AppSettings, secrets: DiarySecrets | null): [name: string, text: string] {
   const today = todayInPhoneTimeZone(new Date());
-  return [nameBackupFile(today), formatBackup(collectBackup(preferences, settings), today)];
+  return [nameBackupFile(today), formatBackup(collectBackup(preferences, settings, secrets), today)];
 }
 
 /**
  * « Créer une sauvegarde ». Sur Android, le fichier va dans un dossier choisi, et l'app le dit ; l'envoyer à une autre
  * app vient en second. La feuille de partage, seul chemin sur iOS, ne dit pas si la personne a gardé le fichier : l'app
  * n'affirme alors rien. Ce que le fichier contient se lit au-dessus (`MyDataGroup`).
+ * @param secrets Examen, cahier et date de confession, si la personne les veut dans le fichier.
  */
-export function CreateBackup() {
+export function CreateBackup({ secrets }: { readonly secrets: DiarySecrets | null }) {
   const { colors } = useAppTheme();
   const { settings } = useSettings();
   const takeFormerNotes = useTakeFormerNotes();
@@ -47,7 +49,7 @@ export function CreateBackup() {
   };
   const write = () => {
     takeFormerNotes();
-    return writeBackup(settings);
+    return writeBackup(settings, secrets);
   };
   const save = () => attempt(async () => backupPort.save(...write()), DATA_TEXTS.notSaved);
   const send = () =>

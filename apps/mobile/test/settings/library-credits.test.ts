@@ -11,7 +11,6 @@ const SOURCE = {
   url: 'https://example.org/',
   license: 'Domaine public',
   rightsStatus: 'libre',
-  inRepository: true,
   documents: [],
 };
 const open = (content: unknown) =>
@@ -29,15 +28,20 @@ describe('mentions de la bibliothèque', () => {
     ]);
   });
 
-  it('une base sous ODbL dit où la prendre', () => {
-    const odbl = { ...SOURCE, id: 'eglises-une', license: 'ODbL 1.0' };
-    const [inside, outside] = readLibraryCredits(open([odbl, { ...odbl, id: 'carte', inRepository: false }]));
-    expect(inside?.lines.at(-1)).toBe(
-      'Cette base dérivée, sous la même licence : https://github.com/noasman971/vigilia/tree/main/content/bibliotheque/eglises-une',
-    );
-    expect(outside?.lines.at(-1)).toBe(
+  it('une base sous ODbL dit où la demander, jamais qu’elle est dans le dépôt', () => {
+    const [credit] = readLibraryCredits(open([{ ...SOURCE, id: 'eglises-une', license: 'ODbL 1.0' }]));
+    expect(credit?.lines.at(-1)).toBe(
       'Cette base dérivée, sous la même licence, se demande ici : https://github.com/noasman971/vigilia/issues',
     );
+    expect(credit?.lines.join(' ')).not.toContain('content/');
+  });
+
+  it('un texte pas encore relu le dit ; les autres n’ont pas de ligne de plus', () => {
+    const [closed, plain] = readLibraryCredits(
+      open([{ ...SOURCE, toProve: 'Relecture par un prêtre' }, SOURCE]),
+    );
+    expect(closed?.lines.at(-1)).toBe('Reste à faire : Relecture par un prêtre.');
+    expect(plain?.lines).toHaveLength(3);
   });
 
   it('une adresse qui ne mène nulle part ne s’affiche pas', () => {

@@ -18,11 +18,31 @@ it('la carte ouvre un autre jour, dit sa fête, et mène à sa messe', async () 
   expect(noel()).toBeSelected();
   // Le jour choisi est celui de tout l'accueil : le haut de la page, et la carte.
   expect(screen.getAllByRole('header', { name: 'In Nativitate Domini' })).toHaveLength(2);
-  expect(screen.getAllByText('Vendredi 25 décembre')[0]).toBeOnTheScreen();
+  // La carte et la section écrivent la date avec son année.
+  expect(screen.getAllByText('Vendredi 25 décembre 2026')).toHaveLength(2);
   expect(screen.getByText('Trois messes')).toBeOnTheScreen();
   await press('Lire la messe');
   expect(screen).toHavePathname('/messe');
   expect(screen).toHaveSearchParams({ date: '2026-12-25' });
+});
+
+it('la date du jour, année comprise, ouvre le calendrier', async () => {
+  await openApp();
+  expect(screen.getByText(/^Mercredi 23 décembre 2026, violet, /)).toBeOnTheScreen();
+  await press(/^Mercredi 23 décembre 2026, violet, /);
+  expect(screen).toHavePathname('/calendrier');
+});
+
+it('un autre jour choisi : ni « Aujourd’hui », ni « Demain »', async () => {
+  await openApp();
+  expect(screen.getByRole('header', { name: 'Aujourd’hui' })).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: /^Demain, In Vigilia Nativitatis/ })).toBeOnTheScreen();
+
+  await press(/^Vendredi 25 décembre, In Nativitate/);
+  expect(screen.queryByRole('header', { name: 'Aujourd’hui' })).toBeNull();
+  expect(screen.getByRole('header', { name: 'Vendredi 25 décembre 2026' })).toBeOnTheScreen();
+  expect(screen.queryByRole('button', { name: /^Demain/ })).toBeNull();
+  expect(screen.getByRole('button', { name: /^Samedi 26 décembre 2026, S\. Stephani/ })).toBeOnTheScreen();
 });
 
 it('la semaine, le mois, et le retour à aujourd’hui', async () => {
@@ -31,7 +51,7 @@ it('la semaine, le mois, et le retour à aujourd’hui', async () => {
     screen.getAllByRole('button', { name: /^(Aujourd’hui, )?[A-Za-z]+ \d+(er)? [a-zéû]+, / }).length;
   expect(countDays()).toBe(7);
   await press('Semaine suivante');
-  expect(screen.getByRole('button', { name: /^Mercredi 30 décembre/ })).toBeSelected();
+  expect(screen.getByRole('button', { name: /^Mercredi 30 décembre, / })).toBeSelected();
 
   await press('Voir le mois');
   // Décembre 2026 va du mardi au jeudi : cinq semaines du dimanche au samedi.

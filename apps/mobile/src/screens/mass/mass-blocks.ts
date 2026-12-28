@@ -74,6 +74,14 @@ function addEngravings(blocks: readonly TextBlock[], { page, heading }: MassBloc
   });
 }
 
+const listPartIds = (blocks: readonly ReadingBlock[]) => new Set(blocks.map(({ partId }) => partId));
+
+/** Parties à lister : sans celles que la messe chantée ôte de la page, où rien ne répondrait à leur ligne. */
+export function listShownParts(page: MassPage, { blocks }: Pick<MassBlocks, 'blocks'>): MassPage['parts'] {
+  const [written, shown] = [listPartIds(page.blocks), listPartIds(blocks)];
+  return page.parts.filter(({ id }) => shown.has(id) || !written.has(id));
+}
+
 /** Blocs et repères de l'écran. La source d'une partie s'ouvre de son titre. */
 export function buildMassBlocks(options: MassBlocksOptions): MassBlocks {
   const { page, heading, showEngravings = false, companion } = options;

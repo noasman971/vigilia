@@ -6,6 +6,7 @@ import {
   describeVersions,
   DIVINUM_OFFICIUM_NOTICE,
   FONT_CREDITS,
+  listFontNames,
   SOURCE_CODE_URL,
 } from '../../src/screens/settings/about.ts';
 import type { ContentFacts } from '../../src/sheets/text-provenance.ts';
@@ -40,6 +41,11 @@ describe('crédits', () => {
 
   it('gardent l’avis de Divinum Officium mot pour mot', () => {
     expect(licenses).toContain(joinWords(DIVINUM_OFFICIUM_NOTICE.join(' ')));
+  });
+
+  it('nomment les polices à la suite, avec un seul « et »', () => {
+    expect(listFontNames().split(/, | et /u)).toEqual(FONT_CREDITS.map(({ name }) => name));
+    expect(listFontNames().match(/ et /gu)).toHaveLength(1);
   });
 
   it('nomment chaque police embarquée venue d’ailleurs', () => {

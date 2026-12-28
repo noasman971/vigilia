@@ -16,6 +16,7 @@
     "contenu:sources": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/fetch-divinum-officium.ts",
     "contenu:construire": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/build-content-database.ts",
     "contenu:bibliotheque": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/library/assemble-library.ts",
+    "contenu:eglises": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/churches/fetch-churches.ts",
     "verifier-droits": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/verify-rights.ts"
   },
   "dependencies": {

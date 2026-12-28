@@ -5,10 +5,9 @@
   "edition": "Mission Saint-Irénée, cathédrale Marie-Reine-du-Monde, basilique Notre-Dame et oratoire Saint-Joseph, relevé du 23 décembre 2026 ; noms français des pays et de quelques villes.",
   "url": "https://st-irenee.org/mass-times/",
   "license": "Horaires : des faits, relevés à la main",
-  "rightsStatus": "retenu_par_nadleycode",
-  "repositoryRightsStatus": "retenu_par_nadleycode",
+  "rightsStatus": "a_clarifier",
   "proof": "Relevé à la main sur les sites des paroisses : st-irenee.org et saint-joseph.org. Pour la cathédrale et la basilique, le relevé lui-même cite « masstimes.org, mis à jour le 25 octobre 2026 ».",
-  "digitalFile": "Textes : content/bibliotheque/eglises-montreal/, dans le dépôt.",
+  "digitalFile": "Textes : content/private/bibliotheque/eglises-montreal/, hors du dépôt.",
   "toProve": "Relever les heures de la cathédrale et de la basilique sur les sites des deux paroisses, à la place de masstimes.org.",
-  "note": "Retenu par Nadleycode, le 27 décembre 2026."
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026."
 }

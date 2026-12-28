@@ -1,7 +1,7 @@
 # 0015. Maquette finale
 
 - Date : 2026-12-27
-- Statut : décidé par Nadleycode sur sa branche ; le propriétaire n'a pas encore relu ce code
+- Statut : décidé par Nadleycode sur sa branche ; remplacé en partie par l'ADR [0016](0016-le-melange-des-deux-versions.md), le choix du propriétaire
 - Phase : 3, 5, 6, 8 et 10 ; touche tous les écrans
 - Liens : ADR [0014](0014-design-de-la-maquette-d.md) (remplacée ici), [0012](0012-devotions-et-rappels.md),
   [0011](0011-choix-de-la-bible-francaise.md)
@@ -33,6 +33,9 @@ base de contenu, `public-rosaries.ts` les chapelets, `mass-words.ts` des mots vi
 | Mouvements              | Les pages glissent, les blocs d'un onglet montent l'un après l'autre. « Réduire les animations » les coupe                        |
 | Carte des églises       | Dessinée par l'app (`react-native-svg`), sans réseau et sans dépendance de plus                                                   |
 
+**Note du 28 décembre 2026** ([ADR 0016](0016-le-melange-des-deux-versions.md)) : le réglage « Lettre » n'existe plus, EB Garamond est la
+seule police de lecture. La carte des églises ne se montre que si la bibliothèque a son fond ; elle ne l'a pas aujourd'hui.
+
 ## Ce que l'ancien dessin avait, et où cela se trouve
 
 | Avant | Maintenant |
@@ -50,10 +53,15 @@ Ce qui n'a pas de place dans la maquette, et n'est plus dans l'app : le cœur d'
 dans Moi), « Heure suivante » au bout d'une heure (la grille des huit heures y mène), les gravures dans le texte d'une heure,
 « Recommencer » et le saut à un mystère pendant un chapelet (un mystère s'ouvre par « Chapelets »).
 
+**Note du 28 décembre 2026** ([ADR 0016](0016-le-melange-des-deux-versions.md)) : les mystères lumineux ont un réglage, éteint au départ ;
+éteint, l'app n'en parle pas. L'interligne est de nouveau dans la feuille des réglages de lecture, à la messe aussi. « Clair ou
+sombre, comme le téléphone » est en haut des Réglages. Les gravures sont revenues dans les heures ; le cœur, non.
+
 ## À décider par le propriétaire
 
 - **Lettrines** : la maquette les veut en Cormorant, l'ADR 0014 en EB Garamond. Une ligne change tout : `FONT.capital`, puis
-  `CAPITAL_FILE` dans `scripts/build-font-metrics.mjs`.
+  `CAPITAL_FILE` dans `scripts/build-font-metrics.mjs`. **Tranché le 28 décembre 2026** : EB Garamond, lettrines comprises
+  ([ADR 0016](0016-le-melange-des-deux-versions.md)).
 - **Poids** : les gravures de Doré ajoutent environ 11,5 Mo, les polices 1,5 Mo.
 - **Trois dépendances**, voulues par Nadleycode pour finir la maquette, dans un commit à part : `expo-clipboard` (« Copier »),
   `expo-location` (« Autour de moi »), `expo-notifications` (« Rappel de confession »). Toutes sous licence MIT. Pour les
@@ -71,7 +79,8 @@ dans Moi), « Heure suivante » au bout d'une heure (la grille des huit heures y
   rythme d'une semaine), elle se tait.
 - L'église nommée est celle qui confesse le plus près **à l'heure du rappel**, d'après la bibliothèque. Un horaire peut avoir changé.
 - Écart avec l'ADR 0012, qui voulait un libellé sans nom de prière : le rappel dit « Le moment de se confesser ». La personne le
-  lit avant, dans l'écran.
+  lit avant, dans l'écran. **Depuis le 28 décembre 2026**, il est discret au départ, et ne le dit que si la personne choisit
+  « Précis » ([ADR 0012](0012-devotions-et-rappels.md), point 15).
 - `ReminderKeeper` est monté dans toute l'app : sans rappel allumé, il ne fait que contrôler qu'il n'en reste aucun.
 
 ## Textes

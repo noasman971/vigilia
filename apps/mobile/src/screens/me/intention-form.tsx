@@ -2,8 +2,14 @@ import { useRef, useState } from 'react';
 import { Modal, ScrollView, StyleSheet, View, type TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SpokenStatus } from '../../accessibility/spoken-status';
-import { addIntention, MAX_INTENTION, removeIntention } from '../../personal/personal';
-import { changePersonal } from '../../personal/use-personal';
+import {
+  addIntention,
+  isIntentionListFull,
+  MAX_INTENTION,
+  MAX_INTENTIONS,
+  removeIntention,
+} from '../../personal/personal';
+import { changePersonal, usePersonal } from '../../personal/use-personal';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
@@ -12,6 +18,7 @@ import { InputField } from './input-field';
 
 export const INTENTION_QUESTION = 'Pour qui, ou pour quoi, voulez-vous prier ?';
 const NOT_KEPT = 'L’intention n’a pas pu être gardée.';
+const FULL = `Votre liste est pleine : ${MAX_INTENTIONS} intentions. Supprimez-en une pour en confier une autre.`;
 
 type IntentionFormProps = { readonly visible: boolean; readonly onClose: () => void };
 
@@ -26,6 +33,10 @@ export function IntentionForm({ visible, onClose }: IntentionFormProps) {
   const [text, setText] = useState('');
   /** Clé d'un essai que le téléphone n'a pas gardé : le suivant le remplace, au lieu de le doubler. */
   const [failedId, setFailedId] = useState<string | null>(null);
+  // Fermée, la feuille ne dit rien : elle s'en va avec la deux centième. Un essai que le téléphone a refusé est déjà dans
+  // la liste : le refaire n'en ajoute pas une.
+  const isFull = isIntentionListFull(usePersonal()) && visible && failedId === null;
+  const refusal = isFull ? FULL : failedId !== null ? NOT_KEPT : null;
   const confide = () => {
     const id = failedId ?? `i${Date.now()}`;
     const isKept = changePersonal((personal) => addIntention(removeIntention(personal, id), id, text));
@@ -68,12 +79,12 @@ export function IntentionForm({ visible, onClose }: IntentionFormProps) {
             maxLength={MAX_INTENTION}
             isMultiline
           />
-          {failedId !== null && (
-            <SpokenStatus isNews sentence={NOT_KEPT}>
-              <AppText type="ui">{NOT_KEPT}</AppText>
+          {refusal !== null && (
+            <SpokenStatus isNews sentence={refusal}>
+              <AppText type="ui">{refusal}</AppText>
             </SpokenStatus>
           )}
-          <PillButton label="Confier" isMain isDisabled={text.trim() === ''} onPress={confide} />
+          <PillButton label="Confier" isMain isDisabled={text.trim() === '' || isFull} onPress={confide} />
         </ScrollView>
       </View>
     </Modal>

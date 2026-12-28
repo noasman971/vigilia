@@ -1,5 +1,5 @@
 /**
- * Groupes et réglages de l'écran Réglages, dans l'ordre et avec les mots de la maquette du 26 décembre 2026. Pur.
+ * Groupes et réglages de l'écran Réglages. Pur. L'ordre vient des choix du propriétaire, écran par écran (ADR 0016).
  *
  * Un réglage n'est montré que s'il agit. Les autres, et ceux du chapelet en cours, sont dans `HIDDEN_SETTINGS`, avec la
  * raison : un test vérifie que chaque réglage de l'app est montré une fois, ou caché avec sa raison.
@@ -38,7 +38,7 @@ export type SettingTexts = {
   readonly hasFrench: boolean;
   /** La messe a ses gestes et ses notes. */
   readonly hasMassNotes: boolean;
-  /** Les documents du chapelet ont une forme simple et une complète. */
+  /** La bibliothèque a le document « rosary » : il a une forme simple et une complète. */
   readonly hasRosaryForms: boolean;
 };
 
@@ -65,9 +65,8 @@ const SETTING_GROUPS: readonly SettingGroup[] = [
     id: 'reading',
     title: 'Lecture',
     fields: [
-      { kind: 'size', key: 'prayerSize', label: 'Taille du texte' },
       { kind: 'choice', key: 'theme', label: 'Lumière' },
-      { kind: 'choice', key: 'letter', label: 'Lettre' },
+      { kind: 'size', key: 'prayerSize', label: 'Taille du texte' },
       { kind: 'choice', key: 'leading', label: 'Interligne' },
     ],
   },
@@ -98,6 +97,7 @@ const SETTING_GROUPS: readonly SettingGroup[] = [
     title: 'Chapelet',
     fields: [
       { kind: 'choice', key: 'rosaryForm', label: 'Forme' },
+      { kind: 'switch', key: 'showLuminousMysteries', label: 'Mystères lumineux', ...YES_NO },
       { kind: 'switch', key: 'rosaryVibration', label: 'Vibration du chapelet', ...YES_NO },
       {
         kind: 'switch',
@@ -133,9 +133,9 @@ const readKey = (key: string): SettingField => {
   return field;
 };
 
-/** Les réglages de la maquette, dans son ordre : la lecture, la langue et la messe, puis « Moi ». */
+/** Les premiers réglages : la lumière et la lecture, la langue, la messe ; « Moi » les suit. */
 export const FIRST_GROUPS: readonly SettingGroup[] = [
-  { id: 'reading', title: '', fields: ['prayerSize', 'theme', 'letter', 'leading'].map(readKey) },
+  { id: 'reading', title: '', fields: ['theme', 'prayerSize', 'leading'].map(readKey) },
   { id: 'language', title: '', fields: ['language'].map(readKey) },
   {
     ...{ id: 'mass', title: 'Messe' },
@@ -146,7 +146,7 @@ export const FIRST_GROUPS: readonly SettingGroup[] = [
   },
 ];
 
-/** Les autres réglages de l'app, que la maquette n'a pas : après « Moi ». */
+/** Les autres réglages de l'app, après « Moi ». */
 export const OTHER_GROUPS: readonly SettingGroup[] = SETTING_GROUPS.map((group) => ({
   ...group,
   fields: group.fields.filter((field) =>

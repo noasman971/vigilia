@@ -2,22 +2,20 @@
  * Formes du chapelet : ce qui se dit, dans quel ordre, et sur quel grain. Pur ; aucun texte n'est ici, seulement des clés.
  *
  * `simple` et `full` suivent l'ordre des documents du propriétaire (« simplifié », « complet »), `mercy` celui de la
- * Miséricorde. `latin` est celle de la maquette finale, avec les seules prières que la base de contenu a en latin.
+ * Miséricorde. `latin` n'a que les prières que la base de contenu a en latin. Un pas n'a qu'une prière : l'écran n'en
+ * montre jamais deux à la fois. Celles qui se suivent sur un même grain sont autant de pas.
  */
 import type { RosaryPrayerKey } from '../library/library-types.ts';
 
-/** Prière d'un pas. `grace` : la grâce du mystère de la dizaine ; `salve-regina` : de la base de contenu seulement. */
-export type RosaryPrayer = RosaryPrayerKey | 'grace' | 'salve-regina';
-
-/** Prières d'un même pas, dans l'ordre où elles se disent. */
-export type SaidPrayers = readonly [RosaryPrayer, ...RosaryPrayer[]];
+/** Prière d'un pas. `grace` : la grâce du mystère de la dizaine. */
+export type RosaryPrayer = RosaryPrayerKey | 'grace';
 
 /** « 2 sur 3 ». */
 export type BeadCount = { readonly rank: number; readonly of: number };
 
 /** Pas d'avant les dizaines. */
 export type OpeningStep = {
-  readonly prayers: SaidPrayers;
+  readonly prayer: RosaryPrayer;
   /** Grain allumé : 0 est la croix, puis 1 à 4 en remontant vers la médaille. */
   readonly bead: 0 | 1 | 2 | 3 | 4;
   readonly count?: BeadCount;
@@ -31,9 +29,9 @@ export type RosaryForm = {
   /** Prière du gros grain, puis de chacun des dix petits. */
   readonly largeBead: RosaryPrayer;
   readonly smallBead: RosaryPrayer;
-  /** Pas qui ferment une dizaine, sans grain à eux. */
-  readonly decadeEnd: readonly SaidPrayers[];
-  readonly closing: readonly SaidPrayers[];
+  /** Prières qui ferment une dizaine, sans grain à elles. */
+  readonly decadeEnd: readonly RosaryPrayer[];
+  readonly closing: readonly RosaryPrayer[];
 };
 
 /** Clé d'une forme ; elle est aussi dans la place gardée. */
@@ -47,13 +45,20 @@ const SMALL_BEADS = [2, 3, 4] as const;
 
 /** *Pater* et trois *Ave* du pendant, *Gloria* : le début commun de `simple` et de `latin`, après la croix. */
 const PENDANT_STEPS: readonly OpeningStep[] = [
-  { prayers: ['pater'], bead: 1 },
+  { prayer: 'pater', bead: 1 },
   ...SMALL_BEADS.map((bead, index) => ({
-    prayers: ['ave'] as const,
+    prayer: 'ave' as const,
     bead,
     count: { rank: index + 1, of: 3 },
   })),
-  { prayers: ['gloria-patri'], bead: 4 },
+  { prayer: 'gloria-patri', bead: 4 },
+];
+
+/** La croix, puis le *Credo* : le début de `simple` et de `latin`. */
+const SHORT_OPENING: readonly OpeningStep[] = [
+  { prayer: 'sign-of-the-cross', bead: 0 },
+  { prayer: 'credo', bead: 0 },
+  ...PENDANT_STEPS,
 ];
 
 const MARIAN_DECADE = { hasMysteries: true, largeBead: 'pater', smallBead: 'ave' } as const;
@@ -62,34 +67,39 @@ const MARIAN_DECADE = { hasMysteries: true, largeBead: 'pater', smallBead: 'ave'
 export const ROSARY_FORMS: Readonly<Record<RosaryFormId, RosaryForm>> = {
   simple: {
     ...MARIAN_DECADE,
-    opening: [{ prayers: ['sign-of-the-cross'], bead: 0 }, { prayers: ['credo'], bead: 0 }, ...PENDANT_STEPS],
-    decadeEnd: [['gloria-patri', 'o-my-jesus', 'o-mary-conceived']],
+    opening: SHORT_OPENING,
+    decadeEnd: ['gloria-patri', 'o-my-jesus', 'o-mary-conceived'],
     closing: [],
   },
   full: {
     ...MARIAN_DECADE,
     opening: [
-      { prayers: ['sign-of-the-cross'], bead: 0 },
-      { prayers: ['holy-spirit'], bead: 0 },
-      { prayers: ['contrition'], bead: 0 },
-      { prayers: ['offering'], bead: 0 },
-      { prayers: ['nicene-creed'], bead: 0 },
-      { prayers: ['pater'], bead: 1 },
-      { prayers: ['first-small-bead', 'ave'], bead: 2, count: { rank: 1, of: 3 } },
-      { prayers: ['second-small-bead', 'ave'], bead: 3, count: { rank: 2, of: 3 } },
-      { prayers: ['third-small-bead', 'ave'], bead: 4, count: { rank: 3, of: 3 } },
-      { prayers: ['gloria-patri'], bead: 4 },
+      { prayer: 'sign-of-the-cross', bead: 0 },
+      { prayer: 'holy-spirit', bead: 0 },
+      { prayer: 'contrition', bead: 0 },
+      { prayer: 'offering', bead: 0 },
+      { prayer: 'nicene-creed', bead: 0 },
+      { prayer: 'pater', bead: 1 },
+      // Chacun des trois *Ave* a son intention, sur le même grain.
+      { prayer: 'first-small-bead', bead: 2, count: { rank: 1, of: 3 } },
+      { prayer: 'ave', bead: 2, count: { rank: 1, of: 3 } },
+      { prayer: 'second-small-bead', bead: 3, count: { rank: 2, of: 3 } },
+      { prayer: 'ave', bead: 3, count: { rank: 2, of: 3 } },
+      { prayer: 'third-small-bead', bead: 4, count: { rank: 3, of: 3 } },
+      { prayer: 'ave', bead: 4, count: { rank: 3, of: 3 } },
+      { prayer: 'gloria-patri', bead: 4 },
     ],
-    decadeEnd: [['grace'], ['gloria-patri', 'o-my-jesus', 'jesus-mary', 'o-mary-conceived']],
-    closing: [['final-prayer'], ['final-versicles'], ['litany'], ['we-fly-to-you']],
+    decadeEnd: ['grace', 'gloria-patri', 'o-my-jesus', 'jesus-mary', 'o-mary-conceived'],
+    closing: ['final-prayer', 'final-versicles', 'litany', 'we-fly-to-you'],
   },
   mercy: {
     opening: [
-      { prayers: ['sign-of-the-cross'], bead: 0 },
-      { prayers: ['mercy-opening', 'blood-and-water'], bead: 1 },
-      { prayers: ['pater'], bead: 2 },
-      { prayers: ['ave'], bead: 3 },
-      { prayers: ['credo'], bead: 4 },
+      { prayer: 'sign-of-the-cross', bead: 0 },
+      { prayer: 'mercy-opening', bead: 1 },
+      { prayer: 'blood-and-water', bead: 1 },
+      { prayer: 'pater', bead: 2 },
+      { prayer: 'ave', bead: 3 },
+      { prayer: 'credo', bead: 4 },
     ],
     hasMysteries: false,
     largeBead: 'eternal-father',
@@ -97,10 +107,6 @@ export const ROSARY_FORMS: Readonly<Record<RosaryFormId, RosaryForm>> = {
     decadeEnd: [],
     closing: [],
   },
-  latin: {
-    ...MARIAN_DECADE,
-    opening: [{ prayers: ['sign-of-the-cross', 'credo'], bead: 0 }, ...PENDANT_STEPS],
-    decadeEnd: [['gloria-patri']],
-    closing: [['salve-regina', 'sign-of-the-cross']],
-  },
+  // Rien après la cinquième dizaine : ce qui s'y dit attend le propriétaire (docs/devotions.md).
+  latin: { ...MARIAN_DECADE, opening: SHORT_OPENING, decadeEnd: ['gloria-patri'], closing: [] },
 };

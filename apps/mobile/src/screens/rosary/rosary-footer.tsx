@@ -1,5 +1,4 @@
 import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSettings } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
@@ -17,16 +16,18 @@ type RosaryFooterProps = {
   readonly onNext: () => void;
 };
 
-/** « Précédent » et « Suivant », en miroir de la main gauche ; l'un sous l'autre si un mot serait coupé. */
+/**
+ * « Précédent » et « Suivant », en miroir de la main gauche ; l'un sous l'autre si un mot serait coupé. La barre d'onglets,
+ * dessous, porte déjà la marge du bas du téléphone.
+ */
 export function RosaryFooter(props: RosaryFooterProps) {
   const { nextLabel, isNextWide, hasPrevious, onPrevious, onNext } = props;
   const { shape } = useAppTheme();
   const { settings } = useSettings();
-  const { bottom } = useSafeAreaInsets();
   const row = settings.hand === 'left' ? styles.mirrored : styles.row;
   const isStacked = shape.isNarrow;
   return (
-    <View style={[styles.footer, isStacked ? styles.stacked : row, { paddingBottom: bottom + SPACE[3] }]}>
+    <View style={[styles.footer, isStacked ? styles.stacked : row]}>
       <PillButton
         label="Précédent"
         isDisabled={!hasPrevious}
@@ -54,7 +55,12 @@ export function FooterFade() {
 }
 
 const styles = StyleSheet.create({
-  footer: { gap: SPACE[2], paddingHorizontal: PAGE_MARGIN, paddingTop: SPACE[1] },
+  footer: {
+    gap: SPACE[2],
+    paddingHorizontal: PAGE_MARGIN,
+    paddingTop: SPACE[1],
+    paddingBottom: SPACE[3],
+  },
   row: { flexDirection: 'row' },
   mirrored: { flexDirection: 'row-reverse' },
   stacked: { flexDirection: 'column' },

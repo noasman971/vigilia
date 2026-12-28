@@ -1,6 +1,7 @@
 /** Chapitre à la suite, comme dans la maquette : des versets sur les mêmes lignes, une lettrine en tête. Pur. */
 import type { Bible } from '../../library/library-types.ts';
 import { RUN_STYLES, type PrayerRun } from '../../prayer-text/runs.ts';
+import type { CommentMark } from './comment-marks.ts';
 import type { ReadVerse } from './shelf.ts';
 import { raiseDigits } from './raise-digits.ts';
 import { showText } from './verse-runs.ts';
@@ -9,8 +10,36 @@ import { showText } from './verse-runs.ts';
 export type FlowRun = PrayerRun & { readonly verse: number; readonly isBubble?: boolean };
 
 const NO_BREAK_SPACE = String.fromCharCode(0xa0);
-/** Le calcul des lignes compte la bulle comme des blancs de même largeur, collés au dernier mot. */
-const BUBBLE_ROOM = NO_BREAK_SPACE.repeat(5);
+/** Chasse de ce blanc dans EB Garamond, en part du corps. */
+const SPACE_ADVANCE = 0.2;
+
+/**
+ * Bulle de commentaire, en part du corps du texte : l'icône, puis le nombre de citations s'il y en a un. Plus basse que
+ * l'interligne : elle n'écarte pas les lignes.
+ */
+export const BUBBLE = { icon: 0.85, gap: 0.08, digits: 0.62, side: 0.2 } as const;
+/** Chasse d'un chiffre de Noto Sans, en part de son corps. */
+const DIGIT_ADVANCE = 0.58;
+
+/** Largeur d'une bulle, en part du corps du texte. */
+export function measureBubble(count: number): number {
+  const digits = count === 0 ? 0 : BUBBLE.gap + String(count).length * DIGIT_ADVANCE * BUBBLE.digits;
+  return BUBBLE.icon + digits + 2 * BUBBLE.side;
+}
+
+/**
+ * Place d'une bulle dans le calcul des lignes : un seul caractère, comme dans le texte du téléphone, insécable, et de la
+ * largeur du dessin.
+ */
+const describeBubble = (verse: number, count: number): FlowRun => ({
+  ...RUN_STYLES.text,
+  text: NO_BREAK_SPACE,
+  letterSpacingEm: measureBubble(count) - SPACE_ADVANCE,
+  verse,
+  isBubble: true,
+});
+
+const NO_MARKS: ReadonlyMap<number, CommentMark> = new Map();
 
 /** Bloc le plus court avant de couper à une fin d'alinéa, et le plus long : iOS ne dessine pas un texte sans fin. */
 const BLOCK = { shortest: 12, longest: 24 } as const;
@@ -32,12 +61,14 @@ export function splitFlow(verses: readonly ReadVerse[]): readonly (readonly Read
 /**
  * Morceaux d'un bloc : numéro, texte, bulle.
  * @param hasCap Vrai : le premier verset s'ouvre par la lettrine, sans son numéro.
+ * @param marks Nombre de citations de chaque bulle ; sans elles, des bulles sans nombre.
  */
 export function buildFlowRuns(
   verses: readonly ReadVerse[],
   language: Bible['language'],
   commented: ReadonlySet<number>,
   hasCap: boolean,
+  marks: ReadonlyMap<number, CommentMark> = NO_MARKS,
 ): readonly FlowRun[] {
   return verses.flatMap(({ number, text }, index): FlowRun[] => {
     const isLast = index === verses.length - 1;
@@ -57,7 +88,7 @@ export function buildFlowRuns(
       { ...RUN_STYLES.text, text: `${showText(text, language)}${hasBubble ? '' : end}`, verse: number },
       ...(hasBubble
         ? [
-            { ...RUN_STYLES.text, text: BUBBLE_ROOM, verse: number, isBubble: true },
+            describeBubble(number, marks.get(number)?.count ?? 0),
             ...(end === '' ? [] : [{ ...RUN_STYLES.text, text: end, verse: number }]),
           ]
         : []),

@@ -4,11 +4,10 @@
   "authors": ["Ember, Gustavo de Paula"],
   "edition": "37 544 églises du monde avec leurs horaires, et 6 423 indications, relevé du 27 décembre 2026.",
   "url": "https://ember.dpgu.me/app/",
-  "license": "Domaine public d'après le dépôt d'Ember ; mention demandée : « Mass times from Ember »",
-  "rightsStatus": "retenu_par_nadleycode",
-  "repositoryRightsStatus": "retenu_par_nadleycode",
-  "proof": "https://github.com/gustavo-depaula/ember/blob/main/LICENSE, lu le 27 décembre 2026 : « PUBLIC DOMAIN DEDICATION », pour toutes les œuvres du dépôt. https://ember.dpgu.me/developers/, lu le même jour : copie quotidienne permise, avec la mention et la fraîcheur de chaque horaire.",
-  "digitalFile": "Export d'Ember, mis en morceaux du monde pour l'app. Textes : content/bibliotheque/eglises-ember/, dans le dépôt.",
-  "toProve": "D'où vient l'annuaire, et que la mise au domaine public du dépôt le couvre.",
-  "note": "Retenu par Nadleycode, le 27 décembre 2026. L'annuaire n'est pas dans leur dépôt, et son origine n'y est pas indiquée. L'app met la mention et un lien vers chaque église."
+  "license": "Le dépôt d'Ember est mis au domaine public, sans rien dire de l'annuaire ; mention demandée : « Mass times from Ember »",
+  "rightsStatus": "a_clarifier",
+  "proof": "https://github.com/gustavo-depaula/ember/blob/main/LICENSE, lu le 27 décembre 2026 : « PUBLIC DOMAIN DEDICATION », pour les œuvres du dépôt. https://ember.dpgu.me/developers/, relu le 28 décembre 2026 par un résumé automatique : un miroir peut se rafraîchir chaque jour, avec la mention et la fraîcheur de chaque horaire. Rien n'y dit la licence de l'annuaire, ni qu'une copie figée peut être redonnée.",
+  "digitalFile": "Export d'Ember, mis en morceaux du monde pour l'app. Textes : content/private/bibliotheque/eglises-ember/, hors du dépôt.",
+  "toProve": "D'où vient l'annuaire, que la mise au domaine public du dépôt le couvre, et qu'une copie figée est permise. Avant toute diffusion, régler aussi le cas des noms de personnes.",
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. L'annuaire n'est pas dans leur dépôt, et son origine n'y est pas indiquée. L'app met la mention et un lien vers chaque église. Les adresses électroniques sont ôtées à l'assemblage de la bibliothèque ; les numéros de téléphone et les noms de prêtres restent : au propriétaire d'en décider."
 }

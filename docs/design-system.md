@@ -1,8 +1,12 @@
 # Design system
 
-État : maquette finale, **seul dessin de l'app** depuis le 27 décembre 2026 (décidé par Nadleycode,
-[ADR 0015](decisions/0015-maquette-finale.md)). Elle part de la maquette D, [ADR 0014](decisions/0014-design-de-la-maquette-d.md). Choix techniques :
-[ADR 0009](decisions/0009-architecture-de-l-app.md).
+État au 28 décembre 2026 : un mélange de deux versions, choisi écran par écran par le propriétaire
+([ADR 0016](decisions/0016-le-melange-des-deux-versions.md), qui fait foi). Elles sont la maquette D
+([ADR 0014](decisions/0014-design-de-la-maquette-d.md)) et la maquette finale de Nadleycode
+([ADR 0015](decisions/0015-maquette-finale.md)). Choix techniques : [ADR 0009](decisions/0009-architecture-de-l-app.md).
+
+**Le même dessin avec ou sans la bibliothèque** : un texte absent laisse la place au texte de la base publique ; s'il n'y en a pas, son
+élément ne se montre pas.
 
 ## L'idée
 
@@ -79,7 +83,7 @@ secondaire gardent un contraste de 4,5:1. Un test refait le calcul pour chaque t
 
 ## Gravures
 
-71 gravures, dans `apps/mobile/assets/gravures/`. Sujets, auteurs, dates : [ASSETS.md](../apps/mobile/ASSETS.md) ; origine et
+156 gravures, dans `apps/mobile/assets/gravures/`. Sujets, auteurs, dates : [ASSETS.md](../apps/mobile/ASSETS.md) ; origine et
 licence de chacune : `content/sources/assets.json`.
 
 - **Un pochoir** : le fichier ne porte que la forme de l'encre. L'app lui donne sa couleur, sur le papier du thème.
@@ -94,16 +98,19 @@ licence de chacune : `content/sources/assets.json`.
 | Tête de la messe | La fête du jour, d'après son titre latin |
 | Dans la messe | Encensement, Gloria, Évangile (l'évangéliste), quatre au canon, communion, dernier Évangile |
 | Tête de l'office | Un clerc qui dit son bréviaire, la date à côté de lui |
+| Dans une heure de l'office | Une en tête de l'heure ; la Visitation sous le *Magníficat*, la Présentation sous le *Nunc dimíttis* ; l'évangéliste devant son évangile (`screens/office/hour-engravings.ts`) |
+| Évangile du jour | L'évangéliste |
 | Chapelet | Une par mystère, vingt en tout |
-| Bible | Au premier chapitre des psaumes et des évangiles |
+| Bible | En tête de chaque chapitre des psaumes (encre d'or) et des évangiles (encre d'azur) |
 
 ## Texte
 
 - **Polices**, embarquées et déclarées dans `content/sources/assets.json` : **Noto Sans** pour les titres et tout ce qui se
-  touche ; **EB Garamond** pour tout ce qui se lit, lettrines comprises ; Vigilia Signes (✠, dessiné pour le projet).
+  touche ; **EB Garamond** pour tout ce qui se lit, lettrines comprises ; Vigilia Signes (✠, dessiné pour le projet). Une seule police
+  de lecture, choix du propriétaire : aucun réglage n'en propose une autre.
 - Une famille par fichier de police, sans `fontWeight` ni `fontStyle` : Android fabriquerait un faux gras.
-- Taille du texte prié : neuf crans, de 16 à 40 dp. La feuille « Aa » en montre quatre ; Réglages les a tous. Le réglage du
-  téléphone s'y ajoute, jusqu'à 200 %.
+- Taille du texte prié : neuf crans, de 16 à 40 dp. La feuille des réglages de lecture en montre quatre ; Réglages les a tous. Elle a
+  l'interligne partout, à la messe aussi. Le réglage du téléphone s'y ajoute, jusqu'à 200 %.
 - Lettrine : la plus grande au canon ; deux ou trois lignes au propre, en rouge ; deux à l'ordinaire, à l'encre.
   Elle disparaît quand la colonne devient trop étroite.
 - Exposants : « 1ʳᵉ », « 2ᵉ », « 1ᵉʳ », en vrais caractères. L'app ne les pose que dans EB Garamond
@@ -122,16 +129,18 @@ licence de chacune : `content/sources/assets.json`.
 | Cartes | Bandeau, paire, tuile, ligne : une gravure et des mots. En « Église », les mots seuls | `picture-cards.tsx` |
 | En-tête d'une partie de l'app | Sa gravure, puis son nom sur un bandeau de couleur | `page.tsx` |
 | En-tête d'une page seule | « Retour » en haut à gauche, le titre, les boutons ronds à droite | `page.tsx` |
-| Feuille du bas | Un titre, une croix. Moitié d'écran sans voile pour « Aa », haute et voilée pour une liste | `bottom-sheet.tsx` |
-| Barre de lecture | Une pastille flottante : passage précédent, lieu lu, passage suivant, « Aa » | `src/navigation/reading-row.tsx` |
+| Feuille du bas | Un titre, une croix. Moitié d'écran sans voile pour les réglages de lecture, haute et voilée pour une liste, toute la hauteur pour écrire une faute | `bottom-sheet.tsx` |
+| Icône d'un commentaire | Rouge, après le dernier verset du passage, avec le nombre de citations des Pères ; dans la marge si chaque verset a sa ligne. Le dessin est petit, la touche fait 44 dp | `src/screens/bible/comment-icons.tsx` |
+| Signe d'une note du lecteur | Une plume rouge ; la bulle est réservée aux commentaires | `src/screens/bible/chapter-flow.tsx`, `verse-line.tsx` |
+| Barre de lecture | Une pastille flottante : passage précédent, lieu lu, passage suivant, réglages de lecture. Le lieu lu dit aussi l'attitude du moment (« Debout ») et ce qui suit (« puis Kyrie »), si la place le permet | `src/navigation/reading-row.tsx` |
 
 « Retour » est en haut à gauche, sauf dans le calendrier, où il est en bas, et dans l'office, où il est en haut à droite : la
 date y prend la gauche.
 
 ## Messe
 
-- **Tête** : un feuillet au double filet. Gravure de la fête, titre latin, date, couleur et classe, Gloria et Credo. Dessous :
-  les messes du jour s'il y en a plusieurs.
+- **Tête** : un feuillet au double filet. Gravure de la fête, titre latin, date, couleur et classe, Gloria et Credo. Dessous : les
+  mémoires, la préface, « Changer de date », et les messes du jour s'il y en a plusieurs.
 - **Titre d'une partie** : sa pastille rouge sur le fil, son nom français, et dessous le nom latin et « propre » ou « ordinaire ».
 - **Une omission** : une ligne en italique, centrée.
 - **Barres** : elles s'effacent après 24 dp vers le bas et reviennent après 36 dp vers le haut. Effacées, le nom de la partie
@@ -141,8 +150,8 @@ date y prend la gauche.
 
 Page de lecture, fil et feuilles sont ceux de la messe : rien n'est redessiné.
 
-- **Tête** : la gravure de l'office, « Office », et la date, qui ouvre le calendrier. L'année ne s'écrit que si ce n'est pas celle
-  du téléphone.
+- **Tête** : la gravure de l'office, « Office », et la date soulignée, qui ouvre le calendrier. L'année ne s'écrit que si ce n'est pas
+  celle du téléphone.
 - **Heures du jour** : huit panneaux, quatre par ligne ; deux, puis une, quand le nom le plus large n'y tient plus. La largeur est
   calculée dans la police (`src/screens/office/hour-sizes.ts`). L'heure montrée est pleine.
 - **« maintenant »** : un mot sous le nom, jamais une couleur seule.
@@ -163,9 +172,13 @@ Page de lecture, fil et feuilles sont ceux de la messe : rien n'est redessiné.
 
 ## Chapelet
 
-- **Chapelets** : la carte noire du jour, les chapelets, une ligne pour les mystères lumineux, puis les mystères.
-- **Page d'un pas** : le chapelet dessiné, le nom de la prière, le mystère et sa gravure, puis le texte.
-- « Précédent » et « Suivant » en bas ; la page entière se touche aussi.
+- **Chapelets** : la carte noire du jour, le chapelet de la Miséricorde juste dessous, « Prier un mystère » (la série, puis ses cinq
+  mystères), et les autres chapelets. Les mystères lumineux n'y sont que si le réglage les demande.
+- **Page d'un mystère**, avant chaque dizaine : sa gravure, qui se fond dans la page, son nom, son fruit, le passage de l'Écriture en
+  italique le long d'un filet rouge, la méditation.
+- **Page d'une prière** : le chapelet dessiné, où un seul grain est allumé, le nom de la prière, puis son texte. **Une prière par page,
+  jamais deux.** Le texte peut se masquer.
+- « Précédent » et « Suivant » en bas ; la page entière se touche aussi. Les onglets restent là ; aucun bouton de réglages.
 
 ## Votre cierge
 
@@ -185,7 +198,7 @@ reproche rien.
 | 200 % | Une seule colonne, rien de coupé ; les onglets passent sur deux rangées |
 | Mouvement réduit | Suit le téléphone, ou le réglage de l'app ; toutes les durées tombent à zéro |
 | Gestes | Chacun a son bouton |
-| Main gauche | Le fil, « Aa » et l'ordre des onglets changent de côté. Les flèches, non : celle de gauche mène toujours en arrière |
+| Main gauche | Le fil, le bouton des réglages de lecture et l'ordre des onglets changent de côté. Les flèches, non : celle de gauche mène toujours en arrière |
 | Lecteur d'écran | Titres navigables, signes remplacés par un mot (« Verset », « Répons »), rubriques annoncées (« Rubrique : … Texte : … »), barres jamais masquées, gravures et décor ignorés |
 | Écran couché | Même app, dans la largeur que laissent l'encoche et les boutons. Pendant la messe, la barre de lecture et les onglets partagent une ligne ; sur deux lignes si un nom ne tient plus |
 | Téléphone tourné | La ligne lue reste à sa place, sans glisser d'un tour à l'autre |

@@ -3,15 +3,18 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { createMissingVault } from '../../src/confession/vault.ts';
 import {
   addNote,
+  checkFault,
+  countFault,
   DIARY_KEY,
   EMPTY_DIARY,
   finishConfession,
+  markNote,
+  removeFault,
   removeNote,
-  toggleFault,
   type Diary,
 } from '../../src/companion/diary.ts';
 import { DIARY_CONTENT, readSecrets, type DiarySecrets } from '../../src/companion/diary-secrets.ts';
-import { createDiaryStore, ERASURE_KEY } from '../../src/companion/diary-store.ts';
+import { createDiaryStore, ERASURE_KEY, SETTLE_LIMIT_MS } from '../../src/companion/diary-store.ts';
 import { createFakePhone, type FakePhone } from '../confession/fake-phone.ts';
 import { createMemoryStore } from '../preferences/memory-store.ts';
 
@@ -134,6 +137,66 @@ describe('ce qui était déjà gardé', () => {
     expect(await readVault()).toEqual({ ...SECRETS, notebook: [] });
   });
 
+  test('l’ancienne copie ne s’ôte pas, et la confession finit : l’app ne dit pas la liste effacée, puis réessaie', async () => {
+    keepFormer();
+    const write = memory.store.set;
+    memory.store.set = () => {
+      throw new Error('disque plein');
+    };
+    const store = await launch();
+    store.change((diary) => finishConfession(diary, '2026-12-28'));
+    await store.settle();
+    // Au lancement suivant, ces fautes reviendraient de l'ancienne copie.
+    expect(readKept()).toHaveProperty('faults');
+    expect(store.getTrouble()).toBe('notKept');
+    expect(onTrouble.mock.calls).toEqual([['notKept']]);
+    memory.store.set = write;
+    await store.open();
+    expect(store.getTrouble()).toBeNull();
+    expect(readSecrets((await launch()).getDiary())).toMatchObject({
+      faults: {},
+      lastConfession: '2026-12-28',
+    });
+  });
+
+  test('une seule faute gardée, retirée avant l’ouverture : le coffre reste vide, sans alerte, et rien ne revient', async () => {
+    keepFormer({ ...EMPTY_DIARY, faults: { 'c1.1': { count: 1 } } });
+    const store = start();
+    const opening = store.open();
+    store.change((diary) => removeFault(diary, { id: 'c1.1' }));
+    await opening;
+    await store.settle();
+    expect([store.getTrouble(), onTrouble.mock.calls]).toEqual([null, []]);
+    expect(readKept()).not.toHaveProperty('faults');
+    expect((await launch()).getDiary().faults).toEqual({});
+  });
+
+  test('la relecture échoue une fois : au nouvel essai, une faute retirée ne revient pas, un compte ne double pas', async () => {
+    keepFormer();
+    const vault = phone.startWith(DIARY_CONTENT);
+    let openings = 0;
+    const open: typeof vault.open = () => {
+      openings += 1;
+      return openings === 2
+        ? Promise.resolve({ state: 'unavailable', code: 'KEY_UNREAD' } as const)
+        : vault.open();
+    };
+    const store = createDiaryStore(memory.store, { ...vault, open }, onTrouble);
+    const opening = store.open();
+    store.change((diary) => removeFault(diary, { id: 'x.1' }));
+    store.change((diary) => countFault(diary, { id: 'c1.1' }, 1));
+    await opening;
+    await store.settle();
+    const after = { ...SECRETS, faults: { 'c1.1': { count: 4 } } };
+    expect([store.getTrouble(), readSecrets(store.getDiary())]).toEqual(['notOpened', after]);
+    // L'ancienne copie n'a pas changé : rien de neuf ne s'écrit en clair.
+    expect(readKept()).toMatchObject(SECRETS);
+    await store.open();
+    expect([store.getTrouble(), readSecrets(store.getDiary())]).toEqual([null, after]);
+    expect(await readVault()).toEqual(after);
+    expect(readKept()).not.toHaveProperty('faults');
+  });
+
   test('une ancienne version de l’app a écrit entre-temps : les deux se réunissent', async () => {
     keepFormer();
     await launch();
@@ -153,14 +216,18 @@ describe('ce qui était déjà gardé', () => {
   });
 
   test('plus de 500 notes : aucune ne se perd en route', async () => {
-    const notebook = Array.from({ length: 500 }, (_, index) => ({
+    const notebook = Array.from({ length: 501 }, (_, index) => ({
       ...NOTE,
       id: `n${index}`,
       text: 'é✠'.repeat(1000),
     }));
     keepFormer({ ...FORMER, notebook });
-    expect((await launch()).getDiary().notebook).toHaveLength(500);
+    const store = await launch();
+    expect(store.getDiary().notebook).toHaveLength(501);
     expect(await readVault()).toEqual({ ...SECRETS, notebook });
+    store.change((diary) => addNote(diary, { ...NOTE, id: 'n501' }));
+    expect(store.getDiary().notebook).toHaveLength(502);
+    expect(store.getDiary().notebook.at(-1)).toEqual(notebook.at(-1));
   });
 });
 
@@ -170,7 +237,7 @@ describe('chaque changement', () => {
     expect(phone.list()).toBeNull();
     const seen: number[] = [];
     store.subscribe(() => seen.push(Object.keys(store.getDiary().faults).length));
-    expect(store.change((diary) => toggleFault(diary, 'c1.1'))).toBe(true);
+    expect(store.change((diary) => checkFault(diary, { id: 'c1.1' }))).toBe(true);
     expect(seen).toEqual([1]);
     store.change((diary) => addNote(diary, NOTE));
     await store.settle();
@@ -186,28 +253,81 @@ describe('chaque changement', () => {
     await launch();
     const store = start();
     const opening = store.open();
-    store.change((diary) => toggleFault(diary, 'c9.9'));
+    store.change((diary) => checkFault(diary, { id: 'c9.9' }));
     await opening;
     await store.settle();
     expect(Object.keys(store.getDiary().faults).sort()).toEqual(['c1.1', 'c9.9', 'x.1']);
     expect(await readVault()).toMatchObject({ lastConfession: '2026-12-20', notebook: [NOTE] });
   });
 
+  test('une faute déjà gardée, cochée avant que l’écran ne la montre : elle reste, avec son nombre', async () => {
+    keepFormer();
+    await launch();
+    const store = start();
+    const opening = store.open();
+    store.change((diary) => checkFault(diary, { id: 'c1.1' }));
+    expect(store.getDiary().faults).toEqual({ 'c1.1': { count: 1 } });
+    await opening;
+    await store.settle();
+    expect(store.getDiary().faults).toEqual(SECRETS.faults);
+    expect(await readVault()).toEqual(SECRETS);
+  });
+
+  test('une autre question tenait sa place dans le coffre : les deux restent, chacune avec son texte', async () => {
+    const store = await launch();
+    const former = { id: 'c1.0', question: 'Ai-je fait ceci ?' };
+    const newer = { id: 'c1.0', question: 'Ai-je fait cela ?' };
+    store.change((diary) => checkFault(diary, former));
+    await store.settle();
+    const next = start();
+    const opening = next.open();
+    next.change((diary) => checkFault(diary, newer));
+    next.change((diary) => countFault(diary, newer, 1));
+    await opening;
+    await next.settle();
+    const texts = () => Object.values(next.getDiary().faults);
+    expect(texts()).toEqual([
+      { count: 1, question: former.question },
+      { count: 2, question: newer.question },
+    ]);
+    expect(await readVault()).toMatchObject({ faults: next.getDiary().faults });
+    next.change((diary) => removeFault(diary, newer));
+    expect(texts()).toEqual([{ count: 1, question: former.question }]);
+  });
+
+  test('la même question, déplacée par l’examen depuis : cochée avant l’ouverture, elle ne compte pas deux fois', async () => {
+    const question = 'Ai-je fait ceci ?';
+    const store = await launch();
+    store.change((diary) => checkFault(diary, { id: 'c1.0', question }));
+    store.change((diary) => countFault(diary, { id: 'c1.0', question }, 1));
+    await store.settle();
+    const next = start();
+    const opening = next.open();
+    next.change((diary) => checkFault(diary, { id: 'c1.1', question }));
+    await opening;
+    await next.settle();
+    expect(next.getDiary().faults).toEqual({ 'c1.0': { count: 2, question } });
+  });
+
   test('le coffre le refuse : l’app le dit, le garde à l’écran, et réessaie', async () => {
     const store = await launch();
     phone.failing.sql = 'INSERT';
-    store.change((diary) => toggleFault(diary, 'c1.1'));
+    store.change((diary) => checkFault(diary, { id: 'c1.1' }));
     await store.settle();
     expect(onTrouble.mock.calls).toEqual([['notKept']]);
+    expect(store.getTrouble()).toBe('notKept');
     expect(store.getDiary().faults).toHaveProperty(['c1.1']);
     phone.failing.sql = null;
     await store.open();
+    expect(store.getTrouble()).toBeNull();
     expect(await readVault()).toMatchObject({ faults: { 'c1.1': { count: 1 } } });
   });
 });
 
 describe('le coffre ne s’ouvre pas', () => {
-  test('panne : rien ne s’efface, un changement est refusé et dit, et tout revient ensuite', async () => {
+  const LATER = { ...NOTE, id: 'n2', text: 'Écrit pendant la panne.', isDone: false };
+
+  test('panne : rien ne s’efface ; ce qu’on écrit reste à l’écran, se dit, puis rejoint le coffre', async () => {
     keepFormer();
     await launch();
     const before = phone.snapshot();
@@ -215,15 +335,58 @@ describe('le coffre ne s’ouvre pas', () => {
     const store = await launch();
     expect(store.getTrouble()).toBe('notOpened');
     expect(onTrouble).not.toHaveBeenCalled();
-    store.change((diary) => toggleFault(diary, 'c9.9'));
+    store.change((diary) => addNote(diary, LATER));
     await store.settle();
     expect(onTrouble.mock.calls).toEqual([['notOpened']]);
-    expect(readSecrets(store.getDiary())).toEqual(readSecrets(EMPTY_DIARY));
+    store.change((diary) => markNote(diary, 'n2', true));
+    store.change((diary) => checkFault(diary, { id: 'c9.9' }));
+    store.change((diary) => countFault(diary, { id: 'c9.9' }, 1));
+    store.change((diary) => checkFault(diary, { id: 'c8.8' }));
+    store.change((diary) => removeFault(diary, { id: 'c8.8' }));
+    await store.settle();
+    expect(store.getDiary().notebook).toEqual([{ ...LATER, isDone: true }]);
+    expect(store.getDiary().faults).toEqual({ 'c9.9': { count: 2 } });
     expect(phone.snapshot()).toEqual(before);
     phone.state.readFails = false;
     await store.open();
     expect(store.getTrouble()).toBeNull();
-    expect(store.getDiary()).toEqual(FORMER);
+    const all = {
+      ...SECRETS,
+      faults: { ...SECRETS.faults, 'c9.9': { count: 2 } },
+      notebook: [{ ...LATER, isDone: true }, NOTE],
+    };
+    expect(store.getDiary()).toEqual({ ...FORMER, ...all });
+    expect(await readVault()).toEqual(all);
+    // Rejoué une seule fois.
+    store.reload();
+    await store.settle();
+    expect(readSecrets(store.getDiary())).toEqual(all);
+  });
+
+  test('écrit juste avant que l’ouverture n’échoue : rien ne se perd', async () => {
+    keepFormer();
+    await launch();
+    phone.state.readFails = true;
+    const store = start();
+    const opening = store.open();
+    store.change((diary) => addNote(diary, LATER));
+    await opening;
+    await store.settle();
+    expect(store.getDiary().notebook).toEqual([LATER]);
+    expect(onTrouble.mock.calls).toEqual([['notOpened']]);
+    phone.state.readFails = false;
+    await store.open();
+    expect(await readVault()).toMatchObject({ notebook: [LATER, NOTE] });
+  });
+
+  test('écrit par une version plus récente de l’app : il le dit, et ne propose pas de réessayer', async () => {
+    const vault = {
+      ...phone.startWith(DIARY_CONTENT),
+      open: () => Promise.resolve({ state: 'unavailable', code: 'NEWER_FORMAT' } as const),
+    };
+    const store = createDiaryStore(memory.store, vault, onTrouble);
+    await store.open();
+    expect(store.getTrouble()).toBe('newer');
   });
 
   test('clé perdue : illisible, rien ne s’efface seul ; repartir de zéro garde les autres réglages', async () => {
@@ -233,10 +396,15 @@ describe('le coffre ne s’ouvre pas', () => {
     const store = await launch();
     expect(store.getTrouble()).toBe('unreadable');
     expect(phone.list()).toEqual(['vault.db']);
+    store.change((diary) => addNote(diary, LATER));
+    await store.settle();
     expect(await store.erase()).toBe('erased');
     expect(store.getTrouble()).toBeNull();
-    expect(store.getDiary()).toEqual({ ...FORMER, ...readSecrets(EMPTY_DIARY) });
-    store.change((diary) => toggleFault(diary, 'c1.1'));
+    // Ce qui est écrit depuis n'est pas dans le coffre perdu : il ne s'efface pas avec lui.
+    const fresh = { ...readSecrets(EMPTY_DIARY), notebook: [LATER] };
+    expect(store.getDiary()).toEqual({ ...FORMER, ...fresh });
+    expect(await readVault()).toEqual(fresh);
+    store.change((diary) => checkFault(diary, { id: 'c1.1' }));
     await store.settle();
     expect(await readVault()).toMatchObject({ faults: { 'c1.1': { count: 1 } } });
   });
@@ -251,6 +419,54 @@ describe('effacer', () => {
     expect(await store.erase(clear)).toBe('erased');
     expect(store.getDiary()).toEqual(EMPTY_DIARY);
     expect([phone.kept.size, phone.list(), memory.values.size]).toEqual([0, null, 0]);
+  });
+
+  test('ce qui attendait à l’écran part aussi, et ne revient pas', async () => {
+    phone.state.readFails = true;
+    const store = await launch();
+    store.change((diary) => checkFault(diary, { id: 'c1.1' }));
+    await store.settle();
+    phone.state.readFails = false;
+    expect(await store.erase(clear)).toBe('erased');
+    expect(store.getDiary()).toEqual(EMPTY_DIARY);
+    await store.open();
+    expect([store.getDiary(), await readVault(), phone.list()]).toEqual([EMPTY_DIARY, 'empty', null]);
+  });
+
+  test('téléphone muet pendant qu’il garde la clé : l’effacement répond, et se finira au lancement suivant', async () => {
+    const vault = {
+      ...phone.startWith(DIARY_CONTENT),
+      seal: () => new Promise<never>(() => undefined),
+      erase: () => Promise.resolve('unfinished' as const),
+    };
+    const store = createDiaryStore(memory.store, vault, onTrouble);
+    await store.open();
+    store.change((diary) => checkFault(diary, { id: 'c1.1' }));
+    vi.useFakeTimers();
+    try {
+      const erasing = store.erase(clear);
+      await vi.advanceTimersByTimeAsync(SETTLE_LIMIT_MS);
+      expect(await erasing).toBe('unfinished');
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(store.getDiary()).toEqual(EMPTY_DIARY);
+    expect([...memory.values.keys()]).toEqual([ERASURE_KEY]);
+    expect((await launch()).getTrouble()).toBeNull();
+    expect(memory.values.size).toBe(0);
+  });
+
+  test('pendant l’effacement, un changement est refusé : l’écran garde ce qui est tapé', async () => {
+    const vault = phone.startWith(DIARY_CONTENT);
+    let isTaken = true;
+    const erase = () => {
+      isTaken = store.change((diary) => addNote(diary, NOTE));
+      return vault.erase();
+    };
+    const store = createDiaryStore(memory.store, { ...vault, erase }, onTrouble);
+    await store.erase(clear);
+    expect(isTaken).toBe(false);
+    expect(store.getDiary()).toEqual(EMPTY_DIARY);
   });
 
   test('la clé résiste : rien n’a changé, préférences comprises', async () => {
@@ -269,12 +485,65 @@ describe('effacer', () => {
     phone.failing.keepsFile = true;
     expect(await store.erase(clear)).toBe('unfinished');
     expect(store.getDiary()).toEqual(EMPTY_DIARY);
+    expect(store.getTrouble()).toBe('notErased');
     expect([...memory.values.keys()]).toEqual([ERASURE_KEY]);
     phone.failing.keepsFile = false;
     const next = await launch();
     expect(next.getTrouble()).toBeNull();
     expect([phone.list(), memory.values.size]).toEqual([null, 0]);
   });
+
+  test('un effacement à finir : ce qu’on écrit attend, puis se garde seul dans le coffre neuf', async () => {
+    keepFormer();
+    const store = await launch();
+    phone.failing.keepsFile = true;
+    await store.erase(clear);
+    store.change((diary) => checkFault(diary, { id: 'c1.1' }));
+    await store.settle();
+    expect([store.getTrouble(), onTrouble.mock.calls]).toEqual(['notErased', [['notErased']]]);
+    phone.failing.keepsFile = false;
+    await store.open();
+    const fresh = { ...readSecrets(EMPTY_DIARY), faults: { 'c1.1': { count: 1 } } };
+    expect([store.getTrouble(), readSecrets(store.getDiary())]).toEqual([null, fresh]);
+    expect(await readVault()).toEqual(fresh);
+  });
+
+  test.each([
+    ['échoue', () => Promise.resolve({ state: 'unavailable', code: 'SLOW' } as const), false],
+    ['s’arrête sur une erreur', () => Promise.reject(new Error('panne')), false],
+    ['finissait un effacement', () => Promise.resolve('unfinished' as const), true],
+  ])(
+    'effacé pendant une ouverture muette, qui ensuite %s : ce qui s’écrit se garde',
+    async (_, end, isErasing) => {
+      const vault = phone.startWith(DIARY_CONTENT);
+      if (isErasing) memory.store.set(ERASURE_KEY, '1');
+      let answer: () => void = () => undefined;
+      let isFirst = true;
+      const beMuteOnce = async <Answer>(work: () => Promise<Answer>): Promise<Answer> => {
+        if (!isFirst) return work();
+        isFirst = false;
+        await new Promise<void>((resolve) => (answer = resolve));
+        return end() as Promise<Answer>;
+      };
+      const open = isErasing ? vault.open : () => beMuteOnce(vault.open);
+      const erase = isErasing ? () => beMuteOnce(vault.erase) : vault.erase;
+      const store = createDiaryStore(memory.store, { ...vault, open, erase }, onTrouble);
+      void store.open();
+      vi.useFakeTimers();
+      try {
+        const erasing = store.erase(clear);
+        await vi.advanceTimersByTimeAsync(2 * SETTLE_LIMIT_MS);
+        expect(await erasing).toBe('erased');
+      } finally {
+        vi.useRealTimers();
+      }
+      store.change((diary) => checkFault(diary, { id: 'c1.1' }));
+      answer();
+      await store.settle();
+      expect(store.getTrouble()).toBeNull();
+      expect(await readVault()).toMatchObject({ faults: { 'c1.1': { count: 1 } } });
+    },
+  );
 
   test('le reste ne s’efface pas : l’app ne le dit pas effacé', async () => {
     keepFormer();
@@ -292,11 +561,19 @@ test('sans gardien de clé (build Android) : tout reste dans les préférences, 
   const store = createDiaryStore(memory.store, createMissingVault<DiarySecrets>(), onTrouble);
   await store.open();
   expect(store.getTrouble()).toBeNull();
-  store.change((diary) => toggleFault(diary, 'c9.9'));
+  store.change((diary) => checkFault(diary, { id: 'c9.9' }));
   expect(readKept()).toMatchObject({ faults: { ...SECRETS.faults, 'c9.9': { count: 1 } }, notebook: [NOTE] });
+  const write = memory.store.set;
   const fail = () => {
     throw new Error('disque plein');
   };
+  memory.store.set = fail;
+  store.change((diary) => removeFault(diary, { id: 'c9.9' }));
+  expect([store.getTrouble(), onTrouble.mock.calls]).toEqual(['notKept', [['notKept']]]);
+  memory.store.set = write;
+  await store.open();
+  expect(store.getTrouble()).toBeNull();
+  expect(readKept()).toMatchObject({ faults: SECRETS.faults });
   expect(await store.erase(fail)).toBe('unchanged');
   expect(store.getDiary().notebook).toEqual([NOTE]);
   expect(await store.erase(() => memory.store.clear())).toBe('erased');
@@ -312,6 +589,7 @@ test('un contenu qui n’a pas la forme attendue ne se lit pas en partie', () =>
     JSON.stringify({ ...SECRETS, notebook: [NOTE, {}] }),
     JSON.stringify({ ...SECRETS, notebook: undefined }),
     JSON.stringify({ ...SECRETS, faults: { a: { count: 0 } } }),
+    JSON.stringify({ ...SECRETS, faults: { a: { count: 1, question: 2 } } }),
     JSON.stringify({ ...SECRETS, faults: [] }),
     JSON.stringify({ ...SECRETS, lastConfession: 'hier' }),
   ]) {

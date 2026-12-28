@@ -22,8 +22,23 @@ export const SERIES_LABELS: Readonly<Record<MysterySeries, string>> = {
   luminous: 'Lumineux',
 };
 
-/** Choix de la série, dans l'ordre de `MYSTERY_SERIES`. */
-export const SERIES_CHOICES = MYSTERY_SERIES.map((value) => ({ value, label: SERIES_LABELS[value] }));
+/**
+ * Séries à choisir, dans l'ordre de `MYSTERY_SERIES`.
+ * @param showsLuminous Réglage « Mystères lumineux » : faux, les trois séries de 1962, et rien ne dit qu'il y en a une autre.
+ */
+export const listSeriesChoices = (showsLuminous: boolean) =>
+  MYSTERY_SERIES.filter((series) => showsLuminous || series !== 'luminous').map((value) => ({
+    ...{ value, label: SERIES_LABELS[value] },
+  }));
+
+/** Dizaines d'un chapelet sans mystères. */
+export const DECADE_NAMES: Readonly<Record<Decade, string>> = {
+  1: 'Première dizaine',
+  2: 'Deuxième dizaine',
+  3: 'Troisième dizaine',
+  4: 'Quatrième dizaine',
+  5: 'Cinquième dizaine',
+};
 
 /** Nom de l'autre chapelet. */
 export const MERCY_NAME = 'Chapelet de la Miséricorde';

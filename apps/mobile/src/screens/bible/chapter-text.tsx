@@ -15,6 +15,7 @@ import { ChapterFlow } from './chapter-flow';
 import type { Opening } from './opening';
 import { nameChapterAlone } from './reference';
 import type { Reading, ReadVerse } from './shelf';
+import type { ChapterComments } from './use-chapter-comments';
 import { groupAnswers, listParagraphs } from './verse-groups';
 import { VerseLine } from './verse-line';
 import type { VersePlaces } from './verse-places';
@@ -68,8 +69,8 @@ type ChapterTextProps = {
   readonly colors: ReadonlyMap<number, HighlightColor>;
   readonly noted: ReadonlySet<number>;
   readonly places: VersePlaces;
-  /** Versets commentés : une bulle les suit. */
-  readonly commented: ReadonlySet<number>;
+  /** Commentaires du chapitre : une bulle suit chaque passage expliqué. */
+  readonly comments: ChapterComments;
   readonly onComment: (verse: number) => void;
   readonly onChoose: (edit: (chosen: ReadonlySet<number>) => ReadonlySet<number>) => void;
   readonly entrance?: EntranceFrom | null;
@@ -102,7 +103,8 @@ export function ChapterText(props: ChapterTextProps) {
               key={paragraph[0]?.number}
               verses={paragraph}
               isFirst={index === 0}
-              commented={props.commented}
+              commented={props.comments.verses}
+              marks={props.comments.marks}
               onComment={props.onComment}
               language={opening.reading.bible.language}
               chosen={props.chosen}
@@ -152,7 +154,8 @@ function VerseLines(props: VerseLinesProps) {
             hasNote={noted.has(verse.number)}
             places={places}
             onToggle={onToggle}
-            onComment={props.commented.has(verse.number) ? props.onComment : undefined}
+            mark={props.comments.marks.get(verse.number)}
+            onComment={props.onComment}
           />
         ))}
     </>

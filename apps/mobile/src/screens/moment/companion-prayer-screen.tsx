@@ -17,7 +17,6 @@ import { RoundButton } from '../../ui/pills';
 
 /** Prières qui ont une gravure dans la maquette ; les autres n'en ont pas. */
 const PICTURES: Readonly<Record<string, readonly [GravureName, SectionInk]>> = {
-  angelus: ['cloche', 'gold'],
   avantconf: ['beichte', 'purple'],
   contr: ['beichte', 'purple'],
 };

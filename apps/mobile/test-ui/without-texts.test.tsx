@@ -29,7 +29,9 @@ it.each(ADDRESSES)(
     await openApp(url);
     const texts = listTexts();
     expect(texts.length).toBeGreaterThan(0);
-    expect(texts.filter((text) => /dans cette version de l’app|«\s*»/u.test(text))).toEqual([]);
+    expect(
+      texts.filter((text) => /n’est pas dans (cette version de )?l’app|Prenez votre livre|«\s*»/u.test(text)),
+    ).toEqual([]);
     expect(texts.filter((text) => text.trim() === '')).toEqual([]);
   },
 );

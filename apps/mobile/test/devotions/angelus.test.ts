@@ -1,7 +1,7 @@
 // Angélus ou Regina cæli : les bornes du temps pascal, au jour près.
 import { computeEasterDate } from '@vigilia/liturgy-engine';
 import { describe, expect, test } from 'vitest';
-import { chooseAngelus, findAngelusPrayer } from '../../src/devotions/angelus.ts';
+import { chooseAngelus } from '../../src/devotions/angelus.ts';
 import { addDays } from '../../src/liturgy/day-view.ts';
 
 const writeDate = ({ year, month, day }: { year: number; month: number; day: number }) =>
@@ -28,9 +28,4 @@ describe('chooseAngelus', () => {
       }
     }
   });
-});
-
-test('le Regina cæli est au catalogue ; l’Angélus manque, et l’app le sait', () => {
-  expect(findAngelusPrayer('regina-caeli')?.id).toBe('regina-caeli');
-  expect(findAngelusPrayer('angelus')).toBeNull();
 });

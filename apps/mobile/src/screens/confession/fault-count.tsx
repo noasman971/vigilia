@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { countFault } from '../../companion/diary';
+import { countFault, type FaultMark } from '../../companion/diary';
 import { changeDiary } from '../../companion/use-diary';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
@@ -7,18 +7,31 @@ import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { Icon } from '../../ui/icon';
 import { Touchable } from '../../ui/touchable';
+import { shortenWords, type CheckedFault } from './fault-words';
 
-type FaultCountProps = { readonly id: string; readonly count: number };
-
-/** Combien de fois : moins, le compte, plus. */
-export function FaultCount({ id, count }: FaultCountProps) {
+/** Combien de fois : moins, le compte, plus. Les boutons nomment leur faute : l'écran en a une paire par ligne. */
+export function FaultCount({ fault }: { readonly fault: CheckedFault }) {
+  const { count } = fault;
+  const words = shortenWords(fault.text);
   return (
     <View style={styles.line}>
-      <CountButton icon="minus" label="Moins" isDisabled={count < 2} id={id} change={-1} />
+      <CountButton
+        icon="minus"
+        label={`Une fois de moins : ${words}`}
+        isDisabled={count < 2}
+        mark={fault}
+        change={-1}
+      />
       <AppText type="label" family={FONT.touch} accessibilityLiveRegion="polite">
         {`${count} fois`}
       </AppText>
-      <CountButton icon="plus" label="Plus" isDisabled={false} id={id} change={1} />
+      <CountButton
+        icon="plus"
+        label={`Une fois de plus : ${words}`}
+        isDisabled={false}
+        mark={fault}
+        change={1}
+      />
     </View>
   );
 }
@@ -27,18 +40,18 @@ type CountButtonProps = {
   readonly icon: 'minus' | 'plus';
   readonly label: string;
   readonly isDisabled: boolean;
-  readonly id: string;
+  readonly mark: FaultMark;
   readonly change: number;
 };
 
-function CountButton({ icon, label, isDisabled, id, change }: CountButtonProps) {
+function CountButton({ icon, label, isDisabled, mark, change }: CountButtonProps) {
   const { colors } = useAppTheme();
   return (
     <Touchable
       accessibilityLabel={label}
       accessibilityState={{ disabled: isDisabled }}
       disabled={isDisabled}
-      onPress={() => changeDiary((diary) => countFault(diary, id, change))}
+      onPress={() => changeDiary((diary) => countFault(diary, mark, change))}
       style={[styles.button, { borderColor: colors.hairline }, isDisabled && styles.disabled]}
     >
       <Icon name={icon} size={18} />

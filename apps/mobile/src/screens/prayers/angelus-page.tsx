@@ -1,63 +1,72 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { chooseAngelus, findAngelusPrayer, type AngelusChoice } from '../../devotions/angelus';
+import { LanguageChips } from '../../companion/language-chips';
+import { TwoTongues } from '../../companion/prayer-words';
+import { findPrayer, hasTwoTongues, type CompanionPrayer } from '../../companion/texts';
+import { useDevotions } from '../../companion/use-texts';
+import { ANGELUS_ID, chooseAngelus, REGINA_CAELI_ID, type AngelusChoice } from '../../devotions/angelus';
+import { getPrayer } from '../../devotions/prayer-catalogue';
 import { useToday } from '../../liturgy/use-today';
-import { useAppTheme } from '../../theme/app-theme';
-import { RADIUS, SPACE } from '../../theme/tokens';
-import { AppText } from '../../ui/app-text';
-import { PAGE_MARGIN } from '../../ui/page';
+import { ANGELUS_FAVOURITE } from '../../personal/personal';
+import { SPACE } from '../../theme/tokens';
+import { PAGE_MARGIN, PageText } from '../../ui/page';
 import { Segments } from '../../ui/segments';
 import { PrayerBody } from './prayer-body';
 import { PrayerFrame } from './prayer-frame';
 
-/** Un texte absent est dit absent. À valider par le propriétaire. */
-const MISSING_ANGELUS_TEXT = 'Le texte de l’Angélus n’est pas dans l’app. Prenez votre livre.';
-
-const TITLES: Readonly<Record<AngelusChoice, string>> = {
-  angelus: 'Angélus',
-  'regina-caeli': 'Regina cæli',
-};
+const REGINA_CAELI = getPrayer(REGINA_CAELI_ID);
 const CHOICES = [
-  { value: 'angelus', label: TITLES.angelus },
-  { value: 'regina-caeli', label: TITLES['regina-caeli'] },
+  { value: ANGELUS_ID, label: 'Angélus' },
+  { value: REGINA_CAELI_ID, label: REGINA_CAELI.title },
 ] as const;
 
-/** Angélus ou *Regina cæli* : celui du jour, l'autre à une touche. */
-export function AngelusPage() {
-  const date = useToday();
-  const [asked, setAsked] = useState<AngelusChoice | null>(null);
-  const choice = asked ?? chooseAngelus(date);
-  const prayer = findAngelusPrayer(choice);
-  const prayers = prayer === null ? [] : [prayer];
-  const segments = (
-    <View style={styles.choice}>
-      <Segments<AngelusChoice> label="Prière" value={choice} choices={CHOICES} onChange={setAsked} />
-      {prayer === null && <MissingAngelus />}
-    </View>
-  );
+/**
+ * Angélus et *Regina cæli* : celui du jour, l'autre à une touche, toute l'année. Seule la bibliothèque a le texte de
+ * l'Angélus : sans lui, la page est celle du *Regina cæli*, et le choix se masque.
+ * @param first Prière demandée ; sans elle, celle du jour.
+ */
+export function AngelusPage({ first }: { readonly first?: AngelusChoice }) {
+  const angelus = findPrayer(useDevotions(), ANGELUS_ID);
+  const today = useToday();
+  const [asked, setAsked] = useState(first);
+  const choice = asked ?? chooseAngelus(today);
+  const shown = choice === ANGELUS_ID ? angelus : null;
   return (
     <PrayerFrame
-      title={TITLES[choice]}
+      title={shown?.title ?? REGINA_CAELI.title}
       picture={{ gravure: 'cloche', section: 'gold' }}
-      prayers={prayers}
-      favourite={{ kind: 'angelus', id: 'angelus' }}
-      choice={segments}
+      prayers={shown === null ? [REGINA_CAELI] : []}
+      favourite={ANGELUS_FAVOURITE}
+      choice={
+        angelus !== null && (
+          <>
+            <View style={styles.choice}>
+              <Segments<AngelusChoice> label="Prière" value={choice} choices={CHOICES} onChange={setAsked} />
+            </View>
+            {shown !== null && <AngelusHead prayer={shown} />}
+          </>
+        )
+      }
     >
-      {prayer !== null && <PrayerBody prayers={prayers} hasTitles={false} />}
+      {shown === null ? (
+        <PrayerBody prayers={[REGINA_CAELI]} hasTitles={false} />
+      ) : (
+        <TwoTongues latin={shown.latin} french={shown.french} />
+      )}
     </PrayerFrame>
   );
 }
 
-function MissingAngelus() {
-  const { colors } = useAppTheme();
+/** Au-dessus du texte de la bibliothèque : sa langue, s'il y en a deux, et sa note. */
+function AngelusHead({ prayer }: { readonly prayer: CompanionPrayer }) {
   return (
-    <View style={[styles.missing, { backgroundColor: colors.block }]}>
-      <AppText type="ui">{MISSING_ANGELUS_TEXT}</AppText>
-    </View>
+    <>
+      {hasTwoTongues(prayer) && <LanguageChips />}
+      {prayer.note !== '' && <PageText isSoft>{prayer.note}</PageText>}
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  choice: { gap: SPACE[4], paddingHorizontal: PAGE_MARGIN, paddingBottom: SPACE[3] },
-  missing: { padding: SPACE[4], borderRadius: RADIUS.card },
+  choice: { paddingHorizontal: PAGE_MARGIN, paddingBottom: SPACE[3] },
 });

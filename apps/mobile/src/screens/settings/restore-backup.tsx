@@ -4,6 +4,9 @@ import type { BackupReading } from '../../backup/backup-file';
 import { backupPort } from '../../backup/backup-port';
 import { readPickedBackup } from '../../backup/read-picked-backup';
 import { restoreBackup } from '../../backup/restore-backup';
+import type { DiarySecrets } from '../../companion/diary-secrets';
+import { isDiaryClosed } from '../../companion/diary-store';
+import { changeDiary, useDiaryTrouble } from '../../companion/use-diary';
 import type { Novena } from '../../devotions/novena';
 import { readNovenas } from '../../devotions/stored-novenas';
 import { useSettings } from '../../preferences/settings-context';
@@ -19,12 +22,19 @@ import {
   describeLeftAside,
   describeRefusal,
   describeReplacement,
+  describeSecretsLeft,
   describeUntouched,
 } from './my-data-words';
 import { Outcome, useOutcome } from './outcome';
 import { useTakeFormerNotes } from './use-take-former-notes';
 
 type ReadyBackup = Extract<BackupReading<Novena>, { readonly kind: 'ready' }>;
+
+/**
+ * Remet l'examen, le cahier et la date de confession dans le coffre, à la place de ceux du téléphone. Le coffre répond plus
+ * tard : `DiaryKeeper` dit s'il ne les garde pas.
+ */
+const restoreSecrets = (secrets: DiarySecrets): boolean => changeDiary((diary) => ({ ...diary, ...secrets }));
 
 type RestoreBackupProps = {
   readonly hasReminders: boolean;
@@ -36,6 +46,7 @@ type RestoreBackupProps = {
 export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) {
   const { reloadSettings } = useSettings();
   const takeFormerNotes = useTakeFormerNotes();
+  const isClosed = isDiaryClosed(useDiaryTrouble());
   const { sentence, show, forget, hold, showHeld } = useOutcome();
   const [backup, setBackup] = useState<ReadyBackup | null>(null);
   const [isAsking, setAsking] = useState(false);
@@ -59,7 +70,7 @@ export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) 
     try {
       // D'abord : reprises après, d'anciennes marques se mêleraient à celles du fichier.
       takeFormerNotes();
-      restoreBackup(content, preferences.setAll);
+      restoreBackup(content, preferences);
     } catch (error) {
       console.warn('Restauration impossible.', error);
       hold(DATA_TEXTS.notRestored);
@@ -67,7 +78,9 @@ export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) 
     }
     reloadSettings();
     onRestored();
-    hold(DATA_TEXTS.restored);
+    const { confession } = content;
+    const isWhole = confession === null || (!isClosed && restoreSecrets(confession));
+    hold(isWhole ? DATA_TEXTS.restored : DATA_TEXTS.restoredWithoutSecrets);
   };
   return (
     <View>
@@ -102,11 +115,17 @@ type BackupSummaryProps = { readonly backup: ReadyBackup; readonly hasReminders:
 function BackupSummary({ backup, hasReminders }: BackupSummaryProps) {
   const { createdOn, content, leftAside } = backup;
   const bringsReminders = content.reminders.reminders.length > 0;
-  const parts = { hasPersonal: content.personal !== null, hasBibleNotes: content.bibleNotes !== null };
+  const parts = {
+    hasPersonal: content.personal !== null,
+    hasBibleNotes: content.bibleNotes !== null,
+    hasDiary: content.diary !== null,
+    hasSecrets: content.confession !== null,
+  };
   const sentences = [
     createdOn === null ? null : describeBackupDay(createdOn),
     describeReplacement(hasReminders, parts),
     describeUntouched(parts),
+    describeSecretsLeft(parts),
     bringsReminders ? DATA_TEXTS.silentReminders : null,
     describeLeftAside(leftAside),
   ];

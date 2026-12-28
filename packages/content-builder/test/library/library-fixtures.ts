@@ -264,10 +264,7 @@ export const makeTemporaryDirectory = (): string => mkdtempSync(join(tmpdir(), '
 export const privateDirectoryOf = (paths: ContentPaths, name: string): string =>
   join(paths.repositoryRoot, 'content', 'private', name);
 
-/**
- * Dépôt de fantaisie : les fiches du catalogue, sans les textes. Droits comme au 26 décembre 2026 : la Crampon seule est
- * publiable.
- */
+/** Dépôt de fantaisie : les fiches des textes du propriétaire, sans les textes. Droits comme au 28 décembre 2026. */
 export function createLibraryRepository(): ContentPaths {
   const paths = resolveContentPaths(makeTemporaryDirectory());
   for (const { id, sourceId } of CATALOGUE_BIBLES) {
@@ -277,8 +274,32 @@ export function createLibraryRepository(): ContentPaths {
   return paths;
 }
 
-/** Pose les Bibles et les documents du chapelet, comme sur le poste du propriétaire. */
+/** Pose les Bibles et les documents du chapelet du propriétaire. */
 export function writePrivateTexts(paths: ContentPaths): void {
   writeBibles(privateDirectoryOf(paths, 'bibles'), makeBooks());
   writeDocuments(privateDirectoryOf(paths, 'chapelets'), makeDocuments());
+}
+
+/** Pose une Bible d'un livre dans le dossier de sa source, avec sa fiche et une note : « bible-glaire », « glaire ». */
+export function writeFolderBible(
+  paths: ContentPaths,
+  id: string,
+  position: number,
+  rightsStatus: RightsStatus,
+): void {
+  const sourceId = `bible-${id}`;
+  const directory = join(paths.privateLibraryTexts, sourceId);
+  writeSource(paths, makeSource(sourceId, rightsStatus));
+  writeJson(join(directory, 'bible.json'), {
+    bible: {
+      ...{ id, position, name: `Bible ${id}`, detail: 'Français', language: 'fr' },
+      ...{ psalmNumbering: 'vulgate', credit: `Mention ${id}` },
+    },
+  });
+  writeJson(join(directory, 'texte', 'gn.json'), {
+    verses: { bible: id, book: 'gn', chapters: { 1: { 1: `dossier ${id}, verset 1`, 2: 'verset 2' } } },
+  });
+  writeJson(join(directory, 'notes', 'gn.json'), {
+    documents: { [`commentary/${id}/gn/1`]: { 1: [['Titre', 'Note.']] } },
+  });
 }

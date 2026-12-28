@@ -10,11 +10,16 @@ import { PictureCard, PicturePair } from '../../ui/picture-cards';
 import { Row, RowGroup } from '../../ui/rows';
 import { isEvening } from '../today/day-moment';
 import { describeNovenaProgress, NOVENA_TEXTS } from './novena-words';
-import { DEVOTION_LINKS, listPrayerSections, type PrayerSection } from './prayer-list';
+import {
+  addressCompanionPrayer,
+  DEVOTION_LINKS,
+  listPrayerSections,
+  type PrayerSection,
+} from './prayer-list';
 import { PRAYER_MOMENTS, type PrayerMoment } from './prayer-moments';
 import { useFeastTitles, useNovenas } from './use-novenas';
 
-/** Écran Prières : le matin et le soir, les dévotions qui ont leur écran, puis chaque prière, par groupe. */
+/** Écran Prières : le matin et le soir, les dévotions en tête, les prières par occasion, puis celles de l’office. */
 export function PrayersScreen() {
   return (
     <ScrollPage bottom="tabs" isFullBleed>
@@ -23,9 +28,9 @@ export function PrayersScreen() {
         <MomentCard moment={PRAYER_MOMENTS.matin} />
         <MomentCard moment={PRAYER_MOMENTS.soir} />
       </PicturePair>
-      <CompanionGroups />
       <SectionTitle>Dévotions</SectionTitle>
       <Devotions />
+      <CompanionGroups />
       {listPrayerSections().map((section) => (
         <PrayerRows key={section.group} section={section} />
       ))}
@@ -48,7 +53,7 @@ function CompanionGroups() {
               key={id}
               title={prayer.title}
               text={prayer.note}
-              onPress={() => router.navigate({ pathname: '/oraison/[id]', params: { id } })}
+              onPress={() => router.navigate(addressCompanionPrayer(id))}
             />
           );
         })}

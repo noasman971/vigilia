@@ -5,7 +5,7 @@ import { screen } from 'expo-router/testing-library';
 import { AccessibilityInfo, StyleSheet, Vibration } from 'react-native';
 import { readPublicRosaries } from '../src/companion/public-rosaries';
 import type { RosaryBeadStep } from '../src/companion/texts';
-import type { AppSettings } from '../src/preferences/settings';
+import { DEFAULT_SETTINGS, type AppSettings } from '../src/preferences/settings';
 import { createSettingsSession } from '../src/preferences/stored-settings';
 import { deliverLibrary } from './support/library';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
@@ -15,6 +15,12 @@ deliverLibrary({
   ...{ bibles: [], books: [], readChapter: () => [], readDocument: () => null, rosary: null },
   ...{ rows: { all: () => [] }, close: () => undefined },
 });
+
+/** Fenêtre du téléphone : debout, au réglage de texte normal ; un test la change par `windowIs`. */
+const PHONE = { width: 390, height: 844, fontScale: 1 };
+let mockWindow = PHONE;
+jest.mock('../src/layout/use-safe-window', () => ({ useSafeWindow: () => mockWindow }));
+const windowIs = (patch: Partial<typeof PHONE>) => void (mockWindow = { ...PHONE, ...patch });
 
 const PLACE_KEY = 'rosary-place.v1';
 const HOUR = 3_600_000;
@@ -27,10 +33,13 @@ const announceSpy = jest
 const vibrateSpy = jest.spyOn(Vibration, 'vibrate').mockImplementation(() => undefined);
 
 // Mercredi 23 décembre 2026, à midi : les mystères glorieux.
-beforeEach(() => void takeReadyPhone());
+beforeEach(() => {
+  takeReadyPhone();
+  windowIs({});
+});
 
 const wait = (milliseconds: number) => act(async () => void jest.advanceTimersByTime(milliseconds));
-const press = (name: string) => userEvent.setup().press(screen.getByRole('button', { name }));
+const press = (name: string | RegExp) => userEvent.setup().press(screen.getByRole('button', { name }));
 const choose = (name: string) => userEvent.setup().press(screen.getByRole('radio', { name }));
 const set = (patch: Partial<AppSettings>) => createSettingsSession(preferences).update(patch);
 const listAnnounced = () => announceSpy.mock.calls.map(([sentence]) => sentence);
@@ -109,21 +118,14 @@ describe('à l’ouverture', () => {
     await openApp('/chapelet');
     await choose('Mystères : Joyeux');
     await press('Suivant');
-    expectPlace('Notre Père');
-    expect(readPlace()).toMatchObject({ series: 'joyful', step: 1 });
+    expectPlace('Je crois en Dieu');
+    expect(readPlace()).toMatchObject({ series: 'joyful', step: 1, bead: 0, stepCount: STEPS.length });
     expect(screen.queryAllByRole('radio')).toEqual([]);
   });
 
-  it('les mystères lumineux s’ouvrent de « Chapelets »', async () => {
-    await openApp('/chapelets');
-    await press('Mystères lumineux Cinq dizaines');
-    expect(screen).toHavePathname('/chapelet');
-    expect(screen.getByRole('radio', { name: 'Mystères : Lumineux' })).toBeChecked();
-  });
-
   it('un lien vers un mystère y mène droit, même si un chapelet est interrompu', async () => {
-    await openAt(FOURTH_AVE, {}, '/chapelet?serie=luminous&mystere=2');
-    expectPlace('Les Noces de Cana, 2ᵉ mystère');
+    await openAt(FOURTH_AVE, {}, '/chapelet?serie=sorrowful&mystere=2');
+    expectPlace('La Flagellation, 2ᵉ mystère');
     // Ni passage ni méditation dans la base : la page n'en laisse pas la place.
     expect(screen.queryByText('Méditation')).toBeNull();
   });
@@ -135,11 +137,60 @@ describe('à l’ouverture', () => {
   });
 });
 
+describe('les mystères lumineux', () => {
+  // Jeudi 24 décembre 2026.
+  const waitForThursday = () => jest.setSystemTime(new Date(2026, 11, 24, 12));
+  const LUMINOUS = /lumineux|Cana|Royaume/i;
+  const expectNowhere = () => {
+    expect(screen.queryByText(LUMINOUS)).toBeNull();
+    expect(screen.queryByLabelText(LUMINOUS)).toBeNull();
+  };
+
+  it('réglage éteint : nulle part, et le jeudi est joyeux', async () => {
+    waitForThursday();
+    await openApp('/chapelets');
+    expect(screen.getByText('Mystères joyeux')).toBeOnTheScreen();
+    expectNowhere();
+    await screen.unmount();
+    await openApp('/chapelet');
+    expect(screen.getByRole('radio', { name: 'Mystères : Joyeux' })).toBeChecked();
+    expectNowhere();
+  });
+
+  it('réglage éteint : un ancien lien mène au chapelet du jour, à la croix', async () => {
+    await openApp('/chapelet?serie=luminous&mystere=2');
+    expectPlace('Au nom du Père');
+    expect(screen.getByRole('radio', { name: 'Mystères : Glorieux' })).toBeChecked();
+    expectNowhere();
+  });
+
+  it('réglage allumé : proposés le jeudi, et dans la rangée de choix des deux écrans', async () => {
+    set({ showLuminousMysteries: true });
+    waitForThursday();
+    await openApp('/chapelets');
+    expect(screen.getByRole('radio', { name: 'Mystères : Lumineux' })).toBeChecked();
+    await press(/^Le chapelet d’aujourd’hui/);
+    expect(screen).toHavePathname('/chapelet');
+    expect(screen.getAllByRole('radio').map(({ props }) => props.accessibilityLabel)).toEqual([
+      ...['Mystères : Joyeux', 'Mystères : Douloureux', 'Mystères : Glorieux', 'Mystères : Lumineux'],
+    ]);
+    expect(screen.getByRole('radio', { name: 'Mystères : Lumineux' })).toBeChecked();
+    await screen.unmount();
+    await openApp('/chapelet?serie=luminous&mystere=2');
+    expectPlace('Les Noces de Cana, 2ᵉ mystère');
+  });
+});
+
 describe('le chapelet entier', () => {
-  it('de la croix à « Terminer » : chaque pas dit une fois, son latin à l’écran', async () => {
+  it('de la croix à « Terminer » : chaque pas dit une fois, une seule prière à l’écran', async () => {
     await openAt(0, {}, '/chapelet?serie=joyful');
+    const LATIN = {
+      ...{ croix: /^In nómine Patris/, credo: /^Credo in Deum/, pater: /^Pater noster/, ave: AVE_MARIA },
+      gloria: /Glória Patri/,
+    };
     for (const [rank, step] of STEPS.entries()) {
-      if (step.prayers.includes('ave')) expect(screen.getByText(AVE_MARIA)).toBeOnTheScreen();
+      const shown = Object.entries(LATIN).filter(([, words]) => screen.queryAllByText(words).length > 0);
+      expect(shown.map(([id]) => id)).toEqual(step.prayers);
       if (rank === STEPS.length - 1) break;
       const name = step.mystery === null ? 'Suivant' : 'Prier la dizaine';
       await fireEvent.press(screen.getByRole('button', { name }));
@@ -148,7 +199,7 @@ describe('le chapelet entier', () => {
     const said = listAnnounced();
     expect(said).toHaveLength(STEPS.length - 1);
     expect(said.filter((sentence, rank) => sentence === said[rank - 1])).toEqual([]);
-    expect(screen.getByText(/^Salve, Regína/)).toBeOnTheScreen();
+    expectPlace('Gloire au Père, 5ᵉ mystère : Le Recouvrement de Jésus au Temple');
     await press('Terminer');
     expect(screen).toHavePathname('/');
     expect(readPlace()).toBeNull();
@@ -224,13 +275,13 @@ describe('la vibration', () => {
 
   it('deux coups au Pater et au mystère, un coup bref à l’Ave, long au Gloria', async () => {
     await openApp('/chapelet');
-    for (let step = 0; step < 19; step++) {
+    for (let step = 0; step < 20; step++) {
       await wait(1000);
       await askFor('activate');
     }
-    // Pater, trois Ave, Gloria, mystère, Pater, dix Ave, Gloria, mystère.
+    // Credo, Pater, trois Ave, Gloria, mystère, Pater, dix Ave, Gloria, mystère.
     expect(vibrateSpy.mock.calls.map(([pattern]) => pattern)).toEqual([
-      ...[TWICE, SHORT, SHORT, SHORT, LONG],
+      ...[SHORT, TWICE, SHORT, SHORT, SHORT, LONG],
       ...[TWICE, TWICE, ...Array.from({ length: 10 }, () => SHORT), LONG, TWICE],
     ]);
   });
@@ -267,7 +318,7 @@ describe('la reprise', () => {
     await wait(HOUR);
     await openApp('/chapelet');
     expect(readPlace()).toMatchObject({ series: 'glorious', step: 1 });
-    expectPlace('Notre Père');
+    expectPlace('Je crois en Dieu');
   });
 
   it('« Reprendre là où j’étais » coupé : rien ne se reprend, aucune place ne se garde', async () => {
@@ -276,7 +327,7 @@ describe('la reprise', () => {
     expectPlace('Au nom du Père');
     preferences.remove(PLACE_KEY);
     await touchPage();
-    expectPlace('Notre Père');
+    expectPlace('Je crois en Dieu');
     expect(readPlace()).toBeNull();
   });
 });
@@ -304,6 +355,57 @@ it('le thème « Église » n’a aucune gravure ; le mystère garde son nom', a
   await openApp('/chapelet?serie=joyful&mystere=1');
   expect(countPictures()).toBe(0);
   expectPlace('L’Annonciation, 1ᵉʳ mystère');
+});
+
+describe('la forme de l’écran', () => {
+  /** Le dessin et les mots : la première vue au-dessus du nom du pas qui en a une autre à côté. */
+  const getPageStyle = () => StyleSheet.flatten(getStep().parent!.parent!.props.style);
+
+  it('debout, les mots sont sous le dessin ; couché, à côté', async () => {
+    await openAt(FOURTH_AVE);
+    expect(getPageStyle().flexDirection).toBeUndefined();
+    await screen.unmount();
+    windowIs({ width: 844, height: 390 });
+    await openAt(FOURTH_AVE);
+    expect(getPageStyle().flexDirection).toBe('row');
+    // La colonne laisse la place du dessin.
+    const { width } = StyleSheet.flatten(getStep().parent!.props.style);
+    expect(width).toBeGreaterThan(400);
+    expect(width).toBeLessThan(720);
+  });
+
+  it('à 200 %, « Précédent » et « Suivant » se rangent l’un sous l’autre', async () => {
+    windowIs({ width: 360, height: 780, fontScale: 2 });
+    await openAt(FOURTH_AVE);
+    const row = screen.getByRole('button', { name: 'Suivant' }).parent!;
+    expect(StyleSheet.flatten(row.props.style).flexDirection).toBe('column');
+    expectPlace(FOURTH_AVE_WORDS);
+  });
+
+  it('à 200 %, le texte de la prière grandit avec le téléphone', async () => {
+    const readSize = () => StyleSheet.flatten(screen.getByText(AVE_MARIA).props.style).fontSize;
+    await openAt(FOURTH_AVE);
+    expect(readSize()).toBe(DEFAULT_SETTINGS.prayerSize);
+    await screen.unmount();
+    windowIs({ width: 360, height: 780, fontScale: 2 });
+    await openAt(FOURTH_AVE);
+    expect(readSize()).toBe(2 * DEFAULT_SETTINGS.prayerSize);
+  });
+
+  it('la barre d’onglets reste ; elle seule porte la marge du bas du téléphone', async () => {
+    await openAt(FOURTH_AVE);
+    expect(screen.getAllByRole('tab').length).toBeGreaterThan(3);
+    const row = screen.getByRole('button', { name: 'Suivant' }).parent!;
+    expect(StyleSheet.flatten(row.props.style).paddingBottom).toBe(12);
+    expect(screen.queryByRole('button', { name: /réglages/i })).toBeNull();
+  });
+});
+
+it('« Lire la prière » dit le texte sans quitter le nom du pas', async () => {
+  await openAt(FOURTH_AVE);
+  await askFor('read');
+  expect(listAnnounced()).toEqual([expect.stringMatching(AVE_MARIA)]);
+  expect(readPlace().step).toBe(FOURTH_AVE);
 });
 
 it('le cœur garde ce chapelet', async () => {

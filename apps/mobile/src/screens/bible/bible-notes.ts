@@ -44,6 +44,8 @@ export type BibleNotes = {
   /** Seconde Bible, lue sous la première ; `null` : aucune. */
   readonly second: BibleId | null;
   readonly layout: VerseLayout;
+  /** Vrai : le texte se lit sans les icônes de commentaire. Le commentateur choisi, lui, reste dans `Diary`. */
+  readonly areCommentsHidden?: boolean;
   /** Dernier chapitre lu. */
   readonly place: ChapterPlace | null;
   /** Du plus récent au plus ancien. */
@@ -54,6 +56,7 @@ export type BibleNotes = {
 export type Places = readonly [ChapterPlace, ...ChapterPlace[]];
 
 export const MAX_NOTE = 2000;
+/** Au-delà, une marque de plus est refusée (`outgrows`). Une marque posée, elle, ne s'ôte jamais pour faire de la place. */
 export const MAX_MARKS = 3000;
 
 export const EMPTY_NOTES: BibleNotes = { bible: null, second: null, layout: 'flow', place: null, marks: [] };
@@ -87,13 +90,14 @@ function readMark(stored: unknown): BibleMark | null {
 /** Lit un enregistrement de forme inconnue ; ce qui est abîmé est laissé de côté, sans perdre le reste. */
 export function parseBibleNotes(stored: unknown): BibleNotes {
   if (!isRecord(stored)) return EMPTY_NOTES;
-  const { bible, second, layout, place, marks } = stored;
+  const { bible, second, layout, areCommentsHidden, place, marks } = stored;
   return {
     bible: isStoredId(bible) ? bible : null,
     second: isStoredId(second) ? second : null,
     layout: layout === 'lines' ? 'lines' : 'flow',
+    ...(areCommentsHidden === true && { areCommentsHidden }),
     place: isRecord(place) ? readPlace(place) : null,
-    marks: readStoredList(marks, readMark, MAX_MARKS).kept,
+    marks: readStoredList(marks, readMark, Infinity).kept,
   };
 }
 
@@ -101,8 +105,12 @@ export function parseBibleNotes(stored: unknown): BibleNotes {
 function putMarks(notes: BibleNotes, added: readonly BibleMark[]): BibleNotes {
   const ids = new Set(added.map(({ id }) => id));
   const others = notes.marks.filter(({ id }) => !ids.has(id));
-  return { ...notes, marks: [...added, ...others].slice(0, MAX_MARKS) };
+  return { ...notes, marks: [...added, ...others] };
 }
+
+/** Vrai si un changement ajoute des marques à une réserve déjà pleine : la session le refuse. */
+export const outgrows = (notes: BibleNotes, next: BibleNotes): boolean =>
+  next.marks.length > MAX_MARKS && next.marks.length > notes.marks.length;
 
 const dropMarks = (notes: BibleNotes, isDropped: (mark: BibleMark) => boolean): BibleNotes => ({
   ...notes,

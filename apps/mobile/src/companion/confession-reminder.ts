@@ -2,11 +2,11 @@
  * Rappel de confession : le rythme choisi, et les jours où il sonne. Pur, le moment présent en argument.
  *
  * Un rappel est à une heure de la montre (ADR 0012, section 6.2). L'app ne confie au téléphone que des rappels datés :
- * elle les refait à chaque ouverture, avec l'église qui confesse le plus près ce jour-là.
+ * elle les refait à chaque ouverture. Discret au départ : rien n'y dit de quoi il s'agit.
  */
 import { addDays, readWeekday, writeMinute } from '../churches/church-times.ts';
 import { isRecord } from '../preferences/stored-json.ts';
-import type { WallTime } from '../reminders/reminders.ts';
+import type { ReminderSettings, WallTime } from '../reminders/reminders.ts';
 import { compareWallMoments, parseWallTime, type WallMoment } from '../reminders/wall-time.ts';
 import { formatLongDate } from '../ui/liturgical-words.ts';
 
@@ -32,6 +32,8 @@ export type ConfessionReminder = {
   readonly time: WallTime;
   /** Premier jour où il peut sonner ; vide : jamais allumé. Le compte des semaines part de là. */
   readonly since: string;
+  /** « named » : il parle de la confession, et nomme l'église la plus proche. Choisi par la personne, jamais au départ. */
+  readonly wording: ReminderSettings['wording'];
 };
 
 export const NO_REMINDER: ConfessionReminder = {
@@ -40,6 +42,7 @@ export const NO_REMINDER: ConfessionReminder = {
   weekday: 6,
   time: { hour: 10, minute: 0 },
   since: '',
+  wording: 'discreet',
 };
 
 const isDate = (value: unknown): value is string =>
@@ -56,6 +59,7 @@ export function parseConfessionReminder(stored: unknown): ConfessionReminder {
     weekday: isWeekday ? Number(weekday) : NO_REMINDER.weekday,
     time: parseWallTime(stored.time) ?? NO_REMINDER.time,
     since: isDate(since) ? since : '',
+    wording: stored.wording === 'named' ? 'named' : 'discreet',
   };
 }
 

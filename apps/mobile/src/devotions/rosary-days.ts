@@ -1,4 +1,7 @@
-/** Série de mystères proposée un jour : l'usage des quinze mystères (ADR 0012, point 4, à valider). Pur. */
+/**
+ * Série de mystères proposée un jour : l'usage des quinze mystères (ADR 0012, point 4, à valider), ou les mystères
+ * lumineux le jeudi si le réglage les demande. Pur.
+ */
 import type { DayOfWeek, LiturgicalPeriodId } from '@vigilia/liturgy-engine';
 import type { MysterySeries } from './rosary-steps.ts';
 
@@ -28,8 +31,16 @@ const SUNDAY_SERIES: Readonly<Record<LiturgicalPeriodId, MysterySeries>> = {
   'after-pentecost': 'glorious',
 };
 
-/** Série d'un jour, d'après le jour de la semaine et, le dimanche, le temps liturgique. */
-export const selectSeriesOfDay = (day: {
-  readonly dayOfWeek: DayOfWeek;
-  readonly period: LiturgicalPeriodId;
-}): MysterySeries => (day.dayOfWeek === 0 ? SUNDAY_SERIES[day.period] : WEEKDAY_SERIES[day.dayOfWeek]);
+const THURSDAY = 4;
+
+/**
+ * Série d'un jour, d'après le jour de la semaine et, le dimanche, le temps liturgique.
+ * @param showsLuminous Réglage « Mystères lumineux » : vrai, ils sont proposés le jeudi.
+ */
+export function selectSeriesOfDay(
+  { dayOfWeek, period }: { readonly dayOfWeek: DayOfWeek; readonly period: LiturgicalPeriodId },
+  showsLuminous: boolean,
+): MysterySeries {
+  if (dayOfWeek === 0) return SUNDAY_SERIES[period];
+  return dayOfWeek === THURSDAY && showsLuminous ? 'luminous' : WEEKDAY_SERIES[dayOfWeek];
+}

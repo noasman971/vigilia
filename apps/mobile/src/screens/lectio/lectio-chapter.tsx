@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { toggleKeptVerse } from '../../companion/diary';
-import { toGravure, type LectioPlan } from '../../companion/texts';
+import type { ReadingPlan } from '../../companion/lectio-plan';
+import { toGravure } from '../../companion/texts';
 import { changeDiary, useDiary } from '../../companion/use-diary';
 import { Engraving } from '../../gravures/engraving';
 import { GRAVURE_RATIOS } from '../../gravures/gravure-names';
 import { useLibrary } from '../../library/library-context';
-import type { Book } from '../../library/library-types';
+import type { BibleVerse, Book } from '../../library/library-types';
 import { isPortrait } from '../../personal/personal-session';
 import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
 import { useAppTheme } from '../../theme/app-theme';
@@ -14,19 +14,20 @@ import { RADIUS, SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { useSectionGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
+import { PageText } from '../../ui/page';
 import { ChapterFlow } from '../bible/chapter-flow';
 import { splitFlow } from '../bible/chapter-flow-runs';
-import { chooseCommentator, readCommentaryChapter } from '../bible/commentators';
 import type { HighlightColor } from '../bible/bible-notes';
 import { nameChapter } from '../bible/reference';
+import { useChapterComments } from '../bible/use-chapter-comments';
 import { readKeptVerse, writeKeptVerse } from './lectio-words';
 
-export const LECTIO_BIBLE = 'fillion';
 const SIDE = SPACE[5] + 2;
 const NONE: ReadonlySet<number> = new Set();
+const NO_VERSES: readonly BibleVerse[] = [];
 
 type LectioChapterProps = {
-  readonly plan: LectioPlan;
+  readonly plan: ReadingPlan;
   readonly day: number;
   readonly book: Book;
   readonly chapter: number;
@@ -38,15 +39,11 @@ export function LectioChapter({ plan, day, book, chapter, onComment }: LectioCha
   const library = useLibrary();
   const { shape, name: theme } = useAppTheme();
   const { ink } = useSectionGround('brown');
-  const { lectio, commentator: chosen } = useDiary();
-  const verses = library?.readChapter(LECTIO_BIBLE, book.id, chapter) ?? [];
+  const { lectio } = useDiary();
+  const verses = library?.readChapter(plan.bible, book.id, chapter) ?? NO_VERSES;
+  const comments = useChapterComments({ bible: plan.bible, book, chapter }, verses);
   const scene = plan.scenes[`${book.id}|${chapter}`];
   const gravure = scene === undefined ? null : toGravure(scene.gravure, isPortrait);
-  const commented = useMemo(() => {
-    if (chosen === null) return NONE;
-    const notes = readCommentaryChapter(library, chooseCommentator(chosen, book.id), book.id, chapter);
-    return new Set(Object.keys(notes ?? {}).map(Number));
-  }, [library, chosen, book.id, chapter]);
   const kept = (lectio.kept[day] ?? []).map(readKeptVerse);
   const colors = new Map<number, HighlightColor>(
     kept
@@ -71,6 +68,7 @@ export function LectioChapter({ plan, day, book, chapter, onComment }: LectioCha
           {nameChapter(book, chapter)}
         </AppText>
       </View>
+      {verses.length === 0 && <PageText isSoft>Ce chapitre n’est pas dans cette Bible.</PageText>}
       <PrayerMetricsProvider columnWidth={shape.width - 2 * SIDE} marginIn={SIDE}>
         <View style={styles.text}>
           {splitFlow(verses).map((block, index) => (
@@ -79,7 +77,8 @@ export function LectioChapter({ plan, day, book, chapter, onComment }: LectioCha
               verses={block}
               language="fr"
               isFirst={index === 0}
-              commented={commented}
+              commented={comments.verses}
+              marks={comments.marks}
               chosen={NONE}
               colors={colors}
               noted={NONE}

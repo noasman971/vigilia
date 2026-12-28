@@ -7,23 +7,19 @@ Chaque fichier a sa ligne dans `content/sources/assets.json` (origine, licence, 
 
 | Fichier | Rôle | SHA-256 |
 |---|---|---|
-| `assets/fonts/Cormorant_500Medium.ttf` | Lettrines | `a7a0020882346bb68c661b4f2174049c2bf0bf31514d2cc6691575a0c4a217ce` |
-| `assets/fonts/Cormorant_500Medium_Italic.ttf` | Texte prié en italique, lettre « Cormorant » | `ac076af0b2e090f6767e021caa43af6a527f547a1f8a3b54c415e7214e480dfe` |
-| `assets/fonts/NotoSans_400Regular.ttf` | Texte prié, lettre « Simple » | `fe8c022f48d8dd29f17b744d16f9346f4357e16f7d4f7be58b000ae7c291b614` |
-| `assets/fonts/NotoSans_400Regular_Italic.ttf` | Le même, en italique | `feb3e57888ce3acb604f270c278cfb304c674306518771619ddbdefca42a066b` |
 | `assets/fonts/EBGaramond_400Regular.ttf` | Texte, petites capitales, ℣ et ℟ | `d5baed6e48bf4c99a770e6edc86ddaf67942bb1850491ed54f94d5c2c213531e` |
 | `assets/fonts/EBGaramond_400Regular_Italic.ttf` | Rubriques, références | `228da33df456ec4e0a149f33cfc2264d5bd500bdfcf55ee36710ca8df923cbd6` |
-| `assets/fonts/EBGaramond_500Medium.ttf` | Consécration, « N. » | `fa216955996d7490192e361eced78f5e3b50ae1742c5441bb635672f1600541a` |
+| `assets/fonts/EBGaramond_500Medium.ttf` | Lettrines, consécration, « N. », image d’un verset | `fa216955996d7490192e361eced78f5e3b50ae1742c5441bb635672f1600541a` |
 | `assets/fonts/EBGaramond_600SemiBold.ttf` | Astérisque, première lettre en très grand texte | `32638f825bcb55d6940914fa0c3facdc81ce50d7761463efc46f3b7d1baf619d` |
 | `assets/fonts/VigiliaSignes-Regular.ttf` | La croix ✠, absente d'EB Garamond | `051693bc70691f1f4a874496cc4a20dcd50b90925ba1130b8347d26508019569` |
 
 ## Origine et licence
 
-- **Cormorant** : paquet npm `@expo-google-fonts/cormorant` 0.4.2. **EB Garamond** : paquet npm
-  `@expo-google-fonts/eb-garamond` 0.4.3. Fichiers repris **sans modification** : leurs SHA-256 sont ceux
+- **EB Garamond** : paquet npm `@expo-google-fonts/eb-garamond` 0.4.3. **Noto Sans** (titres et boutons, 500, 600 et 700) :
+  paquet npm `@expo-google-fonts/noto-sans` 0.4.2. Fichiers repris **sans modification** : leurs SHA-256 sont ceux
   des archives npm.
 - Licence des deux : SIL Open Font License 1.1. Elle demande de joindre son texte et l'avis de droit
-  d'auteur : `assets/fonts/OFL-cormorant.txt` et `assets/fonts/OFL-eb-garamond.txt`. Une police sous OFL ne
+  d'auteur : `assets/fonts/OFL-eb-garamond.txt` et `assets/fonts/OFL-noto-sans.txt`. Une police sous OFL ne
   se vend pas seule ; l'app, gratuite ou non, peut l'embarquer.
 - **Vigilia Signes** : dessin original du projet, sous la licence du code (MPL-2.0). Aucune police n'a servi
   de source.
@@ -155,9 +151,3 @@ l'app : `content/sources/assets.json`.
   d'un verset à partager.
 
 La fiche de chacune, avec sa page d'origine : `content/sources/assets.json`.
-
-## Cormorant
-
-`Cormorant_500Medium.ttf` (OFL 1.1, `OFL-cormorant.txt`) sert aux lettrines, au texte de l'image d'un verset, au compte du silence de
-la lectio divina et à la lettre « Cormorant » du réglage, comme dans la maquette. Avec son italique, et Noto Sans 400 pour la
-lettre « Simple », elle vient des mêmes archives npm que les autres (cormorant 0.4.2, noto-sans 0.4.2), sans modification.

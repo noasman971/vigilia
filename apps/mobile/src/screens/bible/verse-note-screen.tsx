@@ -1,21 +1,22 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { SpokenStatus } from '../../accessibility/spoken-status';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
 import { FONT, resolveTypeSize } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
+import { say } from '../../ui/brief-notice';
 import { KeyboardRoom } from '../../ui/keyboard-room';
 import { PageHeader, PageText, ScrollPage, useGoBack } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { readPassage, readVersesParam, type BibleParams } from './bible-address';
-import { findNote, listMarkedBibles, MAX_NOTE, writeNote } from './bible-notes';
+import { findNote, listMarkedBibles, MAX_MARKS, MAX_NOTE, writeNote } from './bible-notes';
 import { listSamePlaces } from './chapter-match';
 import { resolveOpening, type Opening } from './opening';
 import { formatReference, joinVerses, pickVerses } from './reference';
 import type { ReadVerse, Shelf } from './shelf';
-import { changeBibleNotes, useBibleNotes } from './use-bible-notes';
+import { changeBibleNotes, FULL_MARKS, useBibleNotes } from './use-bible-notes';
 import { useShelf } from './use-shelf';
 import { showText } from './verse-runs';
 
@@ -49,6 +50,8 @@ type NoteEditorProps = {
   readonly verses: readonly ReadVerse[];
 };
 
+const FAILURE = 'La note n’a pas pu être gardée.';
+
 function NoteEditor({ shelf, opening, verses }: NoteEditorProps) {
   const goBack = useGoBack();
   const notes = useBibleNotes();
@@ -64,22 +67,42 @@ function NoteEditor({ shelf, opening, verses }: NoteEditorProps) {
   const former = findNote(notes, places, numbers);
   const [text, setText] = useState(former?.text ?? '');
   const [hasFailed, setFailed] = useState(false);
+  const isSettled = useRef(false);
   const { language } = reading.bible;
+  const keep = (typed: string) =>
+    changeBibleNotes((current) => writeNote(current, places, numbers, typed, Date.now()));
   const write = (typed: string) => {
-    const isKept = changeBibleNotes((current) => writeNote(current, places, numbers, typed, Date.now()));
-    if (isKept) goBack();
+    // « Supprimer » vide le champ : si le téléphone refuse d'écrire, la note ne revient pas en quittant.
+    setText(typed);
+    isSettled.current = keep(typed);
+    if (isSettled.current) goBack();
     else setFailed(true);
   };
+  // « Retour », un geste ou un onglet ne perdent pas une note commencée. Vidée, l'ancienne reste.
+  const keepUnsaved = useEffectEvent(() => {
+    const typed = text.trim();
+    if (isSettled.current || typed === '' || typed === former?.text) return;
+    say(keep(text) ? 'Note gardée.' : FAILURE);
+  });
+  useEffect(() => () => keepUnsaved(), []);
+  const header = <PageHeader title={formatReference(book, chapter, numbers)} />;
+  if (former === null && notes.marks.length >= MAX_MARKS) {
+    return (
+      <ScrollPage bottom="alone" header={header}>
+        <PageText>{FULL_MARKS}</PageText>
+      </ScrollPage>
+    );
+  }
   return (
     <KeyboardRoom>
-      <ScrollPage bottom="alone" header={<PageHeader title={formatReference(book, chapter, numbers)} />}>
+      <ScrollPage bottom="alone" header={header}>
         <AppText type="ui" family={FONT.text} tone="inkSoft" language={language} style={styles.verse}>
           {showText(joinVerses(verses, reading.readChapter(book.id, chapter)), language)}
         </AppText>
         <NoteField value={text} maxLength={Math.max(MAX_NOTE, former?.text.length ?? 0)} onChange={setText} />
         {hasFailed && (
-          <SpokenStatus isNews sentence="La note n’a pas pu être gardée." style={styles.verse}>
-            <AppText type="ui">La note n’a pas pu être gardée.</AppText>
+          <SpokenStatus isNews sentence={FAILURE} style={styles.verse}>
+            <AppText type="ui">{FAILURE}</AppText>
           </SpokenStatus>
         )}
         <View style={styles.buttons}>

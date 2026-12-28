@@ -2,7 +2,9 @@
  * Adresses de la Bible. `/bible?livre=jn&chapitre=1&verset=14&version=fillion` : les numéros sont ceux de cette version,
  * ou ceux de la Vulgate si l'adresse n'en nomme pas. `/bible?psaume=109&verset=3` : un psaume, toujours à la Vulgate.
  * `/bible/note?livre=jn&chapitre=1&versets=14,15&version=fillion` : la note de ces versets.
+ * `/bible/introduction?livre=jn&auteur=fillion&partie=ev` : l'introduction d'un livre, ou d'une partie de la Bible.
  */
+import type { Commentator } from '../../companion/diary.ts';
 import type { BibleId, BookId } from '../../library/library-types.ts';
 import type { Param } from '../../navigation/address-params.ts';
 import type { ChapterPlace } from './chapter-match.ts';
@@ -67,6 +69,15 @@ export const describePassage = ({ bible, book, chapter }: ChapterPlace, verse: n
 export const linkToPassage = (place: ChapterPlace, verse: number | null) => ({
   pathname: '/bible' as const,
   params: { ...describePassage(place, verse), appel: Date.now().toString(36) },
+});
+
+/** Paramètres d'une introduction. Sans `auteur`, celle du commentateur choisi. */
+export type IntroductionParams = { livre?: string; auteur?: string; partie?: string };
+
+/** @param part Introduction générale (« ev » : les Évangiles) ; sans elle, celle du livre. */
+export const linkToIntroduction = (book: BookId, commentator: Commentator, part?: string) => ({
+  pathname: '/bible/introduction' as const,
+  params: { livre: book, auteur: commentator, partie: part },
 });
 
 export const linkToNote = ({ bible, book, chapter }: ChapterPlace, verses: readonly number[]) => ({

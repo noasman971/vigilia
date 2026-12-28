@@ -5,9 +5,17 @@ import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { readSourceBooks } from '../../src/library/bible-sources.ts';
-import { CATALOGUE_BIBLES, assignSections, orderLikeVulgate } from '../../src/library/library-catalogue.ts';
-import { checkLibrary, type BibleCounts } from '../../src/library/library-check.ts';
-import { writeLibrary, type LibraryContent } from '../../src/library/library-database.ts';
+import { CATALOGUE_BIBLES } from '../../src/library/library-catalogue.ts';
+import { checkLibrary, type BibleCounts, type CheckedBibles } from '../../src/library/library-check.ts';
+import {
+  insertBibles,
+  insertBooks,
+  insertDocuments,
+  insertVerses,
+  writeLibraryFile,
+} from '../../src/library/library-database.ts';
+import { readBibleBooks } from '../../src/library/library-files.ts';
+import { readOwnerTexts } from '../../src/library/owner-texts.ts';
 import {
   makeBook,
   makeBooks,
@@ -22,21 +30,39 @@ let directory: string;
 beforeAll(() => void (directory = makeTemporaryDirectory()));
 afterAll(() => rmSync(directory, { recursive: true, force: true }));
 
-/** Contenu de la bibliothèque privée, lu dans des fichiers de fantaisie. */
-function readContent(books: readonly FantasyBook[] = makeBooks()): LibraryContent {
-  writeBibles(directory, books);
-  return {
+/** Bibles du propriétaire, lues dans des fichiers de fantaisie. */
+function readContent(books: readonly FantasyBook[] = makeBooks()): CheckedBibles {
+  writeBibles(join(directory, 'bibles'), books);
+  return { bibles: CATALOGUE_BIBLES, books: readSourceBooks(join(directory, 'bibles')) ?? [] };
+}
+
+/** Écrit les Bibles que `readContent` a posées, comme l'assemblage. */
+function writeContent(path: string, runCheck: (database: DatabaseSync) => void, documents = {}): void {
+  const { files } = readOwnerTexts({ directory, givenBibles: new Set(), report: () => undefined });
+  writeLibraryFile({
+    path,
     kind: 'private',
-    bibles: CATALOGUE_BIBLES.map((bible) => ({ ...bible, rightsStatus: 'a_clarifier' })),
-    books: assignSections(orderLikeVulgate(readSourceBooks(directory) ?? [])),
-    documents: {},
-  };
+    fill: (database) => {
+      insertBibles(
+        database,
+        CATALOGUE_BIBLES.map((bible) => ({ ...bible, rightsStatus: 'a_clarifier' })),
+      );
+      insertBooks(database, readBibleBooks());
+      const own = [...files.values()].flat();
+      insertVerses(
+        database,
+        own.flatMap(({ verses }) => (verses === undefined ? [] : [verses])),
+      );
+      insertDocuments(database, Object.entries(documents));
+    },
+    check: runCheck,
+  });
 }
 
 /** Écrit la base, l'abîme, puis la contrôle. */
-function check(content: LibraryContent, alter: (database: DatabaseSync) => void = () => undefined) {
+function check(content: CheckedBibles, alter: (database: DatabaseSync) => void = () => undefined) {
   let counts: BibleCounts[] = [];
-  writeLibrary(join(directory, 'essai.sqlite'), content, (database) => {
+  writeContent(join(directory, 'essai.sqlite'), (database) => {
     alter(database);
     counts = checkLibrary(database, content);
   });
@@ -118,15 +144,13 @@ describe('base abîmée', () => {
 
   test('refusée, elle ne remplace pas l’ancienne, et ne laisse aucun fichier', () => {
     const path = join(directory, 'gardee.sqlite');
-    const content = readContent();
-    writeLibrary(path, content, () => undefined);
+    readContent();
+    writeContent(path, () => undefined);
     const before = readFileSync(path);
     const refuse = () => {
       throw new Error('contrôle refusé');
     };
-    expect(() => writeLibrary(path, { ...content, documents: { rosary: '{}' } }, refuse)).toThrow(
-      'contrôle refusé',
-    );
+    expect(() => writeContent(path, refuse, { rosary: {} })).toThrow('contrôle refusé');
     expect(readFileSync(path).equals(before)).toBe(true);
     expect(existsSync(`${path}.tmp`)).toBe(false);
   });
@@ -135,8 +159,8 @@ describe('base abîmée', () => {
     const path = join(directory, 'reprise.sqlite');
     const content = readContent();
     // Comme si l'ordinateur s'était arrêté : un fichier provisoire, déjà plein de tables.
-    writeLibrary(`${path}.tmp`, content, () => undefined);
-    writeLibrary(path, content, (database) => void checkLibrary(database, content));
+    writeContent(`${path}.tmp`, () => undefined);
+    writeContent(path, (database) => void checkLibrary(database, content));
     expect(existsSync(`${path}.tmp`)).toBe(false);
   });
 });

@@ -1,15 +1,13 @@
 import { StyleSheet, View } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE } from '../theme/tokens';
-import { FONT, type FontFamily } from '../theme/typography';
+import { FONT } from '../theme/typography';
 import { AppText } from './app-text';
 import { Touchable } from './touchable';
 
 export type Choice<T> = {
   readonly value: T;
   readonly label: string;
-  /** Police du mot, s'il doit se montrer dans la sienne, et son corps. */
-  readonly look?: { readonly family: FontFamily; readonly size: number };
 };
 
 export type SegmentsProps<T> = {
@@ -50,10 +48,10 @@ export function Segments<T extends string | number>(props: SegmentsProps<T>) {
           >
             <AppText
               type="label"
-              family={choice.look?.family ?? (isChosen ? FONT.touchStrong : FONT.touch)}
+              family={isChosen ? FONT.touchStrong : FONT.touch}
               style={[
                 styles.label,
-                { fontSize: (choice.look?.size ?? SIZE) * shape.fontScale },
+                { fontSize: SIZE * shape.fontScale },
                 { color: isChosen ? colors.background : colors.inkSoft },
               ]}
             >

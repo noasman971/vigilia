@@ -7,10 +7,10 @@
   ],
   "edition": "La Sainte Bible, Alfred Mame et fils, Tours, 1866, 73 livres, traduite de la Vulgate, avec ses notes. Édition numérique de La Porte Latine (2022), reprise par Scriptura (scriptura.fsspx.org), EPUB en version 1.4, 27 décembre 2026.",
   "url": "https://scriptura.fsspx.org/",
-  "license": "Œuvre du domaine public ; fichier numérique repris avec la permission écrite de Scriptura, en citant Scriptura et l'édition",
-  "rightsStatus": "licence_ouverte",
-  "repositoryRightsStatus": "licence_ouverte",
-  "proof": "Œuvre : les deux traducteurs sont morts au XIXe siècle, elle est libre (ADR 0011, section 2). Fichier : Mentions légales de Scriptura, https://scriptura.fsspx.org/fr/mentions-legales, partie « Propriété intellectuelle », lues le 27 décembre 2026 (page mise à jour le 6 décembre 2026) : « Reprendre les textes, par les EPUB, l'API publique ou le lecteur à intégrer, est bienvenu en citant Scriptura et la source de l'édition ; les données venues d'un tiers suivent leur propre licence, indiquée ci-dessus. » L'EPUB lui-même dit seulement « Source : EPUB fourni » ; les mentions légales nomment l'édition numérique de La Porte Latine (2022), sans licence.",
-  "digitalFile": "EPUB de Scriptura, version 1.4, sha256:575cafc75a05d5dd144154f5d044dad598b8048377327228687bbf5c32116999. Textes : content/bibliotheque/bible-tours/, dans le dépôt.",
-  "note": "Décidé par Nadleycode, le 27 décembre 2026. Reste utile : un mot de La Porte Latine, dont Scriptura a repris le fichier. Texte comparé à l'EPUB le 27 décembre 2026 : 205 versets sur 35 806 diffèrent, par l'étiquette hébraïque que l'EPUB colle au premier mot. Texte non comparé à l'imprimé."
+  "license": "Œuvre du domaine public. Fichier numérique de Scriptura, sans licence : sa reprise y est dite bienvenue en citant, ce n'est pas une permission écrite",
+  "rightsStatus": "a_clarifier",
+  "proof": "Œuvre : les deux traducteurs sont morts au XIXe siècle, elle est libre (ADR 0011, section 2). Fichier : mentions légales de Scriptura, https://scriptura.fsspx.org/fr/mentions-legales, partie « Propriété intellectuelle », lues le 27 décembre 2026 (page mise à jour le 6 décembre 2026). Elles réservent à l'éditeur la mise en forme, les corrections et la structure des textes, puis disent la reprise par les EPUB bienvenue « en citant Scriptura et la source de l'édition ». Phrase générale : ni une licence, ni un accord donné au projet. Les mêmes mentions nomment l'édition numérique de La Porte Latine (2022), sans licence ; l'EPUB lui-même dit seulement « Source : EPUB fourni ».",
+  "digitalFile": "EPUB de Scriptura, version 1.4, sha256:575cafc75a05d5dd144154f5d044dad598b8048377327228687bbf5c32116999. Textes : content/private/bibliotheque/bible-tours/, hors du dépôt. Sans ce dossier, la bibliothèque d'essai prend le texte seul de content/private/bibles, hors du dépôt aussi.",
+  "toProve": "L'accord écrit de La Porte Latine et de Scriptura pour une app diffusée ; à défaut, un texte refait depuis les images de l'édition de 1866.",
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. Texte comparé à l'EPUB le 27 décembre 2026 : 205 versets sur 35 806 diffèrent, par l'étiquette hébraïque que l'EPUB colle au premier mot. Texte non comparé à l'imprimé."
 }

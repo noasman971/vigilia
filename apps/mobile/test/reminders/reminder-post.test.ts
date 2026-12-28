@@ -89,6 +89,18 @@ describe('createQueue', () => {
     expect(done).toEqual(['début un', 'fin un', 'début trois', 'fin trois']);
   });
 
+  it('un travail échoue : celui qui attendait se mène quand même, et répond de la file', async () => {
+    const inTurn = createQueue();
+    const done: string[] = [];
+    const failing = inTurn(async () => {
+      await Promise.resolve();
+      throw new Error('panne');
+    });
+    const last = inTurn(() => Promise.resolve(void done.push('dernier')));
+    await expect(Promise.all([failing, last])).resolves.toBeDefined();
+    expect(done).toEqual(['dernier']);
+  });
+
   it('repart après un échec', async () => {
     const inTurn = createQueue();
     await expect(inTurn(() => Promise.reject(new Error('panne')))).rejects.toThrow('panne');

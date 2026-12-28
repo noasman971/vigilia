@@ -6,8 +6,8 @@ import type { CommentaryNote } from '../../companion/texts.ts';
 
 export type CommentaryPiece = {
   readonly text: string;
-  /** `lemma` : les mots commentés, en tête d'un alinéa ; `work` : l'ouvrage d'un Père ; `call` : appel de note. */
-  readonly kind: 'text' | 'italic' | 'lemma' | 'work' | 'call';
+  /** `lemma` : les mots commentés, en tête d'un alinéa ; `call` : appel de note. */
+  readonly kind: 'text' | 'italic' | 'lemma' | 'call';
 };
 export type CommentaryBlock = { readonly isHeading: boolean; readonly pieces: readonly CommentaryPiece[] };
 
@@ -64,22 +64,35 @@ export function layoutNotes(notes: readonly CommentaryNote[], words: string): re
   });
 }
 
-/** Extraits des Pères : l'auteur n'est nommé qu'une fois tant qu'il continue. */
-export function layoutFathers(notes: readonly CommentaryNote[]): readonly CommentaryBlock[] {
-  return notes.flatMap((note, index): CommentaryBlock[] => {
-    const [author = '', work = '', text = ''] = note;
-    const isNew = author !== '' && author !== notes[index - 1]?.[0];
-    return [
-      ...(isNew ? [{ isHeading: true, pieces: [{ kind: 'text' as const, text: author }] }] : []),
-      {
-        isHeading: false,
-        pieces: [
-          ...(work === '' ? [] : [{ kind: 'work' as const, text: `(${work}) ` }]),
-          ...readPieces(text),
-        ],
-      },
-    ];
-  });
+/** Citation d'un Père : une carte. */
+export type Citation = {
+  /** Vide : le livre ne nomme personne (les mots de l'Évangile, la suite d'un texte). Rien n'est deviné. */
+  readonly author: string;
+  /** Vide : ouvrage inconnu. */
+  readonly work: string;
+  /** Alinéas de la citation. */
+  readonly paragraphs: readonly (readonly CommentaryPiece[])[];
+};
+
+/** Fin d'un alinéa coupé en pleine phrase. Après une parenthèse ou deux points, rien n'est sûr. */
+const CUT_END = /[\p{L},;](?:\s|⟧|⸨\d+⸩)*$/u;
+/** Les mots de l'Évangile s'ouvrent par un guillemet : ils ne sont pas la suite d'une citation. */
+const QUOTED_START = /^[\s⟦]*[«“"]/u;
+
+/**
+ * Citations de la Chaîne d'or, dans son ordre, chacune avec le nom que le livre lui donne. Un alinéa sans nom qui suit une
+ * phrase coupée est la suite de la citation d'avant ; dans le doute, il reste à part.
+ */
+export function layoutCitations(notes: readonly CommentaryNote[]): readonly Citation[] {
+  const citations: { author: string; work: string; paragraphs: (readonly CommentaryPiece[])[] }[] = [];
+  let isCut = false;
+  for (const [author = '', work = '', text = ''] of notes) {
+    const isContinued = isCut && author === '' && work === '' && !QUOTED_START.test(text);
+    if (isContinued) citations.at(-1)?.paragraphs.push(readPieces(text));
+    else citations.push({ author, work, paragraphs: [readPieces(text)] });
+    isCut = CUT_END.test(text);
+  }
+  return citations;
 }
 
 /** Introduction : « # » ouvre un titre. */

@@ -27,16 +27,29 @@ export interface BackupPort {
    * @returns `null` si la personne renonce. `expo-file-system` rend la même réponse si le choix échoue.
    */
   pick(): Promise<PickedFile | null>;
-  /** @throws Si le téléphone refuse. */
+  /**
+   * Ôte les copies laissées par `share`. Pendant qu'une feuille de partage est ouverte, elles servent encore : elles partent
+   * quand elle se ferme.
+   * @throws Si le téléphone refuse.
+   */
   removeCopies(): void;
 }
 
 /** Dossier à part dans le cache : l'ôter n'emporte rien d'autre. */
 const openCopies = () => new Directory(Paths.cache, 'sauvegarde');
 
-function removeCopies(): void {
+function deleteCopies(): void {
   const copies = openCopies();
   if (copies.exists) copies.delete();
+}
+
+let isSharing = false;
+/** On a voulu ôter les copies pendant un partage : à faire dès qu'il finit. */
+let isRemovalDue = false;
+
+function removeCopies(): void {
+  if (isSharing) isRemovalDue = true;
+  else deleteCopies();
 }
 
 /**
@@ -64,12 +77,12 @@ function removeCutFile(file: File): void {
   }
 }
 
-/** Après un échec, la feuille ne s'est pas ouverte : aucune app ne lit la copie, et son texte est en clair. */
-function removeFailedCopy(): void {
+/** Ôte la copie sans faire échouer le partage : son texte est en clair, et plus personne ne l'attend. */
+function dropCopy(): void {
   try {
-    removeCopies();
+    deleteCopies();
   } catch (error) {
-    // L'ouverture suivante de l'app réessaiera (`clean-up-at-launch.ts`).
+    // Le retour dans l'app et son ouverture réessaieront (`diary-keeper.tsx`, `clean-up-at-launch.ts`).
     console.warn('Copie de sauvegarde non ôtée.', error);
   }
 }
@@ -91,7 +104,9 @@ export const backupPort: BackupPort = {
     return true;
   },
   async share(name, text) {
-    removeCopies();
+    deleteCopies();
+    isSharing = true;
+    isRemovalDue = false;
     try {
       const copies = openCopies();
       copies.create({ intermediates: true });
@@ -99,8 +114,12 @@ export const backupPort: BackupPort = {
       file.writeSync(text);
       await shareAsync(file.uri, { mimeType: 'application/json', UTI: 'public.json' });
     } catch (error) {
-      removeFailedCopy();
+      // La feuille ne s'est pas ouverte : aucune app ne lit la copie.
+      isRemovalDue = true;
       throw error;
+    } finally {
+      isSharing = false;
+      if (isRemovalDue) dropCopy();
     }
   },
   async pick() {

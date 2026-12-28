@@ -1,9 +1,15 @@
-/** Contrôle de la bibliothèque finie : la base relue est comparée aux sources, verset par verset. */
+/** Contrôle des Bibles du propriétaire : la base finie est relue et comparée aux sources, verset par verset. */
 import type { DatabaseSync } from 'node:sqlite';
 import * as z from 'zod';
-import { PARAGRAPH_MARK, removeParagraphMark } from './bible-sources.ts';
+import { PARAGRAPH_MARK, removeParagraphMark, type SourceBook } from './bible-sources.ts';
 import { hasGluedWords, separateGluedWords } from './glued-words.ts';
-import type { LibraryBible, LibraryBook, LibraryContent } from './library-database.ts';
+import type { CatalogueBible } from './library-catalogue.ts';
+
+/** Bibles à relire, et les livres dont elles viennent. */
+export type CheckedBibles = {
+  readonly bibles: readonly CatalogueBible[];
+  readonly books: readonly SourceBook[];
+};
 
 /** Comptes d'une Bible, égaux dans la source et dans la base. */
 export type BibleCounts = {
@@ -37,7 +43,7 @@ const countMatches = (text: string, pattern: RegExp) => text.match(pattern)?.len
 const countSpaces = (text: string) => countMatches(text, /\s/g);
 const removeSpaces = (text: string) => text.replace(/\s/g, '');
 
-function checkChapterNumbers(book: LibraryBook, bible: LibraryBible): number {
+function checkChapterNumbers(book: SourceBook, bible: CatalogueBible): number {
   const chapters = Object.keys(book.texts[bible.sourceKey]).map(Number);
   const expected = book.chapterCounts[bible.sourceKey];
   if (chapters.length !== expected || chapters.some((chapter, index) => chapter !== index + 1)) {
@@ -47,7 +53,7 @@ function checkChapterNumbers(book: LibraryBook, bible: LibraryBible): number {
 }
 
 /** Chapitre à contrôler : « gn 1 », dans une Bible. */
-type CheckedChapter = { readonly bible: LibraryBible; readonly place: string };
+type CheckedChapter = { readonly bible: CatalogueBible; readonly place: string };
 
 /** Compare un chapitre de la base à sa source, et rend ses caractères. */
 function checkChapter(
@@ -81,7 +87,11 @@ function checkChapter(
   return counts;
 }
 
-function checkBible(database: DatabaseSync, bible: LibraryBible, books: readonly LibraryBook[]): BibleCounts {
+function checkBible(
+  database: DatabaseSync,
+  bible: CatalogueBible,
+  books: readonly SourceBook[],
+): BibleCounts {
   const readChapter = database.prepare(
     'SELECT verse, text FROM verses WHERE bible = ? AND book = ? AND chapter = ? ORDER BY verse',
   );
@@ -114,7 +124,7 @@ function checkBible(database: DatabaseSync, bible: LibraryBible, books: readonly
  * @returns Les comptes de chaque Bible.
  * @throws Au premier verset absent, vide ou changé.
  */
-export function checkLibrary(database: DatabaseSync, { bibles, books }: LibraryContent): BibleCounts[] {
+export function checkLibrary(database: DatabaseSync, { bibles, books }: CheckedBibles): BibleCounts[] {
   const readTotals = database.prepare(
     `SELECT COUNT(DISTINCT book) AS books, COUNT(DISTINCT book || ' ' || chapter) AS chapters,
       COUNT(*) AS verses FROM verses WHERE bible = ?`,

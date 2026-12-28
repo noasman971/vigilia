@@ -1,6 +1,6 @@
 // Coffre de l'examen et du cahier, en mémoire. Le vrai s'essaie à part (`device-vault.test.ts`, `diary-store.test.ts`).
 import { DIARY_CONTENT, type DiarySecrets } from '../../src/companion/diary-secrets';
-import type { EraseAnswer, Vault, VaultReading } from '../../src/confession/vault-port';
+import type { EraseAnswer, Vault, VaultProtection, VaultReading } from '../../src/confession/vault-port';
 
 export const diaryVault = {
   /** Ce que le coffre garde, tel qu'il le scellerait. */
@@ -9,13 +9,18 @@ export const diaryVault = {
   failure: null as VaultReading<DiarySecrets> | null,
   writeFails: false,
   erasure: 'erased' as EraseAnswer,
+  /** Ce que le coffre dit de lui-même, à l'écran seulement : il garde toujours en mémoire. */
+  protection: 'phoneKey' as VaultProtection,
   reset(): void {
-    Object.assign(diaryVault, { kept: null, failure: null, writeFails: false, erasure: 'erased' });
+    const calm = { kept: null, failure: null, writeFails: false } as const;
+    Object.assign(diaryVault, { ...calm, erasure: 'erased', protection: 'phoneKey' });
   },
 };
 
 export const createDiaryVault = (): Vault<DiarySecrets> => ({
-  protection: 'phoneKey',
+  get protection() {
+    return diaryVault.protection;
+  },
   readLock: async () => 'unset',
   async open() {
     if (diaryVault.failure !== null) return diaryVault.failure;

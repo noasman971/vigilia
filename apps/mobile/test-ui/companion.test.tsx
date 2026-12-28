@@ -51,9 +51,14 @@ it.each([
 
 it('le chapelet avance, recule et se termine', async () => {
   await openApp('/chapelet');
+  // Le premier pas du document a deux prières : deux pages.
+  expect(screen.queryByText('Phrase inventée.')).toBeNull();
+  await press('Suivant');
+  expect(screen.getByText('Phrase inventée.')).toBeOnTheScreen();
+  // Un appui trop proche du précédent est un rebond du doigt.
+  jest.advanceTimersByTime(2000);
   await press('Suivant');
   expect(screen.getByText('Mystère inventé')).toBeOnTheScreen();
-  // Un appui trop proche du précédent est un rebond du doigt.
   jest.advanceTimersByTime(2000);
   await press('Prier la dizaine');
   expect(screen.getByText('Petit grain')).toBeOnTheScreen();
@@ -102,7 +107,7 @@ describe('rappel de confession', () => {
     expect(screen.getByText(/^Un rappel discret/)).toBeOnTheScreen();
     await userEvent.setup().press(screen.getByRole('radio', { name: 'Rappel de confession : Activé' }));
     await settle();
-    expect(listPosted()[0]).toMatchObject({ title: 'Le moment de se confesser', time: { hour: 10 } });
+    expect(listPosted()[0]).toMatchObject({ title: 'Le moment que vous avez choisi', time: { hour: 10 } });
     await userEvent.setup().press(screen.getByRole('radio', { name: 'Rythme : Premier vendredi' }));
     await settle();
     expect(listPosted().map(({ date }) => date)).toEqual(

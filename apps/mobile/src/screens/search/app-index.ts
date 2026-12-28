@@ -2,9 +2,13 @@
 import { OFFICE_HOURS } from '@vigilia/liturgy-engine';
 import type { Href } from 'expo-router';
 import { foldName } from '../../churches/church-geometry.ts';
-import type { Devotions, Rosaries } from '../../companion/texts.ts';
+import { CATALOGUE_IDS } from '../../companion/public-devotions.ts';
+import type { CompanionPrayer, Devotions, Rosaries } from '../../companion/texts.ts';
+import { ANGELUS_ID } from '../../devotions/angelus.ts';
+import { getPrayer, PRAYERS } from '../../devotions/prayer-catalogue.ts';
 import type { Book } from '../../library/library-types.ts';
 import { formatHourAddress, nameHour, nameHourInLatin } from '../office/hours.ts';
+import { addressCompanionPrayer, DEVOTION_LINKS } from '../prayers/prayer-list.ts';
 
 export type AppEntry = {
   readonly title: string;
@@ -33,7 +37,7 @@ const PLACES: readonly AppEntry[] = [
     title: 'Lectio divina',
     kind: 'Aujourd’hui',
     href: '/lectio',
-    words: 'bible lecture méditer plan scriptura',
+    words: 'bible lecture méditer plan',
   },
   { title: 'L’évangile du jour', kind: 'Aujourd’hui', href: '/evangile', words: '' },
   { title: 'Examen de conscience', kind: 'Confession', href: '/examen', words: 'péché faute commandements' },
@@ -41,14 +45,44 @@ const PLACES: readonly AppEntry[] = [
   { title: 'Où se confesser', kind: 'Confession', href: '/eglises', words: 'église prêtre horaires' },
   { title: 'Mon cahier', kind: 'Confession', href: '/cahier', words: 'résolution pénitence' },
   { title: 'Rappel de confession', kind: 'Confession', href: '/rappel', words: '' },
+  { title: 'Calendrier', kind: 'Calendrier', href: '/calendrier', words: 'mois jour date changer' },
   { title: 'Grandes fêtes', kind: 'Calendrier', href: '/fetes', words: 'année' },
   { title: 'Mes intentions', kind: 'Moi', href: '/moi', isTab: true, words: 'prier pour' },
   { title: 'Mes versets', kind: 'Moi', href: '/bible/versets', words: 'signets notes' },
   { title: 'Réglages', kind: 'Moi', href: '/reglages', words: 'lumière taille langue' },
 ];
 
-/** Prières dites le matin et le soir : elles s'ouvrent par leur moment. */
-const MOMENT_IDS: ReadonlySet<string> = new Set(['matin', 'soir']);
+/** Prières qui ont leur entrée à part : celles du matin et du soir par leur moment, l'Angélus par ses dévotions. */
+const ENTERED_APART: ReadonlySet<string> = new Set(['matin', 'soir', ANGELUS_ID]);
+
+/** Nom d'une prière de la bibliothèque au catalogue, ou rien : elle se trouve aussi par lui. */
+function nameInCatalogue(id: string): string {
+  const known = CATALOGUE_IDS.get(id);
+  return known === undefined ? '' : getPrayer(known).title;
+}
+
+const listCompanionPrayers = (prayers: readonly CompanionPrayer[]): readonly AppEntry[] =>
+  prayers
+    .filter(({ id }) => !ENTERED_APART.has(id))
+    .map(({ id, title, latin, french }) => ({
+      ...{ title, kind: 'Prière', href: addressCompanionPrayer(id) },
+      words: `${nameInCatalogue(id)} ${latin} ${french}`,
+    }));
+
+/** Prières du catalogue que la liste précédente n'a pas déjà, sous le nom de la bibliothèque. */
+function listCataloguePrayers(prayers: readonly CompanionPrayer[]): readonly AppEntry[] {
+  const known = new Set(prayers.map(({ id }) => CATALOGUE_IDS.get(id)));
+  return PRAYERS.filter(({ id }) => !known.has(id)).map(({ id, title }) => ({
+    ...{ title, kind: 'Prière', href: { pathname: '/priere/[id]', params: { id } }, words: '' },
+  }));
+}
+
+/** Angélus et neuvaine ; le chapelet a déjà ses entrées. */
+const listDevotions = (prayers: readonly CompanionPrayer[]): readonly AppEntry[] =>
+  DEVOTION_LINKS.filter(({ address }) => address !== '/chapelet').map(({ title, address }) => {
+    const text = address === '/angelus' ? prayers.find(({ id }) => id === ANGELUS_ID) : undefined;
+    return { title, kind: 'Prière', href: address, words: `${text?.latin ?? ''} ${text?.french ?? ''}` };
+  });
 
 export function listAppEntries({
   devotions,
@@ -63,12 +97,9 @@ export function listAppEntries({
   return [
     moment('matin', 'Prière du matin', ''),
     moment('soir', 'Prière du soir', 'nuit'),
-    ...devotions.prayers
-      .filter(({ id }) => !MOMENT_IDS.has(id))
-      .map(({ id, title, latin, french }): AppEntry => ({
-        ...{ title, kind: 'Prière', href: { pathname: '/oraison/[id]', params: { id } } },
-        words: `${latin} ${french}`,
-      })),
+    ...listCompanionPrayers(devotions.prayers),
+    ...listDevotions(devotions.prayers),
+    ...listCataloguePrayers(devotions.prayers),
     ...rosaries.rosaries.map(({ id, title, detail }): AppEntry => ({
       ...{ title, kind: 'Chapelet', href: { pathname: '/chapelet', params: { chapelet: id } } },
       words: `${detail} rosaire mystères`,

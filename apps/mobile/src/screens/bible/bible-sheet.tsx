@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { COMMENTATORS } from '../../companion/diary';
+import { EMPTY_DIARY, type Commentator } from '../../companion/diary';
 import { changeDiary, useDiary } from '../../companion/use-diary';
 import { useLibrary } from '../../library/library-context';
-import type { Bible, BibleId } from '../../library/library-types';
+import type { Bible, BibleId, BookId } from '../../library/library-types';
 import { ControlName, PrayerSizeStepper, SettingSegments } from '../../sheets/setting-controls';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
@@ -15,9 +15,10 @@ import { Segments, type Choice } from '../../ui/segments';
 import { Touchable } from '../../ui/touchable';
 import { SizeSlider } from '../settings/size-slider';
 import type { VerseLayout } from './bible-notes';
-import { COMMENTATOR_WORDS, hasCommentaries } from './commentators';
+import { chooseOpened, COMMENTATOR_WORDS, hasCommentaries, listCommentators } from './commentators';
 import type { Opening } from './opening';
 import { PSALMS, type Reading, type Shelf } from './shelf';
+import { changeBibleNotes, useBibleNotes } from './use-bible-notes';
 import { nameVersion, nameVersions } from './version-name';
 
 export type BibleSheetKind = 'options' | 'versions';
@@ -48,7 +49,8 @@ type BibleSheetProps = {
 /** Feuille de lecture : la version, la mise en page, la taille, la lumière. Une seule fenêtre pour les deux listes. */
 export function BibleSheet(props: BibleSheetProps) {
   const { visible, kind, onClose } = props;
-  const hasComments = hasCommentaries(useLibrary());
+  const library = useLibrary();
+  const hasComments = useMemo(() => hasCommentaries(library), [library]);
   return (
     <BottomSheet
       visible={visible}
@@ -67,59 +69,71 @@ export function BibleSheet(props: BibleSheetProps) {
   );
 }
 
-/** Avec des commentaires, une seule feuille : la version, le commentaire, la taille, la mise en page. */
+/** Avec des commentaires, une seule feuille : les versions, le commentaire, la taille, la mise en page. */
 function ReadingOptions(props: BibleSheetProps) {
-  const { shelf, opening, layout, onChooseVersion, onChooseLayout } = props;
-  const { reading, book } = opening;
-  const { commentator: chosen } = useDiary();
-  const isPsalter = book.id === PSALMS;
+  const { opening, layout, onChooseLayout, onKeptVerses } = props;
+  const { book } = opening;
   return (
     <View style={styles.rows}>
       <Setting label="Version" isQuiet>
-        <Choices>
-          {shelf.offered
-            .filter((other) => other.countChapters(book.id) > 0)
-            .map((other, index) => (
-              <ChoiceRow
-                key={other.bible.id}
-                name={other.bible.name}
-                detail={other.bible.detail}
-                isChosen={other === reading}
-                isFirst={index === 0}
-                onPress={() => onChooseVersion(other)}
-              />
-            ))}
-        </Choices>
+        <VersionChoices {...props} />
       </Setting>
-      <Setting label="Commentaire" isQuiet>
-        <Choices>
-          {COMMENTATORS.map((commentator, index) => (
-            <ChoiceRow
-              key={commentator}
-              name={COMMENTATOR_WORDS[commentator].name}
-              detail={COMMENTATOR_WORDS[commentator].detail}
-              isChosen={commentator === chosen}
-              isFirst={index === 0}
-              // Retoucher le commentaire choisi l'enlève : le texte se lit alors seul.
-              onPress={() =>
-                changeDiary((diary) => ({
-                  ...diary,
-                  commentator: commentator === chosen ? null : commentator,
-                }))
-              }
-            />
-          ))}
-        </Choices>
-      </Setting>
+      <SecondVersion {...props} isQuiet />
+      <CommentatorChoices book={book.id} />
       <Setting label="Taille du texte" isQuiet>
         <SizeSlider />
       </Setting>
-      {!isPsalter && (
+      <Setting label="Interligne" isQuiet>
+        <SettingSegments settingKey="leading" label="Interligne" />
+      </Setting>
+      {book.id !== PSALMS && (
         <Setting label="Versets" isQuiet>
           <Segments label="Versets" value={layout} choices={LAYOUTS} onChange={onChooseLayout} />
         </Setting>
       )}
+      <SheetLink icon="bookmark" label="Mes versets" onPress={onKeptVerses} />
     </View>
+  );
+}
+
+/**
+ * Commentateur des icônes. Dans un évangile, les Pères seuls : les autres se choisissent dans la feuille d'un verset.
+ * Retoucher le commentaire choisi cache les icônes : le texte se lit alors seul. Les Pères se montrent ou se cachent sans
+ * changer le commentateur choisi pour le reste de la Bible.
+ */
+function CommentatorChoices({ book }: { readonly book: BookId }) {
+  const library = useLibrary();
+  const { commentator: chosen } = useDiary();
+  const { areCommentsHidden = false } = useBibleNotes();
+  const opened = chooseOpened(library, chosen, book);
+  const isForFathers = opened === 'peres';
+  const offered = isForFathers ? [opened] : listCommentators(library, book);
+  const current = chosen === null || areCommentsHidden ? null : opened;
+  if (offered.length === 0) return null;
+  const choose = (commentator: Commentator) => {
+    const isHiding = commentator === current;
+    changeBibleNotes((notes) => ({ ...notes, areCommentsHidden: isHiding }));
+    if (isHiding) return;
+    changeDiary((diary) => ({
+      ...diary,
+      commentator: isForFathers ? (diary.commentator ?? EMPTY_DIARY.commentator) : commentator,
+    }));
+  };
+  return (
+    <Setting label="Commentaire" isQuiet>
+      <Choices>
+        {offered.map((commentator, index) => (
+          <ChoiceRow
+            key={commentator}
+            name={COMMENTATOR_WORDS[commentator].name}
+            detail={COMMENTATOR_WORDS[commentator].detail}
+            isChosen={commentator === current}
+            isFirst={index === 0}
+            onPress={() => choose(commentator)}
+          />
+        ))}
+      </Choices>
+    </Setting>
   );
 }
 
@@ -152,40 +166,50 @@ function Options(props: BibleSheetProps) {
 
 /** Bibles à lire, puis celle qui se lit dessous. */
 function Versions(props: BibleSheetProps) {
-  const { shelf, opening, second, onChooseVersion, onChooseSecond } = props;
-  const { reading, book } = opening;
+  return (
+    <View style={styles.rows}>
+      <VersionChoices {...props} />
+      <SecondVersion {...props} />
+    </View>
+  );
+}
+
+function VersionChoices({ shelf, opening: { reading, book }, onChooseVersion }: BibleSheetProps) {
   const readable = shelf.all.filter((other) => other.countChapters(book.id) > 0);
-  const others = shelf.offered.filter((other) => other !== reading);
+  return (
+    <Choices>
+      {readable.map((other, index) => (
+        <ChoiceRow
+          key={other.bible.id}
+          name={other.bible.name}
+          detail={other.bible.detail}
+          isChosen={other === reading}
+          isFirst={index === 0}
+          onPress={() => onChooseVersion(other)}
+        />
+      ))}
+    </Choices>
+  );
+}
+
+function SecondVersion(props: BibleSheetProps & { readonly isQuiet?: boolean }) {
+  const { shelf, opening, second, isQuiet, onChooseSecond } = props;
+  const others = shelf.offered.filter((other) => other !== opening.reading);
   const seconds: readonly Choice<BibleId>[] = [
     { value: NONE, label: 'Aucune' },
     ...others.map(({ bible }) => ({ value: bible.id, label: nameVersion(bible) })),
   ];
+  if (others.length === 0) return null;
   return (
-    <View style={styles.rows}>
-      <Choices>
-        {readable.map((other, index) => (
-          <ChoiceRow
-            key={other.bible.id}
-            name={other.bible.name}
-            detail={other.bible.detail}
-            isChosen={other === reading}
-            isFirst={index === 0}
-            onPress={() => onChooseVersion(other)}
-          />
-        ))}
-      </Choices>
-      {others.length > 0 && (
-        <Setting label="Lire deux versions côte à côte">
-          <Segments
-            label="Seconde version"
-            value={second?.id ?? NONE}
-            choices={seconds}
-            onChange={(id) => onChooseSecond(id === NONE ? null : id)}
-            isCompact
-          />
-        </Setting>
-      )}
-    </View>
+    <Setting label="Lire deux versions côte à côte" isQuiet={isQuiet}>
+      <Segments
+        label="Seconde version"
+        value={second?.id ?? NONE}
+        choices={seconds}
+        onChange={(id) => onChooseSecond(id === NONE ? null : id)}
+        isCompact
+      />
+    </Setting>
   );
 }
 

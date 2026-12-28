@@ -5,6 +5,7 @@ import type { ChurchSource } from '../../churches/church-types';
 import { SPACE, TARGET } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
+import { BottomSheet } from '../../ui/bottom-sheet';
 import { Touchable } from '../../ui/touchable';
 
 type CreditLinkProps = { readonly address: string; readonly children: ReactNode };
@@ -24,53 +25,77 @@ export function CreditLink({ address, children }: CreditLinkProps) {
   );
 }
 
-type ChurchCreditsProps = {
+export const MAP_COPYRIGHT = {
+  words: '© les contributeurs d’OpenStreetMap',
+  address: 'https://www.openstreetmap.org/copyright',
+} as const;
+
+/** Ouvre les sources quand aucune carte ne porte leur mention. */
+export function SourcesLink({ onPress }: { readonly onPress: () => void }) {
+  return (
+    <Touchable onPress={onPress} style={styles.linkPlace}>
+      <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.link}>
+        Sources des horaires
+      </AppText>
+    </Touchable>
+  );
+}
+
+type MapSourcesProps = {
+  readonly visible: boolean;
+  /** Faux : aucun fond de carte, donc aucun crédit pour lui. */
+  readonly hasMap: boolean;
+  /** Relevés des églises montrées. */
   readonly sources: ReadonlySet<ChurchSource>;
-  readonly releaseDate: string;
-  readonly hasMap?: boolean;
+  /** Jour des horaires de Confessio. */
+  readonly timesDate: string;
+  readonly onClose: () => void;
 };
 
-/** D'où viennent les heures de cette liste, et le fond de la carte. */
-export function ChurchCredits({ sources, releaseDate, hasMap = false }: ChurchCreditsProps) {
-  const line = (key: string, words: ReactNode) => (
-    <AppText key={key} type="small" family={FONT.text} tone="inkSoft">
-      {words}
-    </AppText>
-  );
+/** Ce que l'écran prend à OpenStreetMap ; vide : rien. */
+function describeMapData(hasMap: boolean, hasTraditional: boolean): string {
+  if (!hasMap) return hasTraditional ? 'Messes traditionnelles' : '';
+  return hasTraditional ? 'Carte et messes traditionnelles' : 'Carte';
+}
+
+/** D'où viennent les horaires, et la carte s'il y en a une. */
+export function MapSources({ visible, hasMap, sources, timesDate, onClose }: MapSourcesProps) {
+  const mapData = describeMapData(hasMap, sources.has('o'));
+  const title = hasMap ? 'Sources de la carte' : 'Sources des horaires';
   return (
-    <View style={styles.credits}>
-      {line('check', 'Vérifiez avant de partir.')}
-      {sources.has('m') &&
-        line(
-          'm',
-          'Quatre églises de Montréal relevées à la main le 23 décembre 2026, sur les sites des paroisses et sur masstimes.org.',
-        )}
-      {sources.has('c') &&
-        line('c', `Horaires relevés sur les sites des paroisses, au ${writeDate(releaseDate)} (ODbL) :`)}
-      {sources.has('c') && <CreditLink address="https://confessio.fr">Confessio</CreditLink>}
-      {sources.has('l') && (
-        <CreditLink address="https://localmass.org/data">
-          Data from LocalMass.org contributors and © OpenStreetMap contributors, ODbL
-        </CreditLink>
-      )}
-      {(sources.has('e') || sources.has('i')) && (
-        <CreditLink address="https://ember.dpgu.me/app/">Mass times from Ember</CreditLink>
-      )}
-      {hasMap && (
-        <>
-          <CreditLink address="https://openfreemap.org">Fond de carte : OpenFreeMap</CreditLink>
-          <CreditLink address="https://www.openmaptiles.org/">© OpenMapTiles</CreditLink>
-          <CreditLink address="https://www.openstreetmap.org/copyright">
-            Données © les contributeurs d’OpenStreetMap
+    <BottomSheet visible={visible} title={title} variant="half" onClose={onClose}>
+      <View style={styles.credits}>
+        {sources.has('c') && (
+          <CreditLink address="https://confessio.fr">
+            {`Horaires : Confessio, au ${writeDate(timesDate)} (ODbL)`}
           </CreditLink>
-        </>
-      )}
-    </View>
+        )}
+        {sources.has('l') && (
+          <CreditLink address="https://localmass.org/data">
+            Data from LocalMass.org contributors and © OpenStreetMap contributors, ODbL
+          </CreditLink>
+        )}
+        {(sources.has('e') || sources.has('i')) && (
+          <CreditLink address="https://ember.dpgu.me/app/">Mass times from Ember</CreditLink>
+        )}
+        {mapData !== '' && (
+          <CreditLink address={MAP_COPYRIGHT.address}>
+            {`${mapData} : ${MAP_COPYRIGHT.words} (ODbL)`}
+          </CreditLink>
+        )}
+        {hasMap && (
+          <>
+            <CreditLink address="https://openfreemap.org">Fond de carte : OpenFreeMap</CreditLink>
+            <CreditLink address="https://www.openmaptiles.org/">© OpenMapTiles</CreditLink>
+          </>
+        )}
+      </View>
+    </BottomSheet>
   );
 }
 
 const styles = StyleSheet.create({
-  credits: { gap: SPACE[1], paddingHorizontal: SPACE[5], paddingTop: SPACE[5] },
+  credits: { gap: SPACE[1], paddingHorizontal: SPACE[5], paddingBottom: SPACE[5] },
   linkPlace: { alignSelf: 'flex-start', minHeight: TARGET.minimum },
   link: { textDecorationLine: 'underline' },
 });

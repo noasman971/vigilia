@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { eraseDiary } from '../../companion/use-diary';
 import { backupPort } from '../../backup/backup-port';
+import { removeSharedImages } from '../../device/share-image';
 import { useSettings } from '../../preferences/settings-context';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
@@ -37,9 +38,10 @@ export function EraseData({ hasReminders, onErased }: EraseDataProps) {
     onErased();
     try {
       backupPort.removeCopies();
+      removeSharedImages();
       hold(answer === 'erased' ? describeErased(hasReminders) : DATA_TEXTS.erasureUnfinished);
     } catch (error) {
-      console.warn('Copie de sauvegarde non ôtée.', error);
+      console.warn('Copie temporaire non ôtée.', error);
       hold(DATA_TEXTS.copyLeft);
     }
   };

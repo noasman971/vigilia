@@ -7,17 +7,11 @@ import { useMemo } from 'react';
 import { useContentState } from '../content/content-context';
 import { useLibrary } from '../library/library-context';
 import { useSettings } from '../preferences/settings-context';
+import { chooseLectioBible, getLectioPlan } from './lectio-plan';
 import { readMassWords } from './mass-words';
 import { completeDevotions, NO_DEVOTIONS, readPublicDevotions } from './public-devotions';
 import { completeRosaries, readPublicRosaries } from './public-rosaries';
-import {
-  readDayWords,
-  readDevotions,
-  readExamination,
-  readLectioPlan,
-  readRosaries,
-  type Devotions,
-} from './texts';
+import { readDayWords, readDevotions, readExamination, readRosaries, type Devotions } from './texts';
 
 /** Prières publiques de chaque base ouverte : lues une fois, pas à chaque écran. */
 const publicDevotions = new WeakMap<TextLookup, Devotions>();
@@ -45,9 +39,16 @@ export function useExamination() {
   return useMemo(() => readExamination(library), [library]);
 }
 
+/** Vrai : cette bibliothèque a une Bible où lire la lectio. Ne lit ni le plan ni un verset : de quoi montrer le lien. */
+export function useHasLectio(): boolean {
+  const library = useLibrary();
+  return library !== null && chooseLectioBible(library) !== null;
+}
+
+/** Plan de la lectio divina : celui de la bibliothèque, sinon celui que l'app calcule en lisant la longueur des versets. */
 export function useLectioPlan() {
   const library = useLibrary();
-  return useMemo(() => readLectioPlan(library), [library]);
+  return useMemo(() => getLectioPlan(library), [library]);
 }
 
 /** Chapelets, pas à pas. Sans la bibliothèque : le Rosaire en latin, avec le nom de ses mystères. */

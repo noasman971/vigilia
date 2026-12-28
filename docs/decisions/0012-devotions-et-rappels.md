@@ -546,6 +546,8 @@ l'appareil photo ouvert ; le réglage le dit.
 
 **D6, Angélus.** `src/devotions/angelus.ts`, `src/app/angelus.tsx`. *Contrat* : `chooseAngelus(date)` ; hors du temps
 pascal, tant que le texte manque : « Le texte de l'Angélus n'est pas encore dans l'app. Prenez votre livre. »
+**Remplacé le 28 décembre 2026** ([ADR 0016](0016-le-melange-des-deux-versions.md)) : sans le texte de l'Angélus, la page montre le
+*Regina cæli* et le choix se masque ; l'app ne dit plus que le texte manque.
 *Preuves* : 27 et 28 mars 2027, 22 et 23 mai 2027 ; mêmes jours que `computeLiturgicalSeason` de 2020 à 2050.
 
 **D7, neuvaines.** `src/devotions/novena.ts`, `stored-novenas.ts`, `src/screens/prayers/novena-*.tsx`,
@@ -672,6 +674,11 @@ portent les mêmes numéros dans [devotions.md](../devotions.md).
 | 19 | « Dóminus vobíscum » écrit en toutes lettres (action de grâces, *Asperges me*, *Vidi aquam*), pour un laïc qui prie seul | Le texte tel que la base le donne | Ôté avec sa réponse, « Dómine, exáudi » qui le précède restant ; selon le réglage du récitant | (a), tant qu'aucun livre ne dit l'usage privé | (a) |
 | 20 | Une dévotion suit-elle le jour ? *Glória Patri* des psaumes aux trois jours saints, *Glória Patri* de l'*Asperges me* au temps de la Passion, *Asperges me* ou *Vidi aquam* | Non : même texte toute l'année, l'app ne dit pas lequel est du jour | Oui, comme à l'office et à la messe, avec les rubriques citées | (a) pour cette phase : ce sont des prières privées | (a) |
 | 21 | « Prières de la journée selon les horaires choisis », sur Aujourd'hui (spécification, section 6) | Après l'office, dans un lot à part, avec une maquette | Dans cette phase, pour le chapelet, l'Angélus et la neuvaine | (a) : l'écran accepté changerait deux fois | (a) |
+
+**Note du 28 décembre 2026, points 1 et 15** ([ADR 0016](0016-le-melange-des-deux-versions.md)). Point 1 : sans texte, l'Angélus n'est
+plus dit absent ; sa page montre le *Regina cæli*. Point 15 : le rappel de confession, le seul qui sonne, suit déjà (a). Discret au
+départ, il dit « Le moment que vous avez choisi » ; précis, « Le moment de se confesser », et l'église proche si un lieu est choisi. Les
+deux points restent ouverts.
 
 **Point nouveau, 22.** Documents du chapelet : qui a écrit les méditations, d'où viennent les traductions ? (a) Trouver l'auteur et
 demander les accords ; (b) remplacer ces textes par une édition libre. Recommandation : (a) d'abord, et (b) pour les passages

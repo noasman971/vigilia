@@ -5,9 +5,11 @@ import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import {
   createLibraryRepository,
+  makeBooks,
+  writeFolderBible,
   writePrivateTexts,
 } from '../../../../packages/content-builder/test/library/library-fixtures.ts';
-import { buildLibrary } from '../../../../packages/content-builder/src/library/library-build.ts';
+import { assembleLibrary } from '../../../../packages/content-builder/src/library/library-assembly.ts';
 import { CATALOGUE_BIBLES } from '../../../../packages/content-builder/src/library/library-catalogue.ts';
 import type { Library } from '../../src/library/library-types.ts';
 import { createOpenLibrary } from '../../src/library/open-library.ts';
@@ -25,7 +27,7 @@ afterEach(() => {
 
 /** Construit la bibliothèque, et l'ouvre comme le téléphone. */
 function buildAndOpen(kind: 'public' | 'private'): Library {
-  const path = buildLibrary({ paths, kind, report: () => undefined });
+  const path = assembleLibrary({ paths, kind, report: () => undefined });
   library = createOpenLibrary(createNodeConnection(new DatabaseSync(path, { readOnly: true })), 'construite');
   return library;
 }
@@ -33,15 +35,23 @@ function buildAndOpen(kind: 'public' | 'private'): Library {
 test('avec tous les textes : les Bibles, leurs livres rangés, chaque chapitre et le chapelet', () => {
   writePrivateTexts(paths);
   const { bibles, books, readChapter, rosary } = buildAndOpen('private');
-  expect(bibles).toEqual(
-    CATALOGUE_BIBLES.map(({ id, name, detail, language, psalmNumbering, credit }) => ({
-      ...{ id, name, detail, language, psalmNumbering, credit },
+  expect(bibles).toMatchObject(
+    CATALOGUE_BIBLES.map(({ id, name, detail, language, psalmNumbering }) => ({
+      ...{ id, name, detail, language, psalmNumbering },
     })),
   );
+  // Un verset partagé cite l'édition et Scriptura, ou la licence ; la Vulgate n'a pas de mention à porter.
+  expect(bibles.map(({ id, credit }) => [id, /Scriptura|CC BY-SA/u.test(credit)])).toEqual([
+    ['fillion', true],
+    ['vulgate', false],
+    ['tours', true],
+    ['crampon', true],
+  ]);
   expect(new Set(books.map(({ section }) => section)).size).toBeGreaterThan(5);
   for (const { id: bible } of bibles) {
-    for (const { id: book, chapterCount } of books) {
-      for (let chapter = 1; chapter <= chapterCount; chapter += 1) {
+    // Les sources de fantaisie n'ont que dix livres.
+    for (const { id: book, texts } of makeBooks()) {
+      for (let chapter = 1; chapter <= Object.keys(texts.v).length; chapter += 1) {
         const verses = readChapter(bible, book, chapter);
         expect(
           verses.map(({ number }) => number),
@@ -62,9 +72,12 @@ test('version publique d’un clone sans les textes : vide, et elle s’ouvre', 
 
 test('version publique : seule la Bible que sa fiche autorise, et pas le chapelet', () => {
   writePrivateTexts(paths);
+  writeFolderBible(paths, 'glaire', 5, 'licence_ouverte');
+  writeFolderBible(paths, 'tours', 3, 'a_clarifier');
   const { bibles, rosary, readChapter } = buildAndOpen('public');
-  expect(bibles.map(({ id }) => id)).toEqual(['crampon']);
+  expect(bibles.map(({ id }) => id)).toEqual(['glaire']);
   expect(rosary).toBeNull();
   expect(readChapter('fillion', 'gn', 1)).toEqual([]);
-  expect(readChapter('crampon', 'gn', 1).length).toBeGreaterThan(0);
+  expect(readChapter('tours', 'gn', 1)).toEqual([]);
+  expect(readChapter('glaire', 'gn', 1).length).toBeGreaterThan(0);
 });

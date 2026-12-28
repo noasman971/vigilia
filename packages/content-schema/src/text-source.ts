@@ -21,14 +21,13 @@ export const sourceReviewSchema = z.strictObject({
   reviewedOn: z.iso.date(),
 });
 
-/** Accord du titulaire : qui, quand (AAAA-MM-JJ), et ce qu'il couvre. */
-export const authorizationSchema = z.strictObject({
-  grantedBy: nonEmptyText(),
-  grantedOn: z.iso.date(),
-  covers: nonEmptyText(),
-});
-
-const textSourceFields = z.strictObject({
+/**
+ * Fiche de droits d'une source de textes (content/sources/<id>.json).
+ *
+ * Tous les champs sont obligatoires et non vides, sauf `toProve` et `review`.
+ * Un champ inconnu est refusé, pour attraper les fautes de frappe (et les anciens noms français).
+ */
+export const textSourceSchema = z.strictObject({
   /** Identifiant stable, égal au nom du fichier sans « .json ». */
   id: z
     .string()
@@ -50,43 +49,16 @@ const textSourceFields = z.strictObject({
   license: nonEmptyText(),
   /** Statut de droits pour l'application : seul un statut publiable entre dans la base publique. */
   rightsStatus: z.enum(RIGHTS_STATUSES),
-  /**
-   * Statut de droits pour le dépôt public, noté à part (spécification, section 5).
-   * Absent : rien de cette source ne peut être versionné. Contrôlé pour content/bibliotheque.
-   */
-  repositoryRightsStatus: z.enum(RIGHTS_STATUSES).optional(),
   /** Où et comment le statut a été établi : fichier de licence, crédits, date de décès… */
   proof: nonEmptyText(),
   /** Fichier numérique utilisé (numérisation, OCR, saisie) : origine, conditions, preuve. */
   digitalFile: nonEmptyText(),
   /** Remarques utiles : réserves, contrôles restants. */
   note: nonEmptyText(),
-  /** Accord du titulaire ; obligatoire au statut `autorisation_accordee`. */
-  authorization: authorizationSchema.optional(),
-  /** Ce qui reste à prouver ou à demander ; obligatoire au statut `retenu_par_nadleycode`. */
+  /** Ce qui reste à prouver, à demander ou à faire relire. L'app le montre dans « Sources et licences ». */
   toProve: nonEmptyText().optional(),
   /** Relecture humaine de la fiche, si elle a eu lieu. */
   review: sourceReviewSchema.optional(),
-});
-
-/** Champ qu'un statut exige. Les autres l'admettent : changer le statut d'une fiche doit suffire à retirer sa source. */
-const STATUS_FIELDS = [
-  ['authorization', 'autorisation_accordee'],
-  ['toProve', 'retenu_par_nadleycode'],
-] as const;
-
-/**
- * Fiche de droits d'une source de textes (content/sources/<id>.json).
- *
- * Tous les champs sont obligatoires et non vides, sauf `repositoryRightsStatus`, `review`, et les deux champs liés à un
- * statut. Un champ inconnu est refusé, pour attraper les fautes de frappe (et les anciens noms français).
- */
-export const textSourceSchema = textSourceFields.superRefine((source, context) => {
-  for (const [field, status] of STATUS_FIELDS) {
-    const isRequired = source.rightsStatus === status || source.repositoryRightsStatus === status;
-    if (!isRequired || source[field] !== undefined) continue;
-    context.addIssue({ code: 'custom', path: [field], message: `champ obligatoire au statut « ${status} »` });
-  }
 });
 
 /** Fiche de droits d'une source, après validation. */

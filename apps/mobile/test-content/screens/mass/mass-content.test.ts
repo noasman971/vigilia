@@ -9,8 +9,8 @@ import { openContentDatabase } from '@vigilia/content-reader/node';
 import { DEFAULT_ENGINE_SETTINGS } from '@vigilia/liturgy-engine';
 import { afterAll, describe, expect, test } from 'vitest';
 import { createAppEngine } from '../../../src/liturgy/engine.ts';
-import { NO_MASS_WORDS } from '../../../src/companion/mass-words.ts';
-import { DEFAULT_SETTINGS } from '../../../src/preferences/settings.ts';
+import { NO_MASS_WORDS, type MassWords } from '../../../src/companion/mass-words.ts';
+import { DEFAULT_SETTINGS, type AppSettings } from '../../../src/preferences/settings.ts';
 import { findMarkBlocks } from '../../../src/reading/reading-marks.ts';
 import { buildMassBlocks } from '../../../src/screens/mass/mass-blocks.ts';
 import { readMassContent, type ReadyMass } from '../../../src/screens/mass/mass-content.ts';
@@ -34,10 +34,14 @@ function read(date: string, massNumber: number | null = null): ReadyMass {
   return mass;
 }
 
-const buildBlocks = ({ heading, page, companionAnchors: anchors }: ReadyMass) =>
+const buildBlocks = (
+  { heading, page, companionAnchors: anchors }: ReadyMass,
+  words = NO_MASS_WORDS,
+  settings: Partial<AppSettings> = {},
+) =>
   buildMassBlocks({
     ...{ heading, page, keepsPreviousVersion: false },
-    companion: { anchors, words: NO_MASS_WORDS, settings: DEFAULT_SETTINGS },
+    companion: { anchors, words, settings: { ...DEFAULT_SETTINGS, ...settings } },
   });
 
 test('« aujourd’hui » ne se dit que du jour du téléphone', () => {
@@ -99,6 +103,17 @@ describe.each([...DAYS, ...OTHER_DAYS])('blocs du %s', (date) => {
     const places = findMarkBlocks(marks, blocks);
     expect(places).not.toContain(-1);
     expect(places).toEqual([...places].sort((a, b) => a - b));
+  });
+
+  test('avec des notes inventées, aucun bloc latin sans français ne s’en va, rubriques comprises', () => {
+    const mass = read(date);
+    const words: MassWords = { ...NO_MASS_WORDS, notes: [{ kind: 'n', text: 'Note inventée.' }] };
+    const rubrics = mass.page.blocks.filter(({ kind }) => kind === 'rubric');
+    expect(rubrics.length).toBeGreaterThan(0);
+    for (const language of ['both', 'french', 'latin'] as const) {
+      const shown = new Set(buildBlocks(mass, words, { language }).blocks.map(({ id }) => id));
+      expect(mass.page.blocks.filter(({ id }) => !shown.has(id))).toEqual([]);
+    }
   });
 
   test('chaque partie dite a sa source, que son titre ouvre', () => {

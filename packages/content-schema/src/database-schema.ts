@@ -14,7 +14,7 @@
  * Pas d'index FTS5 : Node 22 ne l'embarque pas ; l'app construit sa recherche dans sa propre base.
  * Une base de contenu n'est jamais migrée : elle est reconstruite (section 2.7).
  */
-import { PUBLISHABLE_RIGHTS_STATUSES } from './rights-status.ts';
+import { RIGHTS_STATUSES } from './rights-status.ts';
 
 /** Version du schéma, écrite dans `PRAGMA user_version` et dans `metadata.schema_version`. */
 export const CONTENT_DATABASE_SCHEMA_VERSION = 2;
@@ -71,13 +71,6 @@ function quoteSqlValues(values: readonly string[]): string {
 
 const ISO_DATE_GLOB = "'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'";
 
-/** Statuts connus de la base de contenu. Ceux que Nadleycode a ajoutés ne valent que pour la bibliothèque (ADR 0015). */
-const CONTENT_RIGHTS_STATUSES = [
-  ...PUBLISHABLE_RIGHTS_STATUSES,
-  'a_clarifier',
-  'autorisation_requise',
-] as const;
-
 /** SQL qui crée une base vide au schéma courant (`CONTENT_DATABASE_SCHEMA_VERSION`). */
 export const CONTENT_DATABASE_SCHEMA_SQL = `
 CREATE TABLE metadata (
@@ -93,7 +86,7 @@ CREATE TABLE sources (
   url TEXT NOT NULL,
   license TEXT NOT NULL,
   rights_status TEXT NOT NULL
-    CHECK (rights_status IN (${quoteSqlValues(CONTENT_RIGHTS_STATUSES)})),
+    CHECK (rights_status IN (${quoteSqlValues(RIGHTS_STATUSES)})),
   proof TEXT NOT NULL,
   digital_file TEXT NOT NULL,
   note TEXT NOT NULL,

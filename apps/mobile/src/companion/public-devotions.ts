@@ -49,6 +49,11 @@ const PUBLIC_PRAYERS: readonly PublicPrayer[] = [
   ...BREVIARY_IDS.map((id) => ({ id, title: getPrayer(id).title, from: id })),
 ];
 
+/** Clé au catalogue des prières que l'app a aussi sous une clé de la bibliothèque : `salve`, `salve-regina`. */
+export const CATALOGUE_IDS: ReadonlyMap<string, PrayerId> = new Map(
+  PUBLIC_PRAYERS.flatMap(({ id, from }) => (typeof from === 'string' ? [[id, from] as const] : [])),
+);
+
 const MORNING = [
   ['croix', 'jam-lucis', 'domine-deus', 'dirigere'],
   ['pater', 'ave', 'credo', 'angeli-custodes'],
@@ -121,12 +126,27 @@ export function readPublicDevotions(texts: TextLookup): Devotions {
   };
 }
 
+/**
+ * Prières de la bibliothèque dont le latin n'a aucune source : ni dans la base de contenu, ni dans une fiche. Comparé à
+ * Divinum Officium le 28 décembre 2026 (`docs/devotions.md`, section 1). Une clé s'ôte quand un livre est nommé.
+ */
+const LATIN_WITHOUT_SOURCE: ReadonlySet<string> = new Set([
+  ...['fatima', 'ange', 'memorare', 'suscipe', 'etude', 'adoro'],
+  // Ses versets sont dans la base, mais rien n'y atteste leur ordre (section 3).
+  'angelus',
+]);
+
+/** Un latin que rien ne garantit ne se montre pas : la prière reste, dans son français. */
+const hideDoubtfulLatin = (prayer: CompanionPrayer): CompanionPrayer =>
+  LATIN_WITHOUT_SOURCE.has(prayer.id) ? { ...prayer, latin: '' } : prayer;
+
 /** Textes de la bibliothèque, complétés des prières communes qu'elle n'a pas ; sans elle, les prières publiques. */
 export function completeDevotions(library: Partial<Devotions> | null, common: Devotions): Devotions {
   if (library === null) return common;
   const { saints = [], shelf = [], prayers } = library;
   if (prayers === undefined) return { ...common, saints, shelf };
-  const own = new Set(prayers.map(({ id }) => id));
+  const shown = prayers.map(hideDoubtfulLatin).filter(({ latin, french }) => latin !== '' || french !== '');
+  const own = new Set(shown.map(({ id }) => id));
   const missing = common.prayers.filter(({ id }) => SHARED_IDS.has(id) && !own.has(id));
-  return { ...NO_DEVOTIONS, ...library, prayers: [...prayers, ...missing] };
+  return { ...NO_DEVOTIONS, ...library, prayers: [...shown, ...missing] };
 }

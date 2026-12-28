@@ -5,7 +5,7 @@ import { describeTextVersion, type ContentFacts } from '../../sheets/text-proven
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText, TextSpan } from '../../ui/app-text';
-import { DIVINUM_OFFICIUM_NOTICE, FONT_CREDITS } from './about';
+import { DIVINUM_OFFICIUM_NOTICE, FONT_CREDITS, listFontNames } from './about';
 import { readLibraryCredits } from './library-credits';
 import { FONT_LICENSE_TEXT, FONT_LICENSE_TITLE } from './font-license';
 
@@ -33,7 +33,7 @@ export function Credits({ facts }: { readonly facts: ContentFacts }) {
         </View>
       ))}
       <View style={styles.lines}>
-        <AppText type="ui">{`Polices : ${FONT_CREDITS.map(({ name }) => name).join(' et ')}, licence OFL 1.1.`}</AppText>
+        <AppText type="ui">{`Polices : ${listFontNames()}, licence OFL 1.1.`}</AppText>
         {FONT_CREDITS.map((credit) => (
           <Detail key={credit.name}>{`${credit.copyright} (${credit.url})`}</Detail>
         ))}

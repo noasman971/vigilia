@@ -21,7 +21,11 @@ import {
   CONTENT_DATABASE_SCHEMA_SQL,
   CONTENT_DATABASE_SCHEMA_VERSION,
 } from '@vigilia/content-schema/database-schema';
-import { LIBRARY_DATABASE_SCHEMA, LIBRARY_DATABASE_SCHEMA_VERSION } from '@vigilia/content-schema';
+import {
+  LIBRARY_DATABASE_SCHEMA,
+  LIBRARY_DATABASE_SCHEMA_VERSION,
+  PUBLISHABLE_RIGHTS_STATUSES,
+} from '@vigilia/content-schema';
 import { createOpenLibrary } from '../../src/library/open-library.ts';
 import { createNodeConnection } from '../node-connection.ts';
 
@@ -106,7 +110,12 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
 
   function buildLibrary(
     path: string,
-    { kind = 'public', version = LIBRARY_DATABASE_SCHEMA_VERSION } = {},
+    {
+      kind = 'public',
+      version = LIBRARY_DATABASE_SCHEMA_VERSION,
+      bibleStatus = 'libre',
+      sourceStatus = 'libre',
+    } = {},
   ): void {
     mkdirSync(dirname(at(path)), { recursive: true });
     rmSync(at(path), { force: true });
@@ -114,9 +123,10 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
     const words = kind === 'private' ? PRIVATE_WORDS : 'texte public de fantaisie';
     database.exec(`${LIBRARY_DATABASE_SCHEMA}
       INSERT INTO metadata VALUES ('kind', '${kind}');
-      INSERT INTO bibles VALUES ('b', 1, 'Bible', '', 'fr', 'vulgate', '', 'bible-b', 'libre');
+      INSERT INTO bibles VALUES ('b', 1, 'Bible', '', 'fr', 'vulgate', '', 'bible-b', '${bibleStatus}');
       INSERT INTO books VALUES ('gn', 1, 'Genèse', 'Genesis', 'law', 50);
       INSERT INTO verses VALUES ('b', 'gn', 1, 1, '${words}', 0);
+      INSERT INTO documents VALUES ('sources', '[{ "id": "prieres", "rightsStatus": "${sourceStatus}" }]');
       PRAGMA user_version = ${version};`);
     database.close();
   }
@@ -188,6 +198,26 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
       expect(existsSync(installed())).toBe(false);
     });
 
+    test.each([
+      ['une Bible', { bibleStatus: 'retenu_ailleurs' }, /textes au statut « retenu_ailleurs »/],
+      ['une source', { sourceStatus: 'a_clarifier' }, /textes au statut « a_clarifier »/],
+    ])('refuse %s sans droit de publication, même dans une base « public »', (_label, options, message) => {
+      buildLibrary(PUBLIC, options);
+      const { status, stderr } = run();
+      expect(status).toBe(1);
+      expect(stderr).toMatch(message);
+      expect(existsSync(installed())).toBe(false);
+    });
+
+    test('le script connaît les mêmes statuts publiables que les fiches', () => {
+      const declaration = /^const PUBLISHABLE_RIGHTS_STATUSES = (\[.*\]);$/m.exec(
+        readFileSync(SCRIPT, 'utf8'),
+      );
+      expect(declaration?.[1]?.replaceAll("'", '"')).toBe(
+        JSON.stringify(PUBLISHABLE_RIGHTS_STATUSES).replaceAll(',', ', '),
+      );
+    });
+
     test('jamais par-dessus les textes privés de l’essai : elle refuse, et dit quoi lancer', () => {
       buildLibrary(PRIVATE, { kind: 'private' });
       buildLibrary(PUBLIC);
@@ -209,9 +239,9 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
   });
 
   describe('--prive : l’essai du propriétaire', () => {
-    test('copie la version de content/private, et elle seule', () => {
+    test('copie la version de content/private, et elle seule, quels que soient ses statuts', () => {
       buildLibrary(PUBLIC);
-      buildLibrary(PRIVATE, { kind: 'private' });
+      buildLibrary(PRIVATE, { kind: 'private', bibleStatus: 'a_clarifier', sourceStatus: 'a_clarifier' });
       expect(run('--prive')).toMatchObject({
         status: 0,
         stdout: expect.stringContaining('Bibliothèque privée'),

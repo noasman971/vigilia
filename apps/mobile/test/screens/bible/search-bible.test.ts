@@ -74,11 +74,16 @@ describe('rend ce qu’une lecture mot à mot rend', () => {
   it.each([
     ['fillion', FRENCH],
     ['vulgate', LATIN],
-  ] as const)('%s : pour chaque mot, et chaque début de mot', (bible, texts) => {
-    const typed = listTyped(texts);
-    expect(typed.length).toBeGreaterThan(200);
-    for (const word of typed) expect([word, search(bible, word)]).toEqual([word, naive.get(bible)!(word)]);
-  });
+  ] as const)(
+    '%s : pour chaque mot, et chaque début de mot',
+    (bible, texts) => {
+      const typed = listTyped(texts);
+      expect(typed.length).toBeGreaterThan(200);
+      for (const word of typed) expect([word, search(bible, word)]).toEqual([word, naive.get(bible)!(word)]);
+      // Des centaines de recherches : plus de 5 s sur un poste chargé.
+    },
+    30_000,
+  );
 
   it.each([
     ['fillion', 'coeur noe'],

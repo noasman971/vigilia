@@ -29,3 +29,18 @@ export function describeGospelPlace(latin: string | null): GospelPlace | null {
     ...{ book, chapter: Number(chapter), verse: Number(verse) },
   };
 }
+
+/**
+ * L'évangile que la bibliothèque donne pour un jour, si c'est celui de la messe montrée. À Noël, elle a celui de la troisième
+ * messe, et l'app ouvre d'abord la première.
+ * @param known Passage de la bibliothèque ; `undefined` : elle n'en a pas ce jour-là.
+ * @param latin Référence latine de l'évangile montré ; illisible ou absente, elle ne contredit rien.
+ */
+export function matchGospel<T extends Pick<GospelPlace, 'book' | 'chapter'>>(
+  known: T | undefined,
+  latin: string | null,
+): T | null {
+  if (known === undefined) return null;
+  const shown = describeGospelPlace(latin);
+  return shown === null || (shown.book === known.book && shown.chapter === known.chapter) ? known : null;
+}

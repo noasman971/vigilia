@@ -1,12 +1,20 @@
 // La Bible à l'écran : ouvrir un passage, choisir une version ou deux, marquer, partager, chercher, avec ou sans
 // bibliothèque. Les Bibles sont de fantaisie (« Verset 3 de jn 1, fillion. »), le psautier latin est le vrai.
-import { act, fireEvent, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import type { ReactNode } from 'react';
 import { ScrollView, Share } from 'react-native';
+import { DIARY_KEY, EMPTY_DIARY, type Diary } from '../src/companion/diary';
 import type { Library, LibraryState } from '../src/library/library-types';
-import { BIBLE_NOTES_KEY, type BibleNotes } from '../src/screens/bible/bible-notes';
+import { BIBLE_NOTES_KEY, MAX_MARKS, type BibleNotes } from '../src/screens/bible/bible-notes';
+import { say } from '../src/ui/brief-notice';
+import { ICON_SHAPES } from '../src/ui/icon-shapes';
 import { createFantasyLibrary, describeVerse, writeVerse } from '../test/screens/bible/fantasy-bibles';
+import {
+  FANTASY_COMMENTARIES,
+  LONG_PASSAGE,
+  WITHOUT_FATHERS,
+} from '../test/screens/bible/fantasy-commentaries';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
 /** Bibliothèque du téléphone, que le test fait avancer. Le reste du module est le vrai code. */
@@ -40,6 +48,8 @@ const fantasy = createFantasyLibrary({
   },
 });
 const cramponOnly = createFantasyLibrary({ bibles: ['crampon'] });
+const commented = createFantasyLibrary({ documents: FANTASY_COMMENTARIES });
+const commentedWithoutFathers = createFantasyLibrary({ documents: WITHOUT_FATHERS });
 const deliver = (library: Library): LibraryState => ({ status: 'ready', library });
 const INSTALLING: LibraryState = { status: 'installing', receivedBytes: 0, totalBytes: null };
 /** Ce que dit `device-library.ts` d'une app construite sans elle. */
@@ -76,13 +86,9 @@ async function openBible(url = '/bible', notes: Partial<BibleNotes> = {}) {
     .reloadBibleNotes();
   await openApp(url);
 }
-const SHORT_NAMES = ['Fillion', 'Crampon', 'Tours'];
 const expectChapter = (chapter: string, version: string) => {
   expect(button(`${chapter}, choisir un livre et un chapitre`)).toBeOnTheScreen();
-  // Une seule Bible dit son nom entier ; deux, leurs noms courts.
-  const isAlone = SHORT_NAMES.includes(version);
-  const name = isAlone ? `Bible ${version === 'Tours' ? 'de Tours' : version}` : version;
-  expect(button(`${name}, changer de version`)).toBeOnTheScreen();
+  expect(button(`${version}, changer de version`)).toBeOnTheScreen();
 };
 /** Lit un verset à l'écran, dans un alinéa ou sur sa ligne. */
 const queryVerse = (bible: string, book: string, chapter: number, verse: number) =>
@@ -168,7 +174,7 @@ describe('choisir', () => {
 
   it('une autre version : le même endroit, à son numéro', async () => {
     await openBible('/bible?livre=ps&chapitre=109');
-    await press('Bible Fillion, changer de version');
+    await press('Fillion, changer de version');
     await choose('Bible Crampon. Détail de Bible Crampon.');
     expectChapter('Psaume 110', 'Crampon');
     expectVerses('crampon', 'ps', 110, 7);
@@ -196,7 +202,7 @@ describe('choisir', () => {
 describe('deux versions côte à côte', () => {
   it('la seconde se choisit, se retient, et s’ôte', async () => {
     await openBible('/bible?livre=jn&chapitre=2');
-    await press('Bible Fillion, changer de version');
+    await press('Fillion, changer de version');
     await choose('Seconde version : Vulgate');
     expectChapter('Saint Jean 2', 'Fillion et Vulgate');
     expectVerses('fillion', 'jn', 2, 25);
@@ -294,6 +300,101 @@ describe('marquer des versets', () => {
     expect(screen.getByLabelText('Ma note')).toHaveDisplayValue('ma note');
   });
 
+  describe('quitter la page d’une note', () => {
+    // Les quelques mots d'un test précédent ne doivent pas répondre pour celui-ci.
+    beforeEach(() => say(''));
+    const NOTE = '/bible/note?livre=jn&chapitre=2&version=fillion&versets=5';
+    const type = (text: string) => userEvent.setup().type(screen.getByLabelText('Ma note'), text);
+    const listTexts = () => readNotes()?.marks.map((mark) => mark.kind === 'note' && mark.text) ?? [];
+    const FORMER: BibleNotes['marks'] = [
+      {
+        ...{ bible: 'fillion', book: 'jn', chapter: 2 },
+        ...{ id: 'n-1', kind: 'note', verses: [5], text: 'avant', at: 1 },
+      },
+    ];
+
+    it('« Retour » garde la note commencée, et elle se rouvre', async () => {
+      await openBible('/bible?livre=jn&chapitre=2');
+      await userEvent.setup().press(queryVerse('fillion', 'jn', 2, 5)!);
+      await press('Note');
+      await type('ma note');
+      await press('Retour');
+      expect(listTexts()).toEqual(['ma note']);
+      expect(screen.getByText('Note gardée.')).toBeOnTheScreen();
+      await press('Note');
+      expect(screen.getByLabelText('Ma note')).toHaveDisplayValue('ma note');
+    });
+
+    it('une ancienne note changée se garde aussi ; vidée, ou laissée telle quelle, elle reste', async () => {
+      await openBible(NOTE, { marks: FORMER });
+      await type(' et après');
+      await press('Retour');
+      expect(listTexts()).toEqual(['avant et après']);
+      await openBible(NOTE, { marks: FORMER });
+      await userEvent.setup().clear(screen.getByLabelText('Ma note'));
+      await press('Retour');
+      expect(listTexts()).toEqual(['avant']);
+      await openBible(NOTE, { marks: FORMER });
+      await press('Retour');
+      expect(readNotes()?.marks).toEqual(FORMER);
+    });
+
+    it('supprimer une note qu’on vient de changer la supprime vraiment', async () => {
+      await openBible(NOTE, { marks: FORMER });
+      await type(' et après');
+      await press('Supprimer');
+      expect(listTexts()).toEqual([]);
+    });
+
+    it('supprimée sur un téléphone qui refuse d’écrire, elle ne revient pas en quittant', async () => {
+      await openBible(NOTE, { marks: FORMER });
+      jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+      const set = jest.spyOn(preferences, 'set').mockImplementation(() => {
+        throw new Error('disque plein');
+      });
+      await press('Supprimer');
+      expect(screen.getByText('La note n’a pas pu être gardée.')).toBeOnTheScreen();
+      set.mockRestore();
+      await press('Retour');
+      expect(screen.queryByText('Note gardée.')).toBeNull();
+    });
+  });
+
+  it('une note se voit à une plume, et non à la bulle des commentaires, dans les deux mises en page', async () => {
+    const drawing = (name: 'pen' | 'note') => JSON.stringify(ICON_SHAPES[name][0]);
+    const countIcons = (name: 'pen' | 'note') =>
+      JSON.stringify(screen.toJSON()).split(drawing(name).slice(1, -1)).length - 1;
+    const marks: BibleNotes['marks'] = [
+      {
+        ...{ bible: 'fillion', book: 'jn', chapter: 2 },
+        ...{ id: 'n-1', kind: 'note', verses: [5], text: 'ma note', at: 1 },
+      },
+    ];
+    await openBible('/bible?livre=jn&chapitre=2', { marks, layout: 'lines' });
+    expect([countIcons('pen'), countIcons('note')]).toEqual([1, 0]);
+    await openBible('/bible?livre=jn&chapitre=2', { marks, layout: 'flow' });
+    // Le téléphone de l'essai ne mesure pas les lignes d'un alinéa : on lui donne la hauteur de la première.
+    const [text] = screen.getAllByText(/Verset 5 de jn 2, fillion/);
+    await fireEvent(text!, 'textLayout', { nativeEvent: { lines: [{ text: '', y: 0 }] } });
+    expect([countIcons('pen'), countIcons('note')]).toEqual([1, 0]);
+  });
+
+  it('au-delà de la réserve, une marque de plus est refusée et le dit ; aucune ancienne ne part', async () => {
+    const marks: BibleNotes['marks'] = Array.from({ length: MAX_MARKS }, (_, index) => ({
+      ...{ bible: 'fillion', book: 'ps', chapter: index + 1 },
+      ...{ id: `b-${index}`, kind: 'bookmark', at: 1 },
+    }));
+    await openBible('/bible?livre=jn&chapitre=2', { marks });
+    await press('Signet sur ce chapitre');
+    expect(button('Signet sur ce chapitre')).not.toBeSelected();
+    expect(screen.getByText(/^Vous avez déjà 3\s000 marques\. Ôtez-en une/)).toBeOnTheScreen();
+    expect(readNotes()?.marks).toEqual(marks);
+    // Une note ne se commence pas : elle se perdrait.
+    await userEvent.setup().press(queryVerse('fillion', 'jn', 2, 5)!);
+    await press('Note');
+    expect(screen.queryByLabelText('Ma note')).toBeNull();
+  });
+
   it('un signet se pose et s’ôte d’un appui', async () => {
     await openBible('/bible?livre=jn&chapitre=2');
     await press('Signet sur ce chapitre');
@@ -323,6 +424,209 @@ Mention de fantaisie, CC BY-SA 4.0`,
         },
       ],
     ]);
+  });
+});
+
+describe('commentaires', () => {
+  const ON_FIRST_VERSES = 'Versets 1 à 3 : 2 citations des Pères';
+  const ON_FOURTH_VERSE = 'Verset 4 : une citation des Pères';
+  const header = (name: string) => screen.getByRole('header', named(name));
+  /** Commentateur que le téléphone retient ; sans rien : celui du départ, Fillion. */
+  const readKeptCommentator = () =>
+    (JSON.parse(preferences.get(DIARY_KEY) ?? '{}') as Partial<Diary>).commentator;
+  beforeEach(() => {
+    mockLibrary.state = deliver(commented);
+    jest.spyOn(console, 'error');
+  });
+  // React ne fait que prévenir quand deux blocs de la feuille se confondent ; la personne, elle, en verrait un en double.
+  afterEach(() => {
+    expect(console.error).not.toHaveBeenCalled();
+    jest.mocked(console.error).mockRestore();
+  });
+
+  it('dans un évangile, l’icône ouvre tout de suite les Pères : la référence, les versets, une carte par citation', async () => {
+    await openBible('/bible?livre=jn&chapitre=2');
+    // Le réglage de départ est Fillion : l'évangile montre quand même les Pères.
+    expect(EMPTY_DIARY.commentator).toBe('fillion');
+    await press(ON_FIRST_VERSES);
+    expect(header('Saint Jean 2, 1-3')).toBeOnTheScreen();
+    expect(
+      screen.getByText(named('La Chaîne d’or commente ensemble les versets 1 à 3 : 2 citations.').name),
+    ).toBeOnTheScreen();
+    expect(header('Père Aîné')).toBeOnTheScreen();
+    expect(screen.getByText('Livre inventé')).toBeOnTheScreen();
+    expect(screen.getByText('Première parole inventée.')).toBeOnTheScreen();
+    expect(header('Père Cadet')).toBeOnTheScreen();
+    expect(screen.getByText('Seconde parole inventée.')).toBeOnTheScreen();
+    // Un alinéa que le livre ne signe pas reste, sans nom.
+    expect(screen.getByText(/Mots inventés du verset/)).toBeOnTheScreen();
+    expect(screen.queryByText('Explication inventée, du début.')).toBeNull();
+  });
+
+  it('le passage commenté d’après, puis celui d’avant, sans fermer', async () => {
+    await openBible('/bible?livre=jn&chapitre=2');
+    await press(ON_FIRST_VERSES);
+    expect(queryButton('Commentaire d’avant, verset 1')).toBeNull();
+    await press('Commentaire d’après, verset 4');
+    expect(header('Saint Jean 2, 4')).toBeOnTheScreen();
+    expect(screen.getByText('Parole inventée, seule.')).toBeOnTheScreen();
+    expect(screen.queryByText('Première parole inventée.')).toBeNull();
+    // À la fin de la lecture, les mêmes voisins.
+    await press('Verset 1');
+    expect(header('Saint Jean 2, 1-3')).toBeOnTheScreen();
+  });
+
+  it('un autre commentateur se choisit dans la feuille, pour cette fois', async () => {
+    await openBible('/bible?livre=jn&chapitre=2');
+    await press(ON_FIRST_VERSES);
+    await choose('Commentaire : Fillion');
+    expect(readKeptCommentator()).toBeUndefined();
+    expect(header('Saint Jean 2, 1-9')).toBeOnTheScreen();
+    expect(screen.getByText('Explication inventée, du début.')).toBeOnTheScreen();
+    await press('Commentaire d’après, verset 10');
+    expect(screen.getByText('Explication inventée, de la fin.')).toBeOnTheScreen();
+    await press('Fermer');
+    await wait(1000);
+    await press(ON_FOURTH_VERSE);
+    expect(screen.getByText('Parole inventée, seule.')).toBeOnTheScreen();
+    expect(screen.getByRole('radio', named('Commentaire : Les Pères'))).toBeChecked();
+  });
+
+  it('un verset au milieu d’un passage mène au passage entier', async () => {
+    await openBible('/bible?livre=jn&chapitre=2');
+    await userEvent.setup().press(queryVerse('fillion', 'jn', 2, 2)!);
+    await press('Commentaire');
+    expect(header('Saint Jean 2, 1-3')).toBeOnTheScreen();
+    expect(header('Père Aîné')).toBeOnTheScreen();
+  });
+
+  it('un long passage : les premières cartes d’abord, puis toutes ; les versets, à la demande', async () => {
+    await openBible('/bible?livre=jn&chapitre=2');
+    await press('Versets 5 à 25 : 20 citations des Pères');
+    const countCards = () => screen.getAllByText(/^Citation inventée \d+\.$/).length;
+    expect(countCards()).toBeLessThan(LONG_PASSAGE.length);
+    // Un paquet par rendu : chacun attend que le précédent soit dessiné.
+    for (let stage = 0; stage < LONG_PASSAGE.length; stage += 1) await wait(100);
+    expect(countCards()).toBe(LONG_PASSAGE.length);
+    await press('Lire les 21 versets');
+    expect(queryButton('Lire les 21 versets')).toBeNull();
+  });
+
+  it('un verset par ligne : l’icône est à côté du verset, pas dans sa touche', async () => {
+    await openBible('/bible?livre=jn&chapitre=2', { layout: 'lines' });
+    const line = button(`Verset 3 : ${writeVerse('fillion', 'jn', 2, 3)}`);
+    expect(within(line).queryByRole('button', named(ON_FIRST_VERSES))).toBeNull();
+    await press(ON_FIRST_VERSES);
+    expect(header('Saint Jean 2, 1-3')).toBeOnTheScreen();
+    expect(queryButton('Surligner en or')).toBeNull();
+  });
+
+  it('hors des évangiles, l’icône ouvre le commentateur choisi, et la feuille retient un autre choix', async () => {
+    await openBible('/bible?psaume=109');
+    await press('Commentaire des versets 1 à 4');
+    expect(header('Psaume 109, 1-4')).toBeOnTheScreen();
+    expect(screen.getByText('Explication inventée du psaume.')).toBeOnTheScreen();
+    expect(screen.queryByRole('radio', named('Commentaire : Les Pères'))).toBeNull();
+    await choose('Commentaire : Crampon');
+    expect(readKeptCommentator()).toBe('crampon');
+    await press('Fermer');
+    await wait(1000);
+    expect(button('Commentaire du verset 2')).toBeOnTheScreen();
+    expect(screen.getByText('Sommaire inventé du psaume.')).toBeOnTheScreen();
+  });
+
+  it('sans les Pères, un évangile montre le commentateur choisi', async () => {
+    mockLibrary.state = deliver(commentedWithoutFathers);
+    await openBible('/bible?livre=jn&chapitre=2');
+    await press('Commentaire des versets 1 à 9');
+    expect(screen.getByText('Explication inventée, du début.')).toBeOnTheScreen();
+  });
+
+  it('le lien sous le titre ouvre l’introduction du réglage ; la feuille, celle du commentateur montré', async () => {
+    await openBible('/bible?livre=jn&chapitre=2');
+    await press('Introduction');
+    expect(screen.getByText('Introduction inventée de Fillion.')).toBeOnTheScreen();
+    await press('Retour');
+    await press(ON_FIRST_VERSES);
+    await userEvent.setup().press(screen.getByText('Introduction du livre'));
+    expect(screen.getByText('Introduction inventée des Pères.')).toBeOnTheScreen();
+  });
+
+  it('la feuille de lecture ôte et remet les icônes', async () => {
+    await openBible('/bible?livre=jn&chapitre=2');
+    await press('Options de lecture');
+    await choose('Les Pères. Sur les quatre Évangiles : la Chaîne d’or, réunie par saint Thomas');
+    expect(queryButton(ON_FIRST_VERSES)).toBeNull();
+    // Le lien vers l'introduction ne dépend pas des icônes.
+    expect(screen.getByText('Introduction', { includeHiddenElements: true })).toBeOnTheScreen();
+    await choose('Les Pères. Sur les quatre Évangiles : la Chaîne d’or, réunie par saint Thomas');
+    await press('Fermer');
+    await wait(1000);
+    expect(button(ON_FIRST_VERSES)).toBeOnTheScreen();
+  });
+
+  it('ôter puis remettre les icônes dans un évangile garde le commentateur choisi ailleurs', async () => {
+    const FATHERS = 'Les Pères. Sur les quatre Évangiles : la Chaîne d’or, réunie par saint Thomas';
+    const CRAMPON = 'Crampon. Verset par verset, d’après l’hébreu et le grec, 1894';
+    await openBible('/bible?psaume=109');
+    await press('Options de lecture');
+    await choose(CRAMPON);
+    await openApp('/bible?livre=jn&chapitre=2');
+    await press('Options de lecture');
+    await choose(FATHERS);
+    expect(screen.getByRole('radio', named(FATHERS))).not.toBeChecked();
+    await choose(FATHERS);
+    expect(readKeptCommentator()).toBe('crampon');
+    await openApp('/bible?psaume=109');
+    expect(button('Commentaire du verset 2')).toBeOnTheScreen();
+    // Hors des évangiles, retoucher le commentateur choisi cache aussi les icônes, sans l'oublier.
+    await press('Options de lecture');
+    await choose(CRAMPON);
+    expect(readKeptCommentator()).toBe('crampon');
+    await press('Fermer');
+    await wait(1000);
+    expect(queryButton('Commentaire du verset 2')).toBeNull();
+  });
+
+  it('un psaume aux numéros de l’hébreu montre le commentaire du même psaume, et son sommaire', async () => {
+    await openBible('/bible?livre=ps&chapitre=110&version=crampon');
+    await press('Commentaire des versets 1 à 4');
+    expect(header('Psaume 110, 1-4')).toBeOnTheScreen();
+    expect(screen.getByText('Explication inventée du psaume.')).toBeOnTheScreen();
+    await choose('Commentaire : Crampon');
+    await press('Fermer');
+    await wait(1000);
+    expect(button('Commentaire du verset 2')).toBeOnTheScreen();
+    expect(screen.getByText('Sommaire inventé du psaume.')).toBeOnTheScreen();
+  });
+
+  it('le psaume 109 de l’hébreu n’a rien du psaume 109 de la Vulgate', async () => {
+    await openBible('/bible?livre=ps&chapitre=109&version=crampon');
+    expect(queryButton('Commentaire des versets 1 à 4')).toBeNull();
+    expect(button('Commentaire des versets 1 à 5')).toBeOnTheScreen();
+    await press('Commentaire des versets 1 à 5');
+    expect(screen.getByText('Explication inventée du psaume d’avant.')).toBeOnTheScreen();
+  });
+
+  it('un psaume que l’hébreu coupe autrement : ni icône, ni « Commentaire », mais l’introduction', async () => {
+    await openBible('/bible?livre=ps&chapitre=147&version=crampon');
+    expect(screen.queryByRole('button', { name: /^Commentaire/ })).toBeNull();
+    expect(screen.getByText('Introduction')).toBeOnTheScreen();
+    await userEvent
+      .setup()
+      .press(screen.getByRole('button', named(`Verset 2 : ${writeVerse('crampon', 'ps', 147, 2)}`)));
+    expect(button('Copier')).toBeOnTheScreen();
+    expect(queryButton('Commentaire')).toBeNull();
+  });
+
+  it('avec des commentaires aussi, la seconde version s’ôte et « Mes versets » s’ouvre', async () => {
+    await openBible('/bible?livre=jn&chapitre=2', { second: 'vulgate' });
+    await press('Fillion et Vulgate, changer de version');
+    await choose('Seconde version : Aucune');
+    expectChapter('Saint Jean 2', 'Fillion');
+    await press('Options de lecture');
+    await press('Mes versets');
+    expect(screen).toHavePathname('/bible/versets');
   });
 });
 

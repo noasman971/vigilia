@@ -1,5 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { findGreatFeast, listDaysAhead } from '../../../src/screens/discover/coming-feasts.ts';
+import { GRAVURE_RATIOS } from '../../../src/gravures/gravure-names.ts';
+import { placeInFrame } from '../../../src/gravures/place-in-frame.ts';
 import { describeSeason } from '../../../src/screens/discover/season-page.ts';
 
 test('commence demain', () => {
@@ -27,4 +29,19 @@ test('nomme le temps liturgique', () => {
   expect(dates.map((date) => describeSeason(date).title)).toEqual([
     ...['L’Avent', 'Le temps de Noël', 'Le Carême', 'Le temps pascal', 'Le temps après la Pentecôte'],
   ]);
+});
+
+test('à Noël, le cadre garde la crèche entière et les deux visages', () => {
+  const { gravure, focus } = describeSeason('2026-12-28');
+  expect(gravure).toBe('f-noel');
+  // Hauteurs relevées sur la gravure, en part de l'image : haut des auréoles, bas de la mangeoire.
+  const crib = { top: 98 / 536, bottom: 450 / 536 };
+  // Tuile de Découvrir, puis page du temps liturgique.
+  for (const frameRatio of [358 / 186, 390 / 236]) {
+    const { top, height } = placeInFrame(GRAVURE_RATIOS[gravure], frameRatio, focus);
+    const shown = 100 / parseFloat(height);
+    const from = -parseFloat(top) / parseFloat(height);
+    expect(from).toBeLessThanOrEqual(crib.top);
+    expect(from + shown).toBeGreaterThanOrEqual(crib.bottom);
+  }
 });

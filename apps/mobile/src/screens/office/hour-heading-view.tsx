@@ -88,8 +88,7 @@ function HourTitle({ shown }: { readonly shown: HourAddress }) {
   const { shape } = useAppTheme();
   const titleRef = useFocusIfChosen(formatHourKey(shown));
   const title = nameHourInLatin(shown.hour);
-  const fit = useTitleFit(title);
-  const titleSize = resolvePageTitle(shape, { ...fit, columnWidth: fit.columnWidth - TARGET.normal });
+  const titleSize = resolvePageTitle(shape, useTitleFit(title));
   return (
     <View style={styles.titleRow}>
       <TitleDot lineHeight={TARGET.normal} />

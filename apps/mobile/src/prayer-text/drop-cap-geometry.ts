@@ -3,7 +3,6 @@
  * pixels entiers, comme le fait Android, puis revient en dp.
  */
 import { CAPITAL_BOXES, FONT_HEIGHTS, type FontHeights } from './font-metrics.generated.ts';
-import { LETTER_HEIGHTS } from './letter-faces.ts';
 import type { PrayerMetrics } from './prayer-size.ts';
 
 /** Blanc à droite de la lettrine, en corps du texte. */
@@ -24,8 +23,7 @@ const FIRST_LINE_SHIFTS: Readonly<Record<string, { tall: number; low: number }>>
 const LARGE_SCALE_SHIFT = 0.3;
 
 /** Mesures dont dépend une lettrine. */
-export type DropCapMetrics = Pick<PrayerMetrics, 'size' | 'lineHeight' | 'width' | 'density' | 'scale'> &
-  Partial<Pick<PrayerMetrics, 'letter'>>;
+export type DropCapMetrics = Pick<PrayerMetrics, 'size' | 'lineHeight' | 'width' | 'density' | 'scale'>;
 
 /** Place d'une lettrine dans son paragraphe, en dp. */
 export type DropCapGeometry = {
@@ -49,11 +47,11 @@ export function computeBaseline(size: number, lineHeight: number, heights: FontH
  */
 export function measureHangingSignTop(
   sizeRatio: number,
-  { size, lineHeight, density, letter = 'garamond' }: Omit<DropCapMetrics, 'width' | 'scale'>,
+  { size, lineHeight, density }: Omit<DropCapMetrics, 'width' | 'scale'>,
 ): number {
   const linePixels = Math.round(lineHeight * density);
   const measure = (ratio: number) =>
-    computeBaseline(Math.round(size * ratio * density), linePixels, LETTER_HEIGHTS[letter]);
+    computeBaseline(Math.round(size * ratio * density), linePixels, FONT_HEIGHTS.text);
   return (measure(1) - measure(sizeRatio)) / density;
 }
 
@@ -78,8 +76,8 @@ export function computeDropCapGeometry(
 ): DropCapGeometry | null {
   const box = CAPITAL_BOXES[capital];
   if (box === undefined) return null;
-  const { density, letter = 'garamond' } = metrics;
-  const heights = LETTER_HEIGHTS[letter];
+  const { density } = metrics;
+  const heights = FONT_HEIGHTS.text;
   const size = Math.round(metrics.size * density);
   const lineHeight = Math.round(metrics.lineHeight * density);
   const height = (lines - 1) * lineHeight + heights.capHeight * size;

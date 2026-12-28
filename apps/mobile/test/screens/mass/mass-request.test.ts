@@ -1,6 +1,8 @@
 // L'adresse de l'écran de la messe, et ce qu'il suit d'un jour et d'un onglet à l'autre.
 import { describe, expect, test } from 'vitest';
 import {
+  askForDay,
+  followDays,
   followMass,
   readMassRequest,
   selectMass,
@@ -64,6 +66,33 @@ describe('followMass', () => {
     const first = follow(null, '2026-12-25', 2);
     expect(follow(first, '2026-12-25', 2)).toBe(first);
     expect(follow(first, '2026-12-25', null)).toBe(first);
+  });
+});
+
+describe('le jour choisi à l’accueil', () => {
+  const CHRISTMAS = '2026-12-25';
+  const TOMORROW = '2026-12-24';
+  const chosen = { today: TODAY, chosen: CHRISTMAS };
+  /** Minuit passe : le choix de l'accueil ne vaut plus. */
+  const after = { today: TOMORROW, chosen: TOMORROW };
+
+  test('est celui de la messe ; l’adresse passe avant lui', () => {
+    expect(askForDay(NOTHING, chosen).date).toBe(CHRISTMAS);
+    expect(askForDay({ date: '2026-11-02', massNumber: null }, chosen).date).toBe('2026-11-02');
+    expect(askForDay({ date: null, massNumber: 2 }, chosen)).toEqual({ date: CHRISTMAS, massNumber: 2 });
+    expect(askForDay(NOTHING, { today: TODAY, chosen: TODAY })).toBe(NOTHING);
+  });
+
+  test('à minuit, la messe sous les yeux garde son jour ; quittée, elle prend le jour nouveau', () => {
+    const read = (days: typeof chosen) => followMass(null, askForDay(NOTHING, days), days.today).date;
+    expect(read(followDays(chosen, after, true))).toBe(CHRISTMAS);
+    expect(read(followDays(chosen, after, false))).toBe(TOMORROW);
+  });
+
+  test('un autre choix, le même jour, se suit aussitôt ; sans changement, le même objet revient', () => {
+    const other = { today: TODAY, chosen: '2026-12-27' };
+    expect(followDays(chosen, other, true)).toBe(other);
+    expect(followDays(chosen, { ...chosen }, true)).toBe(chosen);
   });
 });
 

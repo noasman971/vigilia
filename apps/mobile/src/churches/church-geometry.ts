@@ -35,6 +35,16 @@ export const foldWords = (name: string): string =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
+/** `foldWords` de chaque nom, d'un seul coup : mille fois moins d'appels, pour des dizaines de milliers de villes. */
+export function foldEach(names: readonly string[]): string[] {
+  if (names.length === 0) return [];
+  const folded = foldName(names.map((name) => name.replaceAll('\n', ' ')).join('\n'));
+  return folded
+    .replace(/[^\p{L}\p{N}\n]+/gu, ' ')
+    .split('\n')
+    .map((name) => name.trim());
+}
+
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const DIGITS = new Map([...ALPHABET].map((letter, value) => [letter.charCodeAt(0), value]));
 

@@ -30,7 +30,7 @@ const FEAST_COUNT = 3;
 export function SeasonScreen() {
   const router = useRouter();
   const { date, day } = useTodayView();
-  const { title, gravure } = describeSeason(date);
+  const { title, gravure, focus } = describeSeason(date);
   const ground = useDayGround(day?.color?.color ?? null);
   const celebration = nameCelebrationOf(day);
   const frenchTitle = nameDay(useDayWords(), date);
@@ -43,7 +43,7 @@ export function SeasonScreen() {
         title={title}
         text={frenchTitle ?? undefined}
         gravure={gravure}
-        focus={[50, 30]}
+        focus={focus}
         ground={ground}
       />
       <SectionTitle>Aujourd’hui</SectionTitle>

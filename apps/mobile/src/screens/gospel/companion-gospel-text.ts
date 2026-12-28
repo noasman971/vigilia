@@ -1,35 +1,34 @@
-/** Texte suivi d'un évangile, sans ce qui l'annonce, et son français. Pur. */
+/** Français d'un évangile dans le missel de la bibliothèque. Pur. */
 import type { MassWords } from '../../companion/mass-words.ts';
 import type { DisplayBlock } from '../../prayer-text/display-blocks.ts';
 import { keyOf } from '../mass/companion-keys.ts';
 
-const readRuns = (block: Extract<DisplayBlock, { runs: unknown }>): string =>
-  block.runs
+type SaidBlock = Extract<DisplayBlock, { kind: 'text' | 'dropCap' }>;
+
+const readRuns = ({ runs }: SaidBlock): string =>
+  runs
     .filter(({ tone }) => tone !== 'rubric')
     .map(({ text }) => text)
     .join('');
 
-/** « Sequéntia sancti Evangélii secúndum Lucam » : dit à la messe, pas ici. */
-const isAnnouncement = (text: string): boolean => /^(?:Sequ[eé]ntia|In[ií]tium)\b/iu.test(text.trim());
+/** « Sequéntia sancti Evangélii secúndum Lucam » : ce que le prêtre dit avant l'évangile. */
+const isAnnouncement = (block: SaidBlock): boolean =>
+  /^(?:Sequ[eé]ntia|In[ií]tium)\b/iu.test(readRuns(block).trim());
 
-export type CompanionGospelText = {
-  readonly latin: string;
-  readonly french: string;
-  readonly latinReference: string | null;
+export type MissalGospel = {
+  /** Vide si le missel ne la traduit pas. */
+  readonly announcement: readonly string[];
+  readonly paragraphs: readonly string[];
 };
 
-export function readCompanionGospel(blocks: readonly DisplayBlock[], words: MassWords): CompanionGospelText {
-  const reference = blocks.find(({ kind }) => kind === 'reference');
-  const body = blocks.filter(
-    (block): block is Extract<DisplayBlock, { kind: 'text' | 'dropCap' }> =>
-      (block.kind === 'text' || block.kind === 'dropCap') && !isAnnouncement(readRuns(block)),
+/** L'évangile du missel, en français ; `null` s'il en manque un morceau : le reste ne ferait pas un évangile. */
+export function readMissalGospel(blocks: readonly DisplayBlock[], words: MassWords): MissalGospel | null {
+  const translate = (block: SaidBlock) =>
+    (words.french[`gospel|${keyOf(block)}`] ?? []).flatMap(([, paragraphs]) => paragraphs ?? []);
+  const said = blocks.filter(
+    (block): block is SaidBlock => block.kind === 'text' || block.kind === 'dropCap',
   );
-  const french = body.flatMap((block) =>
-    (words.french[`gospel|${keyOf(block)}`] ?? []).flatMap(([, paragraphs]) => paragraphs ?? []),
-  );
-  return {
-    latin: body.map((block) => readRuns(block).trim()).join('\n'),
-    french: french.join('\n').replace(/<[^>]+>|[{}]/gu, ''),
-    latinReference: reference !== undefined && 'text' in reference ? reference.text : null,
-  };
+  const body = said.filter((block) => !isAnnouncement(block)).map(translate);
+  if (body.length === 0 || body.some((paragraphs) => paragraphs.length === 0)) return null;
+  return { announcement: said.filter(isAnnouncement).flatMap(translate), paragraphs: body.flat() };
 }

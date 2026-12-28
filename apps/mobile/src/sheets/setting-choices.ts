@@ -2,7 +2,6 @@
  * Choix des réglages, avec les mots que l'app affiche : écran Réglages et panneau « Aa ». Une seule liste
  * pour les deux, donc les mêmes mots partout. Pur : ni React, ni appareil.
  */
-import { FONT } from '../theme/typography.ts';
 import type { Choice } from '../ui/segments';
 import type { AppSettings } from '../preferences/settings.ts';
 
@@ -10,8 +9,7 @@ import type { AppSettings } from '../preferences/settings.ts';
 export type SettingChoice<Value> = Choice<Value>;
 
 /** Réglages à choix nommés. */
-export type ChoiceKey =
-  'theme' | 'letter' | 'leading' | 'language' | 'massForm' | 'rosaryForm' | 'hand' | 'bars';
+export type ChoiceKey = 'theme' | 'leading' | 'language' | 'massForm' | 'rosaryForm' | 'hand' | 'bars';
 
 type ChoiceTable = { readonly [Key in ChoiceKey]: readonly SettingChoice<AppSettings[Key]>[] };
 
@@ -22,11 +20,6 @@ export const CHOICES: ChoiceTable = {
     { value: 'dark', label: 'Sombre' },
     { value: 'church', label: 'Église' },
     { value: 'system', label: 'Système' },
-  ],
-  letter: [
-    { value: 'garamond', label: 'Garamond', look: { family: FONT.textSemiBold, size: 16 } },
-    { value: 'cormorant', label: 'Cormorant', look: { family: FONT.display, size: 16 } },
-    { value: 'simple', label: 'Simple', look: { family: FONT.simple, size: 13.5 } },
   ],
   leading: [
     { value: 'tight', label: 'Serré' },

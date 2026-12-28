@@ -32,13 +32,28 @@ describe('réglages de l’écran', () => {
     expect(listHidden(false, false, false)).toEqual(['language', ...notes, 'rosaryForm']);
   });
 
+  it('la lumière d’abord, puis la taille et l’interligne ; aucune police à choisir', () => {
+    expect(FIRST_GROUPS[0]?.fields.map(({ key }) => key)).toEqual(['theme', 'prayerSize', 'leading']);
+    expect(fields.map(({ label }) => label)).not.toContain('Lettre');
+    expect(DEFAULT_SETTINGS).not.toHaveProperty('letter');
+  });
+
+  it('les mystères lumineux sont au chapelet, éteints au départ', () => {
+    const rosary = OTHER_GROUPS.find(({ id }) => id === 'rosary');
+    expect(rosary?.fields).toContainEqual({
+      ...{ kind: 'switch', key: 'showLuminousMysteries', label: 'Mystères lumineux' },
+      ...{ onText: 'Oui', offText: 'Non' },
+    });
+    expect(DEFAULT_SETTINGS.showLuminousMysteries).toBe(false);
+  });
+
   it('donnent une raison à chaque réglage caché', () => {
     for (const reason of Object.values(HIDDEN_SETTINGS)) expect(reason.length).toBeGreaterThan(20);
   });
 
   it('écrivent les deux états de chaque interrupteur, par deux mots différents', () => {
     const switches = fields.filter((field) => field.kind === 'switch');
-    expect(switches).toHaveLength(13);
+    expect(switches).toHaveLength(14);
     for (const { key, onText, offText } of switches) {
       expect(typeof DEFAULT_SETTINGS[key], key).toBe('boolean');
       expect(onText, key).not.toBe('');

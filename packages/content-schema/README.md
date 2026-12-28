@@ -6,19 +6,19 @@ dans Node, l'app et le site.
 
 ## Statuts de droits
 
-| Statut | Base publique ? | Sens |
+| Statut | Publiable ? | Sens |
 |---|---|---|
 | `libre` | oui | Domaine public, preuve à l'appui |
 | `licence_ouverte` | oui | Licence ouverte (MIT, CC0, CC BY…), preuve à l'appui |
 | `a_clarifier` | non | Droits incertains |
 | `autorisation_requise` | non | Accord écrit nécessaire |
 
-La base publique fonctionne par **liste blanche** (`PUBLISHABLE_RIGHTS_STATUSES`) : un statut
-ajouté plus tard reste dehors tant qu'on ne l'ajoute pas à cette liste.
+La base publique et la bibliothèque publique fonctionnent par **liste blanche** (`PUBLISHABLE_RIGHTS_STATUSES`) :
+un statut ajouté plus tard reste dehors tant qu'on ne l'ajoute pas à cette liste.
 
 ## Fiche de source : `content/sources/<id>.json`
 
-Tous les champs sont obligatoires et non vides, sauf `repositoryRightsStatus` et `review`. Un champ
+Tous les champs sont obligatoires et non vides, sauf `toProve` et `review`. Un champ
 inconnu est refusé (les anciens noms français aussi). Schéma : ADR 0007, section 3.
 
 | Champ | Contenu |
@@ -29,11 +29,11 @@ inconnu est refusé (les anciens noms français aussi). Schéma : ADR 0007, sect
 | `edition` | Édition ou version précise (date, commit, volume) |
 | `url` | Lien http ou https vers la source |
 | `license` | Licence ou situation juridique |
-| `rightsStatus` | Statut pour l'application : la base publique n'admet que `libre` et `licence_ouverte` |
-| `repositoryRightsStatus` | Facultatif : statut pour le dépôt public. Absent : rien de cette source n'est versionné. Pas encore contrôlé (phase 7) |
+| `rightsStatus` | Statut pour l'application : la base et la bibliothèque publiques n'admettent que `libre` et `licence_ouverte` |
 | `proof` | Où le statut a été établi |
 | `digitalFile` | Fichier numérique utilisé (numérisation, OCR, saisie) : origine, conditions, preuve |
 | `note` | Réserves, contrôles restants |
+| `toProve` | Facultatif : ce qui reste à prouver, à demander ou à faire relire. L'app le montre dans « Sources et licences », sous « Reste à faire » |
 | `review` | Facultatif : relecture de la **fiche**, `{ "reviewer": "…", "reviewedOn": "AAAA-MM-JJ" }`. Ce n'est pas la relecture des textes |
 
 ## Manifeste des actifs : `content/sources/assets.json`
@@ -84,7 +84,7 @@ latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 | `bibles` | Une ligne par Bible : nom, langue, numéros des psaumes, mention de la licence, fiche, statut |
 | `books` | Les livres, dans l'ordre de la Vulgate, avec leur nombre de chapitres |
 | `verses` | Les versets, avec les numéros de leur source ; `ends_paragraph` pour un alinéa |
-| `documents` | Textes de dévotion en JSON : `rosary` |
+| `documents` | Textes en JSON : prières, chapelets, commentaires, églises, et `sources`, la liste des sources |
 
 Trois lecteurs : le constructeur (`@vigilia/content-builder`, `src/library/`) importe le schéma ; l'app
 (`apps/mobile/src/library/open-library.ts`) recopie la version, avec un type qui refuse la compilation si elle diffère ;

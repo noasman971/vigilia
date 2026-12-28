@@ -9,6 +9,7 @@ import { CoverHeader, ScrollPage } from '../../ui/page';
 import { PictureBand } from '../../ui/picture-cards';
 import { Row, RowGroup } from '../../ui/rows';
 import { NextConfessionCard } from '../churches/next-confession-card';
+import { DiaryNotice } from './diary-notice';
 import { countWords } from './fault-words';
 import { LastConfession } from './last-confession';
 import { useReminderWords } from './use-reminder-words';
@@ -25,6 +26,7 @@ export function ConfessionScreen() {
   return (
     <ScrollPage bottom="alone" isFullBleed>
       <CoverHeader title="Confession" gravure="confession" focus={[50, 42]} ground={ground} />
+      <DiaryNotice />
       <NextConfessionCard />
       <View style={styles.band}>
         {hasExamination && (

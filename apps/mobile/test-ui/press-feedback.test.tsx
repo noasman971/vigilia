@@ -144,10 +144,17 @@ describe('un texte qui se touche', () => {
     expect(onToggle).toHaveBeenCalledWith(3);
   });
 
-  it('la bulle d’un commentaire ne devient pas grise, et l’ouvre toujours', async () => {
+  it('la bulle d’un commentaire garde ses couleurs sous le doigt, et l’ouvre toujours', async () => {
     const { onComment } = await openFlow();
     const bubble = screen.getByRole('button', { name: 'Commentaire du verset 3' });
-    expectNoGrey(bubble);
+    // Une vraie touche, posée dans le texte : iOS ne grise que les textes.
+    expect(bubble.type).toBe('View');
+    const rest = readStyle(bubble);
+    await touch(bubble);
+    await wait(HELD);
+    expect(readStyle(bubble)).toEqual({ ...rest, opacity: 0.75 });
+    await scroll(bubble);
+    expect(onComment).not.toHaveBeenCalled();
     await userEvent.setup().press(bubble);
     expect(onComment).toHaveBeenCalledWith(3);
   });

@@ -40,7 +40,7 @@ const NEXT_RATIO = 0.9;
 
 const MAX_WIDTH = 600;
 const LEAST_HEIGHT = 50;
-/** Largeur de « Aa » (`ui/aa-mark.tsx`), en dp à 100 %. */
+/** Largeur du bouton des réglages de lecture, en dp à 100 %. */
 const AA_WIDTH = 25.6;
 
 /**
@@ -102,8 +102,16 @@ function estimateLetter(letter: string): number {
   return 0.6;
 }
 
-/** Vrai si un nom tient d'un trait dans la barre ; sinon il prend les deux lignes. */
-export function fitsOneLine(name: string, { nameRoom, nameSize }: ReadingRowLayout): boolean {
-  const widthEm = [...name].reduce((total, letter) => total + estimateLetter(letter), SLACK_EM);
-  return widthEm * nameSize <= nameRoom;
+const measureWords = (words: string): number =>
+  [...words].reduce((total, letter) => total + estimateLetter(letter), 0);
+
+/** Vrai si le nom et ce qui le suit (« puis Kyrie ») tiennent d'un trait dans la barre : rien ne s'y coupe au milieu d'un mot. */
+export function fitsBeside(
+  name: string,
+  rest: string,
+  { nameRoom, nameSize, nextSize }: Pick<ReadingRowLayout, 'nameRoom' | 'nameSize' | 'nextSize'>,
+): boolean {
+  return (
+    (measureWords(name) + SLACK_EM) * nameSize + (measureWords(rest) + 2 * SLACK_EM) * nextSize <= nameRoom
+  );
 }

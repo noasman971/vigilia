@@ -9,9 +9,5 @@ export const FONT_FILES: Readonly<Record<FontFamily, number>> = {
   EBGaramond_400Regular_Italic: require('../../assets/fonts/EBGaramond_400Regular_Italic.ttf'),
   EBGaramond_500Medium: require('../../assets/fonts/EBGaramond_500Medium.ttf'),
   EBGaramond_600SemiBold: require('../../assets/fonts/EBGaramond_600SemiBold.ttf'),
-  Cormorant_500Medium: require('../../assets/fonts/Cormorant_500Medium.ttf'),
-  Cormorant_500Medium_Italic: require('../../assets/fonts/Cormorant_500Medium_Italic.ttf'),
-  NotoSans_400Regular: require('../../assets/fonts/NotoSans_400Regular.ttf'),
-  NotoSans_400Regular_Italic: require('../../assets/fonts/NotoSans_400Regular_Italic.ttf'),
   'VigiliaSignes-Regular': require('../../assets/fonts/VigiliaSignes-Regular.ttf'),
 };

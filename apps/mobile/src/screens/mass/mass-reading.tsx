@@ -14,7 +14,7 @@ import { useAppTheme } from '../../theme/app-theme';
 import { MassActionsProvider, type MassActions } from './mass-actions';
 import { noteFollowedMass } from './followed-mass';
 import { renderMassBlock } from './mass-block-view';
-import { buildMassBlocks, type MassBlocks } from './mass-blocks';
+import { buildMassBlocks, listShownParts, type MassBlocks } from './mass-blocks';
 import type { ReadyMass } from './mass-content';
 import { findRequestedBlock, type PlaceRequest } from './requested-place';
 import { useMassPlace } from './use-mass-place';
@@ -62,6 +62,7 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
     () => buildMassBlocks({ heading, page, keepsPreviousVersion, showEngravings, companion }),
     [heading, page, keepsPreviousVersion, showEngravings, companion],
   );
+  const parts = useMemo(() => listShownParts(page, whole), [page, whole]);
   const postures = useMemo(() => findPostures(whole), [whole]);
   const findShown = (id: string) => whole.standIns.get(id) ?? id;
   const shownOpeningId = openingBlockId == null ? undefined : findShown(openingBlockId);
@@ -98,7 +99,7 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
       <ReadingControls
         tab="mass"
         title="Parties de la messe"
-        parts={page.parts}
+        parts={parts}
         marks={whole.marks}
         markId={markId}
         postures={postures}

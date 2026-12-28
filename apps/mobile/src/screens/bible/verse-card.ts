@@ -21,8 +21,8 @@ export const CARD_BIBLE_SIZE = 34;
 export const CARD_CREDIT_SIZE = 26;
 const CREDIT_LINE = 34;
 const LEADING = 1.14;
-/** Hauteur d'une capitale, en part du corps. */
-const CAPITAL = 0.66;
+/** Hauteur d'une capitale d'EB Garamond, en part du corps. */
+const CAPITAL = 0.65;
 /** De haut en bas : la croix, un blanc, le texte, puis la référence et le nom de la Bible. */
 const GAPS = { cross: 48, underCross: 36, reference: 88, bible: 50 } as const;
 const ROOM_AROUND_TEXT = 250;
@@ -45,7 +45,8 @@ const measure = (text: string, size: number): number =>
 
 function breakLines(text: string, size: number, width: number): readonly string[] {
   const lines = [''];
-  for (const word of text.split(' ')) {
+  // La Vulgate garde les sauts de ligne de son édition ; l'espace insécable, elle, ne coupe pas.
+  for (const word of text.split(/[ \n]+/)) {
     const line = lines.at(-1) ?? '';
     const longer = line === '' ? word : `${line} ${word}`;
     if (line !== '' && measure(longer, size) > width) lines.push(word);

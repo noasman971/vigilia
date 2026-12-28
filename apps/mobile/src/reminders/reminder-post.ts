@@ -51,7 +51,10 @@ export async function postReminders(
   }
 }
 
-/** Un travail à la fois ; de plusieurs demandes en attente, seule la dernière compte. */
+/**
+ * Un travail à la fois ; de plusieurs demandes en attente, seule la dernière compte. Chacune finit avec la file : elle
+ * échoue si le dernier travail échoue. L'échec d'un travail plus ancien est oublié, le suivant refait tout.
+ */
 export function createQueue(): (job: () => Promise<void>) => Promise<void> {
   let running: Promise<void> | null = null;
   let waiting: (() => Promise<void>) | null = null;
@@ -59,7 +62,11 @@ export function createQueue(): (job: () => Promise<void>) => Promise<void> {
     while (waiting !== null) {
       const job = waiting;
       waiting = null;
-      await job();
+      try {
+        await job();
+      } catch (error) {
+        if (waiting === null) throw error;
+      }
     }
   };
   return (job) => {

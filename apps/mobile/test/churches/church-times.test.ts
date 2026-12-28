@@ -2,14 +2,17 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDays,
+  findComingSlot,
   isOld,
   isRuleOn,
   listComingSlots,
   nameSlotDay,
   readLocalTime,
+  writeConfession,
   writeMinute,
   writeRange,
   writeSlot,
+  writeSurveyDate,
 } from '../../src/churches/church-times.ts';
 import type { Church, HourRule } from '../../src/churches/church-types.ts';
 
@@ -66,6 +69,56 @@ describe('les confessions à venir', () => {
     const slots = listComingSlots(church, { date: '2026-12-04', minute: 0 }, '2026-12-01');
     expect(slots).toEqual([[2, 600, 660]]);
   });
+});
+
+describe('la première confession qui convient', () => {
+  const now = { date: '2026-12-27', minute: 0 };
+  const SENTENCES = ['Toutes les semaines le samedi de 17:30 à 18:15.'];
+  const churches: readonly Church[] = [
+    {
+      ...CHURCH,
+      rules: [
+        [127, 960, 1020],
+        [SATURDAY, 600, 660, 1],
+      ],
+    },
+    { ...CHURCH, week: { 1: [[9, 10]], 3: [[18.5, 19]] } },
+    { ...CHURCH, dates: [1, 600, 660, 5, 600, 660] },
+    { ...CHURCH, dates: [-9, 600, 660], sentences: SENTENCES },
+    { ...CHURCH, dates: [], sentences: [] },
+  ];
+
+  it('est la première de la liste, quelle que soit la forme de l’horaire', () => {
+    for (const church of churches) {
+      const all = listComingSlots(church, now, '2026-12-27');
+      expect(findComingSlot(church, now, '2026-12-27', () => true)).toEqual(all[0]);
+      const later = all.find(([day]) => day >= 4);
+      expect(findComingSlot(church, now, '2026-12-27', ([day]) => day >= 4)).toEqual(later);
+    }
+    // Pas de comparaison dans le vide : quatre de ces églises ont une heure.
+    expect(churches.map((church) => listComingSlots(church, now, '2026-12-27').length > 0)).toEqual([
+      ...[true, true, true, true, false],
+    ]);
+  });
+
+  it('arrête le calcul : les suivantes ne se comptent pas', () => {
+    const seen: number[] = [];
+    const accepts = ([day]: readonly [number, ...unknown[]]) => seen.push(day) === 2;
+    const rules: readonly HourRule[] = [[127, 960, 1020]];
+    expect(findComingSlot({ ...CHURCH, rules }, now, '', accepts)?.[0]).toBe(1);
+    expect(seen).toEqual([0, 1]);
+  });
+});
+
+it('l’heure dit qu’elle est celle d’une confession, et de quand elle est', () => {
+  const now = { date: '2026-12-27', minute: 1000 };
+  expect(plain(writeConfession([1, 600, 660], now))).toBe('Confession : demain de 10 h à 11 h');
+  expect(plain(writeConfession([0, 960, 1020], now))).toBe('Confession : maintenant, jusqu’à 17 h');
+  const write = (fields: Partial<Church>) => plain(writeSurveyDate({ ...CHURCH, ...fields }, '2026-12-28'));
+  expect(write({ source: 'c' })).toBe('Horaire de Confessio au 28 décembre 2026');
+  expect(write({ source: 'm' })).toBe('Horaire relevé à la main le 23 décembre 2026');
+  expect(write({ rules: [], verified: '2026-12-01' })).toMatch(/1er décembre 2026/);
+  expect(writeSurveyDate({ ...CHURCH, source: 'c' }, '')).toBe('');
 });
 
 it('le jour a son nom, et sa date au-delà d’une semaine', () => {

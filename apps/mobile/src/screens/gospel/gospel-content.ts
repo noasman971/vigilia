@@ -28,6 +28,8 @@ export type GospelContent = {
   readonly choices: readonly GospelChoice[];
   /** Évangéliste ; `null` sans évangile à part. */
   readonly gravure: GravureName | null;
+  /** Référence latine, « Luc 3:1-6 » ; `null` si le texte n'en a pas. */
+  readonly reference: string | null;
   /** Vide : l'évangile est dans le texte continu du jour (Vendredi et Samedi saints). */
   readonly blocks: readonly DisplayBlock[];
 };
@@ -38,19 +40,26 @@ export type GospelSources = {
   readonly texts: TextLookup;
 };
 
+type GospelText = Pick<GospelContent, 'blocks' | 'gravure' | 'reference'>;
+
+/** Un jour sans évangile à part. */
+const NO_GOSPEL: GospelText = { blocks: [], gravure: null, reference: null };
+
 function readText(
   { engine, texts }: GospelSources,
   date: string,
   massNumber: number,
   settings: DisplaySettings,
-): Pick<GospelContent, 'blocks' | 'gravure'> {
+): GospelText {
   const gospel = readGospel(engine.mass(date, massNumber));
-  if (gospel === null) return { blocks: [], gravure: null };
+  if (gospel === null) return NO_GOSPEL;
+  const reference = readGospelReference(gospel);
   const blocks = resolveTokens(gospel, createTokenResolver(texts), GOSPEL_CONTEXT);
   const part = { id: 'gospel', heading: null, isCanon: false, passages: [{ blocks, isProper: true }] };
   return {
     blocks: buildDisplayBlocks(part, settings),
-    gravure: findGospelGravure(readGospelReference(gospel) ?? '') ?? 'ev-mt',
+    gravure: findGospelGravure(reference ?? '') ?? 'ev-mt',
+    reference,
   };
 }
 
@@ -72,9 +81,7 @@ export function describeGospel(
   const day = describeDay(sources.engine, sources.data, date);
   const mass = selectMass(day, askedMass);
   const text =
-    mass === null || mass.isFullText
-      ? { blocks: [], gravure: null }
-      : readText(sources, date, mass.massNumber, settings);
+    mass === null || mass.isFullText ? NO_GOSPEL : readText(sources, date, mass.massNumber, settings);
   return {
     day,
     celebration: nameCelebrationOf(day),

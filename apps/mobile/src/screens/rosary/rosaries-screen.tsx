@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import type { CompanionRosary, Rosaries } from '../../companion/texts';
+import type { CompanionRosary } from '../../companion/texts';
 import { useRosaries } from '../../companion/use-texts';
-import { MARIAN } from '../../devotions/rosary-forms';
+import { MARIAN, MERCY } from '../../devotions/rosary-forms';
 import { DECADES, type MysterySeries } from '../../devotions/rosary-steps';
 import type { GravureName } from '../../gravures/gravure-names';
+import { useSettings } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -13,29 +14,33 @@ import type { SectionInk } from '../../theme/day-palette';
 import { useSectionGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
 import { CoverHeader, PAGE_MARGIN, ScrollPage, SectionTitle } from '../../ui/page';
-import { PicturePair, PictureRow, PictureTile } from '../../ui/picture-cards';
+import { PictureBand, PicturePair, PictureRow, PictureTile } from '../../ui/picture-cards';
 import { Chips } from '../../ui/pills';
 import { Touchable } from '../../ui/touchable';
-import { COMPANION_SERIES } from './companion-steps';
 import { selectMysteryPicture, SERIES_INKS } from './mystery-pictures';
-import { nameMystery, SERIES_CHOICES, SERIES_NAMES } from './rosary-words';
+import { listSeriesChoices, nameMystery, SERIES_NAMES } from './rosary-words';
 import { useSeriesOfDay } from './use-series-of-day';
 
-/** Écran « Chapelets » : celui d'aujourd'hui, chaque mystère, puis les mystères lumineux et les autres chapelets. */
+/** Écran « Chapelets » : le Rosaire du jour et la Miséricorde, chaque mystère, puis les autres chapelets. */
 export function RosariesScreen() {
   const router = useRouter();
   const seriesOfDay = useSeriesOfDay();
   const [chosen, setChosen] = useState<MysterySeries | null>(null);
-  const series = chosen ?? seriesOfDay;
+  const choices = listSeriesChoices(useSettings().settings.showLuminousMysteries);
+  // Une série que le réglage vient d'ôter n'est plus choisie.
+  const series = choices.find(({ value }) => value === chosen)?.value ?? seriesOfDay;
   const ground = useSectionGround(SERIES_INKS[series]);
   const cover = useSectionGround('azure');
-  const rosaries = useRosaries();
+  const { rosaries } = useRosaries();
+  const mercy = rosaries.find(({ id }) => id === MERCY);
+  const others = rosaries.filter(({ id }) => id !== MARIAN && id !== MERCY);
   return (
     <ScrollPage bottom="alone" isFullBleed>
       <CoverHeader title="Chapelets" gravure="chapelet" ground={cover} />
       <RosaryOfDay series={seriesOfDay} onPress={() => router.navigate(`/chapelet?serie=${seriesOfDay}`)} />
+      {mercy !== undefined && <MercyBand rosary={mercy} />}
       <SectionTitle>Prier un mystère</SectionTitle>
-      <Chips label="Mystères" choices={MOCK_CHOICES} value={series} onChange={setChosen} />
+      <Chips label="Mystères" choices={choices} value={series} onChange={setChosen} />
       <PicturePair>
         {DECADES.map((decade) => (
           <PictureTile
@@ -49,35 +54,38 @@ export function RosariesScreen() {
           />
         ))}
       </PicturePair>
-      <OtherRosaries rosaries={rosaries} />
+      {others.length > 0 && <SectionTitle>Autres chapelets</SectionTitle>}
+      {others.map((rosary) => (
+        <OtherRosary key={rosary.id} rosary={rosary} />
+      ))}
     </ScrollPage>
   );
 }
 
-const MOCK_CHOICES = SERIES_CHOICES.filter(({ value }) => COMPANION_SERIES.some((known) => known === value));
+type RosaryCardProps = { readonly rosary: CompanionRosary };
+
+/** Le chapelet de la Miséricorde, sous celui du jour. */
+function MercyBand({ rosary: { id, title } }: RosaryCardProps) {
+  const router = useRouter();
+  return (
+    <View style={styles.mercy}>
+      <PictureBand
+        gravure="m-resurrection"
+        ground={useSectionGround('gold')}
+        title={title}
+        text="Cinq dizaines"
+        onPress={() => router.navigate({ pathname: '/chapelet', params: { chapelet: id } })}
+      />
+    </View>
+  );
+}
 
 const OTHER_PICTURES: Readonly<Record<string, readonly [GravureName, SectionInk]>> = {
   douleurs: ['m-crucifiement', 'purple'],
   michel: ['f-michel', 'red'],
-  misericorde: ['m-resurrection', 'gold'],
 };
 
-/** Les chapelets sans mystères, puis les mystères lumineux : la maquette ne propose que les trois séries de 1962. */
-function OtherRosaries({ rosaries: { rosaries } }: { readonly rosaries: Rosaries }) {
-  return (
-    <>
-      <SectionTitle>Autres chapelets</SectionTitle>
-      {rosaries
-        .filter(({ id }) => id !== MARIAN)
-        .map((rosary) => (
-          <OtherRosary key={rosary.id} rosary={rosary} />
-        ))}
-      <LuminousMysteries />
-    </>
-  );
-}
-
-function OtherRosary({ rosary: { id, title, detail } }: { readonly rosary: CompanionRosary }) {
+function OtherRosary({ rosary: { id, title, detail } }: RosaryCardProps) {
   const router = useRouter();
   const [gravure, section] = OTHER_PICTURES[id] ?? ['chapelet', 'azure'];
   return (
@@ -87,19 +95,6 @@ function OtherRosary({ rosary: { id, title, detail } }: { readonly rosary: Compa
       title={title}
       text={detail}
       onPress={() => router.navigate({ pathname: '/chapelet', params: { chapelet: id } })}
-    />
-  );
-}
-
-function LuminousMysteries() {
-  const router = useRouter();
-  return (
-    <PictureRow
-      gravure={selectMysteryPicture('luminous', 1)}
-      ground={useSectionGround(SERIES_INKS.luminous)}
-      title={SERIES_NAMES.luminous}
-      text="Cinq dizaines"
-      onPress={() => router.navigate('/chapelet?serie=luminous')}
     />
   );
 }
@@ -149,6 +144,7 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.card,
   },
   stacked: { flexDirection: 'column', alignItems: 'flex-start' },
+  mercy: { marginTop: SPACE[3] },
   words: { flex: 1 },
   pill: { paddingHorizontal: SPACE[5], paddingVertical: SPACE[3], borderRadius: RADIUS.round },
 });

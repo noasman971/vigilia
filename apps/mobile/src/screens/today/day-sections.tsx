@@ -1,10 +1,8 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { countFaults } from '../../companion/diary';
-import { findPrayer, nameDay } from '../../companion/texts';
-import { useDiary } from '../../companion/use-diary';
+import { nameDay } from '../../companion/texts';
 import { useDayWords, useDevotions, useExamination } from '../../companion/use-texts';
-import { describeGospelPlace } from '../../liturgy/gospel-name';
+import { describeGospelPlace, matchGospel } from '../../liturgy/gospel-name';
 import { findGospelGravure } from '../../gravures/choose-gravure';
 import { describeDayLines } from '../../liturgy/day-line';
 import type { DayView } from '../../liturgy/day-view';
@@ -15,18 +13,18 @@ import { FONT } from '../../theme/typography';
 import { useSectionGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
 import { ColorDot } from '../../ui/color-dot';
-import { capitalize } from '../../ui/liturgical-words';
+import { capitalize, formatLongDate } from '../../ui/liturgical-words';
 import { SectionTitle } from '../../ui/page';
 import { PictureBand, PictureCard, PicturePair, PictureRow } from '../../ui/picture-cards';
 import { Touchable } from '../../ui/touchable';
 import { describeMassCount, MISSING_TITLE_TEXT } from '../calendar/day-words';
-import { hasAngelusText, isEvening, selectNightHour, writeHourAddress } from './day-moment';
+import { ANGELUS_ADDRESS, isEvening, selectNightHour, writeHourAddress } from './day-moment';
 import { chooseDayGravure, nameDayCard } from './day-picture';
-import { countWords } from '../confession/fault-words';
 import { useLectioSummary } from '../lectio/use-lectio';
 import { nameHour } from '../office/hours';
 import { findSaintPicture } from '../saints/saint-pictures';
 import type { TodayContent } from './today-content';
+import { useAngelus } from './use-angelus';
 
 const MASS_TITLES: Readonly<Record<CelebrationName, string>> = {
   Messe: 'La messe du jour',
@@ -36,8 +34,14 @@ const MASS_TITLES: Readonly<Record<CelebrationName, string>> = {
 /** Point du calice à garder au même point du cadre. */
 const CHALICE_FOCUS = [50, 30] as const;
 
-/** « Aujourd'hui » : la messe, l'évangile et la fête. */
-export function TodaySection({ today }: { readonly today: TodayContent }) {
+type TodaySectionProps = {
+  /** Le jour montré : aujourd'hui, ou celui choisi dans le calendrier. */
+  readonly today: TodayContent;
+  readonly isToday: boolean;
+};
+
+/** « Aujourd'hui », ou la date du jour choisi : la messe, l'évangile et la fête. */
+export function TodaySection({ today, isToday }: TodaySectionProps) {
   const router = useRouter();
   const grounds = {
     black: useSectionGround('black'),
@@ -46,15 +50,14 @@ export function TodaySection({ today }: { readonly today: TodayContent }) {
   };
   const { day, celebration, gospelReference } = today;
   const words = useDayWords();
-  const gospelName = words?.gospels[day.date]?.reference ?? describeGospelPlace(gospelReference)?.reference;
-  const brown = useSectionGround('brown');
-  const lectio = useLectioSummary();
+  const known = matchGospel(words?.gospels[day.date], gospelReference);
+  const gospelName = (known ?? describeGospelPlace(gospelReference))?.reference;
   const saint = useDevotions().saints.find((known) => known.day === day.date.slice(5)) ?? null;
   const massCount = describeMassCount(day);
   const params = { date: day.date };
   return (
     <>
-      <SectionTitle>Aujourd’hui</SectionTitle>
+      <SectionTitle>{isToday ? 'Aujourd’hui' : formatLongDate(day.date)}</SectionTitle>
       <PictureBand
         gravure="calice"
         focus={CHALICE_FOCUS}
@@ -93,19 +96,28 @@ export function TodaySection({ today }: { readonly today: TodayContent }) {
           />
         )}
       </PicturePair>
-      {lectio !== null && (
-        <View style={styles.lectio}>
-          <PictureBand
-            gravure={lectio.gravure}
-            focus={[50, 35]}
-            ground={brown}
-            title="Lectio divina"
-            text={lectio.text}
-            onPress={() => router.navigate('/lectio')}
-          />
-        </View>
-      )}
+      {isToday && <LectioBand />}
     </>
+  );
+}
+
+/** Où en est la lectio : elle suit la personne, pas le jour choisi dans la carte. */
+function LectioBand() {
+  const router = useRouter();
+  const ground = useSectionGround('brown');
+  const lectio = useLectioSummary();
+  if (lectio === null) return null;
+  return (
+    <View style={styles.lectio}>
+      <PictureBand
+        gravure={lectio.gravure}
+        focus={[50, 35]}
+        ground={ground}
+        title="Lectio divina"
+        text={lectio.text}
+        onPress={() => router.navigate('/lectio')}
+      />
+    </View>
   );
 }
 
@@ -121,7 +133,7 @@ export function MomentSection({ date }: { readonly date: string }) {
 
 function MorningRows({ date }: { readonly date: string }) {
   const router = useRouter();
-  const hasAngelus = findPrayer(useDevotions(), 'angelus') !== null;
+  const angelus = useAngelus();
   const [azure, gold, green] = [
     useSectionGround('azure'),
     useSectionGround('gold'),
@@ -144,21 +156,13 @@ function MorningRows({ date }: { readonly date: string }) {
         text="La louange de l’aurore"
         onPress={() => router.navigate(writeHourAddress(date, 'lauds'))}
       />
-      {hasAngelus ? (
+      {angelus !== null ? (
         <PictureRow
           gravure="cloche"
           ground={green}
-          title="Angélus"
+          title={angelus}
           text="Matin, midi et soir"
-          onPress={() => router.navigate({ pathname: '/oraison/[id]', params: { id: 'angelus' } })}
-        />
-      ) : hasAngelusText(date) ? (
-        <PictureRow
-          gravure="cloche"
-          ground={green}
-          title="Regina cæli"
-          text="Matin, midi et soir"
-          onPress={() => router.navigate('/angelus')}
+          onPress={() => router.navigate(ANGELUS_ADDRESS)}
         />
       ) : (
         <PictureRow
@@ -181,7 +185,6 @@ function EveningRows({ date, phoneHour }: { readonly date: string; readonly phon
     useSectionGround('purple'),
   ];
   const hour = selectNightHour(phoneHour);
-  const count = countFaults(useDiary());
   const hasExamination = useExamination() !== null;
   return (
     <>
@@ -205,9 +208,8 @@ function EveningRows({ date, phoneHour }: { readonly date: string; readonly phon
           gravure="beichte"
           ground={purple}
           title="Examen de conscience"
-          text={
-            count === 0 ? 'Commandements, préceptes, péchés capitaux' : `${countWords(count, 'point')} à dire`
-          }
+          // Rien de ce qui est coché : l'accueil se voit par-dessus l'épaule.
+          text="Commandements, préceptes, péchés capitaux"
           onPress={() => router.navigate('/examen')}
         />
       ) : (
@@ -223,8 +225,14 @@ function EveningRows({ date, phoneHour }: { readonly date: string; readonly phon
   );
 }
 
+type TomorrowSectionProps = {
+  readonly day: DayView;
+  /** Vrai : c'est demain, et non le lendemain d'un autre jour choisi. */
+  readonly isTomorrow: boolean;
+};
+
 /** « Le lendemain » : sa fête et sa couleur ; il ouvre sa messe, pour la préparer la veille. */
-export function TomorrowSection({ day }: { readonly day: DayView }) {
+export function TomorrowSection({ day, isTomorrow }: TomorrowSectionProps) {
   const router = useRouter();
   const lines = describeDayLines(day);
   const spoken = lines.map((line) => line.spoken);
@@ -234,7 +242,7 @@ export function TomorrowSection({ day }: { readonly day: DayView }) {
     <>
       <SectionTitle>Le lendemain</SectionTitle>
       <Touchable
-        accessibilityLabel={['Demain', title, ...spoken].join(', ')}
+        accessibilityLabel={[isTomorrow ? 'Demain' : formatLongDate(day.date), title, ...spoken].join(', ')}
         onPress={() => router.navigate({ pathname: '/messe', params: { date: day.date } })}
         style={styles.tomorrow}
       >

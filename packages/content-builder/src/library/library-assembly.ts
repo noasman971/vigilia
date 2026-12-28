@@ -1,63 +1,118 @@
 /**
- * Assemblage de la bibliothèque de l'app : les textes du dépôt (content/bibliotheque), puis ceux qui n'y vont pas
- * (content/private/bibliotheque). La fiche de chaque source décide : changer son statut suffit à la retirer.
- * Ne télécharge rien, ne change aucun mot.
+ * Assemblage de la bibliothèque : les textes de content/private/bibliotheque, un dossier par source, et leurs fiches.
+ *
+ * - « public » : les sources au statut publiable, et rien d'autre. C'est la seule qui se diffuse.
+ * - « private » : toutes, et les textes donnés par le propriétaire (owner-texts.ts). Pour un essai sur son téléphone.
+ *
+ * Ne télécharge rien. Ne change aucun mot ; des annuaires d'églises seuls, ôte les adresses électroniques (church-emails.ts).
  */
 import type { DatabaseSync } from 'node:sqlite';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { isAdmittedRightsStatus, type TextSource } from '@vigilia/content-schema';
+import { isPublishableRightsStatus, type TextSource } from '@vigilia/content-schema';
 import type { ContentPaths } from '../paths.ts';
 import { loadTextSources } from '../text-sources.ts';
-import { insertBibles, insertDocuments, writeLibraryFile, type BibleRow } from './library-database.ts';
+import { removeChurchEmails } from './church-emails.ts';
+import {
+  insertBibles,
+  insertBooks,
+  insertDocuments,
+  insertVerses,
+  writeLibraryFile,
+  type BibleRow,
+  type LibraryKind,
+} from './library-database.ts';
 import {
   assertKnownFolders,
   readBibleBooks,
   readLibraryFiles,
   type FileBible,
+  type FileVerses,
   type LibraryFile,
 } from './library-files.ts';
 import { LIBRARY_SOURCES, type LibrarySource } from './library-sources.ts';
-import { claimDocument, SOURCES_DOCUMENT, type StoredSource } from './stored-sources.ts';
+import { readOwnerTexts, type OwnerTexts } from './owner-texts.ts';
+import { claimDocument, describeSource, SOURCES_DOCUMENT } from './stored-sources.ts';
 
 export type LibraryAssembly = {
-  /** Lus : les fiches et les deux dossiers de textes. Écrit : `publicLibrary`. */
+  /** Lus : les fiches et content/private. Écrit : `publicLibrary` ou `privateLibrary`. */
   readonly paths: ContentPaths;
+  readonly kind: LibraryKind;
   /** Reçoit chaque ligne du compte rendu. */
   readonly report: (line: string) => void;
   /** Le vrai catalogue par défaut ; un autre dans les tests. */
   readonly catalogue?: readonly LibrarySource[];
 };
 
+/** Source qui entre, avec sa fiche et ses textes. */
 type EnteredSource = {
-  readonly source: LibrarySource;
+  readonly id: string;
   readonly sheet: TextSource;
   readonly files: readonly LibraryFile[];
+  /** Mention à joindre à un verset partagé, si la Bible n'en porte pas. */
+  readonly credit: string;
 };
 
-/** Sources qui entrent, avec leurs textes ; le compte rendu dit celles qui sont retirées et celles qui manquent. */
-function readEnteredSources({
-  paths,
-  report,
-  catalogue = LIBRARY_SOURCES,
-}: LibraryAssembly): EnteredSource[] {
-  const sheets = loadTextSources(paths.sourcesDirectory);
-  assertKnownFolders(paths.libraryTexts, 'repository', catalogue);
-  assertKnownFolders(paths.privateLibraryTexts, 'private', catalogue);
+type FolderReading = {
+  readonly entered: readonly EnteredSource[];
+  /** Sources admises, sans textes sur ce poste. */
+  readonly missing: readonly LibrarySource[];
+};
+
+const describeMissingSheet = (id: string) => `Fiche absente : content/sources/${id}.json.`;
+
+/**
+ * Lit les dossiers du catalogue. La fiche d'abord : dans la bibliothèque publique, les textes d'une source non publiable
+ * ne sont pas même ouverts.
+ */
+function readFolders(
+  { paths, kind, report, catalogue = LIBRARY_SOURCES }: LibraryAssembly,
+  sheets: readonly TextSource[],
+): FolderReading {
+  assertKnownFolders(paths.privateLibraryTexts, catalogue);
   const entered: EnteredSource[] = [];
+  const missing: LibrarySource[] = [];
   for (const source of catalogue) {
-    const sheet = sheets.find(({ id }) => id === source.id);
-    if (sheet === undefined) throw new Error(`Fiche absente : content/sources/${source.id}.json.`);
-    if (!isAdmittedRightsStatus(sheet.rightsStatus)) {
-      report(`${source.id} : statut « ${sheet.rightsStatus} », retirée de l’app.`);
+    const { id, credit = '', standsInFor } = source;
+    const directory = join(paths.privateLibraryTexts, id);
+    const sheet = sheets.find((candidate) => candidate.id === id);
+    if (sheet === undefined) {
+      // Sans fiche, ses textes restent dehors ; ni fiche ni textes : cette source n'est pas encore là.
+      if (existsSync(directory)) report(`${describeMissingSheet(id)} Ses textes restent dehors.`);
+      else missing.push(source);
       continue;
     }
-    if (entered.some((other) => other.source.id === source.standsInFor)) continue;
-    const root = source.place === 'repository' ? paths.libraryTexts : paths.privateLibraryTexts;
-    const files = readLibraryFiles(join(root, source.id));
-    if (files === null) report(`Il manque ${source.brings} (${source.id}) : pas de textes sur ce poste.`);
-    else entered.push({ source, sheet, files });
+    if (kind === 'public' && !isPublishableRightsStatus(sheet.rightsStatus)) {
+      report(`${id} : statut « ${sheet.rightsStatus} », hors de la bibliothèque publique.`);
+      continue;
+    }
+    if (entered.some((other) => other.id === standsInFor)) continue;
+    const files = readLibraryFiles(directory);
+    if (files === null) missing.push(source);
+    else entered.push({ id, sheet, files, credit });
   }
-  return entered;
+  return { entered, missing };
+}
+
+/** Ajoute les textes du propriétaire à leur source, ou à la suite. */
+function addOwnerTexts(
+  entered: readonly EnteredSource[],
+  { files }: OwnerTexts,
+  sheets: readonly TextSource[],
+  catalogue: readonly LibrarySource[],
+): EnteredSource[] {
+  const completed = entered.map((source): EnteredSource => ({
+    ...source,
+    files: [...source.files, ...(files.get(source.id) ?? [])],
+  }));
+  for (const [id, ownFiles] of files) {
+    if (entered.some((source) => source.id === id)) continue;
+    const sheet = sheets.find((candidate) => candidate.id === id);
+    if (sheet === undefined) throw new Error(describeMissingSheet(id));
+    const credit = catalogue.find((source) => source.id === id)?.credit ?? '';
+    completed.push({ id, sheet, files: ownFiles, credit });
+  }
+  return completed;
 }
 
 type Part = Record<string, unknown>;
@@ -81,18 +136,18 @@ function collectDocuments(entered: readonly EnteredSource[]) {
   const whole = new Map<string, unknown>();
   const shared = new Map<string, Part>();
   const claims = new Map<string, Set<string>>();
-  for (const { source, files } of entered) {
+  for (const { id, files } of entered) {
     const claimed = new Set<string>();
-    claims.set(source.id, claimed);
+    claims.set(id, claimed);
     for (const { documents = {}, parts = {} } of files) {
       for (const [name, content] of Object.entries(documents)) {
         if (whole.has(name) || shared.has(name)) throw new Error(`Document donné deux fois : ${name}.`);
-        whole.set(name, content);
+        whole.set(name, removeChurchEmails(name, content));
         claimed.add(claimDocument(name));
       }
       for (const [name, part] of Object.entries(parts)) {
         if (whole.has(name)) throw new Error(`Document donné deux fois : ${name}.`);
-        shared.set(name, joinParts(shared.get(name) ?? {}, part, name));
+        shared.set(name, joinParts(shared.get(name) ?? {}, removeChurchEmails(name, part), name));
         claimed.add(claimDocument(name));
       }
     }
@@ -100,97 +155,91 @@ function collectDocuments(entered: readonly EnteredSource[]) {
   return { documents: [...whole, ...shared], claims };
 }
 
+/** Bibles de toutes les sources, dans l'ordre du choix. */
 function collectBibles(entered: readonly EnteredSource[]): BibleRow[] {
-  const bibles = entered.flatMap(({ source, sheet, files }) =>
+  const bibles = entered.flatMap(({ id: sourceId, sheet: { rightsStatus }, files, credit }) =>
     files.flatMap(({ bible }): (FileBible & BibleRow)[] =>
-      bible === undefined ? [] : [{ ...bible, sourceId: source.id, rightsStatus: sheet.rightsStatus }],
+      bible === undefined ? [] : [{ ...bible, credit: bible.credit || credit, sourceId, rightsStatus }],
     ),
   );
   return bibles.sort((one, other) => one.position - other.position);
 }
 
-const PARAGRAPH_END = / ¶$/u;
-
-/** Met les livres et les versets dans leurs tables. Sans aucune Bible : aucun livre. */
-function insertVerses(
-  database: DatabaseSync,
+/** Livres de chaque source. @throws Un livre que l'app ne connaît pas, ou d'une Bible que la source ne donne pas. */
+function* listBooks(
   entered: readonly EnteredSource[],
   bibles: readonly BibleRow[],
-): ReadonlyMap<string, number> {
-  const counts = new Map(bibles.map(({ id }) => [id, 0]));
-  if (bibles.length === 0) return counts;
-  const books = readBibleBooks();
-  const insertBook = database.prepare('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?)');
-  books.forEach(({ id, name, latinName, section, chapterCount }, index) =>
-    insertBook.run(id, index + 1, name, latinName, section, chapterCount),
-  );
-  const insertVerse = database.prepare('INSERT INTO verses VALUES (?, ?, ?, ?, ?, ?)');
-  for (const { source, files } of entered) {
+  knownBooks: ReadonlySet<string>,
+): Generator<FileVerses> {
+  for (const { id: sourceId, files } of entered) {
     for (const { verses } of files) {
       if (verses === undefined) continue;
-      const { bible, book, chapters } = verses;
-      const isOwn = bibles.some(({ id, sourceId }) => id === bible && sourceId === source.id);
-      if (!isOwn || !books.some(({ id }) => id === book)) {
-        throw new Error(`${source.id} : livre « ${book} » de la Bible « ${bible} » inconnu.`);
+      const { bible, book } = verses;
+      const isOwn = bibles.some((row) => row.id === bible && row.sourceId === sourceId);
+      if (!isOwn || !knownBooks.has(book)) {
+        throw new Error(`${sourceId} : livre « ${book} » de la Bible « ${bible} » inconnu.`);
       }
-      for (const [chapter, texts] of Object.entries(chapters)) {
-        for (const [verse, text] of Object.entries(texts)) {
-          const isEnd = PARAGRAPH_END.test(text);
-          insertVerse.run(
-            bible,
-            book,
-            Number(chapter),
-            Number(verse),
-            text.replace(PARAGRAPH_END, ''),
-            isEnd ? 1 : 0,
-          );
-          counts.set(bible, (counts.get(bible) ?? 0) + 1);
-        }
-      }
+      yield verses;
     }
   }
-  return counts;
 }
 
-/** Ce que l'app dit de chaque source dans « Sources et licences ». */
-const describeSources = (
-  entered: readonly EnteredSource[],
-  claims: ReadonlyMap<string, ReadonlySet<string>>,
-): StoredSource[] =>
-  entered.map(({ source, sheet: { id, name, authors, edition, url, license, rightsStatus } }) => ({
-    ...{ id, name, authors, edition, url, license, rightsStatus },
-    inRepository: source.place === 'repository',
-    documents: [...(claims.get(id) ?? [])].sort(),
-  }));
+function describeTotals(kind: LibraryKind, entered: readonly EnteredSource[], documentCount: number): string {
+  const totals = `${entered.length} sources, ${documentCount} documents.`;
+  if (kind === 'public') return totals;
+  const closed = entered.filter(({ sheet }) => !isPublishableRightsStatus(sheet.rightsStatus));
+  return `${totals} ${closed.length} sources sans droit de publication : ne pas diffuser cette bibliothèque.`;
+}
+
+/** Sources de cette bibliothèque, et de quoi relire les textes du propriétaire. */
+function readSources(assembly: LibraryAssembly) {
+  const { paths, kind, report, catalogue = LIBRARY_SOURCES } = assembly;
+  const sheets = loadTextSources(paths.sourcesDirectory);
+  const { entered: folders, missing } = readFolders(assembly, sheets);
+  if (kind === 'public') return { entered: folders, missing, check: () => undefined };
+  const owner = readOwnerTexts({
+    directory: join(paths.repositoryRoot, 'content', 'private'),
+    givenBibles: new Set(collectBibles(folders).map(({ id }) => id)),
+    report,
+  });
+  const entered = addOwnerTexts(folders, owner, sheets, catalogue);
+  return { entered, missing, check: owner.check };
+}
 
 /**
- * Assemble la bibliothèque de l'app dans content/build/bibliotheque.sqlite.
+ * Assemble une bibliothèque. Sans textes, elle est valide et vide : un clone du dépôt construit l'app.
  * @returns Le chemin du fichier écrit.
- * @throws Fiche absente ou fautive, dossier inconnu, fichier d'une autre forme, texte donné deux fois : l'ancienne
- *   bibliothèque reste en place.
+ * @throws Fiche fautive, fiche absente d'une Bible du propriétaire, dossier inconnu, fichier d'une autre forme, texte donné
+ *   deux fois, base différente de ses sources : l'ancienne bibliothèque reste en place.
  */
 export function assembleLibrary(assembly: LibraryAssembly): string {
-  const { paths, report } = assembly;
-  const entered = readEnteredSources(assembly);
+  const { paths, kind, report } = assembly;
+  const { entered, missing, check } = readSources(assembly);
+  for (const { id, brings } of missing) {
+    if (entered.some((source) => source.id === id)) continue;
+    report(`Il manque ${brings} (${id}) : pas de textes sur ce poste.`);
+  }
   const bibles = collectBibles(entered);
   const { documents, claims } = collectDocuments(entered);
+  const sources = entered.map(({ id, sheet }) => describeSource(sheet, claims.get(id)));
+  const path = kind === 'private' ? paths.privateLibrary : paths.publicLibrary;
   let verseCounts: ReadonlyMap<string, number> = new Map();
   const fill = (database: DatabaseSync) => {
+    const books = bibles.length === 0 ? [] : readBibleBooks();
     insertBibles(database, bibles);
-    verseCounts = insertVerses(database, entered, bibles);
-    insertDocuments(
-      database,
-      [...documents, [SOURCES_DOCUMENT, describeSources(entered, claims)] as const].map(
-        ([name, content]) => [name, JSON.stringify(content)] as const,
-      ),
-    );
+    insertBooks(database, books);
+    verseCounts = insertVerses(database, listBooks(entered, bibles, new Set(books.map(({ id }) => id))));
+    insertDocuments(database, [...documents, [SOURCES_DOCUMENT, sources]]);
   };
-  writeLibraryFile(paths.publicLibrary, 'public', fill, () => {
-    for (const [bible, count] of verseCounts) {
-      if (count === 0) throw new Error(`Bible « ${bible} » sans aucun verset.`);
-      report(`${bible} : ${count} versets.`);
+  const checkAll = (database: DatabaseSync) => {
+    for (const { id } of bibles) {
+      const count = verseCounts.get(id) ?? 0;
+      if (count === 0) throw new Error(`Bible « ${id} » sans aucun verset.`);
+      report(`${id} : ${count} versets.`);
     }
-  });
-  report(`${entered.length} sources, ${documents.length} documents.`);
-  return paths.publicLibrary;
+    check(database);
+  };
+  writeLibraryFile({ path, kind, fill, check: checkAll });
+  report(describeTotals(kind, entered, documents.length));
+  return path;
 }

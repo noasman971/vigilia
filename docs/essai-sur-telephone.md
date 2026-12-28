@@ -1,13 +1,12 @@
 # Essayer Vigilia sur votre téléphone
 
-Première version, en latin : messe, calendrier, les huit heures de l'office, chapelet, prières. Elle s'ouvre dans
-**Expo Go**, une app gratuite qui charge Vigilia depuis ce PC Windows. Rien n'est publié.
-
-Cette version n'a été vue que sur un téléphone Android simulé. Votre essai est le premier sur un vrai téléphone.
+Première version, en latin : messe, calendrier, les huit heures de l'office, chapelet, prières. Sur le poste qui a la bibliothèque
+d'essai, elle a en plus les Bibles, des textes français, l'examen de conscience et les églises. Elle s'ouvre dans **Expo Go**, une app
+gratuite qui charge Vigilia depuis ce PC Windows. Rien n'est publié.
 
 ## 1. Ce qu'il faut
 
-- **Un téléphone Android**, avec environ 30 Mo libres en plus d'Expo Go. **iPhone** : jamais
+- **Un téléphone Android**, avec environ 30 Mo libres en plus d'Expo Go ; 160 Mo de plus avec la bibliothèque. **iPhone** : jamais
   essayé, commencer par Android.
 - **Expo Go, au SDK 58**, depuis le Play Store. À vérifier au moment de l'essai : le Play Store ne propose qu'une version,
   celle du dernier SDK, et elle a pu changer. Si elle refuse le projet, voir « Si ça ne marche pas ».
@@ -55,9 +54,22 @@ npm.cmd run start -w "@vigilia/mobile" -- --no-dev --minify
 - Ces options donnent une app plus rapide et sans messages de développement.
 - La copie des textes dans l'app (`npm run contenu:app`) se fait toute seule à ce moment.
 
+**Avec la bibliothèque d'essai** (Bibles, français, églises), sur le poste qui a ses textes, construire puis lancer ainsi. Elle est pour
+votre téléphone seulement, jamais à diffuser :
+
+```powershell
+npm run contenu:bibliotheque -- --prive
+```
+
+```powershell
+npm.cmd run start:prive -w "@vigilia/mobile" -- --no-dev --minify
+```
+
+Pour revenir à la version publique : `npm run contenu:app -- --publique`.
+
 Un QR code s'affiche. Dans Expo Go, choisir de scanner un QR code. Le premier chargement prend une minute ou plus. L'app
-copie ensuite ses textes sur le téléphone, une seule fois, puis ouvre « Aujourd'hui ». Pour arrêter : `Ctrl` + `C` dans
-PowerShell.
+copie ensuite ses textes sur le téléphone, une seule fois, puis ouvre l'accueil. La bibliothèque se copie après, pendant que l'app
+marche déjà. Pour arrêter : `Ctrl` + `C` dans PowerShell.
 
 ### Si ça ne marche pas
 
@@ -96,11 +108,11 @@ ouverture. Donc :
 
 **La bonne façon d'essayer une messe en mode avion :**
 
-1. Ouvrir l'app avec le PC allumé, et attendre l'écran « Aujourd'hui ».
+1. Ouvrir l'app avec le PC allumé, et attendre l'accueil.
 2. Mettre le mode avion. Vérifier que le **Wi-Fi** est coupé aussi : Android le garde parfois.
 3. Sur le PC, arrêter par `Ctrl` + `C`. L'app ne peut alors plus rien recevoir.
 4. Suivre la messe entière. Ne pas fermer l'app, et ne pas changer la taille des lettres **du téléphone** : cela relance
-   Expo Go (vu sur le téléphone simulé). La taille dans l'app, « Aa », ne risque rien.
+   Expo Go (vu sur le téléphone simulé). La taille dans l'app, par le bouton des réglages de lecture, ne risque rien.
 
 À l'église, gardez votre livre avec vous : si Android ferme l'app, elle ne reviendra pas sans le PC. Une app qui s'ouvre
 seule, sans PC, demande un vrai build. Il n'existe pas encore ([publication.md](publication.md)).
@@ -108,17 +120,22 @@ seule, sans PC, demande un vrai build. Il n'existe pas encore ([publication.md](
 ## 4. La liste d'essai
 
 - [ ] **Une messe entière en mode avion**, sans chercher une page (ce que demande la phase 4).
-- [ ] La messe d'un autre jour, depuis le calendrier (toucher la date, dans « Aujourd'hui »).
+- [ ] La messe d'un autre jour, depuis le calendrier de l'accueil.
 - [ ] **Une journée d'office**, de Matines à Complies, sans blocage (ce que demande la phase 5).
 - [ ] Quitter une heure au milieu, puis y revenir : l'app reprend à la même ligne.
 - [ ] Un chapelet entier : toucher avance, glisser recule. Sentir la **vibration** : un coup pour l'*Ave*, deux pour le
       *Pater*, un long pour le *Glória Patri*.
-- [ ] La **taille du texte** : « Aa », puis « Taille ». Le plus petit, le plus grand.
-- [ ] Le thème **« Église »**, dans le noir : bouton en haut d'« Aujourd'hui ». Un second appui rend le thème d'avant.
-- [ ] Une prière de l'onglet « Prières », et la recherche d'un mot latin.
+- [ ] La **taille du texte** : le bouton des réglages, dans la barre du bas, puis « Taille du texte ». La plus petite, la plus grande.
+- [ ] Le thème **« Église »**, dans le noir : bouton en haut de l'accueil. Un second appui rend le thème d'avant.
+- [ ] Une prière, par « Découvrir », « Prières », et la recherche d'un mot latin.
+- [ ] Le **rappel de confession** : l'allumer, choisir une heure proche, fermer l'app. Sonne-t-il ? Dit-il bien ce que l'écran annonçait ?
+- [ ] Avec la bibliothèque d'essai : un chapitre de la Bible et ses commentaires, un jour de lectio, l'examen, « Où se confesser » avec
+      et sans la position.
 - [ ] Le téléphone couché, pendant une lecture.
 - [ ] Une **sauvegarde** : Réglages, « Mes données », « Créer une sauvegarde », dossier « Documents ». Changer un réglage,
       « Restaurer une sauvegarde » : l'ancien réglage revient.
+
+**L'examen et le cahier** : dans cet essai, ils ne sont pas chiffrés, et l'app le dit. N'y mettre rien de vrai.
 
 **Dire ce qui gêne** : dans la conversation avec Claude, une ligne par chose qui gêne. Dans l'app,
 « Signaler une erreur » n'envoie encore rien.
@@ -130,9 +147,8 @@ Pour un **texte** qui semble faux, ajouter ce que dit votre livre, et lequel. Ri
 
 ## 5. Ce qui n'y est pas encore
 
-- **Le français.** Tout est en latin ; l'app le dit dans les réglages.
-- **Les rappels.** Rien ne sonne.
-- **Le carnet de confession.**
+- **Le français de la messe et de l'office.** Celui de la messe demande un accord.
+- **Les rappels des prières.** Seul celui de confession sonne.
+- **Le verrou du cahier de confession.**
 - **Le Petit Office de la Sainte Vierge.**
-- **Les noms des mystères et leurs jours.** Le chapelet propose les trois séries, sans en choisir une.
-- **Le texte de l'Angélus.** L'écran existe et le dit ; le *Regina cæli* y est.
+- **Le texte de l'Angélus, en latin.** Sans la bibliothèque, sa page montre le *Regina cæli*.

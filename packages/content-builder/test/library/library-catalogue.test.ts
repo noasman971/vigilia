@@ -4,12 +4,9 @@ import { describe, expect, test } from 'vitest';
 import { isPublishableRightsStatus } from '@vigilia/content-schema';
 import { DEFAULT_CONTENT_PATHS } from '../../src/paths.ts';
 import { readTextSourceFiles } from '../../src/text-sources.ts';
-import {
-  CATALOGUE_BIBLES,
-  DOCUMENT_SOURCE_IDS,
-  assignSections,
-  orderLikeVulgate,
-} from '../../src/library/library-catalogue.ts';
+import { CATALOGUE_BIBLES, ROSARY_SOURCE_ID } from '../../src/library/library-catalogue.ts';
+import { readBibleBooks } from '../../src/library/library-files.ts';
+import { LIBRARY_SOURCES } from '../../src/library/library-sources.ts';
 
 const { sources, problems } = readTextSourceFiles(DEFAULT_CONTENT_PATHS.sourcesDirectory);
 const findSource = (id: string) => sources.find((source) => source.id === id);
@@ -22,16 +19,40 @@ describe('fiches de content/sources', () => {
     (_id, sourceId) => expect(findSource(sourceId)?.id).toBe(sourceId),
   );
 
-  test.each(Object.entries(DOCUMENT_SOURCE_IDS))(
-    'le document « %s » a la fiche « %s »',
-    (_name, sourceId) => {
-      expect(findSource(sourceId)?.id).toBe(sourceId);
-    },
-  );
+  test('ses documents du chapelet ont leur fiche', () => {
+    expect(findSource(ROSARY_SOURCE_ID)?.id).toBe(ROSARY_SOURCE_ID);
+  });
 
-  test('une Bible n’emprunte pas la fiche d’une autre', () => {
-    const ids = [...CATALOGUE_BIBLES.map(({ sourceId }) => sourceId), ...Object.values(DOCUMENT_SOURCE_IDS)];
-    expect(new Set(ids).size).toBe(ids.length);
+  test('une Bible n’emprunte pas la fiche d’une autre, ni son nom ni son rang', () => {
+    const count = CATALOGUE_BIBLES.length;
+    expect(new Set(CATALOGUE_BIBLES.map(({ sourceId }) => sourceId)).size).toBe(count);
+    expect(new Set(CATALOGUE_BIBLES.map(({ name }) => name)).size).toBe(count);
+    expect(new Set(CATALOGUE_BIBLES.map(({ position }) => position)).size).toBe(count);
+  });
+
+  test('la Néo-Crampon ne se confond pas avec la Crampon de 1894, déjà nommée « Bible Crampon »', () => {
+    expect(CATALOGUE_BIBLES.map(({ name }) => name)).toContain('Néo-Crampon');
+    expect(CATALOGUE_BIBLES.map(({ name }) => name)).not.toContain('Bible Crampon');
+  });
+
+  test('aucun statut décidé par un collaborateur : les textes sans preuve restent hors de la publique', () => {
+    const closed = sources.filter(({ rightsStatus }) => !isPublishableRightsStatus(rightsStatus));
+    const ids = closed.map(({ id }) => id);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        ...['bible-fillion', 'bible-tours', 'bible-crampon-1894', 'bible-vulgate', 'lectio'],
+        ...['messe-barroux', 'chapelet-documents', 'prieres', 'saints', 'examen'],
+      ]),
+    );
+  });
+
+  test('une fiche sans droit de publication dit ce qui reste à faire', () => {
+    const library = new Set(LIBRARY_SOURCES.map(({ id }) => id));
+    const silent = sources.filter(
+      ({ id, rightsStatus, toProve }) =>
+        library.has(id) && !isPublishableRightsStatus(rightsStatus) && toProve === undefined,
+    );
+    expect(silent.map(({ id }) => id)).toEqual([]);
   });
 
   test('si la licence demande de nommer l’auteur, l’app a la mention à montrer', () => {
@@ -47,41 +68,32 @@ describe('fiches de content/sources', () => {
 });
 
 describe('ordre et parties de la Bible', () => {
-  const books = (ids: string) => ids.split(' ').map((id) => ({ id }));
-  const listIds = (ordered: readonly { id: string }[]) => ordered.map(({ id }) => id).join(' ');
+  const books = readBibleBooks();
+  const ids = books.map(({ id }) => id);
 
-  test('les Maccabées se rangent juste avant saint Matthieu, sans qu’un livre se perde', () => {
-    expect(listIds(orderLikeVulgate(books('gn est 1m 2m jb is ml mt mc ap')))).toBe(
-      'gn est jb is ml 1m 2m mt mc ap',
-    );
+  test('73 livres, sans doublon', () => {
+    expect([ids.length, new Set(ids).size]).toEqual([73, 73]);
   });
 
-  test.each(['gn 1m 2m', 'gn 1m mt', 'gn mt'])('« %s » : liste incomplète, refusée', (ids) => {
-    expect(() => orderLikeVulgate(books(ids))).toThrow(/incomplète/);
-  });
-
-  test('chaque livre prend la partie ouverte avant lui', () => {
-    const sections = assignSections(books('gn ex jos est jb ps is ml 1m 2m mt jn ac jude ap'));
-    expect(sections.map(({ id, section }) => `${id} ${section}`)).toEqual([
-      'gn law',
-      'ex law',
-      'jos history',
-      'est history',
-      'jb wisdom',
-      'ps wisdom',
-      'is prophets',
-      'ml prophets',
-      '1m history',
-      '2m history',
-      'mt gospels',
-      'jn gospels',
-      'ac acts-and-letters',
-      'jude acts-and-letters',
-      'ap revelation',
+  test('ordre de la Vulgate : les Maccabées juste avant saint Matthieu, parmi les livres historiques', () => {
+    expect(ids.slice(ids.indexOf('ml'), ids.indexOf('mc') + 1)).toEqual(['ml', '1m', '2m', 'mt', 'mc']);
+    expect(books.filter(({ id }) => ['1m', '2m'].includes(id)).map(({ section }) => section)).toEqual([
+      'history',
+      'history',
     ]);
   });
 
-  test('un livre avant toute partie est refusé', () => {
-    expect(() => assignSections(books('ex gn'))).toThrow('Livre « ex » sans partie de la Bible.');
+  test('chaque partie commence par le livre attendu', () => {
+    const first = new Map<string, string>();
+    for (const { id, section } of books) if (!first.has(section)) first.set(section, id);
+    expect(Object.fromEntries(first)).toEqual({
+      law: 'gn',
+      history: 'jos',
+      wisdom: 'jb',
+      prophets: 'is',
+      gospels: 'mt',
+      'acts-and-letters': 'ac',
+      revelation: 'ap',
+    });
   });
 });

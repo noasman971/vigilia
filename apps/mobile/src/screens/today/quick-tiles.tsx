@@ -1,20 +1,26 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useExamination } from '../../companion/use-texts';
+import { usePhoneHour } from '../../liturgy/use-today';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 import { Icon, type IconName } from '../../ui/icon';
 import { PAGE_MARGIN } from '../../ui/page';
 import { Touchable } from '../../ui/touchable';
-import { hasAngelusText } from './day-moment';
+import { ANGELUS_ADDRESS, hasReginaTile } from './day-moment';
 import { useHourLink } from './hour-link';
+import { useAngelus } from './use-angelus';
 
-/** Quatre tuiles : la messe, le chapelet, l'heure du moment, l'examen ou les prières. Deux par rangée si le texte est grand. */
+/**
+ * Quatre tuiles : la messe, le chapelet, l'heure du moment, l'examen ou les prières ; au temps pascal, le *Regina cæli*. Deux
+ * par rangée si le texte est grand.
+ */
 export function QuickTiles({ date }: { readonly date: string }) {
   const router = useRouter();
   const { name, isNow, address } = useHourLink();
   const hasExamination = useExamination() !== null;
+  const hasRegina = hasReginaTile(useAngelus(), usePhoneHour());
   return (
     <View style={styles.tiles}>
       <Tile
@@ -29,10 +35,10 @@ export function QuickTiles({ date }: { readonly date: string }) {
         spoken={isNow ? `${name}, maintenant` : name}
         onPress={() => router.navigate(address)}
       />
-      {hasExamination ? (
+      {hasRegina ? (
+        <Tile icon="bell" label="Regina cæli" onPress={() => router.navigate(ANGELUS_ADDRESS)} />
+      ) : hasExamination ? (
         <Tile icon="list" label="Examen" onPress={() => router.navigate('/examen')} />
-      ) : hasAngelusText(date) ? (
-        <Tile icon="bell" label="Regina cæli" onPress={() => router.navigate('/angelus')} />
       ) : (
         <Tile icon="heart" label="Prières" onPress={() => router.navigate('/prieres')} />
       )}

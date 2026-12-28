@@ -82,6 +82,14 @@ describe('parseRosaryPlace', () => {
     expect(parseRosaryPlace('rosaire')).toBeNull();
   });
 
+  test('garde le grain et le nombre de pas ensemble, ou aucun des deux', () => {
+    const full = { ...PLACE, bead: 9, stepCount: 82 };
+    expect(parseRosaryPlace(full)).toEqual(full);
+    for (const patch of [{ bead: undefined }, { bead: -1 }, { stepCount: '82' }, { stepCount: 1.5 }]) {
+      expect(parseRosaryPlace({ ...full, ...patch })).toStrictEqual(PLACE);
+    }
+  });
+
   test('ne garde aucun champ de plus : ni total, ni date', () => {
     expect(parseRosaryPlace({ ...PLACE, total: 3 })).toEqual(PLACE);
   });

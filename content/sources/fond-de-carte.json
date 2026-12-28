@@ -7,6 +7,6 @@
   "license": "ODbL 1.0 pour les données d'OpenStreetMap ; schéma OpenMapTiles sous BSD et CC BY 4.0 ; mention obligatoire",
   "rightsStatus": "licence_ouverte",
   "proof": "https://openfreemap.org/, lu le 27 décembre 2026 : les mentions d'OpenMapTiles et d'OpenStreetMap « are required by their licenses », les données viennent d'OpenStreetMap. https://openmaptiles.org/docs/, lu le même jour : schéma « licensed under BSD + CC-BY », données sous ODbL.",
-  "digitalFile": "Textes : content/private/bibliotheque/fond-de-carte/, hors du dépôt, ignoré par Git.",
-  "note": "Décidé par Nadleycode, le 27 décembre 2026 : hors de Git pour son seul poids (45 Mo). L'ODbL demande de donner cette base à qui la demande : l'app dit comment."
+  "digitalFile": "Textes : content/private/bibliotheque/fond-de-carte/, hors du dépôt.",
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. 45 Mo. L'ODbL demande de donner cette base à qui la demande : l'app dit comment."
 }

@@ -4,10 +4,10 @@
   "authors": ["Scriptura (plan)", "Claude (gravures et titres des scènes)"],
   "edition": "Plan de lecture de la Bible en 260 jours. EPUB « Lectio Divina » de Scriptura (scriptura.fsspx.org), version 1.2, 26 décembre 2026.",
   "url": "https://scriptura.fsspx.org/",
-  "license": "Repris avec la permission écrite de Scriptura, en citant Scriptura",
-  "rightsStatus": "licence_ouverte",
-  "repositoryRightsStatus": "licence_ouverte",
-  "proof": "Mentions légales de Scriptura, https://scriptura.fsspx.org/fr/mentions-legales, partie « Propriété intellectuelle », lues le 27 décembre 2026 (page mise à jour le 6 décembre 2026) : « Reprendre les textes, par les EPUB, l'API publique ou le lecteur à intégrer, est bienvenu en citant Scriptura et la source de l'édition ; les données venues d'un tiers suivent leur propre licence, indiquée ci-dessus. »",
-  "digitalFile": "EPUB de Scriptura, sha256:1ea637a2235f963d140e0728f44f8f1034a1cb6d122de5312ae8344b305d39dd. Textes : content/bibliotheque/lectio/, dans le dépôt.",
-  "note": "Décidé par Nadleycode, le 27 décembre 2026. Le choix des gravures et le titre des scènes sont de Claude, à relire."
+  "license": "Plan de Scriptura, sans licence : la reprise des textes y est dite bienvenue en citant, ce n'est pas une permission écrite",
+  "rightsStatus": "a_clarifier",
+  "proof": "Mentions légales de Scriptura, https://scriptura.fsspx.org/fr/mentions-legales, partie « Propriété intellectuelle », lues le 27 décembre 2026 (page mise à jour le 6 décembre 2026). Elles réservent à l'éditeur la mise en forme, les corrections et la structure des textes, puis disent la reprise par les EPUB bienvenue « en citant Scriptura et la source de l'édition ». Phrase générale : ni une licence, ni un accord donné au projet.",
+  "digitalFile": "EPUB de Scriptura, sha256:1ea637a2235f963d140e0728f44f8f1034a1cb6d122de5312ae8344b305d39dd. Textes : content/private/bibliotheque/lectio/, hors du dépôt.",
+  "toProve": "L'accord écrit de Scriptura. D'ici là, le plan reste dans la bibliothèque privée, et la version publique suit un plan calculé par l'app (ADR 0016).",
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. Le choix des gravures et le titre des scènes sont de Claude, à relire."
 }

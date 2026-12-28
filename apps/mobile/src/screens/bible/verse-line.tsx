@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { StyleSheet, View, type TextStyle } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent, type TextStyle } from 'react-native';
 import type { Bible } from '../../library/library-types';
 import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
 import { RunText } from '../../prayer-text/run-text';
@@ -9,6 +9,8 @@ import { RADIUS, SPACE, TARGET, type ThemeColors } from '../../theme/tokens';
 import { Icon } from '../../ui/icon';
 import { Touchable } from '../../ui/touchable';
 import type { HighlightColor } from './bible-notes';
+import { MARGIN, MarginComment } from './comment-icons';
+import type { CommentMark } from './comment-marks';
 import { describeWash, HIGHLIGHT_NAMES, pickInkOnWash } from './highlight-paint';
 import type { ReadVerse } from './shelf';
 import type { VersePlaces } from './verse-places';
@@ -16,8 +18,11 @@ import { buildAnswerRuns, buildVerseRuns, SECOND_STYLE } from './verse-runs';
 
 /** Blanc au-dessus et au-dessous d'un verset, en part du corps. */
 const VERSE_GAP = 0.225;
+/** Signe d'une note du lecteur : une plume. La bulle est celle des commentaires, et se touche. */
 export const NOTE_ICON_SIZE = 15;
-const COMMENT_ICON_SIZE = 17;
+/** Haut du signe d'une note, et celui de l'icône de commentaire quand les deux se suivent. */
+const NOTE_TOP = SPACE[2];
+const UNDER_NOTE = NOTE_TOP + NOTE_ICON_SIZE + 2;
 /** Souligné d'un verset choisi. */
 export const describeChosen = (colors: ThemeColors): TextStyle => ({
   textDecorationLine: 'underline',
@@ -36,8 +41,9 @@ type VerseLineProps = {
   readonly hasNote: boolean;
   readonly places: VersePlaces;
   readonly onToggle: (verse: number) => void;
-  /** Ouvre le commentaire de ce verset, s'il en a un. */
-  readonly onComment?: (verse: number) => void;
+  /** Commentaire dont l'icône suit ce verset. */
+  readonly mark?: CommentMark;
+  readonly onComment: (verse: number) => void;
 };
 
 const say = ({ spoken, text }: ReadVerse): string => spoken ?? text;
@@ -53,7 +59,10 @@ function describeVerse({ verse, seconds = [], isChosen, color, hasNote }: VerseL
   };
 }
 
-/** Verset sur sa ligne, qui se choisit : son numéro rouge, son texte, la seconde Bible dessous, sa note en marge. */
+/**
+ * Verset sur sa ligne, qui se choisit : son numéro rouge, son texte, la seconde Bible dessous, sa note en marge. L'icône du
+ * commentaire est à côté de la touche du verset, jamais dedans : un lecteur d'écran n'y entrerait pas.
+ */
 export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
   const {
     verse,
@@ -65,21 +74,23 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
     hasNote,
     places,
     onToggle,
+    mark,
     onComment,
   } = props;
   const { name: theme, colors } = useAppTheme();
-  const { size } = usePrayerMetrics();
+  const { size, lineHeight } = usePrayerMetrics();
   const look = `${theme} ${color !== null}`;
   const paint = (runs: readonly PrayerRun[]): readonly PrayerRun[] =>
     color === null ? runs : runs.map((run) => ({ ...run, tone: pickInkOnWash(run.tone, theme) }));
-  return (
+  const place = ({ nativeEvent }: LayoutChangeEvent) => {
+    places.placeVerses(verse.number, [[verse.number, 0]]);
+    places.placeBlock(verse.number, nativeEvent.layout.y);
+  };
+  const line = (
     <Touchable
       {...describeVerse(props)}
       onPress={() => onToggle(verse.number)}
-      onLayout={({ nativeEvent }) => {
-        places.placeVerses(verse.number, [[verse.number, 0]]);
-        places.placeBlock(verse.number, nativeEvent.layout.y);
-      }}
+      onLayout={mark === undefined ? place : undefined}
       style={[
         styles.verse,
         { paddingVertical: size * VERSE_GAP },
@@ -105,21 +116,20 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
           />
         </View>
       ))}
-      {onComment !== undefined && (
-        <Touchable
-          accessibilityLabel={`Commentaire du verset ${verse.number}`}
-          onPress={() => onComment(verse.number)}
-          style={styles.comment}
-        >
-          <Icon name="note" size={COMMENT_ICON_SIZE} color={colors.rubric} />
-        </Touchable>
-      )}
       {hasNote && (
         <View style={styles.note}>
-          <Icon name="note" size={NOTE_ICON_SIZE} color={colors.rubric} />
+          <Icon name="pen" size={NOTE_ICON_SIZE} color={colors.rubric} />
         </View>
       )}
     </Touchable>
+  );
+  if (mark === undefined) return line;
+  const firstLine = size * VERSE_GAP + (lineHeight - MARGIN.icon) / 2;
+  return (
+    <View onLayout={place}>
+      {line}
+      <MarginComment mark={mark} onComment={onComment} top={hasNote ? UNDER_NOTE : firstLine} />
+    </View>
   );
 });
 
@@ -132,6 +142,5 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.small,
   },
   second: { paddingTop: SPACE[1] },
-  comment: { position: 'absolute', top: 0, right: -SPACE[4], alignItems: 'center' },
-  note: { position: 'absolute', top: SPACE[2], right: -(NOTE_ICON_SIZE + 1) },
+  note: { position: 'absolute', top: NOTE_TOP, right: -(NOTE_ICON_SIZE + 1) },
 });

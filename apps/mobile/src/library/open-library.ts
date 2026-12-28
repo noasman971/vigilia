@@ -12,8 +12,8 @@ import { asChoice, asInteger, asText } from './read-fields.ts';
 import { parseRosaryTexts } from './rosary-texts.ts';
 
 /**
- * Installée à côté de la base de contenu, sous son propre nom. 127 Mo avec les Bibles, les commentaires, la messe
- * et la carte des églises, et de la marge.
+ * Installée à côté de la base de contenu, sous son propre nom. La bibliothèque d'essai fait 101 Mo le 28 décembre 2026,
+ * sans le français de la messe ni le fond de carte ; le reste est de la marge.
  */
 export const LIBRARY_IDENTITY: DatabaseIdentity = { prefix: 'bibliotheque', requiredBytes: 160_000_000 };
 

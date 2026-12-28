@@ -14,16 +14,19 @@ const END_ROOM = String.fromCharCode(0xa0);
 type BibleHeaderProps = {
   /** « Genèse 1 ». */
   readonly chapterName: string;
+  /** « Fillion », ou « Fillion et Vulgate ». */
+  readonly versionName: string;
   readonly isBookmarked: boolean;
   readonly onSearch: () => void;
   readonly onOptions: () => void;
   readonly onChooseChapter: () => void;
+  readonly onChooseVersion: () => void;
   readonly onBookmark: () => void;
 };
 
-/** En-tête de la Bible, qui reste en haut : chercher, régler, changer de chapitre, poser un signet. */
+/** En-tête de la Bible, qui reste en haut : chercher, régler, changer de chapitre ou de version, poser un signet. */
 export function BibleHeader(props: BibleHeaderProps) {
-  const { chapterName, isBookmarked, onChooseChapter } = props;
+  const { chapterName, versionName, isBookmarked, onChooseChapter, onChooseVersion } = props;
   const { colors } = useAppTheme();
   return (
     <View style={[styles.header, { borderColor: colors.hairline }]}>
@@ -44,6 +47,15 @@ export function BibleHeader(props: BibleHeaderProps) {
             {chapterName + END_ROOM}
           </AppText>
           <Icon name="down" size={ARROW_SIZE} />
+        </Touchable>
+        <Touchable
+          accessibilityLabel={`${versionName}, changer de version`}
+          onPress={onChooseVersion}
+          style={styles.version}
+        >
+          <AppText type="label" family={FONT.touch} tone="inkSoft" style={styles.versionName}>
+            {versionName + END_ROOM}
+          </AppText>
         </Touchable>
         <RoundButton
           icon="bookmark"
@@ -70,4 +82,6 @@ const styles = StyleSheet.create({
     gap: SPACE[2],
   },
   chapterName: { flexShrink: 1 },
+  version: { maxWidth: '46%', paddingHorizontal: SPACE[2] },
+  versionName: { textAlign: 'right' },
 });

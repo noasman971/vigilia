@@ -82,6 +82,8 @@ export function PicturePair({ children }: { readonly children: ReactNode }) {
 }
 
 const CARD_RATIO = 173 / 126;
+/** Le cadre rouge, dit au lecteur d'écran : le même mot que sous l'heure du moment (`hour-sizes.ts`). */
+const NOW_WORD = 'maintenant';
 
 /** Carte d'une paire : la gravure, et les mots dessous. */
 export function PictureCard({
@@ -99,6 +101,9 @@ export function PictureCard({
   return (
     <Touchable
       onPress={onPress}
+      accessibilityLabel={
+        isNow ? [words.title, words.text, NOW_WORD].filter((word) => Boolean(word)).join(', ') : undefined
+      }
       style={[
         styles.card,
         !shape.isNarrow && styles.half,

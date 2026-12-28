@@ -50,13 +50,13 @@ function SearchLink() {
 function SeasonTile() {
   const router = useRouter();
   const { date, day } = useTodayView();
-  const { title, gravure } = describeSeason(date);
+  const { title, gravure, focus } = describeSeason(date);
   const frenchTitle = nameDay(useDayWords(), date);
   return (
     <PictureTile
       isWide
       gravure={gravure}
-      focus={[50, 30]}
+      focus={focus}
       ground={useDayGround(day?.color?.color ?? null)}
       title={title}
       text={frenchTitle ?? day?.title}
@@ -66,7 +66,7 @@ function SeasonTile() {
   );
 }
 
-/** Chaque partie de l'app. Sans livres ni saints : la Bible et les fêtes à leur place. */
+/** Chaque partie de l'app. Sans livres, la Bible à leur place ; sans vies de saints, pas de tuile pour eux. */
 function PartTiles() {
   const router = useRouter();
   const lectio = useLectioSummary();
@@ -124,11 +124,19 @@ function PartTiles() {
         title={hasBooks ? 'Livres' : 'Bible'}
         onPress={() => router.navigate(hasBooks ? '/livres' : '/bible')}
       />
+      {hasSaints && (
+        <PictureTile
+          gravure="f-toussaint"
+          ground={grounds.rose}
+          title="Les saints"
+          onPress={() => router.navigate('/saints')}
+        />
+      )}
       <PictureTile
-        gravure="f-toussaint"
-        ground={grounds.rose}
-        title={hasSaints ? 'Les saints' : 'Grandes fêtes'}
-        onPress={() => router.navigate(hasSaints ? '/saints' : '/fetes')}
+        gravure="f-dieu"
+        ground={grounds.azure}
+        title="Grandes fêtes"
+        onPress={() => router.navigate('/fetes')}
       />
     </>
   );

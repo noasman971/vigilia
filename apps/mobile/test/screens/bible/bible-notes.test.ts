@@ -10,6 +10,8 @@ import {
   listHighlights,
   listMarkedBibles,
   listNotes,
+  MAX_MARKS,
+  outgrows,
   parseBibleNotes,
   toggleBookmark,
   toggleHighlight,
@@ -116,6 +118,33 @@ describe('noter', () => {
   });
 });
 
+describe('réserve pleine', () => {
+  const makeMarks = (count: number): BibleNotes => ({
+    ...EMPTY_NOTES,
+    marks: Array.from({ length: count }, (_, index) => ({
+      ...{ ...JOHN, book: 'ps', chapter: index + 1 },
+      ...{ id: `b-${index}`, kind: 'bookmark', at: count - index },
+    })),
+  });
+  const full = makeMarks(MAX_MARKS);
+
+  it('une marque de plus la dépasse, sans pousser la plus ancienne dehors', () => {
+    const next = writeNote(full, HERE, [16], 'ma note', 9999);
+    expect(next.marks.at(-1)).toEqual(full.marks.at(-1));
+    expect(outgrows(full, next)).toBe(true);
+    expect(outgrows(makeMarks(MAX_MARKS - 1), full)).toBe(false);
+  });
+
+  it('changer une marque ou en ôter une reste permis, même au-delà', () => {
+    const beyond = makeMarks(MAX_MARKS + 5);
+    const [first] = beyond.marks;
+    expect(outgrows(beyond, toggleBookmark(beyond, [first!], 9999))).toBe(false);
+    expect(outgrows(beyond, { ...beyond, layout: 'lines' })).toBe(false);
+    // Relue, elle garde tout : une ancienne marque ne s'ôte jamais.
+    expect(saveAndRead(beyond).marks).toHaveLength(MAX_MARKS + 5);
+  });
+});
+
 describe('choisir sa Bible', () => {
   const PAIR: BibleNotes = { ...EMPTY_NOTES, bible: 'fillion', second: 'vulgate' };
 
@@ -157,6 +186,12 @@ describe('enregistrement', () => {
   it('tout se relit, du plus récent au plus ancien', () => {
     expect(saveAndRead(FULL)).toEqual(FULL);
     expect(FULL.marks.map(({ kind }) => kind)).toEqual(['note', 'bookmark', 'highlight']);
+  });
+
+  it('les icônes de commentaire cachées le restent ; montrées, rien ne s’écrit de plus', () => {
+    expect(saveAndRead({ ...FULL, areCommentsHidden: true }).areCommentsHidden).toBe(true);
+    expect(saveAndRead({ ...FULL, areCommentsHidden: false })).toEqual(FULL);
+    expect(parseBibleNotes({ areCommentsHidden: 'oui' })).toEqual(EMPTY_NOTES);
   });
 
   it('une marque abîmée ne fait perdre aucune des autres', () => {

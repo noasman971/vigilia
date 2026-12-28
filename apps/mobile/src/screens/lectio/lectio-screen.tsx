@@ -21,7 +21,7 @@ import { Fold } from '../../ui/fold';
 import { NumberedSteps } from '../../ui/numbered-steps';
 import { PageHeader, PageText, ScrollPage, SectionTitle, useGoBack } from '../../ui/page';
 import { PillButton, RoundButton } from '../../ui/pills';
-import { Row, RowGroup } from '../../ui/rows';
+import { RowGroup } from '../../ui/rows';
 import { Touchable } from '../../ui/touchable';
 import { countWords } from '../confession/fault-words';
 import {
@@ -30,18 +30,12 @@ import {
   nameGroup,
   nameOldPassages,
   namePassage,
+  presentPlan,
   readLectioDay,
   type LectioGroup,
 } from './lectio-words';
 import { useFindBook } from './use-lectio';
 
-const PRESENTATION =
-  'Prier avec la Bible : un passage de l’Ancien Testament, un chapitre du Nouveau, puis le silence. En 260 jours, toute la Bible est lue. Les psaumes sont dans les heures de l’office.';
-const SOURCES = [
-  'Le découpage des 260 jours vient du plan de lecture de Scriptura, la bibliothèque numérique de la Fraternité Saint-Pie X (scriptura.fsspx.org), version 1.2 du 26 décembre 2026.',
-  'Le texte est celui de la Bible commentée de l’abbé Fillion.',
-  'Les gravures de la Bible sont surtout de Gustave Doré (1866), avec quelques planches de Julius Schnorr von Carolsfeld (1860) et d’anciens graveurs. Toutes sont dans le domaine public.',
-];
 /** Le titre remonte sur le pied de la gravure. */
 const HERO = { rise: 92, fadeFrom: 0.58, fadeTo: 0.9, leastRatio: 0.8 } as const;
 const PILL_ALPHA = 'a8';
@@ -63,7 +57,7 @@ function LectioPage({ plan }: { readonly plan: LectioPlan }) {
   const { lectio } = useDiary();
   const findBook = useFindBook();
   const [day, setDay] = useState(1);
-  const [sheet, setSheet] = useState<'day' | 'sources' | null>(null);
+  const [isDayOpen, setDayOpen] = useState(false);
   const readCount = Object.keys(lectio.read).length;
   return (
     <>
@@ -71,7 +65,7 @@ function LectioPage({ plan }: { readonly plan: LectioPlan }) {
         <Hero plan={plan} />
         {readCount === 0 ? (
           <View style={styles.presentation}>
-            <PageText>{PRESENTATION}</PageText>
+            <PageText>{presentPlan(plan)}</PageText>
           </View>
         ) : (
           <Progress count={readCount} />
@@ -91,33 +85,14 @@ function LectioPage({ plan }: { readonly plan: LectioPlan }) {
                 group={group}
                 onPress={(next) => {
                   setDay(next);
-                  setSheet('day');
+                  setDayOpen(true);
                 }}
               />
             </Fold>
           ))}
         </RowGroup>
-        <View style={styles.sources}>
-          <RowGroup>
-            <Row title="D’où viennent le plan et les gravures" onPress={() => setSheet('sources')} />
-          </RowGroup>
-        </View>
       </ScrollPage>
-      <DaySheet plan={plan} day={day} visible={sheet === 'day'} onClose={() => setSheet(null)} />
-      <BottomSheet
-        visible={sheet === 'sources'}
-        title="Le plan et les gravures"
-        variant="tall"
-        onClose={() => setSheet(null)}
-      >
-        <View style={styles.texts}>
-          {SOURCES.map((text) => (
-            <AppText key={text} type="ui" family={FONT.text}>
-              {text}
-            </AppText>
-          ))}
-        </View>
-      </BottomSheet>
+      <DaySheet plan={plan} day={day} visible={isDayOpen} onClose={() => setDayOpen(false)} />
     </>
   );
 }
@@ -315,7 +290,5 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
     borderRadius: RADIUS.medium,
   },
-  sources: { paddingTop: SPACE[4] },
-  texts: { gap: SPACE[3] },
   buttons: { flexDirection: 'row', gap: SPACE[3], paddingTop: SPACE[4] },
 });

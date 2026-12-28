@@ -10,7 +10,7 @@ import { RoundButton } from '../../ui/pills';
 const MAX_LENGTH = 80;
 
 type PlaceFieldProps = {
-  /** Lieu d'où l'on cherche, écrit tant qu'on ne tape rien. */
+  /** Lieu d'où l'on cherche, écrit tant qu'on ne tape rien ; sans lieu, ce qu'on peut taper. */
   readonly placeName: string;
   readonly value: string;
   readonly onChange: (typed: string) => void;

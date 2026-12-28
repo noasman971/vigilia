@@ -15,8 +15,14 @@ export type Commentator = (typeof COMMENTATORS)[number];
 export const NOTE_KINDS = ['Résolution', 'Conseil reçu', 'Pénitence', 'Note'] as const;
 export type NoteKind = (typeof NOTE_KINDS)[number];
 
-/** Faute cochée : combien de fois ; `text` si le lecteur l'a écrite lui-même. */
-export type Fault = { readonly count: number; readonly text?: string };
+/**
+ * Faute cochée : combien de fois ; `text` si le lecteur l'a écrite lui-même. `question` : ce que demandait l'examen, car
+ * une autre question peut prendre sa place. Une faute gardée avant le 28 décembre 2026 ne l'a pas.
+ */
+export type Fault = { readonly count: number; readonly text?: string; readonly question?: string };
+
+/** Faute à cocher, à compter ou à retirer : la place de la question, et la question même si on la sait. */
+export type FaultMark = { readonly id: string; readonly question?: string };
 
 export type NotebookNote = {
   readonly id: string;
@@ -44,7 +50,7 @@ export type Lectio = {
 };
 
 export type Diary = {
-  /** Par question, « c4.2 ». */
+  /** Par place dans l'examen, « c4.2 » ; « c4.2 » et la question, si une autre tenait déjà cette place (`findFaultKey`). */
   readonly faults: Readonly<Record<string, Fault>>;
   /** Date de la dernière confession, `2026-12-26` ; vide : inconnue. */
   readonly lastConfession: string;
@@ -75,7 +81,8 @@ export const EMPTY_DIARY: Diary = {
 };
 
 export const MAX_NOTE = 2000;
-const MAX_NOTES = 500;
+/** Au-delà, l'écran ne propose plus d'écrire. Une note écrite, elle, ne s'ôte jamais pour faire de la place. */
+export const MAX_NOTES = 500;
 
 const isText = (value: unknown): value is string => typeof value === 'string';
 const isCount = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value);
@@ -89,7 +96,8 @@ export const isFault = (value: unknown): value is Fault =>
   isRecord(value) &&
   isCount(value.count) &&
   value.count > 0 &&
-  (value.text === undefined || isText(value.text));
+  (value.text === undefined || isText(value.text)) &&
+  (value.question === undefined || isText(value.question));
 const isVerses = (value: unknown): value is KeptVerse[] => Array.isArray(value) && value.every(isText);
 export const isNote = (value: unknown): value is NotebookNote =>
   isRecord(value) &&
@@ -127,7 +135,7 @@ export function parseDiary(stored: unknown): Diary {
   return {
     faults: readRecord(source.faults, isFault),
     lastConfession: isConfessionDate(lastConfession) ? lastConfession : '',
-    notebook: Array.isArray(notebook) ? notebook.filter(isNote).slice(0, MAX_NOTES) : [],
+    notebook: Array.isArray(notebook) ? notebook.filter(isNote) : [],
     lectio: parseLectio(source.lectio),
     commentator: isKnown ? (commentator as Commentator | null) : EMPTY_DIARY.commentator,
     isCardDark: source.isCardDark === true,
@@ -142,22 +150,39 @@ const without = <T>(record: Readonly<Record<string, T>>, key: string): Record<st
 
 export const countFaults = ({ faults }: Diary): number => Object.keys(faults).length;
 
-/** Coche une question, ou la décoche. */
-export function toggleFault(diary: Diary, id: string): Diary {
-  const isChecked = id in diary.faults;
-  return {
-    ...diary,
-    faults: isChecked ? without(diary.faults, id) : { ...diary.faults, [id]: { count: 1 } },
-  };
+/**
+ * Clé de cette faute dans `Diary`. Elle se cherche à chaque changement : rejoué sur ce que le coffre gardait d'un examen
+ * plus ancien, il trouve peut-être la même question ailleurs, ou une autre à sa place, à laquelle ne pas toucher.
+ */
+function findFaultKey({ faults }: Diary, { id, question }: FaultMark): string {
+  if (question === undefined) return id;
+  const kept = Object.keys(faults).find((key) => faults[key]?.question === question);
+  return kept ?? (faults[id]?.question === undefined ? id : `${id} ${question}`);
+}
+
+/**
+ * Coche une question. Déjà cochée, elle garde son nombre : le changement peut se rejouer sur ce que le coffre gardait, et
+ * que l'écran ne montrait pas encore.
+ */
+export function checkFault(diary: Diary, mark: FaultMark): Diary {
+  const key = findFaultKey(diary, mark);
+  if (key in diary.faults) return diary;
+  return { ...diary, faults: { ...diary.faults, [key]: { count: 1, question: mark.question } } };
+}
+
+export function removeFault(diary: Diary, mark: FaultMark): Diary {
+  const key = findFaultKey(diary, mark);
+  return key in diary.faults ? { ...diary, faults: without(diary.faults, key) } : diary;
 }
 
 /** Change le nombre de fois ; jamais moins d'une. */
-export function countFault(diary: Diary, id: string, change: number): Diary {
-  const fault = diary.faults[id];
+export function countFault(diary: Diary, mark: FaultMark, change: number): Diary {
+  const key = findFaultKey(diary, mark);
+  const fault = diary.faults[key];
   if (fault === undefined) return diary;
   return {
     ...diary,
-    faults: { ...diary.faults, [id]: { ...fault, count: Math.max(1, fault.count + change) } },
+    faults: { ...diary.faults, [key]: { ...fault, count: Math.max(1, fault.count + change) } },
   };
 }
 
@@ -178,12 +203,12 @@ export const addNote = (diary: Diary, note: Omit<NotebookNote, 'isDone'>): Diary
     ? diary
     : {
         ...diary,
-        notebook: [{ ...note, text: note.text.trim(), isDone: false }, ...diary.notebook].slice(0, MAX_NOTES),
+        notebook: [{ ...note, text: note.text.trim(), isDone: false }, ...diary.notebook],
       };
 
-export const toggleNote = (diary: Diary, id: string): Diary => ({
+export const markNote = (diary: Diary, id: string, isDone: boolean): Diary => ({
   ...diary,
-  notebook: diary.notebook.map((note) => (note.id === id ? { ...note, isDone: !note.isDone } : note)),
+  notebook: diary.notebook.map((note) => (note.id === id ? { ...note, isDone } : note)),
 });
 
 export const removeNote = (diary: Diary, id: string): Diary => ({

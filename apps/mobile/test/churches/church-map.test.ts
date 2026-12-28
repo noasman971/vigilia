@@ -1,8 +1,10 @@
 // La carte : distances, gestes, et regroupement des églises.
 import { describe, expect, it } from 'vitest';
 import { foldWords, measureDistance, projectLat, projectLon } from '../../src/churches/church-geometry.ts';
-import { describeScale, moveCamera, placePoint, readPoint } from '../../src/churches/map-camera.ts';
-import { clusterPoints, measureClusterRadius } from '../../src/churches/map-clusters.ts';
+import { describeScale, moveCamera, placePoint, readBox, readPoint } from '../../src/churches/map-camera.ts';
+import { clusterPoints, measureClusterRadius, projectEvery } from '../../src/churches/map-clusters.ts';
+import { hasMapGround } from '../../src/churches/map-tiles.ts';
+import type { Library } from '../../src/library/library-types.ts';
 
 const MONTREAL = { lat: 45.5, lon: -73.57 };
 const PARIS = { lat: 48.86, lon: 2.35 };
@@ -42,6 +44,26 @@ describe('la carte', () => {
     expect(moveCamera(CAMERA, SIZE, 0, 0, 0.0001).reach).toBe(9000);
     expect(moveCamera({ ...CAMERA, reach: 9000 }, SIZE, 0, 5000, 1).lat).toBeLessThanOrEqual(70);
   });
+});
+
+describe('le fond de carte', () => {
+  const makeLibrary = (names: readonly string[]) =>
+    ({ readDocument: (name: string) => (names.includes(name) ? {} : null) }) as unknown as Library;
+
+  it('manque : pas de carte ; ses morceaux sont là : elle revient d’elle-même', () => {
+    // Paris et Montréal, au premier niveau du fond.
+    const library = makeLibrary(['map/4/8/5']);
+    expect(hasMapGround(makeLibrary([]), PARIS)).toBe(false);
+    expect(hasMapGround(library, PARIS)).toBe(true);
+    expect(hasMapGround(library, MONTREAL)).toBe(false);
+  });
+});
+
+it('de loin, seules les églises du cadre se comptent', () => {
+  const lists = [Float64Array.of(45.5, -73.57, NaN, -73.57, 48.86, 2.35)];
+  const box = readBox({ ...MONTREAL, reach: 300 }, SIZE, 1.7);
+  expect([...projectEvery(lists, box)]).toHaveLength(1);
+  expect([...projectEvery(lists, [-90, -180, 90, 180])]).toHaveLength(2);
 });
 
 describe('les groupes', () => {

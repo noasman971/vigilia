@@ -8,8 +8,13 @@ import {
   restartReminder,
   type ConfessionReminder,
 } from '../../src/companion/confession-reminder.ts';
-import { planConfessionReminders } from '../../src/screens/confession/reminder-words.ts';
 import { parseDiary } from '../../src/companion/diary.ts';
+import {
+  planConfessionReminders,
+  writeReminder,
+  type ChurchChoice,
+} from '../../src/screens/confession/reminder-words.ts';
+import { EVERY_EVENING, goNorth, openChurches, PLACE } from '../churches/directory-fixtures.ts';
 
 /** Dimanche 27 décembre 2026, 14 h. */
 const NOW = { date: '2026-12-27', time: { hour: 14, minute: 0 } };
@@ -55,26 +60,65 @@ it('se dit en une ligne', () => {
   expect(describeReminder(start({}), NOW, '')).toBe('Chaque mois. Prochain : samedi 2 janvier');
 });
 
-it('se confie d’avance, jour par jour, en laissant l’écran respirer', async () => {
-  let pauses = 0;
-  const plan = await planConfessionReminders(
-    start({ rhythm: 'week', weekday: 6 }),
-    { directory: null, place: { name: 'Lieu', lat: 0, lon: 0 }, onlyTraditional: false },
-    new Date(2026, 11, 27, 14),
-    () => Promise.resolve(void (pauses += 1)),
-  );
-  expect(plan).toHaveLength(26);
-  expect(pauses).toBe(26);
-  expect(plan[0]).toEqual({
-    ...{ id: 'confession:2027-01-02', date: '2027-01-02', time: { hour: 10, minute: 0 } },
-    ...{ title: 'Le moment de se confesser', body: '' },
+/** On confesse chaque soir, de 17 h à 18 h, à 1,2 km du lieu. */
+const directory = openChurches({ ember: [{ lat: goNorth(1.2), rules: [EVERY_EVENING] }] });
+const NEAR: ChurchChoice = { directory, place: PLACE, onlyTraditional: false };
+
+describe('ce qu’il dit', () => {
+  const plan = async (change: Partial<ConfessionReminder>, choice = NEAR) => {
+    let pauses = 0;
+    const reminders = await planConfessionReminders(
+      start({ rhythm: 'week', weekday: 6, ...change }),
+      choice,
+      new Date(2026, 11, 27, 14),
+      () => Promise.resolve(void (pauses += 1)),
+    );
+    return { reminders, pauses };
+  };
+
+  it('discret au départ : ni confession, ni église, même près de l’une d’elles', async () => {
+    const { reminders } = await plan({});
+    expect(reminders).toHaveLength(26);
+    expect(reminders[0]).toEqual({
+      ...{ id: 'confession:2027-01-02', date: '2027-01-02', time: { hour: 10, minute: 0 } },
+      ...{ title: 'Le moment que vous avez choisi', body: '' },
+    });
+    const words = reminders.map(({ title, body }) => title + body).join(' ');
+    expect(words).not.toMatch(/confess|église|péché|prêtre/iu);
+  });
+
+  it('précis, si la personne le choisit : il laisse l’écran respirer entre deux églises', async () => {
+    const { reminders, pauses } = await plan({ wording: 'named' });
+    expect([reminders.length, pauses]).toEqual([26, 26]);
+    expect(reminders[0]?.title).toBe('Le moment de se confesser');
+    expect(reminders[0]?.body).toMatch(
+      /^Église inventée, à 1,2 km\. Confession : .+ 18\sh\. Horaire vérifié le 1er décembre 2026\.$/u,
+    );
+  });
+
+  it.each([
+    ['sans lieu choisi', { ...NEAR, place: null }],
+    ['sans les églises', { ...NEAR, directory: null }],
+  ])('précis, %s : il ne nomme aucune église', (_, choice) => {
+    expect(writeReminder(start({ wording: 'named' }), choice, new Date(2027, 0, 2, 10))).toEqual({
+      ...{ title: 'Le moment de se confesser', body: '' },
+    });
   });
 });
 
 describe('enregistrement', () => {
   it('se relit tel quel', () => {
-    const reminder = start({ rhythm: 'first-friday', time: { hour: 17, minute: 30 } });
+    const reminder = start({
+      ...{ rhythm: 'first-friday', time: { hour: 17, minute: 30 }, wording: 'named' },
+    });
     expect(parseDiary(JSON.parse(JSON.stringify({ reminder }))).reminder).toEqual(reminder);
+  });
+
+  it('gardé avant que le choix n’existe, il devient discret', () => {
+    const { wording, ...former } = start({ rhythm: 'week' });
+    expect(wording).toBe('discreet');
+    expect(parseConfessionReminder(former)).toEqual({ ...former, wording: 'discreet' });
+    expect(parseConfessionReminder({ ...former, wording: 'autre' }).wording).toBe('discreet');
   });
 
   it.each([

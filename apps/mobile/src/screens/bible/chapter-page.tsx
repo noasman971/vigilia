@@ -24,6 +24,7 @@ import { PictureFigure } from '../../ui/picture-cards';
 import { Row, RowGroup } from '../../ui/rows';
 import { Screen } from '../../ui/screen';
 import { Touchable } from '../../ui/touchable';
+import { linkToIntroduction } from './bible-address';
 import { listHighlights, listNotes, type VerseLayout } from './bible-notes';
 import type { SamePlaces } from './chapter-match';
 import { ChapterText, SecondChapters, type SecondText } from './chapter-text';
@@ -62,9 +63,6 @@ type ChapterPageProps = {
   readonly layout: VerseLayout;
   readonly samePlaces: SamePlaces;
   readonly header: ReactNode;
-  /** « Bible Fillion », ou les deux versions qu'on lit. */
-  readonly versionName: string;
-  readonly onChooseVersion: () => void;
   readonly onOpen: (book: BookId, chapter: number) => void;
   /** D'où vient ce chapitre ; `null` : il est là, sans mouvement. */
   readonly arrival: ChapterArrival | null;
@@ -90,7 +88,7 @@ function describeArrival(arrival: ChapterArrival | null, rank: 0 | 1 | 2): Entra
 
 /** Un chapitre entier. À monter de neuf pour chaque chapitre : la page repart d'en haut, sans verset choisi. */
 export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
-  const { opening, second, samePlaces, versionName, onChooseVersion, onOpen } = props;
+  const { opening, second, samePlaces, onOpen } = props;
   const { reading, book, chapter } = opening;
   const { top } = useSafeAreaInsets();
   const { tabSpace } = useBottomSpace();
@@ -104,7 +102,7 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
   useLayoutEffect(() => places.attach(scrollRef.current), [places]);
   const { isWhole } = useStagedPage(target !== null || verses.length <= SHORT_PAGE_BLOCKS);
   useImperativeHandle(ref, () => ({ readTopVerse: places.readTopVerse }), [places]);
-  const comments = useChapterComments(opening);
+  const comments = useChapterComments({ bible: reading.bible.id, book, chapter }, verses);
   const [commentedVerse, setCommentedVerse] = useState<number | null>(null);
   const [isCommenting, setCommenting] = useState(false);
   const openComment = useCallback(
@@ -130,13 +128,7 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
           showsVerticalScrollIndicator={false}
         >
           <LibraryNotice />
-          <ChapterHead
-            opening={opening}
-            versionName={versionName}
-            comments={comments}
-            arrival={props.arrival}
-            onChooseVersion={onChooseVersion}
-          />
+          <ChapterHead opening={opening} comments={comments} arrival={props.arrival} />
           {verses.length === 0 ? (
             <PageText>Ce chapitre n’a pas pu s’ouvrir.</PageText>
           ) : (
@@ -148,7 +140,7 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
               colors={listHighlights(notes, samePlaces.verses)}
               noted={new Set(listNotes(notes, samePlaces.verses).flatMap((note) => note.verses))}
               places={places}
-              commented={comments.verses}
+              comments={comments}
               onComment={openComment}
               onChoose={setChosen}
               entrance={describeArrival(props.arrival, 2)}
@@ -171,6 +163,7 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
         {commentedVerse !== null && (
           <CommentarySheet
             visible={isCommenting}
+            bible={reading.bible.id}
             book={book}
             chapter={chapter}
             verse={commentedVerse}
@@ -186,21 +179,14 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
 
 type ChapterHeadProps = {
   readonly opening: Opening;
-  readonly versionName: string;
   readonly comments: ChapterComments;
   readonly arrival: ChapterArrival | null;
-  readonly onChooseVersion: () => void;
 };
 
-/** Titre de la page : une gravure, le nom latin du livre, le chapitre, la version et l'introduction. */
-function ChapterHead({
-  opening: { book, chapter },
-  versionName,
-  comments,
-  arrival,
-  onChooseVersion,
-}: ChapterHeadProps) {
+/** Titre de la page : une gravure, le nom latin du livre, le chapitre, l'introduction et le sommaire. */
+function ChapterHead({ opening: { book, chapter }, comments, arrival }: ChapterHeadProps) {
   const router = useRouter();
+  const { introducer, title } = comments;
   const { ink } = useSectionGround(book.id === PSALMS ? 'gold' : 'azure');
   const gravure = BOOK_GRAVURES[book.id];
   return (
@@ -217,35 +203,23 @@ function ChapterHead({
         <AppText type="day" heading style={styles.centered}>
           {nameChapterAlone(book, chapter)}
         </AppText>
-        <View style={styles.links}>
-          <HeadLink label={versionName} hint="changer de version" onPress={onChooseVersion} />
-          {comments.hasIntroduction && (
-            <HeadLink
-              label="Introduction"
-              onPress={() => router.navigate({ pathname: '/bible/introduction', params: { livre: book.id } })}
-            />
-          )}
-        </View>
-        {comments.title !== null && (
+        {introducer !== null && (
+          <Touchable
+            onPress={() => router.navigate(linkToIntroduction(book.id, introducer))}
+            style={styles.link}
+          >
+            <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.underlined}>
+              Introduction
+            </AppText>
+          </Touchable>
+        )}
+        {title !== null && (
           <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.centered}>
-            {comments.title}
+            {title}
           </AppText>
         )}
       </Entrance>
     </View>
-  );
-}
-
-type HeadLinkProps = { readonly label: string; readonly hint?: string; readonly onPress: () => void };
-
-/** Mot souligné sous le titre. */
-function HeadLink({ label, hint, onPress }: HeadLinkProps) {
-  return (
-    <Touchable accessibilityLabel={hint === undefined ? label : `${label}, ${hint}`} onPress={onPress}>
-      <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.link}>
-        {label}
-      </AppText>
-    </Touchable>
   );
 }
 
@@ -281,6 +255,6 @@ const styles = StyleSheet.create({
   head: { paddingTop: SPACE[4] },
   titles: { alignItems: 'center', gap: SPACE[1], paddingHorizontal: SPACE[5], paddingBottom: SPACE[4] },
   centered: { textAlign: 'center' },
-  links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: SPACE[4] },
-  link: { textDecorationLine: 'underline' },
+  link: { paddingHorizontal: SPACE[4] },
+  underlined: { textDecorationLine: 'underline' },
 });

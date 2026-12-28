@@ -1,22 +1,6 @@
 {
   "assets": [
     {
-      "path": "apps/mobile/assets/fonts/Cormorant_500Medium.ttf",
-      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
-      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
-      "rightsStatus": "licence_ouverte",
-      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
-      "sha256": "a7a0020882346bb68c661b4f2174049c2bf0bf31514d2cc6691575a0c4a217ce"
-    },
-    {
-      "path": "apps/mobile/assets/fonts/Cormorant_500Medium_Italic.ttf",
-      "origin": "Paquet npm @expo-google-fonts/cormorant 0.4.2, repris sans modification. Voir apps/mobile/ASSETS.md.",
-      "license": "OFL-1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
-      "rightsStatus": "licence_ouverte",
-      "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-cormorant.txt ; fichier identique à celui de l'archive expo-google-fonts-cormorant-0.4.2.tgz (SHA-256 51a2080c162bb9f737b571c72da09842bce6cfe18a2109cfbda2981acb31c1cb).",
-      "sha256": "ac076af0b2e090f6767e021caa43af6a527f547a1f8a3b54c415e7214e480dfe"
-    },
-    {
       "path": "apps/mobile/assets/fonts/EBGaramond_400Regular.ttf",
       "origin": "Paquet npm @expo-google-fonts/eb-garamond 0.4.3, repris sans modification. Voir apps/mobile/ASSETS.md.",
       "license": "OFL-1.1, Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)",
@@ -47,22 +31,6 @@
       "rightsStatus": "licence_ouverte",
       "proof": "Texte de la licence joint : apps/mobile/assets/fonts/OFL-eb-garamond.txt ; fichier identique à celui de l'archive expo-google-fonts-eb-garamond-0.4.3.tgz (SHA-256 4b394f925314ad33790d571812b99370612ed40ca470ac64f9a98ab637dfea20).",
       "sha256": "32638f825bcb55d6940914fa0c3facdc81ce50d7761463efc46f3b7d1baf619d"
-    },
-    {
-      "path": "apps/mobile/assets/fonts/NotoSans_400Regular.ttf",
-      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
-      "license": "SIL Open Font License 1.1",
-      "rightsStatus": "licence_ouverte",
-      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
-      "sha256": "fe8c022f48d8dd29f17b744d16f9346f4357e16f7d4f7be58b000ae7c291b614"
-    },
-    {
-      "path": "apps/mobile/assets/fonts/NotoSans_400Regular_Italic.ttf",
-      "origin": "Noto Sans, The Noto Project Authors, 2022 ; paquet npm @expo-google-fonts/noto-sans 0.4.2, fichier non modifié",
-      "license": "SIL Open Font License 1.1",
-      "rightsStatus": "licence_ouverte",
-      "proof": "apps/mobile/assets/fonts/OFL-noto-sans.txt ; https://github.com/notofonts/latin-greek-cyrillic",
-      "sha256": "feb3e57888ce3acb604f270c278cfb304c674306518771619ddbdefca42a066b"
     },
     {
       "path": "apps/mobile/assets/fonts/NotoSans_500Medium.ttf",

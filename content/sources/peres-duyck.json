@@ -9,9 +9,9 @@
   "edition": "Traduction de l'abbé Péronne (1868), revue par Charles Duyck de 2010 à 2012, d'après docteurangelique.free.fr.",
   "url": "http://docteurangelique.free.fr/",
   "license": "Révision récente : aucune licence vue",
-  "rightsStatus": "retenu_par_nadleycode",
+  "rightsStatus": "a_clarifier",
   "proof": "La traduction de 1868 est libre ; la révision est un travail récent, sans licence trouvée.",
-  "digitalFile": "Textes : content/private/bibliotheque/peres-duyck/, hors du dépôt, ignoré par Git.",
+  "digitalFile": "Textes : content/private/bibliotheque/peres-duyck/, hors du dépôt.",
   "toProve": "L'accord de Charles Duyck, ou de ses ayants droit, pour sa révision.",
-  "note": "Retenue par Nadleycode, le 27 décembre 2026. Texte de remplacement : il n'entre dans l'app que si la fiche chaine-d-or-peronne est retirée."
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. Texte de remplacement : il n'entre que dans la bibliothèque d'essai, et seulement si les textes de la fiche chaine-d-or-peronne manquent."
 }

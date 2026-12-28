@@ -90,7 +90,22 @@ La décision ci-dessus n'est pas réécrite. Elle supposait un dépôt privé : 
 Recommandation, qui ne tranche rien : (1), car la décision protège d'abord la publication des textes, et le dépôt n'en
 distribue pas le corpus. Dans les deux cas, aucune app ne se publie avant la réponse des mainteneurs.
 
-D'ici là, `content/sources/do-latin.json` ne change pas : sa note dit encore « dépôt privé ». La base la recopie, et
+**Note du 28 décembre 2026 : des réponses publiques existent déjà.** À la demande du propriétaire, recherche faite dans les tickets et les
+discussions de Divinum Officium, avant tout courrier :
+- leur page de crédits (`web/www/horas/Help/credits.html`, copie épinglée) dit le code et les données sous licence MIT, les textes
+  dans le domaine public « to the best of our knowledge », et aucune permission nécessaire ;
+- le directeur du projet l'a écrit aussi en 2020 (ticket `DivinumOfficium/divinum-officium#545`, à une personne qui préparait une
+  application hors ligne) et en 2025 (discussion `DivinumOfficium/divinum-officium#4802`) ;
+- la même page donne l'origine du latin (« Doute de droits », plus haut) : une numérisation du bréviaire de 1888, annoncée pour un usage
+  « personal, educational and fair non-commercial ». Aucune réponse ne revient sur cette condition ;
+- le français n'est pas couvert : propre de la messe au Barroux, reste de l'office tiré d'un bréviaire de 1956 (Labergerie).
+
+**Décision du propriétaire, 28 décembre 2026 : ces réponses lui suffisent (« oui ça me suffit pour divinum officium »).** Aucun courrier
+n'est envoyé ; `do-latin` garde `licence_ouverte`, dépôt public compris (option 1 ci-dessus). L'app est gratuite : la condition « non
+commercial » de la numérisation est respectée. Un usage payant demanderait de reprendre la question. La fidélité au livre imprimé reste à
+prouver, c'est un autre point.
+
+`content/sources/do-latin.json` prend cette décision à la prochaine construction de la base : sa note disait « dépôt privé ». La base la recopie, et
 `verifier-droits` compare les deux : la changer demande de reconstruire la base.
 
 ## Contenu à trier (tranché le 3 décembre 2026 : option A)

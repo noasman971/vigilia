@@ -80,9 +80,11 @@ function DateChoice({ today, chosen, onChoose }: DateChoiceProps) {
         <AppText type="ui" family={FONT.titleSemiBold} heading style={styles.name}>
           {formatMonth(month)}
         </AppText>
-        <View style={next === null && styles.hidden}>
-          <RoundButton icon="right" label="Mois suivant" onPress={() => next !== null && setMonth(next)} />
-        </View>
+        {next === null ? (
+          <View style={styles.gap} />
+        ) : (
+          <RoundButton icon="right" label="Mois suivant" onPress={() => setMonth(next)} />
+        )}
       </View>
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.week}>
         {DAY_LETTERS.map((letter, rank) => (
@@ -147,7 +149,8 @@ const styles = StyleSheet.create({
   month: { gap: SPACE[1], paddingBottom: SPACE[4] },
   head: { flexDirection: 'row', alignItems: 'center' },
   name: { flexGrow: 1, textAlign: 'center' },
-  hidden: { opacity: 0 },
+  /** Place du bouton absent : le nom du mois reste au milieu. */
+  gap: { width: TARGET.normal },
   week: { flexDirection: 'row' },
   letter: { flex: 1, textAlign: 'center' },
   cell: { flex: 1, minWidth: 0, minHeight: TARGET.normal, borderRadius: RADIUS.medium },

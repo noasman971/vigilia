@@ -662,9 +662,11 @@ Seconde base, à part ([architecture.md](architecture.md), « La bibliothèque �
 
 | Version | Chemin | Commande | Contenu |
 |---|---|---|---|
-| De l'app | `content/build/bibliotheque.sqlite` | `npm run contenu:bibliotheque` | Les textes de `content/bibliotheque` et de `content/private/bibliotheque` dont la fiche a un statut admis |
-| Autre construction | `content/private/bibliotheque.sqlite` | `npm run contenu:bibliotheque -- --prive` | Les textes de `content/private/bibles` et `chapelets`. **Jamais diffusée** |
+| Publique | `content/build/bibliotheque.sqlite` | `npm run contenu:bibliotheque` | Les sources au statut `libre` ou `licence_ouverte`, et rien d'autre |
+| Privée | `content/private/bibliotheque.sqlite` | `npm run contenu:bibliotheque -- --prive` | Toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée** |
 
+Une seule construction pour les deux (`src/library/library-assembly.ts` du constructeur). Les textes viennent de
+`content/private/bibliotheque/<id>/`, un dossier par source, jamais du dépôt : en CI, la publique est valide et vide.
 Ignorées par Git toutes les deux. Même schéma, cinq tables, toutes `WITHOUT ROWID` :
 
 | Table | Colonnes | Sens |
@@ -673,17 +675,19 @@ Ignorées par Git toutes les deux. Même schéma, cinq tables, toutes `WITHOUT R
 | `bibles` | `id` (clé), `position`, `name`, `detail`, `language`, `psalm_numbering`, `credit`, `source_id`, `rights_status` | Une ligne par Bible, dans l'ordre du choix. `language` : `la` ou `fr`. `psalm_numbering` : `vulgate` ou `hebrew`. `credit` : la mention que la licence demande, vide si elle n'en demande pas. `source_id` : fiche de `content/sources` |
 | `books` | `id` (clé), `position`, `name`, `latin_name`, `section`, `chapter_count` | Les livres, dans l'ordre de la Vulgate, communs à toutes les Bibles. `section` : `law`, `history`, `wisdom`, `prophets`, `gospels`, `acts-and-letters`, `revelation` |
 | `verses` | `bible`, `book`, `chapter`, `verse` (clé, à quatre), `text`, `ends_paragraph` | Un verset. `ends_paragraph` : 1 si un alinéa finit après lui |
-| `documents` | `name` (clé), `content` | Un document, en JSON : `devotions`, `rosaries`, `days`, `mass/…`, `commentary/<commentaire>/<livre>/<chapitre>`, `introduction/…`, `churches/…`, `map/…`, `sources`. L'autre construction n'a que `rosary` |
+| `documents` | `name` (clé), `content` | Un document, en JSON : `devotions`, `rosaries`, `days`, `mass/…`, `commentary/<commentaire>/<livre>/<chapitre>`, `introduction/…`, `churches/…`, `map/…`, `sources` ; dans la privée, `rosary` aussi |
 
 Règles :
 
-- **`sources`** : une entrée par source, `id`, `name`, `authors`, `edition`, `url`, `license`, `rightsStatus`, `inRepository`, et
-  `documents`, les documents qu'elle donne. `verifier-droits` la compare aux fiches ; l'app l'affiche.
+- **`sources`** : une entrée par source, `id`, `name`, `authors`, `edition`, `url`, `license`, `rightsStatus`, `toProve` si la fiche
+  l'a, et `documents`, les documents qu'elle donne. `verifier-droits` la compare aux fiches ; l'app l'affiche.
+- **`rosaries` et `rosary`** sont deux documents : les chapelets pas à pas, et les textes des documents du propriétaire.
+- **`credit`** : la mention du fichier de la Bible ; à défaut, celle du catalogue (`library-sources.ts`). Elle suit un verset partagé.
 - **Le texte est celui de la source.** Les numéros des versets aussi : aucun n'est changé pour faire répondre deux Bibles.
   Le signe d'alinéa de la Vulgate passe dans `ends_paragraph`. Un blanc (espace ou retour à la ligne) est remis entre deux
   mots collés dans deux Bibles seulement, la néo-Crampon et la Vulgate, d'après une liste écrite (`src/library/glued-words.ts`
   du constructeur). Fiches : `content/sources/bible-*.json`.
-- **Psaumes** : la néo-Crampon suit l'hébreu, les trois autres la Vulgate. L'app traduit le numéro
+- **Psaumes** : la néo-Crampon suit l'hébreu, les autres Bibles la Vulgate. L'app traduit le numéro
   (`apps/mobile/src/library/psalm-numbers.ts`), la base garde celui de la source.
 - **`rosary`** : type `RosaryTexts` de l'app (`src/library/rosary-texts.ts`). Titres, fruits, passages et méditations des vingt
   mystères, paroles des prières. Contrôlé champ par champ à l'ouverture.
@@ -691,19 +695,31 @@ Règles :
 - Pas d'empreinte dans la base : deux constructions depuis les mêmes sources donnent les mêmes octets, et la commande
   affiche leur SHA-256. Pas de rapport écrit non plus : les comptes sont affichés.
 
-Bibliothèque de l'app, mesurée le 27 décembre 2026 : avec tous les textes, cinq Bibles, 178 968 versets, 11 883 documents,
-145 342 464 octets ; depuis un clone public, quatre Bibles, 143 159 versets, 5 797 documents, 83 742 720 octets.
-
-Autre construction, mesurée le 26 décembre 2026, sur le poste qui a les fichiers du propriétaire :
+Mesuré le 28 décembre 2026, sans le français de la messe, la liste des villes ni le fond de carte, absents de ce poste :
 
 | | Publique | Privée |
 |---|---|---|
-| Bibles | Néo-Crampon (35 530 versets) | Fillion (35 808), Vulgate (35 809), Tours (35 806), néo-Crampon (35 530) |
-| Livres, chapitres de chaque Bible | 73, 1 334 | 73, 1 334 |
-| Documents | aucun | `rosary` |
-| Taille | 5 955 584 octets | 23 044 096 octets |
+| Sources, documents | 6, 1 581 | 20, 5 866 |
+| Bibles, dans l'ordre du choix | Glaire | Fillion, Vulgate, Tours, Crampon (1894), Glaire, Néo-Crampon |
+| Versets | 35 815 | 35 808, 35 809, 35 806, 35 730, 35 815, 35 530 |
+| Taille | 29 315 072 octets | 101 941 248 octets |
 
-La colonne « Publique » date d'avant l'assemblage : cette version ne se construit plus par une commande.
+### Fichiers de la bibliothèque
+
+Des JSON, dans `content/private/bibliotheque/<id>/` et ses sous-dossiers. Un fichier porte une ou plusieurs de ces clés ; une autre
+clé, ou un dossier absent du catalogue, arrête la construction.
+
+| Clé | Contenu |
+|---|---|
+| `bible` | Une Bible : `id`, `position` (son rang dans le choix), `name`, `detail`, `language`, `psalmNumbering`, `credit` |
+| `verses` | Un livre : `bible`, `book`, et `chapters`, `{ chapitre : { verset : texte } }`. « ¶ » à la fin d'un verset : un alinéa finit là |
+| `documents` | Des documents entiers, par nom : `commentary/fillion/gn/1` |
+| `parts` | La part d'un document que plusieurs sources font ensemble : `devotions`, `rosaries` |
+
+- Dans une citation des Pères (`[auteur, ouvrage, texte]`), un saut de ligne dans le texte ouvre un alinéa de la même citation. Un
+  auteur vide veut dire que le nom n'est pas connu : on ne le devine pas.
+- La clé d'un commentaire est le premier verset du passage. Quand une note de Fillion commence par un intervalle de versets, sa clé
+  est le premier de cet intervalle, dans son chapitre.
 
 ## Fiches de sources et manifeste des actifs
 
@@ -711,7 +727,7 @@ Fichiers JSON versionnés dans `content/sources/`, validés par zod (`@vigilia/c
 champ inconnu est refusé.
 
 - `<id>.json` : fiche d'une source. Champs `id`, `name`, `authors`, `edition`, `url`, `license`,
-  `rightsStatus`, `proof`, `digitalFile`, `note` ; facultatifs `repositoryRightsStatus` et `review`
+  `rightsStatus`, `proof`, `digitalFile`, `note` ; facultatifs `toProve` et `review`
   (`reviewer`, `reviewedOn`). `id` égale le nom du fichier ; `assets` est réservé.
 - `assets.json` : `{ "assets": [...] }`, chaque actif avec `path`, `origin`, `license`, `rightsStatus`,
   `proof`, `sha256`.
@@ -743,6 +759,10 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
   (`reminders.v1`, format prêt, aucun rappel posé), écran « Moi » (`personal.v1`), surlignages, signets et notes de la Bible
   (`bible-notes.v2`, qui reprend `bible-notes.v1`). La sauvegarde porte les réglages, les rappels, les neuvaines,
   `personal.v1` et `bible-notes.v2` (`apps/mobile/src/backup`) ; un fichier d'avant le 26 décembre 2026 n'a pas ces deux-là.
+- **Lectio, examen, cahier, églises** (28 décembre 2026) : `diary.v1` (lectio, commentaire choisi, rappel de confession, lieu d'où l'on
+  cherche), et `churches-update.v1` (derniers horaires reçus de Confessio). L'examen, le cahier et la date de confession vont dans le
+  coffre chiffré de l'ADR 0013 ; là où le téléphone n'en a pas encore (build Android), ils restent dans `diary.v1`. `vault-erasure.v1`
+  retient un effacement du coffre à finir. Ce que la sauvegarde en prend : `docs/vie-privee.md`.
 - **Notes liées aux textes liturgiques, carnet** : autre base SQLite, avec migrations testées depuis chaque version
   publiée. **À venir** (phase 8). Une clé qui disparaît laissera une annotation orpheline, montrée comme « texte introuvable ».
 

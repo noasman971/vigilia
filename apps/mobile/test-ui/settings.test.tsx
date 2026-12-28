@@ -31,11 +31,11 @@ it('un interrupteur dit son nom et son état, et enregistre le changement', asyn
   expect(loadSettings(preferences).showRubrics).toBe(false);
 });
 
-it('la feuille « Aa » change la taille, dit la nouvelle, et la garde ; les Réglages la suivent', async () => {
+it('la feuille de lecture change la taille, dit la nouvelle, et la garde ; les Réglages la suivent', async () => {
   const user = userEvent.setup();
   await openApp('/messe');
   const letter = (name: string) => screen.getByRole('radio', { name: `Taille du texte : ${name}` });
-  await user.press(screen.getByRole('button', { name: 'Aa, réglages de lecture' }));
+  await user.press(screen.getByRole('button', { name: 'Réglages de lecture' }));
   expect(screen.getByRole('header', { name: 'Réglages' })).toBeOnTheScreen();
   expect(letter('Moyenne')).toBeChecked();
 
@@ -50,6 +50,50 @@ it('la feuille « Aa » change la taille, dit la nouvelle, et la garde ; les Ré
   await cleanup();
   await openApp('/reglages');
   expect(getSlider()).toHaveAccessibilityValue({ text: '28 pt' });
+});
+
+it('« Clair ou sombre, comme le téléphone » vient avant tout le reste ; l’éteindre garde la lumière du moment', async () => {
+  const user = userEvent.setup();
+  await openApp('/reglages');
+  const phoneLight = () => screen.getByRole('switch', { name: 'Clair ou sombre, comme le téléphone' });
+  const controls = screen.root!.queryAll(
+    ({ props }) => props.accessibilityRole === 'switch' || props.accessibilityRole === 'radio',
+  );
+  expect(controls[0]!.props.accessibilityLabel).toBe('Clair ou sombre, comme le téléphone');
+  expect(phoneLight()).toBeChecked();
+  await user.press(phoneLight());
+  expect(loadSettings(preferences).theme).toBe('light');
+  await user.press(phoneLight());
+  expect(loadSettings(preferences).theme).toBe('system');
+});
+
+it('une seule police : ni « Lettre » ici, ni dans la feuille de lecture ; l’interligne reste, à la messe aussi', async () => {
+  const user = userEvent.setup();
+  const listLeadings = () => screen.getAllByRole('radio', { name: /^Interligne/ });
+  await openApp('/reglages');
+  expect(screen.queryAllByLabelText(/^Lettre/)).toEqual([]);
+  expect(listLeadings().length).toBeGreaterThan(1);
+  for (const address of ['/priere/salve-regina', '/messe', '/office']) {
+    await cleanup();
+    await openApp(address);
+    await user.press(screen.getByRole('button', { name: 'Réglages de lecture' }));
+    expect(screen.queryAllByLabelText(/^Lettre/)).toEqual([]);
+    expect(listLeadings().length).toBeGreaterThan(1);
+  }
+  await user.press(screen.getByRole('radio', { name: 'Interligne : Large' }));
+  expect(loadSettings(preferences).leading).toBe('wide');
+});
+
+it('« Mystères lumineux », au chapelet : « Non » au départ, et le choix se garde', async () => {
+  const user = userEvent.setup();
+  await openApp('/reglages');
+  const luminous = () => screen.getByRole('switch', { name: 'Mystères lumineux' });
+  expect(luminous()).toHaveAccessibilityValue({ text: 'Non' });
+  // Sans le document du chapelet, la forme ne changerait rien : elle ne se montre pas.
+  expect(screen.queryAllByLabelText(/^Forme/)).toEqual([]);
+  await user.press(luminous());
+  expect(luminous()).toHaveAccessibilityValue({ text: 'Oui' });
+  expect(loadSettings(preferences).showLuminousMysteries).toBe(true);
 });
 
 /** Curseur de la taille, dans l'écran Réglages. */

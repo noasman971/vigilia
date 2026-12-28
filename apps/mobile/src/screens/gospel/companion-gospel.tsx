@@ -1,23 +1,21 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { LanguageChips } from '../../companion/language-chips';
-import { TwoTongues } from '../../companion/prayer-words';
-import { hasTwoTongues } from '../../companion/texts';
-import { useDayWords, useMassWords } from '../../companion/use-texts';
-import { useLibrary } from '../../library/library-context';
-import { describeGospelPlace } from '../../liturgy/gospel-name';
 import { useSettings } from '../../preferences/settings-context';
+import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { useSectionGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
 import { ButtonLine, WIDE_BUTTON } from '../../ui/button-line';
+import { formatLongDate } from '../../ui/liturgical-words';
 import { PictureFigure } from '../../ui/picture-cards';
 import { PageText } from '../../ui/page';
 import { Chips, PillButton } from '../../ui/pills';
 import { linkToPassage } from '../bible/bible-address';
-import { readCompanionGospel } from './companion-gospel-text';
 import type { GospelContent } from './gospel-content';
+import { GospelWords } from './gospel-words';
+import { useGospelFrench } from './use-gospel-french';
 
 type CompanionGospelProps = {
   readonly gospel: GospelContent;
@@ -38,43 +36,42 @@ const READ_IN: Readonly<Record<GospelContent['celebration'], string>> = {
   'Vigile pascale': 'la vigile pascale',
 };
 
-/** L'évangile du jour en latin et en français, comme dans la maquette ; sans son français, en latin. */
+/** L'évangile d'un jour : sa gravure, sa fête, son texte en latin et en français, puis la messe et la Bible. */
 export function CompanionGospel({ gospel, date, onChooseMass }: CompanionGospelProps) {
   const router = useRouter();
   const { settings } = useSettings();
+  const { name: themeName } = useAppTheme();
   const { ink } = useSectionGround('red');
   const { gravure, blocks, day, choices, massNumber, celebration } = gospel;
-  const words = useMassWords();
-  const { latin, french: ownFrench, latinReference } = readCompanionGospel(blocks, words);
-  const known = useDayWords()?.gospels[day.date];
-  const french = ownFrench === '' && latin !== '' ? (known?.french ?? '') : ownFrench;
+  const { place, french, bibleId } = useGospelFrench(gospel);
   const messe = choices.length === 0 || massNumber === null ? {} : { messe: String(massNumber) };
-  const place = known ?? describeGospelPlace(latinReference);
-  const bible = useLibrary()?.bibles.find(({ language }) => language === 'fr')?.id;
+  // « Église » n'a aucune image : le cadre y laisserait un blanc.
+  const hasPicture = settings.showEngravings && themeName !== 'church';
   return (
     <>
-      {gravure !== null && settings.showEngravings && <PictureFigure gravure={gravure} ink={ink} />}
+      {gravure !== null && hasPicture && <PictureFigure gravure={gravure} ink={ink} />}
       {choices.length > 0 && massNumber !== null && (
         <Chips label="Messe du jour" choices={choices} value={massNumber} onChange={onChooseMass} />
       )}
-      {hasTwoTongues({ latin, french }) && <LanguageChips />}
-      {latin === '' ? (
+      <GospelDay date={day.date} title={day.title} />
+      {french !== null && <LanguageChips />}
+      {blocks.length === 0 ? (
         <PageText>{`L’évangile de ce jour se lit dans ${READ_IN[celebration]}.`}</PageText>
       ) : (
-        <View style={styles.words}>
-          <AppText type="small" family={FONT.text} tone="inkSoft">
-            {place?.reference ?? latinReference ?? ''}
-          </AppText>
-          <TwoTongues latin={latin} french={french} />
-        </View>
+        <GospelWords
+          blocks={blocks}
+          french={french}
+          reference={place?.reference ?? null}
+          language={settings.language}
+        />
       )}
       <ButtonLine>
-        {latin !== '' && place !== null && bible !== undefined && (
+        {place !== null && bibleId !== null && (
           <PillButton
             label="Voir dans la Bible"
             onPress={() =>
               router.dismissTo(
-                linkToPassage({ bible, book: place.book, chapter: place.chapter }, place.verse),
+                linkToPassage({ bible: bibleId, book: place.book, chapter: place.chapter }, place.verse),
               )
             }
             style={WIDE_BUTTON}
@@ -91,6 +88,22 @@ export function CompanionGospel({ gospel, date, onChooseMass }: CompanionGospelP
   );
 }
 
+/** Le jour, et le nom latin de sa fête. */
+function GospelDay({ date, title }: { readonly date: string; readonly title: string }) {
+  return (
+    <View style={styles.day}>
+      <AppText type="small" family={FONT.text} tone="inkSoft">
+        {formatLongDate(date)}
+      </AppText>
+      {title !== '' && (
+        <AppText type="block" heading language="la">
+          {title}
+        </AppText>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  words: { gap: SPACE[2], paddingHorizontal: SPACE[5] + 2, paddingTop: SPACE[2] },
+  day: { gap: SPACE[1], paddingHorizontal: SPACE[5], paddingBottom: SPACE[4] },
 });

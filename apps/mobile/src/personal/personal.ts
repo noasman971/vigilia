@@ -9,13 +9,15 @@ import { isRecord, isStoredId, readStoredList } from '../preferences/stored-json
 export const PERSONAL_KEY = 'personal.v1';
 
 /**
- * Un favori : une prière (`prayer`, sa clé au catalogue), un chapelet, l'angélus, une heure, ou une prière de la
- * bibliothèque (`companion`).
+ * Un favori : une prière (`prayer`, sa clé au catalogue), un chapelet, l'angélus et le *Regina cæli* (une seule page),
+ * une heure, ou une prière de la bibliothèque (`companion` : `memorare`, `moment/soir`, `chapelet/rosaire`).
  */
 export type Favourite = {
   readonly kind: 'prayer' | 'rosary' | 'angelus' | 'hour' | 'companion';
   readonly id: string;
 };
+
+export const ANGELUS_FAVOURITE: Favourite = { kind: 'angelus', id: 'angelus' };
 
 export type Intention = { readonly id: string; readonly text: string; readonly isGranted: boolean };
 
@@ -39,25 +41,47 @@ export const EMPTY_PERSONAL: Personal = {
 
 export const MAX_FIRST_NAME = 24;
 export const MAX_INTENTION = 400;
-const MAX_INTENTIONS = 200;
+export const MAX_INTENTIONS = 200;
 const MAX_FAVOURITES = 100;
 const MAX_DAYS = 400;
 const DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const KINDS: ReadonlySet<unknown> = new Set(['prayer', 'rosary', 'angelus', 'hour', 'companion']);
 
+const readList = (stored: unknown): readonly unknown[] => (Array.isArray(stored) ? stored : []);
+
 const isSame = (a: Favourite, b: Favourite) => a.kind === b.kind && a.id === b.id;
 
+/** Vrai pour la clé d'un favori. Celle de la bibliothèque peut en joindre deux d'une barre : `moment/soir`. */
+function isFavouriteId(kind: unknown, id: unknown): id is string {
+  const parts = kind === 'companion' && typeof id === 'string' ? id.split('/') : [id];
+  return parts.length <= 2 && parts.every(isStoredId);
+}
+
 const readFavourite = (stored: unknown): Favourite[] =>
-  isRecord(stored) && KINDS.has(stored.kind) && isStoredId(stored.id)
+  isRecord(stored) && KINDS.has(stored.kind) && isFavouriteId(stored.kind, stored.id)
     ? [{ kind: stored.kind as Favourite['kind'], id: stored.id }]
     : [];
+
+/** L'Angélus de la bibliothèque et le *Regina cæli* du catalogue ont eu chacun leur page, donc leur favori. */
+const FORMER_ANGELUS: readonly Favourite[] = [
+  { kind: 'companion', id: 'angelus' },
+  { kind: 'prayer', id: 'regina-caeli' },
+];
+const joinAngelus = (favourite: Favourite): Favourite =>
+  FORMER_ANGELUS.some((former) => isSame(former, favourite)) ? ANGELUS_FAVOURITE : favourite;
+
+/** Favoris gardés, chacun une fois. */
+const readFavourites = (stored: unknown): readonly Favourite[] =>
+  readList(stored)
+    .flatMap(readFavourite)
+    .map(joinAngelus)
+    .filter((favourite, rank, all) => all.findIndex((kept) => isSame(kept, favourite)) === rank)
+    .slice(-MAX_FAVOURITES);
 
 const readIntention = (stored: unknown): Intention | null =>
   isRecord(stored) && isStoredId(stored.id) && typeof stored.text === 'string' && stored.text !== ''
     ? { id: stored.id, text: stored.text.slice(0, MAX_INTENTION), isGranted: stored.isGranted === true }
     : null;
-
-const readList = (stored: unknown): readonly unknown[] => (Array.isArray(stored) ? stored : []);
 
 /**
  * Lit un enregistrement de forme inconnue ; ce qui est abîmé reprend sa valeur de départ, sans perdre le reste.
@@ -69,7 +93,7 @@ export function parsePersonal(stored: unknown, isPortrait: (name: string) => nam
   return {
     firstName: typeof firstName === 'string' ? firstName.slice(0, MAX_FIRST_NAME) : '',
     portrait: typeof portrait === 'string' && isPortrait(portrait) ? portrait : EMPTY_PERSONAL.portrait,
-    favourites: readList(source.favourites).flatMap(readFavourite).slice(-MAX_FAVOURITES),
+    favourites: readFavourites(source.favourites),
     intentions: readStoredList(source.intentions, readIntention, MAX_INTENTIONS).kept,
     prayedDays: readList(source.prayedDays)
       .filter((day): day is string => typeof day === 'string' && DAY_PATTERN.test(day))
@@ -93,12 +117,14 @@ export function markPrayed(personal: Personal, day: string): Personal {
   return { ...personal, prayedDays: [...personal.prayedDays, day].sort().slice(-MAX_DAYS) };
 }
 
-/** Ajoute une intention en tête de la liste ; un texte vide ne change rien. */
+/** Vrai si la liste est pleine : en ajouter une ferait perdre la plus ancienne. */
+export const isIntentionListFull = ({ intentions }: Personal): boolean => intentions.length >= MAX_INTENTIONS;
+
+/** Ajoute une intention en tête de la liste ; un texte vide, ou une liste pleine, ne change rien. */
 export function addIntention(personal: Personal, id: string, typed: string): Personal {
   const text = typed.trim().slice(0, MAX_INTENTION);
-  if (text === '') return personal;
-  const intentions = [{ id, text, isGranted: false }, ...personal.intentions].slice(0, MAX_INTENTIONS);
-  return { ...personal, intentions };
+  if (text === '' || isIntentionListFull(personal)) return personal;
+  return { ...personal, intentions: [{ id, text, isGranted: false }, ...personal.intentions] };
 }
 
 export const setIntentionGranted = (personal: Personal, id: string, isGranted: boolean): Personal => ({

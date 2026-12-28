@@ -7,7 +7,9 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 
 - **Gratuite** : rien de verrouillé, aucun achat, aucune publicité. Financée par des dons à une association.
 - **Hors ligne** : tout ce qui sert à prier marche sans réseau.
-- **Sans compte** : aucun backend, aucune télémétrie, aucun traceur. Rien ne quitte le téléphone.
+- **Sans compte** : aucun backend, aucune télémétrie, aucun traceur. Ce que vous y mettez reste sur le téléphone, sauf si vous
+  l'exportez. L'app n'appelle qu'un site, celui des horaires de confession, sans rien lui dire de vous
+  ([docs/vie-privee.md](docs/vie-privee.md)).
 - **Exacte** : le latin de 1962 est la référence, le calendrier suit les rubriques de 1960, chaque texte
   affiche sa source.
 - **Droits respectés** : aucun texte, audio, image ou partition sans droits clairs, et c'est vérifié
@@ -15,18 +17,20 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 
 ## État
 
-**L'app se lit et se prie en latin ; elle n'est pas publiée** (26 décembre 2026). Terminées : phase 0, fondations (tag
+**L'app se lit et se prie en latin ; elle n'est pas publiée** (28 décembre 2026). Terminées : phase 0, fondations (tag
 `phase-0`) ; phase 1, contenu latin et droits (tag `phase-1`) ; phase 2, moteur du calendrier et messe en ligne de commande
 (tag `phase-2`) ; phase 3, l'app (tag `phase-3`). En cours : phases 4, 5 et 6.
 
 - **L'app** (Android, dans Expo Go ; iOS pas testé) : la messe et les huit heures de l'office en latin, le calendrier, la
-  recherche, les prières, le chapelet, les neuvaines, la Bible, les réglages et une sauvegarde. Hors ligne : les textes sont
-  livrés avec elle. Cinq onglets : Accueil, Bible, Découvrir, Messe, Moi. Pas encore : les rappels (phase 6), le français
-  de la messe et de l'office (phase 7), le carnet (phase 8). Voir [apps/mobile](apps/mobile/README.md) et
-  l'[ADR 0014](docs/decisions/0014-design-de-la-maquette-d.md).
-- **La Bible et le chapelet entier** viennent d'une seconde base, la bibliothèque, dont aucun texte n'est dans ce dépôt. L'app
-  construite d'ici montre donc le psautier latin et le chapelet en latin. Une seule Bible pourrait être livrée aujourd'hui, la
-  néo-Crampon Libre (CC BY-SA 4.0) ; trois autres et les méditations du chapelet attendent leurs droits. Voir
+  recherche, les prières, le chapelet, les neuvaines, la Bible, un cahier et un rappel de confession, les réglages et une
+  sauvegarde. Hors ligne : les textes sont livrés avec elle. Cinq onglets : Accueil, Bible, Découvrir, Messe, Moi. Pas encore :
+  les rappels des prières (phase 6), le français de la messe et de l'office (phase 7), le verrou du carnet (phase 8). Voir
+  [apps/mobile](apps/mobile/README.md) et l'[ADR 0016](docs/decisions/0016-le-melange-des-deux-versions.md).
+- **Les Bibles et les textes français** viennent d'une seconde base, la bibliothèque : chapelet, lectio divina, examen de
+  conscience, vies de saints, livres, églises. **Aucun de ces textes n'est dans ce dépôt** (ADR 0016). L'app construite d'un clone garde
+  le même dessin, avec les textes de la base publique, en latin ; ce qui n'a pas de texte ne se montre pas. La bibliothèque publique ne
+  prend que les sources aux droits clairs : aujourd'hui la Bible de Glaire, la Chaîne d'or et les listes d'églises. Les autres
+  attendent leurs droits. Voir [docs/sources-et-droits.md](docs/sources-et-droits.md),
   l'[ADR 0011](docs/decisions/0011-choix-de-la-bible-francaise.md) et
   l'[ADR 0012](docs/decisions/0012-devotions-et-rappels.md).
 - La base latine se reconstruit en une commande (`npm run contenu`) : 36 667 textes, 336 fêtes fixes
@@ -68,10 +72,12 @@ Le plan complet est dans `PROMPT_CLAUDE_CODE.md`, section 7.
 
 ## Avertissement sur les droits des textes
 
-Le latin vient de [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) (licence MIT).
-L'origine de certaines numérisations reste à clarifier : l'app n'est pas publiée d'ici là.
+Le latin vient de [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium) (licence MIT). Ses réponses publiques sur
+l'origine des textes suffisent au propriétaire, qui l'a décidé le 28 décembre 2026
+([ADR 0006](docs/decisions/0006-divinum-officium-reference-latine.md)). L'une des numérisations est annoncée pour un usage non
+commercial : l'app reste gratuite.
 Les traductions françaises de Divinum Officium ont des ayants droit distincts : elles ne sont **ni publiées ni
-versionnées ici**. Aucun texte de Bible n'est dans ce dépôt non plus : seules leurs fiches de droits y sont. Voir
+versionnées ici**. Aucun texte de la bibliothèque n'est dans ce dépôt non plus : seules les fiches de droits y sont. Voir
 [docs/sources-et-droits.md](docs/sources-et-droits.md).
 
 ## Prérequis (Windows)
@@ -107,7 +113,8 @@ Essayer l'app sur son propre téléphone, pas à pas : [docs/essai-sur-telephone
 | `npm run verifier-droits` | Contrôle des droits des textes, images et bases, et langue de la base publique |
 | `npm run test:contenu` | Tests de la base publique (à construire d'abord) |
 | `npm run test:ui` | Tests des écrans de l'app (Jest ; base publique exigée) |
-| `npm run contenu:bibliotheque` | Assemble la bibliothèque (Bibles, prières, églises…) depuis `content/bibliotheque`, et dit ce qui manque |
+| `npm run contenu:bibliotheque` | Assemble la bibliothèque (Bibles, prières, églises…) depuis `content/private/bibliotheque`, hors de Git, et dit ce qui manque ; sans ces textes, elle est vide |
+| `npm run contenu:eglises` | Relève les horaires de Confessio et les messes traditionnelles d'OpenStreetMap (réseau), pour la bibliothèque : [docs/eglises.md](docs/eglises.md) |
 | `npm run contenu:app` | Copie la base et la bibliothèque dans l'app ; `start` et `android` de l'app le font déjà |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte |

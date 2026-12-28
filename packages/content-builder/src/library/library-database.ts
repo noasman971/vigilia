@@ -3,26 +3,18 @@ import { mkdirSync, renameSync, rmSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { LIBRARY_DATABASE_SCHEMA, LIBRARY_DATABASE_SCHEMA_VERSION } from '@vigilia/content-schema';
-import { listVerses, type SourceBook } from './bible-sources.ts';
-import type { CatalogueBible } from './library-catalogue.ts';
+import { PARAGRAPH_MARK } from './bible-sources.ts';
+import type { BibleBook, FileBible, FileVerses } from './library-files.ts';
 
-/** Bible retenue, avec les droits de sa fiche. */
-export type LibraryBible = CatalogueBible & { readonly rightsStatus: string };
+/** « public » : textes au statut publiable. « private » : tout, pour un essai, à ne pas diffuser. */
+export type LibraryKind = 'public' | 'private';
 
-/** Livre retenu, avec sa partie de la Bible. */
-export type LibraryBook = SourceBook & { readonly section: string };
-
-/** Tout ce qui entre dans la bibliothèque. */
-export type LibraryContent = {
-  readonly kind: 'public' | 'private';
-  readonly bibles: readonly LibraryBible[];
-  readonly books: readonly LibraryBook[];
-  /** Contenu JSON par nom de document. */
-  readonly documents: Readonly<Record<string, string>>;
+/** Ligne de la table `bibles` ; l'ordre de la liste fait son rang. */
+export type BibleRow = Omit<FileBible, 'position'> & {
+  /** Fiche de content/sources, et son statut. */
+  readonly sourceId: string;
+  readonly rightsStatus: string;
 };
-
-/** Ligne de la table `bibles`, sans sa place. */
-export type BibleRow = Omit<LibraryBible, 'sourceKey'>;
 
 export function insertBibles(database: DatabaseSync, bibles: readonly BibleRow[]): void {
   const insert = database.prepare('INSERT INTO bibles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
@@ -32,55 +24,59 @@ export function insertBibles(database: DatabaseSync, bibles: readonly BibleRow[]
   });
 }
 
-function insertBooks(database: DatabaseSync, { bibles, books }: LibraryContent): void {
-  const insertBook = database.prepare('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?)');
-  books.forEach(({ id, name, latinName, section, chapterCounts }, index) => {
-    insertBook.run(id, index + 1, name, latinName, section, chapterCounts.v);
-  });
-  const insertVerse = database.prepare('INSERT INTO verses VALUES (?, ?, ?, ?, ?, ?)');
-  for (const bible of bibles) {
-    for (const book of books) {
-      for (const { chapter, verse, text, endsParagraph } of listVerses(book, bible)) {
-        insertVerse.run(bible.id, book.id, chapter, verse, text, endsParagraph ? 1 : 0);
+export function insertBooks(database: DatabaseSync, books: readonly BibleBook[]): void {
+  const insert = database.prepare('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?)');
+  books.forEach(({ id, name, latinName, section, chapterCount }, index) =>
+    insert.run(id, index + 1, name, latinName, section, chapterCount),
+  );
+}
+
+const PARAGRAPH_END = ` ${PARAGRAPH_MARK}`;
+
+/**
+ * Met des livres dans la table `verses` ; le signe d'alinéa va dans sa colonne.
+ * @returns Le nombre de versets de chaque Bible.
+ */
+export function insertVerses(
+  database: DatabaseSync,
+  books: Iterable<FileVerses>,
+): ReadonlyMap<string, number> {
+  const counts = new Map<string, number>();
+  const insert = database.prepare('INSERT INTO verses VALUES (?, ?, ?, ?, ?, ?)');
+  for (const { bible, book, chapters } of books) {
+    for (const [chapter, texts] of Object.entries(chapters)) {
+      for (const [verse, text] of Object.entries(texts)) {
+        const isEnd = text.endsWith(PARAGRAPH_END);
+        const words = isEnd ? text.slice(0, -PARAGRAPH_END.length) : text;
+        insert.run(bible, book, Number(chapter), Number(verse), words, isEnd ? 1 : 0);
+        counts.set(bible, (counts.get(bible) ?? 0) + 1);
       }
     }
   }
+  return counts;
 }
 
 export function insertDocuments(
   database: DatabaseSync,
-  documents: Iterable<readonly [string, string]>,
+  documents: Iterable<readonly [name: string, content: unknown]>,
 ): void {
-  const insertDocument = database.prepare('INSERT INTO documents VALUES (?, ?)');
-  for (const [name, json] of documents) insertDocument.run(name, json);
+  const insert = database.prepare('INSERT INTO documents VALUES (?, ?)');
+  for (const [name, content] of documents) insert.run(name, JSON.stringify(content));
 }
 
-/** Écrit la bibliothèque de `content/private/bibles` et `content/private/chapelets` ; voir `writeLibraryFile`. */
-export function writeLibrary(
-  path: string,
-  content: LibraryContent,
-  check: (database: DatabaseSync) => void,
-): void {
-  const fill = (database: DatabaseSync) => {
-    insertBibles(database, content.bibles);
-    insertBooks(database, content);
-    insertDocuments(database, Object.entries(content.documents));
-  };
-  writeLibraryFile(path, content.kind, fill, check);
-}
+/** Bibliothèque à écrire. */
+export type LibraryFileRequest = {
+  /** Fichier à écrire ou à remplacer. */
+  readonly path: string;
+  readonly kind: LibraryKind;
+  /** Met les textes dans les tables vides. */
+  readonly fill: (database: DatabaseSync) => void;
+  /** Contrôle la base finie ; s'il lève une erreur, l'ancien fichier reste en place. */
+  readonly check: (database: DatabaseSync) => void;
+};
 
-/**
- * Écrit une bibliothèque. Ni date ni chemin dans la base : mêmes sources, mêmes octets.
- * @param path Fichier à écrire ou à remplacer.
- * @param fill Met les textes dans les tables vides.
- * @param check Contrôle de la base finie ; s'il lève une erreur, l'ancien fichier reste en place.
- */
-export function writeLibraryFile(
-  path: string,
-  kind: LibraryContent['kind'],
-  fill: (database: DatabaseSync) => void,
-  check: (database: DatabaseSync) => void,
-): void {
+/** Écrit une bibliothèque. Ni date ni chemin dans la base : mêmes sources, mêmes octets. */
+export function writeLibraryFile({ path, kind, fill, check }: LibraryFileRequest): void {
   const temporaryPath = `${path}.tmp`;
   mkdirSync(dirname(path), { recursive: true });
   rmSync(temporaryPath, { force: true });

@@ -4,6 +4,8 @@
  * Noms français des groupes : mots de l'app, à valider par le propriétaire (docs/devotions.md, règle 7).
  */
 import type { TextSource } from '@vigilia/liturgy-engine';
+import type { Href } from 'expo-router';
+import { ANGELUS_ID } from '../../devotions/angelus.ts';
 import { PRAYER_GROUPS, PRAYERS, type Prayer, type PrayerGroup } from '../../devotions/prayer-catalogue.ts';
 
 /** Dévotion qui a son écran. */
@@ -12,12 +14,18 @@ export type DevotionLink = {
   readonly address: '/chapelet' | '/angelus' | '/neuvaine/nouvelle';
 };
 
+export const ANGELUS_TITLE = 'Angélus et Regina cæli';
+
 /** Leurs lignes, dans l'ordre. */
 export const DEVOTION_LINKS: readonly DevotionLink[] = [
   { title: 'Chapelet', address: '/chapelet' },
-  { title: 'Angélus et Regina cæli', address: '/angelus' },
+  { title: ANGELUS_TITLE, address: '/angelus' },
   { title: 'Nouvelle neuvaine', address: '/neuvaine/nouvelle' },
 ];
+
+/** Écran d'une prière de la bibliothèque : l'Angélus a le sien, avec le *Regina cæli*. */
+export const addressCompanionPrayer = (id: string): Href =>
+  id === ANGELUS_ID ? '/angelus' : { pathname: '/oraison/[id]', params: { id } };
 
 const GROUP_NAMES: Readonly<Record<PrayerGroup, string>> = {
   daily: 'Chaque jour',

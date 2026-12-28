@@ -136,6 +136,77 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   mot, et un titre trop long passe dessous, au milieu de la page ; à 200 %, le lien vers les Complies
   du jour est centré ; les ronds de la feuille des parties sont en face de leur ligne.
 
+### Le mélange des deux versions (28 décembre 2026)
+
+Décidé par le propriétaire, écran par écran, entre sa maquette D et la version de Nadleycode. ADR 0016. Le code vient de Nadleycode,
+sans ses textes.
+
+**Accueil, Découvrir, calendrier**
+
+- La date s'écrit avec l'année et ouvre le calendrier. Un autre jour choisi porte sa date au lieu de « Aujourd'hui ».
+- La phrase de l'évangile et le lien vers lui sont ceux de la messe que l'app ouvre. Sans phrase choisie pour ce jour, c'est le
+  premier verset de l'évangile, dans une Bible de la bibliothèque, nommée.
+- « Grandes fêtes » reste à côté de la lectio, de la confession, des livres et des saints ; son bouton du calendrier est revenu.
+- Au temps pascal, l'app mène au Regina cæli.
+
+**Messe, office, évangile**
+
+- Messe : mémoires, préface et « Changer de date » de nouveau en tête. À minuit, la messe ouverte ne change plus.
+- Office : date soulignée, gravures revenues dans les heures.
+- Évangile : la date, la fête, l'annonce et la grande lettrine, en latin et en français.
+- L'interligne se règle aussi depuis la messe.
+- Une seule police pour tout ce qui se lit, EB Garamond, lettrines comprises. Le choix « Lettre » est ôté, et avec lui Cormorant et
+  Noto Sans 400.
+
+**Bible et lectio divina**
+
+- Dans les évangiles, une icône suit chaque passage commenté et ouvre la Chaîne d'or de saint Thomas d'Aquin, une carte par citation,
+  avec le nom du Père. Le nom de la version est de nouveau en haut.
+- Chaque commentaire suit les numéros de sa propre Bible : dans le psaume 23 de l'hébreu, celui du psaume 22. Sans correspondance sûre,
+  aucune icône.
+- Une citation coupée en plusieurs alinéas tient sur une seule carte. La note du lecteur a sa propre icône, une plume.
+- Une note commencée ne se perd plus au retour. À 3 000 marques, l'app le dit au lieu d'ôter la plus ancienne.
+- Lectio : le plan de la bibliothèque, gardé par le propriétaire ; sans lui, un plan de 260 jours calculé par l'app.
+
+**Prières et chapelet**
+
+- « Dévotions » et le chapelet de la Miséricorde en tête. Une prière à la fois dans le chapelet ; titre, fruit, verset et méditation
+  sur la page du mystère.
+- Mystères lumineux : un réglage, éteint au départ.
+- Une page pour l'Angélus et le Regina cæli, avec le choix toute l'année.
+- Le texte des prières suit la taille réglée sur le téléphone, jusqu'à 200 %.
+- Corrigé : les favoris de la prière du matin, du soir et des chapelets ne se perdent plus à la fermeture de l'app.
+- « Chercher » trouve aussi les prières du catalogue, l'Angélus, les neuvaines et le calendrier.
+
+**Confession**
+
+- Si le coffre ne s'ouvre pas, ce qui est coché reste à l'écran et y entre dès qu'il répond ; les écrans le disent.
+- Une faute cochée garde la question telle qu'elle était : l'examen peut changer sans qu'une autre faute la remplace.
+- Rappel discret au départ : aucun mot de confession sur l'écran verrouillé, sauf si la personne le choisit.
+- Correction et suggestions du clavier coupées dans l'examen et le cahier. Supprimer une note demande un second accord.
+- Là où le téléphone n'a pas encore de coffre (Android hors développement), l'app dit que l'examen et le cahier ne sont pas chiffrés.
+- La copie en clair d'une sauvegarde partagée s'ôte au retour dans l'app et après « Je me suis confessé ».
+
+**Églises**
+
+- La plus proche est proposée d'abord ; la position ne quitte pas le téléphone, et l'app ne propose pas la localisation
+  de Google. Sans position, l'app demande une ville.
+- Toutes les églises de Confessio, avec ou sans horaire connu. Les horaires de confession changés se demandent à confessio.fr, une fois
+  par jour ; une mise à jour coupée reprend à l'ouverture suivante. « Confession : » précède chaque heure.
+- Sans fond de carte dans la bibliothèque, l'écran n'a que la liste, rangée par distance.
+- Filtre « Messe traditionnelle » (OpenStreetMap). Aucun lieu de la FSSPX dans l'app, par une règle écrite et testée.
+- `npm run contenu:eglises` refait les relevés. Règles et nombres : `docs/eglises.md`.
+
+**Textes et droits**
+
+- Aucun texte de la bibliothèque dans le dépôt : `content/private/bibliotheque/`, que Git ignore. Une seule construction, publique ou
+  d'essai (`-- --prive`).
+- Les deux statuts ajoutés le 27 décembre sont ôtés : seuls `libre` et `licence_ouverte` se publient. Fillion, Tours, Crampon de 1894 et
+  le plan de lectio attendent un accord écrit.
+- Le latin de Divinum Officium garde son statut : ses réponses publiques suffisent au propriétaire (ADR 0006).
+- Un export de l'app avec des textes privés est refusé. Les adresses électroniques des annuaires d'églises n'entrent plus dans la
+  bibliothèque.
+
 ### Examen, cahier et date de confession, chiffrés (27 décembre 2026)
 
 Décidé par Nadleycode (ADR 0015). Les écrans ne changent pas.

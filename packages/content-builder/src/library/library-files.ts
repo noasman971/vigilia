@@ -43,6 +43,7 @@ const libraryFileSchema = z
 /** Un fichier de textes, lu et contrôlé. */
 export type LibraryFile = z.infer<typeof libraryFileSchema>;
 export type FileBible = NonNullable<LibraryFile['bible']>;
+export type FileVerses = NonNullable<LibraryFile['verses']>;
 
 const bookListSchema = z.array(
   z.strictObject({
@@ -65,29 +66,16 @@ export function readBibleBooks(): BibleBook[] {
 }
 
 /**
- * Dossiers qui ne sont pas au catalogue, ou pas à leur place : rien n'entre dans l'app sans qu'on l'ait dit.
- * @param directory content/bibliotheque ou content/private/bibliotheque.
+ * Refuse un dossier qui n'est pas au catalogue : rien n'entre dans l'app sans qu'on l'ait dit.
+ * @param directory content/private/bibliotheque.
  */
-export function assertKnownFolders(
-  directory: string,
-  place: LibrarySource['place'],
-  catalogue: readonly LibrarySource[],
-): void {
+export function assertKnownFolders(directory: string, catalogue: readonly LibrarySource[]): void {
   if (!existsSync(directory)) return;
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const source = catalogue.find(({ id }) => id === entry.name);
-    if (source === undefined) {
-      throw new Error(
-        `Dossier inconnu : ${join(directory, entry.name)}. L'ajouter à library-sources.ts, avec sa fiche.`,
-      );
-    }
-    if (source.place === place) continue;
-    const expected =
-      source.place === 'private'
-        ? 'hors du dépôt (content/private/bibliotheque)'
-        : 'dans content/bibliotheque';
-    throw new Error(`Les textes de « ${source.id} » se rangent ${expected}, pas dans ${directory}.`);
+    if (!entry.isDirectory() || catalogue.some(({ id }) => id === entry.name)) continue;
+    throw new Error(
+      `Dossier inconnu : ${join(directory, entry.name)}. L'ajouter à library-sources.ts, avec sa fiche.`,
+    );
   }
 }
 

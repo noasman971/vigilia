@@ -9,16 +9,26 @@ import {
   describeLeftAside,
   describeRefusal,
   describeReplacement,
+  describeSecretsLeft,
   describeUntouched,
 } from '../../src/screens/settings/my-data-words.ts';
 
 const NOTHING_LEFT_ASIDE = {
   ...{ reminders: 0, novenas: 0, names: 0 },
   ...{ favourites: 0, intentions: 0, prayedDays: 0, marks: 0 },
+  ...{ lectio: 0, faults: 0, notes: 0 },
 };
 /** Ce que l'écran « Moi » et la Bible gardent, dans les mots de l'app. */
 const PERSONAL = ['votre prénom', 'votre image', 'vos favoris', 'vos intentions', 'vos jours de prière'];
 const BIBLE = ['vos versets', 'leurs notes'];
+/** Lectio divina, église et rappel : gardés dans les préférences. */
+const DIARY = [
+  ...['votre lectio divina', 'le commentaire choisi', 'votre rappel de confession'],
+  'le lieu d’où vous cherchez une église',
+];
+/** Gardés dans le coffre chiffré. */
+const SECRETS = ['votre examen', 'la date de votre dernière confession', 'votre cahier'];
+const WHOLE = { hasPersonal: true, hasBibleNotes: true, hasDiary: true, hasSecrets: true };
 
 const BY_REMINDERS = [describeBackup, describeReplacement, describeErasure, describeErased];
 
@@ -38,36 +48,50 @@ describe('phrases de « Mes données »', () => {
     );
   });
 
-  test('« Moi » et la Bible sont nommés partout où ils partent, reviennent ou s’effacent', () => {
-    for (const describeWith of [describeBackup, describeReplacement, describeErasure]) {
-      for (const words of [...PERSONAL, ...BIBLE]) {
+  test('« Moi », la Bible et la lectio sont nommés partout où ils partent, reviennent ou s’effacent', () => {
+    for (const describeWith of BY_REMINDERS) {
+      for (const words of [...PERSONAL, ...BIBLE, ...DIARY]) {
         expect(describeWith(false).toLowerCase(), words).toContain(words);
       }
     }
-    for (const words of [...PERSONAL, 'vos versets']) expect(describeErased(false)).toContain(words);
+  });
+
+  test('l’examen et le cahier : dits dehors, ou dedans si la personne les y met', () => {
+    const [left = '', kept = ''] = [describeBackup(false), describeBackup(false, true)];
+    expect(left).toContain(
+      'Votre examen, la date de votre dernière confession et votre cahier n’y sont pas. Ce fichier',
+    );
+    expect(kept).not.toContain('n’y sont pas');
+    const [, content = ''] = kept.split('Il contient ');
+    for (const words of SECRETS) {
+      expect(content, words).toContain(words);
+      expect(left.split('Votre examen')[0], words).not.toContain(words);
+      expect(describeReplacement(false), words).not.toContain(words);
+      expect(describeReplacement(false, WHOLE), words).toContain(words);
+      expect(DATA_TEXTS.secretsWarning, words).toContain(words);
+    }
+    expect(DATA_TEXTS.secretsWarning).toMatch(/Aucun mot de passe/);
+    expect(describeSecretsLeft({ ...WHOLE, hasSecrets: false })).toMatch(/restent tels qu’ils sont/);
+    expect(describeSecretsLeft(WHOLE)).toBeNull();
   });
 
   test('un fichier plus ancien dit ce qu’il n’a pas, et n’annonce pas le remplacer', () => {
-    const older = { hasPersonal: false, hasBibleNotes: false };
-    for (const words of [...PERSONAL, ...BIBLE]) {
+    const older = { hasPersonal: false, hasBibleNotes: false, hasDiary: false, hasSecrets: false };
+    for (const words of [...PERSONAL, ...BIBLE, ...DIARY]) {
       expect(describeReplacement(false, older)).not.toContain(words);
       expect(describeUntouched(older)).toContain(words);
     }
     expect(describeReplacement(false, older)).toMatch(/vos réglages, .* et vos neuvaines\./);
-    expect(describeUntouched({ hasPersonal: true, hasBibleNotes: true })).toBeNull();
+    expect(describeUntouched({ ...WHOLE, hasSecrets: false })).toBeNull();
+    // Un fichier d'hier, qui a « Moi » et la Bible, mais pas encore la lectio.
+    expect(describeUntouched({ ...WHOLE, hasDiary: false })).toMatch(/plus ancien : votre lectio divina, /);
   });
 
-  test('l’effacement nomme les trois places', () => {
+  test('l’effacement nomme les quatre places, les noms du canon, l’examen et le cahier', () => {
     for (const describeWith of [describeErasure, describeErased]) {
-      expect(describeWith(false)).toMatch(/place dans la messe/);
-      expect(describeWith(false)).toMatch(/l’office/);
-      expect(describeWith(false)).toMatch(/chapelet/);
-    }
-  });
-
-  test('l’effacement nomme l’examen, le rappel et le cahier', () => {
-    for (const describeWith of [describeErasure, describeErased]) {
-      expect(describeWith(false)).toMatch(/votre examen, .*votre rappel, votre cahier/);
+      const sentence = describeWith(false).toLowerCase();
+      expect(sentence).toMatch(/votre place dans la messe, dans la bible, dans l’office et dans le chapelet/);
+      for (const words of [...SECRETS, 'les noms saisis au canon']) expect(sentence, words).toContain(words);
     }
   });
 
@@ -86,6 +110,9 @@ describe('phrases de « Mes données »', () => {
     const mine = { favourites: 1, intentions: 2, prayedDays: 3, marks: 1 };
     expect(describeLeftAside({ ...NOTHING_LEFT_ASIDE, ...mine })).toMatch(
       /: 1 favori, 2 intentions, 3 jours de prière et 1 marque de la Bible\.$/,
+    );
+    expect(describeLeftAside({ ...NOTHING_LEFT_ASIDE, lectio: 2, faults: 1, notes: 1 })).toMatch(
+      /: 2 éléments de la lectio divina, 1 point de l’examen et 1 note du cahier\.$/,
     );
   });
 

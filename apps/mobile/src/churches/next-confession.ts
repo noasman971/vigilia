@@ -1,39 +1,71 @@
-/** Prochaine confession près d'un lieu. Pur. */
+/** Églises que l'app propose près d'un lieu : la plus proche, et la plus proche où l'on confesse bientôt. Pur. */
 import type { ChurchDirectory } from './church-directory.ts';
 import { measureDistance } from './church-geometry.ts';
-import { EARLIEST, isOld, listComingSlots, readLocalTime, type LocalTime } from './church-times.ts';
-import type { Church, Place, Slot } from './church-types.ts';
+import { EARLIEST, isOld } from './church-times.ts';
+import type { Church, Place } from './church-types.ts';
+import { createClock, findComing, type Coming } from './coming-confession.ts';
 
-/** Au plus loin, en km. */
-const REACH = 60;
-/** Poids d'un kilomètre, et d'un horaire ancien, en heures d'attente. */
-const WEIGHT = { kilometre: 0.4, old: 72 } as const;
+/** Tours de plus en plus larges, en km : le premier suffit presque toujours, et les autres ne s'ouvrent pas. */
+const REACHES = [6, 20, 60] as const;
+/** Au-delà d'une semaine, on n'y confesse plus « bientôt ». */
+export const SOON = 7;
+/**
+ * La plus proche l'emporte, sauf si l'on n'y confesse pas bientôt : passé une semaine, chaque jour d'attente compte comme un
+ * kilomètre, et un horaire ancien comme cinq.
+ */
+const WEIGHT = { day: 1, old: 5 } as const;
 
-export type NextConfession = {
-  readonly church: Church;
-  readonly slot: Slot;
-  readonly distance: number;
-  readonly now: LocalTime;
-};
+export type NearbyChurch = { readonly church: Church; readonly distance: number };
+export type NextConfession = NearbyChurch & Coming;
 
-/** La meilleure : bientôt, tout près, et d'un horaire vérifié. */
+/** Églises plus près que `reach`, de la plus proche à la plus loin. */
+const listNearby = (
+  directory: ChurchDirectory,
+  place: Place,
+  onlyTraditional: boolean,
+  reach: number,
+): NearbyChurch[] =>
+  directory
+    .loadAround(place, reach)
+    .filter((church) => church.isTraditional || !onlyTraditional)
+    .map((church) => ({ church, distance: measureDistance(church, place) }))
+    .filter(({ distance }) => distance < reach)
+    .sort((one, other) => one.distance - other.distance);
+
+/** L'église la plus proche où l'on confesse bientôt. */
 export function findNextConfession(
   directory: ChurchDirectory,
   place: Place,
   onlyTraditional: boolean,
   now: Date,
 ): NextConfession | null {
-  let best: (NextConfession & { readonly cost: number }) | null = null;
-  for (const church of directory.loadAround(place, REACH)) {
-    if (onlyTraditional && !church.isTraditional) continue;
-    const distance = measureDistance(church, place);
-    if (distance >= REACH) continue;
-    const local = readLocalTime(church.timeZone, now);
-    const slot = listComingSlots(church, local, directory.releaseDate).find(([, start]) => start >= EARLIEST);
-    if (slot === undefined) continue;
-    const age = isOld(church, local.date) ? WEIGHT.old : 0;
-    const cost = slot[0] * 24 + slot[1] / 60 + distance * WEIGHT.kilometre + age;
-    if (best === null || cost < best.cost) best = { church, slot, distance, now: local, cost };
+  const clock = createClock(now);
+  let best: { readonly next: NextConfession; readonly cost: number } | null = null;
+  for (const reach of REACHES) {
+    for (const { church, distance } of listNearby(directory, place, onlyTraditional, reach)) {
+      if (best !== null && distance >= best.cost) break;
+      const coming = findComing(directory, church, clock, ([, start]) => start >= EARLIEST);
+      if (coming === null) continue;
+      const wait = Math.max(0, coming.slot[0] - SOON) * WEIGHT.day;
+      const age = isOld(coming.church, coming.now.date) ? WEIGHT.old : 0;
+      const cost = distance + wait + age;
+      if (best === null || cost < best.cost) best = { next: { ...coming, distance }, cost };
+    }
+    // Plus loin, chaque église coûte au moins ce tour.
+    if (best !== null && best.cost <= reach) break;
   }
-  return best;
+  return best?.next ?? null;
+}
+
+/** La plus proche, même sans heure connue. */
+export function findNearestChurch(
+  directory: ChurchDirectory,
+  place: Place,
+  onlyTraditional: boolean,
+): NearbyChurch | null {
+  for (const reach of REACHES) {
+    const [nearest] = listNearby(directory, place, onlyTraditional, reach);
+    if (nearest !== undefined) return nearest;
+  }
+  return null;
 }

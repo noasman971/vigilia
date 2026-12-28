@@ -1,10 +1,13 @@
 /** Église où l'on confesse, et les textes de la bibliothèque qui les donnent. */
 
 /**
- * Relevé d'où vient une église : à la main (`m`), Confessio (`c`), LocalMass (`l`), Ember (`e`), Ember sans heure fixe (`i`).
- * Jamais fondus en un seul : chaque licence reste avec les siens.
+ * Relevé d'où vient une église : à la main (`m`), Confessio (`c`), LocalMass (`l`), Ember (`e`), Ember sans heure fixe
+ * (`i`), OpenStreetMap (`o`, lieux de la messe traditionnelle). Jamais fondus en un seul : chaque licence reste avec les siens.
  */
-export type ChurchSource = 'm' | 'c' | 'l' | 'e' | 'i';
+export type ChurchSource = 'm' | 'c' | 'l' | 'e' | 'i' | 'o';
+
+/** Communauté qui célèbre la messe traditionnelle. La FSSPX n'y est pas : `excluded-places.ts`. */
+export type Community = 'FSSP' | 'ICRSP' | 'IBP';
 
 /** Règle d'horaire d'un annuaire : jours (masque, dimanche = 1), début et fin en minutes, rang dans le mois, mois, note, dates. */
 export type HourRule = readonly [
@@ -40,6 +43,8 @@ export type Church = {
   readonly url: string;
   /** Vrai : la messe traditionnelle y est connue. */
   readonly isTraditional: boolean;
+  /** Absente : aucun relevé ne la nomme. */
+  readonly community?: Community;
   /** Date de vérification de l'annuaire ; vide : inconnue. */
   readonly verified?: string;
   /** Page de l'église dans son annuaire. */
@@ -77,8 +82,9 @@ export type ChurchTile = {
   ])[];
 };
 
-type Box = readonly [south: number, west: number, north: number, east: number];
-type TileIndex = { readonly b: readonly Box[]; readonly p: string };
+export type Box = readonly [south: number, west: number, north: number, east: number];
+/** Cadre de chaque morceau, puis tous les points, dans l'ordre des morceaux. */
+export type TileIndex = { readonly b: readonly Box[]; readonly p: string };
 
 export type ChurchIndex = {
   /** Morceaux de chaque annuaire ; absent : sa source n'est pas dans la bibliothèque. */
@@ -90,8 +96,13 @@ export type ChurchIndex = {
 };
 
 export type ConfessioDocument = {
+  /** Jour du relevé : les dates se comptent depuis lui. */
   readonly le: string;
+  /** Moment du relevé ; l'app demande ce qui a changé après lui. Absent : relevé ancien, sans mise à jour. */
+  readonly depuis?: string;
   readonly x: readonly string[];
+  /** Sites des paroisses ; une mise à jour remplace tout un site. */
+  readonly s?: readonly string[];
   readonly e: readonly (readonly [
     name: string,
     address: string,
@@ -103,6 +114,48 @@ export type ConfessioDocument = {
     id: string,
     sentences: readonly number[],
     dates: readonly number[],
+    /** Rang dans `s`. */
+    site?: number,
+  ])[];
+};
+
+/** Morceau de France : les églises de Confessio sans horaire au jour du relevé. */
+export type QuietTile = {
+  /** Adresses des sites. */
+  readonly u: readonly string[];
+  readonly e: readonly (readonly [
+    id: string,
+    name: string,
+    address: string,
+    postcode: string,
+    town: string,
+    lat: number,
+    lon: number,
+    site: number,
+  ])[];
+};
+
+/** Lieux de la messe traditionnelle, d'OpenStreetMap. */
+export type TraditionalDocument = {
+  readonly le: string;
+  /** Points des lieux de la FSSPX et de ses amis, sans nom : ils servent à les écarter des autres relevés. */
+  readonly f?: readonly (readonly [lat: number, lon: number])[];
+  readonly x: readonly string[];
+  readonly e: readonly (readonly [
+    name: string,
+    address: string,
+    postcode: string,
+    town: string,
+    country: string,
+    lat: number,
+    lon: number,
+    url: string,
+    /** « node/123 ». */
+    id: string,
+    /** Vide dans un relevé d'avant le 28 décembre 2026 : ce lieu ne se montre pas. */
+    community: Community | '',
+    /** Offices annoncés. */
+    sentences: readonly number[],
   ])[];
 };
 

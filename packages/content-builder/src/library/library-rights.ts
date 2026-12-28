@@ -3,21 +3,26 @@ import { DatabaseSync } from 'node:sqlite';
 import {
   LIBRARY_DATABASE_SCHEMA,
   LIBRARY_DATABASE_SCHEMA_VERSION,
-  isAdmittedRightsStatus,
+  isPublishableRightsStatus,
   type TextSource,
 } from '@vigilia/content-schema';
 import * as z from 'zod';
 import { checkSchemaObjects, checkStorageLayout, readPragmaNumber } from '../database-layout.ts';
 import { describeError } from '../errors.ts';
-import { DOCUMENT_SOURCE_IDS } from './library-catalogue.ts';
-import { claimDocument, SOURCES_DOCUMENT, storedSourcesSchema, type StoredSource } from './stored-sources.ts';
+import {
+  claimDocument,
+  describeSource,
+  SOURCES_DOCUMENT,
+  storedSourcesSchema,
+  type StoredSource,
+} from './stored-sources.ts';
 
 const LABEL = 'content/build/bibliotheque.sqlite';
 const REMEDY = 'Reconstruis-la : npm run contenu:bibliotheque.';
 
 const describeProblem = (problem: string): string => `${LABEL} : ${problem}. ${REMEDY}`;
 
-/** Problèmes trouvés, et ce que la bibliothèque contient. */
+/** Problèmes trouvés, et ce que la bibliothèque contient ; la liste de ses sources n'est pas un document de plus. */
 export type LibraryRightsReport = {
   readonly problems: readonly string[];
   readonly verseCount: number;
@@ -31,15 +36,19 @@ const bibleRowsSchema = z.array(
 const verseRowsSchema = z.array(z.object({ bible: z.string(), verses: z.number(), known: z.number() }));
 const documentRowsSchema = z.array(z.object({ name: z.string() }));
 
-/** Ce qui empêche un texte d'être publié, ou `null`. */
-function describeSourceProblem(sources: readonly TextSource[], sourceId: string | undefined): string | null {
+/** Ce qui empêche les textes d'une source d'être publiés, ou `null`. */
+function describeSourceProblem(sources: readonly TextSource[], sourceId: string): string | null {
   const source = sources.find(({ id }) => id === sourceId);
-  if (source === undefined) return `aucune fiche valide${sourceId === undefined ? '' : ` « ${sourceId} »`}`;
-  if (isAdmittedRightsStatus(source.rightsStatus)) return null;
+  if (source === undefined) return `aucune fiche valide « ${sourceId} »`;
+  if (isPublishableRightsStatus(source.rightsStatus)) return null;
   return `fiche « ${source.id} » au statut « ${source.rightsStatus} » : non publiable`;
 }
 
-function checkBibles(database: DatabaseSync, sources: readonly TextSource[]): string[] {
+function checkBibles(
+  database: DatabaseSync,
+  stored: readonly StoredSource[],
+  sources: readonly TextSource[],
+): string[] {
   const bibles = bibleRowsSchema.parse(
     database.prepare('SELECT id, source_id, rights_status FROM bibles').all(),
   );
@@ -47,12 +56,15 @@ function checkBibles(database: DatabaseSync, sources: readonly TextSource[]): st
     const problem = describeSourceProblem(sources, sourceId);
     if (problem !== null) return [`Bible « ${id} », ${problem}`];
     const status = sources.find((source) => source.id === sourceId)?.rightsStatus;
-    if (storedStatus === status) return [];
-    return [`Bible « ${id} » au statut « ${storedStatus} », « ${String(status)} » dans sa fiche`];
+    if (storedStatus !== status) {
+      return [`Bible « ${id} » au statut « ${storedStatus} », « ${String(status)} » dans sa fiche`];
+    }
+    if (stored.some((source) => source.id === sourceId)) return [];
+    return [`Bible « ${id} », dont la source « ${sourceId} » manque au document « ${SOURCES_DOCUMENT} »`];
   });
 }
 
-/** Sources que la bibliothèque assemblée nomme elle-même ; aucune dans l'autre construction. */
+/** Sources que la bibliothèque nomme elle-même ; l'app les cite dans « Sources et licences ». */
 function readStoredSources(database: DatabaseSync): readonly StoredSource[] {
   const row = z
     .object({ content: z.string() })
@@ -61,28 +73,33 @@ function readStoredSources(database: DatabaseSync): readonly StoredSource[] {
   return row === undefined ? [] : storedSourcesSchema.parse(JSON.parse(row.content));
 }
 
-/** Chaque source nommée est admise par sa fiche d'aujourd'hui, au même statut. */
+/** Champs d'une source qui ne sont plus ceux de sa fiche. */
+function listStaleFields(stored: StoredSource, sheet: TextSource): string[] {
+  const before: Readonly<Record<string, unknown>> = stored;
+  const now: Readonly<Record<string, unknown>> = describeSource(sheet, stored.documents);
+  return [...new Set([...Object.keys(before), ...Object.keys(now)])].filter(
+    (field) => JSON.stringify(before[field]) !== JSON.stringify(now[field]),
+  );
+}
+
+/** Chaque source nommée est publiable d'après sa fiche d'aujourd'hui, et citée comme elle. */
 function checkStoredSources(stored: readonly StoredSource[], sources: readonly TextSource[]): string[] {
-  return stored.flatMap(({ id, rightsStatus }) => {
-    const problem = describeSourceProblem(sources, id);
-    if (problem !== null) return [`source « ${id} », ${problem}`];
-    const status = sources.find((source) => source.id === id)?.rightsStatus;
-    if (rightsStatus === status) return [];
-    return [`source « ${id} » au statut « ${rightsStatus} », « ${String(status)} » dans sa fiche`];
+  return stored.flatMap((entry) => {
+    const problem = describeSourceProblem(sources, entry.id);
+    if (problem !== null) return [`source « ${entry.id} », ${problem}`];
+    const sheet = sources.find(({ id }) => id === entry.id);
+    const staleFields = sheet === undefined ? [] : listStaleFields(entry, sheet);
+    if (staleFields.length === 0) return [];
+    return [`source « ${entry.id} » différente de sa fiche (${staleFields.join(', ')})`];
   });
 }
 
-function checkDocuments(
-  names: readonly string[],
-  stored: readonly StoredSource[],
-  sources: readonly TextSource[],
-): string[] {
+/** Un document que nulle source ne revendique n'a pas de fiche. */
+function checkDocuments(names: readonly string[], stored: readonly StoredSource[]): string[] {
   const claimed = new Set(stored.flatMap(({ documents }) => documents));
-  return names.flatMap((name) => {
-    if (claimed.has(claimDocument(name)) || (name === SOURCES_DOCUMENT && stored.length > 0)) return [];
-    const problem = describeSourceProblem(sources, DOCUMENT_SOURCE_IDS[name]);
-    return problem === null ? [] : [`document « ${name} », ${problem}`];
-  });
+  return names
+    .filter((name) => !claimed.has(claimDocument(name)))
+    .map((name) => `document « ${name} », sans fiche : aucune source ne le nomme`);
 }
 
 /** Contrôle arrêté avant de lire les textes : les problèmes seulement. */
@@ -117,19 +134,20 @@ function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]
   );
   const names = documentRowsSchema
     .parse(database.prepare('SELECT name FROM documents ORDER BY name').all())
-    .map(({ name }) => name);
+    .map(({ name }) => name)
+    .filter((name) => name !== SOURCES_DOCUMENT);
   const stored = readStoredSources(database);
   return {
     problems: [
       ...(kind?.value === 'public' ? [] : [`genre « ${kind?.value ?? 'absent'} », attendu « public »`]),
-      ...checkBibles(database, sources),
+      ...checkBibles(database, stored, sources),
       ...verses
         .filter(({ known }) => known === 0)
         .map(
           ({ bible, verses: count }) => `${count} verset(s) de « ${bible} », absente de la table des Bibles`,
         ),
       ...checkStoredSources(stored, sources),
-      ...checkDocuments(names, stored, sources),
+      ...checkDocuments(names, stored),
     ].map(describeProblem),
     verseCount: verses.reduce((total, { verses: count }) => total + count, 0),
     documentCount: names.length,
@@ -137,7 +155,7 @@ function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]
 }
 
 /**
- * Contrôle content/build/bibliotheque.sqlite : genre public, rien sans fiche au statut admis, rien hors des tables.
+ * Contrôle content/build/bibliotheque.sqlite : genre public, rien sans fiche au statut publiable, rien hors des tables.
  * @param path Fichier de la bibliothèque.
  * @param sources Fiches valides de content/sources.
  */

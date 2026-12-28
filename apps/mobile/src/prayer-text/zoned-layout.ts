@@ -3,7 +3,7 @@
  * pendant. Chaque ligne de tête est coupée ici, puis dessinée seule ; la queue est coupée par le système.
  */
 import { computeDropCapGeometry, type DropCapGeometry, type DropCapMetrics } from './drop-cap-geometry.ts';
-import { LETTER_METRICS, type Letter } from './letter-faces.ts';
+import { FACES } from './font-metrics.generated.ts';
 import { breakHead, joinRuns, measureRuns, sliceRuns } from './line-breaker.ts';
 import { canOpenWithDropCap, styleAfterDropCap, type PrayerRun } from './runs.ts';
 
@@ -39,13 +39,12 @@ function fillZones(
   tailX: number,
   size: number,
   fit: number,
-  letter: Letter,
 ) {
   const ends = breakHead(
     runs,
     zones.map(({ width }) => width * fit),
     size,
-    LETTER_METRICS[letter],
+    FACES,
   );
   const headLines = ends.map((end, index): HeadLine => {
     const zone = zones[index] ?? { x: tailX, width: 0 };
@@ -57,10 +56,10 @@ function fillZones(
 /** Première ligne à la marge, suite en retrait. */
 export const layoutHangingIndent = (
   runs: readonly PrayerRun[],
-  { size, width, letter }: Pick<DropCapMetrics, 'size' | 'width' | 'letter'>,
+  { size, width }: Pick<DropCapMetrics, 'size' | 'width'>,
   fit = 1,
   indent = HANGING_INDENT,
-): ZonedLayout => fillZones(runs, [{ x: 0, width }], indent * size, size, fit, letter ?? 'garamond');
+): ZonedLayout => fillZones(runs, [{ x: 0, width }], indent * size, size, fit);
 
 /**
  * Texte à lettrine. Un premier mot plus large que sa ligne fait essayer une lettrine moins haute.
@@ -74,14 +73,13 @@ export function layoutDropCap(
   fit = 1,
   writeAfter: (runs: readonly PrayerRun[]) => readonly PrayerRun[] = styleAfterDropCap,
 ): DropCapLayout | null {
-  const { letter = 'garamond' } = metrics;
   if (lines < 2 || !canOpenWithDropCap(runs)) return null;
   const initial = joinRuns(runs).charAt(0);
   const geometry = computeDropCapGeometry(initial, lines, metrics);
   if (geometry === null) return null;
-  const layout = fillZones(writeAfter(runs), geometry.headLines, 0, metrics.size, fit, letter);
+  const layout = fillZones(writeAfter(runs), geometry.headLines, 0, metrics.size, fit);
   const isTooWide = layout.headLines.some(
-    ({ runs: line, width }) => measureRuns(line, LETTER_METRICS[letter]) * metrics.size > width * fit,
+    ({ runs: line, width }) => measureRuns(line, FACES) * metrics.size > width * fit,
   );
   if (isTooWide) return layoutDropCap(runs, lines - 1, metrics, fit, writeAfter);
   return { ...layout, initial, lines, geometry };

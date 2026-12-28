@@ -23,13 +23,13 @@ export const FONT_CREDITS: readonly FontCredit[] = [
     copyright: 'Copyright 2017 The EB Garamond Project Authors',
     url: 'https://github.com/octaviopardo/EBGaramond12',
   },
-  {
-    name: 'Cormorant',
-    filePrefix: 'Cormorant_',
-    copyright: 'Copyright 2015 the Cormorant Project Authors',
-    url: 'https://github.com/CatharsisFonts/Cormorant',
-  },
 ];
+
+/** « Noto Sans et EB Garamond ». */
+export function listFontNames(): string {
+  const names = FONT_CREDITS.map(({ name }) => name);
+  return `${names.slice(0, -1).join(', ')} et ${names.at(-1)}`;
+}
 
 /** Dépôt public du code. */
 export const SOURCE_CODE_URL = 'https://github.com/noasman971/vigilia';

@@ -9,8 +9,9 @@ import {
   setSilence,
   writeLectioNote,
 } from '../../companion/diary';
+import type { ReadingPlan } from '../../companion/lectio-plan';
 import { PrayerWords, TwoTongues } from '../../companion/prayer-words';
-import { findPrayer, type LectioPlan } from '../../companion/texts';
+import { findPrayer } from '../../companion/texts';
 import { changeDiary, useDiary } from '../../companion/use-diary';
 import { useDevotions, useLectioPlan } from '../../companion/use-texts';
 import { Engraving } from '../../gravures/engraving';
@@ -38,7 +39,7 @@ import { changeBibleNotes } from '../bible/use-bible-notes';
 import { writeNoteDate } from '../confession/note-date';
 import { PageFooter } from '../confession/page-footer';
 import { InputField } from '../me/input-field';
-import { LECTIO_BIBLE, LectioChapter } from './lectio-chapter';
+import { LectioChapter } from './lectio-chapter';
 import {
   MEDITATION_QUESTIONS,
   nameOldPassages,
@@ -73,7 +74,7 @@ export function LectioReadingScreen({ day }: { readonly day: number }) {
 }
 
 type ReadingProps = {
-  readonly plan: LectioPlan;
+  readonly plan: ReadingPlan;
   readonly day: number;
   readonly passage: LectioDay;
 };
@@ -99,8 +100,9 @@ function Reading({ plan, day, passage }: ReadingProps) {
       {comment !== null && (
         <CommentarySheet
           visible={isCommenting}
+          bible={plan.bible}
           {...comment}
-          verses={library?.readChapter(LECTIO_BIBLE, comment.book.id, comment.chapter) ?? []}
+          verses={library?.readChapter(plan.bible, comment.book.id, comment.chapter) ?? []}
           onVerse={(verse) => setComment({ ...comment, verse })}
           onClose={() => setCommenting(false)}
         />
@@ -179,7 +181,7 @@ function ReadStage({
 }
 
 /** Versets gardés pendant la lecture, avec leur commentaire à une touche. */
-function KeptVerses({ day, onComment }: Pick<StageProps, 'day' | 'onComment'>) {
+function KeptVerses({ plan, day, onComment }: Pick<StageProps, 'plan' | 'day' | 'onComment'>) {
   const { lectio } = useDiary();
   const library = useLibrary();
   const findBook = useFindBook();
@@ -189,7 +191,7 @@ function KeptVerses({ day, onComment }: Pick<StageProps, 'day' | 'onComment'>) {
       {(lectio.kept[day] ?? []).map((kept) => {
         const { book: id, chapter, verse } = readKeptVerse(kept);
         const book = findBook(id);
-        const found = library?.readChapter(LECTIO_BIBLE, id, chapter).find(({ number }) => number === verse);
+        const found = library?.readChapter(plan.bible, id, chapter).find(({ number }) => number === verse);
         if (book === undefined || found === undefined) return null;
         return (
           <View key={kept} style={[styles.kept, { backgroundColor: colors.block }]}>
@@ -219,7 +221,7 @@ function PrayerFold({ id }: { readonly id: string }) {
   );
 }
 
-function MeditateStage({ day, passage, onStage, onComment }: StageProps) {
+function MeditateStage({ plan, day, passage, onStage, onComment }: StageProps) {
   const { lectio } = useDiary();
   const findBook = useFindBook();
   const count = (lectio.kept[day] ?? []).length;
@@ -235,7 +237,7 @@ function MeditateStage({ day, passage, onStage, onComment }: StageProps) {
       footer={footer}
     >
       <SectionTitle>{count > 1 ? 'Vos versets' : 'Votre verset'}</SectionTitle>
-      <KeptVerses day={day} onComment={onComment} />
+      <KeptVerses plan={plan} day={day} onComment={onComment} />
       {count === 0 && (
         <>
           <EmptyCard>
@@ -264,7 +266,7 @@ function MeditateStage({ day, passage, onStage, onComment }: StageProps) {
   );
 }
 
-function PrayStage({ day, onStage, onComment }: StageProps) {
+function PrayStage({ plan, day, onStage, onComment }: StageProps) {
   const footer = (
     <PageFooter>
       <PillButton isMain label="Contempler" onPress={() => onStage(STAGE.contemplate)} style={WIDE_BUTTON} />
@@ -281,7 +283,7 @@ function PrayStage({ day, onStage, onComment }: StageProps) {
         Avec vos mots, comme on parle à quelqu’un : un merci, une demande, un pardon, une louange.
       </PageText>
       <View style={styles.before}>
-        <KeptVerses day={day} onComment={onComment} />
+        <KeptVerses plan={plan} day={day} onComment={onComment} />
       </View>
       <SectionTitle>Si les mots manquent</SectionTitle>
       <RowGroup>
@@ -293,7 +295,7 @@ function PrayStage({ day, onStage, onComment }: StageProps) {
   );
 }
 
-function ContemplateStage({ day, passage, onStage }: StageProps) {
+function ContemplateStage({ plan, day, passage, onStage }: StageProps) {
   const router = useRouter();
   const today = useToday();
   const { lectio } = useDiary();
@@ -307,7 +309,7 @@ function ContemplateStage({ day, passage, onStage }: StageProps) {
     first === undefined
       ? undefined
       : library
-          ?.readChapter(LECTIO_BIBLE, first.book, first.chapter)
+          ?.readChapter(plan.bible, first.book, first.chapter)
           .find(({ number }) => number === first.verse);
 
   /** La note va au cahier, les versets gardés se surlignent dans la Bible, et le jour est lu. */
@@ -321,8 +323,10 @@ function ContemplateStage({ day, passage, onStage }: StageProps) {
         ? references.join(' ; ')
         : `${nameOldPassages(passage, findBook)}, ${namePassage(passage.new, findBook)}`;
     const note = (lectio.notes[day] ?? '').trim();
+    // Tiré une fois : le changement peut se rejouer sur le coffre, et la note ne doit pas s'y écrire deux fois.
+    const id = `n${Date.now()}`;
     for (const { book, chapter, verse: number } of kept) {
-      const place = { bible: LECTIO_BIBLE, book, chapter };
+      const place = { bible: plan.bible, book, chapter };
       changeBibleNotes((notes) => {
         const isPainted = notes.marks.some(
           (mark) =>
@@ -339,7 +343,7 @@ function ContemplateStage({ day, passage, onStage }: StageProps) {
         note === ''
           ? diary
           : addNote(diary, {
-              id: `n${Date.now()}`,
+              id,
               kind: 'Note',
               date: writeNoteDate(today),
               text: `${about} : ${note}`,

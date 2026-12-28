@@ -21,7 +21,7 @@ import { MyDataGroup } from './my-data-group';
 import { SettingGroupView } from './setting-group-view';
 import { FIRST_GROUPS, OTHER_GROUPS, type SettingTexts } from './setting-groups';
 
-/** Écran Réglages : ce qui se lit d'abord, puis la messe, le chapelet, le confort, et ce que l'app garde. */
+/** Écran Réglages : la lumière et la lecture d'abord, puis la messe, le chapelet, le confort, et ce que l'app garde. */
 export function SettingsScreen() {
   // Effacer ou restaurer remonte la ligne des noms : ses champs repartent des réglages, pas de ce qui était tapé.
   const [replacedCount, setReplacedCount] = useState(0);
@@ -29,19 +29,20 @@ export function SettingsScreen() {
   return (
     <KeyboardRoom>
       <ScrollPage bottom="alone" header={<PageHeader title="Réglages" />}>
+        <RowGroup>
+          <PhoneLightRow />
+        </RowGroup>
         {FIRST_GROUPS.map((group) => (
           <Fragment key={group.id}>
             <SettingGroupView group={group} texts={texts}>
               {group.id === 'mass' ? <CanonNamesRow key={replacedCount} /> : undefined}
             </SettingGroupView>
-            {group.id === 'reading' && <LetterSample />}
+            {group.id === 'reading' && <ReadingSample />}
           </Fragment>
         ))}
         <ProfileGroup />
         {OTHER_GROUPS.map((group) => (
-          <SettingGroupView key={group.id} group={group} texts={texts}>
-            {group.id === 'comfort' ? <PhoneLightRow /> : undefined}
-          </SettingGroupView>
+          <SettingGroupView key={group.id} group={group} texts={texts} />
         ))}
         <MyDataGroup onReplaced={() => setReplacedCount((count) => count + 1)} />
         <AboutGroup />
@@ -58,11 +59,11 @@ function useSettingTexts(): SettingTexts {
   return {
     hasFrench: hasFrenchMass(words) || prayers.some(hasTwoTongues),
     hasMassNotes: hasMassNotes(words),
-    hasRosaryForms: library?.rosary != null && library.readDocument('rosaries') === null,
+    hasRosaryForms: library?.rosary != null,
   };
 }
 
-/** Le thème que le téléphone demande : une fois une lumière choisie en haut, c'est le chemin du retour. */
+/** La lumière que le téléphone demande, avant celles qu'on choisit : une fois l'une d'elles prise, c'est le retour. */
 function PhoneLightRow() {
   const { name } = useAppTheme();
   const { settings, updateSettings } = useSettings();
@@ -75,8 +76,8 @@ function PhoneLightRow() {
   );
 }
 
-/** Quelques mots de la messe, dans la lettre, la taille et l'interligne choisis. */
-function LetterSample() {
+/** Quelques mots de la messe, à la taille et à l'interligne choisis. */
+function ReadingSample() {
   return (
     <View style={styles.sample}>
       <PrayerWords text="Dóminus vobíscum." language="la" />

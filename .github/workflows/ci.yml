@@ -149,7 +149,7 @@ jobs:
       - name: Construit la base publique
         run: npm run contenu:construire
 
-      # Depuis content/bibliotheque seulement : les textes de content/private ne sont pas dans le dépôt (ADR 0015).
+      # Aucun texte de la bibliothèque n'est dans le dépôt (ADR 0016) : ici, elle est valide et vide.
       - name: Assemble la bibliothèque
         run: npm run contenu:bibliotheque
 
@@ -195,8 +195,8 @@ jobs:
           cd apps/mobile
           npx --no-install expo export --platform android --output-dir dist
 
-      # Code 1 au-dessus d'un plafond de apps/mobile/export-budget.json. Un plafond relevé se justifie dans
-      # le commit. Le tableau va dans le résumé du job.
+      # Code 1 au-dessus d'un plafond de apps/mobile/export-budget.json, ou si une base de l'export n'est pas publique.
+      # Un plafond relevé se justifie dans le commit. Le tableau va dans le résumé du job.
       - name: Suit la taille de l'app
         working-directory: apps/mobile
         run: node scripts/measure-export.mjs dist --check

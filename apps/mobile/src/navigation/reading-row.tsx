@@ -12,6 +12,7 @@ import { Touchable } from '../ui/touchable';
 import {
   CHEVRON_GAP,
   CHEVRON_SIZE,
+  fitsBeside,
   NAME_LEADING,
   READING_ROW_PADDING,
   READING_ROW_SIDE,
@@ -48,7 +49,7 @@ const SLACK = String.fromCharCode(0xa0);
 
 /**
  * Barre de lecture : une pastille qui flotte au-dessus des onglets, ou à côté d'eux sur un téléphone couché. Passage
- * précédent, lieu lu (il ouvre la liste des parties), passage suivant, et « Aa » du côté du pouce.
+ * précédent, lieu lu (il ouvre la liste des parties), passage suivant, et les réglages de lecture du côté du pouce.
  */
 export function ReadingRow({ tab, comeBack, ...commands }: ReadingRowProps) {
   const { settings } = useSettings();
@@ -127,12 +128,16 @@ function PlaceButton({ place, posture, nextTitle, onPress }: PlaceButtonProps) {
   );
 }
 
-/** Sur une ligne : le lieu en gras, l'attitude du moment, et ce qui suit. La fin s'efface si la place manque. */
+/** Sur une ligne : le lieu en gras, l'attitude du moment, et ce qui suit. Ce qui ne tient pas entier ne s'écrit pas. */
 function PlaceNames({ place, posture, nextTitle }: Omit<PlaceButtonProps, 'onPress'>) {
   const { colors } = useAppTheme();
-  const { nameSize, nextSize } = useBottomSpace().readingRow;
-  const next = nextTitle === null ? null : `puis ${nextTitle}`;
-  const rest = [posture, next].filter((words) => words != null).join(', ');
+  const { readingRow } = useBottomSpace();
+  const { nameSize, nextSize } = readingRow;
+  const name = place?.mark.title ?? 'Parties';
+  const next = nextTitle == null ? null : `puis ${nextTitle}`;
+  const rest = [[posture, next], [posture]]
+    .map((words) => words.filter((word) => word != null).join(', '))
+    .find((words) => fitsBeside(name, words, readingRow));
   return (
     <AppText
       type="label"
@@ -140,8 +145,8 @@ function PlaceNames({ place, posture, nextTitle }: Omit<PlaceButtonProps, 'onPre
       numberOfLines={1}
       style={[styles.names, { fontSize: nameSize, lineHeight: nameSize * NAME_LEADING, color: colors.onRim }]}
     >
-      {place?.mark.title ?? 'Parties'}
-      {rest !== '' && (
+      {name}
+      {rest !== undefined && rest !== '' && (
         <TextSpan family={FONT.touch} style={{ fontSize: nextSize, color: colors.onRimSoft }}>
           {`${SLACK}${SLACK}${rest}`}
         </TextSpan>
@@ -177,7 +182,7 @@ function TextSettingsButton({ onPress }: { readonly onPress: () => void }) {
   const { aaWidth } = useBottomSpace().readingRow;
   return (
     <Touchable
-      accessibilityLabel="Aa, réglages de lecture"
+      accessibilityLabel="Réglages de lecture"
       onPress={onPress}
       style={[styles.button, { width: aaWidth }]}
     >
@@ -215,7 +220,7 @@ function ComeBackPill({ title, onPress }: { readonly title: string; readonly onP
 const styles = StyleSheet.create({
   pill: { borderWidth: STROKE.hair, borderRadius: RADIUS.large + SPACE[1] },
   row: { flexDirection: 'row', alignItems: 'stretch', paddingHorizontal: READING_ROW_PADDING - STROKE.hair },
-  // Seul « Aa » change de côté : la flèche gauche mène toujours au passage d'avant.
+  // Seul le bouton des réglages change de côté : la flèche gauche mène toujours au passage d'avant.
   mirrored: { flexDirection: 'row-reverse' },
   commands: {
     minWidth: 0,

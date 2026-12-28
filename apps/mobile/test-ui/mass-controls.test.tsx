@@ -126,7 +126,7 @@ describe('la barre du bas', () => {
 describe('la feuille « Aa »', () => {
   /** Première prière de la page, en latin de la base. */
   const PRAYER = /Introíbo ad altáre Dei/;
-  const openSettings = () => press('button', 'Aa, réglages de lecture');
+  const openSettings = () => press('button', 'Réglages de lecture');
 
   it.each([
     ['Petite', 18],

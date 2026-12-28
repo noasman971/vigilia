@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { addOwnFault, countFaults, MAX_NOTE, toggleFault, type Diary } from '../../companion/diary';
+import { addOwnFault, checkFault, countFaults, MAX_NOTE, removeFault } from '../../companion/diary';
 import { PrayerWords } from '../../companion/prayer-words';
 import { findPrayer, type Examination, type ExaminationSection } from '../../companion/texts';
 import { changeDiary, useDiary } from '../../companion/use-diary';
@@ -19,8 +19,9 @@ import { PictureFigure } from '../../ui/picture-cards';
 import { PillButton, RoundButton } from '../../ui/pills';
 import { RowGroup } from '../../ui/rows';
 import { InputField } from '../me/input-field';
+import { DiaryNotice } from './diary-notice';
 import { FaultCount } from './fault-count';
-import { countWords, MATTER_NAMES, writeQuestionId } from './fault-words';
+import { countWords, listFaults, MATTER_NAMES, writeQuestionId, type CheckedFault } from './fault-words';
 import { PageFooter } from './page-footer';
 
 const INTRODUCTION =
@@ -50,6 +51,7 @@ function ExaminationPage({ examination }: { readonly examination: Examination })
   const { ink } = useSectionGround('purple');
   const [sheet, setSheet] = useState<'counsels' | 'own' | null>(null);
   const count = countFaults(diary);
+  const checked = new Map(listFaults(examination, diary.faults).map((fault) => [fault.place, fault]));
   const header = (
     <PageHeader title="Examen de conscience">
       <RoundButton icon="banner" label="Pour bien se confesser" onPress={() => setSheet('counsels')} />
@@ -68,6 +70,7 @@ function ExaminationPage({ examination }: { readonly examination: Examination })
   return (
     <>
       <ScrollPage bottom="alone" header={header} footer={footer}>
+        <DiaryNotice />
         <PictureFigure gravure="beichte" ink={ink} />
         <PageText>{INTRODUCTION}</PageText>
         {before !== null && (
@@ -90,7 +93,7 @@ function ExaminationPage({ examination }: { readonly examination: Examination })
             </View>
             <RowGroup>
               {sections.map((section) => (
-                <Questions key={section.id} section={section} diary={diary} />
+                <Questions key={section.id} section={section} checked={checked} />
               ))}
             </RowGroup>
           </View>
@@ -109,31 +112,35 @@ function ExaminationPage({ examination }: { readonly examination: Examination })
   );
 }
 
-type QuestionsProps = { readonly section: ExaminationSection; readonly diary: Diary };
+type QuestionsProps = {
+  readonly section: ExaminationSection;
+  /** Fautes cochées, par place de leur question dans cet examen ; `null` : il ne l'a plus. */
+  readonly checked: ReadonlyMap<string | null, CheckedFault>;
+};
 
-function Questions({ section, diary }: QuestionsProps) {
+function Questions({ section, checked }: QuestionsProps) {
   const { id: sectionId, mark, title, questions } = section;
-  const ids = questions.map((_, index) => writeQuestionId(sectionId, index));
-  const checked = ids.filter((id) => id in diary.faults).length;
+  const count = questions.filter((_, index) => checked.has(writeQuestionId(sectionId, index))).length;
   return (
     <Fold
       title={title}
       mark={mark}
-      isMarked={checked > 0}
-      text={checked === 0 ? undefined : countWords(checked, 'point')}
+      isMarked={count > 0}
+      text={count === 0 ? undefined : countWords(count, 'point')}
     >
       {questions.map(({ matter, text }, index) => {
         const id = writeQuestionId(sectionId, index);
-        const fault = diary.faults[id];
+        const fault = checked.get(id);
+        const change = fault === undefined ? checkFault : removeFault;
         return (
           <View key={id}>
             <CheckLine
               label={text}
               text={MATTER_NAMES[matter]}
               isChecked={fault !== undefined}
-              onPress={() => changeDiary((current) => toggleFault(current, id))}
+              onPress={() => changeDiary((current) => change(current, fault ?? { id, question: text }))}
             />
-            {fault !== undefined && <FaultCount id={id} count={fault.count} />}
+            {fault !== undefined && <FaultCount fault={fault} />}
           </View>
         );
       })}
@@ -175,14 +182,23 @@ function CounselsSheet({
 function OwnFaultSheet({ visible, onClose }: SheetProps) {
   const [text, setText] = useState('');
   const add = () => {
-    changeDiary((diary) => addOwnFault(diary, `x.${Date.now()}`, text));
+    const id = `x.${Date.now()}`;
+    // Refusée, la faute reste dans son champ.
+    if (!changeDiary((diary) => addOwnFault(diary, id, text))) return;
     setText('');
     onClose();
   };
   return (
-    <BottomSheet visible={visible} title="Une autre faute" variant="tall" onClose={onClose}>
+    <BottomSheet visible={visible} title="Une autre faute" variant="full" onClose={onClose}>
       <View style={styles.counsels}>
-        <InputField label="Avec vos mots" value={text} onChange={setText} maxLength={MAX_NOTE} isMultiline />
+        <InputField
+          label="Avec vos mots"
+          value={text}
+          onChange={setText}
+          maxLength={MAX_NOTE}
+          isMultiline
+          isSecret
+        />
         <PillButton label="Ajouter à ma liste" isMain isDisabled={text.trim() === ''} onPress={add} />
       </View>
     </BottomSheet>

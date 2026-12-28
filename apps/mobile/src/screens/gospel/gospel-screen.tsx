@@ -1,13 +1,13 @@
 import { useId, useState } from 'react';
 import { useContentState } from '../../content/content-context';
 import { useEngine } from '../../liturgy/engine-context';
-import { useToday } from '../../liturgy/use-today';
 import { useLightCandle } from '../../personal/use-personal';
 import type { AppSettings } from '../../preferences/settings';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
 import { PageHeader, PageText, ScrollPage } from '../../ui/page';
 import { Screen } from '../../ui/screen';
+import { useWatchedDays } from '../mass/use-followed-mass';
 import { CompanionGospel } from './companion-gospel';
 import { describeGospel, type GospelContent, type GospelSources } from './gospel-content';
 
@@ -43,7 +43,7 @@ function tryDescribe(
 function GospelPage({ askedDate, content: { data, texts } }: GospelPageProps) {
   const engine = useEngine();
   const { settings } = useSettings();
-  const today = useToday();
+  const { today } = useWatchedDays();
   const date = askedDate ?? today;
   const [askedMass, setAskedMass] = useState<number | null>(null);
   const gospel = tryDescribe({ engine, data, texts }, { date, askedMass }, settings);

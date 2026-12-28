@@ -78,16 +78,16 @@ export type DevotionText = {
 
 /** Mystère et sa méditation, mot pour mot. */
 export type MysteryText = {
-  /** « L’Annonciation de l’Ange Gabriel à la Vierge Marie ». */
+  /** Nom entier du mystère, tel que dans le document. */
   readonly title: string;
   /** Passage de l'Écriture, en alinéas, sans ses guillemets. */
   readonly passage: readonly string[];
-  /** « Lc 1, 26-27 ». */
+  /** Livre, chapitre et versets du passage. */
   readonly reference: string;
-  /** Première phrase de la méditation : « Je vous offre, ô Vierge Bienheureuse, … ». */
+  /** Phrase par laquelle la dizaine s'offre, avant la méditation. */
   readonly offering: string;
   readonly meditation: readonly string[];
-  /** « Grâces du mystère de … », de la forme complète. */
+  /** Demande des grâces du mystère, à la fin de la dizaine ; dans la forme complète seulement. */
   readonly grace: string;
 };
 

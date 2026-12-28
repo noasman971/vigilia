@@ -50,7 +50,7 @@ it.each([
   // Il est midi. L'office et les prières gardent la barre du bas : ils sont sous Découvrir.
   ['/office', 'Sexte', 'Découvrir'],
   ['/prieres', 'Prières', 'Découvrir'],
-  ['/angelus', 'Angélus', null],
+  ['/angelus', 'Regina cæli', null],
   ['/bible/recherche', 'Chercher dans la Bible', null],
   ['/bible/versets', 'Mes versets', null],
   ['/calendrier', 'Décembre 2026', null],

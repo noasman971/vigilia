@@ -42,7 +42,7 @@ export function PrayerFrame(props: PrayerFrameProps) {
   useLightCandle();
   const header = (
     <PageHeader title={title}>
-      <RoundButton icon="settings" label="Aa, réglages de lecture" onPress={() => setSheet('text')} />
+      <RoundButton icon="settings" label="Réglages de lecture" onPress={() => setSheet('text')} />
       {favourite !== undefined && <HeartButton favourite={favourite} />}
     </PageHeader>
   );

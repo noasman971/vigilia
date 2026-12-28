@@ -97,27 +97,32 @@ SOFTWARE.
 Chaque source a sa fiche dans `content/sources/` ; liste : `docs/sources-et-droits.md`, « La bibliothèque ». Celles qui demandent une
 mention ou gardent leur licence :
 
-| Dossier (`content/bibliotheque/`) | Origine | Licence |
+| Fiche | Origine | Licence |
 |---|---|---|
-| `bible-fillion`, `bible-tours`, `bible-crampon-1894`, `lectio` | Scriptura, https://scriptura.fsspx.org | Œuvres du domaine public ; fichiers repris avec la permission écrite de Scriptura, en le citant avec l'édition |
 | `bible-glaire` | Contributeurs de Wikisource, par Scriptura | CC BY-SA 4.0. Changé : la forme du fichier, pas les mots |
 | `eglises-localmass` | Data from LocalMass.org contributors and © OpenStreetMap contributors | ODbL 1.0 |
 | `eglises-confessio` | Confessio, https://confessio.fr | ODbL 1.0 |
-| `eglises-ember` | Mass times from Ember, https://ember.dpgu.me | Domaine public, d'après son dépôt |
+| `eglises-openstreetmap` | © les contributeurs d'OpenStreetMap, https://www.openstreetmap.org/copyright | ODbL 1.0 |
+| `fond-de-carte` | OpenFreeMap © OpenMapTiles, Data from OpenStreetMap | ODbL 1.0 |
 
-Le fond de carte n'est pas dans le dépôt : OpenFreeMap © OpenMapTiles, Data from OpenStreetMap (ODbL 1.0).
+Ces textes et ces données ne sont pas dans le dépôt : ils sont dans l'app. La base dérivée de chaque source sous ODbL se demande par
+une « issue » du dépôt.
+
+La bibliothèque d'essai, jamais diffusée, a d'autres sources, sans licence ouverte établie : Scriptura (https://scriptura.fsspx.org)
+pour Fillion, Tours et Crampon 1894, dont l'accord écrit reste à demander, et Ember (https://ember.dpgu.me) pour des églises. Elle a
+aussi la Néo-Crampon Libre, © 2022 Fraternité de Tibériade, sous CC BY-SA 4.0.
 
 ## Polices et dessins de l'app mobile
 
 | Fichiers (`apps/mobile/assets/`) | Origine | Licence |
 |---|---|---|
-| `fonts/Cormorant_500Medium.ttf`, `fonts/Cormorant_600SemiBold.ttf`, `fonts/Cormorant_700Bold.ttf` | Paquet npm `@expo-google-fonts/cormorant` 0.4.2, fichiers repris sans modification | SIL OFL 1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) |
+| `fonts/NotoSans_500Medium.ttf`, `fonts/NotoSans_600SemiBold.ttf`, `fonts/NotoSans_700Bold.ttf` | Paquet npm `@expo-google-fonts/noto-sans` 0.4.2, fichiers repris sans modification | SIL OFL 1.1, Copyright 2022 The Noto Project Authors (github.com/notofonts/latin-greek-cyrillic) |
 | `fonts/EBGaramond_400Regular.ttf`, `fonts/EBGaramond_400Regular_Italic.ttf`, `fonts/EBGaramond_500Medium.ttf`, `fonts/EBGaramond_600SemiBold.ttf` | Paquet npm `@expo-google-fonts/eb-garamond` 0.4.3, fichiers repris sans modification | SIL OFL 1.1, Copyright 2017 The EB Garamond Project Authors (github.com/octaviopardo/EBGaramond12) |
 | `fonts/VigiliaSignes-Regular.ttf` (la croix ✠) | Dessin original du projet | MPL-2.0 |
 | `images/icon.png`, `images/android-icon-foreground.png`, `images/splash-icon.png` (la lampe sur son fil) | Dessin original du projet | MPL-2.0 |
 
-- Texte complet de la licence OFL, avec l'avis de droit d'auteur : `apps/mobile/assets/fonts/OFL-cormorant.txt`
-  et `OFL-eb-garamond.txt`. L'app le montre aussi (Réglages, « Sources et licences »).
+- Texte complet de la licence OFL, avec l'avis de droit d'auteur : `apps/mobile/assets/fonts/OFL-eb-garamond.txt`
+  et `OFL-noto-sans.txt`. L'app le montre aussi (Réglages, « Sources et licences »).
 - Ces deux paquets npm ne sont pas des dépendances : seuls les fichiers de police en viennent.
 - Chaque fichier est déclaré dans `content/sources/assets.json`, avec son SHA-256. `npm run verifier-droits`
   le compare au fichier à chaque exécution, en local et en CI. Origine et empreintes : `apps/mobile/ASSETS.md`.

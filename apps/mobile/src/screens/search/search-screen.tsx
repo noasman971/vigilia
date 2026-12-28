@@ -3,7 +3,7 @@ import { SpokenStatus } from '../../accessibility/spoken-status';
 import { useMemo, useRef, useState } from 'react';
 import { StyleSheet, View, type TextInputInstance } from 'react-native';
 import { useChurchDirectory } from '../churches/use-churches';
-import { useDevotions, useExamination, useLectioPlan, useRosaries } from '../../companion/use-texts';
+import { useDevotions, useExamination, useHasLectio, useRosaries } from '../../companion/use-texts';
 import { useLibrary } from '../../library/library-context';
 import { useToday } from '../../liturgy/use-today';
 import type { SearchState } from '../../search/types';
@@ -23,14 +23,14 @@ import { useOrdinary } from './use-ordinary';
 
 /** Écrans qui n'ont rien à montrer sans leurs textes : la recherche ne les propose pas. */
 function useAbsentScreens(): ReadonlySet<Href> {
-  const [plan, examination, churches] = [useLectioPlan(), useExamination(), useChurchDirectory()];
+  const [hasLectio, examination, churches] = [useHasLectio(), useExamination(), useChurchDirectory()];
   return useMemo(() => {
     const absent = new Set<Href>();
-    if (plan === null) absent.add('/lectio');
+    if (!hasLectio) absent.add('/lectio');
     if (examination === null) absent.add('/examen');
     if (churches === null) absent.add('/eglises');
     return absent;
-  }, [plan, examination, churches]);
+  }, [hasLectio, examination, churches]);
 }
 
 /**

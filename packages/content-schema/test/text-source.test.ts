@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest';
 import {
-  isAdmittedRightsStatus,
   isPublishableRightsStatus,
   RESERVED_SOURCE_IDS,
   RIGHTS_STATUSES,
@@ -71,10 +70,18 @@ describe('validateTextSource', () => {
     ).toMatch(/^review\.reviewedOn : /);
   });
 
-  test('statut du dépôt facultatif, mais contrôlé', () => {
-    expect(validateTextSource({ ...VALID_SOURCE, repositoryRightsStatus: 'a_clarifier' }).success).toBe(true);
-    expect(problemsOf({ ...VALID_SOURCE, repositoryRightsStatus: 'peut_etre' })[0]).toMatch(
-      /^repositoryRightsStatus : /,
+  test('ce qui reste à prouver : facultatif à tout statut, jamais vide', () => {
+    expect(problemsOf({ ...VALID_SOURCE, toProve: 'L’accord de l’éditeur.' })).toEqual([]);
+    expect(problemsOf({ ...VALID_SOURCE, rightsStatus: 'a_clarifier' })).toEqual([]);
+    expect(problemsOf({ ...VALID_SOURCE, toProve: ' ' })[0]).toMatch(/^toProve : /);
+  });
+
+  test('aucun statut décidé par un collaborateur, ni statut à part pour le dépôt', () => {
+    for (const rightsStatus of ['autorisation_accordee', 'retenu_par_nadleycode']) {
+      expect(problemsOf({ ...VALID_SOURCE, rightsStatus })[0], rightsStatus).toMatch(/^rightsStatus : /);
+    }
+    expect(problemsOf({ ...VALID_SOURCE, repositoryRightsStatus: 'libre' })[0]).toMatch(
+      /repositoryRightsStatus/,
     );
   });
 
@@ -92,40 +99,8 @@ describe('isPublishableRightsStatus', () => {
   test('liste blanche : libre et licence_ouverte seulement', () => {
     const publishable = RIGHTS_STATUSES.filter((status) => isPublishableRightsStatus(status));
     expect(publishable).toEqual(['libre', 'licence_ouverte']);
-    expect(isPublishableRightsStatus('statut_futur')).toBe(false);
-  });
-});
-
-describe('statuts décidés par Nadleycode', () => {
-  const AUTHORIZATION = {
-    grantedBy: 'Titulaire A',
-    grantedOn: '2026-12-27',
-    covers: 'Le texte entier, dans l’app.',
-  };
-
-  test('ils entrent dans la bibliothèque, pas dans la base de contenu', () => {
-    for (const status of ['autorisation_accordee', 'retenu_par_nadleycode']) {
-      expect(isAdmittedRightsStatus(status)).toBe(true);
-      expect(isPublishableRightsStatus(status)).toBe(false);
+    for (const status of ['statut_futur', 'autorisation_accordee', '']) {
+      expect(isPublishableRightsStatus(status), status).toBe(false);
     }
-    expect(isAdmittedRightsStatus('libre')).toBe(true);
-    expect(['a_clarifier', 'autorisation_requise', ''].filter(isAdmittedRightsStatus)).toEqual([]);
-  });
-
-  test('un accord dit qui, quand et ce qu’il couvre', () => {
-    const granted = { ...VALID_SOURCE, rightsStatus: 'autorisation_accordee' };
-    expect(problemsOf(granted)[0]).toMatch(/^authorization : /);
-    expect(problemsOf({ ...granted, authorization: { ...AUTHORIZATION, covers: ' ' } })[0]).toMatch(
-      /^authorization\.covers : /,
-    );
-    expect(problemsOf({ ...granted, authorization: AUTHORIZATION })).toEqual([]);
-  });
-
-  test('un texte retenu dit ce qui reste à prouver', () => {
-    const kept = { ...VALID_SOURCE, rightsStatus: 'retenu_par_nadleycode' };
-    expect(problemsOf(kept)[0]).toMatch(/^toProve : /);
-    expect(problemsOf({ ...kept, toProve: 'L’accord de l’éditeur.' })).toEqual([]);
-    // Changer le statut suffit : la phrase peut rester dans la fiche.
-    expect(problemsOf({ ...kept, rightsStatus: 'a_clarifier', toProve: 'L’accord.' })).toEqual([]);
   });
 });

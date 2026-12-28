@@ -26,7 +26,7 @@ export type TextSettingsSheetProps = {
 };
 
 /**
- * Feuille « Aa » : réglages de lecture. Elle reste basse et sans voile : chaque touche change tout de suite le texte,
+ * Feuille des réglages de lecture. Elle reste basse et sans voile : chaque touche change tout de suite le texte,
  * qu'on voit au-dessus.
  */
 export function TextSettingsSheet({ visible, onClose, tab }: TextSettingsSheetProps) {
@@ -57,16 +57,9 @@ function TextSettings({ tab }: Pick<TextSettingsSheetProps, 'tab'>) {
       <SettingBlock label="Taille du texte">
         <PrayerSizeLetters />
       </SettingBlock>
-      {!isMass && (
-        <>
-          <SettingLine label="Lettre">
-            <SettingSegments settingKey="letter" label="Lettre" isCompact />
-          </SettingLine>
-          <SettingLine label="Interligne">
-            <SettingSegments settingKey="leading" label="Interligne" isCompact />
-          </SettingLine>
-        </>
-      )}
+      <SettingLine label="Interligne">
+        <SettingSegments settingKey="leading" label="Interligne" isCompact />
+      </SettingLine>
       <SettingBlock label="Lumière">
         <LightCards />
       </SettingBlock>
