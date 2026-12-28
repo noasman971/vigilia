@@ -32,17 +32,35 @@ export type SettingGroup = {
 
 const YES_NO: SwitchWords = { onText: 'Oui', offText: 'Non' };
 
-/** Réglages qui n'agissent qu'avec les textes de la messe en français. */
-export const COMPANION_SETTINGS: ReadonlySet<SettingField['key']> = new Set([
-  'language',
-  'massForm',
-  'showGestures',
-  'showExplanations',
-  'showServerCues',
-]);
+/** Textes de la bibliothèque dont dépendent des réglages. */
+export type SettingTexts = {
+  /** Une prière, ou la messe, a son français. */
+  readonly hasFrench: boolean;
+  /** La messe a ses gestes et ses notes. */
+  readonly hasMassNotes: boolean;
+  /** Les documents du chapelet ont une forme simple et une complète. */
+  readonly hasRosaryForms: boolean;
+};
 
-/** Groupes de réglages, avant le profil, les données et « À propos ». */
-export const SETTING_GROUPS: readonly SettingGroup[] = [
+/** Texte sans lequel un réglage n'agit pas : il ne se montre pas alors. */
+const NEEDED_TEXTS: Partial<Readonly<Record<SettingField['key'], keyof SettingTexts>>> = {
+  language: 'hasFrench',
+  massForm: 'hasMassNotes',
+  showGestures: 'hasMassNotes',
+  showExplanations: 'hasMassNotes',
+  showServerCues: 'hasMassNotes',
+  rosaryForm: 'hasRosaryForms',
+};
+
+/** Réglages d'un groupe qui agissent avec les textes de cette app. */
+export const listActiveFields = (group: SettingGroup, texts: SettingTexts): readonly SettingField[] =>
+  group.fields.filter(({ key }) => {
+    const needed = NEEDED_TEXTS[key];
+    return needed === undefined || texts[needed];
+  });
+
+/** Tous les réglages, par sujet. */
+const SETTING_GROUPS: readonly SettingGroup[] = [
   {
     id: 'reading',
     title: 'Lecture',
@@ -79,6 +97,7 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
     id: 'rosary',
     title: 'Chapelet',
     fields: [
+      { kind: 'choice', key: 'rosaryForm', label: 'Forme' },
       { kind: 'switch', key: 'rosaryVibration', label: 'Vibration du chapelet', ...YES_NO },
       {
         kind: 'switch',
@@ -114,8 +133,8 @@ const readKey = (key: string): SettingField => {
   return field;
 };
 
-/** Avec les textes français, l'ordre de la maquette : la lecture, la langue et la messe, puis « Moi ». */
-export const COMPANION_GROUPS: readonly SettingGroup[] = [
+/** Les réglages de la maquette, dans son ordre : la lecture, la langue et la messe, puis « Moi ». */
+export const FIRST_GROUPS: readonly SettingGroup[] = [
   { id: 'reading', title: '', fields: ['prayerSize', 'theme', 'letter', 'leading'].map(readKey) },
   { id: 'language', title: '', fields: ['language'].map(readKey) },
   {
@@ -131,14 +150,13 @@ export const COMPANION_GROUPS: readonly SettingGroup[] = [
 export const OTHER_GROUPS: readonly SettingGroup[] = SETTING_GROUPS.map((group) => ({
   ...group,
   fields: group.fields.filter((field) =>
-    COMPANION_GROUPS.every(({ fields }) => fields.every(({ key }) => key !== field.key)),
+    FIRST_GROUPS.every(({ fields }) => fields.every(({ key }) => key !== field.key)),
   ),
 })).filter(({ fields }) => fields.length > 0);
 
 /** Réglages que l'écran ne montre pas : sans effet aujourd'hui, ou choisis ailleurs. */
 export const HIDDEN_SETTINGS = {
-  rosaryForm: 'Se choisit en priant, dans la feuille du chapelet (`mysteries-sheet.tsx`).',
-  rosaryLanguage: 'Se choisit en priant, dans la feuille du chapelet (`mysteries-sheet.tsx`).',
+  rosaryLanguage: 'Sans effet : le chapelet suit la langue des prières (`language`).',
 } as const satisfies Partial<Record<keyof AppSettings, string>>;
 
 /** Personne nommée au canon, avec un exemple des deux formes quand la documentation en donne un. */

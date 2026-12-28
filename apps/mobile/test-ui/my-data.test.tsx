@@ -304,6 +304,7 @@ describe('« Restaurer une sauvegarde »', () => {
 describe('« Effacer mes données »', () => {
   const DONE =
     'Vos réglages, votre prénom, votre image, vos favoris, vos intentions, vos jours de prière, vos versets, ' +
+    'votre examen, la date de votre dernière confession, votre rappel, votre cahier, votre lectio divina, ' +
     'vos neuvaines et votre place dans la messe, l’office et le chapelet sont effacés.';
 
   it('nomme avant tout ce qui part, puis vide tout, copie de sauvegarde comprise', async () => {

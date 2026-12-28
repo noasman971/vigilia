@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSettings } from '../../preferences/settings-context';
+import { LightCards } from '../../sheets/light-cards';
 import { ControlName, SettingSegments } from '../../sheets/setting-controls';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
@@ -8,8 +9,7 @@ import { FONT } from '../../theme/typography';
 import { SectionTitle } from '../../ui/page';
 import { RowGroup } from '../../ui/rows';
 import { SwitchRow } from '../../ui/switch-row';
-import { LightChoice } from './light-choice';
-import { COMPANION_SETTINGS, type SettingField, type SettingGroup } from './setting-groups';
+import { listActiveFields, type SettingField, type SettingGroup, type SettingTexts } from './setting-groups';
 import { SizeSlider } from './size-slider';
 
 type SwitchField = Extract<SettingField, { readonly kind: 'switch' }>;
@@ -17,24 +17,24 @@ type ShownField = Exclude<SettingField, SwitchField>;
 
 type SettingGroupViewProps = {
   readonly group: SettingGroup;
-  /** Vrai : la bibliothèque a la messe en français, la langue et les notes se choisissent. */
-  readonly hasFrench: boolean;
+  readonly texts: SettingTexts;
   /** Lignes de plus, au bas de la carte. */
   readonly children?: ReactNode;
 };
 
 /** Un groupe : son titre, ses choix posés sur la page, puis ses interrupteurs dans une carte. */
-export function SettingGroupView({ group, hasFrench, children }: SettingGroupViewProps) {
+export function SettingGroupView({ group, texts, children }: SettingGroupViewProps) {
   const { settings, updateSettings } = useSettings();
-  const fields = group.fields.filter(({ key }) => hasFrench || !COMPANION_SETTINGS.has(key));
+  const fields = listActiveFields(group, texts);
   const controls = fields.filter((field): field is ShownField => field.kind !== 'switch');
   const switches = fields.filter((field): field is SwitchField => field.kind === 'switch');
+  if (fields.length === 0) return null;
   return (
     <View>
       {group.title === '' ? <View style={styles.untitled} /> : <SectionTitle>{group.title}</SectionTitle>}
-      <View style={[styles.controls, hasFrench && styles.tight]}>
+      <View style={styles.controls}>
         {controls.map((field) => (
-          <Control key={field.key} field={field} hasFrench={hasFrench} />
+          <Control key={field.key} field={field} />
         ))}
         {(switches.length > 0 || children !== undefined) && (
           <RowGroup>
@@ -56,9 +56,15 @@ export function SettingGroupView({ group, hasFrench, children }: SettingGroupVie
   );
 }
 
-function Control({ field, hasFrench }: { readonly field: ShownField; readonly hasFrench: boolean }) {
+function Control({ field }: { readonly field: ShownField }) {
   if (field.kind === 'size') return <SizeSlider />;
-  if (field.key === 'theme') return <LightChoice hasFrench={hasFrench} />;
+  if (field.key === 'theme') {
+    return (
+      <View style={styles.cards}>
+        <LightCards />
+      </View>
+    );
+  }
   return <NamedChoice settingKey={field.key} label={field.label} isNamed={field.key !== 'massForm'} />;
 }
 
@@ -94,8 +100,8 @@ function NamedChoice({ settingKey, label, isNamed }: NamedChoiceProps) {
 
 const styles = StyleSheet.create({
   untitled: { height: SPACE[3] },
-  tight: { gap: SPACE[2] },
-  controls: { gap: SPACE[4] },
+  controls: { gap: SPACE[2] },
+  cards: { paddingHorizontal: SPACE[4] },
   choice: { gap: SPACE[2], paddingHorizontal: SPACE[4] },
   beside: { flexDirection: 'row', alignItems: 'center' },
   name: { paddingHorizontal: SPACE[1] },

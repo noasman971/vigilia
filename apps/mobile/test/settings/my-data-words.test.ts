@@ -23,9 +23,9 @@ const BIBLE = ['vos versets', 'leurs notes'];
 const BY_REMINDERS = [describeBackup, describeReplacement, describeErasure, describeErased];
 
 describe('phrases de « Mes données »', () => {
-  test('sans rappel gardé, aucune phrase n’en parle : aucun écran n’en propose', () => {
+  test('sans rappel de prière gardé, aucune phrase n’en parle : aucun écran n’en propose', () => {
     for (const describeWith of BY_REMINDERS) {
-      expect(describeWith(false)).not.toMatch(/rappel/i);
+      expect(describeWith(false)).not.toMatch(/vos rappels/);
       expect(describeWith(true)).toMatch(/vos rappels/);
       expect(describeWith(false)).toMatch(/réglages/);
       expect(describeWith(false)).toMatch(/vos neuvaines/);
@@ -65,10 +65,9 @@ describe('phrases de « Mes données »', () => {
     }
   });
 
-  test('avec l’examen et le cahier, l’effacement les nomme ; sans eux, il n’en dit rien', () => {
+  test('l’effacement nomme l’examen, le rappel et le cahier', () => {
     for (const describeWith of [describeErasure, describeErased]) {
-      expect(describeWith(false, true)).toMatch(/votre examen, .*votre rappel, votre cahier/);
-      expect(describeWith(false)).not.toMatch(/examen|cahier/);
+      expect(describeWith(false)).toMatch(/votre examen, .*votre rappel, votre cahier/);
     }
   });
 

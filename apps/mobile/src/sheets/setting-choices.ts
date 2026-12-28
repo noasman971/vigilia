@@ -10,7 +10,8 @@ import type { AppSettings } from '../preferences/settings.ts';
 export type SettingChoice<Value> = Choice<Value>;
 
 /** Réglages à choix nommés. */
-export type ChoiceKey = 'theme' | 'letter' | 'leading' | 'language' | 'massForm' | 'hand' | 'bars';
+export type ChoiceKey =
+  'theme' | 'letter' | 'leading' | 'language' | 'massForm' | 'rosaryForm' | 'hand' | 'bars';
 
 type ChoiceTable = { readonly [Key in ChoiceKey]: readonly SettingChoice<AppSettings[Key]>[] };
 
@@ -40,6 +41,10 @@ export const CHOICES: ChoiceTable = {
   massForm: [
     { value: 'low', label: 'Basse' },
     { value: 'sung', label: 'Chantée' },
+  ],
+  rosaryForm: [
+    { value: 'simple', label: 'Simplifié' },
+    { value: 'full', label: 'Complet' },
   ],
   hand: [
     { value: 'left', label: 'Gauche' },

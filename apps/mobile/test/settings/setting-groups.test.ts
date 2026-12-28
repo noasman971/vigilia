@@ -2,14 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS, SETTING_CHOICES, type AppSettings } from '../../src/preferences/settings.ts';
 import {
   CANON_NAME_FIELDS,
-  COMPANION_GROUPS,
+  FIRST_GROUPS,
   HIDDEN_SETTINGS,
+  listActiveFields,
   OTHER_GROUPS,
-  SETTING_GROUPS,
 } from '../../src/screens/settings/setting-groups.ts';
 import { CHOICES, describePrayerSize, type ChoiceKey } from '../../src/sheets/setting-choices.ts';
 
-const fields = SETTING_GROUPS.flatMap((group) => group.fields);
+const GROUPS = [...FIRST_GROUPS, ...OTHER_GROUPS];
+const fields = GROUPS.flatMap((group) => group.fields);
 
 describe('réglages de l’écran', () => {
   it('montrent chaque réglage de l’app une seule fois, ou disent pourquoi il est caché', () => {
@@ -18,11 +19,17 @@ describe('réglages de l’écran', () => {
     expect(all).toEqual(Object.keys(DEFAULT_SETTINGS).sort());
   });
 
-  it('gardent chacun leur place, une seule fois, dans l’ordre de la maquette', () => {
-    const keys = [...COMPANION_GROUPS, ...OTHER_GROUPS].flatMap((group) =>
-      group.fields.map(({ key }) => key),
-    );
-    expect([...keys].sort()).toEqual(fields.map(({ key }) => key).sort());
+  it('ceux qui n’agissent pas avec les textes de cette app se masquent, eux seuls', () => {
+    const listHidden = (hasFrench: boolean, hasMassNotes: boolean, hasRosaryForms: boolean) => {
+      const texts = { hasFrench, hasMassNotes, hasRosaryForms };
+      const shown = new Set(GROUPS.flatMap((group) => listActiveFields(group, texts)));
+      return fields.filter((field) => !shown.has(field)).map(({ key }) => key);
+    };
+    const notes = ['massForm', 'showGestures', 'showExplanations', 'showServerCues'];
+    expect(listHidden(true, true, true)).toEqual([]);
+    expect(listHidden(true, true, false)).toEqual(['rosaryForm']);
+    expect(listHidden(true, false, false)).toEqual([...notes, 'rosaryForm']);
+    expect(listHidden(false, false, false)).toEqual(['language', ...notes, 'rosaryForm']);
   });
 
   it('donnent une raison à chaque réglage caché', () => {

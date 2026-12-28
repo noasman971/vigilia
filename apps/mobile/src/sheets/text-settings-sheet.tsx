@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { hasFrenchMass, hasMassNotes } from '../companion/mass-words';
 import { useMassWords } from '../companion/use-texts';
 import { useSettings } from '../preferences/settings-context';
 import type { ReadingTab } from '../reading/reading-row-presence';
@@ -38,18 +39,20 @@ export function TextSettingsSheet({ visible, onClose, tab }: TextSettingsSheetPr
 
 /** Contenu de la feuille : monté seulement quand elle est ouverte. */
 function TextSettings({ tab }: Pick<TextSettingsSheetProps, 'tab'>) {
-  const isMass = useMassWords() !== null && tab === 'mass';
+  const words = useMassWords();
+  const isMass = tab === 'mass';
+  const hasNotes = hasMassNotes(words);
   return (
     <View style={styles.settings}>
-      {isMass && (
-        <>
-          <SettingBlock label="Langue">
-            <SettingSegments settingKey="language" label="Langue" />
-          </SettingBlock>
-          <SettingBlock label="Messe">
-            <SettingSegments settingKey="massForm" label="Messe" />
-          </SettingBlock>
-        </>
+      {isMass && hasFrenchMass(words) && (
+        <SettingBlock label="Langue">
+          <SettingSegments settingKey="language" label="Langue" />
+        </SettingBlock>
+      )}
+      {isMass && hasNotes && (
+        <SettingBlock label="Messe">
+          <SettingSegments settingKey="massForm" label="Messe" />
+        </SettingBlock>
       )}
       <SettingBlock label="Taille du texte">
         <PrayerSizeLetters />
@@ -67,7 +70,7 @@ function TextSettings({ tab }: Pick<TextSettingsSheetProps, 'tab'>) {
       <SettingBlock label="Lumière">
         <LightCards />
       </SettingBlock>
-      <Switches keys={isMass ? MASS_SWITCHES : tab === 'mass' ? LATIN_MASS_SWITCHES : PRAYER_SWITCHES} />
+      <Switches keys={!isMass ? PRAYER_SWITCHES : hasNotes ? MASS_SWITCHES : LATIN_MASS_SWITCHES} />
     </View>
   );
 }
@@ -83,7 +86,7 @@ const SWITCHES = {
 } as const;
 type SwitchName = keyof typeof SWITCHES;
 
-/** Interrupteurs de la messe avec son français, de la messe en latin, des autres prières. */
+/** Interrupteurs de la messe avec ses notes, de la messe sans elles, des autres prières. */
 const MASS_SWITCHES: readonly SwitchName[] = [
   'showGestures',
   'showExplanations',
