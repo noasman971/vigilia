@@ -1,14 +1,15 @@
 /** Adresses du lancement. Pur. */
+import { MARIAN } from '../devotions/rosary-forms.ts';
 import type { MassAddress } from '../screens/mass/mass-place.ts';
 
 /**
- * Ce qui se rouvre au lancement. L'écran de l'office retrouve lui-même son jour et son heure, comme sa ligne. `mercy` : le
- * chapelet de la Miséricorde, qui a son adresse, car « Chapelet » mène partout au Rosaire.
+ * Ce qui se rouvre au lancement. L'écran de l'office retrouve lui-même son jour et son heure, comme sa ligne. Un chapelet
+ * se nomme par sa clé, car « Chapelet » mène partout au Rosaire.
  */
 export type LaunchResume =
   | ({ readonly kind: 'mass' } & MassAddress)
   | { readonly kind: 'office' }
-  | { readonly kind: 'rosary' | 'mercy' };
+  | { readonly kind: 'rosary'; readonly rosary: string };
 
 /** Adresses d'une app ouverte par son icône : l'app installée (`vigilia:`), Expo Go (`exp:`), ou rien. */
 const ROOT_PATTERNS: readonly RegExp[] = [/^\/?$/, /^vigilia:\/*$/, /^exps?:\/\/[^/]+(?:\/(?:--\/?)?)?$/];
@@ -27,8 +28,8 @@ export function formatResumeAddress(resume: LaunchResume): string {
     case 'office':
       return '/office';
     case 'rosary':
-      return '/chapelet';
-    case 'mercy':
-      return '/chapelet?forme=mercy';
+      return resume.rosary === MARIAN
+        ? '/chapelet'
+        : `/chapelet?chapelet=${encodeURIComponent(resume.rosary)}`;
   }
 }

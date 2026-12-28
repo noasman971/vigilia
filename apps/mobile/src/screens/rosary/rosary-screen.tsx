@@ -1,9 +1,8 @@
-import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useRosaries } from '../../companion/use-texts';
 import { useLibraryState } from '../../library/library-context';
-import type { LibraryState, RosaryTexts } from '../../library/library-types';
+import type { LibraryState } from '../../library/library-types';
 import { useGoBack } from '../../navigation/use-go-back';
 import { useLightCandle } from '../../personal/use-personal';
 import { SPACE } from '../../theme/tokens';
@@ -13,10 +12,8 @@ import { PageHeader } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { BelowStatusBar, Screen } from '../../ui/screen';
 import { CompanionRosaryScreen } from './companion-rosary-screen';
-import { RosaryPage } from './rosary-page';
 import type { RosaryRequest } from './rosary-request';
 import { MERCY_NAME } from './rosary-words';
-import { useRosary } from './use-rosary';
 
 type RosaryScreenProps = { readonly request: RosaryRequest };
 
@@ -37,24 +34,7 @@ export function RosaryScreen({ request }: RosaryScreenProps) {
       </RosaryMessage>
     );
   }
-  if (rosaries !== null) return <CompanionRosaryScreen request={request} rosaries={rosaries} />;
-  const rosary = state.status === 'ready' ? state.library.rosary : null;
-  if (request.isMercy && rosary === null) return <MissingMercy />;
-  return <OpenRosary request={request} found={rosary} />;
-}
-
-type OpenRosaryProps = RosaryScreenProps & { readonly found: RosaryTexts | null };
-
-/** Les textes trouvés à l'ouverture valent jusqu'à la fin : un chapelet commencé en latin ne change pas en route. */
-function OpenRosary({ request, found }: OpenRosaryProps) {
-  const [texts] = useState(found);
-  const rosary = useRosary(request, texts);
-  const goBack = useGoBack();
-  const finish = () => {
-    rosary.finish();
-    goBack();
-  };
-  return <RosaryPage rosary={rosary} onFinish={finish} />;
+  return <CompanionRosaryScreen request={request} rosaries={rosaries} />;
 }
 
 /** Où en sont les textes français. */
@@ -67,15 +47,6 @@ function describeWait(state: Exclude<LibraryState, { readonly status: 'ready' }>
   const { receivedBytes, totalBytes } = state;
   if (totalBytes === null || totalBytes === 0) return 'Les textes du chapelet s’installent.';
   return `Les textes du chapelet s’installent : ${Math.floor((100 * receivedBytes) / totalBytes)} %.`;
-}
-
-function MissingMercy() {
-  const router = useRouter();
-  return (
-    <RosaryMessage isMercy text="Le texte de ce chapelet n’est pas dans l’app.">
-      <PillButton label="Prier le chapelet du jour" onPress={() => router.replace('/chapelet')} />
-    </RosaryMessage>
-  );
 }
 
 type RosaryMessageProps = {

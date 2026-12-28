@@ -1,6 +1,5 @@
 // Place dans le chapelet : reprise trois heures, même après minuit, et effacée dès qu'elle ne sert plus.
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import type { RosaryFormId } from '../../src/devotions/rosary-forms.ts';
 import {
   forgetRosaryPlace,
   parseRosaryPlace,
@@ -8,14 +7,13 @@ import {
   takeResumableRosaryPlace,
   type RosaryPlace,
 } from '../../src/devotions/rosary-place.ts';
-import { ROSARY_STEPS } from '../../src/devotions/rosary-steps.ts';
 import { createMemoryStore } from '../preferences/memory-store.ts';
 
 const HOUR = 3_600_000;
 const KEY = 'rosary-place.v1';
 /** 23 h 30 : le chapelet passera minuit. */
 const SAVED_AT = new Date(2026, 9, 7, 23, 30).getTime();
-const PLACE: RosaryPlace = { form: 'simple', series: 'joyful', step: 17, savedAt: SAVED_AT };
+const PLACE: RosaryPlace = { rosary: 'rosaire', series: 'joyful', step: 17, savedAt: SAVED_AT };
 
 /** Reprise d'une place gardée, et ce qu'il en reste sur le téléphone. */
 function resume(stored: unknown, now = SAVED_AT) {
@@ -47,25 +45,15 @@ describe('takeResumableRosaryPlace', () => {
     expect(resume(PLACE, SAVED_AT - 1)).toEqual(FORGOTTEN);
   });
 
-  test.each(Object.keys(ROSARY_STEPS) as RosaryFormId[])(
-    '%s : reprend dans cette forme, jusqu’à son dernier pas, et pas au-delà',
-    (form) => {
-      const last = { ...PLACE, form, step: ROSARY_STEPS[form].length - 1 };
-      expect(resume(last)).toEqual({ place: last, isKept: true });
-      expect(resume({ ...last, step: last.step + 1 })).toEqual(FORGOTTEN);
-    },
-  );
-
-  test('oublie la place d’une forme que l’app n’a plus : ses rangs voulaient dire autre chose', () => {
-    // « decades-only » : la seule forme de l'app avant le 26 décembre 2026.
-    for (const form of ['decades-only', 'toString', 'constructor', '']) {
-      expect(resume({ ...PLACE, form, step: 0 }), form).toEqual(FORGOTTEN);
-    }
+  test('oublie la place de l’ancien écran, gardée par forme : ses rangs voulaient dire autre chose', () => {
+    const { rosary: _, ...place } = PLACE;
+    expect(resume({ ...place, form: 'simple' })).toEqual(FORGOTTEN);
+    expect(resume({ ...PLACE, rosary: '' })).toEqual(FORGOTTEN);
   });
 
   test('oublie un enregistrement illisible', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-    const { store, values } = createMemoryStore({ [KEY]: '{"form":' });
+    const { store, values } = createMemoryStore({ [KEY]: '{"rosary":' });
     expect(takeResumableRosaryPlace(store, SAVED_AT)).toBeNull();
     expect(values.has(KEY)).toBe(false);
   });
@@ -91,7 +79,7 @@ describe('parseRosaryPlace', () => {
   test('refuse un pas négatif ou non entier, et ce qui n’est pas un objet', () => {
     expect(parseRosaryPlace({ ...PLACE, step: -1 })).toBeNull();
     expect(parseRosaryPlace({ ...PLACE, step: 1.5 })).toBeNull();
-    expect(parseRosaryPlace('simple')).toBeNull();
+    expect(parseRosaryPlace('rosaire')).toBeNull();
   });
 
   test('ne garde aucun champ de plus : ni total, ni date', () => {

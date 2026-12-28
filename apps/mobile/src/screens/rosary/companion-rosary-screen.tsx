@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
   ScrollView,
@@ -11,12 +12,15 @@ import { PrayerWords, TwoTongues } from '../../companion/prayer-words';
 import { findPrayer, type CompanionMystery, type Rosaries, type RosaryBeadStep } from '../../companion/texts';
 import { useDevotions } from '../../companion/use-texts';
 import { vibrateForPrayer } from '../../device/haptics';
-import { DECADES } from '../../devotions/rosary-steps';
+import { MARIAN } from '../../devotions/rosary-forms';
+import { forgetRosaryPlace, saveRosaryPlace, takeResumableRosaryPlace } from '../../devotions/rosary-place';
+import { DECADES, MYSTERY_SERIES } from '../../devotions/rosary-steps';
 import { Engraving } from '../../gravures/engraving';
 import { PageTabs } from '../../navigation/page-tabs';
 import { useGoBack } from '../../navigation/use-go-back';
 import { useFavourite } from '../../personal/use-personal';
 import { useSettings } from '../../preferences/settings-context';
+import { preferences } from '../../preferences/store';
 import { useScreenAwake } from '../../reading/use-screen-awake';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, STROKE } from '../../theme/tokens';
@@ -25,14 +29,12 @@ import { useSectionGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
 import { Fade } from '../../ui/fade';
 import { PageHeader, PageText, ScrollPage } from '../../ui/page';
-import { Chips, RoundButton } from '../../ui/pills';
+import { Chips, PillButton, RoundButton } from '../../ui/pills';
 import { BelowStatusBar, Screen } from '../../ui/screen';
 import { drawBeads } from './companion-ring';
 import {
   COMPANION_SERIES,
-  keepCompanionPlace,
   listLitBeads,
-  MARIAN,
   openCompanionRosary,
   readChain,
   selectBeadVibration,
@@ -46,7 +48,7 @@ import { FooterFade, RosaryFooter } from './rosary-footer';
 import type { RosaryRequest } from './rosary-request';
 import { SERIES_LABELS } from './rosary-words';
 import { usePageGestures } from './use-page-gestures';
-import { useSeriesOfDay } from './use-rosary';
+import { useSeriesOfDay } from './use-series-of-day';
 
 /** Chapelet dessiné de la maquette, en dp ; et la gravure d'un mystère. */
 const RING_HEIGHT = 317;
@@ -54,6 +56,7 @@ const PICTURE_RATIO = 390 / 260;
 const FADE_START = 0.6;
 
 const SERIES_CHOICES = COMPANION_SERIES.map((value) => ({ value, label: SERIES_LABELS[value] }));
+const ALL_CHOICES = MYSTERY_SERIES.map((value) => ({ value, label: SERIES_LABELS[value] }));
 
 const ACTIONS = [
   { name: 'activate', label: 'Grain suivant' },
@@ -62,21 +65,32 @@ const ACTIONS = [
 
 type CompanionRosaryScreenProps = { readonly request: RosaryRequest; readonly rosaries: Rosaries };
 
-/** Chapelet de la bibliothèque : les grains, ce qu'on dit en latin et en français, et la méditation de chaque mystère. */
+/** Chapelet : les grains, ce qu'on dit en latin et en français, et la méditation de chaque mystère. */
 export function CompanionRosaryScreen({ request, rosaries }: CompanionRosaryScreenProps) {
   const { settings } = useSettings();
   const seriesOfDay = useSeriesOfDay();
   const [opened] = useState(() =>
-    openCompanionRosary(rosaries, request, seriesOfDay, settings.resumeReading),
+    openCompanionRosary(
+      rosaries,
+      request,
+      seriesOfDay,
+      settings.resumeReading ? takeResumableRosaryPlace(preferences, Date.now()) : null,
+    ),
   );
-  if (opened === null) {
-    return (
-      <ScrollPage bottom="alone" header={<PageHeader title="Chapelet" />}>
-        <PageText>Ce chapelet n’est pas dans cette version de l’app.</PageText>
-      </ScrollPage>
-    );
-  }
+  if (opened === null) return <MissingRosary />;
   return <OpenRosary opened={opened} rosaries={rosaries} />;
+}
+
+function MissingRosary() {
+  const router = useRouter();
+  return (
+    <ScrollPage bottom="alone" header={<PageHeader title="Chapelet" />}>
+      <PageText>Ce chapelet n’est pas dans cette version de l’app.</PageText>
+      <View style={styles.missing}>
+        <PillButton label="Prier le chapelet du jour" onPress={() => router.replace('/chapelet')} />
+      </View>
+    </ScrollPage>
+  );
 }
 
 type OpenRosaryProps = { readonly opened: CompanionPlace; readonly rosaries: Rosaries };
@@ -95,7 +109,12 @@ function OpenRosary({ opened, rosaries }: OpenRosaryProps) {
 
   const goTo = (next: CompanionPlace) => {
     setPlace(next);
-    keepCompanionPlace(next);
+    // À chaque grain : une app que le téléphone arrête ne prévient pas.
+    if (settings.resumeReading) {
+      saveRosaryPlace(preferences, {
+        ...{ rosary: next.rosary.id, series: next.series, step: next.step, savedAt: Date.now() },
+      });
+    }
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
   const move = (direction: 1 | -1) => {
@@ -113,7 +132,7 @@ function OpenRosary({ opened, rosaries }: OpenRosaryProps) {
   };
   const finish = () => {
     if (isTooSoon()) return;
-    keepCompanionPlace(null);
+    forgetRosaryPlace(preferences);
     goBack();
   };
   const { gestures, scrollGuard } = usePageGestures(move);
@@ -121,7 +140,7 @@ function OpenRosary({ opened, rosaries }: OpenRosaryProps) {
     move(nativeEvent.actionName === 'previous' ? -1 : 1);
   if (step === undefined) return null;
   const { mystery } = step;
-  const meditation = mystery === null ? undefined : rosaries.mysteries[series][mystery];
+  const meditation = mystery === null ? undefined : rosaries.mysteries[series]?.[mystery];
 
   return (
     <Screen>
@@ -140,7 +159,7 @@ function OpenRosary({ opened, rosaries }: OpenRosaryProps) {
             {rosary.id === MARIAN && place.step === 0 && (
               <Chips
                 label="Mystères"
-                choices={SERIES_CHOICES}
+                choices={series === 'luminous' ? ALL_CHOICES : SERIES_CHOICES}
                 value={series}
                 onChange={(changed) => goTo({ rosary, series: changed, step: 0 })}
               />
@@ -273,17 +292,21 @@ function MysteryPage({ step, mystery, series, rank, onAct }: MysteryPageProps) {
       )}
       <StepHead step={step} onAct={onAct} />
       <View style={styles.meditation}>
-        <View style={[styles.passage, { borderColor: colors.rubric }]}>
-          {passage.map((text) => (
-            <PrayerWords key={text} text={text} isItalic />
-          ))}
-          <AppText type="small" family={FONT.text} tone="inkSoft">
-            {reference}
+        {passage.length > 0 && (
+          <View style={[styles.passage, { borderColor: colors.rubric }]}>
+            {passage.map((text) => (
+              <PrayerWords key={text} text={text} isItalic />
+            ))}
+            <AppText type="small" family={FONT.text} tone="inkSoft">
+              {reference}
+            </AppText>
+          </View>
+        )}
+        {paragraphs.length > 0 && (
+          <AppText type="ui" family={FONT.titleSemiBold} heading style={styles.meditationTitle}>
+            Méditation
           </AppText>
-        </View>
-        <AppText type="ui" family={FONT.titleSemiBold} heading style={styles.meditationTitle}>
-          Méditation
-        </AppText>
+        )}
         {paragraphs.map((text) => (
           <PrayerWords key={text} text={text} />
         ))}
@@ -301,6 +324,7 @@ const styles = StyleSheet.create({
   prayers: { gap: SPACE[4], paddingHorizontal: SPACE[5] + 2, paddingTop: SPACE[4], paddingBottom: SPACE[8] },
   prayer: { gap: SPACE[2] },
   fade: { bottom: -1 },
+  missing: { alignItems: 'flex-start', paddingHorizontal: SPACE[5] },
   meditation: {
     gap: SPACE[3],
     paddingHorizontal: SPACE[5] + 2,

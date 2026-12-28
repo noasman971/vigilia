@@ -2,12 +2,12 @@
  * Formes du chapelet : ce qui se dit, dans quel ordre, et sur quel grain. Pur ; aucun texte n'est ici, seulement des clés.
  *
  * `simple` et `full` suivent l'ordre des documents du propriétaire (« simplifié », « complet »), `mercy` celui de la
- * Miséricorde. `latin` sert quand la bibliothèque manque : les prières que la base de contenu a en latin.
+ * Miséricorde. `latin` est celle de la maquette finale, avec les seules prières que la base de contenu a en latin.
  */
 import type { RosaryPrayerKey } from '../library/library-types.ts';
 
-/** Prière d'un pas. `grace` : la grâce du mystère de la dizaine, propre à chaque mystère. */
-export type RosaryPrayer = RosaryPrayerKey | 'grace';
+/** Prière d'un pas. `grace` : la grâce du mystère de la dizaine ; `salve-regina` : de la base de contenu seulement. */
+export type RosaryPrayer = RosaryPrayerKey | 'grace' | 'salve-regina';
 
 /** Prières d'un même pas, dans l'ordre où elles se disent. */
 export type SaidPrayers = readonly [RosaryPrayer, ...RosaryPrayer[]];
@@ -39,12 +39,14 @@ export type RosaryForm = {
 /** Clé d'une forme ; elle est aussi dans la place gardée. */
 export type RosaryFormId = 'simple' | 'full' | 'mercy' | 'latin';
 
+/** Clés des chapelets : le Rosaire, le seul qui ait des mystères, et la Miséricorde. */
+export const MARIAN = 'rosaire';
+export const MERCY = 'misericorde';
+
 const SMALL_BEADS = [2, 3, 4] as const;
 
-/** Croix, *Pater* et trois *Ave* du pendant, *Gloria* : le début commun de `simple` et de `latin`. */
-const SHORT_OPENING: readonly OpeningStep[] = [
-  { prayers: ['sign-of-the-cross'], bead: 0 },
-  { prayers: ['credo'], bead: 0 },
+/** *Pater* et trois *Ave* du pendant, *Gloria* : le début commun de `simple` et de `latin`, après la croix. */
+const PENDANT_STEPS: readonly OpeningStep[] = [
   { prayers: ['pater'], bead: 1 },
   ...SMALL_BEADS.map((bead, index) => ({
     prayers: ['ave'] as const,
@@ -60,7 +62,7 @@ const MARIAN_DECADE = { hasMysteries: true, largeBead: 'pater', smallBead: 'ave'
 export const ROSARY_FORMS: Readonly<Record<RosaryFormId, RosaryForm>> = {
   simple: {
     ...MARIAN_DECADE,
-    opening: SHORT_OPENING,
+    opening: [{ prayers: ['sign-of-the-cross'], bead: 0 }, { prayers: ['credo'], bead: 0 }, ...PENDANT_STEPS],
     decadeEnd: [['gloria-patri', 'o-my-jesus', 'o-mary-conceived']],
     closing: [],
   },
@@ -95,13 +97,10 @@ export const ROSARY_FORMS: Readonly<Record<RosaryFormId, RosaryForm>> = {
     decadeEnd: [],
     closing: [],
   },
-  latin: { ...MARIAN_DECADE, opening: SHORT_OPENING, decadeEnd: [['gloria-patri']], closing: [] },
+  latin: {
+    ...MARIAN_DECADE,
+    opening: [{ prayers: ['sign-of-the-cross', 'credo'], bead: 0 }, ...PENDANT_STEPS],
+    decadeEnd: [['gloria-patri']],
+    closing: [['salve-regina', 'sign-of-the-cross']],
+  },
 };
-
-/** Prières que la base de contenu a en latin ; les autres n'existent qu'en français. */
-const LATIN_PRAYERS = ['sign-of-the-cross', 'credo', 'pater', 'ave', 'gloria-patri'] as const;
-
-export type LatinRosaryPrayer = (typeof LATIN_PRAYERS)[number];
-
-export const hasLatinText = (prayer: RosaryPrayer): prayer is LatinRosaryPrayer =>
-  LATIN_PRAYERS.some((known) => known === prayer);

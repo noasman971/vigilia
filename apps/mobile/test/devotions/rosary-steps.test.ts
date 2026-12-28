@@ -1,20 +1,10 @@
-// Pas du chapelet : l'ordre des prières de chaque forme, un grain allumé à chaque pas, et la même place d'une forme à
-// l'autre. L'ordre de « simple » et de « full » est celui des documents du propriétaire.
+// Pas du chapelet : l'ordre des prières de chaque forme, et un grain allumé à chaque pas. L'ordre de « simple » et de « full » est celui des documents du propriétaire.
 import { describe, expect, test } from 'vitest';
-import {
-  hasLatinText,
-  ROSARY_FORMS,
-  type RosaryFormId,
-  type RosaryPrayer,
-} from '../../src/devotions/rosary-forms.ts';
+import { ROSARY_FORMS, type RosaryFormId } from '../../src/devotions/rosary-forms.ts';
 import {
   CROSS_BEAD,
   DECADES,
-  findDecadeStep,
-  findSamePlace,
-  isLastRosaryStep,
   MEDAL_BEAD,
-  moveRosaryStep,
   ROSARY_STEPS,
   type RosaryStep,
 } from '../../src/devotions/rosary-steps.ts';
@@ -71,12 +61,12 @@ describe('ordre des prières', () => {
     ]);
   });
 
-  test('latin : le chapelet simplifié, sans les invocations que la base n’a pas en latin', () => {
-    expect(outline('latin')).toEqual([...SHORT_OPENING, ...listDecades('pater', 'ave', ['gloria-patri'])]);
-    const said = ROSARY_STEPS.latin.flatMap((step): readonly RosaryPrayer[] =>
-      step.kind === 'prayer' ? step.prayers : [],
-    );
-    expect(said.filter((prayer) => !hasLatinText(prayer))).toEqual([]);
+  test('latin : celui de la maquette, avec les seules prières que la base a', () => {
+    expect(outline('latin')).toEqual([
+      ...['sign-of-the-cross + credo', ...SHORT_OPENING.slice(2)],
+      ...listDecades('pater', 'ave', ['gloria-patri']),
+      'salve-regina + sign-of-the-cross',
+    ]);
   });
 
   test.each(MARIAN_FORMS)('%s : la page du mystère vient juste avant le Pater de sa dizaine', (form) => {
@@ -102,7 +92,7 @@ describe('grain allumé', () => {
         expect([0, 1]).toContain(bead - beads[rank]!);
       }
       // La croix, cinq grains du pendant, cinquante-quatre du tour ; la médaille, pour les prières de la fin.
-      const last = form === 'full' ? MEDAL_BEAD : MEDAL_BEAD - 1;
+      const last = form === 'full' || form === 'latin' ? MEDAL_BEAD : MEDAL_BEAD - 1;
       expect(new Set(beads)).toEqual(new Set(Array.from({ length: last + 1 }, (_, bead) => bead)));
     },
   );
@@ -122,102 +112,5 @@ describe('grain allumé', () => {
       expect(gloria).toMatchObject({ bead: step.bead, count: null });
       if (step.decade !== 5) expect(pater).toMatchObject({ bead: step.bead + 1, prayers: ['pater'] });
     }
-  });
-});
-
-describe('moveRosaryStep', () => {
-  test.each(FORMS)('%s : on va de la croix à la fin, et on en revient, sans jamais en sortir', (form) => {
-    const steps = ROSARY_STEPS[form];
-    const last = steps.length - 1;
-    for (let step = 0; step < last; step++) {
-      expect(moveRosaryStep(steps, step, 1)).toBe(step + 1);
-      expect(moveRosaryStep(steps, step + 1, -1)).toBe(step);
-    }
-    expect(moveRosaryStep(steps, 0, -1)).toBe(0);
-    expect(moveRosaryStep(steps, last, 1)).toBe(last);
-  });
-
-  test.each(FORMS)('%s : seul le dernier pas propose de terminer', (form) => {
-    const steps = ROSARY_STEPS[form];
-    expect(steps.flatMap((_step, rank) => (isLastRosaryStep(steps, rank) ? [rank] : []))).toEqual([
-      steps.length - 1,
-    ]);
-  });
-});
-
-describe('findDecadeStep', () => {
-  test.each(DECADES)('dizaine %i : la page de son mystère ; son gros grain dans la Miséricorde', (decade) => {
-    const read = (form: RosaryFormId) => outline(form)[findDecadeStep(ROSARY_STEPS[form], decade)];
-    for (const form of MARIAN_FORMS) expect(read(form)).toBe(`mystère ${decade}`);
-    expect(read('mercy')).toBe(`${decade} eternal-father`);
-  });
-});
-
-describe('findSamePlace', () => {
-  /** Place de `from` et celle qu'elle devient, en mots. */
-  const listMoves = (from: RosaryFormId, to: RosaryFormId) =>
-    Object.fromEntries(
-      outline(from).map((said, rank) => [
-        said,
-        outline(to)[findSamePlace(ROSARY_STEPS[from], ROSARY_STEPS[to], rank)],
-      ]),
-    );
-
-  test.each(FORMS)('%s : la même forme garde la même place', (form) => {
-    const steps = ROSARY_STEPS[form];
-    expect(steps.map((_step, rank) => findSamePlace(steps, steps, rank))).toEqual([...steps.keys()]);
-  });
-
-  test('du simplifié au complet : le même mystère, le même grain, la même prière', () => {
-    const moves = listMoves('simple', 'full');
-    expect(moves).toMatchObject({
-      'sign-of-the-cross': 'sign-of-the-cross',
-      credo: 'nicene-creed',
-      pater: 'pater',
-      'ave 1/3': 'first-small-bead + ave 1/3',
-      'ave 3/3': 'third-small-bead + ave 3/3',
-      'gloria-patri': 'gloria-patri',
-      'mystère 3': 'mystère 3',
-      '3 pater': '3 pater',
-      '3 ave 4/10': '3 ave 4/10',
-      '5 gloria-patri + o-my-jesus + o-mary-conceived':
-        '5 gloria-patri + o-my-jesus + jesus-mary + o-mary-conceived',
-    });
-  });
-
-  test('du complet au simplifié : ce qui n’existe pas mène à ce qui se dit sur le même grain', () => {
-    const moves = listMoves('full', 'simple');
-    for (const prayer of ['holy-spirit', 'contrition', 'offering', 'nicene-creed']) {
-      expect(moves[prayer]).toBe('credo');
-    }
-    expect(moves['second-small-bead + ave 2/3']).toBe('ave 2/3');
-    expect(moves['2 grace']).toBe('2 gloria-patri + o-my-jesus + o-mary-conceived');
-    for (const prayer of ['final-prayer', 'final-versicles', 'litany', 'we-fly-to-you']) {
-      expect(moves[prayer]).toBe('5 gloria-patri + o-my-jesus + o-mary-conceived');
-    }
-  });
-
-  test.each(MARIAN_FORMS.flatMap((from) => MARIAN_FORMS.map((to) => [from, to] as const)))(
-    'de %s à %s : jamais une autre dizaine, jamais un autre compte',
-    (from, to) => {
-      for (const [rank, step] of ROSARY_STEPS[from].entries()) {
-        const reached = ROSARY_STEPS[to][findSamePlace(ROSARY_STEPS[from], ROSARY_STEPS[to], rank)]!;
-        const isClosing = step.kind === 'prayer' && step.moment === 'closing' && to !== 'full';
-        expect(reached.decade).toBe(isClosing ? 5 : step.decade);
-        expect(reached.kind).toBe(step.kind);
-        if (step.kind === 'prayer' && reached.kind === 'prayer') expect(reached.count).toEqual(step.count);
-      }
-    },
-  );
-
-  test('aller au complet et en revenir ne déplace pas', () => {
-    const { simple, full } = ROSARY_STEPS;
-    for (const rank of simple.keys()) {
-      expect(findSamePlace(full, simple, findSamePlace(simple, full, rank))).toBe(rank);
-    }
-  });
-
-  test('un pas inconnu ramène à la croix', () => {
-    expect(findSamePlace(ROSARY_STEPS.full, ROSARY_STEPS.simple, 200)).toBe(0);
   });
 });

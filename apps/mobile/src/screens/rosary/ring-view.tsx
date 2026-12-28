@@ -4,8 +4,8 @@ import type { BeadCount } from '../../devotions/rosary-forms';
 import { useAppTheme } from '../../theme/app-theme';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
-import { measureRingWidth } from './rosary-layout';
 import {
+  measureRingWidth,
   RING_CIRCLE,
   RING_MEDAL,
   RING_VIEW,
