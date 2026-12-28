@@ -46,6 +46,7 @@
       ]
     },
     "plugins": [
+      "./plugins/with-no-data-transfer.ts",
       [
         "expo-router",
         {
@@ -83,7 +84,14 @@
           "enableRemoteNotifications": false
         }
       ],
-      "./plugins/with-firebase-off"
+      "./plugins/with-firebase-off",
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": false,
+          "faceIDPermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

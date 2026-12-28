@@ -194,6 +194,7 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `expo-asset` | `~58.0.21` | 58.0.21 | MIT |
 | `expo-clipboard` | `~58.0.4` | 58.0.4 | MIT |
 | `expo-constants` | `~58.0.16` | 58.0.16 | MIT |
+| `expo-crypto` | `~58.0.9` | 58.0.9 | MIT |
 | `expo-file-system` | `~58.0.18` | 58.0.18 | MIT |
 | `expo-font` | `~58.0.12` | 58.0.12 | MIT |
 | `expo-glass-effect` | `~58.0.6` | 58.0.6 | MIT |
@@ -203,6 +204,7 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `expo-location` | `~58.0.24` | 58.0.24 | MIT |
 | `expo-notifications` | `~58.1.12` | 58.1.12 | MIT |
 | `expo-router` | `~58.1.2` | 58.1.2 | MIT |
+| `expo-secure-store` | `~58.0.4` | 58.0.4 | MIT. Hors des builds Android (ADR 0013, section 6) |
 | `expo-sharing` | `~58.0.25` | 58.0.25 | MIT |
 | `expo-splash-screen` | `~58.0.16` | 58.0.16 | MIT |
 | `expo-sqlite` | `~58.0.20` | 58.0.20 | MIT |

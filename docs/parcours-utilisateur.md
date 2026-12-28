@@ -376,3 +376,5 @@ les « séries à ne pas casser » (question plus bas).
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), 1.1).
 - Phase 6 : vingt et un points, chacun avec deux options et une recommandation
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11). Le premier : le texte de l'Angélus.
+- Phase 8, confession : écrans et parcours proposés, dix-huit points, aucune maquette
+  ([ADR 0013](decisions/0013-carnet-de-confession.md), sections 8 et 13).

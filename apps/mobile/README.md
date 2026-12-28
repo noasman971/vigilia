@@ -114,6 +114,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `personal/` | Prénom, image, favoris, intentions, jours de prière : gardés avec les réglages, et dans la sauvegarde |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
+| `confession/` | Carnet de confession : document, ouverture et fermeture, phrases, points du propriétaire (`owner-choices.ts`) ; coffre chiffré et sa clé (`vault.ts`, `device-vault.ts`). Employé nulle part : ni verrou, ni écran ([ADR 0013](../../docs/decisions/0013-carnet-de-confession.md)) |
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
 | `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations du chapelet (`haptics.ts`) |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
@@ -127,6 +128,13 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `layout/` | Forme de l'écran : étroit, large, échelle du texte |
 | `accessibility/` | Mouvement réduit, lecteur d'écran, annonces |
 | `ui/` | Pièces communes : charpente d'un écran (`page.tsx`), texte, boutons, cartes à gravure, lignes, feuille, icône, mots liturgiques |
+
+À côté de `src/`, `plugins/` change le projet natif au moment de le créer. `with-no-data-transfer.ts` exclut les données de l'app des
+sauvegardes et des transferts d'Android ; il reste le premier de la liste d'`app.json`, pour s'appliquer en dernier.
+
+Relire le manifeste sans compiler : copier l'app hors du dépôt, puis, depuis cette copie, `node ../node_modules/expo/bin/cli prebuild
+--platform android --no-install`, avec `EXPO_OFFLINE=1` et `EXPO_NO_TELEMETRY=1`. Sous Windows, `node_modules` se place **à côté** de
+la copie, jamais dedans : Expo y chercherait ses fichiers sans fin, par les liens des paquets `@vigilia/*`.
 
 Trois règles :
 

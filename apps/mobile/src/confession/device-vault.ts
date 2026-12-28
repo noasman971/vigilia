@@ -1,0 +1,84 @@
+/** Coffre du téléphone (ADR 0013, sections 5.4 et 6) : `expo-crypto`, `expo-sqlite`, et le gardien de la clé. */
+import { isRunningInExpoGo } from 'expo';
+import { AESEncryptionKey, AESKeySize, aesDecryptAsync, AESSealedData, aesEncryptAsync } from 'expo-crypto';
+import { Directory, File, Paths } from 'expo-file-system';
+import type * as SecureStoreModule from 'expo-secure-store';
+import { openDatabaseSync } from 'expo-sqlite';
+import { Platform } from 'react-native';
+import { NONCE_BYTES, TAG_BYTES, type VaultCipher } from './sealed-box';
+import { createSecureStoreKeeper } from './secure-store-keeper';
+import { createMissingVault, createVault } from './vault';
+import { createVaultBase, type VaultFile } from './vault-base';
+import { findVaultProtection, type Vault } from './vault-port';
+import type { PhoneSystem } from './vault-session';
+
+/** `release()` vient du socle d'Expo (`SharedObject`) : le type d'`expo-crypto` l'oublie. */
+type NativeKey = AESEncryptionKey & { release(): void };
+
+/**
+ * Se sert d'une clé native, puis la lâche : sinon Expo la garde jusqu'au passage du ramasse-miettes, carnet fermé compris.
+ * Lâcher laisse le système reprendre cette mémoire. Rien ne dit qu'il la remet à zéro.
+ */
+async function withNativeKey<T>(
+  asked: Promise<AESEncryptionKey>,
+  work: (key: AESEncryptionKey) => Promise<T>,
+): Promise<T> {
+  const key = (await asked) as NativeKey;
+  try {
+    return await work(key);
+  } finally {
+    key.release();
+  }
+}
+
+/** AES-GCM de `javax.crypto` ou de CryptoKit. */
+export const deviceCipher: VaultCipher = {
+  createKey: () => withNativeKey(AESEncryptionKey.generate(AESKeySize.AES256), (key) => key.bytes()),
+  seal: (clear, key, additionalData) =>
+    withNativeKey(AESEncryptionKey.import(key), async (nativeKey) => {
+      const sealed = await aesEncryptAsync(clear, nativeKey, {
+        // Une longueur, jamais un nonce : le système le tire.
+        nonce: { length: NONCE_BYTES },
+        tagLength: TAG_BYTES,
+        additionalData,
+      });
+      return sealed.combined();
+    }),
+  open: (box, key, additionalData) =>
+    withNativeKey(AESEncryptionKey.import(key), (nativeKey) =>
+      aesDecryptAsync(
+        AESSealedData.fromCombined(box, { ivLength: NONCE_BYTES, tagLength: TAG_BYTES }),
+        nativeKey,
+        { additionalData },
+      ),
+    ),
+};
+
+/** À part des préférences : `vault/` s'efface en entier, et iOS pourra l'exclure de la sauvegarde (lot C6). */
+function createDeviceFile(): VaultFile {
+  const directory = new Directory(Paths.document, 'vault');
+  return {
+    exists: () => new File(directory, 'vault.db').exists,
+    // Connexion neuve : aucune autre partie de l'app ne la partage, et la fermer la ferme vraiment.
+    open: () => openDatabaseSync('vault.db', { useNewConnection: true }, directory.uri),
+  };
+}
+
+/**
+ * Crée le coffre de l'app : un seul, gardé tant qu'elle vit.
+ * @param hasPhoneCode Vrai si le téléphone a un code (lot C4, `getEnrolledLevelAsync`). Une erreur se rejette.
+ */
+export function createDeviceVault(hasPhoneCode: () => Promise<boolean>): Vault {
+  const system = Platform.OS as PhoneSystem;
+  const protection = findVaultProtection(system, isRunningInExpoGo(), __DEV__);
+  if (protection === 'missing') return createMissingVault();
+  // Un `import` en tête du fichier arrêterait un build Android, qui n'a pas ce module.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const store = require('expo-secure-store') as typeof SecureStoreModule;
+  return createVault({
+    protection,
+    cipher: deviceCipher,
+    keeper: createSecureStoreKeeper(store, system, hasPhoneCode),
+    base: createVaultBase(createDeviceFile()),
+  });
+}
