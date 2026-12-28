@@ -1,6 +1,6 @@
 // Coffre relié au téléphone. Les modules d'Expo sont simulés, mais sur un vrai SQLite, un vrai AES-GCM et de vrais fichiers,
 // ceux de Node : une adresse, une longueur ou une donnée liée qui change se voit ici, et rendrait les notes illisibles là-bas.
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -8,7 +8,9 @@ import * as Expo from 'expo';
 import { AESEncryptionKey, aesDecryptAsync, aesEncryptAsync, AESSealedData } from 'expo-crypto';
 import { openDatabaseSync } from 'expo-sqlite';
 import { Platform } from 'react-native';
+import { DIARY_CONTENT } from '../src/companion/diary-secrets';
 import { createDeviceVault, deviceCipher } from '../src/confession/device-vault';
+import { NOTEBOOK_CONTENT } from '../src/confession/notebook';
 import { BOX_FORMAT, openBox } from '../src/confession/sealed-box';
 import androidBox from '../test/confession/android-box.json';
 import { createFakeSecureStore } from '../test/confession/fake-phone';
@@ -70,7 +72,7 @@ jest.mock('expo-crypto', () => {
 });
 
 jest.mock('expo-file-system', () => {
-  const { existsSync } = jest.requireActual<typeof import('node:fs')>('node:fs');
+  const { existsSync, rmSync: remove } = jest.requireActual<typeof import('node:fs')>('node:fs');
   const { fileURLToPath, pathToFileURL: toUrl } = jest.requireActual<typeof import('node:url')>('node:url');
   class Entry {
     readonly uri: string;
@@ -79,6 +81,9 @@ jest.mock('expo-file-system', () => {
     }
     get exists() {
       return existsSync(fileURLToPath(this.uri));
+    }
+    delete() {
+      remove(fileURLToPath(this.uri), { recursive: true });
     }
   }
   const at = (name: string) => new Entry(toUrl(`${mockRoot}/${name}`).href);
@@ -135,7 +140,7 @@ beforeEach(() => {
 });
 
 it('build Android, même de développement : indisponible, sans charger expo-secure-store ni ouvrir de base', async () => {
-  const vault = createDeviceVault(askForCode);
+  const vault = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
   expect(vault.protection).toBe('missing');
   expect(await vault.readLock()).toBe('unreadable');
   expect(await vault.open()).toEqual({ state: 'unavailable', code: 'NO_KEEPER' });
@@ -147,9 +152,9 @@ it('build Android, même de développement : indisponible, sans charger expo-sec
 
 it('Expo Go et iPhone : le trousseau se charge alors, et seulement alors', () => {
   jest.mocked(Expo.isRunningInExpoGo).mockReturnValueOnce(true);
-  expect(() => createDeviceVault(askForCode)).toThrow(/ExpoSecureStore/);
+  expect(() => createDeviceVault(NOTEBOOK_CONTENT, askForCode)).toThrow(/ExpoSecureStore/);
   const system = jest.replaceProperty(Platform, 'OS', 'ios');
-  expect(() => createDeviceVault(askForCode)).toThrow(/ExpoSecureStore/);
+  expect(() => createDeviceVault(NOTEBOOK_CONTENT, askForCode)).toThrow(/ExpoSecureStore/);
   system.restore();
 });
 
@@ -167,7 +172,7 @@ describe('sur iPhone, un carnet entier', () => {
   });
 
   it('écrire, relancer l’app, relire : une seule base, dans son dossier des documents', async () => {
-    const vault = createDeviceVault(askForCode);
+    const vault = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
     expect(vault.protection).toBe('phoneKey');
     expect(await vault.open()).toEqual({ state: 'empty' });
     // Regarder un carnet qui n'existe pas ne crée rien.
@@ -175,7 +180,7 @@ describe('sur iPhone, un carnet entier', () => {
     expect(await vault.seal(NOTEBOOK)).toEqual({ isKept: true });
     await vault.close();
     expect(mockSecure.state.accesses).toEqual([mockSecure.store.WHEN_PASSCODE_SET_THIS_DEVICE_ONLY]);
-    expect(await createDeviceVault(askForCode).open()).toEqual({
+    expect(await createDeviceVault(NOTEBOOK_CONTENT, askForCode).open()).toEqual({
       state: 'readable',
       notebook: NOTEBOOK,
       isKeyInOldBackups: false,
@@ -187,9 +192,33 @@ describe('sur iPhone, un carnet entier', () => {
     for (const { bits, isReleased } of mockNativeKeys) expect([bits, isReleased]).toEqual([256, true]);
   });
 
+  it('effacer ôte la clé et tout le dossier, même s’il n’y a rien', async () => {
+    const vault = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
+    expect(await vault.erase()).toBe('erased');
+    await vault.open();
+    await vault.seal(NOTEBOOK);
+    expect(existsSync(join(mockRoot, 'document', 'vault', 'vault.db'))).toBe(true);
+    expect(await vault.erase()).toBe('erased');
+    expect(existsSync(join(mockRoot, 'document', 'vault'))).toBe(false);
+    expect(mockSecure.kept.size).toBe(0);
+  });
+
+  it('l’examen et le cahier passent par le même coffre, et le trousseau dit s’il y a un code', async () => {
+    const secrets = { faults: { 'c1.1': { count: 2 } }, lastConfession: '2026-12-20', notebook: [] };
+    const vault = createDeviceVault(DIARY_CONTENT);
+    await vault.open();
+    expect(await vault.seal(secrets)).toEqual({ isKept: true });
+    expect([...mockSecure.kept.keys()]).toEqual(['vault']);
+    expect(await createDeviceVault(DIARY_CONTENT).open()).toEqual({
+      state: 'readable',
+      notebook: secrets,
+      isKeyInOldBackups: false,
+    });
+  });
+
   it('téléphone sans code : la clé prend l’autre classe d’accès, et le carnet le dit', async () => {
     askForCode.mockImplementation(async () => false);
-    const vault = createDeviceVault(askForCode);
+    const vault = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
     await vault.open();
     expect(await vault.seal(NOTEBOOK)).toEqual({ isKept: true });
     expect(mockSecure.state.accesses).toEqual([mockSecure.store.WHEN_UNLOCKED_THIS_DEVICE_ONLY]);

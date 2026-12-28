@@ -6,10 +6,10 @@ import type * as SecureStoreModule from 'expo-secure-store';
 import { openDatabaseSync } from 'expo-sqlite';
 import { Platform } from 'react-native';
 import { NONCE_BYTES, TAG_BYTES, type VaultCipher } from './sealed-box';
-import { createSecureStoreKeeper } from './secure-store-keeper';
+import { createSecureStoreKeeper, hasPhoneCode } from './secure-store-keeper';
 import { createMissingVault, createVault } from './vault';
 import { createVaultBase, type VaultFile } from './vault-base';
-import { findVaultProtection, type Vault } from './vault-port';
+import { findVaultProtection, type Vault, type VaultContent } from './vault-port';
 import type { PhoneSystem } from './vault-session';
 
 /** `release()` vient du socle d'Expo (`SharedObject`) : le type d'`expo-crypto` l'oublie. */
@@ -61,14 +61,22 @@ function createDeviceFile(): VaultFile {
     exists: () => new File(directory, 'vault.db').exists,
     // Connexion neuve : aucune autre partie de l'app ne la partage, et la fermer la ferme vraiment.
     open: () => openDatabaseSync('vault.db', { useNewConnection: true }, directory.uri),
+    remove() {
+      if (directory.exists) directory.delete();
+    },
+    isGone: () => !directory.exists,
   };
 }
 
 /**
  * Crée le coffre de l'app : un seul, gardé tant qu'elle vit.
- * @param hasPhoneCode Vrai si le téléphone a un code (lot C4, `getEnrolledLevelAsync`). Une erreur se rejette.
+ * @param content Ce qu'il garde.
+ * @param askForCode Vrai si le téléphone a un code. Une erreur se rejette.
  */
-export function createDeviceVault(hasPhoneCode: () => Promise<boolean>): Vault {
+export function createDeviceVault<Content>(
+  content: VaultContent<Content>,
+  askForCode?: () => Promise<boolean>,
+): Vault<Content> {
   const system = Platform.OS as PhoneSystem;
   const protection = findVaultProtection(system, isRunningInExpoGo(), __DEV__);
   if (protection === 'missing') return createMissingVault();
@@ -77,8 +85,9 @@ export function createDeviceVault(hasPhoneCode: () => Promise<boolean>): Vault {
   const store = require('expo-secure-store') as typeof SecureStoreModule;
   return createVault({
     protection,
+    content,
     cipher: deviceCipher,
-    keeper: createSecureStoreKeeper(store, system, hasPhoneCode),
+    keeper: createSecureStoreKeeper(store, system, askForCode ?? (() => hasPhoneCode(store))),
     base: createVaultBase(createDeviceFile()),
   });
 }

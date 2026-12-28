@@ -41,9 +41,9 @@ export const areSameBytes = (one: Uint8Array, other: Uint8Array): boolean =>
   one.length === other.length && one.every((byte, index) => byte === other[index]);
 
 /** Complète par des espaces, que JSON ignore. Un texte vide prend une page aussi. */
-function padToPages(json: string): Uint8Array {
+function padToPages(json: string, maxBytes: number): Uint8Array {
   const bytes = new TextEncoder().encode(json);
-  if (bytes.length > MAX_NOTEBOOK_BYTES) throw new VaultFault('TOO_LARGE');
+  if (bytes.length > maxBytes) throw new VaultFault('TOO_LARGE');
   const pages = Math.max(1, Math.ceil(bytes.length / PAGE_BYTES));
   const padded = new Uint8Array(pages * PAGE_BYTES).fill(SPACE);
   padded.set(bytes);
@@ -68,10 +68,14 @@ async function sealBytes(cipher: VaultCipher, key: Uint8Array, clear: Uint8Array
 
 /**
  * Scelle un texte JSON. Ses octets en clair sont mis à zéro ensuite ; le texte lui-même ne peut qu'être abandonné.
- * @throws {VaultFault} `TOO_LARGE` au-delà de 64 Ko, `CIPHER` si le téléphone n'a pas pu.
+ * @throws {VaultFault} `TOO_LARGE` au-delà de `maxBytes`, `CIPHER` si le téléphone n'a pas pu.
  */
-export const sealText = (cipher: VaultCipher, key: Uint8Array, json: string): Promise<Uint8Array> =>
-  orFault('CIPHER', () => sealBytes(cipher, key, padToPages(json)));
+export const sealText = (
+  cipher: VaultCipher,
+  key: Uint8Array,
+  json: string,
+  maxBytes = MAX_NOTEBOOK_BYTES,
+): Promise<Uint8Array> => orFault('CIPHER', () => sealBytes(cipher, key, padToPages(json, maxBytes)));
 
 /** Vrai si le chiffre du téléphone marche avec cette clé, sur une page vide. */
 const isCipherWorking = (cipher: VaultCipher, key: Uint8Array): Promise<boolean> =>

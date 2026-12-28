@@ -664,6 +664,7 @@ describe('clé emballée, rendue par le gardien (Android, lot C6)', () => {
         if (state.isBroken) throw phoneError();
         return wrap(entry);
       },
+      forget: async () => {},
     };
     return { keeper, state };
   };

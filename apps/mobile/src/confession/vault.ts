@@ -16,7 +16,7 @@ import {
   type BackupTrace,
   type KeyEntry,
 } from './key-entry.ts';
-import { parseNotebook, serializeNotebook, type Notebook } from './notebook.ts';
+import type { Notebook } from './notebook.ts';
 import { IS_LOCK_ON_AT_START } from './owner-choices.ts';
 import {
   areSameBytes,
@@ -31,10 +31,12 @@ import {
   isLasting,
   orFault,
   VaultFault,
+  type EraseAnswer,
   type KeyKeeper,
   type Vault,
   type VaultBase,
   type VaultCode,
+  type VaultContent,
   type VaultProtection,
   type VaultReading,
   type VaultRow,
@@ -51,8 +53,9 @@ export const READ_LIMIT_MS = 10_000;
 /** Temps laissé à une question dont on peut se passer. Court : des notes attendent derrière elle. **Supposé**, aussi. */
 export const CHECK_LIMIT_MS = 2_000;
 
-export type VaultParts = {
+export type VaultParts<Content = Notebook> = {
   readonly protection: VaultProtection;
+  readonly content: VaultContent<Content>;
   readonly cipher: VaultCipher;
   readonly keeper: KeyKeeper;
   readonly base: VaultBase;
@@ -99,12 +102,16 @@ const inTime = <T>(
       .finally(() => clearTimeout(timer));
   });
 
-type Opened = { readonly entry: KeyEntry; readonly notebook: Notebook };
+type Opened<Content> = { readonly entry: KeyEntry; readonly notebook: Content };
 
-async function openRow(cipher: VaultCipher, row: VaultRow, stored: string): Promise<Opened> {
+async function openRow<Content>(
+  { cipher, content }: VaultParts<Content>,
+  row: VaultRow,
+  stored: string,
+): Promise<Opened<Content>> {
   const entry = parseKeyEntry(stored);
   try {
-    const notebook = parseNotebook(await openBox(cipher, entry.key, row.format, row.box));
+    const notebook = content.parse(await openBox(cipher, entry.key, row.format, row.box));
     if (notebook === null) throw new VaultFault('BOX_CONTENT');
     return { entry, notebook };
   } catch (error) {
@@ -121,15 +128,16 @@ function readKnownRow(base: VaultBase): VaultRow | null {
 }
 
 /** Ce qu'une lecture a trouvé. `held` n'existe que si le carnet se lit. */
-type Found = { readonly reading: VaultReading; readonly held: HeldKey | null };
+type Found<Content> = { readonly reading: VaultReading<Content>; readonly held: HeldKey | null };
 
 /** La base d'abord : sur Android, elle porte la clé emballée. Puis la clé, le bloc, et le tableau de la section 6. */
-async function readVault({ cipher, keeper, base }: VaultParts): Promise<Found> {
+async function readVault<Content>(parts: VaultParts<Content>): Promise<Found<Content>> {
+  const { keeper, base } = parts;
   const { value: row, code: rowCode } = await settle('BASE_UNREAD', () => readKnownRow(base));
   const stored = await settle('KEY_UNREAD', () => keeper.read(row?.wrappedKey ?? null));
   const { value: entryText } = stored;
   const opened =
-    row === null || entryText === null ? null : await settle('CIPHER', () => openRow(cipher, row, entryText));
+    row === null || entryText === null ? null : await settle('CIPHER', () => openRow(parts, row, entryText));
 
   if (opened?.value) {
     const { entry, notebook } = opened.value;
@@ -146,7 +154,7 @@ async function readVault({ cipher, keeper, base }: VaultParts): Promise<Found> {
   const box: BoxReading = boxCode === null ? present : isLasting(boxCode) ? 'refused' : 'failed';
   const state = findVaultState(key, box);
   // « readable » sans carnet ouvert n'arrive pas ; si cela arrivait, ce serait une panne.
-  const reading: VaultReading =
+  const reading: VaultReading<Content> =
     state === 'empty'
       ? { state }
       : {
@@ -156,14 +164,12 @@ async function readVault({ cipher, keeper, base }: VaultParts): Promise<Found> {
   return { reading, held: null };
 }
 
-const isEmpty = ({ notes, lastConfession }: Notebook): boolean => notes === null && lastConfession === null;
-
 /** Tour d'une lecture. En retard, l'app a déjà dit que le carnet ne s'ouvre pas : rien ne doit plus s'ouvrir. */
 type Turn = { isLate: boolean };
 
 /** Un seul par app : deux coffres ne s'attendraient pas l'un l'autre. */
-export function createVault(parts: VaultParts): Vault {
-  const { protection, cipher, keeper, base } = parts;
+export function createVault<Content = Notebook>(parts: VaultParts<Content>): Vault<Content> {
+  const { protection, content, cipher, keeper, base } = parts;
   /** `null` : fermé. `key` à `null` : ouvert, et rien n'est encore gardé. */
   let session: { key: HeldKey | null } | null = null;
   let queue: Promise<unknown> = Promise.resolve();
@@ -251,12 +257,14 @@ export function createVault(parts: VaultParts): Vault {
     return { key, isLockOn: IS_LOCK_ON_AT_START, inBackups: 'never', wrapped: null, isKept: false };
   }
 
-  async function sealNotebook(notebook: Notebook): Promise<void> {
+  async function sealNotebook(notebook: Content): Promise<void> {
     if (session === null) throw new VaultFault('NOT_OPEN');
     // Des mots ajoutés puis ôtés avant la première écriture : rien n'a à exister.
-    if (session.key === null && isEmpty(notebook)) return;
+    if (session.key === null && content.isEmpty(notebook)) return;
     const held = (session.key ??= await createKey());
-    const box = await inTime(READ_LIMIT_MS, () => sealText(cipher, held.key, serializeNotebook(notebook)));
+    const box = await inTime(READ_LIMIT_MS, () =>
+      sealText(cipher, held.key, content.serialize(notebook), content.maxBytes),
+    );
     if (held.isKept && (await isKeyGone(held))) held.isKept = false;
     if (!held.isKept) await orFault('KEY_UNKEPT', async () => keep(held, await askIfOut(READ_LIMIT_MS)));
     await write({ format: BOX_FORMAT, wrappedKey: held.wrapped, box });
@@ -320,13 +328,25 @@ export function createVault(parts: VaultParts): Vault {
     return value ?? 'unreadable';
   };
 
+  /** La clé d'abord : dès qu'elle n'est plus là, les notes sont illisibles, vieilles copies comprises. */
+  async function eraseAll(): Promise<EraseAnswer> {
+    const { code } = await settle('KEY_UNKEPT', () => keeper.forget());
+    if (code !== null) {
+      const { value: entry } = await settle('KEY_UNREAD', () => keeper.read(null));
+      return entry === null ? 'unfinished' : 'unchanged';
+    }
+    forget();
+    const removal = await settle('BASE_UNWRITTEN', () => base.remove());
+    return removal.code === null ? 'erased' : 'unfinished';
+  }
+
   return {
     protection,
     readLock: () => readInTurn<LockSetting>('unreadable', readLock),
     open() {
       // À part : une lecture abandonnée dans la file oublie quand même la clé d'avant.
       void inTurn(async () => forget());
-      return readInTurn<VaultReading>({ state: 'unavailable', code: 'SLOW' }, async (turn) => {
+      return readInTurn<VaultReading<Content>>({ state: 'unavailable', code: 'SLOW' }, async (turn) => {
         const { reading, held } = await readVault(parts);
         if (turn.isLate) {
           held?.key.fill(0);
@@ -345,11 +365,12 @@ export function createVault(parts: VaultParts): Vault {
       // Pas tout de suite : une écriture en cours scellerait avec une clé déjà mise à zéro.
       return inTurn(async () => forget());
     },
+    erase: () => readInTurn<EraseAnswer>('unfinished', eraseAll),
   };
 }
 
 /** Coffre d'un build qui n'a pas de quoi garder la clé : il ne lit rien et n'écrit rien. */
-export function createMissingVault(): Vault {
+export function createMissingVault<Content = Notebook>(): Vault<Content> {
   const refuse = (): Promise<WriteAnswer> => Promise.resolve({ isKept: false, code: 'NO_KEEPER' });
   return {
     protection: 'missing',
@@ -358,5 +379,6 @@ export function createMissingVault(): Vault {
     seal: refuse,
     setLock: refuse,
     close: () => Promise.resolve(),
+    erase: () => Promise.resolve('erased'),
   };
 }

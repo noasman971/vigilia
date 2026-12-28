@@ -14,7 +14,8 @@ import { DatabaseSync } from 'node:sqlite';
 import type { VaultCipher } from '../../src/confession/sealed-box.ts';
 import { createSecureStoreKeeper, type SecureStore } from '../../src/confession/secure-store-keeper.ts';
 import { createVaultBase, type VaultConnection, type VaultFile } from '../../src/confession/vault-base.ts';
-import type { KeyKeeper } from '../../src/confession/vault-port.ts';
+import { NOTEBOOK_CONTENT } from '../../src/confession/notebook.ts';
+import type { KeyKeeper, VaultContent } from '../../src/confession/vault-port.ts';
 import { createVault } from '../../src/confession/vault.ts';
 import { nodeCipher } from './node-cipher.ts';
 
@@ -55,6 +56,8 @@ export function createTemporaryFile() {
     error: phoneError,
     /** Le téléphone ne peut pas regarder le fichier : il répond alors qu'il n'existe pas. */
     hidesFile: false,
+    /** Le dossier ne s'efface pas. */
+    keepsFile: false,
   };
   let openCount = 0;
   const run = <T>(sql: string, work: () => T, isCodeKnown = true): T => {
@@ -63,6 +66,10 @@ export function createTemporaryFile() {
   };
   const file: VaultFile = {
     exists: () => !failing.hidesFile && existsSync(path),
+    remove() {
+      if (!failing.keepsFile) rmSync(directory, { recursive: true, force: true });
+    },
+    isGone: () => !existsSync(directory),
     open(): VaultConnection {
       if (failing.sql === 'open') throw phoneError();
       mkdirSync(directory, { recursive: true });
@@ -113,6 +120,9 @@ export function createFakeSecureStore() {
     /** Répond « fait » sans rien garder. */
     forgetsWrites: false,
     hasPhoneCode: true,
+    deleteFails: false,
+    /** Répond « fait » sans rien ôter. */
+    ignoresDeletes: false,
     /** Une réponse attend cette promesse. */
     gate: Promise.resolve() as Promise<unknown>,
     /** La réponse à une écriture attend celle-ci : l'entrée est déjà écrite. */
@@ -141,6 +151,11 @@ export function createFakeSecureStore() {
         });
       await state.writeGate;
     },
+    async deleteItemAsync(name) {
+      await state.gate;
+      if (state.deleteFails) throw phoneError();
+      if (!state.ignoresDeletes) kept.delete(name);
+    },
   };
   return { store, kept, state };
 }
@@ -163,7 +178,17 @@ export function createFakePhone(cipher: VaultCipher = nodeCipher, makeKeeper?: (
     keeper,
     /** Un coffre neuf sur le même téléphone : l'app relancée. */
     start: (others: { cipher?: VaultCipher; keeper?: KeyKeeper } = {}) =>
-      createVault({ protection: 'phoneKey', cipher, keeper, base: createVaultBase(file.file), ...others }),
+      createVault({
+        protection: 'phoneKey',
+        content: NOTEBOOK_CONTENT,
+        cipher,
+        keeper,
+        base: createVaultBase(file.file),
+        ...others,
+      }),
+    /** Le même, pour un autre contenu que la page de notes. */
+    startWith: <Content>(content: VaultContent<Content>) =>
+      createVault({ protection: 'phoneKey', content, cipher, keeper, base: createVaultBase(file.file) }),
     /** Tout ce que le téléphone garde du coffre, pour vérifier que rien n'a bougé. */
     snapshot: () => ({
       key: JSON.stringify([...secure.kept]),

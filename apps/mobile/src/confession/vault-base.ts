@@ -21,6 +21,9 @@ export type VaultFile = {
    */
   exists(): boolean;
   open(): VaultConnection;
+  /** Ôte le dossier du coffre, et tout ce qu'il contient. */
+  remove(): void;
+  isGone(): boolean;
 };
 
 const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS vault (
@@ -90,5 +93,9 @@ export const createVaultBase = (file: VaultFile): VaultBase => ({
       ]);
       connection.execSync('COMMIT');
     });
+  },
+  remove() {
+    file.remove();
+    if (!file.isGone()) throw new VaultFault('BASE_UNWRITTEN');
   },
 });

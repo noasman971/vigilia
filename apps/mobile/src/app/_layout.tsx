@@ -13,6 +13,7 @@ import { describeNavigationTheme } from '../navigation/navigation-theme';
 import { SettingsProvider, useSettings } from '../preferences/settings-context';
 import { preferences } from '../preferences/store';
 import { BarsProvider } from '../reading/bars-context';
+import { DiaryKeeper } from '../screens/confession/diary-keeper';
 import { ReminderKeeper } from '../screens/confession/reminder-keeper';
 import { InstallationScreen } from '../screens/installation/installation-screen';
 import { SearchProvider } from '../search/search-context';
@@ -71,6 +72,7 @@ function AppFrame() {
           // Ici, et pas plus haut : la bibliothèque ne s'installe qu'une fois les textes de la messe prêts.
           <LibraryProvider>
             <Screens />
+            <DiaryKeeper />
             <ReminderKeeper />
             <BriefNotice />
           </LibraryProvider>

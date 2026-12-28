@@ -21,6 +21,9 @@ export const DATA_TEXTS = {
   erase: 'Effacer mes données',
   eraseAnswer: 'Oui, tout effacer',
   notErased: 'L’effacement n’a pas abouti : rien n’a changé. Réessayez.',
+  restNotErased:
+    'Votre examen, votre cahier et la date de votre dernière confession sont effacés. Le reste n’a pas pu l’être. Réessayez.',
+  erasureUnfinished: 'L’effacement n’est pas fini. L’app le reprendra à sa prochaine ouverture.',
   copyLeft:
     'Vos données sont effacées, sauf la copie temporaire d’une sauvegarde. L’app l’ôtera à sa prochaine ouverture.',
 } as const;

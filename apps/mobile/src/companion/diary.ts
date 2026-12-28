@@ -85,19 +85,23 @@ function readRecord<T>(stored: unknown, isRight: (value: unknown) => value is T)
   return Object.fromEntries(entries.filter((entry): entry is [string, T] => isRight(entry[1])));
 }
 
-const isFault = (value: unknown): value is Fault =>
+export const isFault = (value: unknown): value is Fault =>
   isRecord(value) &&
   isCount(value.count) &&
   value.count > 0 &&
   (value.text === undefined || isText(value.text));
 const isVerses = (value: unknown): value is KeptVerse[] => Array.isArray(value) && value.every(isText);
-const isNote = (value: unknown): value is NotebookNote =>
+export const isNote = (value: unknown): value is NotebookNote =>
   isRecord(value) &&
   isText(value.id) &&
   isText(value.kind) &&
   isText(value.date) &&
   isText(value.text) &&
   typeof value.isDone === 'boolean';
+
+/** « 2026-12-26 ». */
+export const isConfessionDate = (value: unknown): value is string =>
+  isText(value) && /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 const isPlace = (value: unknown): value is Place =>
   isRecord(value) && isText(value.name) && Number.isFinite(value.lat) && Number.isFinite(value.lon);
@@ -122,8 +126,7 @@ export function parseDiary(stored: unknown): Diary {
   const isKnown = commentator === null || COMMENTATORS.includes(commentator as Commentator);
   return {
     faults: readRecord(source.faults, isFault),
-    lastConfession:
-      isText(lastConfession) && /^\d{4}-\d{2}-\d{2}$/.test(lastConfession) ? lastConfession : '',
+    lastConfession: isConfessionDate(lastConfession) ? lastConfession : '',
     notebook: Array.isArray(notebook) ? notebook.filter(isNote).slice(0, MAX_NOTES) : [],
     lectio: parseLectio(source.lectio),
     commentator: isKnown ? (commentator as Commentator | null) : EMPTY_DIARY.commentator,

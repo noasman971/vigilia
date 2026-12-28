@@ -65,10 +65,21 @@ export async function orFault<T>(code: VaultCode, step: () => T | Promise<T>): P
 
 // Réponses
 
-export type VaultReading =
+/** Ce que le coffre garde : la page de notes de l'ADR 0013, ou l'examen et le cahier de l'app (`companion/diary-secrets.ts`). */
+export type VaultContent<Content> = {
+  /** Au-delà, l'écriture est refusée (`TOO_LARGE`). */
+  readonly maxBytes: number;
+  serialize(content: Content): string;
+  /** `null` si un champ ne convient pas : un contenu partiel passerait pour l'entier. Le JSON finit par des espaces. */
+  parse(json: string): Content | null;
+  /** Vrai si rien n'est à garder : la clé et la base ne se créent alors pas. */
+  isEmpty(content: Content): boolean;
+};
+
+export type VaultReading<Content = Notebook> =
   | {
       readonly state: 'readable';
-      readonly notebook: Notebook;
+      readonly notebook: Content;
       /** iPhone : une ancienne sauvegarde peut avoir la clé, écrite alors que le téléphone n'avait pas de code. */
       readonly isKeyInOldBackups: boolean;
     }
@@ -77,6 +88,12 @@ export type VaultReading =
 
 /** « sealed » ou « sealFailed » pour la session. */
 export type WriteAnswer = { readonly isKept: true } | { readonly isKept: false; readonly code: VaultCode };
+
+/**
+ * « unchanged » : la clé se lit encore, et tout est comme avant. « unfinished » : les notes sont perdues ou vont l'être, et
+ * il faut recommencer, à l'ouverture suivante de l'app s'il le faut.
+ */
+export type EraseAnswer = 'erased' | 'unchanged' | 'unfinished';
 
 /**
  * Ce qui garde la clé. « trialOnly » : Expo Go, pour essayer, jamais une vraie note. « missing » : le coffre ne lit et
@@ -98,7 +115,7 @@ export function findVaultProtection(
   return isExpoGo && isDevelopment ? 'trialOnly' : 'missing';
 }
 
-export interface Vault {
+export interface Vault<Content = Notebook> {
   readonly protection: VaultProtection;
   /**
    * Réglage du verrou, à lire avant de demander au téléphone. La clé est dans la même entrée : ses octets sont mis à zéro
@@ -106,13 +123,13 @@ export interface Vault {
    */
   readLock(): Promise<LockSetting>;
   /** Lit la clé et la base, une fois l'accord donné. Attend la fin de l'écriture en cours. */
-  open(): Promise<VaultReading>;
+  open(): Promise<VaultReading<Content>>;
   /**
    * Garde le carnet à la place de l'ancien, ou ne change rien. Un téléphone muet la fait abandonner, sauf pendant qu'il
    * garde la clé : il pourrait encore l'écrire, et tout ce qui suit attend alors, `close` compris, jusqu'à ce que l'app soit
    * relancée. L'effacement (lot C3) ne doit donc pas attendre sans fin.
    */
-  seal(notebook: Notebook): Promise<WriteAnswer>;
+  seal(notebook: Content): Promise<WriteAnswer>;
   /** Allume ou éteint le verrou. Refusé avant la première note : il n'y a encore rien pour le garder. */
   setLock(isOn: boolean): Promise<WriteAnswer>;
   /**
@@ -120,6 +137,8 @@ export interface Vault {
    * peut qu'être abandonné : JavaScript n'efface pas une chaîne.
    */
   close(): Promise<void>;
+  /** Détruit la clé, puis les fichiers (ADR 0013, section 9). Le coffre est ensuite fermé, sauf « unchanged ». */
+  erase(): Promise<EraseAnswer>;
 }
 
 // Ce que le téléphone donne
@@ -137,6 +156,8 @@ export type KeyKeeper = {
    * @returns L'entrée emballée, à écrire avec les notes (Android), ou `null` si le téléphone la garde lui-même (iPhone).
    */
   keep(entry: string, isOutOfBackups: boolean): Promise<Uint8Array | null>;
+  /** Détruit l'entrée. Se rejette si elle se lit encore. */
+  forget(): Promise<void>;
 };
 
 export type VaultRow = {
@@ -152,4 +173,6 @@ export type VaultBase = {
   hasRow(): boolean;
   /** Remplace la ligne en une transaction. */
   write(row: VaultRow): void;
+  /** Ôte la base, ses fichiers voisins et son dossier. Lève une erreur s'il en reste. */
+  remove(): void;
 };

@@ -54,7 +54,6 @@ dans Moi), « Heure suivante » au bout d'une heure (la grille des huit heures y
 
 - **Lettrines** : la maquette les veut en Cormorant, l'ADR 0014 en EB Garamond. Une ligne change tout : `FONT.capital`, puis
   `CAPITAL_FILE` dans `scripts/build-font-metrics.mjs`.
-- **Cahier et examen** : gardés sans chiffrement dans la base des préférences, en attendant le carnet de l'ADR 0013.
 - **Poids** : les gravures de Doré ajoutent environ 11,5 Mo, les polices 1,5 Mo.
 - **Trois dépendances**, voulues par Nadleycode pour finir la maquette, dans un commit à part : `expo-clipboard` (« Copier »),
   `expo-location` (« Autour de moi »), `expo-notifications` (« Rappel de confession »). Toutes sous licence MIT. Pour les
@@ -91,6 +90,26 @@ dans le dépôt public, `content/bibliotheque/`, un dossier par source ; les aut
 - **Poids** : environ 82 Mo de JSON dans le dépôt, 25 Mo compressés ; 145 Mo dans l'app.
 - **Constaté en rangeant** : le français des 17 messes du jour vient du même missel que le reste de la messe, pas d'une traduction
   neuve. Il reste hors du dépôt.
+
+## Examen, cahier et date de confession : le coffre chiffré
+
+**Décidé par Nadleycode, le 27 décembre 2026** : ces trois données vont dans le coffre de l'ADR 0013 (noasman971/vigilia#25), et les
+écrans ne changent pas. Le reste de `Diary` (lectio, commentateur, lieu, rappel) reste dans les préférences.
+
+- **Le coffre accepte un contenu** (`VaultContent`) : la page de notes de l'ADR 0013, ou l'examen et le cahier
+  (`companion/diary-secrets.ts`). Chiffre, clé, base et enveloppe sont ceux de l'ADR 0013, sans changement.
+- **Les écrans n'attendent pas** : `companion/diary-store.ts` garde l'état, et le coffre suit. Un changement refusé se dit en bas de
+  l'écran ; il se réessaie au changement suivant et au retour de l'app.
+- **Déplacement** : l'app copie dans le coffre ce qui était en clair, relit le coffre, compare, puis seulement ôte l'ancienne copie. À
+  chaque échec, l'ancienne copie reste. Si une ancienne version de l'app écrit encore en clair, les deux se réunissent.
+- **Effacement** (ADR 0013, section 9) : la clé, les fichiers, puis les préférences. « Effacer mes données » dit ce qui a eu lieu.
+- **Pas de verrou** : l'ADR 0013 en propose un, avec une fermeture après dix minutes. Il demanderait des écrans nouveaux. Qui ouvre le
+  téléphone ouvre donc le cahier, comme avant.
+- **Le code du téléphone** se devine par un essai d'écriture dans le trousseau, sans `expo-local-authentication`.
+- **Clé perdue** : ôter le code de l'iPhone la détruit, et elle ne passe pas à un nouvel iPhone. L'app le dit, et propose de repartir de
+  zéro.
+- **Build Android** : `expo-secure-store` y est exclu (ADR 0013, section 6), et le module qui gardera la clé n'existe pas. Tout y reste
+  en clair dans les préférences, comme avant. À finir avant Google Play. Expo Go sur Android a le coffre.
 
 ## Bibles
 

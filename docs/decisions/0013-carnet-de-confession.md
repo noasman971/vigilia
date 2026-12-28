@@ -3,7 +3,10 @@
 - Date : 2026-12-25, relu et corrigé le même jour
 - Statut : **proposé**, sauf le point 1, **décidé** par le propriétaire le 25 décembre 2026 : chiffrement du téléphone. Les autres
   points de la section 13 l'attendent. Codés, sans rien trancher d'eux : les lots T (règles de transfert), C1 (logique pure) et C2
-  (coffre et clé). Ni verrou, ni écran, ni entrée dans l'app : personne ne s'en sert encore (section 12, « État des lots »).
+  (coffre et clé). Ni verrou, ni écran.
+- **27 décembre 2026, décidé par Nadleycode** : sur la branche de sa maquette, le coffre du lot C2 garde l'examen, le cahier et la date de
+  confession de ses écrans, et l'effacement (section 9) est codé (ADR 0015, « Examen, cahier et date de confession »). Les points de la
+  section 13 restent ouverts.
 - Phase : 8, « Bible, confession et bibliothèque » (spécification, sections 1, 3, 6 et 7)
 - Liens : ADR [0002](0002-sans-backend-ni-compte.md), [0004](0004-licence-mpl-2-0.md),
   [0009](0009-architecture-de-l-app.md), [0012](0012-devotions-et-rappels.md) ; [vie-privee.md](../vie-privee.md),

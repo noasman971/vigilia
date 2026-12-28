@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { eraseDiary } from '../../companion/use-diary';
 import { backupPort } from '../../backup/backup-port';
 import { useSettings } from '../../preferences/settings-context';
 import { SPACE } from '../../theme/tokens';
@@ -25,19 +26,18 @@ export function EraseData({ hasReminders, onErased }: EraseDataProps) {
     forget();
     setAsking(true);
   };
-  const erase = () => {
+  const erase = async () => {
     setAsking(false);
-    try {
-      clearAll();
-    } catch (error) {
-      console.warn('Effacement impossible.', error);
-      hold(DATA_TEXTS.notErased);
+    // Le coffre d'abord : s'il résiste, rien ne change.
+    const answer = await eraseDiary(clearAll);
+    if (answer === 'unchanged' || answer === 'restLeft') {
+      hold(answer === 'unchanged' ? DATA_TEXTS.notErased : DATA_TEXTS.restNotErased);
       return;
     }
     onErased();
     try {
       backupPort.removeCopies();
-      hold(describeErased(hasReminders));
+      hold(answer === 'erased' ? describeErased(hasReminders) : DATA_TEXTS.erasureUnfinished);
     } catch (error) {
       console.warn('Copie de sauvegarde non ôtée.', error);
       hold(DATA_TEXTS.copyLeft);
@@ -56,7 +56,12 @@ export function EraseData({ hasReminders, onErased }: EraseDataProps) {
       >
         <View style={styles.line}>
           <AppText type="ui">{describeErasure(hasReminders)}</AppText>
-          <PillButton label={DATA_TEXTS.eraseAnswer} isMain onPress={erase} style={styles.button} />
+          <PillButton
+            label={DATA_TEXTS.eraseAnswer}
+            isMain
+            onPress={() => void erase()}
+            style={styles.button}
+          />
         </View>
       </BottomSheet>
     </View>

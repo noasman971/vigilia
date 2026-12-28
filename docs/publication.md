@@ -57,6 +57,10 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 ### Vie privée et dons
 
 - [ ] Page de confidentialité relue par une personne compétente (voir [vie-privee.md](vie-privee.md)).
+- [ ] **Avant tout build Android diffusé** : le module qui garde la clé du coffre (ADR 0013, lot C6). Sans lui, l'examen, le cahier et la date
+      de confession restent en clair dans les préférences.
+- [ ] **Coffre essayé sur de vrais téléphones** : iPhone avec et sans code, nouvel iPhone, effacement.
+- [ ] **Chiffrement** : formalités d'export des stores (ADR 0013, section 11).
 - [ ] **Avant tout build iOS** : sauvegarde iCloud réglée. La base des préférences est dans Documents, que cette
       sauvegarde copie (lu dans `expo-sqlite`, pas testé). L'exclure, ou changer « Tout reste sur ce téléphone. » sur iOS.
 - [ ] **Avant de diffuser un build Android** : transfert direct essayé entre deux téléphones. `allowBackup` à `false` ne l'empêche pas

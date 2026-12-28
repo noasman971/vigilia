@@ -10,18 +10,25 @@ import { AppText } from '../../ui/app-text';
 export function useOutcome() {
   const [sentence, setSentence] = useState<string | null>(null);
   const held = useRef<string | null>(null);
+  const isSheetGone = useRef(false);
   return {
     sentence,
     show: setSentence,
     /** Avant un nouvel essai : sans cela, le même résultat ne changerait rien, et ne s'entendrait pas. */
     forget() {
       held.current = null;
+      isSheetGone.current = false;
       setSentence(null);
     },
+    /** Un geste plus long que la feuille se dit dès qu'il est fini. */
     hold(next: string) {
       held.current = next;
+      if (isSheetGone.current) setSentence(next);
     },
-    showHeld: () => setSentence(held.current),
+    showHeld() {
+      isSheetGone.current = true;
+      setSentence(held.current);
+    },
   };
 }
 

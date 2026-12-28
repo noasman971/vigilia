@@ -14,10 +14,28 @@ export type SecureStore = {
   readonly WHEN_UNLOCKED_THIS_DEVICE_ONLY: number;
   getItemAsync(name: string): Promise<string | null>;
   setItemAsync(name: string, value: string, options: { keychainAccessible: number }): Promise<void>;
+  deleteItemAsync(name: string): Promise<void>;
 };
 
 /** Un nom qui ne dit rien à qui lit un journal. */
 const ENTRY_NAME = 'vault';
+const PROBE_NAME = 'vault-probe';
+
+/**
+ * Vrai si le téléphone a un code. iOS refuse d'écrire sous cette protection quand il n'y en a pas : un essai le dit, sans
+ * paquet de plus. Une panne se lit « pas de code » ; l'écriture de la clé, qui suit, échoue alors aussi.
+ */
+export async function hasPhoneCode(store: SecureStore): Promise<boolean> {
+  try {
+    await store.setItemAsync(PROBE_NAME, '1', {
+      keychainAccessible: store.WHEN_PASSCODE_SET_THIS_DEVICE_ONLY,
+    });
+  } catch {
+    return false;
+  }
+  await store.deleteItemAsync(PROBE_NAME).catch(() => undefined);
+  return true;
+}
 
 /** @param hasPhoneCode Vrai si le téléphone a un code. Demandé avant chaque écriture : il a pu changer. */
 export const createSecureStoreKeeper = (
@@ -37,5 +55,9 @@ export const createSecureStoreKeeper = (
     await store.setItemAsync(ENTRY_NAME, entry, { keychainAccessible });
     if ((await store.getItemAsync(ENTRY_NAME)) !== entry) throw new VaultFault('KEY_UNKEPT');
     return null;
+  },
+  async forget() {
+    await store.deleteItemAsync(ENTRY_NAME);
+    if ((await store.getItemAsync(ENTRY_NAME)) !== null) throw new VaultFault('KEY_UNKEPT');
   },
 });

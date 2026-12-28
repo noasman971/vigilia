@@ -78,7 +78,7 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **Sécurité des dépendances** : `css-select` ^7 imposé à `react-native-svg`, pour une alerte « high » sur `domutils`.
   L'app n'emploie pas le module qui s'en sert (`react-native-svg/css`), et ESLint l'interdit.
 
-### Phase 8 : carnet de confession (proposé, rien à voir dans l'app)
+### Phase 8 : carnet de confession (proposé)
 
 Décision : ADR 0013. Le propriétaire a choisi le chiffrement du téléphone (point 1) ; les autres points l'attendent. Rien n'est essayé sur un
 vrai téléphone.
@@ -86,7 +86,7 @@ vrai téléphone.
 - **Changer de téléphone Android ne doit plus emporter les données de l'app** : ses propres règles les excluent, en ligne et d'un téléphone à
   l'autre. Codé, pas essayé entre deux téléphones. Pour garder ses réglages et ses neuvaines : la sauvegarde dans un fichier.
 - **Carnet, logique seule** : une page de notes, ouverte et fermée comme l'ADR le dit, et ses phrases, à valider.
-- **Coffre du carnet, employé nulle part** : les notes chiffrées par le téléphone (AES-256-GCM) dans une base à part, et leur clé. Aucune
+- **Coffre du carnet** : les notes chiffrées par le téléphone (AES-256-GCM) dans une base à part, et leur clé. Aucune
   erreur n'efface rien. iPhone : la clé va dans le trousseau. Android : dans Expo Go, pour essayer ; un build n'écrit rien tant que
   le module qui gardera la clé n'existe pas. Deux paquets de plus : `expo-crypto` et `expo-secure-store` (MIT). Essayé à l'émulateur Android,
   dans Expo Go : écrire, arrêter l'app, relire. Ni verrou, ni écran.
@@ -135,6 +135,15 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
 - « 1ᵉʳ janvier » avec un vrai exposant, en chiffres alignés : il se lisait « Iᵉʳ ». « Mémoire : » ne se coupe plus au milieu du
   mot, et un titre trop long passe dessous, au milieu de la page ; à 200 %, le lien vers les Complies
   du jour est centré ; les ronds de la feuille des parties sont en face de leur ligne.
+
+### Examen, cahier et date de confession, chiffrés (27 décembre 2026)
+
+Décidé par Nadleycode (ADR 0015). Les écrans ne changent pas.
+
+- Les trois vont dans le coffre chiffré de la phase 8. Ce qui était déjà gardé s'y déplace ; l'ancienne copie ne s'efface qu'une fois
+  relue dans le coffre.
+- « Effacer mes données » détruit aussi la clé et les fichiers du coffre.
+- Un build Android les garde encore en clair : le module qui gardera sa clé reste à faire.
 
 ### Textes de la bibliothèque (27 décembre 2026)
 

@@ -7,6 +7,7 @@
  */
 import { addDays } from '../liturgy/day-view.ts';
 import { isRecord } from '../preferences/stored-json.ts';
+import type { VaultContent } from './vault-port.ts';
 import { CAN_KEEP_CONFESSION_DAY, OLD_NOTES_AFTER_DAYS } from './owner-choices.ts';
 
 /** Taille du texte scellé, en octets : seize blocs de 4 096. Au-delà, la page refuse la suite. */
@@ -68,6 +69,17 @@ export function parseNotebook(json: string): Notebook | null {
   if (notes === undefined || !(lastConfession === null || isDay(lastConfession))) return null;
   return { notes, lastConfession };
 }
+
+/** Vrai si rien n'est à garder. */
+const isEmpty = ({ notes, lastConfession }: Notebook): boolean => notes === null && lastConfession === null;
+
+/** La page de notes, comme contenu du coffre. */
+export const NOTEBOOK_CONTENT: VaultContent<Notebook> = {
+  maxBytes: MAX_NOTEBOOK_BYTES,
+  serialize: serializeNotebook,
+  parse: parseNotebook,
+  isEmpty,
+};
 
 /** Taille en UTF-8. Comptée ici : rien n'assure `TextEncoder` dans l'app. */
 function countUtf8Bytes(text: string): number {

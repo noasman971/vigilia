@@ -21,6 +21,9 @@ jest.mock('../../src/preferences/store', () => {
 jest.mock('../../src/backup/backup-port', () => ({
   backupPort: jest.requireActual('./phone').backupPort,
 }));
+jest.mock('../../src/companion/diary-vault', () => ({
+  createDiaryVault: jest.requireActual('./fake-diary-vault').createDiaryVault,
+}));
 jest.mock('../../src/reminders/notification-port', () => ({
   notificationPort: jest.requireActual('./companion-ports').notificationPort,
 }));

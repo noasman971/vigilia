@@ -9,6 +9,7 @@ import { createOpenContent } from '../../src/content/open-content';
 import { FakePhone, makeDatabaseFile, type PhoneOptions } from '../../test/content/fake-phone';
 import { createNodeConnection } from '../../test/node-connection';
 import { createMemoryStore } from '../../test/preferences/memory-store';
+import { diaryVault } from './fake-diary-vault';
 import { FakeBackupPort } from './fake-backup-port';
 
 const DATABASE_PATH = join(__dirname, '../../../../content/build/public.sqlite');
@@ -72,6 +73,10 @@ function forgetSessions(): void {
       '../../src/screens/bible/use-bible-notes',
     )
     .reloadBibleNotes();
+  diaryVault.reset();
+  jest
+    .requireActual<typeof import('../../src/companion/use-diary')>('../../src/companion/use-diary')
+    .reloadDiary();
 }
 
 /** Prend un téléphone neuf : il est midi, aucun réglage n'est gardé, et la base n'est pas installée. */
