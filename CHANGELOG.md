@@ -129,6 +129,10 @@ Décisions : ADR 0014 (maquette), 0011 et 0012 (mises à jour). Essayé par le p
 - `npm run contenu:app` copie aussi la bibliothèque ; `-- --prive` prend la version privée, `-- --publique` remet la publique. Un
   lancement ordinaire refuse d'effacer la version privée ; `npm run start:prive -w @vigilia/mobile` la garde.
 - **À régler avant toute publication** : `docs/publication.md`, « Droits ». La sauvegarde ne porte pas encore les notes de la Bible.
+- **Couleurs lisibles** (28 décembre 2026) : au moins 4,5:1 partout où l'on lit. Au calendrier de l'accueil, le violet et le rouge du
+  thème Église s'éclaircissent un peu, et les jours du mois voisin gardent un quantième bien noir sur une pastille pâle. Dans la Bible,
+  le numéro d'un verset surligné et la seconde Bible passent à l'encre pleine. Un test refait le calcul pour chaque thème.
+- **Cœur d'une heure de l'office** : le lecteur d'écran le nomme « Favori », comme celui des prières et du chapelet.
 
 ### Phase 6 : prières, chapelet, neuvaines (en cours)
 

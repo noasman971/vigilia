@@ -425,12 +425,13 @@ it('une heure qui ne se prépare pas garde sa tête et dit quoi faire ; « Rées
 it('le cœur garde l’heure lue, et elle seule ; il l’ôte d’une seconde touche', async () => {
   const readFavourites = () => JSON.parse(preferences.get(PERSONAL_KEY) ?? '{}').favourites;
   await openApp(COMPLINE);
-  await press('Ajouter aux favoris');
+  await press('Favori');
+  expect(screen.getByRole('button', { name: 'Favori' })).toBeSelected();
   expect(readFavourites()).toEqual([{ kind: 'hour', id: 'compline' }]);
   await press('Laudes');
-  expect(screen.getByRole('button', { name: 'Ajouter aux favoris' })).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Favori' })).not.toBeSelected();
   await press('Complies');
-  await press('Retirer des favoris');
+  await press('Favori');
   expect(readFavourites()).toEqual([]);
 });
 

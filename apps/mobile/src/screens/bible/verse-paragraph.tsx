@@ -7,7 +7,7 @@ import { useAppTheme } from '../../theme/app-theme';
 import { FONT } from '../../theme/typography';
 import { Icon } from '../../ui/icon';
 import type { HighlightColor } from './bible-notes';
-import { describeWash } from './highlight-paint';
+import { describeWash, pickInkOnWash } from './highlight-paint';
 import type { ReadVerse } from './shelf';
 import { describeChosen, NOTE_ICON_SIZE } from './verse-line';
 import type { VersePlaces, VerseTop } from './verse-places';
@@ -81,7 +81,6 @@ export const VerseParagraph = memo(function VerseParagraph(props: VerseParagraph
     fontVariant: ['oldstyle-nums'],
   };
   const digits: TextStyle = {
-    color: colors.rubric,
     fontSize: toStyleSize(metrics.size * NUMBER_RATIO, metrics),
   };
   const describeVerse = (number: number): TextStyle => {
@@ -116,7 +115,13 @@ export const VerseParagraph = memo(function VerseParagraph(props: VerseParagraph
               onPress={() => onToggle(verse.number)}
               style={describeVerse(verse.number)}
             >
-              <Text allowFontScaling={false} style={digits}>
+              <Text
+                allowFontScaling={false}
+                style={[
+                  digits,
+                  { color: colors[washes.has(verse.number) ? pickInkOnWash('rubric', theme) : 'rubric'] },
+                ]}
+              >
                 {writeNumber(verse)}
               </Text>
               {showText(verse.text, language)}

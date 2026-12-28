@@ -3,12 +3,13 @@ import { StyleSheet, View, type TextStyle } from 'react-native';
 import type { Bible } from '../../library/library-types';
 import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
 import { RunText } from '../../prayer-text/run-text';
+import type { PrayerRun } from '../../prayer-text/runs';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, TARGET, type ThemeColors } from '../../theme/tokens';
 import { Icon } from '../../ui/icon';
 import { Touchable } from '../../ui/touchable';
 import type { HighlightColor } from './bible-notes';
-import { describeWash, HIGHLIGHT_NAMES } from './highlight-paint';
+import { describeWash, HIGHLIGHT_NAMES, pickInkOnWash } from './highlight-paint';
 import type { ReadVerse } from './shelf';
 import type { VersePlaces } from './verse-places';
 import { buildAnswerRuns, buildVerseRuns, SECOND_STYLE } from './verse-runs';
@@ -66,6 +67,9 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
   } = props;
   const { name: theme, colors } = useAppTheme();
   const { size } = usePrayerMetrics();
+  const look = `${theme} ${color !== null}`;
+  const paint = (runs: readonly PrayerRun[]): readonly PrayerRun[] =>
+    color === null ? runs : runs.map((run) => ({ ...run, tone: pickInkOnWash(run.tone, theme) }));
   return (
     <Touchable
       {...describeVerse(props)}
@@ -83,20 +87,20 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
     >
       {/* Repeint à sa place, un texte se coupe à sa boîte : une vue neuve (voir `AppText`). */}
       <RunText
-        key={`${theme} ${isChosen}`}
-        runs={buildVerseRuns(verse, language)}
+        key={`${look} ${isChosen}`}
+        runs={paint(buildVerseRuns(verse, language))}
         style={isChosen ? describeChosen(colors) : undefined}
       />
       {seconds.map((second) => (
         <View key={second.number} style={styles.second}>
           <RunText
-            key={theme}
+            key={look}
             base={SECOND_STYLE}
-            runs={
+            runs={paint(
               second.number === verse.number
                 ? buildAnswerRuns(second, secondLanguage)
-                : buildVerseRuns(second, secondLanguage, SECOND_STYLE)
-            }
+                : buildVerseRuns(second, secondLanguage, SECOND_STYLE),
+            )}
           />
         </View>
       ))}

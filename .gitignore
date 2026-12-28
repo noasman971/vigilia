@@ -1,5 +1,7 @@
 # Dépendances et caches
 node_modules/
+# Rapports de Vitest.
+.vitest/
 .cache/
 
 # Bases générées : reconstruites par l'import, jamais versionnées.

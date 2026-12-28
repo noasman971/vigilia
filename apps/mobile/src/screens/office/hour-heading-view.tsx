@@ -105,12 +105,7 @@ function HourTitle({ shown }: { readonly shown: HourAddress }) {
       >
         {title}
       </AppText>
-      <RoundButton
-        icon="heart"
-        label={isKept ? 'Retirer des favoris' : 'Ajouter aux favoris'}
-        isActive={isKept}
-        onPress={toggle}
-      />
+      <RoundButton icon="heart" label="Favori" isActive={isKept} onPress={toggle} />
     </View>
   );
 }
