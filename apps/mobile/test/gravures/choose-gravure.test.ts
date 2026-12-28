@@ -1,7 +1,6 @@
 // « L'image suit l'heure », et chaque fête a la sienne : tout se lit dans les titres latins de la base.
 import { describe, expect, test } from 'vitest';
 import { findDayMoment, findFeastGravure, findGospelGravure } from '../../src/gravures/choose-gravure.ts';
-import { GRAVURE_RATIOS } from '../../src/gravures/gravure-names.ts';
 
 test('la gravure du moment : matin à 5 h, midi à 11 h, soir à 17 h, nuit à 21 h', () => {
   const moments = Array.from({ length: 24 }, (_, hour) => findDayMoment(hour));
