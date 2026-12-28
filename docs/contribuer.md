@@ -49,13 +49,13 @@ s'ouvre et prie en latin ; l'onglet Bible montre le psautier (« La bibliothèqu
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée | oui, la première fois | non |
 | `npm run contenu:construire` | Base publique et `public-report.json` ; ne télécharge jamais | non | la produit |
 | `npm run contenu:construire -- --prive` | Base privée et `prive-report.json` : **jamais diffusée** | non | la produit |
-| `npm run contenu:bibliotheque` | Bibliothèque publique, `content/build/bibliotheque.sqlite` : Bibles et textes du chapelet aux droits publiables ; vide sans les fichiers du propriétaire ; ne télécharge jamais | non | non |
-| `npm run contenu:bibliotheque -- --prive` | Bibliothèque privée, `content/private/bibliotheque.sqlite` : tous les textes, **jamais diffusée** | non | non |
+| `npm run contenu:bibliotheque` | Bibliothèque de l'app, `content/build/bibliotheque.sqlite`, assemblée depuis `content/bibliotheque` et `content/private/bibliotheque` ; dit ce qui manque ; ne télécharge jamais | non | non |
+| `npm run contenu:bibliotheque -- --prive` | Autre construction, `content/private/bibliotheque.sqlite`, depuis `content/private/bibles` et `chapelets` : **jamais diffusée** | non | non |
 | `npm run test:contenu` | Tests de la base publique, et du code qui la lit (moteur, app) | non | **oui** |
 | `npm run test:ui` | Tests des écrans de l'app (Jest) | non | **oui** |
 | `npm run contenu:app` | Copie la base et la bibliothèque publiques dans les actifs de l'app (`apps/mobile/assets/content/contenu.db`, `bibliotheque.db`, jamais versionnés) ; sans bibliothèque construite, en met une vide ; lancé seul par `start`, `android` et `ios` de l'app | non | **oui** |
 | `npm run contenu:app -- --prive` | Le même, avec la bibliothèque **privée** : pour un essai sur son propre téléphone | non | **oui** |
-| `npm run contenu:app -- --publique` | Remet la bibliothèque publique à la place de la privée | non | **oui** |
+| `npm run contenu:app -- --publique` | Remet la bibliothèque assemblée à la place de la privée | non | **oui** |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium ; rapports dans `.cache/reference/fidelity` ; `-- --check` en CI (écarts classés, nombres et textes marqués de `tools/reference/expected-counts.json`) ; `-- --update-expected-counts` après un changement voulu | non | **oui** |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte (`--reference`, `--candidate`, `--output`) | non | **oui** (deux) |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe : ce que calcule le moteur Perl de Divinum Officium, jour par jour (2020-2050 par défaut ; `-- --propers --ordinary`, exigés par la comparaison, `--from`, `--to`, `--force`, `--compare-fingerprints <fichier>`) ; sorties dans `.cache/reference/liturgy/oracle/`, jamais versionnées ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | non (copie de Divinum Officium et Perl) |
@@ -84,26 +84,22 @@ moteur ou au comparateur, aussi `liturgie:oracle -- --from 2020 --to 2050 --prop
 phase qui touche à l'app, aussi `test:contenu` et `test:ui`, puis des captures sur un appareil
 ([design-system.md](design-system.md), « Contrôle à chaque PR visible »).
 
-### La bibliothèque : version publique, version privée
+### La bibliothèque
 
-Conception : [architecture.md](architecture.md), « La bibliothèque ». Droits : [sources-et-droits.md](sources-et-droits.md).
+Conception : [architecture.md](architecture.md), « La bibliothèque ». Droits : [sources-et-droits.md](sources-et-droits.md). Forme
+des fichiers : `content/bibliotheque/README.md`.
 
 ```powershell
-# Version publique, livrable
-npm run contenu:bibliotheque
-npm run contenu:app
-
-# Version privée : exige content/private/bibles et content/private/chapelets
-npm run contenu:bibliotheque -- --prive
-npm run start:prive -w @vigilia/mobile
+npm run contenu:bibliotheque   # assemble les textes, et dit ce qui manque
+npm run contenu:app            # la copie dans l'app
 ```
 
-- **`start`, `android` et `ios` demandent la version publique.** Si l'app a la version privée, ils s'arrêtent avec un message :
-  ils l'effaceraient. Pour la garder, lancer `start:prive`. Pour remettre la publique, `contenu:app -- --publique`.
+- Un clone public n'a pas `content/private` : la Vulgate, le français de la messe, les méditations des mystères et le fond de carte y
+  manquent. L'app garde le même dessin, avec le latin.
+- `-- --prive` prend l'autre construction, depuis `content/private/bibles` et `chapelets`. Une fois dans l'app, `start`, `android` et
+  `ios` s'arrêtent plutôt que de l'effacer : `start:prive` la garde, `contenu:app -- --publique` remet la bibliothèque assemblée.
 - `npx expo start`, lancé à la main, ne copie rien : l'app garde les fichiers déjà en place.
-- Refaire la bibliothèque ne suffit pas : l'app lit sa copie. Relancer `contenu:app`, avec la même option.
-- **Avant tout export ou build à diffuser : `npm run contenu:app -- --publique`.** `verifier-droits` ne regarde pas la copie de
-  l'app ([publication.md](publication.md), « Droits »).
+- Refaire la bibliothèque ne suffit pas : l'app lit sa copie. Relancer `contenu:app`.
 - Un test n'emploie jamais ces textes : une petite bibliothèque, avec des textes de fantaisie (« verset 1 »).
 
 ## Git

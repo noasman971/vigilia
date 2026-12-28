@@ -123,34 +123,41 @@ Schéma et chiffres : [modele-de-donnees.md](modele-de-donnees.md).
 
 ## La bibliothèque
 
-Une **seconde base SQLite**, à côté de celle du contenu : les Bibles et les textes du chapelet. Décisions :
-[ADR 0011](decisions/0011-choix-de-la-bible-francaise.md) et [0012](decisions/0012-devotions-et-rappels.md), 1.1. Tables :
+Une **seconde base SQLite**, à côté de celle du contenu : les Bibles et leurs commentaires, le français de la messe, les prières,
+les chapelets, les saints et les églises. Décisions : [ADR 0015](decisions/0015-maquette-finale.md), « Textes »,
+[0011](decisions/0011-choix-de-la-bible-francaise.md) et [0012](decisions/0012-devotions-et-rappels.md), 1.1. Tables :
 [modele-de-donnees.md](modele-de-donnees.md), « La bibliothèque ».
 
 **Pourquoi à part.** Ces textes ont d'autres droits, d'autres sources et un autre rythme que le latin du missel. On en ajoute
 ou on en retire un sans reconstruire la base de contenu, sans toucher à son empreinte ni à la comparaison avec Divinum Officium.
 
 ```
-content/private/bibles, chapelets       fichiers du propriétaire, ignorés par Git
-content/sources/bible-*.json, chapelet-documents.json    droits de chacun, versionnés
-   │  npm run contenu:bibliotheque [-- --prive]
+content/bibliotheque/<source>/          textes du dépôt public, un dossier par source
+content/private/bibliotheque/<source>/  textes hors du dépôt, ignorés par Git, même forme
+content/sources/<source>.json           fiche : son statut décide si la source entre
+   │  npm run contenu:bibliotheque
    ▼
-content/build/bibliotheque.sqlite       publique : fiches « libre » et « licence_ouverte » seulement
-content/private/bibliotheque.sqlite     privée : tout, pour l'essai du propriétaire
-   │  npm run contenu:app [-- --prive | --publique]
+content/build/bibliotheque.sqlite       la bibliothèque de l'app
+   │  npm run contenu:app
    ▼
 apps/mobile/assets/content/bibliotheque.db    ignorée par Git, livrée avec l'app
    │  installation sur le téléphone, contrôlée par MD5
    ▼
-src/library/ : useLibrary()             onglet Bible, chapelet
+src/library/ : useLibrary()             Bible, messe, prières, chapelets, églises
 ```
+
+`npm run contenu:bibliotheque -- --prive` est l'autre construction, celle de l'ADR 0011 : depuis `content/private/bibles` et
+`content/private/chapelets`, vers `content/private/bibliotheque.sqlite`.
 
 - **Contrat** : `packages/content-schema/src/library-schema.ts`, version 1. Le constructeur s'en sert. L'app recopie le numéro
   de version, avec un type qui refuse la compilation s'il diffère : l'index du paquet chargerait zod.
   `copy-content.mjs` lit version et tables dans le texte du fichier.
-- **Construction** (`packages/content-builder/src/library/`) : lit, écrit dans un fichier provisoire, relit la base et la compare à
-  ses sources verset par verset, puis renomme. À la première différence, l'ancien fichier reste. Rien n'est téléchargé.
-- **Sans les fichiers du propriétaire** (clone public, CI) : une bibliothèque vide, valide. L'app se construit et prie quand même.
+- **Construction** (`packages/content-builder/src/library/`) : `library-sources.ts` donne la liste des sources,
+  `library-assembly.ts` les réunit. Écrit dans un fichier provisoire, puis renomme : à la première faute (fiche absente, dossier
+  inconnu, texte donné deux fois), l'ancien fichier reste. Rien n'est téléchargé.
+- **Document `sources`** : la base dit elle-même d'où vient chaque texte. L'app en fait « Sources et licences ».
+- **Sans `content/private`** (clone public, CI) : la bibliothèque se fait avec le reste, et la commande dit ce qui manque. Sans aucun
+  texte, l'app se construit et prie quand même.
 - **Droits** : `verifier-droits` contrôle `content/build/bibliotheque.sqlite`. **Pas** la copie déjà dans l'app : voir
   [publication.md](publication.md).
 

@@ -122,9 +122,11 @@ export function readPublicDevotions(texts: TextLookup): Devotions {
 }
 
 /** Textes de la bibliothèque, complétés des prières communes qu'elle n'a pas ; sans elle, les prières publiques. */
-export function completeDevotions(library: Devotions | null, common: Devotions): Devotions {
+export function completeDevotions(library: Partial<Devotions> | null, common: Devotions): Devotions {
   if (library === null) return common;
-  const own = new Set(library.prayers.map(({ id }) => id));
+  const { saints = [], shelf = [], prayers } = library;
+  if (prayers === undefined) return { ...common, saints, shelf };
+  const own = new Set(prayers.map(({ id }) => id));
   const missing = common.prayers.filter(({ id }) => SHARED_IDS.has(id) && !own.has(id));
-  return missing.length === 0 ? library : { ...library, prayers: [...library.prayers, ...missing] };
+  return { ...NO_DEVOTIONS, ...library, prayers: [...prayers, ...missing] };
 }

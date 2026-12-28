@@ -661,8 +661,8 @@ Seconde base, à part ([architecture.md](architecture.md), « La bibliothèque �
 
 | Version | Chemin | Commande | Contenu |
 |---|---|---|---|
-| Publique | `content/build/bibliotheque.sqlite` | `npm run contenu:bibliotheque` | Les textes aux fiches `libre` ou `licence_ouverte` |
-| Privée | `content/private/bibliotheque.sqlite` | `npm run contenu:bibliotheque -- --prive` | Tous les textes. **Jamais diffusée** |
+| De l'app | `content/build/bibliotheque.sqlite` | `npm run contenu:bibliotheque` | Les textes de `content/bibliotheque` et de `content/private/bibliotheque` dont la fiche a un statut admis |
+| Autre construction | `content/private/bibliotheque.sqlite` | `npm run contenu:bibliotheque -- --prive` | Les textes de `content/private/bibles` et `chapelets`. **Jamais diffusée** |
 
 Ignorées par Git toutes les deux. Même schéma, cinq tables, toutes `WITHOUT ROWID` :
 
@@ -672,10 +672,12 @@ Ignorées par Git toutes les deux. Même schéma, cinq tables, toutes `WITHOUT R
 | `bibles` | `id` (clé), `position`, `name`, `detail`, `language`, `psalm_numbering`, `credit`, `source_id`, `rights_status` | Une ligne par Bible, dans l'ordre du choix. `language` : `la` ou `fr`. `psalm_numbering` : `vulgate` ou `hebrew`. `credit` : la mention que la licence demande, vide si elle n'en demande pas. `source_id` : fiche de `content/sources` |
 | `books` | `id` (clé), `position`, `name`, `latin_name`, `section`, `chapter_count` | Les livres, dans l'ordre de la Vulgate, communs à toutes les Bibles. `section` : `law`, `history`, `wisdom`, `prophets`, `gospels`, `acts-and-letters`, `revelation` |
 | `verses` | `bible`, `book`, `chapter`, `verse` (clé, à quatre), `text`, `ends_paragraph` | Un verset. `ends_paragraph` : 1 si un alinéa finit après lui |
-| `documents` | `name` (clé), `content` | Un texte de dévotion, en JSON. Un seul nom à ce jour : `rosary` |
+| `documents` | `name` (clé), `content` | Un document, en JSON : `devotions`, `rosaries`, `days`, `mass/…`, `commentary/<commentaire>/<livre>/<chapitre>`, `introduction/…`, `churches/…`, `map/…`, `sources`. L'autre construction n'a que `rosary` |
 
 Règles :
 
+- **`sources`** : une entrée par source, `id`, `name`, `authors`, `edition`, `url`, `license`, `rightsStatus`, `inRepository`, et
+  `documents`, les documents qu'elle donne. `verifier-droits` la compare aux fiches ; l'app l'affiche.
 - **Le texte est celui de la source.** Les numéros des versets aussi : aucun n'est changé pour faire répondre deux Bibles.
   Le signe d'alinéa de la Vulgate passe dans `ends_paragraph`. Un blanc (espace ou retour à la ligne) est remis entre deux
   mots collés dans deux Bibles seulement, la néo-Crampon et la Vulgate, d'après une liste écrite (`src/library/glued-words.ts`
@@ -688,7 +690,10 @@ Règles :
 - Pas d'empreinte dans la base : deux constructions depuis les mêmes sources donnent les mêmes octets, et la commande
   affiche leur SHA-256. Pas de rapport écrit non plus : les comptes sont affichés.
 
-Mesuré le 26 décembre 2026, sur le poste qui a les fichiers du propriétaire :
+Bibliothèque de l'app, mesurée le 27 décembre 2026 : avec tous les textes, cinq Bibles, 178 968 versets, 11 883 documents,
+145 342 464 octets ; depuis un clone public, quatre Bibles, 143 159 versets, 5 797 documents, 83 742 720 octets.
+
+Autre construction, mesurée le 26 décembre 2026, sur le poste qui a les fichiers du propriétaire :
 
 | | Publique | Privée |
 |---|---|---|
@@ -697,7 +702,7 @@ Mesuré le 26 décembre 2026, sur le poste qui a les fichiers du propriétaire :
 | Documents | aucun | `rosary` |
 | Taille | 5 955 584 octets | 23 044 096 octets |
 
-Sans ces fichiers (clone public, CI) : les mêmes tables, vides, avec `kind` = « public ».
+La colonne « Publique » date d'avant l'assemblage : cette version ne se construit plus par une commande.
 
 ## Fiches de sources et manifeste des actifs
 

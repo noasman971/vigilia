@@ -107,8 +107,8 @@ Essayer l'app sur son propre téléphone, pas à pas : [docs/essai-sur-telephone
 | `npm run verifier-droits` | Contrôle des droits des textes, images et bases, et langue de la base publique |
 | `npm run test:contenu` | Tests de la base publique (à construire d'abord) |
 | `npm run test:ui` | Tests des écrans de l'app (Jest ; base publique exigée) |
-| `npm run contenu:bibliotheque` | Construit la bibliothèque (Bibles, textes du chapelet) ; vide sans leurs fichiers, qui ne sont pas dans le dépôt |
-| `npm run contenu:app` | Copie la base et la bibliothèque publiques dans l'app ; `start` et `android` de l'app le font déjà |
+| `npm run contenu:bibliotheque` | Assemble la bibliothèque (Bibles, prières, églises…) depuis `content/bibliotheque`, et dit ce qui manque |
+| `npm run contenu:app` | Copie la base et la bibliothèque dans l'app ; `start` et `android` de l'app le font déjà |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe (moteur Perl de Divinum Officium, jour par jour) |

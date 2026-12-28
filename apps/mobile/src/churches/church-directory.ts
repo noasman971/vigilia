@@ -35,7 +35,7 @@ const listOwnWords = (name: string): string[] =>
     .filter((word) => word.length >= SAME.wordLength && !COMMON_WORDS.has(word));
 
 export type ChurchDirectory = {
-  /** Jour du relevé de Confessio. */
+  /** Jour du relevé de Confessio ; vide sans lui. */
   readonly releaseDate: string;
   readonly hand: HandDocument;
   /** Tous les points du monde, pour les compter de loin. */
@@ -117,21 +117,27 @@ function sortOut(all: readonly Church[]) {
 
 const KILOMETRES_PER_DEGREE = 111;
 
+const NO_HAND: HandDocument = { churches: [], places: [], countries: {}, towns: [], frenchNames: {} };
+const NO_CONFESSIO: ConfessioDocument = { le: '', x: [], e: [] };
+
+/** Chaque source peut manquer : les autres restent. */
 function openDirectory(library: Library): ChurchDirectory | null {
   const read = <T>(name: string) => library.readDocument(`churches/${name}`) as T | null;
-  const hand = read<HandDocument>('hand');
-  const confessio = read<ConfessioDocument>('confessio');
-  const index = read<ChurchIndex>('index');
-  if (hand === null || confessio === null || index === null) return null;
+  const ownHand = read<HandDocument>('hand');
+  const ownConfessio = read<ConfessioDocument>('confessio');
+  const index = read<ChurchIndex>('index') ?? {};
+  const isWhole = ownHand !== null && ownConfessio !== null && TILED.every((source) => index[source]);
+  if (ownHand === null && ownConfessio === null && !TILED.some((source) => index[source])) return null;
+  const hand = ownHand ?? NO_HAND;
+  const confessio = ownConfessio ?? NO_CONFESSIO;
 
   const all = [...readHandChurches(hand), ...readConfessio(confessio)];
   const known = new Map(all.map((church) => [church.id, church]));
   const loaded = new Set<string>();
   let sorted = sortOut(all);
-  const tiled = Object.fromEntries(TILED.map((source) => [source, decodePoints(index[source].p)])) as Record<
-    TiledSource,
-    Float64Array
-  >;
+  const tiled = Object.fromEntries(
+    TILED.map((source) => [source, decodePoints(index[source]?.p ?? '')]),
+  ) as Record<TiledSource, Float64Array>;
   const load = (keys: readonly string[]) => {
     const missing = keys.filter((key) => !loaded.has(key));
     if (missing.length === 0) return;
@@ -150,16 +156,17 @@ function openDirectory(library: Library): ChurchDirectory | null {
     const high = radius / KILOMETRES_PER_DEGREE;
     const wide = high / Math.max(0.2, Math.cos((lat * Math.PI) / 180));
     return TILED.flatMap((source) =>
-      index[source].b.flatMap(([south, west, north, east], place) => {
+      (index[source]?.b ?? []).flatMap(([south, west, north, east], place) => {
         const isOut = north < lat - high || south > lat + high || east < lon - wide || west > lon + wide;
         return isOut ? [] : [`${source}${place}`];
       }),
     );
   };
-  // Une église de `l` ou de `e` déjà donnée par un autre relevé ne se compte pas deux fois.
+  // Une église de `l` ou de `e` déjà donnée par un autre relevé ne se compte pas deux fois. La liste vaut pour tous les
+  // relevés ensemble : si l'un manque, elle ôterait des églises que plus rien ne donne.
   const countOnce = (source: 'l' | 'e'): Float64Array => {
     const points = tiled[source].slice();
-    for (const place of index.d?.[source] ?? []) points[2 * place] = NaN;
+    for (const place of (isWhole ? index.d?.[source] : null) ?? []) points[2 * place] = NaN;
     return points;
   };
   let names: readonly ChurchName[] | null = null;

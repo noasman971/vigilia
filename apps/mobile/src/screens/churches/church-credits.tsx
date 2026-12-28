@@ -40,7 +40,11 @@ export function ChurchCredits({ sources, releaseDate, hasMap = false }: ChurchCr
   return (
     <View style={styles.credits}>
       {line('check', 'Vérifiez avant de partir.')}
-      {sources.has('m') && line('m', 'Quatre églises de Montréal relevées à la main le 23 décembre 2026.')}
+      {sources.has('m') &&
+        line(
+          'm',
+          'Quatre églises de Montréal relevées à la main le 23 décembre 2026, sur les sites des paroisses et sur masstimes.org.',
+        )}
       {sources.has('c') &&
         line('c', `Horaires relevés sur les sites des paroisses, au ${writeDate(releaseDate)} (ODbL) :`)}
       {sources.has('c') && <CreditLink address="https://confessio.fr">Confessio</CreditLink>}

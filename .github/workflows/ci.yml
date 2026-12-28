@@ -149,10 +149,14 @@ jobs:
       - name: Construit la base publique
         run: npm run contenu:construire
 
+      # Depuis content/bibliotheque seulement : les textes de content/private ne sont pas dans le dépôt (ADR 0015).
+      - name: Assemble la bibliothèque
+        run: npm run contenu:bibliotheque
+
       - name: Vérifie qu'aucune base privée n'a été produite
         run: |
-          if [ -e content/private/prive.sqlite ]; then
-            echo "::error::content/private/prive.sqlite ne doit jamais être construite en CI."
+          if [ -e content/private ]; then
+            echo "::error::content/private ne doit jamais exister en CI."
             exit 1
           fi
 

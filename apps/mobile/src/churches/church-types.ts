@@ -81,9 +81,10 @@ type Box = readonly [south: number, west: number, north: number, east: number];
 type TileIndex = { readonly b: readonly Box[]; readonly p: string };
 
 export type ChurchIndex = {
-  readonly l: TileIndex;
-  readonly e: TileIndex;
-  readonly i: TileIndex;
+  /** Morceaux de chaque annuaire ; absent : sa source n'est pas dans la bibliothèque. */
+  readonly l?: TileIndex;
+  readonly e?: TileIndex;
+  readonly i?: TileIndex;
   /** Églises de `e` et de `l` qu'un autre annuaire a déjà. */
   readonly d?: { readonly l?: readonly number[]; readonly e?: readonly number[] };
 };

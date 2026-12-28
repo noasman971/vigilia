@@ -119,6 +119,19 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   mot, et un titre trop long passe dessous, au milieu de la page ; à 200 %, le lien vers les Complies
   du jour est centré ; les ronds de la feuille des parties sont en face de leur ligne.
 
+### Textes de la bibliothèque (27 décembre 2026)
+
+Décidé par Nadleycode (ADR 0015, « Textes »).
+
+- `content/bibliotheque/` : seize sources dans le dépôt, un dossier et une fiche chacune. Bibles Fillion, Tours, Crampon et Glaire, Chaîne
+  d'or, prières, saints, jours, chapelets, examen, lectio, églises.
+- `npm run contenu:bibliotheque` les assemble avec `content/private/bibliotheque`, et dit ce qui manque. Changer le statut d'une fiche
+  suffit à retirer sa source.
+- **Règle changée** : deux statuts de plus entrent dans la bibliothèque, `autorisation_accordee` et `retenu_par_nadleycode`.
+- Chaîne d'or de saint Matthieu, saint Luc et saint Jean : texte de l'abbé Péronne, repris du livre de 1868.
+- « Sources et licences » nomme chaque source, et dit où prendre les bases sous ODbL.
+- L'annuaire des églises, les prières et les chapelets s'affichent même si l'une de leurs sources est retirée.
+
 ### Maquette finale, seul dessin de l'app (27 décembre 2026)
 
 Décidé par Nadleycode. ADR 0015.

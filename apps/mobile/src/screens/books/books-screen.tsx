@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { PixelRatio, StyleSheet, View } from 'react-native';
 import type { ShelfBook } from '../../companion/texts';
 import { useDevotions } from '../../companion/use-texts';
+import { useLibrary } from '../../library/library-context';
+import type { BibleId } from '../../library/library-types';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -22,13 +24,20 @@ const ADDRESSES: Readonly<Record<string, Href>> = {
   f: { pathname: '/bible', params: { livre: 'jn', chapitre: '1', version: 'fillion' } },
   v: { pathname: '/bible', params: { livre: 'ps', chapitre: '1', version: 'vulgate' } },
 };
+/** Bible qu'un livre ouvre : sans elle, il n'est pas sur l'étagère. */
+const BIBLES: Readonly<Record<string, BibleId>> = { f: 'fillion', v: 'vulgate' };
 /** Or d'une reliure : le titre, et le filet à l'intérieur du plat. */
 const GILT = '#f1dfb4';
 const GILT_LINE = '#f1dfb455';
 
 /** « Livres » : une étagère, reliures de face. */
 export function BooksScreen() {
-  const { shelf } = useDevotions();
+  const { shelf: allBooks } = useDevotions();
+  const bibles = useLibrary()?.bibles ?? [];
+  const shelf = allBooks.filter(({ id }) => {
+    const needed = BIBLES[id];
+    return needed === undefined || bibles.some((bible) => bible.id === needed);
+  });
   const [chosen, setChosen] = useState<ShelfBook | null>(null);
   const [isOpen, setOpen] = useState(false);
   const router = useRouter();

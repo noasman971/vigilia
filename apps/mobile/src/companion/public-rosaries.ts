@@ -151,11 +151,11 @@ function renameMysteries({ beads, steps }: BeadChain): BeadChain {
 }
 
 /** Chapelets de la bibliothèque, avec les mystères lumineux qu'elle n'a pas ; sans elle, les chapelets publics. */
-export function completeRosaries(library: Rosaries | null, common: Rosaries): Rosaries {
+export function completeRosaries(library: Partial<Rosaries> | null, common: Rosaries): Rosaries {
   if (library === null) return common;
   return {
-    mysteries: { luminous: common.mysteries.luminous, ...library.mysteries },
-    rosaries: library.rosaries.map((rosary) =>
+    mysteries: { ...common.mysteries, ...library.mysteries },
+    rosaries: (library.rosaries ?? common.rosaries).map((rosary) =>
       rosary.id !== MARIAN || rosary.series.luminous !== undefined
         ? rosary
         : { ...rosary, series: { ...rosary.series, luminous: renameMysteries(rosary.series.joyful) } },

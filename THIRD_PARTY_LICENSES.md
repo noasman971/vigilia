@@ -92,6 +92,21 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Textes de la bibliothèque
+
+Chaque source a sa fiche dans `content/sources/` ; liste : `docs/sources-et-droits.md`, « La bibliothèque ». Celles qui demandent une
+mention ou gardent leur licence :
+
+| Dossier (`content/bibliotheque/`) | Origine | Licence |
+|---|---|---|
+| `bible-fillion`, `bible-tours`, `bible-crampon-1894`, `lectio` | Scriptura, https://scriptura.fsspx.org | Œuvres du domaine public ; fichiers repris avec la permission écrite de Scriptura, en le citant avec l'édition |
+| `bible-glaire` | Contributeurs de Wikisource, par Scriptura | CC BY-SA 4.0. Changé : la forme du fichier, pas les mots |
+| `eglises-localmass` | Data from LocalMass.org contributors and © OpenStreetMap contributors | ODbL 1.0 |
+| `eglises-confessio` | Confessio, https://confessio.fr | ODbL 1.0 |
+| `eglises-ember` | Mass times from Ember, https://ember.dpgu.me | Domaine public, d'après son dépôt |
+
+Le fond de carte n'est pas dans le dépôt : OpenFreeMap © OpenMapTiles, Data from OpenStreetMap (ODbL 1.0).
+
 ## Polices et dessins de l'app mobile
 
 | Fichiers (`apps/mobile/assets/`) | Origine | Licence |

@@ -75,8 +75,25 @@ dans Moi), « Heure suivante » au bout d'une heure (la grille des huit heures y
   lit avant, dans l'écran.
 - `ReminderKeeper` est monté dans toute l'app : sans rappel allumé, il ne fait que contrôler qu'il n'en reste aucun.
 
+## Textes
+
+**Décidé par Nadleycode, le 27 décembre 2026** : tous les textes de la maquette sont dans l'app. Ceux dont la fiche le permet sont
+dans le dépôt public, `content/bibliotheque/`, un dossier par source ; les autres restent dans `content/private/bibliotheque/`.
+
+- **Changement de règle.** Jusqu'ici, seuls `libre` et `licence_ouverte` entraient dans l'app, et rien sous `content/` hors des fiches
+  n'était versionné. La bibliothèque admet aussi `autorisation_accordee` (le titulaire a dit oui) et `retenu_par_nadleycode` (gardé,
+  avec ce qui reste à prouver). La base de la messe et de l'office, les images et les polices gardent l'ancienne règle.
+- **Deux statuts par fiche.** `rightsStatus` : l'app. `repositoryRightsStatus` : le dépôt public. `verifier-droits` lit les deux.
+- **Retirer une source** : changer `rightsStatus`, relancer `npm run contenu:bibliotheque`. L'app garde son dessin. Testé avec
+  quatre vraies sources (`packages/content-builder/test-content/library-assembly.test.ts`).
+- **Écarté** : une fiche unique « maquette », qui aurait mêlé des droits différents ; et des bases SQLite dans Git, illisibles dans une
+  relecture.
+- **Poids** : environ 82 Mo de JSON dans le dépôt, 25 Mo compressés ; 145 Mo dans l'app.
+- **Constaté en rangeant** : le français des 17 messes du jour vient du même missel que le reste de la messe, pas d'une traduction
+  neuve. Il reste hors du dépôt.
+
 ## Bibles
 
-La bibliothèque privée a cinq Bibles : Fillion, Vulgate, Tours (1866), Crampon (1894) et Glaire (1905). Cette Bible Crampon n'est pas
+La bibliothèque a cinq Bibles : Fillion, Vulgate, Tours (1866), Crampon (1894) et Glaire (1905). Cette Bible Crampon n'est pas
 la Néo-Crampon Libre de l'ADR 0011 : elle suit les numéros de la Vulgate, et porte l'identifiant `crampon-1894`. Celle de Glaire
 vient de Wikisource, sous CC BY-SA 4.0 : la mention part avec chaque verset copié ou envoyé, en texte et en image.

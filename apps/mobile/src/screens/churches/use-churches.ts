@@ -11,6 +11,9 @@ export function useChurchDirectory() {
   return useMemo(() => readChurchDirectory(library), [library]);
 }
 
+/** Sans le relevé de Montréal, qui donne ses quartiers. */
+const DOWNTOWN = ['Centre-ville', 45.5, -73.57] as const;
+
 /** Lieu d'où l'on cherche : celui qu'on a choisi, sinon le premier de la liste. */
 export function useChurchPlace(): Place {
   const directory = useChurchDirectory();
@@ -18,7 +21,7 @@ export function useChurchPlace(): Place {
   const [first] = directory?.hand.places ?? [];
   return useMemo(() => {
     if (place !== null) return place;
-    const [name, lat, lon] = first ?? ['Centre-ville', 0, 0];
+    const [name, lat, lon] = first ?? DOWNTOWN;
     return { name: `${name}, Montréal`, lat, lon };
   }, [place, first]);
 }

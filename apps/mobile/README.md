@@ -72,15 +72,14 @@ jamais versionnée. `npm run contenu:app` la fait ; `start`, `android` et `ios` 
 - La base publique a changé : relancer `npm run contenu:app`. L'app voit une autre empreinte et installe les
   nouveaux textes.
 
-### Essai privé, avec toutes les Bibles et les méditations
+### La bibliothèque
 
-Pour son propre téléphone seulement, jamais pour une app diffusée. Les textes sont dans `content/private/`, hors de Git.
+`npm run contenu:bibliotheque`, une fois, puis après chaque changement de `content/bibliotheque`, de `content/private/bibliotheque` ou
+d'une fiche. Le lancement la copie dans l'app. Sans elle, l'app garde le même dessin, avec les textes de la base publique.
 
-1. `npm run contenu:bibliotheque -- --prive`, une fois, puis après chaque changement de ces textes.
-2. `npm run start:prive -w @vigilia/mobile`.
-
-Ensuite, `start`, `android`, `ios` et `contenu:app` s'arrêtent avec un message plutôt que d'effacer ces textes de l'app.
-`npm run contenu:app -- --publique` remet la version publique.
+`npm run contenu:bibliotheque -- --prive`, puis `npm run start:prive -w @vigilia/mobile` : l'autre construction, pour un essai sur son
+propre téléphone. Ensuite, `start`, `android`, `ios` et `contenu:app` s'arrêtent plutôt que de l'effacer ;
+`npm run contenu:app -- --publique` remet la bibliothèque assemblée.
 
 ## Commandes
 

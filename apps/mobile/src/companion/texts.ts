@@ -2,7 +2,7 @@
  * Textes qui accompagnent la messe et la Bible : prières en français, examen, saints, lectio divina, commentaires. Ils sont
  * dans la bibliothèque, un document par nom. Une bibliothèque sans eux rend `null` : l'écran qui en vit n'est pas proposé.
  *
- * Aucun de ces textes n'est dans le dépôt : leurs droits ne sont pas réglés (docs/sources-et-droits.md).
+ * Un document fait par plusieurs sources peut n'avoir que la part de l'une d'elles (docs/sources-et-droits.md).
  */
 import type { MysterySeries } from '../devotions/rosary-steps.ts';
 import type { GravureName } from '../gravures/gravure-names.ts';
@@ -162,11 +162,17 @@ const read = <T>(library: Library | null, name: string, key: string): T | null =
   return isRecord(document) && key in document ? (document as T) : null;
 };
 
-export const readDevotions = (library: Library | null) => read<Devotions>(library, 'devotions', 'prayers');
+/** Un document que plusieurs sources font ensemble : chaque part peut manquer. */
+function readParts<T>(library: Library | null, name: string): Partial<T> | null {
+  const document = library?.readDocument(name) ?? null;
+  return isRecord(document) ? (document as Partial<T>) : null;
+}
+
+export const readDevotions = (library: Library | null) => readParts<Devotions>(library, 'devotions');
 export const readExamination = (library: Library | null) =>
   read<Examination>(library, 'examination', 'parts');
 export const readLectioPlan = (library: Library | null) => read<LectioPlan>(library, 'lectio', 'days');
-export const readRosaries = (library: Library | null) => read<Rosaries>(library, 'rosaries', 'mysteries');
+export const readRosaries = (library: Library | null) => readParts<Rosaries>(library, 'rosaries');
 export const readDayWords = (library: Library | null) => read<DayWords>(library, 'days', 'names');
 
 const DAY_LENGTH = 86_400_000;

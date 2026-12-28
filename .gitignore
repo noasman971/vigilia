@@ -15,7 +15,8 @@ node_modules/
 *.s3db
 *.sl3
 
-# Textes aux droits non clarifiés : jamais dans le dépôt.
+# Textes qui n'ont pas leur place dans le dépôt public. Certains entrent dans l'app (content/private/bibliotheque) :
+# leur fiche, dans content/sources, le dit. Ceux du dépôt sont dans content/bibliotheque.
 content/private/
 
 # Base publique produite par « npm run contenu:construire ».
