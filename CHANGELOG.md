@@ -119,6 +119,16 @@ Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'ém
   mot, et un titre trop long passe dessous, au milieu de la page ; à 200 %, le lien vers les Complies
   du jour est centré ; les ronds de la feuille des parties sont en face de leur ligne.
 
+### Maquette finale, seul dessin de l'app (27 décembre 2026)
+
+Décidé par Nadleycode. ADR 0015.
+
+- Le même dessin avec ou sans les textes de la bibliothèque. Un texte absent laisse la place au texte public, latin compris ; sans lui,
+  son élément se masque.
+- « Chercher » trouve aussi les textes de la messe en latin. Les mystères lumineux ont leur ligne dans « Chapelets ».
+- D'où vient une partie de la messe ou de l'office : garder le doigt sur son titre, ou l'action « Voir la source » du lecteur d'écran.
+- Ôtés avec l'ancien dessin : le cœur d'une heure, « Heure suivante », les gravures dans le texte d'une heure, la feuille du chapelet.
+
 ### Maquette D, quatre Bibles, chapelet entier (26 décembre 2026)
 
 Décisions : ADR 0014 (maquette), 0011 et 0012 (mises à jour). Essayé par le propriétaire sur son téléphone Android (Expo Go).

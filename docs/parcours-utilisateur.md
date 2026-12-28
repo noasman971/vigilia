@@ -1,6 +1,7 @@
 # Parcours utilisateur
 
-État : parcours de la maquette D, acceptée par le propriétaire le 26 décembre 2026, puis essayée sur son téléphone
+État : la maquette finale est le seul dessin de l'app ([ADR 0015](decisions/0015-maquette-finale.md), décidé par Nadleycode). Elle part
+de la maquette D, acceptée par le propriétaire le 26 décembre 2026, puis essayée sur son téléphone
 ([ADR 0014](decisions/0014-design-de-la-maquette-d.md)). Aucun autre usage n'a été observé : les besoins ci-dessous sont des
 **hypothèses**, à vérifier pendant la bêta.
 
@@ -41,8 +42,8 @@ De haut en bas :
 1. **La gravure du moment** (matin, midi, soir, nuit), à la couleur du jour. « Bonjour, [prénom] », et les boutons « Église » et
    « Réglages ».
 2. **Le jour** : la date, la couleur, la classe, et le titre latin.
-3. **Deux boutons pour prier** : la prière du moment, et la messe du jour. Le matin, la prière du matin ; à midi, l'heure de
-   l'office du moment ; le soir, Complies ; passé minuit, Matines.
+3. **Deux boutons pour prier** : la prière du moment, et la messe du jour. Le matin, la prière du matin ; à midi, l'angélus,
+   ou l'heure de l'office si l'app n'a pas son texte ; le soir et la nuit, la prière du soir.
 4. **Quatre tuiles** : Messe, Chapelet, l'heure de l'office du moment, Prières. Au temps pascal, *Regina cæli* prend la place de
    Prières.
 5. **Le calendrier**, une semaine ou un mois. Chaque jour est posé sur sa couleur. Toucher un jour montre sa fête, sa classe, ses
@@ -59,7 +60,7 @@ l'accueil.
 | Suivre la messe du jour | Onglet Messe, ou l'accueil | 1 |
 | Dire l'heure de l'office du moment | Accueil, sa tuile | 1 |
 | Dire une autre heure du jour | Accueil, l'heure du moment, puis l'heure voulue dans la grille | 2 |
-| Passer à l'heure suivante | Au bout de la page, « Heure suivante : Laudes » | 1 |
+| Passer à une autre heure | La grille des huit heures, en haut de la page | 1 |
 | Dire Complies passé minuit, quand on ne les a pas commencées | Accueil, « Matines », puis « Complies d'hier » sous la grille (jusqu'à 3 h) | 2 |
 | Dire la prière du matin ou du soir | Accueil : le premier bouton le matin, « Le soir » plus bas | 1 |
 | Dire le chapelet | Accueil, « Chapelet » : il s'ouvre aux mystères du jour | 1 |
@@ -71,7 +72,7 @@ l'accueil.
 | Passer en thème Église | Bouton en haut de l'accueil ; le même bouton ramène au thème d'avant | 1 |
 | Le même, en priant | « Aa », « Église » | 2 |
 | Aller à une partie | Le lieu lu, au milieu de la barre, puis la partie | 2 |
-| Voir d'où vient un texte | « Source », après lui | 1 |
+| Voir d'où vient un texte | Garder le doigt sur le titre de sa partie ; pour une prière seule, « Source », après elle | 1 |
 | Savoir le temps liturgique (Avent, Carême…) | Accueil, au-dessus du calendrier ; plus long dans Découvrir | 0 |
 | Préparer un autre jour | Accueil, le jour dans le calendrier, « Lire la messe » | 2 |
 | Trouver une grande fête | Découvrir, « Grandes fêtes » : douze mois | 2 |
@@ -119,8 +120,7 @@ valider.
   sont **à valider par le propriétaire** (`apps/mobile/src/screens/office/hour-part-names.ts`).
 - **La feuille des parties** : à Matines, un nocturne par ligne, avec ses psaumes et ses leçons dessous. Les flèches suivent
   l'ordre de la feuille.
-- **L'heure suivante** : au bout de la page, une touche, « Heure suivante : Laudes ». Le jour reste celui de l'heure lue. Après
-  Complies il n'y en a pas : l'app ne passe jamais seule au lendemain.
+- **Une autre heure** : par la grille. Le jour reste celui de l'heure lue. L'app ne passe jamais seule au lendemain.
 - **Ce que l'heure dit d'elle-même** : une partie omise se dit à sa place (« Pas d'hymne ce jour-là. », « Pas de Gloria
   Patri ici. »), et la feuille des parties la garde, sans y mener. Un texte absent se dit comme à la messe.
 - **« Maintenant »** : l'heure du téléphone désigne une heure de l'office. C'est elle qui s'ouvre d'elle-même, que l'accueil
@@ -128,10 +128,11 @@ valider.
 - **Reprendre** : une seule place, celle d'aujourd'hui ou de la veille, pendant trois heures. Elle passe devant l'heure du
   moment. L'office d'un autre jour, seulement consulté, ne la prend pas ; une heure ouverte par la grille sans être lue non
   plus : une touche à côté ne fait rien perdre. L'app rouvre ce qu'on a lu en dernier : la messe, l'office ou le chapelet.
-- **Une heure finie ne se reprend pas** : dès que sa dernière ligne est à l'écran, au-dessus de la barre, ou qu'on touche
-  « Heure suivante », sa place s'oublie. L'app rouverte propose alors l'heure du moment. Rien ne garde quelle heure a été dite ;
+- **Une heure finie ne se reprend pas** : dès que sa dernière ligne est à l'écran, au-dessus de la barre, sa place
+  s'oublie. L'app rouverte propose alors l'heure du moment. Rien ne garde quelle heure a été dite ;
   le jour, lui, allume « Votre cierge » dans Moi, dès que l'heure s'ouvre. Remonter dans la page redonne une place. Tant que l'app reste ouverte, la page ne change pas d'elle-même.
-- **D'où vient un texte** : « Source », après chaque partie, comme à la messe.
+- **D'où vient un texte** : garder le doigt sur le titre de la partie, comme à la messe. Le lecteur d'écran a l'action « Voir la
+  source ».
 - La date ouvre le calendrier. Le calendrier ne mène encore qu'à la messe d'un jour.
 
 **L'heure du moment**, à l'horloge du téléphone. Une commodité d'affichage, pas une règle liturgique : chaque heure
@@ -193,13 +194,15 @@ l'office le disent, avec « Réessayer » et « Voir le détail ».
 
 ## Rechercher
 
-Depuis Découvrir. Dans les textes de la messe, en latin. L'office et le français viendront avec leurs textes. La Bible a sa
-propre recherche, dans son onglet.
+Depuis Découvrir, « Chercher ». D'abord ce que l'app contient, par son nom : une prière, un chapelet, une heure, un saint, un livre
+de la Bible. Dessous, « Dans la messe, en latin » : les textes de la messe qui ont ces mots, s'il y en a. Un écran que l'app n'a pas,
+faute de ses textes, ne se propose pas. La Bible a sa propre recherche, dans son onglet. Ce qui suit vaut pour les textes de la
+messe.
 
 - **Ce qu'on écrit** : un mot, un titre de fête ou une référence (« Luc 1, 26 »). Deux lettres au moins. Les accents ne
   comptent pas, ni « j » pour « i », ni « ae » pour « æ ». Le dernier mot peut être incomplet.
 - **Où** : le champ est en haut, sous le titre.
-- **Rien d'écrit** : « Pour commencer » propose le chapelet, Complies, l'évangile du jour et les prières.
+- **Rien d'écrit** : « Pour commencer » propose ce qu'on ouvre le plus.
 - **Ce qu'on lit** : le titre de la fête, la partie de la messe, la couleur, un extrait avec les mots trouvés, et le
   prochain jour où ce texte se dit. « mémoire » ou « commun » précise pourquoi il se dit ce jour-là.
 - **Les prières de l'ordinaire** (« Unde et memores », « Munda cor meum ») portent le nom de leur partie et le mot
@@ -279,7 +282,7 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes, et pri�
 | Besoin | Chemin | Gestes |
 |---|---|---|
 | Dire le chapelet | Accueil, « Chapelet » : les mystères du jour | 1 |
-| Choisir une autre série | Accueil, « Chapelet », puis son nom, en haut du premier grain | 2 |
+| Choisir une autre série | Découvrir, « Chapelets », puis la série | 3 |
 | Méditer un seul mystère | Découvrir, « Chapelets », la série, puis le mystère | 4 ; 3 dans la série du jour |
 | Passer au grain suivant | Toucher n'importe où, sans regarder ; une vibration répond, l'écran reste allumé | 1 |
 | Revenir d'un grain | « Précédent », ou glisser | 1 |
@@ -297,23 +300,19 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes, et pri�
 Une prière de la liste demande deux gestes, un de plus que l'objectif. Celles du matin et du soir sont à un geste, sur l'accueil.
 
 **Chapelet**
-- **Une page par mystère**, avant sa dizaine : sa gravure et son nom ; le passage de l'Écriture et la méditation, si l'app les a.
-  « Commencer la dizaine », puis un grain à la fois.
-- **Mystères du jour** : joyeux, douloureux, glorieux, selon le jour et le temps liturgique. Les lumineux se choisissent, l'app ne
-  les propose jamais d'elle-même.
-- **Forme et langue** : « Simplifié » ou « Complet » ; latin, français, ou les deux. Ces choix ne paraissent que si l'app a les
-  textes français, comme le chapelet de la Miséricorde. Sinon, le chapelet se dit en latin.
+- **Un pas à la fois** : le nom de la prière, son texte, le mystère, sa gravure et le passage de l'Écriture, si l'app les a.
+- **Mystères du jour** : joyeux, douloureux, glorieux, selon le jour et le temps liturgique. Les lumineux se choisissent dans
+  « Chapelets », l'app ne les propose jamais d'elle-même.
+- **Langue** : celle des prières, dans Réglages. Une prière qui n'existe qu'en latin se montre en latin.
+- **Forme** : « Simplifié » ou « Complet », dans Réglages, si l'app a les documents du chapelet.
 - Trois vibrations différentes, quand on avance : *Ave*, un coup bref ; *Pater*, deux coups ; *Glória Patri*, un coup long.
-  Rien en reculant. Un réglage les coupe, dans la feuille « Chapelet » ou dans Réglages. Force à essayer en main.
+  Rien en reculant. Un réglage les coupe, dans Réglages. Force à essayer en main.
 - Une app ne sent pas les touches quand l'écran est éteint. « Sans regarder » veut dire écran allumé.
 - Une touche avance, quelle que soit sa durée ; un pouce qui bouge un peu compte pour une touche. Glisser vers la droite
   recule, vers la gauche avance. Deux touches à moins d'un tiers de seconde n'en font qu'une (à essayer), sur la page comme
   sur « Suivant » et « Précédent ».
-- Feuille « Chapelet » : la série, les cinq mystères où sauter, la forme, la langue, le texte montré ou masqué, la vibration,
-  les réglages de lecture, et « Recommencer », après confirmation. Texte masqué, le rang de l'*Ave* se lit de loin.
-- Lecteur d'écran : la page est un seul bouton, dont le nom dit la prière, le rang et la dizaine. Une touche double avance et
-  dit le grain suivant, une fois. Deux autres actions : « Grain précédent » et « Lire la prière » ; sur la page d'un mystère,
-  « Lire la méditation ».
+- Lecteur d'écran : la page est un seul bouton, dont le nom dit la prière, le rang et le mystère. Une touche double avance et dit le
+  grain suivant, une fois.
 - Un téléphone qui économise sa batterie peut ne pas vibrer (un iPhone ne vibre pas) : le réglage le dit.
 - L'app rouvre ce qu'on a quitté en dernier, la messe, l'office ou le chapelet. Un chapelet peut passer minuit. Resté au premier
   grain, il ne se rouvre pas seul : rien n'a encore été dit.
@@ -338,8 +337,7 @@ Une prière de la liste demande deux gestes, un de plus que l'objectif. Celles d
 | État | Ce que la personne voit |
 |---|---|
 | Angélus, hors du temps pascal | « Le texte de l'Angélus n'est pas dans l'app. Prenez votre livre. » Le *Regina cæli* est à une touche |
-| Textes français du chapelet pas encore installés | « Les textes du chapelet s'installent : 40 %. », avec « Prier en latin » |
-| Mystère sans méditation | Sa gravure et son nom |
+| Mystère sans passage | Sa gravure et son nom |
 | Autre prière sans texte | Rien : elle n'est pas dans la liste |
 | Neuvaine que le téléphone refuse de garder ou d'effacer | « Votre téléphone n'a rien enregistré : rien n'a changé. Libérez un peu de place, puis réessayez. » L'écran ne change pas |
 | Intention que le téléphone refuse de garder | « L'intention n'a pas pu être gardée. » La feuille reste ouverte, avec les mots tapés |

@@ -167,7 +167,7 @@ Dans l'app (`apps/mobile/src/library/`) :
 - L'installation est celle de la base de contenu (`content/install-content.ts`), avec un autre préfixe. Un préfixe ne touche jamais
   les fichiers de l'autre.
 - Elle commence **après** celle du contenu : la messe n'attend pas les Bibles. Un échec n'arrête que ce qui a besoin d'elle :
-  l'onglet Bible montre le psautier latin, le chapelet se dit en latin.
+  l'onglet Bible montre le psautier latin, le chapelet et les prières se disent en latin.
 
 ## L'app
 

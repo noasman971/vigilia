@@ -1,7 +1,7 @@
 # Design system
 
-État : **en service** depuis le 26 décembre 2026. Le propriétaire a accepté la maquette D : sa propre page, mélangée avec
-l'app de la maquette C. Décisions : [ADR 0014](decisions/0014-design-de-la-maquette-d.md). Choix techniques :
+État : maquette finale, **seul dessin de l'app** depuis le 27 décembre 2026 (décidé par Nadleycode,
+[ADR 0015](decisions/0015-maquette-finale.md)). Elle part de la maquette D, [ADR 0014](decisions/0014-design-de-la-maquette-d.md). Choix techniques :
 [ADR 0009](decisions/0009-architecture-de-l-app.md).
 
 ## L'idée
@@ -26,7 +26,7 @@ reste alors à sa place, éteinte. L'écran d'installation des textes la garde a
   ni ses couleurs, ni sa mise en page, ni ses textes, ni ses captures.
 - **Aucune image faite par une IA.** Une gravure ancienne, du domaine public ou sous CC0, avec sa fiche ; ou rien.
 - **Aucun crédit ni note au bas des écrans.** Les crédits sont à un seul endroit : Réglages, « Sources et licences ». D'où
-  vient un texte prié se lit au lien « Source », après lui.
+  vient un texte prié se lit en gardant le doigt sur le titre de sa partie ; pour une prière seule, au lien « Source ».
 - Prier dans une église sombre, d'une main, quand on voit mal ou qu'on ne connaît pas le latin.
 
 ## Où sont les valeurs
@@ -94,7 +94,6 @@ licence de chacune : `content/sources/assets.json`.
 | Tête de la messe | La fête du jour, d'après son titre latin |
 | Dans la messe | Encensement, Gloria, Évangile (l'évangéliste), quatre au canon, communion, dernier Évangile |
 | Tête de l'office | Un clerc qui dit son bréviaire, la date à côté de lui |
-| Dans une heure | Une sous l'hymne ; à Matines, l'invitatoire, l'évangéliste et le *Te Deum* ; *Magnificat*, *Nunc dimittis*, antienne à la Vierge |
 | Chapelet | Une par mystère, vingt en tout |
 | Bible | Au premier chapitre des psaumes et des évangiles |
 
@@ -132,7 +131,7 @@ date y prend la gauche.
 ## Messe
 
 - **Tête** : un feuillet au double filet. Gravure de la fête, titre latin, date, couleur et classe, Gloria et Credo. Dessous :
-  mémoires, préface, « Changer de date », puis les messes du jour s'il y en a plusieurs.
+  les messes du jour s'il y en a plusieurs.
 - **Titre d'une partie** : sa pastille rouge sur le fil, son nom français, et dessous le nom latin et « propre » ou « ordinaire ».
 - **Une omission** : une ligne en italique, centrée.
 - **Barres** : elles s'effacent après 24 dp vers le bas et reviennent après 36 dp vers le haut. Effacées, le nom de la partie
@@ -147,7 +146,7 @@ Page de lecture, fil et feuilles sont ceux de la messe : rien n'est redessiné.
 - **Heures du jour** : huit panneaux, quatre par ligne ; deux, puis une, quand le nom le plus large n'y tient plus. La largeur est
   calculée dans la police (`src/screens/office/hour-sizes.ts`). L'heure montrée est pleine.
 - **« maintenant »** : un mot sous le nom, jamais une couleur seule.
-- **Titre** : l'heure en latin (« Ad Laudes »), son cœur pour les favoris, puis l'office en latin. Le soir, une ligne de plus :
+- **Titre** : l'heure en latin (« Ad Laudes »), puis l'office en latin. Le soir, une ligne de plus :
   « Premières Vêpres du vendredi 25 décembre », « Secondes Vêpres ». Le lecteur d'écran dit le nom français de l'heure.
 - **Psaumes** : un verset par ligne, son numéro en marge, sans la lettre des demi-versets ; « † » et « * » en rouge. La marque
   « ‡ » dit où finit l'antienne, quand le psaume commence par elle.
@@ -161,15 +160,11 @@ Page de lecture, fil et feuilles sont ceux de la messe : rien n'est redessiné.
   commence à ce qui s'y dit d'abord : l'antienne d'un psaume, la bénédiction d'une leçon. La première leçon d'un nocturne, au
   verset qui suit les psaumes, avant le « Pater » et l'absolution : aucune flèche ne les saute. Elles se nomment « Passage
   précédent » et « Passage suivant ».
-- **Fin de page** : « Heure suivante : Laudes ».
 
 ## Chapelet
 
-- **Chapelets** : la carte noire du jour, puis les cinq mystères de la série choisie, chacun sous sa gravure.
-- **Page d'un mystère**, avant chaque dizaine : la gravure se fond dans la page ; le nom ; le passage de l'Écriture et la
-  méditation, si l'app les a.
-- **Page d'une prière** : le chapelet dessiné, « 4 sur 10 » en son centre, le nom de la prière, le mystère, puis le texte.
-  Le texte masqué, le compte se lit de loin.
+- **Chapelets** : la carte noire du jour, les chapelets, une ligne pour les mystères lumineux, puis les mystères.
+- **Page d'un pas** : le chapelet dessiné, le nom de la prière, le mystère et sa gravure, puis le texte.
 - « Précédent » et « Suivant » en bas ; la page entière se touche aussi.
 
 ## Votre cierge

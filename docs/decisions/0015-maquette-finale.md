@@ -1,21 +1,25 @@
 # 0015. Maquette finale
 
 - Date : 2026-12-27
-- Statut : proposée. La maquette est de Nadleycode, qui l'a dite terminée ; le propriétaire n'a pas encore relu ce code
+- Statut : décidé par Nadleycode sur sa branche ; le propriétaire n'a pas encore relu ce code
 - Phase : 3, 5, 6, 8 et 10 ; touche tous les écrans
-- Liens : ADR [0014](0014-design-de-la-maquette-d.md) (en partie remplacée ici), [0012](0012-devotions-et-rappels.md),
+- Liens : ADR [0014](0014-design-de-la-maquette-d.md) (remplacée ici), [0012](0012-devotions-et-rappels.md),
   [0011](0011-choix-de-la-bible-francaise.md)
 
 ## Principe
 
-Les textes de cette maquette n'ont pas tous leurs droits. Ils ne sont donc pas dans le dépôt, mais dans la bibliothèque
-privée (`content/private/bibliotheque.sqlite`, table `documents`).
+**Décidé par Nadleycode, le 27 décembre 2026** : cette maquette est le seul dessin de l'app. Elle remplace la maquette D de
+l'ADR 0014.
 
-- **Avec eux**, l'app a le visage de la maquette finale.
-- **Sans eux**, chaque écran reste celui de l'ADR 0014. La CI, la version publique et le dépôt n'en voient rien d'autre.
+- **Le dessin ne dépend pas des textes.** L'app dessine les mêmes écrans avec ou sans la bibliothèque.
+- **Un texte absent laisse la place au texte public**, latin compris. Sans texte public, son élément se masque, sans laisser de
+  trou, et la recherche ne propose pas un écran qui n'aurait rien à montrer.
+- **Rien ne dit « ce texte manque dans cette version »**, sauf là où la personne attend un texte précis : une prière que la base
+  de contenu n'a pas, un passage de la messe.
 
-`apps/mobile/src/companion/texts.ts` dit ce que chaque document contient. Un document absent rend `null`, et l'écran qui
-en vit ne se propose pas.
+Comment : `apps/mobile/src/companion/` rend toujours de quoi dessiner. `public-devotions.ts` donne quinze prières latines de la
+base de contenu, `public-rosaries.ts` les chapelets, `mass-words.ts` des mots vides. Aucun écran ne choisit entre deux dessins.
+`apps/mobile/test-ui/without-texts.test.tsx` ouvre chaque écran d'une app construite sans aucun texte.
 
 ## Ce qui change
 
@@ -29,11 +33,27 @@ en vit ne se propose pas.
 | Mouvements              | Les pages glissent, les blocs d'un onglet montent l'un après l'autre. « Réduire les animations » les coupe                        |
 | Carte des églises       | Dessinée par l'app (`react-native-svg`), sans réseau et sans dépendance de plus                                                   |
 
+## Ce que l'ancien dessin avait, et où cela se trouve
+
+| Avant | Maintenant |
+| --- | --- |
+| « Source » après chaque partie de la messe et de l'office | Garder le doigt sur le titre de la partie ; au lecteur d'écran, l'action « Voir la source » |
+| Recherche dans le latin de la messe | Dans « Chercher », sous les noms trouvés |
+| Mystères lumineux | « Chapelets », une ligne à part ; l'app ne les propose jamais d'elle-même |
+| Forme simplifiée ou complète du chapelet | Réglages, « Chapelet », si les documents du chapelet sont là |
+| Prières après la messe basse, repliées | À leur place, dépliées ; un réglage les masque |
+| Interligne dans la feuille « Aa » de la messe | Réglages |
+| Clair ou sombre, comme le téléphone | Réglages, « Confort » |
+| Plusieurs messes un même jour, à l'évangile | Un choix en haut de la page, ces jours-là |
+
+Ce qui n'a pas de place dans la maquette, et n'est plus dans l'app : le cœur d'une heure de l'office (les heures déjà gardées restent
+dans Moi), « Heure suivante » au bout d'une heure (la grille des huit heures y mène), les gravures dans le texte d'une heure,
+« Recommencer » et le saut à un mystère pendant un chapelet (un mystère s'ouvre par « Chapelets »).
+
 ## À décider par le propriétaire
 
 - **Lettrines** : la maquette les veut en Cormorant, l'ADR 0014 en EB Garamond. Une ligne change tout : `FONT.capital`, puis
   `CAPITAL_FILE` dans `scripts/build-font-metrics.mjs`.
-- **Mystères lumineux** : absents de la maquette. Ils restent dans l'app sans bibliothèque privée.
 - **Cahier et examen** : gardés sans chiffrement dans la base des préférences, en attendant le carnet de l'ADR 0013.
 - **Poids** : les gravures de Doré ajoutent environ 11,5 Mo, les polices 1,5 Mo.
 - **Trois dépendances**, voulues par Nadleycode pour finir la maquette, dans un commit à part : `expo-clipboard` (« Copier »),
