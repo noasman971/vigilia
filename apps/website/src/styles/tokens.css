@@ -45,6 +45,7 @@
   --text-brand: 2.25rem;
   --text-name: clamp(3.25rem, 1.6rem + 8vw, 8rem);
   --text-heading: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --text-subheading: 1.75rem;
   --text-month: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
   --text-promise: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
   --text-title-home: 2.3125rem;
@@ -124,6 +125,7 @@
     --text-brand: min(2.25rem, 11vw);
     --text-name: min(3.75rem, 15vw);
     --text-heading: min(2rem, 10vw);
+    --text-subheading: min(1.5rem, 8vw);
     --text-month: min(1.875rem, 9vw);
     --text-promise: min(2.25rem, 11vw);
     --text-title-home: min(2rem, 10vw);

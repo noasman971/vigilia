@@ -1,14 +1,16 @@
 ---
 // Cadre commun des pages. Aucune ressource extérieure : ni police, ni image, ni script d'un autre site.
-import { SOURCE_CODE_URL } from '../build/links.ts';
+import PageLinks from '../components/PageLinks.astro';
+import { INFORMATION_PAGES, SOURCE_CODE_URL, type PagePath } from '../build/links.ts';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
+  current: PagePath;
 }
-const { title, description } = Astro.props;
+const { title, description, current } = Astro.props;
 ---
 
 <!doctype html>
@@ -30,6 +32,7 @@ const { title, description } = Astro.props;
     <footer>
       <nav class="menu" aria-label="Informations">
         <ul>
+          <PageLinks pages={INFORMATION_PAGES} current={current} />
           <li class="small-caps"><a class="target" href={SOURCE_CODE_URL}>Code source</a></li>
         </ul>
       </nav>

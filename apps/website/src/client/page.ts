@@ -64,7 +64,10 @@ export function showDay(root: HTMLElement, day: CalendarDay): void {
       'p',
       { class: 'facts' },
       ...createText(describeClass(day.classNumber)),
-      ', couleur de l’office : ',
+      ', couleur de ',
+      // Groupe non coupé, et non une espace insécable : Hoefler Text la dessine bien trop large.
+      createNode('span', { class: 'unbroken' }, 'l’office :'),
+      ' ',
       createNode('b', {}, describeColor(day)),
     ),
   );
