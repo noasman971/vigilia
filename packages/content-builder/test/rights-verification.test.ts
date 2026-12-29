@@ -259,11 +259,11 @@ describe('verifyRights', () => {
 
     test('dans son dossier, rien que du JSON et sa licence ; à côté, aucune autre source', () => {
       writeSheet('libre');
-      writeJson('content/sources/bible-fillion.json', { ...VALID_SOURCE, id: 'bible-fillion' });
+      writeJson('content/sources/bible-tours.json', { ...VALID_SOURCE, id: 'bible-tours' });
       const refused = [
-        'content/bibliotheque/bible-fillion/bible.json',
         `${FOLDER}/notes.txt`,
         `${FOLDER}/texte/LICENCE.md`,
+        'content/bibliotheque/bible-tours/bible.json',
         'content/bibliotheque/seul.json',
       ];
       for (const file of refused) writeRepositoryFile(repositoryRoot, file, '{}');

@@ -83,7 +83,8 @@ jamais versionnée. `npm run contenu:app` la fait ; `start`, `android` et `ios` 
 
 ### La bibliothèque
 
-Le dépôt n'a que quatre de ses sources, dans `content/bibliotheque/` : la Bible Glaire, la Chaîne d'or et les méditations du chapelet
+Le dépôt n'a que six de ses sources, dans `content/bibliotheque/` : les Bibles Fillion, Crampon (1894) et Glaire, la Chaîne d'or et les
+méditations du chapelet
 ([ADR 0016](../../docs/decisions/0016-le-melange-des-deux-versions.md)). Les autres sont dans `content/private/bibliotheque/`, hors de Git.
 Dans un clone, l'app garde le même dessin, avec les textes de la base publique.
 

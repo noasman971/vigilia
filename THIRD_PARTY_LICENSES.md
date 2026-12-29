@@ -100,18 +100,20 @@ mention ou gardent leur licence :
 | Fiche | Origine | Licence |
 |---|---|---|
 | `bible-glaire` | Contributeurs de Wikisource, par Scriptura | CC BY-SA 4.0. Changé : la forme du fichier, pas les mots |
+| `bible-fillion` | La Sainte Bible, trad. Fillion (Letouzey et Ané, 1922-1925). Édition numérique : Scriptura, scriptura.fsspx.org | Domaine public ; reprise en citant Scriptura et l'édition. Changé : la forme du fichier, pas les mots |
+| `bible-crampon-1894` | La Sainte Bible, trad. Crampon (Desclée, 1894-1904). Édition numérique : Scriptura, scriptura.fsspx.org | Domaine public ; reprise en citant Scriptura et l'édition. Changé : la forme du fichier, pas les mots |
 | `meditations-chapelet` | noasman971, Méditations des vingt mystères du chapelet | CC BY-SA 4.0 |
 | `eglises-localmass` | Data from LocalMass.org contributors and © OpenStreetMap contributors | ODbL 1.0 |
 | `eglises-confessio` | Confessio, https://confessio.fr | ODbL 1.0 |
 | `eglises-openstreetmap` | © les contributeurs d'OpenStreetMap, https://www.openstreetmap.org/copyright | ODbL 1.0 |
 | `fond-de-carte` | OpenFreeMap © OpenMapTiles, Data from OpenStreetMap | ODbL 1.0 |
 
-`bible-glaire` et `meditations-chapelet` sont dans le dépôt, `content/bibliotheque/<id>/`, avec leur licence et leurs mentions
-(`LICENCE.md`) ; la Chaîne d'or aussi, domaine public. Les autres sont dans l'app, pas dans le dépôt. La base dérivée de chaque source sous ODbL se demande par
+Les trois Bibles de ce tableau et `meditations-chapelet` sont dans le dépôt, `content/bibliotheque/<id>/`, avec leur licence ou leurs
+mentions (`LICENCE.md`) ; la Chaîne d'or aussi, domaine public. Les autres sont dans l'app, pas dans le dépôt. La base dérivée de chaque source sous ODbL se demande par
 une « issue » du dépôt.
 
-La bibliothèque d'essai, jamais diffusée, a d'autres sources, sans licence ouverte établie : Scriptura (https://scriptura.fsspx.org)
-pour Fillion, Tours et Crampon 1894, dont l'accord écrit reste à demander, et Ember (https://ember.dpgu.me) pour des églises. Elle a
+La bibliothèque d'essai, jamais diffusée, a d'autres sources, sans licence ouverte établie : la Bible de Tours, édition numérique de
+La Porte Latine reprise par Scriptura, dont l'accord reste à demander, et Ember (https://ember.dpgu.me) pour des églises. Elle a
 aussi la Néo-Crampon Libre, © 2022 Fraternité de Tibériade, sous CC BY-SA 4.0.
 
 ## Polices et dessins de l'app mobile

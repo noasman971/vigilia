@@ -23,6 +23,8 @@ content/private/
 # packages/content-builder/src/library/library-sources.ts (un test compare). Les 83 Mo de la PR 30 ne reviennent jamais.
 content/bibliotheque/*
 !content/bibliotheque/README.md
+!content/bibliotheque/bible-crampon-1894/
+!content/bibliotheque/bible-fillion/
 !content/bibliotheque/bible-glaire/
 !content/bibliotheque/chaine-d-or-marc/
 !content/bibliotheque/chaine-d-or-peronne/

@@ -40,11 +40,25 @@ describe('fiches de content/sources', () => {
     const ids = closed.map(({ id }) => id);
     expect(ids).toEqual(
       expect.arrayContaining([
-        ...['bible-fillion', 'bible-tours', 'bible-crampon-1894', 'bible-vulgate', 'lectio'],
+        ...['bible-tours', 'bible-vulgate', 'lectio'],
         ...['messe-barroux', 'chapelet-documents', 'prieres', 'saints', 'examen'],
       ]),
     );
   });
+
+  // Scriptura demande d'être cité, avec la source de l'édition : dans « Sources et licences », et sur un verset partagé.
+  test.each(['bible-fillion', 'bible-crampon-1894'])(
+    '« %s » se publie en citant Scriptura et l’édition',
+    (id) => {
+      const sheet = findSource(id);
+      expect(isPublishableRightsStatus(sheet?.rightsStatus ?? 'a_clarifier')).toBe(true);
+      expect(sheet?.edition).toMatch(
+        /^Texte : La Sainte Bible, .*Édition numérique : Scriptura, scriptura\.fsspx\.org/,
+      );
+      expect(sheet?.proof).toContain('https://scriptura.fsspx.org/fr/mentions-legales');
+      expect(LIBRARY_SOURCES.find((source) => source.id === id)?.credit).toMatch(/\d{4}-\d{4}, .*Scriptura/);
+    },
+  );
 
   test('une fiche sans droit de publication dit ce qui reste à faire', () => {
     const library = new Set(LIBRARY_SOURCES.map(({ id }) => id));

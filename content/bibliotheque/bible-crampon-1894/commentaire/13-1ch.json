@@ -1,0 +1,2883 @@
+{
+ "documents": {
+  "commentary/crampon/1ch": {
+   "introduction": [
+    "# Introduction aux deux livres des Paralipomènes",
+    "Ces livres tirent leur nom de la version grecque des Septante, où ils sont intitulés Παραλειπομένων A' et B'. Ils furent ainsi nommés, dit la Synopse athanasienne, parce qu’ils contiennent beaucoup de choses laissées de côté par les livres des Rois. Les Hébreux les appellent ⟦Dibrei-hayiâmim⟧, litt. ⟦Paroles des jours⟧, c’est-à-dire ⟦Annales⟧ ou ⟦Chroniques⟧. Les rationalistes et les protestants adoptent cette dernière dénomination, qui répond bien au contenu de ces livres. Les Juifs hébraïsants rangent les Chroniques dans la classe des ⟦Kethubim⟧, ou Hagiographes. Cet ouvrage, comme les deux derniers des Rois, ne formait à l’origine qu’un seul livre. Le partage en deux livres distincts, introduit par les traducteurs ou par les copistes grecs, fut accepté par les éditeurs du texte hébreu masorétique.",
+    "L’ouvrage, quant au contenu, se divise naturellement en deux parties.",
+    "# Première partie.",
+    "Tables généalogiques depuis Adam jusqu’à Zorobabel (I Par. i – ix).",
+    "# Deuxième partie.",
+    "Histoire du peuple d’Israël, sous les rois de la dynastie de David (I Par. x – II Par. xxxvi).",
+    "Cette partie se subdivise en trois sections :",
+    "1. Histoire de David (I Par. x – xxix). 2. Histoire de Salomon (II Par. i – ix). 3. Histoire du royaume de Juda (II Par. x – xxxvi). Le dernier chapitre donne quelques détails sur la captivité de Babylone et sur le retour des Juifs en Palestine (xxxvi, 14 – 23).",
+    "L’auteur s’étend avec complaisance sur tout ce qui intéresse le culte de Jéhovah : il semble avoir eu pour but, en écrivant ses annales, de ranimer parmi le peuple la ferveur dans le service du vrai Dieu. Quant aux tables généalogiques, elles tendent à assurer aux familles retournées de l’exil la part qui revient à chacune d’elles dans l’héritage d’Israël. Il s’occupe surtout des généalogies de Juda et de Benjamin, parce que la grande majorité des exilés revenus de Babylone appartenait à ces deux tribus ; et il met un soin particulier à recenser la descendance des familles sacerdotales et lévitiques, pour que nul profane ne vint s’immiscer aux fonctions des ministres légitimes du sanctuaire de Jéhovah.",
+    "Tout le monde convient que les Chroniques sont postérieures à la captivité de Babylone. La tradition talmudique (⟦Baba Bathra⟧ I fol. 15) leur assigne pour auteur le célèbre scribe Esdras ; telle est aussi l’opinion commune chez les catholiques. Elle repose sur les arguments suivants. I Par. xxix, 7 il est fait mention de ⟦Dariques⟧ (hebr. ⟦Adarkonim⟧), comme d’une monnaie usuelle du temps de l’écrivain. Cette monnaie persane cessa d’avoir cours sous la domination des Grecs : on ne peut donc pas reculer la composition de l’ouvrage jusqu’à l’époque des Sélencides ou des Machabées. Il faut la placer pendant la domination des rois perses. Esdras vécut et déploya son activité en Judée à cette époque. D’ailleurs la fin des Paralipomènes est la même que le commencement du livre d’Esdras. Cette particularité s’explique très bien si Esdras est l’auteur des deux livres ; elle reste inexpliquée, si les auteurs sont différents.",
+    "Les Chroniques renferment plusieurs notions qui ne cadrent pas avec les théories rationalistes relativement à l’origine et à la rédaction des Livres saints ; en particulier, certaines de ces notions sont incompatibles avec l’hypothèse rationaliste touchant la rédaction post-exilienne du Pentateuque. C’est pourquoi la néocritique veut à tout prix infirmer l’autorité historique des Chroniques. Elle leur suppose donc un auteur inconnu du temps des Machabées. L’écrit, disent-ils, est certainement postérieur à Esdras : car il poursuit la généalogie davidique jusqu’à la douzième génération après Zorobabel. Mais cette objection est sans valeur : car dans le texte hébreu Raphaia, Arnan, Obdia et Sechenia sont donnés comme formant des familles distinctes de celle de Zorobabel (I Par. iii, 19-24). Les autres arguments mis en avant par les rationalistes pour écarter Esdras n’ont aucune valeur pour ceux qui rejettent les principes de l’école incrédule.",
+    "L’auteur des Chroniques indique jusqu’à onze sources où il a puisé ; mais il n’est pas sûr qu’elles soient toutes distinctes : 1. Les paroles de Samuel, de Nathan et de Gad (I, xxix, 29), 2. Les paroles de Nathan le prophète, d’Ahias le Silonite et d’Addo le voyant (II, ix, 29), 3. Les livres des rois de Juda et d’Israël (II, xxv, 26, etc.), 4. Le livre ou les paroles des rois d’Israël (II, xx, 34 ; xxxiii, 18), 5. Le midrasch du livre des Rois (II, xxiv, 27), 6. Les paroles de Séméas le prophète et d’Addo le voyant (II, xii, 15), 7. Le midrasch du prophète Addo (II, xiii, 22), 8. Les paroles de Jéhu, fils de Hanani (II, xx, 34),",
+    "9. Les paroles d’Ozias, écrites par Isaïe, fils d’Amos (II, xxvi, 22), 10. La vision d’Isaïe, fils d’Amos, le prophète (II, xxxii, 32), 11. Les paroles de Hozaï (II, xxxiii, 19).",
+    "Les livres des rois de Juda et d’Israël ne sont pas nos livres canoniques des Rois, mais ces annales ou chroniques des rois de Juda et d’Israël, auxquels l’auteur des Rois renvoie constamment ses lecteurs. L’auteur des Rois et celui des Paralipomènes ont donc sous ce rapport puisé aux mêmes sources, probablement sans aucune dépendance l’un vis-à-vis de l’autre. Cette dernière conclusion ressort de la comparaison de leurs récits parallèles.",
+    "Le soin que prend notre écrivain d’indiquer si exactement ses sources doit être pour ceux qui n’admettent pas son inspiration, une garantie de véracité. Pourtant, comme nous le disions plus haut, la valeur historique des Paralipomènes est fortement battue en brèche par la critique incrédule. Les principales objections sont tirées des prétendues contradictions qui s’y rencontrent avec les données des livres des Rois. Il en sera fait mention et donné réfutation dans les notes annexées à la traduction. Certaines contradictions réelles entre les textes que nous possédons sont dues à des fautes de copistes, surtout dans les chiffres et les noms propres (voir l’introduction aux livres des Rois).",
+    "Les auteurs des livres du Nouveau Testament se servent plusieurs fois des Paralipomènes : Matth. i, 9-11 ; xxiii, 34, 35 ; Luc. iii, xi, 51 ; Act. vii, 48."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "CHAP. I. – Les dix patriarches d’Adam à Noé. Les fils de Noé et leurs descendants. Les dix patriarches de Sem à Abraham. Les fils d’Abraham et leurs descendants.",
+    "2": "CHAP. II. – Les douze fils de Jacob et les descendants de Juda.",
+    "3": "CHAP. III. – Les descendants de David.",
+    "4": "CHAP. IV. – Fragments généalogiques concernant la famille de Juda. Descendants de Siméon.",
+    "5": "CHAP. V. – Descendants de Ruben, de Gad et de Manassé.",
+    "6": "CHAP. VI. – Descendants de Lévi. Villes habitées par eux.",
+    "7": "CHAP. VII. – Descendants d’Issachar, de Benjamin, de Nephthali, de Manassé, d’Éphraïm et d’Aser.",
+    "8": "CHAP. VIII. – Autres familles de Benjamin. Généalogie de Saül.",
+    "9": "CHAP. IX. – Les habitants de Jérusalem. Généalogie de Saül.",
+    "10": "Histoire du peuple d’Israël sous les rois de la dynastie de David [I PAR. CH. X – II PAR. CH. XXXVI]. CHAP. X. – Mort de Saül.",
+    "11": "CHAP. XI. – David sacré roi à Hébron. Conquête de Jérusalem. Les héros de David.",
+    "12": "CHAP. XII. – Guerriers qui s’attachèrent à David pendant la vie de Saül. Nombre des guerriers qui se rendirent à Hébron pour faire David roi.",
+    "13": "CHAP. XIII. – Transport de l’arche dans la maison d’Obédédom.",
+    "14": "CHAP. XIV. – Victoires de David sur les Philistins.",
+    "15": "CHAP. XV. – Translation de l’arche à Jérusalem.",
+    "16": "CHAP. XVI. – Organisation du culte. Cantique.",
+    "17": "CHAP. XVII. – Projet de David de bâtir un temple ; opposition du Seigneur. Promesses à la maison de David.",
+    "18": "CHAP. XVIII. – Victoires de David sur les Philistins, etc. Hauts fonctionnaires de David.",
+    "19": "CHAP. XIX. – Les Ammonites outragent les envoyés de David. Guerre contre les fils d’Ammon et les Syriens, leurs alliés.",
+    "20": "CHAP. XX. – Prise de Rabba. Victoires sur les Philistins.",
+    "21": "CHAP. XXI. – Dénombrement du peuple. Peste.",
+    "22": "CHAP. XXII. – Préparatifs de David pour la construction du temple.",
+    "23": "CHAP. XXIII. – Dénombrement des lévites. Leurs fonctions.",
+    "24": "CHAP. XXIV. – Les prêtres distribués en vingt-quatre classes. Les chefs des classes des lévites. Familiarum Eleazar et Ithamar classes seu vices 24 in ministerio Domini a David designantur, reliquorumque Levitarum familiæ similiter sorte distribuuntur.",
+    "25": "CHAP. XXV. – Les chantres distribués en vingt-quatre classes.",
+    "26": "CHAP. XXVI. – Les portiers du temple. Autres emplois des lévites.",
+    "27": "CHAP. XXVII. – Les douze corps d’armée et leurs chefs. Les princes des douze tribus. Les administrateurs des biens de David ; ses conseillers.",
+    "28": "CHAP. XXVIII. – Recommandations de David à Salomon pour la construction du temple.",
+    "29": "CHAP. XXIX. – Offrandes volontaires pour le temple. Prière de David. Avènement de Salomon et mort de David."
+   }
+  },
+  "commentary/crampon/1ch/1": {
+   "1": [
+    [
+     "",
+     "⟦Seth⟧ : l’auteur néglige la descendance de Caïn et des autres fils d’Adam, qui périt tout entière dans le déluge. Pour les vers. 1-4, comp. ⟦Gen.⟧ v ; pour les vers. 5-23, comp. ⟦Gen.⟧ x.Gen. 2, 7 et 4, 25 et 5, 6, 9."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Riphath⟧ : la leçon ⟦Diphath⟧ est fautive."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Dodanim⟧ ou ⟦Rodanim⟧ : voy. ⟦Gen.⟧ x, 4, note."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Fils de Sem : l’auteur a commencé par donner la descendance de Japheth, puis celle de Cham, sur lesquelles il n’aura plus à revenir : il termine par celle de Sem, tige des généalogies qui suivent. Le même procédé d’élimination d’une part, et de réserve de l’autre, sera appliqué à Ismaël et Isaac (vers. 29 sv.), à Ésaü et Jacob (35 sv.). – Fils d’Aram : comp. Gen. x, 23. – Mosoch : à lire Mas."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "sv. Comp. Gen. xi, 10-26."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Après et Dadan, les LXX et la Vulgate ajoutent : Fils de Dadan : les Assurim, les Latussim et les Laomim, mots qui se trouvent dans le passage parallèle Gen. xxv, 3."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Comp. Gen. xxxvi, 10 sv."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Séphi, ou Sépho (Gen. xxxvi, 11). – Thamna était la concubine d’Éliphaz, la mère d’Amalec, et peut-être la sœur de Lothan (vers. 39). L’auteur, qui a présent à l’esprit, moins les fils réels d’Éliphaz, que les peuplades qui en descendent, nomme parmi eux Thamna, d’où sont sortis les chefs de la tribu de ce nom nommée vers. 51."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "Fils de Séir, c.-à-d. les fils d’Ésaü qui s’établirent dans la montagne de Séir, après en avoir soumis les habitants, nommés Horréens ou Troglodytes, c.-à-d. habitants des cavernes. Comp. Gen. xxxvi, 9, 26 sv."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "Alian, Alévan dans la Genèse."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Hamram, ou Hamdan Gen. xxxvi, 26 : les lettres hébraïques d et r, très peu différentes, sont souvent confondues par les copistes."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "Comp. Gen. xxxvi, 31-39. On trouve ici quelques variantes sans importance et quelques omissions. Ces dernières sont peut-être dans le système de l’auteur."
+    ]
+   ],
+   "49": [
+    [
+     "",
+     "Balanan, hébr. Baal-Chanan, c.-à-d. Baal miséricordieux."
+    ]
+   ],
+   "51": [
+    [
+     "",
+     "Les chefs d’Édom étaient. Vulg. : Hadad étant mort, il commença à y avoir dans Édom des chefs au lieu de rois : c’est une interprétation qui est loin d’être certaine ; rien n’indique une corrélation entre la liste des rois et celle des chefs. – Thamna, Alva, etc., paraissent désigner ici, non des personnes (Vulg.), mais des localités où s’étaient fixés les chefs de famille iduméens dont elles portent les noms. Comp. Gen. xxxvi, 40."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/2": {
+   "1": [
+    [
+     "",
+     "Les fils d’Israël (Jacob) : l’ordre suivi n’est pas le même que Gen. xxxv, 23 sv., et l’on ne sait à quelle pensée le rattacher. Si Dan se trouvait après Benjamin, on pourrait croire que l’auteur a distribué les noms d’après la légitimité des naissances : 6 fils de la 1re femme légitime, Lia ; 2 de la seconde, Rachel, 2 de la 1re concubine, Bala ; 2 de la seconde, Zelpha. Si le 7e rang est donné à Dan, c’est peut-être parce qu’il l’occupe également dans la bénédiction de Jacob."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Fils de Juda : a) les tribus d’Israël viennent dans un ordre qui tient compte à la fois de l’importance de leur rôle historique et de leur position respective dans la Terre promise. b) Dans les généalogies de chaque tribu, l’auteur ne procède pas systématiquement et ne prétend pas être complet ; il se contente de reproduire les listes ou les fragments de listes généalogiques qu’il a pu retrouver dans les familles après l’exil. Comme le plus grand nombre de ces familles appartenaient aux tribus de Juda, de Benjamin et de Lévi, ce sont aussi leurs généalogies qui offrent le moins de lacunes. Comp. Gen. xxxviii."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Fils de Pharès : comp. Gen. xlvi, 12 ; Ruth, iv, 18."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Zamri ou Zabdi (Jos. vii, 1). – Dara ou Darda. Ces cinq personnages sont-ils les fils ou simplement les descendants de Zara ? Les quatre derniers sont-ils les mêmes que les quatre sages comparés à Salomon (probablement ses contemporains) III Rois, iv, 31 ? Les interprètes sont partagés ; voir la note de ce passage des Rois."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Charmi : voir iv, 1. – Achar, c.-à-d. il a troublé, nom que l’auteur donne à Achan : voy. Jos. vii, 1. Dans ce verset le mot fils est au pluriel, et un seul des fils est nommé. De même v. 8."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Ram, appelé Aram dans les généalogies du Sauveur. – Calubi, appelé Caleb vers. 18 et ailleurs. Ce Caleb, fils de Hesron et frère de Jéraméel, est l’ancêtre du célèbre personnage de même nom, fils de Jéphoné, et contemporain de Moïse et de Josué (Keil)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Comp. Ruth, iv, 19-21. Entre Pharès et Nahasson (comp. Nomb. i, 7 ; ii, 3), il n’y a que 3 noms pour un espace de 430 ans : des omissions sont donc certaines. Il en est de même pour l’intervalle de Salma à Isaï."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "David le 7e : c’était le 8e d’après II Rois, xvi, 10. L’un des sept n’aura sans doute pas atteint l’âge d’homme, et notre auteur ne le compte pas."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Leurs sœurs, demi-sœurs : elles étaient filles de Naas, dont Isaï épousa la veuve, II Rois, xvii, 25."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Depuis ce verset jusqu’à la fin du chap., l’auteur a puisé la plupart de ses renseignements à des sources particulières (non scripturaires). Et de Jérioth, sa concubine : les enfants nés de Jérioth ne sont pas mentionnés. Le texte hébreu est ici assez obscur. Plusieurs le regardent comme corrompu et lui préfèrent le sens donné par les versions Syriaque et Vulg. Caleb … prit une femme nommée Azuba, dont il eut (un fils appelé) Jérioth ; ses fils (petits fils) furent, etc."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Bézéléel, le constructeur du tabernacle (Ex. xxxi, 2)."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Machir, le premier-né de Manassé (Gen. l, 23), père de Galaad : voy. Nombr. xxvi, 29."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Jaïr : comp. Nombr. xxxii, 4. Après la défaite du roi de Basan, au temps de Moïse, sa famille s’empara d’un district du pays de Galaad renfermant un certain nombre de villes et de villages, auxquels elle donna le nom de Bourgs de Jaïr : voir ⟦Nombr.⟧ xxxii, 41 sv."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Gessur⟧, district assigné primitivement à la tribu de Manassé (⟦Jos.⟧ xiii, 13), forma longtemps un petit royaume indépendant voisin de la Syrie. – ⟦Leur prirent⟧, reprirent aux nouveaux colons les villes que Jaïr avait conquises, y compris ⟦Canath⟧, dont les ruines se voient encore sur le flanc occidental du Djébel Hauran, et celles qui avaient été adjugées à Nobé (⟦Nombr.⟧ xxxii, 41 sv.). Plus tard, le juge Jaïr (Jug. x, 4) reprit 30 de ces villes et leur rendit leur ancien nom. – ⟦Tous ceux-là⟧, Ségub et Jaïr, et leurs descendants, étaient réputés ⟦fils de Machir⟧, leur ancêtre maternel, plutôt que fils de Hesron, leur ancêtre paternel, probablement parce que leur part de territoire était située, avec celle des Manassites, au-delà du Jourdain."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Caleb-Éphrata⟧, le nom, peut-être, de quelque territoire possédé par Caleb, et où il habitait avec sa femme. Ni les LXX ni la Vulgate ne sont d’accord ici avec l’hébreu, ce qui fait croire que ce dernier texte est corrompu. Vulg. : ⟦Après la mort de Hesron, Caleb alla vers Éphrata⟧ (leçon préférable à l’hébreu ; comp. vers. 19). ⟦Hesron avait eu aussi pour femme Abia, qui lui enfanta⟧, etc. – ⟦Ashur⟧ : voy. iv, 5-7. – ⟦Père⟧ des familles qui peuplèrent la ville de ⟦Thécua⟧, au S. de Bethléem."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Les fils de Jéraméel⟧ habitaient dans la partie sud de Juda (I ⟦Rois⟧, xxvii, 10 ; xxx, 29)."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Oholaï, probablement une femme. Comp. vers. 34. Dans les généalogies, les mots fils⟧ de désignent les descendants en général."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Sésan⟧, 10ᵉ descendant de Juda par Pharès, habitait sans doute l’Égypte. N’ayant pas de fils, et voulant continuer sa race, il donna sa fille et son héritière Oholaï pour femme à son esclave, après avoir préalablement affranchi ce dernier."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "⟦Fils de Caleb⟧ : cette 2ᵉ lignée de descendants de Caleb (vers. 9) sortait probablement d’une mère différente, peut-être de Jérioth (vers. 18). – ⟦Ziph⟧ et ⟦Hébron⟧ désignent-ils des hommes, ou bien des villes où se seraient établis des pères ou chefs de famille ? La première opinion nous paraît la plus probable. Si l’on adopte la seconde, ⟦Ziph⟧ sera la ville située dans le désert de ce nom, dans la montagne de Juda (⟦Jos.⟧ xv, 24). Plusieurs interprètes regardent la dernière partie de ce verset comme altérée par les copistes."
+    ]
+   ],
+   "45": [
+    [
+     "",
+     "⟦Père⟧, probablement dans le sens de fondateur, de ⟦Bethsur⟧, ville de la montagne de Juda. – ⟦Maon⟧ (⟦Jos.⟧ xv, 55), désignerait-il aussi une ville, qui se confondrait en quelque sorte avec son fondateur ?"
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Faut-il entendre ici un seul Gézez, fils de Haran et d’Épha, ou deux Gézez, dont l’un serait fils, et l’autre petit-fils de Caleb ?"
+    ]
+   ],
+   "47": [
+    [
+     "",
+     "⟦Jahaddaï⟧ : comment se rattache-t-il aux précédents ?"
+    ]
+   ],
+   "49": [
+    [
+     "",
+     "⟦Elle⟧ (Maacha) ⟦enfanta⟧, etc. ; de même dans les LXX. Vulgate : ⟦Saaph⟧, ⟦père⟧ … ⟦engendra Sué⟧, etc. ⟦Père⟧, dans ce verset, paraît signifier ⟦fondateur⟧. – ⟦Achsa⟧. Les anciens interprètes distinguent deux Achsa : l’une plus ancienne, fille de Caleb, fils de Hesron (note du vers. 9), et c’est d’elle qu’il serait question ici ; l’autre, fille du célèbre Caleb de l’époque de Moïse et de Josué, dont il est parlé ⟦Jos.⟧ xv, 16 sv. ⟦Jug.⟧ i, 12). Peut-être, cependant, l’Achsa de notre verset est-elle la fille de ce dernier : les femmes ne figurent dans les généalogies que si elles ont joué quelque rôle dans l’histoire. Dans ce cas ⟦fille⟧, ici, signifierait ⟦descendante⟧. Les versets suiv. donnent les descendants de Caleb par la ligne de son fils Hur (vers. 19)."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "⟦Fils⟧ (au sing. en hébr.) de ⟦Hur⟧ : espèce de titre, d’en-tête général pour les noms suivants, comme s’il y avait : par la ligne de Hur. Peut-être faut-il, avec les LXX et la Vulg., lire ⟦bené⟧, c.-à-d. ⟦fils⟧, au plur. – ⟦Sobal⟧, ⟦Salma⟧ et ⟦Hariph⟧ étaient-ils ⟦fils⟧ de Hur dans le sens strict (et par conséquent frères d’Uri, vers. 19), ou ses descendants plus ou moins éloignés ? – Père d’une famille qui habita Cariathiarim : voy. Jos. ix, 17. On pourrait aussi rattacher les premiers mots du vers à ce qui précède : Tels ou ceux-là furent les fils de Caleb. Fils de Hur, etc."
+    ]
+   ],
+   "51": [
+    [
+     "",
+     "Bethgader : la même que Gader (Jos. xii, 13) ? ou que Gédéra (Jos. xv, 36) ? ou que Gédor (Jos. xv, 58) ?"
+    ]
+   ],
+   "52": [
+    [
+     "",
+     "Haroé, Hatsi-Hamménuhoth, c.-à-d. le voyant, moitié des repos (Vulg.) : noms propres des localités (inconnues) habitées par les familles issues de Sobal, pour les noms des chefs de ces familles. LXX : Araa, Eisi et Ammanith."
+    ]
+   ],
+   "53": [
+    [
+     "",
+     "Sur les villes de Saraa et d’Estaol, voy. Jos. xv, 33."
+    ]
+   ],
+   "54": [
+    [
+     "",
+     "Les fils de Salma s’établirent à Bethléem, à Nétopha, qui en est voisine, etc. – Ataroth-Beth-Joab, c.-à-d. couronne de la maison de Joab (Vulg.), peut-être ainsi appelée pour la distinguer d’Ataroth-Addar (Jos. xviii, 13). – Les Saréens : une partie des habitants de Saraa."
+    ]
+   ],
+   "55": [
+    [
+     "",
+     "Jabès, probablement dans le voisinage de Saraa. – Scribes : ils formaient 3 familles qui descendaient de 3 chefs portant les noms de Thira, Schima et Suca (LXX). La Vulgate semble y voir trois classes d’hommes attachés au service du temple et se distinguant par leurs fonctions : les uns étaient des chanteurs, d’autres jouaient des instruments et les derniers demeuraient dans le tabernacle (?). – Cinéens : cette peuplade étrangère à la race d’Abraham (Gen. xv, 19), mais qui avait témoigné de l’amitié aux Hébreux dans le désert (Exod. xviii, 10-19 ; Nombr. x, 29-39 : comp. I Rois, xv, 6), se trouve ici mêlée et comme fondue avec le peuple de Dieu, comme étant de même sang. Peut-être un Cinéen avait-il épousé une héritière de la famille de Caleb. – Maison de Réchab, peut-être celle d’où sont sortis les Réchabites : voir IV Rois, x, 15, 23 ; Jér. xxxv, 6. Comme Hamath signifie chaleur, la Vulg. traduit : « Cinéens qui sont venus de la chaleur du père de la maison de Réchab. »"
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/3": {
+   "1": [
+    [
+     "",
+     "L’auteur revient au point où il avait laissé la postérité de Ram (ii, 9, 15), d’où, par Isaï, sortit la famille de David, la maison royale de la tribu de Juda. Comp. II ⟦Rois⟧, iii, 2 sv. – ⟦Daniel⟧, appelé aussi ⟦Chéléab⟧. – Vulg. ⟦Agith⟧, lisez ⟦Haggith⟧."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Voici ceux⟧ : cette liste se retrouve, avec quelques variantes orthographiques ch. xiv, 7-11, et II ⟦Rois⟧, v, 14-16. Dans ce dernier passage il manque deux noms : le Ier, ⟦Éliphéleth⟧, et ⟦Nogé⟧, probablement morts avant l’âge adulte. – ⟦Simmaa⟧, ou mieux ⟦Samua⟧. – ⟦Bethsué⟧, autre forme de ⟦Bethsabée⟧. – ⟦Ammiel⟧, ou, en renversant les deux éléments qui composent le mot, ⟦Éliam⟧. Comp. ⟦Joachin⟧ et ⟦Jéchonias⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Élisama⟧, mieux ⟦Élisua⟧."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Éliada⟧, ou ⟦Bééliada⟧."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Thamar⟧ est seule nommée, parce que seule elle joue un rôle dans l’histoire (II ⟦Rois⟧, xiii)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Ochozias⟧, appelé ailleurs ⟦Joachaz⟧, par la transposition des deux éléments du mot, et ⟦Azarias⟧, par une erreur de copiste."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Azarias⟧, ou ⟦Ozias⟧."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Johanan⟧ mourut avant son père, ou fut tué avec lui à la bataille de Mageddo. – ⟦Sellum⟧, appelé aussi ⟦Joachaz⟧, était notablement plus âgé que Sédécias. Pourquoi l’auteur le met-il ici au 4ᵉ rang ? Peut-être avec l’intention de le rabaisser. Comp. ⟦Jér.⟧ xxii, 10-12 ; ⟦Ezéch.⟧ xix, 3, 4."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Jéchonias prit comme roi le nom de ⟦Joachin⟧, qui a la même signification. – ⟦Sédécias⟧, neveu de celui du vers. 15."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Asir⟧, c.-à-d. ⟦captif⟧. On pourrait donc aussi traduire : ⟦fils de Jéchonias le captif⟧ : ⟦Salathiel⟧. Les Massorètes semblent l’avoir ainsi compris, et le nom d’Asir ne figure pas dans la généalogie de S. Matthieu entre Jéchonias et Salathiel. D’un autre côté, cet anneau de plus dans la chaîne généalogique semble très utile pour concilier avec notre verset S. Luc (iii, 27) qui fait de Salathiel un fils de Néri de la descendance de David par Nathan. En effet, supposez que Sédécias soit mort sans enfant et qu’Asir n’ait laissé qu’une fille : celle-ci, d’après ⟦Nombr.⟧ xxvii, 8 sv., devra épouser un homme de la famille de son père, c.-à-d. Néri, qui descendait de David par Nathan ; de ce mariage naîtront Salathiel, Melchiram, etc. L’aîné, Salathiel, recevra ainsi l’héritage de son grand-père maternel, et deviendra son fils légal, par suite descendant de Jéchonias, tout en étant par le sang fils de Néri. La difficulté disparaît dans la Vulgate, qui traduit : ⟦les fils de Jéchonias furent⟧ : ⟦Asir, Salathiel⟧ ; mais les LXX portent comme l’hébreu : Asir, Salathiel, son fils, c.-à-d. fils d’Asir."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Zorobabel (voy. Esdr. iii, 2) est dit fils de Salathiel Matth. i, 12 : comp. Agg. i, 1, 12 ; Esdr. iii, 2. La loi du lévirat (Deut. xxv, 5 sv. Comp. Matth. xxii, 24 sv.) explique encore cette divergence : Salathiel meurt sans enfant, mais laisse une veuve qui épouse Phadaïa, frère de son père ; Zorobabel, fruit de ce mariage, sera par le sang fils de Phadaïa, et par la loi fils de Salathiel. – Salomith vient ici, probablement, parce qu’elle était de la même mère que Mosollam et Hananias."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Les fils de Raphaïa, etc. : cette formule nouvelle qui introduit ici, au lieu d’individus, des familles, et cela sans indiquer quel lien de parenté les unit aux anneaux précédents, paraît suspecte. Aussi plusieurs regardent-ils les vers. 21-24 comme une addition postérieure, d’ailleurs très ancienne, puisqu’elle se trouve dans les LXX. Mais cette version, lisant beno au lieu de bene, fait disparaître ce qu’elle a d’étrange dans la forme : Fils de Hananias : Phaltias ; Jeséias, son fils ; Raphaïa, son fils ; Arnan, son fils, et ainsi des autres. De même la Vulgate. Ces versets font naître encore une autre difficulté : si l’on admet 11 générations après Zorobabel, la dernière nous amènera bien près du 3e siècle av. J.-C. ; or on ne peut reculer jusque-là la composition du livre. De ce chef encore il paraît certain que plusieurs anneaux de la généalogie de David ont été ajoutés par une autre main sur un exemplaire déjà existant des Paralipomènes. Comp. Gen. xxxvi, 40-43 ; Deut. xxxiv. – On doit remarquer, d’ailleurs, que Raphaïa, Arnan, Obdia et Sechenias ne sont pas donnés comme appartenant à la famille de Zorobabel. Voyez l’Introduction."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Six : l’hébreu, les LXX et la Vulg. ne donnent que cinq fils de Sémeïa ; les versions Syr. et Arab. suppléent Azarias après Naaria."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/4": {
+   "1": [
+    [
+     "",
+     "Fils ou descendants : comp. ii."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Saréens : voy. ii, 53."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Le père, le chef ou le principal possesseur d’Étam, ville située dans la montagne de Juda (II Par. xi, 6)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Gédor (Jos. xv, 58) et Hosa paraissent désigner des localités, comme Bethléem, dont Salma, descendant de Hur, est aussi appelé le père (ii, 50, 54), parce qu’elle était habitée et possédée en grande partie par des familles issues de lui."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Assur⟧ : voy. ii, 24."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Noms inconnus. – Jabès signifie affligé, souffrant. – Si vous bénissez… : la phrase n’est pas achevée ; ajoutez : Je m’engage à faire telle ou telle chose. Comp. Gen. xxviii, 20 sv."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Autres noms inconnus, d’une forme un peu étrange : n’aurions-nous pas ici le fragment d’un document chananéen se rapportant à la famille de Sué, dont Juda épousa la fille, ce qui aurait fait entrer cette famille dans la tribu de Juda ? Au lieu de Caleb (Vulg.), lisez Kélub (hébr.). LXX : Caleb, père d’Aska (Aksa)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Ce Cénez serait-il le petit-fils d’Ésaü nommé i, 36, 53 et Gen. xxxvi, 11, 15, 42 ? et comment Caleb, fils de Jéphoné (Nombr. xxxii, 12 ; Jos. xiv, 6, 14) et son frère cadet Othoniel (le juge) en descendraient-ils ? On a fait, pour l’expliquer, cette ingénieuse conjecture : Pendant la marche des Hébreux dans le désert, quelques membres de la tribu iduméenne des Cénézéens auraient été en relation avec la famille de Caleb, et l’un d’eux, après la mort de Jéphoné, aurait épousé sa veuve et en aurait eu Othoniel ; plus tard, le nom de cet homme étant oublié, on lui aurait donné celui de l’auteur de sa race."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Des Charaschim, ou des Ouvriers (Vulg.) : cette vallée devait se trouver un peu au N. de Jérusalem (Néh. xi, 35)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Fils d’Éla : Cénez, un autre, évidemment, que celui du vers. 13. Telle est la leçon des LXX et de la Vulgate. Le texte hébreu actuel paraît altéré : … Naham, les fils d’Éla et Cénez."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "sv. Noms inconnus."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "sv. Mariam, hébr. Miriam, paraît être ici un nom d’homme. – Père : même sens que vers. 3 et 4. – Esthamo, auj. Samoua : voy. Jos. xv, 50. – Gédor : voy. vers. 4. – Zanoé : on ne sait pas laquelle des deux villes de ce nom (Jos. xv, 34, 56). – Ceux-là sont les fils de Béthia, etc. La véritable place de ces mots serait au vers. 17 après Jalon : Voici les fils de Béthia, etc. C’est peut-être une erreur de copiste qui les a reportés au vers. 18. On sait que les Pharaons donnaient souvent leurs filles en mariage à des étrangers de qualité. Il se peut aussi que Béthia (c.-à-d. fille de Jéhovah) ait embrassé la religion mosaïque."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "sv. Noms inconnus. Céïla, Esthamo, noms de localités. – Ben-Hanan, c.-à-d. fils de Hanan (Vulg.)."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Her⟧, autre que le premier-né de Juda (ii, 3). – ⟦Lécha⟧, ville inconnue. – ⟦Marésa⟧ : voy. ⟦Jos.⟧ xv, 44. – ⟦La maison⟧, etc. : un atelier célèbre dans la contrée. ⟦De la maison⟧ (famille) d’Aschbéa. Vulg., dans la maison du serment."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Ces choses sont anciennes⟧ remontent très haut ; ou bien ce sont de vieilles traditions. Vulgate ; ⟦Et celui qui fit arrêter le soleil, et les hommes de mensonge, et l’assuré, et le brûlant, et ceux qui retournèrent à Lachem⟧ (Bethléem). Cette interprétation remplace les noms propres par leur signification étymologique ; de plus elle repose sur une tradition rabbinique sans valeur, qui se rattache à l’histoire de Ruth, et qu’il serait trop long de rapporter."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Les fils de Séla (sauf ceux qui travaillaient le byssus, vers. 21) ⟦étaient les potiers⟧ du roi (des rois de Juda : M. Warren a récemment trouvé à Jérusalem d’anciennes poteries de fabrique royale), ou bien étaient employés à l’exploitation des domaines royaux situés à ⟦Nétaïm⟧ (ville inconnue, dont le nom signifie ⟦plantations⟧, où étaient peut-être les pépinières du roi) et à ⟦Gédéra⟧ (ville de la Séphéla, ⟦Jos.⟧ xv, 36). – ⟦Près du roi⟧, sur ses propriétés : les rois de Juda possédaient de vastes domaines en divers points du royaume (I ⟦Par.⟧ xxvii, 25-31 ; II ⟦Par.⟧ xxvi, 10 ; xxxii, 28 sv.) On peut aussi traduire avec la Vulgate, ⟦c’étaient les potiers⟧ et ⟦ceux qui habitaient dans les plantations et les enclos⟧ royaux, etc."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Comp. ⟦Gen.⟧ xlvi, 10 ; ⟦Exod.⟧ vi, 15. ⟦Namuel⟧, le même que ⟦Jémuel⟧. – ⟦Jarib⟧, faute de copiste pour ⟦Jachin⟧. – ⟦Zara⟧ (c.-à-d. lever du soleil), même nom que ⟦Sohar⟧ (c.-à-d. éclat, splendeur). – Ahod manque ici (et ⟦Nombr.⟧ xxxvi, 12) : sa descendance s’était éteinte ou fondue dans les autres familles."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Son fils⟧, fils du précédent."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Comp. ⟦Nombr.⟧ i, 22, 26 ; ⟦Jos.⟧ xix, 1."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "sv. L’auteur est d’accord pour l’ensemble avec ⟦Jos.⟧ xix, 2-6."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Jusqu’au règne de David : l’auteur fait observer, ou bien que le document qui précède est du règne de David, ou bien qu’à cette époque les Siméonites perdirent un certain nombre des villes précitées, entre autres Sicéleg (I ⟦Rois⟧, xxvii, 6)."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Et leurs villages ou bourgs⟧ (comp. ⟦Jos.⟧ xix, 6). Les Massorètes, les LXX et la Vulg. lient ces mots à ce qui suit : ⟦leurs villages étaient : Étam⟧, etc. ; mais ces localités sont appelées des ⟦villes⟧. Ces villes diffèrent en partie de celles de ⟦Jos.⟧ xix, 7, sans doute par suite d’erreurs de copiste. ⟦Étam⟧ : voy. Jos. xv, 8. – Aën et Remmon, dans la Séphéla. – ⟦Thochen⟧, inconnue."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "⟦Désignés par leurs noms⟧ sur les registres de familles."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "⟦Gador⟧, autre que Gédor (⟦Jos.⟧ xv, 58). Peut-être devrait-on, avec les LXX, lire ⟦Gérare⟧, district fertile des Philistins (⟦Gen.⟧ xxvi, 6-12)."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦Descendants de Cham⟧, probablement Chananéens, qui menaient encore la vie pastorale, à demi-nomade."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "⟦Inscrits⟧ plus haut (vers. 34 sv.), ou sur les registres de familles. – Les Maonites, pasteurs venus de Maon, près de Pétra (Idumée). Comp. II ⟦Par.⟧ xx, 1 ; xxvi, 7. D’autres, ⟦les habitations fixes⟧, par opposition aux ⟦tentes⟧. Vulg., ⟦les habitants⟧. – ⟦Dévoués à l’anathème⟧, exterminés. – ⟦Jusqu’à ce jour⟧ : ces mots sont empruntés par l’auteur à un document antérieur à l’exil ; ils n’impliquent donc pas que les Siméonites soient restés tranquilles possesseurs de leur conquête jusqu’au retour de la captivité."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "sv. Montagne de Séïr, de l’Idumée, où s’étaient réfugiés les Amalécites qui avaient échappé aux armes victorieuses de Saül et de David."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/5": {
+   "1": [
+    [
+     "",
+     "sv. ⟦La couche de son père⟧ : voy. ⟦Gen.⟧ xxxv, 22 ; xlix, 4. Le droit d’aînesse donnait deux sortes d’avantages : 1. la dignité et la prééminence sur tous les frères ; 2. une double part dans l’héritage paternel. Joseph eut ce dernier avantage, en ce que ses deux fils, Éphraïm et Manassé, furent les chefs de deux tribus, ayant chacune son territoire distinct ; mais la prééminence échut à Juda, à qui ses frères devaient rendre hommage, et de qui devait sortir le prince, savoir David, chef de la dynastie royale, puis le Prince, le Dominateur par excellence, le Messie. Nous sommes ici en présence d’un document éphraïmite, ou du royaume des dix tribus."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "D’accord avec ⟦Exod.⟧ vi, 14 ; ⟦Nombr.⟧ xxvi, 7-14."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Joël⟧, descendant d’un des quatre fils de Ruben."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Thelgathphalnasar⟧ : c’est ainsi que notre auteur écrit toujours le nom de ce roi d’Assyrie (IV ⟦Rois⟧, xv, 20). – ⟦Un des princes⟧, des chefs de la tribu de Ruben."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Frères de Bééra⟧, familles apparentées à la sienne."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Joël⟧, le même probablement que celui du vers. 4. – ⟦Aroër⟧ : voy. ⟦Jos.⟧ xii, 2. – ⟦Nébo⟧, sur la montagne de ce nom. – ⟦Béel-Méon⟧, la même que Beth-Baal-Maon, ⟦Nombr.⟧ xxxii, 37."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "À l’E., les Rubénites s’étendaient jusqu’au bord du grand désert de Syrie, qui va des frontières de Galaad à l’Euphrate."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les Rubénites de la famille de Bala, à force de s’étendre du côté de l’orient, avaient été amenés à faire la guerre aux Agaréens, probablement descendants d’Agar, la servante d’Abraham, par une autre ligne que celle d’Ismaël : tribu riche et nombreuse qui dressait ses tentes dans le désert de Syrie. Cette guerre paraît être antérieure à celle dont il est question vers. 18 sv. Comp. vers. 22."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Le pays de Basan, l’ancien royaume d’Og, comprenait la partie septentrionale de Galaad. – Selcha, aujourd’hui Salchad, sur la pente méridionale du Hauran : voy. Deut. iii, 10."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Ils (ces sept) étaient fils, etc. – Achi ; Vulgate, leurs frères furent encore les fils d’Abdiel, etc. – Maisons de leurs pères, familles."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Saron : la célèbre et fertile plaine de ce nom se trouvait le long de la côte de la Méditerranée, du Carmel à Joppé ; les Gadites, pour y conduire leurs troupeaux, auraient eu à traverser tout le territoire d’Éphraïm. La chose ne paraît pas impossible. Cependant plusieurs interprètes supposent qu’il existait une autre plaine de Saron à l’E. du Jourdain."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "L’inscription des familles gadites sur des registres authentiques eut lieu, d’abord sous Jéroboam II, roi d’Israël (IV Rois. xiv) puis, 25 ans plus tard, sous Joatham, roi de Juda (IV Rois, xv). Celui-ci, durant la période de troubles qui agita le royaume d’Israël par suite des compétitions pour le trône et des invasions assyriennes, peut bien avoir exercé une sorte de souveraineté sur les tribus transjordaniques."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Si l’auteur insère ici (et non après le vers. 24) les renseignements qu’il donne sur une guerre à laquelle prit part la demi-tribu de Manassé, c’est sans doute qu’il les aura trouvés à cette place, c.-à-d. à la suite des généalogies des fils de Gad, dans les documents utilisés par lui. – ⟦Quarante mille⟧, etc. : Moïse compte dans ces tribus beaucoup plus d’hommes propres à combattre (⟦Nombr.⟧ i, 21, 25), mais il entend par là tous les hommes valides ; plus tard on fit un choix ; pour des guerres lointaines ou savantes, il fallait des hommes exercés."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "sv. ⟦Agaréens⟧ : voy. vers. 10. – ⟦Jéthur, Naphis⟧, fils d’Ismaël (⟦Gen.⟧ xv, 15) ; du premier descendent les Ituréens, peuplade pillarde et belliqueuse, qui habita la région au S. O. de la plaine de Damas, entre la Gaulonite et la Ledja. – ⟦Nodab⟧, inconnu. – ⟦Ils furent aidés par Dieu. Vulgate : les Ituréens, Naphis et Nodab leur prêtèrent secours.⟧"
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "sv. Comp. ⟦Nombr.⟧ xxxi, 11, 32 sv. – ⟦Car⟧ : un butin si considérable ne doit pas surprendre, ⟦car⟧, etc. – ⟦La guerre était de Dieu⟧ : Dieu lui donna cette heureuse issue. – ⟦Jusqu’au temps où Téglathphalasar les emmena captifs.⟧"
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Basan⟧, occupé par les Gadites, était la limite des Manassites au sud, et ils s’étendirent au nord jusqu’à Baal-Hermon ou Baal-Gad (⟦Jos.⟧ xi, 17), et à Sanir, un des sommets de l’Hermon ou Anti-Liban, et à la montagne d’Hermon, autre sommet de la même chaîne."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Ils⟧ (Ruben, Gad et la demi-tribu de Manassé) ⟦furent infidèles⟧, etc."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Phul⟧ : voy. IV ⟦Rois⟧, xv, 19. – ⟦Hala⟧ (hébr. ⟦Chalach⟧ ; Vulg. ⟦Lehéla⟧), ⟦Habor⟧, ⟦Gosan⟧ : voy. IV ⟦Rois⟧, xvii, 6. – ⟦Ara⟧, peut-être la même que Haran (⟦Gen.⟧ xi, 31 ; IV ⟦Rois⟧, xix, 12 ; ⟦Ezéch.⟧ xxvii, 23). Dans l’hébreu, les 15 versets qui suivent (vi, 1-15) appartiennent encore au chap. v, lequel contient ainsi 41 versets. Nous suivons la division de la Vulgate, qui est plus logique."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/6": {
+   "1": [
+    [
+     "",
+     "Les vers. 1-15 donnent la généalogie des grands prêtres jusqu’à la captivité ; vers. 1-3 dit comment Aaron descendait de Lévi. Comp. Gen. xlvi, 11 ; Exod. vi, 16 sv."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Nadab, Abiu : voy. Lév. x, 1 sv. – Éléazar : ses descendants sont au nombre de 22, pour remplir une période d’environ 860 ans, ce qui supposerait une durée moyenne de 40 ans pour chaque pontificat. Mais plusieurs anneaux de la série sont certainement omis : ainsi cinq grands prêtres ne suffisent pas pour les 300 ans écoulés depuis la mort d’Aaron jusqu’à celle d’Ozi ; nulle mention de Joïada, qui éleva sur le trône le jeune Joas (IV Rois, xi), d’Urie, grand prêtre sous Achaz (IV Rois, xvi, 10 sv.). Ces omissions s’expliquent soit par la faute des copistes, soit par l’imperfection des documents utilisés par l’auteur, soit même, peut-être, par l’intention formelle d’avoir, de Phinées à Josédec, une liste généalogique composée de trois fois sept noms."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ozi eut pour successeur dans le pontificat, non pas son fils Azarias, peut-être trop jeune, mais Héli. Avec ce dernier, le pontificat passa de la ligne d’Éléazar dans celle d’Ithamar, où il se maintint, avec Achitob, Achias ou Achimélech, et Abiathar (I Par. xxiv, 5. Comp. I Rois, xiv, 3 ; xxii, 20), jusqu’à Sadoc, qui le ramena dans la ligne d’Éléazar. Notre auteur (ou son document) ne s’occupe pas des grands prêtres descendants d’Ithamar, sans doute parce qu’il les regarde comme illégitimes. D’ailleurs il y eut à cette époque deux centres religieux, le tabernacle ayant été transporté à Gabaon, tandis que l’arche était restée dans la maison d’Abinadab (I Rois, iv, 4 ; vii, 1). Si donc Azarias, Méraïoth et Amarias, peut-être aussi Achitob, n’ont pas été grands prêtres de fait, ils le sont de droit aux yeux de notre auteur."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "sv. Azarias. Comme Sadoc vécut jusque sous le règne de Salomon, il semble bien que c’est au fils d’Achimaas, non au fils de Johanan, que s’applique ce qui est dit au vers. 10, savoir, que Azarias officia le jour de la dédicace du nouveau temple (II ⟦Rois⟧, viii) ; la vraie place de cette remarque serait donc au vers. 9. Pour échapper à une interversion, il faudrait, avec Keil, voir dans la notice du vers. 10 une allusion à II ⟦Par.⟧ xxvi, 17 sv."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "sv. Entre ⟦Achitob⟧ et ⟦Helcias⟧ manque l’⟦Azarias⟧ qui fut grand prêtre sous Ézéchias (IV ⟦Rois⟧, xxii, 4 sv. II ⟦Par.⟧ xxxi, 10, 13), et peut-être d’autres noms encore."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Josédec⟧ devait être alors assez jeune, car son père était encore en fonction (IV ⟦Rois⟧, xxv, 18, 21). Il fut le père du ⟦Josué⟧ qui revint à Jérusalem avec Zorobabel (⟦Esdr.⟧ iii, 2, v, 2 ; ⟦Agg.⟧ i, 1). Esdras (vii, 1-5) donne une liste généalogique semblable à celle qui précède, et puisée aux mêmes documents."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "sv. Tableau des diverses branches de la tribu de Lévi. ⟦Gersom⟧, avec un ⟦m⟧ final, comme dans le Pentateuque ; au vers. 1 ce mot se termine par un ⟦n⟧ : indice de la diversité des documents."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Comp. ⟦Exod.⟧ vi, 16 sv."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Voici⟧. D’autres, ⟦voilà⟧, en rattachant ces mots à ce qui précède."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Aminadab⟧ : il faut lire probablement ⟦Isaar⟧, le deuxième fils de Caath (⟦Exod.⟧ vi, 18 sv.). – ⟦Coré⟧ : les trois noms qui suivent désignent trois frères (fils de Coré), dont le dernier est le père du second ⟦Asir⟧ (vers. 23)."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Elcana⟧, probablement le même que celui du vers. 23."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Le texte hébreu est altéré ; nous suivons celui des LXX. Comp. vers. 35 sv. La Vulgate rend ainsi les vers. 25-26 : ⟦Fils⟧ d’Elcana : Amasaï, Achimoth et Elcana. Fils d’Elcana : Sophaï, etc."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Après Elcana, son fils, sous-entendez : Samuel, son fils."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "D’après vers. 33 et I Rois, viii, 2, il semble qu’il faudrait lire : le premier-né Joël, et le second Abias."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Ancêtres des chantres Héman, Asaph et Éthan."
+    ],
+    [
+     "",
+     "Un lieu de repos sur le mont Sion (II Rois, vi, 17)."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Selon l’ordre : voy. xvi, 37 ; II Par. v, 12 ; xxix. 27-30 ; xxxv, 15."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Avec leurs fils (xxv, 1-6), avec des chœurs formés de leurs fils et des trois familles lévitiques dont ils étaient les chefs. – Le chantre : Héman avait sans doute la direction générale du chant."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Éliel, le même que Éliab (vers. 27). – Thohu, le même que Nahath (vers. 26)."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Suph, variante de Sophaï (vers. 26). – Mahath, le même que Achimoth (vers. 25)."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Sophonie, deuxième fils de Thahath ; Uriel (vers. 24) était le premier."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "Son frère dans les fonctions de chantre, et d’ailleurs lévite comme lui. – Se tenait à sa droite, formant avec ses fils (vers. 33) le chœur de droite. La généalogie d’Asaph contient cinq noms de moins que celle d’Héman ; on trouvera moins de noms encore dans celle d’Éthan : indice de lacunes."
+    ]
+   ],
+   "44": [
+    [
+     "",
+     "Éthan, toujours appelé ainsi jusqu’au chap. xv, 19, sera toujours nommé Idithun, c.-à-d. homme de louange, à partir de xvi, 41 : ce surnom lui fut donné sans doute à cause de ses fonctions."
+    ]
+   ],
+   "47": [
+    [
+     "",
+     "Moholi, neveu de celui du vers. 29. Mérari eut deux fils : Moholi et Musi ; la ligne de Moholi a été donnée plus haut ; nous avons ici celle de Musi."
+    ]
+   ],
+   "48": [
+    [
+     "",
+     "Les lévites, autres que les chantres."
+    ]
+   ],
+   "49": [
+    [
+     "",
+     "Serviteur, ministre, de Dieu : titre d’honneur. Comp. Deut. xxxiv, 5 ; Jos. i, 1, 13."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "sv. Autre fragment généalogique de la famille d’Aaron, qui ne fait que répéter les vers. 3-8, mais qui provient probablement d’un document plus ancien, puisqu’il s’arrête à l’époque de David."
+    ]
+   ],
+   "54": [
+    [
+     "",
+     "sv. Catalogue des villes lévitiques. Sauf les altérations du texte, quelques changements dans la forme des noms ou la substitution des dénominations nouvelles aux anciennes, et quelques omissions, il est d’accord pour l’ensemble avec celui de Jos. xxi, mais il paraît tiré d’un autre document. Voici leurs habitations, les habitations des Lévites : c’est le titre de tout le morceau, et non pas seulement des vers. 54-55. – Leurs enceintes, l’enceinte des maisons assignées aux lévites dans les villes et bourgs du territoire israélite. – Par le sort : comp. Jos. xxi, 10. Vulgate : Voici leurs habitations dans les bourgs et les environs, savoir les habitations des enfants d’Aaron selon les familles des Caathites ; car c’est à eux qu’elles étaient échues par le sort."
+    ]
+   ],
+   "56": [
+    [
+     "",
+     "Caleb : voy. Jos. xiv, 13 ; xv, 13."
+    ]
+   ],
+   "59": [
+    [
+     "",
+     "Asan, Aïn Jos. xxi, 16."
+    ]
+   ],
+   "60": [
+    [
+     "",
+     "Treize : pour obtenir ce nombre, il faut ajouter Jéta et Gabaon, qui se trouvent dans Josué."
+    ]
+   ],
+   "61": [
+    [
+     "",
+     "Comp. Jos. xxi, 5-7."
+    ],
+    [
+     "",
+     "Les autres fils de Caath, simples lévites. Ce verset doit être complété par les mots entre crochets, d’après Jos. xxi, 5. Comp. vers. 70 et Jos. xxi, 25."
+    ]
+   ],
+   "64": [
+    [
+     "",
+     "sv. La place de ces deux versets paraît être au milieu du vers. 54, avant les mots : Aux fils d’Aaron. Comp. Jos. xxi, 8, 9."
+    ]
+   ],
+   "66": [
+    [
+     "",
+     "Comp. Jos. xxi, 20-26."
+    ]
+   ],
+   "68": [
+    [
+     "",
+     "Les mots entre crochets ont disparu du texte hébreu actuel : comp. Jos. xxi, 23."
+    ]
+   ],
+   "70": [
+    [
+     "",
+     "Aner ; dans Josué, Thanach, qui paraît une faute de copiste. – Baalam : il faut lire probablement Jéblaam."
+    ]
+   ],
+   "71": [
+    [
+     "",
+     "Comp. Jos. xxi, 27-33."
+    ]
+   ],
+   "72": [
+    [
+     "",
+     "Cédès, ou mieux Césion."
+    ]
+   ],
+   "73": [
+    [
+     "",
+     "Ramoth, Anem, ou mieux, Jararmoth et En-Gannim."
+    ]
+   ],
+   "75": [
+    [
+     "",
+     "Hucac, probablement pour Helcath."
+    ]
+   ],
+   "76": [
+    [
+     "",
+     "Hamon, la même que Hamoth-Dor et que Émath (hébr. Hammath, Jos. xix, 35). – Cariathaïm, dont Carthan est la forme abrégée."
+    ]
+   ],
+   "77": [
+    [
+     "",
+     "Comp. Jos. xxi, 34-37. 77. Les mots entre crochets sont omis dans l’hébreu actuel : comp. Jos. xxi, 34. – Remmono ou Remmon : voy. Jos. xix, – 13. Thabor, ou plutôt Naalol : voy. Jos. xix, 15."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/7": {
+   "1": [
+    [
+     "",
+     "Comp. Gen. xlvi, 13 ; Nombr. xxvi, 23."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Au nombre, etc. : ce chiffre parait emprunté au recensement des tribus fait par David II Rois, xxiv ; ceux des vers. 4 et 5 viendraient de la même source."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Gen. 46."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Comp. Gen. xlvi, 21 ; Nombr. xxvi, 38-40. Béchor, entré dans la famille d’Éphraïm, figure ici par le droit du sang ; mais il est omis viii, 1 sv. – Jadiel, probablement le même que Asbel."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Fils de Béla, ses descendants, chefs de familles, probablement à l’époque de David. De même vers. 8 et 10."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Anathoth⟧ et ⟦Almath⟧ (ou ⟦Almon⟧) : les deux villes ainsi appelées portaient sans doute les noms des chefs de famille qui les habitaient (⟦Jos.⟧ xxi, 18)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Aod⟧, autre que le juge de ce nom."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "On conjecture que ces familles appartenaient à la tribu de Dan, qui n’est pas nommée dans ces généalogies, peut-être à cause de ses crimes : comp. ⟦Jug.⟧ xvii. Selon d’autres, les deux premières au moins seraient encore de la tribu de Benjamin. En effet ⟦Sépham⟧ et ⟦Hapham⟧ ressemblent assez à ⟦Mophim⟧ et ⟦Ophim⟧, deux fils de Benjamin (⟦Gen.⟧ xlvi, 21)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Fils de Bala⟧, dont la mère était Bala. Comp. ⟦Gen.⟧ xlvi, 24 ; ⟦Nombr.⟧ xxvi, 48 sv."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Fils de Manassé⟧ occidental, c.-à-d. à l’O. du Jourdain. Les générations de la demi-tribu de Manassé au-delà du fleuve sont données v. 23 sv. – ⟦Esriel⟧ était fils de Galaad, et par conséquent arrière petit-fils de Manassé (⟦Nombr.⟧ xxvi, 30 sv.)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le texte hébreu est probablement altéré dans la première partie de ce verset. Il y était sans doute parlé d’un fils de Galaad (comp. vers. 17), peut-être d’Esriel, dont on aurait indiqué la descendance de Machir. La Vulgate, par conjecture, supplée ⟦filiis suis⟧ : ⟦Machir prit des femmes pour ses fils Happhim et Saphan⟧."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Maacha⟧, autre femme de Machir (vers. 15)."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Les fils de Galaad⟧ : le nom de Galaad semble avoir prévalu sur toutes les autres lignes de la descendance de Manassé, en sorte que ⟦Galaadite⟧ remplaça généralement ⟦Manassite⟧."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Hammoléketh⟧, c.-à-d. ⟦la reine⟧ (Vulg.), peut-être quelque reine du pays de Galaad. – ⟦Isch-hod⟧, c.-à-d. ⟦homme de gloire⟧, ⟦Belhomme⟧, comme traduit la Vulg. – ⟦Abiézer⟧, chef d’une des plus importantes familles issues de Manassé (⟦Jos.⟧ xvii, 2), d’où sortit Gédéon (⟦Jug.⟧ vi, 1)."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Sémida⟧, père de la 4ᵉ famille des Manassites, ⟦Nombr.⟧ xxvi, 12."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Avant ⟦Ézer⟧, la Vulg. ajoute son fils, ce qui ferait d’Ézer le fils du second Suthala. – ⟦Tuèrent⟧ : on ignore à quelle époque."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Éphraïm⟧, ici, ne pourrait être le fils de Joseph, que si le fait raconté vers. 21 s’était passé pendant le séjour des Hébreux en Égypte, et si Ézer et Élad n’étaient les frères du premier Suthala, ce qui n’est pas impossible. Keil conjecture que l’Éphraïm du vers. 22, portant le même nom que le fils de Joseph, est un de ses descendants plus ou moins éloignés, ce qui permet de placer la mort d’Ézer et d’Élad après l’établissement des Hébreux en Chanaan."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Béria⟧, c.-à-d. dans le malheur."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Qui bâtit⟧, peut-être dans le sens d’agrandit, fortifia. – ⟦Bethoron⟧ : voy. ⟦Jos.⟧ x, 10. – ⟦Ozen-Sara⟧, inconnue."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Élisama⟧ : voy. ⟦Nombr.⟧ i, 10 ; vii, 48 ; x, 22."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Noran⟧ : voy. ⟦Jos.⟧ xvi, 7. – ⟦Gazer⟧ : ⟦Jos.⟧ x, 33. – ⟦Aza⟧ (les meilleurs manuscrits lisent ⟦ava⟧), localité probablement voisine de Sichem."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Comp. ⟦Jos.⟧ xvii, 11."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Comp. ⟦Gen.⟧ xlvi, 17 ; ⟦Nombr.⟧ xxvi, 44-47."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Ahi⟧ ; ou, en joignant à ce mot le ⟦vav⟧ du mot suivant : ⟦Fils de Somer, son frère⟧ : ⟦Roaga⟧, etc."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "⟦Hélem⟧, probablement le même que ⟦Hotham⟧ : erreur de copiste."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "⟦Jéther, ou Jéthran⟧ (vers. 37)."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "⟦Olla⟧, peut-être un des précédents sous un autre nom."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦Chefs des princes⟧, probablement des commandants des grandes divisions de l’armée."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/8": {
+   "1": [
+    [
+     "",
+     "⟦Benjamin⟧ : ce nouveau fragment des familles de Benjamin provient d’un autre document que celui du précédent chapitre (vii, 6-11). Il semble que l’auteur l’en a séparé pour terminer par là son introduction généalogique et la rattacher ainsi au corps historique de son ouvrage, qui commence au chap. x par le roi benjaminite Saül."
+    ],
+    [
+     "",
+     "sv. Comp. ⟦Gen.⟧ xlvi, 21 ; ⟦Nombr.⟧ xxvi, 38. ⟦Ahara⟧ est sans doute le même que ⟦Ahiram⟧. – ⟦Nohaa⟧ et ⟦Rapha⟧ correspondent à ⟦Supham⟧ et à ⟦Hupham⟧ : sont-ils les mêmes, ou leurs descendants ?"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Les fils⟧ ou petits-fils, descendants en général."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Ahod⟧, peut-être le même que ⟦Ahoé⟧ (vers. 4). – ⟦Gabaa⟧ de Benjamin, auj. Djéba (⟦Jos.⟧ xviii, 24). – ⟦Manahath⟧, probablement dans le voisinage de Gabaa."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Il eut⟧ (litt. ⟦engendra⟧) de ⟦Husim⟧, sa 1ʳᵉ femme (vers. 8). Vulgate : ⟦Méhusim engendra⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Ono⟧ devait se trouver près de ⟦Lod⟧, ou ⟦Lydda⟧ (après la captivité), sur la route de Joppé à Jérusalem. Comp. ⟦Act.⟧ ix, 32 sv."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Aïalon⟧ : voy. ⟦Jos.⟧ x, 12."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Ils habitaient⟧, eux et leurs familles, à ⟦Jérusalem⟧, qui était en partie sur le territoire de Benjamin (⟦Jos.⟧ xviii, 28). Les vers. 29-40 donnent la généalogie de Saül : ses ancêtres (vers. 29-32), ses descendants (vers. 33 sv.)."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Le père⟧, c.-à-d. le maître et possesseur, de ⟦Gabaon⟧ (voy. ⟦Jos.⟧ ix, 3), savoir Jéhiel (ix, 35). Vulg. ⟦Abigabaon⟧, ce qui signifie ⟦père de Gabaon⟧ : comp. ix, 35."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "sv. ⟦Baal⟧ : à l’origine, ce nom était simplement synonyme d’⟦El⟧, Dieu : il pouvait être donné à un Israélite fidèle : comp. ⟦Esbaal⟧ (vers. 33), c.-à-d. homme de Dieu. Plus tard, quand le culte phénicien de Baal eut été introduit par Achab, les oreilles pieuses en furent offensées, et il cessa d’être en usage. Les deux noms entre crochets sont probablement disparus de notre texte (comp. vers. 32, 33 et ix, 36 sv.) ; la Vulg. a conservé le dernier."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Ils⟧, Samaa et sa famille, habitèrent près (litt. ⟦en face⟧) de leurs frères, les Benjaminites de Gabaon, à Jérusalem, avec leurs frères, les Benjaminites fixés dans cette ville (vers. 28)."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦Ner⟧ est-il le fils d’Abiel, et par conséquent le père de Cis ? ou bien le père d’Abiel, et par conséquent le grand-père de Cis ? voy. I ⟦Rois⟧, ix, 1. Peut-être faut-il lire (ici et ix, 39) : ⟦Et Ner engendra Abner⟧ (I ⟦Rois⟧, xiv, 51), et ⟦Cis engendra Saül⟧. – ⟦Abinadab⟧, probablement le même que Jessui (I ⟦Sam⟧, xiv, 49) ; il se peut aussi que Jessui soit mort jeune, et par suite soit ici passé sous silence, ce qui ferait d’Abinadab le 4ᵉ fils de Saül."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Méribaal⟧, c.-à-d. homme de Baal (Dieu), le même que ⟦Miphiboseth⟧ (II ⟦Rois⟧, iv. 4), c.-à-d. exterminant l’idole."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦Joada⟧, ou ⟦Jara⟧ (ix, 42)."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "Cette généalogie de la maison de Saül, à en juger par le nombre d’anneaux dont elle se compose, nous conduit jusque vers le temps d’Ézéchias, un siècle avant la captivité."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/9": {
+   "1": [
+    [
+     "",
+     "⟦Tout Israël⟧, toute la race de Jacob, l’universalité des tribus. – ⟦Le livre des rois d’Israël⟧, ici, est identique au ⟦livre des rois de Juda et d’Israël⟧ (I Par. xvi, 11 ; xxv, 26 : comp. II Par. xx, 34.). – ⟦Et Juda⟧ : comp. v, 25 sv. 41. Vulgate : ⟦Tout Israël fut donc recensé, et leur nombre total a été inscrit dans le livre des rois d’Israël et de Juda, et ils furent transportés⟧, etc."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Les premiers habitants⟧ : c.-à-d. d’après Keil, ceux qui habitaient Jérusalem avant la captivité. D’autres, à cause de la ressemblance de la liste qui suit avec celle de ⟦Néh.⟧ xi, pensent que la première aussi bien que la seconde doit s’entendre des premiers habitants de Jérusalem après le retour de la captivité. Comme il existe aussi, entre les deux listes, des différences notables, on les explique ainsi : les deux auteurs ont sans doute utilisé un même document, beaucoup plus étendu, et l’ont abrégé ; mais chacun l’a fait à sa manière, en supprimant des noms que l’autre a conservés. Quant aux différences dans les nombres (vers, 9, 13, 22), elles seraient dues à des fautes de copiste. – ⟦Les Israélites⟧, la masse de la nation, les ⟦laïques⟧, par opposition aux prêtres, etc. – ⟦Les Nathinéens⟧, c.-à-d. les ⟦donnés⟧, comme serviteurs, aux prêtres et aux lévites pour remplir les emplois les plus pénibles du sanctuaire. Moïse en avait formé le premier noyau (Nombr. xxxi, 47), qui s’accrut ensuite (Jos. ix, 23 ; III Rois, ix, 20 sv. Esdr. viii, 20). Comme il ne revint de l’exil qu’un assez petit nombre de lévites (Esdr. ii, 40-42), leurs fonctions prirent alors une plus grande importance."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Fils d’Éphraïm et de Manassé : il n’en est plus question dans ce qui suit, sans doute parce qu’ils étaient en petit nombre et ne formaient pas un groupe de familles."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Des Silonites, des descendants de Silo. La vraie leçon est probablement hasschelani, des Sélanites, c.-à-d. des descendants de Séla, le 3ᵉ fils de Juda (Nombr. xxvi, 20)."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Leurs frères : les frères d’Othéï, d’Asaïa et de Jéhuel, c.-à-d. les autres groupes de familles de la race de Juda."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "sv. Jédaïa, etc. : ces trois noms désignent, non des individus, mais des classes de prêtres : comp. xxiv, 7-17. – Prince, pontife, grand prêtre, se rapporte à Azarias : le même que celui de v, 40."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Hérès ; Vulg., le charpentier : le mot hébr. pourrait signifier en effet un ouvrier ou un ouvrage en bois, en fer."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Nétophatiens : voy. IV Rois, xxv, 23. Les lévites des vers. 14-16 dirigeaient sans doute le chant, car plusieurs descendent d’Asaph et d’Idithun."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Portiers, ici, gardiens du temple ; chacun de ces quatre personnages était préposé à la garde d’un des côtés. La famille de Sellum remontait à un lévite de ce nom qui vivait au temps de David ; après avoir été chargée de l’intendance générale, elle n’avait plus, à l’époque de l’auteur ou de son document, à garder que la porte orientale, par où les rois faisaient leur entrée. Vulg., et leur frère Sellum était, etc."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Il est : le Sellum du vers, précédent, ou sa famille. – Le camp, les postes occupés dans le temple par les lévites. L’expression est empruntée à l’époque de la traversée du désert, alors que les lévites campaient autour du tabernacle. Vulgate : Jusqu’à ce temps-là, des fils de Lévi faisaient la garde à leur tour à la porte, etc."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Sellum : le même qu’au vers. 17, ou un autre individu de la même famille. – Du tabernacle, du temple : la maison de Jéhovah n’avait été longtemps qu’une tente, et l’expression était restée dans l’usage. – Leurs pères : ces mots ouvrent une espèce de parenthèse, qui se continue dans les deux versets suiv., et est remplie par des remarques historiques. – Camp de Jéhovah, le tabernacle ; voy. xxvi, 1, 14."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Vulgate : Phinées… était leur chef devant le Seigneur."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Zacharie, le même que celui de xxvi, 2, 14, vivait au temps de David. – Mosollamia, Mésélémia, Sélémias et Sallum désignent probablement une seule et même personne."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Tous ces hommes : ces mots se rattachent à la 1re moitié du vers. 19. – Deux cent douze, à l’époque de la rédaction de cette liste. David n’en avait établi que 93 (xxvi, 8-10 : comp. Esdr. ii, 42 ; Néh. xi, 19) ; mais les 212 sont le développement des mêmes familles. – Villages : les portiers, comme les chantres (Néh. xi, 19), habitaient pour la plupart dans les villages qui entouraient Jérusalem. – Samuel vient ici comme ayant préparé les voies à David. – Le voyant : voy. I Rois, ix, 9."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Avaient la garde ; litt., comme gardiens ; la Vulg. traduit le mot hébreu par tour à tour."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Aux quatre vents, aux quatre points cardinaux (comp. Matth. xxiv, 31) : chaque escouade surveillait un des côtés du temple."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Auprès d’eux, des portiers chefs (nommés vers. 17), qui demeuraient dans la ville. – Pour une semaine, litt. pour leurs sabbats (Vulg.) : chaque sabbat une classe ou escouade se rendait dans le temple pour faire son service pendant une semaine."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Chefs des portiers (vers. 17) : comp. officiers du temple dans S. Luc (xxii, 52). – Étaient constamment en fonctions, par opposition aux portiers habitant les villages, qui faisaient la garde à tour de rôle (vers. 22). – Chambres construites dans les dépendances du temple et servant de dépôts. Vulgate : À ces quatre lévites étaient confiés tout le nombre des portiers, et ils avaient, etc."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Ustensiles, probablement les plus précieux, par ex. les coupes d’or employées aux libations ; ceux du vers. 29 seraient alors les vases et instruments moins précieux, de fer ou d’airain."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Comp. Exod. xxv, 6 ; xxx, 23."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Sellum, probablement celui du vers. 19, qui avait pour fils premier-né Zacharie (xxvi, 2). Mathathias peut avoir été l’aîné de ses descendants à l’époque dont il est ici question. – Gâteaux destinés aux oblations."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "De leurs frères, frères des Coréites. – Pains de proposition (toujours nouveaux, ajoute la Vulgate) : voy. Lév. xxiv, 5-8."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "sv. Récapitulation des vers. 14-32. Les chantres, nommés vers. 14-16. – Les chambres ou cellules des portiques. – Jour et nuit, constamment. Selon d’autres, la récapitulation ne viendrait qu’au vers. 34, et les noms des chantres ici annoncés se seraient perdus. Mais voy. la note du vers. 16. Vulgate : Ce sont là les chefs des chantres, parmi les familles des lévites, qui demeuraient dans les chambres, pour s’occuper de leurs fonctions nuit et jour."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Ainsi le principe d’hérédité, adopté pour le souverain pontificat, s’appliquait aussi aux ministères de second ordre. Chaque premier-né des diverses familles lévitiques était tout à la fois chef de famille, et chef du service confié à cette famille."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "sv. Le fragment qui suit reproduit, avec quelques variantes, la généalogie de Saül donnée viii, 29-38 ; l’auteur le répète ici comme transition à ce qu’il va raconter de ce roi."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/10": {
+   "1": [
+    [
+     "",
+     "Ce chap. ouvre la partie historique des Paralipomènes, et sert d’introduction au règne de David. Il abrège et complète par quelques détails nouveaux le récit de la mort de Saül I Rois. xxxi."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Il fut pris d’effroi ; Vulg., le blessèrent."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Toute sa maison répond à son écuyer et tous ses gens du passage parallèle I Rois, xxxi, 6 : l’expression est un peu exagérée."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Vulgate, envoyèrent la tête ou les restes de Saül pour qu’ils fussent portés de tout côté et montrés à leurs idoles, etc."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "De leur dieu, d’Astarté."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La transgression, probablement celle relative à Amalec (I Rois, xv, 1-9. Comp. I Rois, xxviii, 7 sv.)."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Il n’interrogea pas Jéhovah⟧ (LXX), du moins avec les dispositions et la persévérance nécessaires (I ⟦Rois⟧, xxviii, 6). Vulgate, ⟦il n’espéra pas dans Jéhovah⟧."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/11": {
+   "1": [
+    [
+     "",
+     "Pour les vers. 1-9, comp. II ⟦Rois⟧. v, 1-10 ; pour les vers. 10-40, comp. II ⟦Rois⟧, xxiii, 8-39. Les vers. 41-47 sont propres à notre auteur."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Selon la parole⟧ : cette parole se déduit de I ⟦Rois⟧. xvi, 13, comparé à I ⟦Rois⟧, xv, 28. Même remarque au vers. 10."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Joab⟧ : comp. II ⟦Rois⟧, ii, 13."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Jesbaam⟧ : comp. xxvii, 2. – ⟦Chef des Trente⟧ : voy. II ⟦Sam⟧. xxiii, 8."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Fils de Dodo⟧, Vulg., ⟦fils de son oncle⟧, traduction du nom propre. ⟦Dod⟧ signifie ⟦oncle⟧."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Phes⟧ ou ⟦Ephes-Domim⟧ : voy. I ⟦Rois⟧, xvii, 1. – ⟦D’orge⟧, ou de lentilles : les deux mots ayant en hébreu une grande ressemblance, l’un a été mis pour l’autre. L’exploit attribué ici à Éléazar appartient, d’après II ⟦Rois⟧, xxiii, 11, à Samma. Peut-être, après les mots, ⟦pour combattre⟧, y a-t-il dans notre texte une lacune où il serait question de ce guerrier."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Avec leur vie⟧, litt. ⟦dans leurs âmes⟧ : les Hébreux mettaient l’âme, principe de la vie, dans le sang (⟦Gen.⟧ ix, 4 ; ⟦Lév.⟧ xvii, 14)."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Parmi les trois⟧, la première triade ; ou bien, ⟦parmi les Trente⟧."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦De la seconde triade⟧ ; ou bien, ⟦des Trente⟧ (comp. vers. 25)."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "sv. Notre auteur donne la liste des héros de David telle qu’elle se composait au moment où le fils d’Isaï monta sur le trône ; l’auteur de ⟦II Rois⟧, xxiii, 24 sv., ne dit pas à quelle époque du règne correspond la sienne, mais celle-ci est probablement postérieure à la première : ce qui suffit à expliquer les quelques différences que l’on remarque de l’une à l’autre."
+    ],
+    [
+     "",
+     "⟦Fils de Dodo⟧ ; Vulg., ⟦fils de son oncle⟧ : voy. la note du vers. 12."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Vallées⟧ du mont ⟦Gaas⟧ ; ou bien, ⟦de Nahalé-Gaas⟧ ; Vulgate, ⟦du torrent de Gaas⟧."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Bené-Assem, c.-à-d. les fils d’Assem (Vulg.). Peut-être le texte est-il fautif."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Zabad : ici se termine la liste de II Rois, xxiii ; les noms qui suivent sont particuliers à notre auteur."
+    ]
+   ],
+   "44": [
+    [
+     "",
+     "Astaroth, dans la demi-tribu de Manassé, à l’E. du Jourdain. – Aroër : voy. Jos. xiii, 16, 25."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Mahum, peut-être Mahanaïm, à l’E. du Jourdain (Jos. xiii, 26). – Masobia, inconnu. Peut-être faut-il traduire : Jasiel-Masobia."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/12": {
+   "1": [
+    [
+     "",
+     "Les quatre listes qui forment la matière de ce chapitre appartiennent en propre à notre auteur : vers. 1-7, 8-15, 19-22, 23-40. Se tenait ou était tenu à l’écart, ne pouvant se montrer au peuple comme roi. – À Siceleg : voy. I Rois, xxvii, 6. – Pendant ses premières guerres. D’autres, avec la Vulg., lorsqu’il fuyait encore Saül, etc."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Exercés : comp. Jug. iii, 15 ; xx, 16. – Frères, de la même tribu, au moins pour la plupart : voy. la note du vers. 4."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Gabaa, Anatoth : voy. Jos. xviii, 24."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Les Trente⟧ : Samaïas ne figure pas sur la liste de xi, 11 suiv., peut-être parce qu’il avait cessé de vivre quand elle fut dressée, – ⟦Gédéra⟧ (Jos. xv, 36), dans la Séphéla, appartenait à Juda, ainsi que Gédor (au vers. 10). Ces ⟦vaillants⟧ étaient-ils aussi de la tribu de Benjamin ?"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "De Haruph, ou ⟦fils de Haruph.⟧"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "La garde du tabernacle étant confiée aux lévites qui descendaient de ⟦Coré⟧, un certain nombre d’entre eux devaient se trouver sur le territoire de Benjamin."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Quittèrent leur territoire⟧, et peut-être l’armée de Saül ; litt., ⟦se séparèrent⟧ des autres Gadites attachés à la cause de Saül. ⟦Dans les lieux forts⟧, hauteurs fortifiées par la nature dans le désert de Juda, où David s’était réfugié, passant de l’une à l’autre selon les circonstances (voy. I ⟦Rois⟧, xxii sv.). Comme le nom est au singulier en hébreu, on pourrait peut-être, au lieu de lui donner un sens collectif, l’entendre spécialement de la caverne d’Odollam et de son rocher (xi, 15 sv.) Vulg., ⟦lorsqu’il se cachait dans le désert⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Chefs⟧ ou ⟦principaux de l’armée⟧. – ⟦Un seul⟧ : comp. ⟦Lév.⟧ xxvi, 8. ᶜ 2 Reg. 5, 12."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Le premier mois⟧, mars-avril : la neige fond alors sur les montagnes voisines."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Les lieux forts⟧ : voy. vers. 8."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Paix⟧, salut."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voy. I ⟦Rois⟧, xxix, 2 sv."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Après ⟦Michaël⟧ la Vulg. ajoute un autre ⟦Ednas⟧."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Bandes de pillards⟧ amalécites : voy. I ⟦Rois⟧, xxx, 8-15. D’autres : … à ⟦David pour diriger sa bande⟧. – ⟦Dans l’armée⟧ qui se rassemblait chaque jour plus nombreuse autour de David."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Armée de Dieu⟧ : hébraïsme : armée très considérable. Comp. ⟦montagne de Dieu⟧."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Le nombre des hommes⟧, litt. ⟦des têtes⟧ : Vulg., ⟦des chefs⟧. – ⟦L’ordre⟧ : voy. I ⟦Rois⟧, xvi, 1, 3."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Six mille huit cents⟧ : ce chiffre, relativement faible, et d’autres indices du même genre, laissent soupçonner que plusieurs nombres de cette liste ont subi quelque altération."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Des fils de Lévi⟧, n’appartenant pas à la classe sacerdotale."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦Chef de la famille d’Aaron⟧, mais non grand-prêtre : c’était alors Abiathar (I ⟦Rois⟧, xxiii, 9)."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Sadoc⟧ : voy. II ⟦Rois⟧, viii, 17. – ⟦Chefs⟧ d’un groupe de familles, d’un clan, et par là même chefs militaires."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Manassé⟧ occidental : comp. vers. 37."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦L’intelligence⟧ politique."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦Prêts à se ranger en bataille⟧ ; LXX et Vulg., ⟦prêts à secourir⟧ David. Ces deux versions ont lu ⟦laazor⟧ (leçon qui donne un meilleur sens) au lieu de ⟦laador⟧."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "⟦Leurs frères⟧ d’Hébron, et sans doute de toute la tribu de Juda."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦De la farine⟧, ou ⟦des mets de farine⟧. – ⟦Brebis⟧ ; Vulg., ⟦béliers⟧ : le mot hébreu ⟦tsôn⟧ désigne en général le même bétail."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/13": {
+   "1": [
+    [
+     "",
+     "Sur ce chap., comp. II ⟦Rois⟧, vi, 1-11. En un mot, ⟦avec tous les princes⟧, les officiers militaires dont on vient de parler, et que David regarde comme représentant le peuple, et peut-être aussi les officiers civils, juges, anciens, etc."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "À tout Israël, rassemblé dans la personne de ses représentants."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Assembla les représentants de tout Israël. – Le Sihor (c.-à-d. le fleuve noir), la rivière qui servait de frontière à l’Égypte du côté de la Palestine, auj. ouadi el-Arisch (ou peut-être le Nil ; comp. Gen. xv, 18). Jusque près de Hamath (Epiphania) sur l’Oronte, frontière de la Palestine au nord. – Cariathiarim : voy. I Rois, vi, 21 ; vii, 1."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Baala, anc. nom de Cariathiarim (Jos. xv, 9, 60). Vulgate, monta à la colline de Cariathiarim. – Selon le nom ; litt., comme il est invoqué sous ce nom de Jéhovah résidant sur les Chérubins. D’autres, … l’arche de Dieu devant laquelle est invoqué le nom de Jéhovah résidant entre les Chérubins. Vulgate, … l’arche du Seigneur Dieu résidant sur les Chérubins où son nom est invoqué."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ahio ; Vulg., son frère : c’est le sens du mot hébreu pris comme nom commun ; elle traduit exactement II Rois, vi, 3."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Chidon (c.-à-d. javelot), ou Nachon, d’après II Rois, vi, 6. – La faisaient pencher, ou branler."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Frappé Oza ; litt., fait brèche sur Oza ; Vulg., divisé Oza. – Brèche d’Oza, ou, en hébr., Pharès-Oza ; Vulg., division d’Oza."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/14": {
+   "1": [
+    [
+     "",
+     "Les événements relatés dans ce chap. ne sont pas à leur place chronologique entre les deux transports de l’arche, le premier de Cariathiarim chez Obédédom, le second de la maison d’Obédédom à Jérusalem (ch.xv). Comp. II Rois, v, 11-25."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Car ; d’autres, et que."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "sv. Comp. iii, 5."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Baal-Pharasim, c.-à-d. dieu (maître) des ruptures."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Tu arriveras sur eux, etc. : au lieu de les attaquer de front, tu les prendras en flanc, ou par derrière. Ce verset explique II Rois, v, 23."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/15": {
+   "1": [
+    [
+     "",
+     "Ce chap. donne un récit du transport de l’arche à Jérusalem plus circonstancié que celui de II ⟦Rois⟧, vi, 11-23."
+    ],
+    [
+     "",
+     "⟦Se fit des maisons⟧ : peut-être ne s’agit-il ici que d’appartements pour le roi, ses enfants et ses femmes, que David fit disposer dans son palais déjà construit. – ⟦Une tente⟧, un nouveau tabernacle, plus riche que l’ancien, resté à Gabaon (xvi, 39 ; II ⟦Par.⟧ i, 3)."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Alors⟧ : trois mois après que l’arche eut été déposée dans la maison d’Obédédom (xiii, 14). – ⟦Par des lévites⟧ : voy. ⟦Nombr.⟧ i, 50 ; vii, 9 ; x, 17 ; ⟦Deut.⟧ x, 8 ; xxxi, 9. Surtout après le châtiment d’Oza (xiii, 10 sv.), David devait se préoccuper de cette loi."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Assembla tout Israël⟧, dans la personne de ses représentants."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Les fils d’Aaron⟧, les deux grands prêtres en exercice (vers. 11) et les représentants des classes sacerdotales. – ⟦Les lévites⟧, les 6 chefs qui vont être nommés, et leurs frères."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Caath⟧ vient en premier lieu : de lui descendaient Aaron et les familles sacerdotales, et c’étaient à ses fils que Dieu avait confié le soin de l’arche et des vases sacrés, et la fonction de les porter (⟦Nombr.⟧ iv, 4, 15 ; vii, 9)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Sadoc, Abiathar⟧ : voy. vi, 6-8, note ; II ⟦Rois⟧, xv, 24 sv."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Sanctifiez-vous⟧, au point de vue des impuretés légales."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La 1re fois, lorsque l’arche fut transportée, non sur les épaules des lévites, mais sur un char, dans la maison d’Obédédom. – Nous a frappés, dans la personne d’Oza (xiii, 10 sv.). – Selon la loi, qui ordonne que l’arche, le trône de Jéhovah, ne soit touchée que par des lévites (Nombr. iv, 15). Vulgate : de peur que, comme le Seigneur nous a frappés la 1re fois parce que vous n’étiez pas présents, il ne le fasse encore maintenant, si nous faisons quelque chose d’illicite : même sens au fond."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Portèrent : cela est dit ici par anticipation : comp. vers. 25 sv."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Le chant accompagnait depuis longtemps les cérémonies religieuses. Nous voyons ici pour la première fois l’organisation d’un service musical confié à un corps de lévites. – Cithares, ou luths : c’est le nable ou psaltérion."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Frères du second ordre (d’autres, du second degré, d’un degré de parenté plus éloigné), formant la seconde classe de musiciens. – Ben : ce mot manque ici dans les LXX, et au vers. 20 dans l’hébreu et dans toutes les versions : probablement erreur de copiste. – Jaziel, Oziel au vers. 20, Jahiel xvi, 5 : la première forme est probablement la meilleure. – Jéhiel : après ce nom se trouvait peut-être Ozaziu : comp. vers. 21. Les portiers : cet Obédédom et Jéhiel sont-ils les mêmes que les portiers du vers. 24 ? On en doute."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "D’après ce verset et les deux suivants, les musiciens formaient ensemble trois chœurs. Ceux du premier, au moyen de cymbales, marquaient la mesure et donnaient le ton."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦En alamoth⟧, c.-à-d. probablement sur le ton des jeunes filles, lequel répond à notre soprano. Vulgate, ⟦chantaient les mystères avec des cithares⟧."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦À l’octave inférieure⟧ ; d’autres, à huit cordes. – ⟦Pour préluder au chant⟧ doit s’entendre aussi des musiciens du 2ᵉ chœur, les citharistes ; d’autres, ⟦pour conduire le chant⟧ ; Vulgate, ⟦chantaient des hymnes de victoire⟧."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Qui portaient l’arche⟧, litt. dans le transport ou l’élévation, hébr. massa. D’autres, entendant massa de l’élévation de la voix : ⟦Chef des lévites pour la musique, dirigeait la musique⟧. La Vulgate, donnant à massa le sens de prophétie renfermant des menaces, que ce mot a souvent dans Isaïe : ⟦Chonénias présidait à la prophétie pour commencer le premier la mélodie⟧."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "sv. Les deux portiers (gardiens) de l’arche nommés en premier lieu la précédaient sans doute pendant le transport, tandis que les deux autres marchaient par derrière."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Le châtiment d’Oza avait vivement impressionné David et les lévites ; on se demandait si Dieu permettrait un nouveau déplacement de l’arche. Quand les porteurs eurent fait quelques pas en avant (II ⟦Rois⟧, vi. 13) sans aucune manifestation de la colère divine, on reconnut que Jéhovah était favorable à l’entreprise, et on lui offrit un sacrifice solennel."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Ce verset complète, sans y contredire, II Rois, vi, 14. Manteau de byssus : vêtement des prêtres et des rois (II Par. v, 12)"
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/16": {
+   "1": [
+    [
+     "",
+     "Comp. II Rois, vi, 17-19. Les vers. 4-42 sont entièrement propres à notre auteur. Le caractère archaïque de plusieurs expressions montre clairement que nous avons ici l’extrait d’un document historique du temps de David."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "En invoquant ; litt., en faisant souvenir (Vulg., pour rappeler le souvenir de ses œuvres) : c’est le titre des Psaumes 37 et 59, qui renferment une prière ou invocation destinée à accompagner l’oblation appelée azcara (Lév. ii, 2). Sens : ces lévites devront chanter, avec accompagnement d’instruments de musique, des cantiques ou psaumes de toutes sortes, où Dieu sera invoqué, célébré, loué."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "C’étaient : comp. xv, 19-21. – Jéhiel : ce nom revient deux fois ; la première fois lisez Jaziel (xv, 18). Les LXX et la Vulg. ponctuent autrement : … Banaïas et Obédédom ; Jéhiel était chargé des cithares et des harpes, et Asaph, etc."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ou bien : … que David chargea pour la première fois Asaph et ses frères de célébrer les louanges de Jéhovah. Vulgate : … que David établit chefs Asaph et ses frères pour célébrer, etc. Ce cantique, où toute la terre est invitée à célébrer les grandeurs et les bienfaits de Dieu, a très probablement David pour auteur. Il se divise naturellement en 5 strophes : vers. 8-13 ; 14-22 ; 23-27 ; 28-33 ; 34-36. Les deux premières strophes se retrouvent Ps. civ, 1-15 ; les deux suivantes Ps. xcv, 1-13, et la dernière en conclusion Ps. cv, 47 sv."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Glorifiez-vous dans ; Vulg., louez."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "La parole qu’il a dite (litt. prescrite) : la loi ; d’autres : les promesses."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Comp. Gen. xvii, 2 ; xxvi, 3 ; xxviii, 13 ; xxxv, 11."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "La part ; litt., la corde à mesurer, pour la chose mesurée."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Comp. Gen. xii, 17 ; xx, 3 ; Exod. vii, 15-18."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Et le monde ; ou bien, avec la Vulgate : par lui le monde a été affermi, et il ne chancellera point."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Que l’on dise ; ou bien, et l’on dira."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Que les arbres ; ou bien, alors les arbres … pousseront, etc."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦Et tout le peuple⟧ : dans la Vulg. (et dans le Ps. cv), ces mots font encore partie du cantique : ⟦Que tout le peuple dise : Amen ! et loue Jéhovah !⟧"
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "⟦Selon la tâche de chaque jour⟧ : Vulg., ⟦chaque jour et à leur tour⟧."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "⟦Avec ses frères⟧ (LXX et Vulg.). Il y a en hébr. ⟦avec leurs frères⟧, ce qui ferait soupçonner une altération du texte. On pourrait l’interpréter ainsi : ⟦Il laissa Obédédom [et Hosa], avec leurs frères au nombre de 68, l’Obédédom qui était fils d’Idithun⟧ (d’après xv, 21, 24, il semble qu’il y ait eu deux ⟦Obédédom⟧), et ⟦Hosa, comme portiers⟧, c.-à-d. gardiens du tabernacle. Cet ⟦Idithun⟧ appartenait à la famille de Coré, qui descendait de Caath (xxvi, 40) ; il diffère donc d’Éthan ou Idithun, le chantre, qui descendait de Mérari."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "⟦Sadoc⟧ : voy. v, 38. L’ancien tabernacle avait été transporté de Nobé (I ⟦Rois⟧, xxi, 1-6) à Gabaon, probablement après le massacre des prêtres par Doëg (I ⟦Rois⟧, xxii, 18 sv.). On ignore si cette dernière ville était considérée auparavant comme un haut lieu. Mais depuis cette translation jusqu’à la construction du temple, elle fut, à côté de Jérusalem, le second centre du culte national."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "Matin et soir : comp. Exod. xxix, 38 ; Nombr. xxviii, 3, 6. Cette prescription de la loi continua donc d’être accomplie à Gabaon ; l’était-elle en même temps à Jérusalem dans le nouveau tabernacle où David avait fait élever un autel (xvi, 1) et qui était desservi par le grand prêtre Abiathar ? Peut-être n’offrait-on dans le nouveau sanctuaire que des sacrifices volontaires."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Héman et Idithun ou Éthan, comme chefs du chant et de la musique (xv, 19). – « Car sa miséricorde, etc. » Célèbre refrain des cantiques d’Israël. Voyez Ps. cvi, 1 ; II Par. v, 13 ; vii, 3, 6 ; Ps. cxvii, 1, 2, 3, 29 ; II Par. xx, 21."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "Les mots entre crochets sont suspects à la critique ; ils manquent dans les LXX. – Pour ceux qui, avec ces instruments, devaient donner le ton ou marquer la mesure. – Des instruments, cithares et harpes. – Les fils d’Idithun (celui du vers. 38), frères d’Obédédom, un des portiers du sanctuaire de Jérusalem, remplissaient les mêmes fonctions auprès du tabernacle de Gabaon. Comp. xxvi, 8."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "Ce verset est la suite du vers. 3. Comp. II Rois, vi, 19. Sur ce chap., comp. II Rois, vii, et les notes explicatives."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/17": {
+   "1": [
+    [
+     "",
+     "Tente ; litt., tentures ; LXX et Vulg., peaux."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Quelqu’un des juges ; dans le passage parallèle, quelqu’une des tribus."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Te bâtira une maison⟧, t’accordera une postérité."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Il semble que l’auteur des Paralipomènes n’ait légèrement modifié les expressions du passage parallèle des ⟦Rois⟧, que pour mieux faire ressortir cette vérité, que les promesses faites ici à David auront dans le Messie leur parfait accomplissement."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Vous avez daigné, etc. Keil : vous m’avez regardé à la manière des hommes (avec bienveillance) en vue de l’élévation de ma postérité ; ou bien, vous qui êtes élevé (litt. élévation). Vulg., vous m’avez fait glorieux au-dessus de tous les hommes."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Sur, ou pour l’honneur ; LXX, pour vous glorifier ; Vulgate, lorsque vous avez ainsi glorifié votre serviteur et l’avez connu (traité avec amour et bienveillance)."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Et que, ou afin que votre nom, etc. – Vulg., le Seigneur des armées est le Dieu d’Israël."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Vous lui bâtiriez une maison, vous lui donneriez une postérité."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Maintenant il vous a plu ; ou bien, qu’il vous plaise donc. LXX et Vulg., vous avez commencé à bénir."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/18": {
+   "1": [
+    [
+     "",
+     "Sur ce chap., comp. II ⟦Rois⟧, viii, et les notes."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Boucliers⟧ ; Vulg. ⟦carquois⟧ ; LXX, ⟦colliers⟧."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Chun⟧, peut-être autre nom de Béroth."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Pour le saluer⟧. LXX et Vulg., pour lui demander la paix. Sur cette locution hébr. comp. Gen. xliii, 27."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/19": {
+   "1": [
+    [
+     "",
+     "Sur ce chap., comp. II Rois, x, et les notes."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "On alla informer David. Vulg., lorsqu’ils furent partis et qu’ils eurent fait savoir à David."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Trente-deux mille chars : ce nombre doit comprendre les cavaliers (vers. 6). – Médaba, au S.d’Hésebon : voy. Nombr. xxi, 30."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "De la ville capitale, Rabbath-Ammon, ou simplement Rabba."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Firent la paix avec David ; Vulg., passèrent du côté de David."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/20": {
+   "1": [
+    [
+     "",
+     "Comp. II Rois, xi, 1 ; xii, 26-31. Resta à Jérusalem, jusqu’à la fin du siège (II Rois, xii, 27 sv.)."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Du dieu Melchom (LXX, Vulg.) ; ou bien, selon l’hébreu, de leur roi : voy. la note de II Rois, xii, 30."
+    ],
+    [
+     "",
+     "ᵃ 2 Reg. 10, 7 et 11, 1. ² Reg. 21, 18. ¹ Reg. 17, 7. ² Reg. 24,"
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "4 sv. Comp. II ⟦Rois⟧, xxi, 18-24 et les notes. – ⟦Rapha⟧, père des géants dits Raphaïm."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Par la main de David⟧, indirectement."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/21": {
+   "1": [
+    [
+     "",
+     "Sur ce chap., comp. II ⟦Rois⟧, xxiv."
+    ],
+    [
+     "",
+     "⟦Satan excita David⟧, avec la permission de Jéhovah, et c’est en ce sens qu’il est dit dans les ⟦Rois⟧ que ⟦Jéhovah excita⟧, etc."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Depuis Bersabée⟧, etc. : voy. ⟦Jug⟧, xx, 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Le péché⟧, non un péché à commettre, mais un péché à expier, un châtiment Vulg., une chose qui sera imputée à péché à Israël."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Lévi : un précédent autorisait l’omission de cette tribu (Nombr. i, 47-49). – Benjamin : ou bien Joab l’omit à l’insu du roi, dans l’espoir de détourner ainsi du peuple la colère de Jéhovah."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ce dénombrement ; litt., cette chose (LXX), ou bien, cet ordre (Vulg.). – Il frappa : dit par anticipation."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "S’étant retourné ; Vulg., ayant levé les yeux."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Pour l’oblation qui accompagnait toujours l’holocauste."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Six cents sicles d’or : il n’y aurait qu’à ôter le mot cents pour faire concorder cette donnée avec celle du livre des Rois : voy. la note de II Rois, xxiv, 24."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Par le feu : comp. Lév. ix, 24 ; II Par. iii, 1 ; vii, 1."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Gabaon : voy. xvi, 39 ; III Rois, iii, 4."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Devant cet autel : il n’est pas question ici du tabernacle et de l’autel que David avait fait construire pour l’arche sur le mont Sion : ce nouveau sanctuaire n’avait reçu aucune sanction divine officielle ; c’est toujours à Gabaon que le roi devait aller honorer (chercher, Vulg. ⟦prier⟧) ⟦Jéhovah⟧. – ⟦L’épée de l’ange⟧, etc. : sachant que l’ange avait retiré son glaive après le sacrifice offert dans l’aire d’Ornan, David conçut une si haute idée de la sainteté de ce lieu, qu’il n’osa plus sacrifier ailleurs, de peur de voir le fléau de la peste se déchaîner de nouveau. Le vers. 1 du chap. xxii est la conclusion naturelle du récit qui précède, et n’aurait pas dû en être séparé."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/22": {
+   "1": [
+    [
+     "",
+     "⟦C’est ici⟧ : comp. ⟦Gen.⟧ xxviii, 17. Ou bien : ⟦Ici sera la maison…⟧, ⟦ici sera l’autel⟧, etc. : ce qui eut lieu en effet."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Étrangers⟧, descendants des Chananéens que les Hébreux avaient laissé subsister en Israël, en les rendant tributaires. Comp. III Rois, v, 29 ; ix, 20-22 ; II Par. ii, 17 ; viii, 7-9."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Crampons, servant à lier ensemble des poutres ou des pierres."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Bois de cèdre : comp. III Rois, v, 6, 16."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Salomon avait alors 14 ou 15 ans."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Au nom de Jéhovah : comp. Deut. xii, 5, 11."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Tu ne bâtiras pas : les guerres continuelles soutenues par David pour l’extension et l’affermissement du royaume de Jéhovah ne constituaient pas pour lui un démérite, encore moins une indignité ; mais une telle vie n’avait pas le caractère qui convenait à la mission spéciale de bâtir un temple au Dieu de paix. Comp. xvii, 4 sv. III Rois, v, 3."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Salomon, c.-à-d. homme de paix, comme Frédéric en allemand. Vulg., pacifique."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Par de pénibles efforts (comp. xxix, 2) ; ou bien, dans mon trouble, au milieu des guerres qui ont agité et troublé mon règne. LXX et Vulg., dans ma pauvreté. – Cent mille talents d’or : même en supposant que le talent hébreu avait avant la captivité une valeur inférieure à celle qu’il eut après, nous serions encore ici en présence de sommes invraisemblables et hors de proportion avec l’emploi auquel on les destinait. Il est donc probable que ces nombres ont été altérés par les copistes. Voy. la Préface de ce livre. – Et tu en ajouteras encore (LXX) ; Vulg., pour toutes les dépenses."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Et que Jéhovah soit ; ou bien, comme la Vulg., et Jéhovah sera."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Entre vos mains (LXX. Vulg.) ; l’hébreu actuel lit, entre mes mains. – Les habitants du pays de Chanaan (LXX). Vulg., vos ennemis."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/23": {
+   "2": [
+    [
+     "",
+     "Il assembla, la dernière année de son règne, à l’occasion de l’avènement de son fils au trône, mais sans doute un peu auparavant."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Trente ans : peut-être devrait-on lire vingt : comp. vers. 24, 27 ; II Par. xxxi, 17 ; Esdr. viii, 8. – Par hommes : ajouté pour indiquer l’exclusion des femmes."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Les mots, que j’ai faits, vers. 5, indiquent que les vers. 4 et 5 doivent être mis dans la bouche de David. Dans les LXX et la Vulgate, c’est l’auteur qui parle : De ce nombre, 24 mille furent choisis et répartis entre les divers offices de la maison, etc."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Léédan est-il le même que Lobni (vi, 17) ? Plus probablement son descendant, ainsi que le Séméï du vers. 12. Comp. xxvi, 21 sv."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Le chef, l’aîné."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Léheth ; hébr. Jéheth. – Ziza ; hébr. Zina."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Mis à part : comp. Exod. xxviii, 1 ; Hébr. v, 4. – Pour être sanctifié comme très saint, comme une chose très sainte (comp. Dan. ix, 24) : consacré grand prêtre. – De faire son service, remplir toutes les fonctions sacerdotales en général. De bénir le peuple, etc. Vulgate:…mis à part, pour servir dans le saint des saints, … brûler de l’encens au Seigneur selon son rite, et bénir son nom éternellement."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Dans la tribu de Lévi, prirent rang parmi les simples lévites, et non parmi les prêtres (xxvi, 23 sv.)."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Subaël : les autres ne sont pas nommés."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Comp. xxiv, 20-25."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Leurs frères, leurs cousins : voy. Nombr. xxxvi, 6-9."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Vingt ans : à l’origine, quand il fallait transporter l’arche dans le désert, les lévites ne commençaient leur service qu’à l’âge de 30 ans (Nombr. iv, 3) ; plus tard Moïse leur imposa quelques fonctions faciles à remplir dès l’âge de 25 ans (Nombr. viii, 23-26). Quand l’arche, déposée à Jérusalem, n’eut plus besoin d’être transportée (vers. 26), David abaissa à 20 ans l’âge auquel les lévites devaient entrer en fonctions."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Vingt ans : cette donnée paraît contredire le vers. 3. S’agirait-il d’un autre dénombrement des lévites que David aurait fait postérieurement au premier, ou bien des dénombrements à faire pour l’avenir ? La Vulgate semble donner ce dernier sens : ⟦D’après les derniers ordres de David, le nombre des fils de Lévi sera compté à partir de 20 ans.⟧ Voy. la note du vers. 3."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Ils étaient aux ordres des fils d’Aaron, les prêtres : litt. leur poste était sous la main des fils d’Aaron.⟧ – ⟦Choses saintes⟧, lieux et objets consacrés au culte. À partir de ce verset jusqu’à la fin du chap., les LXX et la Vulgate mettent tous les verbes au futur : les lévites ⟦auront⟧ (au lieu de ⟦avaient⟧) à faire telle ou telle chose."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "La Vulg. ajoute en tête de ce verset le mot ⟦sacerdotes⟧, d’où il résulterait que ⟦les prêtres⟧ devaient être chargés de tous les offices énumérés dans le verset. C’est une fausse interprétation, inspirée sans doute par Lév, xxiv, 8, où il est dit que les fils d’Aaron, les prêtres, déposeront à leur place les pains de proposition. Il s’agit ici, non de les mettre en place, mais de les préparer, ce qui était l’office des lévites. – ⟦Fleur de farine : voy. Lév, ii, 1. – Galettes sans levain : voy. Lév, ii, 4. – Gâteaux⟧ : voy. Lév, vi, 14. – ⟦Ce qu’il y avait à peser⟧ : la loi déterminait les quantités de farine, d’huile et de vin qui devaient entrer dans les diverses oblations (⟦Exod.⟧ xxix, 40 ; xxx, 27) : les lévites surveillaient le mesurage. Vulg., ⟦de tous les poids et mesures⟧."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Il s’agit ici des lévites musiciens : voy. le chap. xxiv."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Comp. Nombr. x, 10 ; Lév, xxiii, 4. ⟦Ils étaient chargés de se procurer les victimes, en quantité et en qualité convenables, de les préparer pour le sacrifice, etc.⟧"
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Aux choses saintes⟧ ; Vulg., ⟦au sanctuaire⟧. Ce verset résume en trois mots toutes les fonctions des lévites. Comp. ⟦Nombr.⟧ xviii. 3 sv."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/24": {
+   "3": [
+    [
+     "",
+     "Ahimélech ou Achimelech : voy. vers. 6. Vulg., et David les divisa, savoir Sadoc, des fils d’Éléazar, et Ahimélech, des fils d’Ithamar, suivant leurs tours (classes) et leur ministère."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Sens : on ne fit aucune différence entre les deux lignes sacerdotales ; c’est le sort qui fixa, dans les deux lignes, la classe ou le rang que devait occuper chacun des 24 chefs ; et cela parce que les fils d’Éléazar aussi bien que ceux d’Ithamar avaient rempli jusqu’à ce jour les plus hautes fonctions du sacerdoce, ou, comme parle la Bible, étaient princes du sanctuaire et princes de (la maison de ?) Dieu, deux expressions à peu près synonymes, dont la seconde désigne peut-être plus spécialement les grands prêtres."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les inscrivit, à mesure que le sort les désignait. – Ahimélech, fils d’Abiathar : plusieurs critiques proposent de lire ici, Abiathar, fils d’Ahimélech, et de remplacer au vers. 3 Ahimélech par Abiathar. Voy. la note de II Rois, viii, 17. – On tira au sort, etc. : ce passage, difficile à cause de sa concision, doit peut-être s’entendre en ce sens que, les noms des chefs de famille de chaque branche étant déposés dans deux urnes, on tirait alternativement un nom de chaque urne, peut-être deux noms de suite pour la branche d’Éléazar, qui comptait les deux tiers des chefs. Vulgate (on tirait au sort) une maison (famille) qui était à la tête des autres, celle d’Éléazar ; puis une maison qui avait les autres sous elle, celle d’Ithamar."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le premier sort échut (litt. sortit de l’urne) à Joiarib, ancêtre du prêtre Mathathias (I Macch. ii, 1)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Abia : à cette classe appartenait Zacharie, le père de S. Jean-Baptiste (Luc. i, 5)."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Chacune des 24 classes faisait le service pendant une semaine, et entrait en fonction le jour du sabbat. Cette organisation était encore en vigueur au temps de Notre-Seigneur (Luc. i, 5)."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voici quels étaient, au temps de David, les chefs, etc. L’objet de cette nouvelle liste de lévites (après celle de xxiii, 7 sv.) paraît être de désigner les familles lévitiques qui avaient pour fonction d’assister les prêtres dans les cérémonies du culte (comp. vers. 31). En effet, les lévites remplissant d’autres fonctions (chantres, portiers, magistrats) sont énumérés dans les chap. suivants. De même que les prêtres étaient, sous le rapport du service divin, répartis en 24 classes, les lévites destinés à les assister devaient en former un nombre égal, qu’il nous serait facile de reconnaître dans l’énumération qui suit, si le texte original nous était parvenu sans altération."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Rohobia : voy. xxiii, 16 sv. – Le chef était alors Jésias."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "La plupart des exégètes croient devoir suppléer ici le mot Hébron (d’après xxiii, 19), ancêtre des 4 familles lévitiques qui avaient pour chefs, au temps de David, Jériaü, etc."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Benno : ce mot n’est pas un nom propre ; il signifie son fils. Le passage paraît altéré ; notre traduction en donne une restitution probable. Sens : il y avait trois branches de Mérarites, l’une remontant à Moholi, une autre à Musi, et la troisième à Oziaü."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Les plus anciens : le sort régla les classes, sans qu’il fût fait de différence entre les familles. Comp. vers. 5."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/25": {
+   "1": [
+    [
+     "",
+     "Les princes de l’armée, probablement de la nation, considérée comme l’armée de Jéhovah (Exod. xii, 17, 41, al.), comme s’il y avait, les princes ou chefs d’Israël (xxiii, 2). – Asaph descendait de Gerson, Héman de Caath, et Idithun ou Éthan de Mérari : les trois grandes familles lévitiques étaient donc représentées parmi les chantres et les musiciens. – Qui prophétisaient, dans le sens large : exécutaient des chants sacrés avec l’assistance du Saint-Esprit."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Les fils ou disciples. – Séméï doit être le sixième, d’après vers. 17."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voyant du roi, organe des révélations divines auprès de David, comme Gad (xxi, 9) et Idithun (II Par. xxxv, 15). – Et exalter sa puissance (litt. sa corne) : quelques modernes joignent ces mots à ce qui suit : Dieu, pour exalter sa corne, augmenter l’importance de la famille de Héman, lui donna, etc."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Tous ces lévites, nommés vers. 2-5, au nombre de 24, chefs d’autant de classes ou chœurs de musiciens, étaient sous la direction de leurs pères, savoir Asaph, Idithun et Héman ; David est joint à eux, parce qu’il avait présidé à l’organisation de la musique sacrée."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Deux cent quatre-vingt-huit, ce qui donne pour chaque chœur douze musiciens exercés, sans compter un bien plus grand nombre d’élèves, car il est dit xxxiii, 5, que David avait destiné au chant quatre mille lévites."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ils tirèrent au sort pour régler la distribution du service. Comp. xxiv, 6, 31."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Lui, ses fils, etc. ; ou bien, comme la Vulgate, à lui, à ses fils et à ses frères : douze ; même remarque pour les versets suivants."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/26": {
+   "1": [
+    [
+     "",
+     "Portiers, gardiens du temple : voy. ix, 17 sv. – Asaph, ou plutôt Abiasaph (ix, 19) ; en effet les Coréites étaient issus de Caath, tandis qu’Asaph descendait de Gerson (vi, 24 sv.)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Obédédom, nommé xv, 24 ; xvi, 38."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "À Séméias ; Vulg., à Séméï : à tort."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Ces classes⟧, ou plutôt ces ⟦familles⟧ de portiers étaient au nombre de 93 (212 à une autre époque du règne de David, ix, 22), commandées par autant de chefs, dont 28 principaux (vers. 2-11) ; elles comptaient, ⟦avec leurs frères⟧, 4 mille individus (xxiii, 5), faisant le service tour à tour."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Au sort⟧ : comp. xxv, 8. – ⟦Pour chaque porte⟧ : chaque façade du temple, tournée vers un des quatre points cardinaux, avait sa porte."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦La maison des magasins⟧, probablement située près de la porte du sud, renfermait des provisions pour le service du culte ; elle paraît avoir eu deux entrées (vers. 17). Vulg., ⟦dans cette partie de la maison était le conseil des anciens⟧. C’est de ce côté que la tradition rabbinique plaçait la salle du sanhédrin."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Le mot ⟦Séphim⟧ est suspect à la critique ; que ; il pourrait s’être formé de la fin du nom hébr. qui précède. – ⟦Porte de Schalléketh⟧ (litt. ⟦rejet⟧), par laquelle on jetait dehors les balayures du temple, les cendres, etc. – ⟦Chemin montant⟧, ou ⟦de la montée⟧, qui conduisait de la ville basse au temple (III ⟦Rois⟧, x, 5 ; II ⟦Par⟧, ix, 14). – Vulg., ⟦près de la porte qui conduisait au chemin de la montée⟧. – ⟦Une garde⟧, celle du côté occidental du temple, était vis-à-vis de la garde de la porte Schalléketh, pratiquée dans le mur extérieur."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Six lévites⟧, probablement six ⟦postes⟧ de lévites, qu’il fallait relever de temps en temps. – ⟦Deux à deux⟧, placés en deux endroits, ce qui suppose deux entrées à garder."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Dépendances⟧ (Vulg. ⟦chambres⟧ : voy. la note de IV ⟦Rois⟧, xxiii, 11). D’autres entendent ici par le mot ⟦pharbar⟧ une chaussée, comme un chemin de ronde, qui aurait existé entre le mur occidental des constructions du temple et le mur du parvis. – Vers le chemin montant du vers. 16. Il y avait donc en tout 24 postes de portiers. Il est à remarquer que l’auteur parle ici du temple comme s’il était déjà bâti. David en avait sans doute tracé le plan, et réglé d’avance tous ces détails."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Les lévites, leurs frères : l’hébr. actuel porte, les lévites, Achias ; la Vulg. a seulement Achias. Nous suivons les LXX, qui ont lu Achéhem (leurs frères), au lieu d’Achia (Achias) ; cette leçon semble exigée par le contexte. – Trésors de la maison de Dieu : ce trésor se composait de tout l’argent versé dans les cas prévus par la loi, et d’offrandes volontaires. – Choses consacrées, objets précieux conquis par David et consacrés par lui à Jéhovah."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "sv. Lédan, ailleurs Léédan (xxiii, 8). – Jéhiel, ici Jéhiéli. Sens : Zathan et Joël, chefs de la famille de Jéhiel, lequel descendait de Lédan, le Gersonite, avaient la garde des trésors, etc. Comp. xxiii, 7, 8. La Vulgate n’est guère intelligible ; la leçon fratres au vers. 22 est fautive ; il faut frater, comme dans l’hébr. et les LXX."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Parmi les quatre branches principales des Caathites : voy. xxiii, 15-20."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Des trésors, aussi bien de ceux du vers. 22 que de ceux du vers. 26."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Ses frères : les descendants d’Éliézer, 2e fils de Moïse, étaient dans le sens large frères de Subaël, qui descendait de Moïse par Gersom."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Les chefs de l’armée, les généraux, comme Joab. Abner, etc."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Samuel : la 1re mention d’un trésor sacré remonte à Josué (Jos. vi, 24). – Ou par tout autre, etc. Vulg., tous ceux qui avaient consacré ces choses, l’avaient fait par les mains de Sélémith, etc."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Affaires extérieures⟧ : cette expression vague est en partie déterminée par les mots ⟦scribes⟧ et ⟦magistrats⟧."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Jourdain⟧ : du côté occidental du fleuve ; l’expression rappelle que les Hébreux passèrent le Jourdain en venant de l’orient. – ⟦Affaires de Jéhovah⟧ : dîmes, rachats des premiers-nés, offrandes volontaires. Peut-être faut-il ajouter l’enseignement de la religion (II ⟦Par.⟧ xvii, 7-9)."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "sv. David confia la surveillance des tribus à l’E. du Jourdain à une autre branche d’Hébronites, qui avait pour chef Jéria (xxiii, 19). – ⟦À leur égard⟧ : cette espèce de parenthèse donne la raison de ce qui est dit vers. 32 : ⟦David les établit⟧, etc. – ⟦Jazer⟧ : voy. ⟦Nombr.⟧ xxi, 32."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Chefs⟧, ici, dans le sens de ⟦pères de famille⟧, non d’un groupe de familles."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/27": {
+   "1": [
+    [
+     "",
+     "Ce verset, titre ou en-tête des vers. 2-15, semble promettre plus que l’auteur ne donne. Peut-être celui-ci l’a-t-il pris dans un document plus complet, qu’il abrège. – Officiers, scribes présidant aux enrôlements, à la formation des divisions ou corps d’armée. – Leur arrivée, etc. : il faut entendre par là, non que chaque corps venait à son tour tenir garnison à Jérusalem, mais simplement qu’il était constitué, prêt à se mettre en marche et à commencer la guerre."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "sv. Jesboam : voy. xi, 11 ; II Rois, xxiii, 8. – Fils de Pharès, fils de Juda ; David descendait aussi de Pharès (ii, 3-15)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Dudia, ou Dodo (II Rois, xxiii, 9). D’après xi, 12, il faudrait compléter ainsi le texte : à la tête … était Éléazar, fils de Dudia, etc. La tradition juive fait de Dudia un frère de Jessé, et par conséquent d’Éléazar un cousin de David."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Banaïas : voy. xi, 22-25 ; II Rois, xxiii, 20."
+    ],
+    [
+     "",
+     "– Chef de cette division : ce titre est ajouté ici, parce que le verset suiv. mentionne encore une autre situation de Banaïas dans l’armée. D’autres, mieux peut-être, fils de Joïada, le ministre chef, le premier ministre de David : comp. II Rois, viii, 18. La Vulg. ne rend pas le mot chef, et traduit, Banaïas le prêtre (ou le ministre), fils de Joïada."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Comp. II Rois, xxiii, 20."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Asahel (ou Asaël), tué par Abner (II Rois, ii, 18 sv.) bien avant l’organisation militaire décrite ici (comp. vers. 23), est nommé par honneur à côté de son fils."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Samaoth, ailleurs Sammoth (xi, 27) et Semma (II Rois, xxiii, 25). – L’Izrahite, issu de Zara, fils de Juda (ii, 4, 6)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Comp. xi, 28 sv. II Rois, xxiii, 26 sv."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Holdaï ou Héled (xi, 30 ; II Rois, xxiii, 29). – Othoniel (Vulg., Gothoniel) : voy. Jos. xv, 17."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Les princes ou chefs des tribus : probablement ceux qui étaient les aînés dans chaque ligne des descendants des douze patriarches, d’après la loi de primogéniture. Ils avaient une part considérable dans l’administration des affaires de la tribu. Gad et Aser sont omis, comme Dan et Zabulon l’ont été dans les généalogies des chap. iv-viii, probablement parce que l’auteur n’a pu se procurer que des documents incomplets."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Des Lévites, de toute la tribu de Lévi. Le chef de la famille spéciale d’Aaron est aussi nommé, à raison de la haute dignité de cette famille."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Éliu ou Éliab (ii, 13), le fils aîné d’Isaï."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "sv. Ces deux versets se rattachent aux divisions militaires (2-15). – Car Jéhovah, etc. Sens : David ne voulut pas faire un dénombrement qui comprît tout Israël, depuis le plus jeune jusqu’au plus âgé : c’eût été vouloir compter ce qui, d’après les promesses divines, devait être innombrable. Il se contenta de ce qui lui paraissait nécessaire pour organiser son armée, et ce dénombrement, même incomplet, déplut encore à Jéhovah."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Les trésors du roi, du palais du roi à Jérusalem. – Les trésors, les biens que possédait David dans les champs, etc., biens et revenus spécifiés dans les versets suiv. – Des tours élevées sur les frontières du royaume, pour arrêter les incursions des tribus nomades du désert (II Par. xxvi, 10 ; xxvii, 4) : le territoire environnant appartenait sans doute au roi. Jonathan avait l’intendance générale de tous ces biens situés hors de Jérusalem ; les 10 personnages nommés à la suite les faisaient valoir au profit du roi, et en remettaient chaque année le produit entre les mains de l’intendant."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Rama : voy. Jos. xviii, 25. – Sapham ou Séphamoth (I Rois, xxx, 28), localité inconnue, située dans la partie sud de Juda, le Négeb. Vulg., Aphon."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "La Séphéla, plaine fertile sur les bords de la Méditerranée (Jos. xv, 33). – Géder ou Gédor, (Jos. xv, 58)."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "sv. Méronath, inconnue. On voit par ces deux versets que David avait soumis à sa domination les contrées du N. O. de l’Arabie, parcourues par les tribus nomades des Ismaélites et des Agaréniens, et qu’il y faisait paître des troupeaux de chameaux, d’ânes et de brebis."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "sv. Cette liste de hauts fonctionnaires complète celles de xviii, 15-17 ; II Rois, viii, 15-18 ; xx, 23-26. Jonathan : si c’est le même que le fils de Samaa, frère de David (xx, 7), l’hébr. dod, qui signifie ordinairement oncle (frère du père), aurait ici le sens plus général de parent, cousin (comp. Jér. xxxii, 7). – Jéhiel … était avec les fils du roi, pour les élever et les instruire. La Vulgate, liant avec ce qui suit le mot ipse, qui appartient à ce qui précède, fait aussi de Jonathan un précepteur des princes."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Archéen (voy. Jos. xvi, 2) ; Vulg., Arachite. – Ami du roi et son conseiller, comme III Rois, iv, 5 ; comp. II Rois, xv, 37 ; xvi, 16."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Après Achitophel, un rang au-dessous ; ou bien, après la mort d’Achitophel, … furent conseillers à sa place. Sur Achitophel, voy. II ⟦Rois⟧, xv, 31 ; xvi, 23 ; xvii, 23). – ⟦Banaïas⟧, le capitaine de la garde royale (xviii, 17). ⟦Joïada⟧ portait le même nom que son grand-père."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/28": {
+   "1": [
+    [
+     "",
+     "⟦Princes des tribus⟧ : voy. xxvii, 16-22. – ⟦Chefs des divisions⟧ ou corps d’armée : voy. xxvii, 2-15. – ⟦Et de ses fils⟧ : les biens domaniaux du roi sont aussi ceux de ses fils. Vulg., ⟦et ses fils⟧. – ⟦Officiers du palais⟧, litt. eunuques : voy. I ⟦Rois⟧, viii, 15. – ⟦Les vaillants hommes⟧ de l’armée ; ou bien, d’une manière plus générale, ⟦les grands⟧."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Se leva⟧ : après être resté quelque temps assis, à cause de son grand âge. – ⟦Mes frères⟧ : David se souvient qu’il est né dans les rangs du peuple (comp. I ⟦Rois⟧, xxx, 23 ; II ⟦Rois⟧, xix, 12) ; aucun de ses successeurs n’aurait tenu ce langage. – ⟦L’arche… marchepied⟧ : Dieu étant assis sur les Chérubins, le propitiatoire ou couvercle de l’arche était comme son marchepied."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Comp. xxii, 7-13."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Il a choisi Juda pour être chef⟧ ; Vulg., ⟦en Juda il a choisi des princes⟧."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Connaître Dieu⟧, dans le sens d’avoir en lui une pieuse confiance, est une locution inconnue aux anciens écrits de la Bible, mais qui revient souvent dans les Psaumes : n’est-ce pas l’indice que nous avons ici le discours du roi tel qu’il l’a prononcé ?"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦David donna⟧, non dans une série de dessins, mais probablement par écrit, ⟦le modèle⟧, le plan, etc. – ⟦Chambres du trésor⟧, chambres aux provisions, magasins. – ⟦Chambres hautes⟧, probablement celles qui entouraient le Saint des saints : comp. II ⟦Par. iii⟧, 9. – ⟦Chambres intérieures⟧ : d’après Keil, l’intérieur même du portique et du Saint ; car la ⟦chambre du propitiatoire⟧ semble bien désigner le Saint des saints, où était l’arche d’alliance, surmontée de son couvercle ou propitiatoire."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Les chambres à l’entour des parvis⟧. – ⟦Pour les trésors⟧ : voy. xxvi, 20."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Les chambres du vers⟧. 12 devaient servir à loger ⟦les prêtres et les lévites⟧ de service ; on y préparait les pains de proposition, on y faisait cuire les viandes, on y renfermait les ustensiles du culte."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Nous rattachons les vers. 14-18 au vers. 12, auquel ils sont coordonnés : ⟦Il lui donna le plan … touchant les parvis … touchant les ustensiles d’or … touchant le poids⟧, etc. D’autres, avec la Vulg., les entendent en ce sens que, pour les objets en question, David aurait donné à Salomon, non le modèle, mais l’or et l’argent nécessaires à leur fabrication."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Il lui donna⟧, lui indiqua. Nulle part ailleurs il n’est question de chandeliers et de tables d’argent (revêtues d’argent). D’après les rabbins, ces chandeliers étaient destinés aux chambres occupées par les prêtres en fonction, et sur les tables on préparait les parties de la victime qui devaient être brûlées sur l’autel."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Fourchettes⟧ : on ignore l’usage de ces fourchettes d’or dans le Saint ; servaient-elles, comme les ⟦couteaux d’or⟧ (II Par. iv, 22), à nettoyer les lampes ? – ⟦Coupes⟧ destinées aux libations. Vulg., ⟦encensoirs⟧. – ⟦Amphores⟧ (litt. ⟦vase avec un couvercle⟧). La Vulg. a lu ici ⟦képhir⟧, jeune lion, au lieu de ⟦kephor⟧. Comp. ⟦Esdr.⟧ i, 10 ; viii, 27."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Les Chérubins du propitiatoire sont eux-mêmes le char où Dieu voyage et se repose (Ps. xviii, 11, h. ; xcix, 1, h. Comp. Ezéch. i, 15 sv. 26)."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Sens : ce n’est pas David qui a conçu le plan du temple et de ses ustensiles ; il le doit à une révélation d’en haut qui lui a été communiquée sous la forme d’un écrit. Est-ce une allusion à la description du tabernacle Exod. xxv sv., ou bien à une révélation récente ? La dernière explication paraît beaucoup plus naturelle."
+    ]
+   ]
+  },
+  "commentary/crampon/1ch/29": {
+   "1": [
+    [
+     "",
+     "Faible enfant : comp. xx, 5. – Palais, hébr. birah, c.-à-d. citadelle : ce mot, d’époque moderne, désigne tantôt la résidence des rois perses (Esth. i, 2, 5 ; ii, 3 ; Néh. i, 1), tantôt la citadelle du temple (Néh. ii, 8) ; tantôt, comme ici, le temple lui-même, le palais de Jéhovah, roi d’Israël."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Pierres à enchâsser, litt. de remplissage, destinées à orner l’éphod et le rational (Exod. xxv, 7 ; xxxv, 9). La Vulg. n’a pas rendu ce mot. – Des pierres d’ornement (hébr. phouk, litt. d’antimoine ou de fard : on tirait de l’antimoine, lat. stibium, le fard dont les femmes de l’Orient se teignaient les sourcils), servant à la décoration des façades."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Vulgate : De plus, ce que j’ai offert pour la maison de mon Dieu de mon propre bien en or et en argent, je le donne pour le temple de mon Dieu, outre tout ce que j’ai, etc."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Trois mille, etc. : les deux sommes réunies donneraient un total de plus de 400 millions : voy. la note de xxii, 14, et comp. IV Rois, xxiii, 33. – Or d’Ophir, sans doute le plus pur. – Les parois : voy. II Par. iii, 4-6, 8-9."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Qui veut encore : litt. remplir sa main pour Jéhovah. Vulgate : et si quelqu’un veut de lui-même faire une offrande, qu’il emplisse sa main aujourd’hui, et qu’il offre à Jéhovah ce qu’il voudra."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Talents : voy. la note du vers. 4. – Dariques : monnaie perse, en or pur, de la valeur de 25 à 30 fr., qui devint commune chez les Juifs après la captivité. L’auteur emploie ce mot par anticipation, remplaçant l’expression, quelle qu’elle soit, trouvée dans son document, par un terme mieux compris de ses contemporains. Après avoir évalué en talents les offrandes consistant en lingots et autres objets d’or non monnayé, il évalue en dariques les offrandes faites en monnaie réelle du même métal."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Comp. Exod. xxxv, 27. – Entre les mains (plus exactement, à la garde) de Jéhiel : voy. xxvi, 21 sv."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Splendeur ; d’autres, éternité."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Tout vient de vous ; Vulg., tout vous appartient."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "De sécurité ; litt. de confiance à avoir dans la durée de ces jours. Vulg., de demeure, d’arrêt, dans la fuite de ces jours."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Palais : voy. vers. 1."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Votre Dieu : plus probablement notre Dieu, comme portent les LXX et la Vulgate."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "D’autres sacrifices, des sacrifices pacifiques, dans lesquels la chair des victimes revient en grande partie à l’offrant, qui en fait des festins sacrés avec ses amis."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Pour la seconde fois : la première proclamation, à l’époque de la révolte d’Adonias, avait été un peu précipitée et beaucoup moins solennelle (III Rois, i, 32 sv.). – Selon la volonté de Jéhovah ; litt., pour, ou en vue de Jéhovah (xxviii, 4). D’autres, en présence de Jéhovah. – Sadoc : Abiathar n’était pas absolument déposé ; mais on doute que, depuis sa rébellion (III Rois, i, 7 ; ii, 27), il lui fût encore permis de remplir les fonctions de grand prêtre."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Le trône de Jéhovah, fondé et affermi par Jéhovah. Comp. xxviii, 5. – Il prospéra ; LXX et Vulg., il fut agréable à tous."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Le voyant : hébr. haroé en parlant de Samuel, hachozé en parlant de Gad. Le premier terme exprimerait-il une dignité plus haute que le second ? Ou bien celui-ci ne serait-il qu’un synonyme, de date plus récente, de celui-là ?"
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Les événements de son temps, litt. les temps qui passèrent sur lui, avec leurs événements heureux ou malheureux. (Comp. Job, xxiv, 1 ; Ps. xxxi, 16, h.)"
+    ]
+   ]
+  }
+ }
+}
