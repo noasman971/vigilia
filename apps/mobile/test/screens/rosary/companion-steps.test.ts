@@ -5,6 +5,7 @@ import { readPublicRosaries } from '../../../src/companion/public-rosaries.ts';
 import type { Rosaries, RosaryBeadStep } from '../../../src/companion/texts.ts';
 import { drawBeads } from '../../../src/screens/rosary/companion-ring.ts';
 import {
+  findDecadeMystery,
   listLitBeads,
   openCompanionRosary,
   readChain,
@@ -134,6 +135,24 @@ it('le lecteur d’écran dit la prière, son rang et son mystère ; à la page 
   const spoken = speakBeadStep(step(7, { count: { rank: 3, of: 10 }, place: '1er mystère' }));
   expect(spoken).toBe('Lorem, 3 sur 10, 1er mystère');
   expect(speakBeadStep(step(7, { place: '1er mystère' }), 'dolor')).toBe('Lorem, 1er mystère, Fruit : dolor');
+});
+
+describe('le mystère de la dizaine', () => {
+  it('à sa page et à chacun de ses grains ; ni avant la première, ni après la dernière', () => {
+    const { rosaries: known } = readPublicRosaries(SAMPLE_ROSARY, 'full');
+    const { steps } = readChain({ rosary: known[0]!, series: 'joyful' });
+    const found = steps.map((_, rank) => findDecadeMystery(steps, rank));
+    const [first, last] = [found.indexOf(0), found.lastIndexOf(4)];
+    expect(found.slice(0, first)).toEqual(found.slice(0, first).map(() => null));
+    expect(steps[first]?.mystery).toBe(0);
+    expect(last).toBeLessThan(steps.length - 1);
+    expect(found.slice(last + 1)).toEqual(found.slice(last + 1).map(() => null));
+    // Cinq dizaines, à la suite, d'autant de pas.
+    const counts = [0, 1, 2, 3, 4].map((mystery) => found.filter((rank) => rank === mystery).length);
+    expect(new Set(counts).size).toBe(1);
+    expect(counts[0]).toBeGreaterThan(12);
+    expect(found.slice(first, last + 1)).toEqual([...found.slice(first, last + 1)].sort());
+  });
 });
 
 describe('ce que la main sent', () => {

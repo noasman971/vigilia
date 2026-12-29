@@ -18,6 +18,7 @@ import {
   cleanName,
   MAX_NAME_LENGTH,
   parseSettings,
+  REIGNING_POPE,
   type AppSettings,
   type NameForms,
 } from '../preferences/settings.ts';
@@ -160,10 +161,13 @@ const isTypableName = ({ accusative, ablative }: NameForms): boolean =>
 
 const NO_NAME: NameForms = { accusative: '', ablative: '' };
 
-/** Réglages du fichier. Un nom que l'app n'aurait pas pu écrire est laissé de côté sous ses deux formes. */
+/**
+ * Réglages du fichier. Un nom que l'app n'aurait pas pu écrire est laissé de côté sous ses deux formes : le pape régnant, et
+ * « N. » pour l'évêque.
+ */
 function readSettings(stored: unknown) {
   const settings = parseSettings(stored);
-  const popeName = isTypableName(settings.popeName) ? settings.popeName : NO_NAME;
+  const popeName = isTypableName(settings.popeName) ? settings.popeName : REIGNING_POPE.latin;
   const bishopName = isTypableName(settings.bishopName) ? settings.bishopName : NO_NAME;
   const names = Number(popeName !== settings.popeName) + Number(bishopName !== settings.bishopName);
   return { settings: { ...settings, popeName, bishopName }, names };

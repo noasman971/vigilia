@@ -68,6 +68,13 @@ function findLeftStep({ steps }: BeadChain, { step, bead, stepCount }: RosaryPla
   return Math.max(0, found);
 }
 
+/** Mystère de la dizaine où est un pas, de 0 à 4 ; `null` : le pas est au début, ou à la fin. */
+export function findDecadeMystery(steps: readonly RosaryBeadStep[], step: number): number | null {
+  const page = steps.slice(0, step + 1).findLast(({ mystery }) => mystery !== null);
+  // « 1ᵉʳ mystère », puis « 1ᵉʳ mystère : L'Annonciation » à chaque grain de sa dizaine.
+  return page !== undefined && steps[step]?.place.startsWith(page.place) === true ? page.mystery : null;
+}
+
 /** Grains allumés jusqu'à un pas, dans l'ordre. */
 export const listLitBeads = (steps: readonly RosaryBeadStep[], step: number): readonly number[] =>
   steps.slice(0, step + 1).map(({ bead }) => bead);

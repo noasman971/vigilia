@@ -20,11 +20,13 @@ const buildTexts = (key: MassPartKey, ...blocks: MassBlock[]) =>
   buildMassPage(mass([part(key, blocks)]), NO_TEXTS, SETTINGS).blocks;
 
 /** Ordre des blocs : la gravure, ou le genre du bloc. Une prière est une prière, à lettrine ou non. */
-const outline = (key: MassPartKey, ...blocks: MassBlock[]) =>
-  insertEngravings(key, buildTexts(key, ...blocks), 'violet').map((block) => {
+const outline = (key: MassPartKey, ...blocks: MassBlock[]) => {
+  const texts = buildTexts(key, ...blocks);
+  return insertEngravings(key, texts, texts, 'violet').map((block) => {
     if (block.kind === 'engraving') return block.gravure;
     return block.kind === 'text' || block.kind === 'dropCap' ? 'prayer' : block.kind;
   });
+};
 
 const prayer = (opening: string) => paragraph(piece(`${opening} lorem ipsum.`));
 
@@ -92,12 +94,12 @@ describe('insertEngravings', () => {
 
   test('une partie sans gravure reste telle quelle', () => {
     const texts = buildTexts('collect', prayer('Lorem'));
-    expect(insertEngravings('collect', texts, 'violet')).toEqual(texts);
+    expect(insertEngravings('collect', texts, texts, 'violet')).toEqual(texts);
   });
 
   test('le texte ne change que par le blanc du bloc qui suit une gravure', () => {
     const texts = buildTexts('canon', ...CANON);
-    const shown = insertEngravings('canon', texts, 'red');
+    const shown = insertEngravings('canon', texts, texts, 'red');
     const engravings = shown.flatMap((block) => (block.kind === 'engraving' ? [block] : []));
     expect(engravings).toHaveLength(4);
     const isAfterEngraving = (id: string) =>

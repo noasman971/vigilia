@@ -15,7 +15,7 @@ export type ReadingAnchor = {
   readonly part: number;
   /** Si le bloc commence sous le haut de l'écran : sa distance. Sinon 0. */
   readonly offset: number;
-  /** Où aller si le bloc disparaît (langue ôtée) : les blocs suivants de la partie, puis son titre. */
+  /** Où aller si le bloc disparaît, et son texte avec lui : les blocs suivants de la partie, puis son titre. */
   readonly fallbackIds: readonly string[];
 };
 
@@ -58,6 +58,13 @@ export function readAnchor(
   };
 }
 
+/** Le même texte sous un autre nom : son latin, son français (« -fr »), ou le bloc entier dont il est un morceau (« -1 »). */
+function listTwinIds(blockId: string): readonly string[] {
+  const latin = blockId.replace(/-fr$/u, '');
+  const whole = latin.replace(/(-\d+)-\d+$/u, '$1');
+  return [latin, `${latin}-fr`, whole, `${whole}-fr`];
+}
+
 /** Bloc d'un lieu dans la page d'aujourd'hui, et le lieu à y tenir ; `null` si rien n'en reste. */
 export function locateAnchor(
   anchor: ReadingAnchor,
@@ -66,7 +73,7 @@ export function locateAnchor(
   const ranks = new Map(blocks.map((block, index) => [block.id, index]));
   const index = ranks.get(anchor.blockId);
   if (index !== undefined) return { index, anchor };
-  const fallback = anchor.fallbackIds.find((id) => ranks.has(id));
+  const fallback = [...listTwinIds(anchor.blockId), ...anchor.fallbackIds].find((id) => ranks.has(id));
   return fallback === undefined ? null : { index: ranks.get(fallback)!, anchor: anchorAtBlock(fallback) };
 }
 

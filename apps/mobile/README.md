@@ -38,7 +38,7 @@ Le design : [design-system.md](../../docs/design-system.md), [ADR 0015](../../do
 |---|---|---|
 | Rappels des prières et des neuvaines | 6 | Rien ne les propose. Ceux d'une sauvegarde restaurée sont gardés ; l'app dit qu'ils ne sonnent pas. Le rappel de confession, lui, existe |
 | Texte de l'Angélus, en latin | 6 | Rien : sans la bibliothèque, sa page montre le *Regina cæli* ; avec elle, l'Angélus en français seulement |
-| Français de la messe, gestes et notes | 7 | Rien : ces réglages ne se montrent que si la bibliothèque a le missel. Son accord est à demander |
+| Gestes de la messe, consignes du servant | 7 | Rien : ces réglages ne se montrent que si la bibliothèque a le missel. Son accord est à demander |
 | Français des heures | 7 | Rien |
 | Verrou du cahier, contenu caché dans l'aperçu des apps | 8 | Rien. Un build Android garderait l'examen et le cahier en clair ([vie-privee.md](../../docs/vie-privee.md)) |
 

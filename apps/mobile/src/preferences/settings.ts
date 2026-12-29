@@ -78,6 +78,22 @@ export type AppSettings = {
   readonly bishopName: NameForms;
 };
 
+/**
+ * Pape régnant, Léon XIV : nommé d'office au canon (propriétaire, 29 décembre 2026). Formes latines : celles de Divinum Officium
+ * (`docs/messe.md`, « Noms du pape et de l'évêque »). À changer ici au prochain pape.
+ */
+export const REIGNING_POPE = {
+  latin: { accusative: 'Leonem', ablative: 'Leone' },
+  french: 'Léon',
+} as const satisfies { readonly latin: NameForms; readonly french: string };
+
+export const isReigningPope = ({ accusative, ablative }: NameForms): boolean =>
+  accusative === REIGNING_POPE.latin.accusative && ablative === REIGNING_POPE.latin.ablative;
+
+/** Nom du pape gardé : le pape régnant quand rien n'est saisi. */
+export const orReigningPope = (typed: NameForms): NameForms =>
+  typed.accusative === '' && typed.ablative === '' ? REIGNING_POPE.latin : typed;
+
 /** Réglages au premier lancement. */
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'system',
@@ -103,7 +119,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   rosaryLanguage: 'both',
   showLuminousMysteries: false,
   resumeReading: true,
-  popeName: { accusative: '', ablative: '' },
+  popeName: REIGNING_POPE.latin,
   bishopName: { accusative: '', ablative: '' },
 };
 
@@ -115,7 +131,8 @@ const readNameForms = (value: unknown): NameForms => {
 
 /** Valeur d'un champ si elle est permise, sinon celle de départ. */
 function readField(key: keyof AppSettings, value: unknown): AppSettings[keyof AppSettings] {
-  if (key === 'popeName' || key === 'bishopName') return readNameForms(value);
+  if (key === 'popeName') return orReigningPope(readNameForms(value));
+  if (key === 'bishopName') return readNameForms(value);
   const initial = DEFAULT_SETTINGS[key];
   if (typeof initial === 'boolean') return typeof value === 'boolean' ? value : initial;
   const choices: readonly unknown[] = SETTING_CHOICES[key as keyof typeof SETTING_CHOICES];

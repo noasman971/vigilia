@@ -1,5 +1,5 @@
-// Les méditations du chapelet que le dépôt publie : rien que le titre, l'offrande et la méditation de chaque mystère. Les
-// versets cités sont ceux de la Bible Glaire du dépôt ; deux citations sans auteur nommé restent dehors, « […] » à leur place.
+// Les méditations du chapelet que le dépôt publie : le titre, le passage de l'Écriture, l'offrande et la méditation de chaque
+// mystère. Les passages et les versets cités sont ceux de la Bible Glaire du dépôt ; deux citations sans auteur nommé restent dehors, « […] » à leur place.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
@@ -55,11 +55,31 @@ describe('méditations publiées', () => {
     expect(all).toHaveLength(20);
   });
 
-  test('aucun passage de l’Écriture, aucun fruit : ils viennent d’autres textes', () => {
-    const given = all.filter(
-      ({ passage, reference, fruit }) => passage.length > 0 || reference !== '' || fruit !== '',
-    );
-    expect(given.map(({ place }) => place)).toEqual([]);
+  test('chaque passage est celui de la Bible Glaire à sa référence, mot pour mot ; aucun fruit', () => {
+    const books: Readonly<Record<string, string>> = {
+      ...{ Mt: '47-mt', Mc: '48-mc', Lc: '49-lc', Jn: '50-jn', Ac: '51-ac', Ap: '73-ap' },
+    };
+    const readRange = (book: string, chapter: number, range: string) => {
+      const [first = 0, last = first] = range.split('-').map(Number);
+      const verses = Array.from({ length: last - first + 1 }, (_, index) =>
+        readGlaireVerse([book, chapter, first + index])
+          .replaceAll('¶', '')
+          .trim(),
+      );
+      expect(verses).not.toContain('');
+      return verses.join(' ');
+    };
+    for (const { place, reference, passage, fruit } of all) {
+      const [, book = '', chapter, ranges = ''] = /^(\S+) (\d+), (.+)$/u.exec(reference) ?? [];
+      const expected = ranges
+        .split(', ')
+        .map((range) => readRange(books[book] ?? '', Number(chapter), range));
+      expect(
+        passage.map((text) => text.replace(/\s/gu, ' ')),
+        place,
+      ).toEqual(expected);
+      expect(fruit, place).toBe('');
+    }
   });
 
   test('chaque mystère : un titre, l’offrande, la méditation', () => {

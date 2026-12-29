@@ -27,7 +27,10 @@ export function readBlockText(block: MassPageBlock): string {
   return 'text' in block && block.kind !== 'omission' ? block.text : block.kind;
 }
 
+/** Noms du pape et de l'évêque au Te ígitur : le moteur les écrit dans le texte, la clé n'en garde rien. */
+const CANON_NAMES = /(papanostro).*?(etantistitenostro).*?(etomnibusorthodoxis)/u;
+
 export const keyOf = (block: MassPageBlock): string => {
-  const words = normalize(readBlockText(block));
+  const words = normalize(readBlockText(block)).replace(CANON_NAMES, '$1$2$3');
   return block.kind === 'text' || block.kind === 'dropCap' ? words : `${block.kind}:${words}`;
 };

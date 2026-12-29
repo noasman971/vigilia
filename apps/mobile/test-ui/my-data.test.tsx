@@ -25,7 +25,7 @@ import { diaryVault } from './support/fake-diary-vault';
 
 const NOVENA: Novena = { id: 'n1', feast: null, firstDay: '2026-12-20', prayers: ['ave'], reminder: null };
 const BACKUP: BackupContent<Novena> = {
-  settings: { ...DEFAULT_SETTINGS, theme: 'dark', popeName: { accusative: 'Leonem', ablative: 'Leone' } },
+  settings: { ...DEFAULT_SETTINGS, theme: 'dark', popeName: { accusative: 'Pium', ablative: 'Pio' } },
   reminders: DEFAULT_REMINDER_SETTINGS,
   novenas: [NOVENA],
   // Prénom « Anne », deux favoris, deux intentions, trois marques.
@@ -237,7 +237,7 @@ describe('« Restaurer une sauvegarde »', () => {
     expect(loadSettings(preferences)).toEqual(BACKUP.settings);
     expect(readNovenas(JSON.parse(preferences.get('novenas.v1') ?? '[]')).kept).toEqual([NOVENA]);
     expect(screen.getByRole('header', { name: 'Réglages' })).toHaveStyle({ color: COLORS.dark.ink });
-    expect(getNames()).toHaveAccessibleName(/Pape : Leone/);
+    expect(getNames()).toHaveAccessibleName(/Pape : Pio/);
     // « Moi » et la Bible aussi, sans relancer l'app.
     expect(getProfile()).toHaveAccessibleName('Mon profil Anne');
     expect(JSON.parse(preferences.get(PERSONAL_KEY) ?? 'null')).toEqual(BACKUP.personal);
@@ -404,7 +404,7 @@ describe('« Effacer mes données »', () => {
     expect(getProfile()).toHaveAccessibleName('Mon profil Anne');
     // Dépliés, les champs des noms montrent ce qui est gardé ; ils ne doivent pas y survivre.
     await userEvent.setup().press(getNames());
-    expect(screen.getByDisplayValue('Leonem')).toBeOnTheScreen();
+    expect(screen.getByDisplayValue('Pium')).toBeOnTheScreen();
     backupPort.copy = { name: 'vigilia-sauvegarde-2026-12-23.json', text: '{}' };
     await press('Effacer mes données');
     expect(screen.getByRole('header', { name: 'Effacer mes données ?' })).toBeOnTheScreen();
@@ -426,8 +426,8 @@ describe('« Effacer mes données »', () => {
     expect(preferences.get('theme-before-church.v1')).toBeNull();
     expect(preferences.get(FORMER_NOTES_KEY)).toBeNull();
     expect(backupPort.copy).toBeNull();
-    expect(screen.queryByDisplayValue('Leonem')).toBeNull();
-    expect(getNames()).toHaveAccessibleName(/Pape : N\./);
+    expect(screen.queryByDisplayValue('Pium')).toBeNull();
+    expect(getNames()).toHaveAccessibleName(/Pape : Leone/);
     expect(getProfile()).toHaveAccessibleName('Mon profil Prénom et image');
   });
 

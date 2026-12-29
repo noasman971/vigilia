@@ -14,7 +14,12 @@ import { EMPTY_DIARY, MAX_NOTE as MAX_NOTEBOOK_NOTE, MAX_NOTES } from '../../src
 import type { Novena } from '../../src/devotions/novena.ts';
 import { readNovenas } from '../../src/devotions/stored-novenas.ts';
 import { EMPTY_PERSONAL, MAX_INTENTION } from '../../src/personal/personal.ts';
-import { DEFAULT_SETTINGS, MAX_NAME_LENGTH, parseSettings } from '../../src/preferences/settings.ts';
+import {
+  DEFAULT_SETTINGS,
+  MAX_NAME_LENGTH,
+  parseSettings,
+  REIGNING_POPE,
+} from '../../src/preferences/settings.ts';
 import { DEFAULT_REMINDER_SETTINGS } from '../../src/reminders/reminders.ts';
 import { EMPTY_NOTES, MAX_MARKS, MAX_NOTE } from '../../src/screens/bible/bible-notes.ts';
 import { CONFESSION, CONTENT } from './backup-content.ts';
@@ -313,17 +318,16 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
     const tooLong = { ...longest, ablative: `${longest.ablative}n` };
     const twoLines = { accusative: 'Leonem\nLeonem', ablative: 'Leone' };
     expect(withNames(tooLong, longest)).toMatchObject({
-      content: { settings: { popeName: none, bishopName: longest } },
+      content: { settings: { popeName: REIGNING_POPE.latin, bishopName: longest } },
       leftAside: { names: 1 },
     });
     expect(withNames(tooLong, twoLines)).toMatchObject({
-      content: { settings: { popeName: none, bishopName: none } },
+      content: { settings: { popeName: REIGNING_POPE.latin, bishopName: none } },
       leftAside: { names: 2 },
     });
   });
 
   test('un nom que la saisie aurait nettoyé est laissé : fait de blancs, il ôterait « N. » du canon', () => {
-    const none = { accusative: '', ablative: '' };
     const good = { accusative: 'Leonem', ablative: 'Leone' };
     const nonBreakingSpace = String.fromCharCode(0xa0);
     for (const form of [' ', nonBreakingSpace, '\t', ' Leone', 'Leone ', 'Ioanne  Paulo']) {
@@ -332,11 +336,21 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
         { ...good, ablative: form },
       ]) {
         expect(changeData({ settings: { ...CONTENT.settings, popeName, bishopName: good } })).toMatchObject({
-          content: { settings: { popeName: none, bishopName: good } },
+          content: { settings: { popeName: REIGNING_POPE.latin, bishopName: good } },
           leftAside: { names: 1 },
         });
       }
     }
+  });
+
+  test('une sauvegarde faite sans nom de pape nomme le pape régnant ; l’évêque reste sans nom', () => {
+    const none = { accusative: '', ablative: '' };
+    expect(changeData({ settings: { ...CONTENT.settings, popeName: none, bishopName: none } })).toMatchObject(
+      {
+        content: { settings: { popeName: REIGNING_POPE.latin, bishopName: none } },
+        leftAside: { names: 0 },
+      },
+    );
   });
 
   test('un nom dont une seule forme est saisie revient : la saisie le permet', () => {

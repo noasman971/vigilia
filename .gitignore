@@ -32,6 +32,7 @@ content/bibliotheque/*
 !content/bibliotheque/messe-caloen-1882/
 !content/bibliotheque/messe-gueranger/
 !content/bibliotheque/messe-paroissien-1905/
+!content/bibliotheque/messe-paroissien-1913/
 
 # Base publique produite par « npm run contenu:construire ».
 content/build/

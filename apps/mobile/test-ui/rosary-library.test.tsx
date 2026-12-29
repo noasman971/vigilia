@@ -1,5 +1,7 @@
 // Chapelet avec les textes de la bibliothèque : ses deux documents (« rosary » et « rosaries »), l'un des deux, ou aucun.
-// Tous les textes sont inventés : le dépôt est public.
+// Tous les textes sont inventés, sauf les méditations publiées : le dépôt est public.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import { AccessibilityInfo } from 'react-native';
@@ -184,6 +186,56 @@ describe('avec « rosaries » seul', () => {
   it('sa Miséricorde vient en haut aussi', async () => {
     await openApp('/chapelets');
     expect(comesBefore('Miséricorde inventée', 'Prier un mystère')).toBe(true);
+  });
+});
+
+describe('avec les méditations publiées, comme l’app publique', () => {
+  const { parts } = JSON.parse(
+    readFileSync(
+      join(__dirname, '../../../content/bibliotheque/meditations-chapelet/meditations.json'),
+      'utf8',
+    ),
+  ) as { parts: { rosaries: { mysteries: Record<string, { reference: string; paragraphs: string[] }[]> } } };
+  const HIDDEN = { includeHiddenElements: true };
+  beforeEach(() => {
+    give({ rosaries: parts.rosaries });
+    set({ showLuminousMysteries: true });
+  });
+
+  it.each(['joyful', 'sorrowful', 'glorious', 'luminous'])(
+    '%s : chaque mystère montre son passage et sa méditation',
+    async (series) => {
+      const mysteries = parts.rosaries.mysteries[series] ?? [];
+      expect(mysteries).toHaveLength(5);
+      for (const [rank, { reference, paragraphs }] of mysteries.entries()) {
+        await openApp(`/chapelet?serie=${series}&mystere=${rank + 1}`);
+        expect(screen.getByText(reference, HIDDEN)).toBeOnTheScreen();
+        expect(screen.getByText('Méditation', HIDDEN)).toBeOnTheScreen();
+        for (const text of paragraphs) expect(screen.getByText(text, HIDDEN)).toBeOnTheScreen();
+        await screen.unmount();
+      }
+    },
+  );
+
+  it('sous chaque prière de la dizaine, elle s’ouvre d’un appui et le reste au grain suivant', async () => {
+    const [, second] = parts.rosaries.mysteries.joyful ?? [];
+    const meditation = second?.paragraphs[1] ?? '';
+    await openApp(SECOND_MYSTERY);
+    await press('Prier la dizaine');
+    expect(screen.queryByText(meditation, HIDDEN)).toBeNull();
+    await press('Méditer ce mystère. Lire la méditation');
+    expect(screen.getByText(meditation, HIDDEN)).toBeOnTheScreen();
+    jest.advanceTimersByTime(2000);
+    await press('Suivant');
+    expect(screen.getByText(/^Ave María/)).toBeOnTheScreen();
+    expect(screen.getByText(meditation, HIDDEN)).toBeOnTheScreen();
+    await press('Méditer ce mystère. Replier');
+    expect(screen.queryByText(meditation, HIDDEN)).toBeNull();
+  });
+
+  it('pas avant le premier mystère', async () => {
+    await openApp('/chapelet?serie=joyful');
+    expect(screen.queryByText('Méditer ce mystère')).toBeNull();
   });
 });
 

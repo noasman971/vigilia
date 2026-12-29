@@ -28,6 +28,22 @@ describe('le français de la messe', () => {
     expect([hasFrenchMass(words), hasMassNotes(words)]).toEqual([true, false]);
   });
 
+  test('quelques mots que le livre n’a pas : son texte vient en morceaux, et eux restent en latin', () => {
+    const pieces = [
+      [9, 'Début.'],
+      [5, null],
+      [0, 'Suite\nFin.'],
+    ];
+    const words = readMassWords(takeLibrary({ 'mass/french': { 'canon|a': { page: 'vue 1', pieces } } }));
+    expect(words.french).toEqual({
+      'canon|a': [
+        [9, ['Début.']],
+        [5, null],
+        [0, ['Suite', 'Fin.']],
+      ],
+    });
+  });
+
   test('celui du missel ôte celui des vieux livres : une seule traduction à la fois', () => {
     const own = [[12, ['Texte du missel.']]];
     const words = readMassWords(

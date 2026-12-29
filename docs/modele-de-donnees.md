@@ -697,14 +697,14 @@ Règles :
   affiche leur SHA-256. Pas de rapport écrit non plus : les comptes sont affichés.
 
 Mesuré sans la liste des villes ni le fond de carte, absents de ce poste : la publique le 29 décembre 2026, la privée le 28 (sans aucun
-français de la messe). D'un clone, sans les églises : 9 sources, 4 332 documents, les trois mêmes Bibles, 63 700 992 octets.
+français de la messe). D'un clone, sans les églises : 10 sources, 4 332 documents, les trois mêmes Bibles, 63 725 568 octets.
 
 | | Publique | Privée |
 |---|---|---|
-| Sources, documents | 12, 4 412 | 20, 5 866 |
+| Sources, documents | 13, 4 412 | 20, 5 866 |
 | Bibles, dans l'ordre du choix | Fillion, Crampon (1894), Glaire | Fillion, Vulgate, Tours, Crampon (1894), Glaire, Néo-Crampon |
 | Versets | 35 808, 35 730, 35 815 | 35 808, 35 809, 35 806, 35 730, 35 815, 35 530 |
-| Taille | 73 191 424 octets | 101 941 248 octets |
+| Taille | 73 216 000 octets | 101 941 248 octets |
 
 ### Fichiers de la bibliothèque
 
@@ -717,7 +717,7 @@ présente dans les deux, arrête la construction.
 | `bible` | Une Bible : `id`, `position` (son rang dans le choix), `name`, `detail`, `language`, `psalmNumbering`, `credit` |
 | `verses` | Un livre : `bible`, `book`, et `chapters`, `{ chapitre : { verset : texte } }`. « ¶ » à la fin d'un verset : un alinéa finit là |
 | `documents` | Des documents entiers, par nom : `commentary/fillion/gn/1` |
-| `parts` | La part d'un document que plusieurs sources font ensemble : `devotions`, `rosaries`, `mass/french`. Deux sources qui donnent la même clé arrêtent la construction |
+| `parts` | La part d'un document que plusieurs sources font ensemble : `devotions`, `rosaries`, `mass/french`. Deux sources qui donnent la même clé arrêtent la construction. Dans `mass/french`, un texte par clé du bloc latin : `page`, et `text` ; ou `pieces`, `[nombre de lettres latines, français ou null]`, quand le livre n'a pas quelques mots du latin |
 
 - Dans une citation des Pères (`[auteur, ouvrage, texte]`), un saut de ligne dans le texte ouvre un alinéa de la même citation. Un
   auteur vide veut dire que le nom n'est pas connu : on ne le devine pas.

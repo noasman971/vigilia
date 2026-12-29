@@ -15,9 +15,8 @@ import {
 import { isGravureName } from '../../gravures/gravure-names.ts';
 import type { AppSettings } from '../../preferences/settings.ts';
 import type { ReadingBlock } from '../../reading/reading-types.ts';
-import { joinRuns } from '../../prayer-text/line-breaker.ts';
 import { keyOf } from './companion-keys.ts';
-import { cutRuns, readFrenchWords } from './companion-text.ts';
+import { cutRuns, cutSpoken, nameFrenchPope, readFrenchWords } from './companion-text.ts';
 import type { EngravingBlock } from './mass-engravings.ts';
 import type { MassPageBlock } from './mass-page.ts';
 
@@ -51,7 +50,13 @@ export type CompanionBlock = ReadingBlock & {
 
 export type AccompanySettings = Pick<
   AppSettings,
-  'language' | 'massForm' | 'showGestures' | 'showExplanations' | 'showServerCues' | 'showRubrics'
+  | 'language'
+  | 'massForm'
+  | 'showGestures'
+  | 'showExplanations'
+  | 'showServerCues'
+  | 'showRubrics'
+  | 'popeName'
 > & { readonly showEngravings: boolean };
 
 /** Blancs de la maquette, en corps du texte prié. */
@@ -117,6 +122,12 @@ function cutBeforeAlleluia(
   ];
 }
 
+/** Vrai : ce français s'interrompt, puis reprend. Le livre n'a pas quelques mots du latin. */
+function hasGap(french: readonly FrenchPiece[] | undefined): french is readonly FrenchPiece[] {
+  const isSaid = (french ?? []).map(([, paragraphs]) => paragraphs !== null);
+  return isSaid.slice(isSaid.indexOf(true), isSaid.lastIndexOf(true)).includes(false);
+}
+
 type Accompaniment = {
   readonly blocks: readonly Shown[];
   /** Bloc qui tient la place d'un bloc caché : les repères y vont. */
@@ -156,6 +167,7 @@ export function accompany(
   // Sans les notes, le choix entre basse et chantée ne se montre pas : il ne doit rien ôter.
   const massForm = hasNotes ? settings.massForm : 'low';
   const shownById = new Map(shownBlocks.map((block) => [block.id, block]));
+  const anchorIds = new Set(anchors.map(({ id }) => id));
   const blocks: Shown[] = [];
   const standIns = new Map<string, string>();
   const waiting: string[] = [];
@@ -172,8 +184,9 @@ export function accompany(
     blocks.push(spaceBefore === null ? block : { ...block, spaceBefore });
     for (const id of waiting.splice(0)) standIns.set(id, block.id);
   };
-  const addFrench = (id: string, latin: MassPageBlock, paragraphs: readonly string[]) => {
+  const addFrench = (id: string, latin: MassPageBlock, printed: readonly string[]) => {
     if (language === 'latin') return;
+    const paragraphs = printed.map((text) => nameFrenchPope(text, latin.spoken, settings.popeName));
     if (isLatinRubric(latin)) {
       const text = paragraphs.join(' ');
       const place = { id: `${id}-fr`, partId: latin.partId, isPartTitle: false };
@@ -239,7 +252,11 @@ export function accompany(
     const shown = shownById.get(id);
     const isHidden = shown === undefined || (isLatinRubric(anchor) && hasFrenchRubric(aids));
     const whole = isHidden ? undefined : hasNotes ? nameCommunion(shown) : shown;
-    const cut = whole === undefined ? [undefined] : cutBlock(whole, aids);
+    // Rien ne coupe ce latin, mais son français s'interrompt : les mots qui manquent se lisent seuls, en latin.
+    const cut =
+      whole === undefined
+        ? [undefined]
+        : cutBlock(whole, aids.length < 2 && language !== 'latin' && hasGap(french) ? french : aids);
     const isOneBreath = cut.length > 1 && french?.length === 1;
     const matched = isOneBreath
       ? cutBeforeAlleluia(french, cut as readonly MassPageBlock[])
@@ -255,6 +272,9 @@ export function accompany(
     const held = endsOration ? conclusion.awaited : null;
     if (!endsOration) release(conclusion.awaited);
     conclusion.awaited = null;
+    // Rubriques cachées : « propre » s'annonce un bloc plus loin que dans les ancres.
+    const nature = shownById.get(`${id}-nature`);
+    if (nature !== undefined && !anchorIds.has(nature.id)) add(nature);
     waiting.push(id);
     pieces.forEach((piece, index) => {
       const pieceId = index === 0 ? id : `${id}-${index}`;
@@ -307,16 +327,15 @@ function joinFrench(french: readonly FrenchPiece[] | undefined): FrenchPiece | u
   return [first[0], paragraphs.length === 0 ? null : [paragraphs.join(' ')], isAfter];
 }
 
-/** Morceaux d'un bloc : un seul, sauf si un geste ou une note se glisse dans son texte. */
-function cutBlock(
-  block: MassPageBlock,
-  aids: readonly (readonly [number, readonly MassAid[]])[],
-): readonly MassPageBlock[] {
-  const sizes = aids.map(([letters]) => letters);
+/** Morceaux d'un bloc : un seul, sauf si un geste ou une note se glisse dans son texte, ou si son français s'interrompt. */
+function cutBlock(block: MassPageBlock, cuts: BlockAids | readonly FrenchPiece[]): readonly MassPageBlock[] {
+  const sizes = cuts.map(([letters]) => letters);
   if (sizes.length < 2 || !('runs' in block)) return [block];
-  return cutRuns(block.runs, sizes).map((runs, index) => {
-    if (index === 0) return { ...block, runs };
-    const spoken = joinRuns(runs);
+  const pieces = cutRuns(block.runs, sizes);
+  const words = cutSpoken(block.spoken, pieces);
+  return pieces.map((runs, index) => {
+    const spoken = words[index] ?? '';
+    if (index === 0) return { ...block, runs, spoken };
     const { id, partId } = block;
     return {
       ...{ id, partId, isPartTitle: false, kind: 'text', runs, spoken },

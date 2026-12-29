@@ -127,7 +127,8 @@ npm run contenu:app            # la copie dans l'app
   exception.
 - Un tag par phase validée, et `CHANGELOG.md` à jour.
 - Le dépôt est **public** depuis le 18 décembre 2026. Le propriétaire a décidé le 28 décembre 2026 que le statut du latin y suffit
-  (ADR 0006). Ni base ni texte de la bibliothèque n'y est versionné.
+  (ADR 0006). Aucune base n'y est versionnée ; de la bibliothèque, dix sources seulement, admises une par une
+  (`content/bibliotheque`, ADR 0016).
 
 ## Code
 

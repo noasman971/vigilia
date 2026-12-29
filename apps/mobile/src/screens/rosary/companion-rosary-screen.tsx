@@ -26,6 +26,7 @@ import { Chips, PillButton, RoundButton } from '../../ui/pills';
 import { BelowStatusBar, Screen } from '../../ui/screen';
 import { BeadPage } from './bead-page';
 import { openCompanionRosary, type CompanionPlace } from './companion-steps';
+import { DecadeMeditation } from './decade-meditation';
 import { hasMeditation, MysteryPage, speakMeditation } from './mystery-page';
 import { FooterFade, RosaryFooter } from './rosary-footer';
 import { describeRosaryLayout } from './rosary-layout';
@@ -80,8 +81,9 @@ function OpenRosary({ opened, rosaries }: OpenRosaryProps) {
   const goBack = useGoBack();
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [zoneHeight, setZoneHeight] = useState<number | null>(null);
+  const [isMeditationOpen, setMeditationOpen] = useState(false);
   const goToTop = () => scrollRef.current?.scrollTo({ y: 0, animated: false });
-  const { place, chain, mystery, move, press, changeSeries, finish } = useCompanionRosary(
+  const { place, chain, mystery, decadeMystery, move, press, changeSeries, finish } = useCompanionRosary(
     opened,
     rosaries,
     goToTop,
@@ -143,7 +145,16 @@ function OpenRosary({ opened, rosaries }: OpenRosaryProps) {
                   pendant={rosary.pendant}
                   {...{ chain, step, prayer, layout }}
                   onAct={act}
-                />
+                >
+                  {decadeMystery !== null && hasMeditation(decadeMystery) && (
+                    <DecadeMeditation
+                      mystery={decadeMystery}
+                      width={layout.columnWidth}
+                      isOpen={isMeditationOpen}
+                      onToggle={() => setMeditationOpen(!isMeditationOpen)}
+                    />
+                  )}
+                </BeadPage>
               )}
             </View>
           </ScrollView>

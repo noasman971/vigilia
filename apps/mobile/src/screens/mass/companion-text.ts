@@ -1,5 +1,6 @@
 /** Textes français qui accompagnent la messe, en morceaux à dessiner. Leurs marques : `<i>`, `<sup>`, `{rouge}` et ✠. Pur. */
-import { sliceRuns } from '../../prayer-text/line-breaker.ts';
+import { isReigningPope, REIGNING_POPE, type NameForms } from '../../preferences/settings.ts';
+import { joinRuns, sliceRuns } from '../../prayer-text/line-breaker.ts';
 import { RUN_STYLES, type PrayerRun, type RunStyle } from '../../prayer-text/runs.ts';
 import { normalize } from './companion-keys.ts';
 
@@ -33,6 +34,15 @@ export const readFrenchRuns = (text: string, base: RunStyle = RUN_STYLES.text): 
 /** Le même, sans ses marques : pour le lecteur d'écran. */
 export const readFrenchWords = (text: string): string => text.replace(/<[^>]+>|[{}]/gu, '');
 
+/**
+ * Le pape régnant nommé en français, là où le latin (`spoken`) le nomme : « notre Pape, N. ». Un autre nom n'a que ses formes
+ * latines, l'app n'en tire aucune française : « N. » reste.
+ */
+export const nameFrenchPope = (text: string, spoken: string, popeName: NameForms): string =>
+  isReigningPope(popeName) && spoken.includes(popeName.ablative)
+    ? text.replace(/(?<=\bpape,? )N\./iu, REIGNING_POPE.french)
+    : text;
+
 /** Rang du premier caractère après un nombre de lettres, comptées comme `normalize` les compte. */
 function findCut(text: string, letters: number): number {
   let count = 0;
@@ -43,6 +53,29 @@ function findCut(text: string, letters: number): number {
     index += character.length;
   }
   return text.length;
+}
+
+/**
+ * Mots du lecteur d'écran, coupés comme le latin : chaque morceau commence à ses deux premiers mots. La phrase a plus de lettres que
+ * le texte (« Rubrique », « signe de croix »), jamais moins : on les cherche à partir de là. « Texte : », qui suit une rubrique,
+ * ne finit pas un morceau : rien ne le suivrait.
+ */
+export function cutSpoken(spoken: string, pieces: readonly (readonly PrayerRun[])[]): readonly string[] {
+  const texts = pieces.map(joinRuns);
+  let letters = 0;
+  const starts = texts.map((text, rank) => {
+    if (rank === 0) return 0;
+    letters += normalize(texts[rank - 1] ?? '').length;
+    const [opening = ''] = text.split('✠', 1);
+    return spoken.indexOf(opening.trim().split(/\s+/u, 2).join(' '), findCut(spoken, letters));
+  });
+  if (starts.includes(-1)) return texts.map((text) => text.trim());
+  return starts.map((start, rank) =>
+    spoken
+      .slice(start, starts[rank + 1])
+      .replace(/\s*Texte :\s*$/u, '')
+      .trim(),
+  );
 }
 
 /** Coupe un bloc latin là où son français, ou un geste, se glisse. Les lettres d'une rubrique ne comptent pas. */

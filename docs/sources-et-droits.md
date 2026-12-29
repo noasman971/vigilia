@@ -9,10 +9,10 @@ Ce document n'est pas un avis juridique. Il dit ce qui a été lu et ce qui rest
   statut, preuve, fichier numérique, note, relecture (format plus bas).
 - **Liste blanche** : seuls les statuts `libre` et `licence_ouverte` se publient, dans la base de contenu comme dans la
   bibliothèque. Tout autre statut, même ajouté plus tard, reste dehors. Seuls le propriétaire et une preuve changent un statut.
-- **Neuf textes de la bibliothèque sont dans le dépôt**, admis un par un par le propriétaire
+- **Dix textes de la bibliothèque sont dans le dépôt**, admis un par un par le propriétaire
   ([ADR 0016](decisions/0016-le-melange-des-deux-versions.md), notes du 28 et du 29 décembre 2026) : `bible-fillion`, `bible-crampon-1894`,
-  `bible-glaire`, `chaine-d-or-marc`, `chaine-d-or-peronne`, `meditations-chapelet`, `messe-gueranger`, `messe-paroissien-1905` et
-  `messe-caloen-1882`, dans `content/bibliotheque/`. Les autres sont dans `content/private/`, que Git ignore ; le dépôt n'en porte que
+  `bible-glaire`, `chaine-d-or-marc`, `chaine-d-or-peronne`, `meditations-chapelet`, `messe-gueranger`, `messe-paroissien-1905`,
+  `messe-paroissien-1913` et `messe-caloen-1882`, dans `content/bibliotheque/`. Les autres sont dans `content/private/`, que Git ignore ; le dépôt n'en porte que
   les fiches.
 - La base de contenu porte la messe et l'office en latin ; la bibliothèque, base à part, les Bibles et les textes français
   ([architecture.md](architecture.md), « La bibliothèque »). Chacune a une version publique (publiable) et une version privée
@@ -245,7 +245,7 @@ pas dans le cache de GitHub Actions. Le fichier s'appelait `do-francais.json` en
 
 État au 29 décembre 2026. Preuves, éditions et fichiers : la fiche de chacune. Les textes de `bible-fillion`, `bible-crampon-1894`,
 `bible-glaire`, `chaine-d-or-marc`, `chaine-d-or-peronne`, `meditations-chapelet`, `messe-gueranger`,
-`messe-paroissien-1905` et `messe-caloen-1882` sont dans le dépôt, `content/bibliotheque/<id>/` ; tous les autres dans
+`messe-paroissien-1905`, `messe-paroissien-1913` et `messe-caloen-1882` sont dans le dépôt, `content/bibliotheque/<id>/` ; tous les autres dans
 `content/private/bibliotheque/<id>/`, hors du dépôt. Les sources publiables entrent dans la bibliothèque publique ; les autres,
 dans la bibliothèque d'essai seulement (`-- --prive`).
 
@@ -259,6 +259,7 @@ dans la bibliothèque d'essai seulement (`-- --prive`).
 | `meditations-chapelet` | Méditations des vingt mystères du chapelet, par le propriétaire | `licence_ouverte` | Relecture par un prêtre |
 | `messe-gueranger` | Explications de l'ordinaire de la messe, tirées de *L'Année liturgique* de Dom Guéranger, 1911 | `libre` | Une relecture humaine de la copie et des places |
 | `messe-paroissien-1905` | Français de l'ordinaire de la messe, *Paroissien romain très complet*, Mame, 1905 | `libre` | Une relecture humaine de la copie |
+| `messe-paroissien-1913` | Français du canon de la messe, *Nouveau paroissien romain*, Émile Solis, 1913 | `libre` | Une relecture humaine de la copie |
 | `messe-caloen-1882` | Français du propre de la messe, *Missel des fidèles* de Dom Gérard van Caloen, 1882, avec les traductions plus anciennes qu'il reprend (Dom Guéranger, Carrières…) | `libre` | Une relecture humaine de la copie |
 | `eglises-confessio` | Horaires de Confessio | `licence_ouverte` |  |
 | `eglises-localmass` | Horaires de LocalMass | `licence_ouverte` |  |

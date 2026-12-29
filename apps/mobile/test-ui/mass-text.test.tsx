@@ -3,11 +3,10 @@
 // jusqu'à la page ; ici, une douzaine de messes très différentes vont jusqu'aux textes montrés.
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { DEFAULT_ENGINE_SETTINGS } from '@vigilia/liturgy-engine';
 import { screen } from 'expo-router/testing-library';
 import { createOpenContent } from '../src/content/open-content';
 import type { WindowSize } from '../src/layout/screen-shape';
-import { createAppEngine } from '../src/liturgy/engine';
+import { createAppEngine, selectEngineSettings } from '../src/liturgy/engine';
 import { NO_MASS_WORDS } from '../src/companion/mass-words';
 import { DEFAULT_SETTINGS, type AppSettings } from '../src/preferences/settings';
 import { createSettingsSession } from '../src/preferences/stored-settings';
@@ -29,7 +28,7 @@ const content = createOpenContent(
   ),
   'public.sqlite',
 );
-const engine = createAppEngine(content.data, content.texts, DEFAULT_ENGINE_SETTINGS);
+const engine = createAppEngine(content.data, content.texts, selectEngineSettings(DEFAULT_SETTINGS));
 afterAll(() => content.close());
 
 type Case = {

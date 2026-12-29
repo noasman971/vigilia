@@ -76,7 +76,13 @@ function MysteryPicture({ series, rank, layout }: Pick<MysteryPageProps, 'series
 }
 
 /** Le passage de l'Écriture, en italique le long d'un filet rouge, puis la méditation. */
-function Meditation({ mystery, width }: { readonly mystery: CompanionMystery; readonly width: number }) {
+export function Meditation({
+  mystery,
+  width,
+}: {
+  readonly mystery: CompanionMystery;
+  readonly width: number;
+}) {
   const { colors } = useAppTheme();
   const { passage, reference, paragraphs } = mystery;
   return (

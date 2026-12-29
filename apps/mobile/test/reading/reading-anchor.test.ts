@@ -111,6 +111,20 @@ describe('la ligne lue', () => {
     }
   });
 
+  it('suit son texte sous un autre nom : le bloc entier, son français, son latin', () => {
+    const find = (lost: string, ...ids: readonly string[]) =>
+      locateAnchor(
+        { ...anchorAtBlock(lost), part: 0.5, fallbackIds: ['canon-8'] },
+        [...ids, 'canon-8'].map((id) => block(id, 'canon')),
+      )?.anchor;
+    expect(find('canon-6-2', 'canon-5', 'canon-6')).toEqual(anchorAtBlock('canon-6'));
+    expect(find('canon-6-2', 'canon-6-fr', 'canon-6-2-fr')).toEqual(anchorAtBlock('canon-6-2-fr'));
+    expect(find('canon-6', 'canon-6-fr')).toEqual(anchorAtBlock('canon-6-fr'));
+    expect(find('canon-6-fr', 'canon-6')).toEqual(anchorAtBlock('canon-6'));
+    // Un autre bloc de la partie n'est pas le même texte.
+    expect(find('canon-6', 'canon')).toEqual(anchorAtBlock('canon-8'));
+  });
+
   it('passe au bloc suivant de la partie si le sien disparaît, sinon au titre', () => {
     const lost = readAnchor(BLOCKS, ruleOver(before), 140);
     const withoutLatin = BLOCKS.filter(({ id }) => id !== 'introit-la');

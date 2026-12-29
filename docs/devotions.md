@@ -99,7 +99,7 @@ textes).
 |---|---|---|
 | Latin : signe de croix, *Credo*, *Pater*, *Ave*, *Glória Patri* | Base de contenu, adresses ci-dessous | Prêts |
 | Français : ces cinq prières, celles des documents, les méditations | Document `rosary` de la bibliothèque, tiré de cinq documents du propriétaire | **Droits non réglés** : bibliothèque privée seulement |
-| Méditations et titres des mystères, versets cités d’après la Bible Glaire | Document `rosaries`, part `mysteries` (fiche `meditations-chapelet`) | CC BY-SA 4.0 : dans le dépôt et dans l'app publique |
+| Méditations et titres des mystères, passages de l'Écriture et versets cités d’après la Bible Glaire | Document `rosaries`, part `mysteries` (fiche `meditations-chapelet`) | CC BY-SA 4.0 : dans le dépôt et dans l'app publique |
 | Nom et fruit des mystères, autres chapelets | Document `rosaries` de la bibliothèque (fiche `chapelets`) | **Droits non réglés**, à relire par un prêtre : bibliothèque privée seulement |
 
 - **Rien n'est changé** dans les mots, fautes comprises. Seule la typographie l'est : guillemets, apostrophes, espaces, sauts de
@@ -112,7 +112,9 @@ textes).
   méditations ; `rosaries` ajoute le nom et le fruit des mystères, et d'autres chapelets.
 - **Dans la bibliothèque publique**, les méditations viennent de `rosaries` : les versets cités y sont de la Bible Glaire, et « […] » marque deux citations sans auteur nommé. Si
   `rosary` est là, ses méditations entières passent devant.
-- **Sans les textes privés** : forme `latin`, les méditations publiées, sans passage ni fruit, et pas de Miséricorde. Le dessin est le même
+- **Passages de l'Écriture publiés** (demande du propriétaire, 29 décembre 2026) : les vingt références de ses documents, avec le texte de la
+  Bible Glaire du dépôt, mot pour mot, à la place d'une traduction sans origine connue. Un test les compare verset par verset.
+- **Sans les textes privés** : forme `latin`, les passages et les méditations publiés, sans fruit, et pas de Miséricorde. Le dessin est le même
   (`apps/mobile/src/companion/public-rosaries.ts`). L'app ne propose alors ni la forme ni la langue.
 
 Adresses latines : *Pater* `CP [Pater noster]`, *Ave* `CP [Ave Maria]`, *Glória Patri* `CP [Gloria]`, Symbole des Apôtres
@@ -128,8 +130,10 @@ Adresses latines : *Pater* `CP [Pater noster]`, *Ave* `CP [Ave Maria]`, *Glória
 | Latine (`latin`), 72 pas | Comme la simplifiée | Page du mystère, *Pater*, dix *Ave*, *Glória Patri* | Rien |
 
 - **Une prière par page, jamais deux.** Celles qui se suivent sur un même grain sont autant de pas : le grain reste allumé.
-- **La page du mystère** ouvre chaque dizaine : sa gravure, son nom, son fruit, le passage de l'Écriture, la méditation. En forme
-  `latin` : le nom et la gravure. Le thème « Église » n'a pas d'image.
+- **La page du mystère** ouvre chaque dizaine : sa gravure, son nom, son fruit, le passage de l'Écriture, la méditation. Sans aucune
+  bibliothèque : le nom et la gravure. Le thème « Église » n'a pas d'image.
+- **« Méditer ce mystère »**, sous chaque prière de la dizaine : le même passage et la même méditation, repliés. Ouverts, ils le restent
+  d'un grain à l'autre (29 décembre 2026 : le propriétaire ne trouvait pas ses méditations, montrées à la seule page du mystère).
 - **Reprise** : trois heures, au même pas. Changer la forme dans Réglages oublie la place. Si la forme a changé autrement (textes
   arrivés entre-temps), l'app reprend au même grain.
 - **Langue des prières** : latin, français ou les deux. Une prière qui n'existe qu'en français se montre en français.

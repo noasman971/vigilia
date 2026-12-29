@@ -10,10 +10,10 @@ import { openApp, takeReadyPhone } from './support/phone';
 const TEXTS = join(__dirname, '../../../content/bibliotheque');
 const readJson = (path: string) => JSON.parse(readFileSync(join(TEXTS, path), 'utf8')) as unknown;
 const { documents } = readJson('messe-gueranger/messe.json') as { documents: Record<string, unknown> };
-/** Le français des deux vieux livres, comme la construction le réunit. */
+/** Le français des trois vieux livres, comme la construction le réunit. */
 const french: object = Object.assign(
   {},
-  ...['messe-paroissien-1905', 'messe-caloen-1882'].flatMap((id) =>
+  ...['messe-paroissien-1905', 'messe-paroissien-1913', 'messe-caloen-1882'].flatMap((id) =>
     readdirSync(join(TEXTS, id))
       .filter((name) => name.endsWith('.json'))
       .map((name) => (readJson(`${id}/${name}`) as { parts: Record<string, object> }).parts['mass/french']),

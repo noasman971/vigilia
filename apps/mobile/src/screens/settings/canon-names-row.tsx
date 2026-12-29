@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { cleanName, MAX_NAME_LENGTH, type NameForms } from '../../preferences/settings';
+import { cleanName, MAX_NAME_LENGTH, orReigningPope, type NameForms } from '../../preferences/settings';
 import { useSettings } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
@@ -52,9 +52,8 @@ function useNameDraft(key: CanonNameField['key']) {
   const save = useEffectEvent(() => {
     if (!isPending.current) return;
     isPending.current = false;
-    updateSettings({
-      [key]: { accusative: cleanName(draft.accusative), ablative: cleanName(draft.ablative) },
-    });
+    const typed = { accusative: cleanName(draft.accusative), ablative: cleanName(draft.ablative) };
+    updateSettings({ [key]: key === 'popeName' ? orReigningPope(typed) : typed });
   });
   useEffect(() => {
     const timer = setTimeout(() => save(), SAVE_DELAY);
@@ -89,7 +88,7 @@ function PersonName({ field }: { readonly field: CanonNameField }) {
         />
       ))}
       <AppText type="small" family={FONT.text} tone="inkSoft">
-        {describeNameState(saved)}
+        {describeNameState(field.key, saved)}
       </AppText>
     </View>
   );

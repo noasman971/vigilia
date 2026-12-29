@@ -33,7 +33,8 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   const words = useMassWords();
   const { date, massNumber } = heading;
   const { settings } = useSettings();
-  const { language, massForm, showGestures, showExplanations, showServerCues, showRubrics } = settings;
+  const { language, massForm, showGestures, showExplanations, showServerCues, showRubrics, popeName } =
+    settings;
   const { name: themeName } = useAppTheme();
   // « Église » n'a aucune image : une gravure y laisserait un blanc.
   const showEngravings = settings.showEngravings && themeName !== 'church';
@@ -45,7 +46,9 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   const companion = useMemo(
     () => ({
       ...{ anchors: companionAnchors, words },
-      settings: { language, massForm, showGestures, showExplanations, showServerCues, showRubrics },
+      settings: {
+        ...{ language, massForm, showGestures, showExplanations, showServerCues, showRubrics, popeName },
+      },
     }),
     [
       companionAnchors,
@@ -56,6 +59,7 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
       showExplanations,
       showServerCues,
       showRubrics,
+      popeName,
     ],
   );
   const whole = useMemo(

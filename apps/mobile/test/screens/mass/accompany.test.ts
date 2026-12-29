@@ -3,9 +3,15 @@ import { describe, expect, it } from 'vitest';
 import type { MassWords } from '../../../src/companion/mass-words.ts';
 import { accompany, type AccompanySettings } from '../../../src/screens/mass/accompany.ts';
 import { keyOf, normalize } from '../../../src/screens/mass/companion-keys.ts';
-import { cutRuns, readFrenchWords } from '../../../src/screens/mass/companion-text.ts';
+import {
+  cutRuns,
+  cutSpoken,
+  nameFrenchPope,
+  readFrenchWords,
+} from '../../../src/screens/mass/companion-text.ts';
 import type { MassPageBlock } from '../../../src/screens/mass/mass-page.ts';
 import { RUN_STYLES } from '../../../src/prayer-text/runs.ts';
+import { DEFAULT_SETTINGS, REIGNING_POPE } from '../../../src/preferences/settings.ts';
 
 const text = (id: string, words: string): MassPageBlock => ({
   ...{ id, partId: 'lorem', isPartTitle: false, kind: 'text', spaceBefore: 1, spoken: words },
@@ -35,6 +41,7 @@ const WORDS: MassWords = {
 const SETTINGS: AccompanySettings = {
   ...{ language: 'both', massForm: 'low', showGestures: true, showExplanations: true },
   ...{ showServerCues: false, showRubrics: false, showEngravings: false },
+  popeName: DEFAULT_SETTINGS.popeName,
 };
 const run = (settings: Partial<AccompanySettings> = {}, words = WORDS) =>
   accompany(BLOCKS, BLOCKS, words, { ...SETTINGS, ...settings }, 'white');
@@ -264,7 +271,7 @@ describe('un français d’un trait, sous un latin qu’une note coupe', () => {
     const verse = ['Lorem ipsum. Allelúja, allelúja.', 'Verset inventé. Alleluia, alleluia.', 'Lorem ipsum.'];
     const [words, translation, letters] = verse as [string, string, string];
     expect(read(words, translation, letters)).toEqual([
-      ...['Lorem ipsum. Allelúja, allelúja.', 'Verset inventé.', 'explanation'],
+      ...['Lorem ipsum.', 'Verset inventé.', 'explanation'],
       ...['Allelúja, allelúja.', 'Alleluia, alleluia.'],
     ]);
     expect(read(words, translation, letters, 'french')).toEqual([
@@ -283,6 +290,65 @@ describe('un français d’un trait, sous un latin qu’une note coupe', () => {
   });
 });
 
+describe('un français qui s’interrompt : le vieux livre n’a pas tous les mots du latin', () => {
+  const block = text('c', 'Lorem ipsum: sed et dolor, et amet.');
+  const key = `lorem|${keyOf(block)}`;
+  const pieces: MassWords['french'][string] = [
+    [normalize('Lorem ipsum').length, ['Début inventé.']],
+    [normalize('sed et dolor').length, null],
+    [0, ['Suite inventée.']],
+  ];
+  const note = { kind: 'n', text: 'Note inventée.' } as const;
+  const read = (
+    language: AccompanySettings['language'],
+    french = pieces,
+    aids: MassWords['aids'] = { [`${key}|1`]: [[99, [[0, '']]]] },
+  ) => {
+    const all: MassWords = { french: { [key]: french }, aids, notes: [note] };
+    const { blocks } = accompany([block], [block], all, { ...SETTINGS, language }, 'white');
+    return blocks.map((shown) => ('spoken' in shown ? shown.spoken : shown.kind));
+  };
+
+  it('le latin se coupe comme lui, chaque mot dit une fois, et l’explication reste devant', () => {
+    expect(read('both')).toEqual([
+      ...['Note inventée.', 'Lorem ipsum:', 'Début inventé.'],
+      ...['sed et dolor,', 'et amet.', 'Suite inventée.'],
+    ]);
+  });
+
+  it('en français seul, ces mots-là restent en latin, à leur place', () => {
+    expect(read('french')).toEqual(['Note inventée.', 'Début inventé.', 'sed et dolor,', 'Suite inventée.']);
+  });
+
+  it('en latin seul, rien ne le coupe', () => {
+    expect(read('latin')).toEqual(['Note inventée.', 'Lorem ipsum: sed et dolor, et amet.']);
+  });
+
+  it('deux notes coupent ce latin à leur place, et non à celle du français', () => {
+    const cut = normalize('Lorem ipsum: sed et').length;
+    const aids: MassWords['aids'] = {
+      [`${key}|1`]: [
+        [cut, [[0, '']]],
+        [99, [[0, '']]],
+      ],
+    };
+    const latin = read('both', pieces, aids).filter((words) => !/inventé/u.test(words));
+    expect(latin).toEqual(['Lorem ipsum: sed et', 'dolor, et amet.']);
+  });
+
+  it('un français qui manque au début ou à la fin n’est pas interrompu : le latin reste entier', () => {
+    const [first, gap, last] = pieces as [
+      (typeof pieces)[number],
+      (typeof pieces)[number],
+      (typeof pieces)[number],
+    ];
+    expect(read('both', [gap, last])).toEqual([
+      ...['Note inventée.', 'Lorem ipsum: sed et dolor, et amet.', 'Suite inventée.'],
+    ]);
+    expect(read('both', [first, gap])).toHaveLength(3);
+  });
+});
+
 it('couper un texte n’en perd pas une lettre', () => {
   const runs = [{ ...RUN_STYLES.text, text: 'Lorem ipsum, dolor sit amet.' }];
   const pieces = cutRuns(runs, [normalize('Lorem ipsum').length, 99]);
@@ -295,6 +361,54 @@ it('couper un texte n’en perd pas une lettre', () => {
         .join(''),
     ),
   ).toBe(normalize(runs[0]!.text));
+});
+
+describe('ce que dit le lecteur d’écran, coupé comme le latin', () => {
+  const runs = (...texts: readonly string[]) => texts.map((words) => [{ ...RUN_STYLES.text, text: words }]);
+
+  it('chaque morceau garde ses rubriques et ses croix', () => {
+    const spoken =
+      'Rubrique : Dolor. Texte : Lorem et dolor, signe de croix ipsum. Rubrique : Amet. Texte : Sit.';
+    expect(cutSpoken(spoken, runs('Dolor. Lorem et ', 'dolor, ✠ ipsum. Amet. Sit.'))).toEqual([
+      'Rubrique : Dolor. Texte : Lorem et',
+      'dolor, signe de croix ipsum. Rubrique : Amet. Texte : Sit.',
+    ]);
+  });
+
+  it('un morceau qui commence comme le premier se cherche après lui', () => {
+    expect(
+      cutSpoken('Lorem ipsum dolor. Lorem ipsum amet.', runs('Lorem ipsum dolor. ', 'Lorem ipsum amet.')),
+    ).toEqual(['Lorem ipsum dolor.', 'Lorem ipsum amet.']);
+  });
+
+  it('« Texte : » ne finit pas un morceau : la coupe suit une rubrique', () => {
+    const spoken = 'Lorem ipsum. Rubrique : Dolor. Texte : Sit amet.';
+    expect(cutSpoken(spoken, runs('Lorem ipsum. Dolor. ', 'Sit amet.'))).toEqual([
+      'Lorem ipsum. Rubrique : Dolor.',
+      'Sit amet.',
+    ]);
+  });
+
+  it('un mot introuvable dans la phrase : les mots du latin, sans rien perdre', () => {
+    expect(cutSpoken('Lorem ipsumdolor.', runs('Lorem ', 'ip sum dolor.'))).toEqual([
+      'Lorem',
+      'ip sum dolor.',
+    ]);
+  });
+});
+
+describe('le pape nommé en français', () => {
+  const { latin } = REIGNING_POPE;
+  it('à la place de « N. », là où le latin le nomme ; l’évêque garde « N. »', () => {
+    expect(nameFrenchPope('Pour notre Pape, N., et notre Évêque, N.', 'Lorem Leone', latin)).toBe(
+      'Pour notre Pape, Léon, et notre Évêque, N.',
+    );
+  });
+  it('« N. » reste sans lui dans le latin, ou avec un autre nom saisi', () => {
+    expect(nameFrenchPope('notre Pape, N.,', 'Lorem N.', latin)).toBe('notre Pape, N.,');
+    const typed = { accusative: 'Nomen', ablative: 'Nomine' };
+    expect(nameFrenchPope('notre Pape, N.,', 'Lorem Nomine', typed)).toBe('notre Pape, N.,');
+  });
 });
 
 it('le lecteur d’écran ne dit pas les marques', () => {

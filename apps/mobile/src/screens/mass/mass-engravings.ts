@@ -22,17 +22,19 @@ export type EngravingBlock = ReadingBlock & {
 
 /** Un bloc du texte, latin ou français. */
 type TextBlock = MassPageBlock | CompanionBlock;
+/** La partie, en latin seul : les prières se trouvent à leurs premiers mots, même si leur français est seul à l'écran. */
+type LatinBlocks = readonly MassPageBlock[];
 
 type EngravingRule = {
   readonly findGravure: (blocks: readonly TextBlock[]) => GravureName | null;
   /** Rang du bloc devant lequel la gravure se pose ; -1 : pas de gravure. */
-  readonly findPlace: (blocks: readonly TextBlock[]) => number;
+  readonly findPlace: (blocks: readonly TextBlock[], latin: LatinBlocks) => number;
 };
 
 /** Blanc avant une gravure, en corps du texte : sous un titre, ailleurs. */
 const SPACE_EM = { underTitle: 0.3, inText: 0.9 } as const;
 
-const startsWith = (block: TextBlock, opening: RegExp): boolean =>
+const startsWith = (block: MassPageBlock, opening: RegExp): boolean =>
   (block.kind === 'text' || block.kind === 'dropCap') && opening.test(joinRuns(block.runs));
 
 /** Sous le titre de la partie. */
@@ -47,8 +49,9 @@ const isAnnouncement = (block: TextBlock | undefined): boolean =>
   block?.kind === 'nature' || (block?.kind === 'rubric' && /:\s*$/.test(joinRuns(block.runs)));
 
 /** Devant une prière, et devant ce qui l'annonce. */
-const beforePrayer = (opening: RegExp) => (blocks: readonly TextBlock[]) => {
-  let place = blocks.findIndex((block) => startsWith(block, opening));
+const beforePrayer = (opening: RegExp) => (blocks: readonly TextBlock[], latin: LatinBlocks) => {
+  const prayerId = latin.find((block) => startsWith(block, opening))?.id;
+  let place = blocks.findIndex(({ id }) => id === prayerId || id === `${prayerId}-fr`);
   while (isAnnouncement(blocks[place - 1])) place -= 1;
   return place;
 };
@@ -85,16 +88,20 @@ const ENGRAVING_RULES: Partial<Readonly<Record<MassPartKey, readonly EngravingRu
   'last-gospel': [{ findGravure: (blocks) => findEvangelist(blocks) ?? 'ev-jn', findPlace: underTitle }],
 };
 
-/** Texte d'une partie, avec ses gravures. */
+/**
+ * Texte d'une partie, avec ses gravures.
+ * @param latin La même partie, en latin seul.
+ */
 export function insertEngravings(
   key: MassPartKey,
   texts: readonly TextBlock[],
+  latin: LatinBlocks,
   color: LiturgicalColor,
 ): readonly (TextBlock | EngravingBlock)[] {
   const engravings = new Map<number, EngravingBlock>();
   for (const { findGravure, findPlace } of ENGRAVING_RULES[key] ?? []) {
     const gravure = findGravure(texts);
-    const rank = findPlace(texts);
+    const rank = findPlace(texts, latin);
     const before = texts[rank - 1];
     const next = texts[rank];
     if (gravure === null || before === undefined || next === undefined) continue;

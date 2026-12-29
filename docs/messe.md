@@ -295,6 +295,10 @@ signaler au propriétaire, qui saisira les deux formes de chaque nom.
 Seules les marques « N.p » et « N.b » reçoivent le nom. L'Exsultet de la Vigile pascale et l'oraison pour le
 pape du Vendredi saint ont « N. » sans marque dans la base : ils le gardent, nom réglé ou non.
 
+Dans l'app, le pape régnant est nommé d'office (propriétaire, 29 décembre 2026) : Léon XIV, « Leonem » et « Leone », les formes que DO
+donne à ce nom, et « Léon » en français (`REIGNING_POPE`, `apps/mobile/src/preferences/settings.ts`). Un nom effacé le remet ; un autre
+nom saisi prend sa place. À changer là au prochain pape. L'évêque se saisit ; le remplir selon la position est à l'étude.
+
 ## Mémoires
 
 Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémoraisons (lot P11) » ; ADR
@@ -641,11 +645,19 @@ L'app change l'affichage, jamais un texte ni une règle. Le choix du propriétai
 - **La feuille des parties** ne liste que les parties de la page. À la messe chantée, avec les notes, les prières après la messe
   basse n'y sont pas. Une partie omise y reste, avec « pas aujourd'hui » ou « pas à cette messe ».
 - **Là où le français manque** : le latin entier, avec ses rubriques. Rien ne dit un manque.
-- **Le français public** vient de deux livres du domaine public : l'ordinaire du *Paroissien romain très complet* (Mame, 1905, 182 textes) et
-  le propre du *Missel des fidèles* de Dom van Caloen (1882, 3110 textes). Un texte par bloc latin, posé dessous
+- **Le français public** vient de trois livres du domaine public : l'ordinaire du *Paroissien romain très complet* (Mame, 1905, 177 textes), le
+  canon du *Nouveau paroissien romain* (Émile Solis, 1913, 33 textes) et le propre du *Missel des fidèles* de Dom van Caloen (1882, 3110 textes). Un texte par bloc latin, posé dessous
   (`readPrintedFrench`, `mass-words.ts`). Mots et orthographe du livre gardés.
-- **Il manque** presque tout le canon : les deux livres y mettent une prière pour les fidèles, et non une traduction. Et les fêtes
-  d'après 1882 : Christ-Roi, Sainte Famille, saint Joseph artisan, messe de l'Assomption de 1950, rites de 1955.
+- **Au canon**, « sed et beáti Joseph, ejúsdem Vírginis Sponsi » reste en latin entre deux morceaux de français : ces mots datent de 1962. Le
+  latin ne se coupe là que si le français se montre (`hasGap`, `accompany.ts`).
+- **Reste en latin au canon** : saint Joseph ; le *Communicántes* et le *Hanc ígitur* propres à Noël, à l'Épiphanie,
+  au Jeudi saint, à Pâques, à l'Ascension, à la Pentecôte et à leurs octaves ; le *Qui prídie* du Jeudi saint ; à la Vigile
+  pascale, la fin du canon (« Per ipsum », « omnis honor, et glória », « Per ómnia sǽcula sæculórum »), que la base y coupe et y écrit
+  autrement.
+- **Il manque** aussi les fêtes d'après 1882 : Christ-Roi, Sainte Famille, saint Joseph artisan, messe de l'Assomption de 1950, rites de
+  1955.
+- **Noms du pape et de l'évêque** : ils ne changent pas la clé du *Te ígitur* (`CANON_NAMES`, `companion-keys.ts`). Le français dit « notre
+  Pape, Léon » pour le pape régnant, là où le latin le nomme ; pour un autre nom saisi, et pour l'évêque, il garde le « N. » du livre.
 - **Part des textes dits qui ont leur français**, messes de 2020 à 2050, chaque texte compté une fois par messe :
 
   | Partie | Toutes les messes | Le dimanche |
@@ -658,7 +670,7 @@ L'app change l'affichage, jamais un texte ni une règle. Le choix du propriétai
   | Offertoire | 99,6 % | 99,6 % |
   | Secrète | 95,4 % | 97,9 % |
   | Préface | 98,9 % | 99,5 % |
-  | Canon | 21 % | 21 % |
+  | Canon | 99,3 % | 99,4 % |
   | Communion | 97,2 % | 97,4 % |
   | Postcommunion | 98 % | 99,2 % |
 - **Une seule traduction à la fois** : dans l'app d'essai, le français du missel du Barroux (`mass/words`) prend toute la place. Les vieux

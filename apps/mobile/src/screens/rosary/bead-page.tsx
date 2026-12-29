@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { TwoTongues } from '../../companion/prayer-words';
 import type { BeadChain, RosaryBeadStep } from '../../companion/texts';
@@ -21,10 +22,13 @@ type BeadPageProps = {
   readonly prayer: PrayerTongues | null;
   readonly layout: RosaryLayout;
   readonly onAct: StepHeadProps['onAct'];
+  /** Sous la prière : la méditation de la dizaine, si l'app l'a. */
+  readonly children?: ReactNode;
 };
 
 /** Un grain : le chapelet et son compte, le nom de la prière, son texte. Une seule prière, jamais deux. */
-export function BeadPage({ chain, rank, pendant, step, prayer, layout, onAct }: BeadPageProps) {
+export function BeadPage(props: BeadPageProps) {
+  const { chain, rank, pendant, step, prayer, layout, onAct, children } = props;
   const { showRosaryText } = useSettings().settings;
   const { isLandscape, ringHeight, columnWidth } = layout;
   return (
@@ -43,6 +47,7 @@ export function BeadPage({ chain, rank, pendant, step, prayer, layout, onAct }: 
             <TwoTongues {...prayer} />
           </View>
         )}
+        {showRosaryText && children}
       </View>
     </View>
   );

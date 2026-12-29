@@ -22,9 +22,15 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
-- **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905 et le propre du *Missel des fidèles*
-  de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3292 textes. Restent en
-  latin le canon, sauf quelques prières, et les fêtes créées après 1882 (ADR 0016 ; `docs/messe.md`).
+- **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905, le canon d'un paroissien de 1913 et
+  le propre du *Missel des fidèles* de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3320 textes. Restent en
+  latin saint Joseph au canon, ajouté en 1962, le *Communicántes* et le *Hanc ígitur* des grandes fêtes et de leurs octaves, et les fêtes
+  créées après 1882 (ADR 0016 ; `docs/messe.md`).
+- **Léon XIV est nommé d'office au canon** (29 décembre 2026), en latin et en français. Un autre nom se saisit toujours dans Réglages.
+- **Un passage de l'Écriture à chaque mystère du chapelet**, d'après la Bible Glaire, et « Méditer ce mystère » sous chaque prière de la
+  dizaine (29 décembre 2026 ; `docs/devotions.md`).
+- **Corrigé** (29 décembre 2026) : en français seul, les gravures du canon reviennent ; en changeant de langue, la page reste à la prière
+  lue ; rubriques cachées, « propre » et les repères du *Communicántes* et du *Hanc ígitur* se montrent.
 - **Des explications de la messe dans l'app publique** (29 décembre 2026) : 73 passages de Dom Guéranger, *L'Année liturgique*, 1911, domaine
   public, chacun à sa place dans la messe, basse ou chantée. « Notes explicatives » les cache. L'app d'essai garde celles du
   propriétaire (ADR 0016).

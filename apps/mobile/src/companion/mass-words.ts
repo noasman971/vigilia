@@ -44,18 +44,28 @@ export const NO_MASS_WORDS: MassWords = { french: {}, aids: {}, notes: [] };
 
 /**
  * Français tiré de livres du domaine public (`mass/french`), par « partie|clé du bloc » (`keyOf`) : un texte par bloc latin, un
- * alinéa par ligne, et la page d'où il vient, que l'app ne montre pas.
+ * alinéa par ligne, et la page d'où il vient, que l'app ne montre pas. En morceaux quand le livre, plus vieux que notre latin,
+ * n'a pas tous ses mots : `null` les laisse en latin.
  */
-type PrintedFrench = { readonly text: string; readonly page: string };
+type PrintedFrench = { readonly page: string } & (
+  | { readonly text: string }
+  | { readonly pieces: readonly (readonly [letters: number, text: string | null])[] }
+);
 
-/** Même forme que le français d'un missel : un seul morceau, sans coupure. */
+const readPieces = (printed: PrintedFrench): readonly FrenchPiece[] =>
+  'text' in printed
+    ? [[0, printed.text.split('\n')]]
+    : printed.pieces.map(([letters, text]): FrenchPiece => [letters, text?.split('\n') ?? null]);
+
+/** Même forme que le français d'un missel. */
 function readPrintedFrench(library: Library): MassWords['french'] {
   const printed = library.readDocument('mass/french');
   if (!isRecord(printed)) return {};
   return Object.fromEntries(
-    Object.entries(printed as Readonly<Record<string, PrintedFrench>>).map(
-      ([key, { text }]): [string, readonly FrenchPiece[]] => [key, [[0, text.split('\n')]]],
-    ),
+    Object.entries(printed as Readonly<Record<string, PrintedFrench>>).map(([key, text]) => [
+      key,
+      readPieces(text),
+    ]),
   );
 }
 

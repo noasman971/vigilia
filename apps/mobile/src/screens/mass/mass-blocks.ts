@@ -70,7 +70,8 @@ function addEngravings(blocks: readonly TextBlock[], { page, heading }: MassBloc
     const part = page.parts.find(({ id }) => id === partId);
     // Omise, ou dite plus loin (Gloria des Quatre-Temps de la Pentecôte) : une ligne, sans gravure.
     if (part === undefined || part.isOmitted) return own;
-    return insertEngravings(part.key, own, heading.lampColor);
+    const latin = page.blocks.filter((block) => block.partId === partId);
+    return insertEngravings(part.key, own, latin, heading.lampColor);
   });
 }
 

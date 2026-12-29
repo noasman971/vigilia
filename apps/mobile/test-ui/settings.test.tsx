@@ -156,11 +156,24 @@ it('« Église » n’allume aucune gravure', async () => {
 it('les noms du canon se saisissent sous une ligne repliée, et se gardent sans leurs blancs', async () => {
   const user = userEvent.setup();
   await openApp('/reglages');
-  await user.press(screen.getByRole('button', { name: /^Noms au canon\. Pape : N\., évêque : N\./ }));
-  await user.type(screen.getByLabelText('Pape, accusatif'), ' Leonem ');
-  await user.type(screen.getByLabelText('Pape, ablatif'), 'Leone');
+  await user.press(screen.getByRole('button', { name: /^Noms au canon\. Pape : Leone, évêque : N\./ }));
+  await user.type(screen.getByLabelText('Évêque, accusatif'), ' Nomen ');
+  await user.type(screen.getByLabelText('Évêque, ablatif'), 'Nomine');
   // Gardés après une pause, pas à chaque lettre.
   await act(async () => void jest.advanceTimersByTime(1000));
+  expect(loadSettings(preferences).bishopName).toEqual({ accusative: 'Nomen', ablative: 'Nomine' });
+  expect(
+    screen.getByRole('button', { name: /^Noms au canon\. Pape : Leone, évêque : Nomine/ }),
+  ).toBeOnTheScreen();
+});
+
+it('le nom du pape effacé, c’est de nouveau le pape régnant', async () => {
+  const user = userEvent.setup();
+  await openApp('/reglages');
+  await user.press(screen.getByRole('button', { name: /^Noms au canon/ }));
+  await user.clear(screen.getByLabelText('Pape, accusatif'));
+  await user.clear(screen.getByLabelText('Pape, ablatif'));
+  await act(async () => void jest.advanceTimersByTime(1000));
   expect(loadSettings(preferences).popeName).toEqual({ accusative: 'Leonem', ablative: 'Leone' });
-  expect(screen.getByRole('button', { name: /^Noms au canon\. Pape : Leone/ })).toBeOnTheScreen();
+  expect(screen.getByText('Au canon : « Leone », et « Léon » en français.')).toBeOnTheScreen();
 });

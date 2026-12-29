@@ -4,7 +4,7 @@
  * Un réglage n'est montré que s'il agit. Les autres, et ceux du chapelet en cours, sont dans `HIDDEN_SETTINGS`, avec la
  * raison : un test vérifie que chaque réglage de l'app est montré une fois, ou caché avec sa raison.
  */
-import type { AppSettings, NameForms } from '../../preferences/settings.ts';
+import { REIGNING_POPE, type AppSettings, type NameForms } from '../../preferences/settings.ts';
 import {
   NUMBER_WORDS,
   RUBRIC_WORDS,
@@ -170,9 +170,9 @@ export type CanonNameField = {
   readonly examples: NameForms | null;
 };
 
-/** Noms au canon. L'exemple est celui de Divinum Officium (`docs/messe.md`) ; l'app ne décline rien. */
+/** Noms au canon. L'exemple est le pape régnant, nommé d'office ; l'app ne décline rien. */
 export const CANON_NAME_FIELDS: readonly CanonNameField[] = [
-  { key: 'popeName', label: 'Pape', examples: { accusative: 'Leonem', ablative: 'Leone' } },
+  { key: 'popeName', label: 'Pape', examples: REIGNING_POPE.latin },
   { key: 'bishopName', label: 'Évêque', examples: null },
 ];
 

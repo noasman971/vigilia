@@ -14,6 +14,8 @@ International (CC BY-SA 4.0)**, et non sous la licence du code de Vigilia (MPL-2
 
 ## Citations
 
+- Le passage de l'Écriture de chaque mystère (`passage`, à la référence `reference`) vient de la Bible Glaire, d'après Wikisource,
+  CC BY-SA 4.0 (`../bible-glaire/LICENCE.md`), mot pour mot. Ajouté le 29 décembre 2026.
 - Les versets cités viennent de la Bible Glaire, d'après Wikisource, CC BY-SA 4.0 (`../bible-glaire/LICENCE.md`) : Luc 22, 42 ; Jean 18, 37 ;
   Luc 23, 46 ; Matthieu 3, 17 ; Marc 1, 15 ; Luc 9, 35. Jean 2, 4 est rapporté au style indirect. Ils remplacent, le 28 décembre 2026, une
   traduction dont l'origine n'est pas connue.

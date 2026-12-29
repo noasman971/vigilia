@@ -123,28 +123,42 @@ pour l'app publique.
 - **Écartés** : le *Liber Sacramentorum* de Schuster (traducteur français non trouvé, droits non prouvés) ; le missel de Dom Lefebvre (libre
   en 2037).
 
-### Note du 29 décembre 2026 : le français de la messe, de deux vieux livres
+### Note du 29 décembre 2026 : le français de la messe, de trois vieux livres
 
 Demande du propriétaire : prendre les anciens missels et paroissiens du domaine public, l'ordinaire et le propre en même temps.
 
 | Source | Droits | Taille |
 |---|---|---|
-| `messe-paroissien-1905` : 182 textes de l'ordinaire et des préfaces | Domaine public : livre anonyme, approuvé en 1905 | 0,1 Mo |
+| `messe-paroissien-1905` : 177 textes de l'ordinaire et des préfaces | Domaine public : livre anonyme, approuvé en 1905 | 0,1 Mo |
+| `messe-paroissien-1913` : 33 textes, le canon | Domaine public : livre anonyme, approuvé à Malines le 31 décembre 1913 | 0,02 Mo |
 | `messe-caloen-1882` : 3110 textes, le propre surtout | Domaine public : livre de 1882, traductions reprises comprises ; auteur mort en 1932 | 1,7 Mo |
 
-- **Document `mass/french`**, fait à deux sources (`parts`) : une clé par bloc latin, un texte, sa page. Il n'a ni geste ni consigne.
+- **Document `mass/french`**, fait à trois sources (`parts`) : une clé par bloc latin, un texte, sa page. Il n'a ni geste ni consigne.
 - **Un texte entre s'il rend tout le latin de l'app, et lui seul.** Copie d'après l'image, puis contrôle par un autre lecteur. Quand le latin
   du livre diffère par des mots, deux juges séparés ; un seul refus suffit. Une phrase que le livre saute fait refuser le texte.
-- **Refusées : les prières libres.** En face du canon, les deux livres donnent aux fidèles une prière à dire, pas la traduction. À côté du
-  latin, on la lirait comme telle. Le canon reste donc en latin, sauf la mémoire des morts et sa fin
-  (« et c'est par lui, avec lui et en lui… », seconde moitié d'une phrase dont le livre abrège la première).
+- **Refusées : les prières libres.** En face du canon, les livres de 1882 et de 1905 donnent aux fidèles une prière à dire, pas la traduction.
+  À côté du latin, on la lirait comme telle.
+- **Le canon** vient donc d'un troisième livre, le *Nouveau paroissien romain* de 1913, pris avec l'accord du propriétaire (12,7 Mo). Tout
+  le canon en vient, pour n'avoir qu'une voix ; seuls ses deux titres restent de 1905. Deux copies séparées, sans une différence, puis un
+  contrôle contre l'image et contre le latin. Le livre traduit largement : il entre quand même, car c'est bien sa traduction de ces prières,
+  approuvée comme telle, et non une prière libre.
+- **Saint Joseph** n'est au canon que depuis 1962. Le livre s'interrompt là : le document donne alors des morceaux (`pieces`), et l'app laisse
+  « sed et beáti Joseph, ejúsdem Vírginis Sponsi » en latin, sans rien inventer.
+- **Nom du pape** (propriétaire, 29 décembre 2026) : Léon XIV est nommé d'office au canon, en latin et en français, à la place du « N. » du
+  livre : la place d'un nom, pas un mot du texte. Un autre nom saisi, ou celui de l'évêque, ne paraît qu'en latin : l'app n'en tire aucun
+  nom français.
 - **Ce qui manque encore** et les nombres : [messe.md](../messe.md).
 - **Écartées** : une traduction de Claude pour combler les manques (aucun texte liturgique inventé) ; la correction des fautes d'impression.
 
 ## À décider par le propriétaire
 
-- **Le canon en français** : un paroissien de 1913, déjà repéré, le traduit mot à mot. À télécharger (12,7 Mo) avec son accord.
-- **Fautes d'impression des deux livres**, gardées : « nons », « vons », « Seigueur », « assitez-nous », « hymmes », « étoie », « et tendant des embûches » ; à l'introït des
+- **Le canon de 1913 traduit largement** : il ne rend pas « rationábilem » (« comme rançon pleine et satisfaisante »), ni « sacrifícium
+  laudis », ni « pro redemptióne animárum » mot à mot ; « pro multis » y est « pour la multitude ». Le garder ainsi, ou laisser ces prières en
+  latin ? Il est gardé.
+- **Les mots sur saint Joseph** au canon ; le *Communicántes* et le *Hanc ígitur* propres à Noël, à l'Épiphanie, au Jeudi saint, à
+  Pâques, à l'Ascension, à la Pentecôte et à leurs octaves ; le *Qui prídie* du Jeudi saint ; la fin du canon à la Vigile pascale : en latin, tant qu'aucun livre libre ne les donne.
+- **Fautes d'impression des livres**, gardées : au canon, « Nous vous supplions. Père très clément », « notre serviteur notre Pape » (le latin dit
+  « votre serviteur ») et « enrôles » ; ailleurs, « nons », « vons », « Seigueur », « assitez-nous », « hymmes », « étoie », « et tendant des embûches » ; à l'introït des
   Rameaux, « pourquoi n'avez-vous délaissé ». Les corriger, avec une liste, ou les laisser ?
 - **Petits membres de phrase que le livre ne rend pas** dans une longue lecture (« Ter virgis cæsus sum », « et inventus est justus »,
   « claritas Dei ») : gardés, le reste étant entier. Ôter ces lectures, ou les laisser ?

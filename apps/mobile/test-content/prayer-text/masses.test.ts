@@ -103,7 +103,8 @@ const readLayoutText = ({ headLines, tail }: ZonedLayout) =>
 
 describe('messes de 2026', () => {
   const sections = listMasses(2026).flatMap(listSections);
-  const settings = DEFAULT_SETTINGS;
+  // « N. » : le nom du pape, qui se dessine à sa place, n'est pas dans le texte reçu.
+  const settings = { ...DEFAULT_SETTINGS, popeName: { accusative: '', ablative: '' } };
   const displayed = sections.map(({ name, blocks }) => ({
     blocks,
     display: buildDisplayBlocks(
