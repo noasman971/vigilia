@@ -14,8 +14,11 @@ import type { OfficeStringInput } from './office-string.ts';
 import { computeSanctoralCandidate, type SanctoralCandidate } from './sanctoral.ts';
 import { computeTemporalCandidate, type TemporalCandidate } from './temporal.ts';
 
+/** Ce qu'une heure de l'office ajoute à la lecture d'un jour (phase 5) ; vide : Laudes de la phase 2, ou la messe. */
+export type HourReading = Pick<OfficeStringInput, 'moment' | 'monthWeekReading'>;
+
 /** Candidats du calendrier d'un jour, dans un domaine. */
-export type CalendarCandidates = {
+export type CalendarCandidates = HourReading & {
   readonly date: CivilDate;
   readonly domain: TextDomain;
   readonly transfer: DayTransfer;
@@ -98,11 +101,12 @@ function recordSanctoralSteps(recorder: ExplanationRecorder, sanctoral: Sanctora
 }
 
 /**
- * Candidats du calendrier d'un jour, dans un domaine (`occurrence`, `hc` l. 101-266, jour même).
+ * Candidats du calendrier d'un jour, dans un domaine (`occurrence`, `hc` l. 101-266).
  * @param date Date acceptée (1583 à 4099).
  * @param domain `horas` (office, Laudes) ou `missa` (messe 1).
  * @param data Instantané du calendrier.
  * @param decisions Réglages et carnet du calcul.
+ * @param reading Moment d'où ce jour est vu, et lecture des semaines du mois (heures de l'office, lots L6 et L7).
  * @throws RangeError si la date n'est pas acceptée.
  */
 export function computeCalendarCandidates(
@@ -110,6 +114,7 @@ export function computeCalendarCandidates(
   domain: TextDomain,
   data: CalendarData,
   decisions: DecisionContext,
+  reading: HourReading = {},
 ): CalendarCandidates {
   const input: OfficeStringInput = {
     data,
@@ -117,6 +122,7 @@ export function computeCalendarCandidates(
     date,
     conditions: createHeaderConditionContext(date, domain),
     decisions,
+    ...reading,
   };
   const transfer = computeDayTransfer(date, decisions);
   const temporal = computeTemporalCandidate(transfer, input);
@@ -124,5 +130,5 @@ export function computeCalendarCandidates(
   recordTransferSteps(decisions.recorder, transfer);
   recordTemporalSteps(decisions.recorder, temporal, date);
   recordSanctoralSteps(decisions.recorder, sanctoral);
-  return { date, domain, transfer, temporal, sanctoral };
+  return { ...reading, date, domain, transfer, temporal, sanctoral };
 }

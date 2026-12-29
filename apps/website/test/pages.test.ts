@@ -40,6 +40,24 @@ describe('crédits', () => {
   });
 });
 
+describe('confidentialité', () => {
+  const page = readPage('confidentialite.astro').replace(/\s+/g, ' ');
+
+  it('nomme le seul serveur que l’application appelle, comme docs/vie-privee.md', () => {
+    expect(readFileSync(`${REPOSITORY}docs/vie-privee.md`, 'utf8')).toContain("qu'un serveur");
+    expect(page).toContain('confessio.fr');
+    expect(page).toContain('adresse IP');
+  });
+
+  it('ne dit plus que l’application ne garde et n’envoie rien', () => {
+    expect(page).not.toMatch(/ne garde rien|n’envoie rien|n’existe encore/);
+  });
+
+  it('dit ce qui n’est pas encore protégé', () => {
+    for (const limit of ['encore en clair', 'iCloud', 'pas chiffré']) expect(page).toContain(limit);
+  });
+});
+
 describe('textes à relire ou à fournir', () => {
   it('sont marqués', () => {
     for (const page of ['confidentialite.astro', 'mentions-legales.astro']) {

@@ -185,6 +185,19 @@ export function summarizeValues(values: readonly number[]): Summary {
 }
 
 /**
+ * Les jours les plus lents, du plus lent au moins lent.
+ * @param measurements Mesures, une par jour.
+ */
+export function selectSlowestDays(
+  measurements: readonly Pick<DayMeasurement, 'date' | 'totalMilliseconds'>[],
+): SeriesSummary['slowestDays'] {
+  return [...measurements]
+    .sort((left, right) => right.totalMilliseconds - left.totalMilliseconds)
+    .slice(0, SLOWEST_DAYS_COUNT)
+    .map(({ date, totalMilliseconds }) => ({ date, totalMilliseconds }));
+}
+
+/**
  * Résume une série de jours.
  * @param measurements Mesures, une par jour.
  * @throws RangeError si la série est vide.
@@ -193,11 +206,7 @@ export function summarizeSeries(measurements: readonly DayMeasurement[]): Series
   const summaries = Object.fromEntries(
     SUMMARIZED_KEYS.map((key) => [key, summarizeValues(measurements.map((item) => item[key]))]),
   ) as Record<(typeof SUMMARIZED_KEYS)[number], Summary>;
-  const slowestDays = [...measurements]
-    .sort((left, right) => right.totalMilliseconds - left.totalMilliseconds)
-    .slice(0, SLOWEST_DAYS_COUNT)
-    .map(({ date, totalMilliseconds }) => ({ date, totalMilliseconds }));
-  return { days: measurements.length, ...summaries, slowestDays };
+  return { days: measurements.length, ...summaries, slowestDays: selectSlowestDays(measurements) };
 }
 
 /** Moteur prêt à calculer, sur une base ouverte. */

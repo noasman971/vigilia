@@ -7,11 +7,12 @@
  *   (Q-E1) ;
  * - `TAB`, `OCC`, `CONC` : tableaux de l'aide de DO (`Tables 1960.txt`, tableaux d'occurrence et de
  *   concurrence) ;
- * - `VAR`, `CAL`, `YP` : `Variationes1960.html`, `1960calendarium.pdf`, `yearparts.pdf`.
+ * - `VAR`, `CAL`, `YP` : `Variationes1960.html`, `1960calendarium.pdf`, `yearparts.pdf` ;
+ * - `OM` : rubriques de l'ordinaire de la messe, telles que la base les donne (`Ordo/Ordo` de DO).
  */
 
 /** Sources des règles écrites. */
-export const RUBRIC_SOURCES = ['CR', 'TAB', 'VAR', 'CAL', 'OCC', 'CONC', 'YP'] as const;
+export const RUBRIC_SOURCES = ['CR', 'TAB', 'VAR', 'CAL', 'OCC', 'CONC', 'YP', 'OM'] as const;
 
 /** Source d'une règle écrite. */
 export type RubricSource = (typeof RUBRIC_SOURCES)[number];

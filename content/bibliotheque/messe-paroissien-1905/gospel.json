@@ -1,0 +1,54 @@
+{
+ "parts": {
+  "mass/french": {
+   "gospel|iubedominebenediceredominussitincordemeoetinlabiismeisutdigneetcompetenterannuntiemevangeliumsuumamen": {
+    "page": "vue 198",
+    "text": "Seigneur, bénissez-moi. Que le Seigneur soit dans mon cœur et sur mes lèvres, afin que j’annonce dignement et comme il faut son Évangile. Ainsi soit-il."
+   },
+   "gospel|mundacormeumaclabiameaomnipotensdeusquilabiaisaiaeprophetaecalculomundastiignitoitametuagratamiserationedignaremundareutsanctumevangeliumtuumdignevaleamnuntiareperchristumdominumnostrumamen": {
+    "page": "vue 197",
+    "text": "Purifiez mon cœur et mes lèvres, Dieu tout-puissant, qui purifiâtes les lèvres du prophète Isaïe avec un charbon ardent ; daignez me purifier ainsi par un effet de votre miséricorde, afin que je puisse annoncer dignement votre saint Évangile. Par Jésus-Christ Notre-Seigneur. Ainsi soit-il."
+   },
+   "gospel|oremus": {
+    "page": "vue 223",
+    "text": "Prions"
+   },
+   "gospel|sequentiasanctievangeliisecundumioannem": {
+    "page": "vue 371",
+    "text": "Suite du saint Évangile selon saint Jean."
+   },
+   "gospel|sequentiasanctievangeliisecundumlucam": {
+    "page": "vue 375",
+    "text": "Suite du saint Évangile selon saint Luc."
+   },
+   "gospel|sequentiasanctievangeliisecundummatthum": {
+    "page": "vue 412",
+    "text": "Suite du saint Évangile selon saint Matthieu."
+   },
+   "gospel|signed:amen": {
+    "page": "vue 191",
+    "text": "Ainsi soit-il."
+   },
+   "gospel|signed:dominusvobiscum": {
+    "page": "vue 197",
+    "text": "Le Seigneur soit avec vous."
+   },
+   "gospel|signed:etcumspiritutuo": {
+    "page": "vue 197",
+    "text": "Et avec votre esprit."
+   },
+   "gospel|signed:gloriatibidomine": {
+    "page": "vue 197",
+    "text": "Gloire à vous, Seigneur."
+   },
+   "gospel|signed:laustibichriste": {
+    "page": "vue 197",
+    "text": "Louange soit à vous, Jésus-Christ."
+   },
+   "gospel|signed:perevangelicadictadeleanturnostradelicta": {
+    "page": "vue 197",
+    "text": "Que nos péchés soient effacés par les paroles du saint Évangile."
+   }
+  }
+ }
+}

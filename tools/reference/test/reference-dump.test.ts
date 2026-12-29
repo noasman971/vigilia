@@ -160,10 +160,18 @@ describe('readDumpSectionsRun et listReferenceDumpProblems', () => {
 
 describe('listFolderArguments', () => {
   test('un argument « domaine:dossier » par dossier, la messe avant l’office', () => {
-    expect(listFolderArguments({ horas: ['Sancti', 'Psalterium'], missa: ['Ordo'] })).toEqual([
+    expect(listFolderArguments({ horas: ['Sancti', 'Psalterium'], missa: ['Ordo'] }, [])).toEqual([
       'missa:Ordo',
       'horas:Sancti',
       'horas:Psalterium',
     ]);
+  });
+
+  test('dossier hors langue : « raw: », après les autres', () => {
+    expect(
+      listFolderArguments({ horas: ['Sancti'], missa: ['Ordo'] }, [
+        { domain: 'horas', folder: 'Ordinarium' },
+      ]),
+    ).toEqual(['missa:Ordo', 'horas:Sancti', 'raw:horas:Ordinarium']);
   });
 });

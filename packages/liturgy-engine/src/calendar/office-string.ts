@@ -18,7 +18,7 @@
 import type { CalendarData, FileId, TextDomain } from '@vigilia/content-schema';
 import type { ConditionContext } from '../conditions.ts';
 import type { CivilDate } from '../dates/civil-date.ts';
-import { computeMonthWeek } from '../dates/month-week.ts';
+import { computeMonthWeek, type MonthWeekReading } from '../dates/month-week.ts';
 import { normalizeFileId } from '../data/domain-fallback.ts';
 import {
   findHeaderReadingDomain,
@@ -50,23 +50,52 @@ export type OfficeHeaders = {
   readonly isAdventFeriaRaised: boolean;
 };
 
+/**
+ * Moment d'où l'office d'un jour est vu (phase 5, lot L6 ; `docs/office.md`, section 3.2). Absent : Laudes à
+ * l'office, ou la messe. DO appelle la même fonction (`occurrence`) à toute heure, avec `$hora` et `$tomorrow`.
+ *
+ * - `day-hour` : Matines et petites heures. Une mémoire « à Laudes seulement » n'y est pas retenue.
+ * - `second-vespers` : l'office du jour, vu à ses IIes Vêpres.
+ * - `eve` : l'office du **lendemain**, vu de la veille pour ses Ires Vêpres. `date` est alors le lendemain, et
+ *   `civilDate` la veille, où l'on est : DO garde la date de la veille dans une dizaine de tests.
+ */
+export type OfficeMoment =
+  | { readonly kind: 'day-hour' }
+  | { readonly kind: 'second-vespers' }
+  | { readonly kind: 'eve'; readonly civilDate: CivilDate };
+
 /** Ce que lit `officestring`. */
 export type OfficeStringInput = {
   readonly data: CalendarData;
   readonly domain: TextDomain;
+  /** Jour de l'office. */
   readonly date: CivilDate;
   readonly conditions: ConditionContext;
   readonly decisions: DecisionContext;
+  /** Moment ; absent : Laudes, ou la messe. */
+  readonly moment?: OfficeMoment | undefined;
+  /** Semaines omises en octobre et en novembre (heures de l'office, lot L7) ; absent : lecture de DO. */
+  readonly monthWeekReading?: MonthWeekReading | undefined;
 };
 
 /**
- * Semaine du mois de `officestring` (`monthday`, rubriques de 1960, jour même), en un seul endroit
- * pour l'office et la messe (titre ; lot P13) : le point de décision de `monthWeeksOctoberNovember`
- * (phase 5) se placera ici. Lecture `do` d'ici là.
- * @param date Jour.
+ * Jour où l'on est (`$day`, `$month` de DO) : la veille si l'office est celui du lendemain, sinon son jour.
+ * @param input Jour de l'office et moment.
  */
-export function computeOfficeMonthWeek(date: CivilDate): string | null {
-  return computeMonthWeek(date, 'do');
+export function readCivilDate(input: Pick<OfficeStringInput, 'date' | 'moment'>): CivilDate {
+  return input.moment?.kind === 'eve' ? input.moment.civilDate : input.date;
+}
+
+/**
+ * Semaine du mois de `officestring` (`monthday`, rubriques de 1960, jour même), en un seul endroit
+ * pour l'office et la messe (titre ; lot P13). Pour les heures de l'office, la décision
+ * `monthWeeksOctoberNovember` choisit la lecture (`concurrence/month-week-decisions.ts`, lot L7). Le calendrier et
+ * la messe gardent celle de DO.
+ * @param date Jour.
+ * @param reading Lecture des semaines omises.
+ */
+export function computeOfficeMonthWeek(date: CivilDate, reading: MonthWeekReading = 'do'): string | null {
+  return computeMonthWeek(date, reading);
 }
 
 /**
@@ -168,15 +197,16 @@ function overlayMonthWeek(base: OfficeHeaders, monthWeek: string, input: OfficeS
 }
 
 /**
- * En-têtes d'un office comme `officestring` les rend (`SS` l. 860-917, jour même : le paramètre
- * « lendemain » des Vêpres est en phase 5). `null` si le fichier n'existe pas.
+ * En-têtes d'un office comme `officestring` les rend (`SS` l. 860-917). `null` si le fichier n'existe pas.
+ * L'office du lendemain (moment `eve`) lit la semaine du mois du lendemain (`$flag`), mais le jour de la veille
+ * pour la férie de l'Avent (`$day`) : le 16 décembre au soir, celle du 17 vaut encore 2.1.
  * @param file Fichier.
  * @param input Instantané, domaine, jour, conditions, décisions.
  */
 export function readOfficeString(file: FileId, input: OfficeStringInput): OfficeHeaders | null {
   const base = readOfficeHeaders(input.data, input.domain, file, input.conditions);
   if (base === null) return null;
-  if (!usesMonthWeek(base.file)) return raiseAdventFeria(base, input.date);
-  const monthWeek = computeOfficeMonthWeek(input.date);
+  if (!usesMonthWeek(base.file)) return raiseAdventFeria(base, readCivilDate(input));
+  const monthWeek = computeOfficeMonthWeek(input.date, input.monthWeekReading);
   return monthWeek === null ? base : overlayMonthWeek(base, monthWeek, input);
 }

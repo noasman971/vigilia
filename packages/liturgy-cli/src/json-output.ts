@@ -4,15 +4,20 @@
  * le Gloria, ni le Credo, ni la préface (précision du lot P16). Dates en « AAAA-MM-JJ » ; une `Map`
  * devient un objet. `--structure` ôte le texte de chaque section et de chaque partie ajoutée, et garde
  * leurs sources.
+ *
+ * `hour` (ADR 0010, lot L17) : l'heure composée (`ComposedHour`), et ce qui lui manque, dit d'abord (`isComplete`).
  */
 import {
   formatCivilDate,
   type CivilDate,
+  type ComposedHour,
   type ComposedMass,
   type ComposedPart,
   type ComposedSection,
+  type HourItem,
   type MassPlan,
 } from '@vigilia/liturgy-engine';
+import { assessHourCompleteness } from './hour-completeness.ts';
 
 /** Vrai pour une date civile : exactement `year`, `month`, `day`, entiers. */
 function isCivilDate(value: unknown): value is CivilDate {
@@ -62,4 +67,26 @@ function omitTexts(composed: ComposedMass) {
  */
 export function describeMassJson(plan: MassPlan, composed: readonly ComposedMass[], structure: boolean) {
   return { plan, composed: structure ? composed.map(omitTexts) : composed };
+}
+
+/** Morceau d'une heure sans son texte ; psaume, appel, omission, absence et sources restent. */
+function omitItemText(item: HourItem) {
+  if (item.kind !== 'text' && item.kind !== 'psalm') return item;
+  return Object.fromEntries(Object.entries(item).filter(([key]) => key !== 'text'));
+}
+
+/**
+ * Objet de `hour --json` : ce qui manque à l'heure, puis l'heure composée.
+ * @param hour Heure composée.
+ * @param structure Vrai : sans les textes.
+ */
+export function describeHourJson(hour: ComposedHour, structure: boolean) {
+  const omitTexts = ({ title, items }: { title: string | null; items: readonly HourItem[] }) => ({
+    title,
+    items: items.map(omitItemText),
+  });
+  const parts = structure
+    ? hour.parts.map((part) => ({ ...part, blocks: part.blocks.map(omitTexts) }))
+    : hour.parts;
+  return { ...assessHourCompleteness(hour), hour: { ...hour, parts } };
 }

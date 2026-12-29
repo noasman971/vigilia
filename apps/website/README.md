@@ -37,8 +37,7 @@ Pour servir le site dans un sous-dossier : `npm run build -w @vigilia/website --
 
 ## Les pages de texte
 
-- **Confidentialité** : brouillon tiré de `docs/vie-privee.md`. Les deux changent ensemble. Un écart connu : la
-  page dit que le serveur de la carte des messes connaît la zone affichée ; le document est à préciser.
+- **Confidentialité** : brouillon tiré de `docs/vie-privee.md` (relu le 29 décembre 2026). Les deux changent ensemble.
 - **Crédits et licences** : le lien, la licence et le commit de Divinum Officium sont lus dans
   `content/sources/do-latin.json` et `packages/content-builder/divinum-officium.json`. Un test compare
   l'avis de licence à `docs/sources-et-droits.md`.
@@ -47,8 +46,8 @@ Pour servir le site dans un sous-dossier : `npm run build -w @vigilia/website --
   à la place. Liste : `grep -rn "<ToProvide />" apps/website/src/pages`.
 - « Brouillon à relire par un juriste » vient de `isLegalDraft`, à ôter page par page après la relecture.
 
-**Avant toute mise en ligne** : plus aucune marque « À fournir », les deux brouillons relus, et les droits
-des numérisations clarifiés (ADR 0006).
+**Avant toute mise en ligne** : plus aucune marque « À fournir », et les deux brouillons relus. Droits des
+numérisations du latin : décidés par le propriétaire le 28 décembre 2026 (ADR 0006).
 
 ## Changer l'apparence
 

@@ -1,0 +1,12 @@
+{
+  "id": "eglises-localmass",
+  "name": "Horaires de LocalMass",
+  "authors": ["Contributeurs de LocalMass.org", "Contributeurs d'OpenStreetMap"],
+  "edition": "5 660 églises des États-Unis, relevé du 27 décembre 2026.",
+  "url": "https://localmass.org/data",
+  "license": "ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/)",
+  "rightsStatus": "licence_ouverte",
+  "proof": "https://localmass.org/data, lu le 27 décembre 2026 : données sous ODbL 1.0, mention demandée « Data from LocalMass.org contributors and © OpenStreetMap contributors, ODbL », avec un lien.",
+  "digitalFile": "Export de LocalMass, mis en morceaux du monde pour l'app. Textes : content/private/bibliotheque/eglises-localmass/, hors du dépôt. Ce dossier est la base dérivée, sous ODbL 1.0.",
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. Les adresses électroniques sont ôtées à l'assemblage de la bibliothèque ; les numéros de téléphone et les noms de prêtres restent : au propriétaire d'en décider."
+}
