@@ -1,0 +1,21 @@
+{
+  "name": "@vigilia/french-review",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Relecture du français face au latin, dans le navigateur, sur le poste seulement (Node).",
+  "license": "MPL-2.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p . && tsc -p tsconfig.page.json",
+    "test": "vitest run --dir test --execArgv=--disable-warning=ExperimentalWarning",
+    "test:contenu": "vitest run --dir test-content --execArgv=--disable-warning=ExperimentalWarning",
+    "relecture": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/cli.ts"
+  },
+  "dependencies": {
+    "@vigilia/content-builder": "0.0.0",
+    "@vigilia/content-reader": "0.0.0",
+    "@vigilia/content-schema": "0.0.0",
+    "@vigilia/text-markup": "0.0.0",
+    "zod": "^4.6.7"
+  }
+}

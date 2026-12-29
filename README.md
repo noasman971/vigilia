@@ -145,6 +145,7 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | `packages/content-reader` | Lecture de la base : instantané du calendrier, textes (adaptateur Node dans `./node`) |
 | `packages/text-markup` | Mise en forme : d'un texte de la base aux blocs à afficher |
 | `packages/liturgy-cli` | Ligne de commande de test (`day`, `mass`, `hour`) ; tests du moteur avec la base |
+| `tools/french-review` | Relecture du français face au latin, dans le navigateur, sur le poste seulement |
 | `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression, mesure de performance |
 | `apps/mobile` | App Expo, Android et iOS |
 | `apps/website` | Site Astro (phase 11) |

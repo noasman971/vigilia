@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relecture du français</title>
+    <link rel="stylesheet" href="/page.css" />
+    <script type="module" src="/page.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1 id="series-title">Relecture du français</h1>
+        <p id="progress"></p>
+      </div>
+      <label class="name">
+        Votre nom
+        <input id="reviewer" type="text" autocomplete="name" spellcheck="false" />
+      </label>
+    </header>
+
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+    <div class="layout">
+      <nav class="list" aria-label="Textes de la série">
+        <label>
+          Montrer
+          <select id="filter"></select>
+        </label>
+        <ol id="items"></ol>
+        <p id="empty-list" hidden>Rien dans cette liste.</p>
+      </nav>
+
+      <main>
+        <article id="text" tabindex="-1" aria-labelledby="text-title" hidden>
+          <h2 id="text-title"></h2>
+          <p id="text-place" class="soft"></p>
+          <p id="text-status"></p>
+          <div id="outdated" class="outdated" hidden></div>
+
+          <div class="page">
+            <section aria-labelledby="latin-title">
+              <h3 id="latin-title">Latin</h3>
+              <div id="latin" lang="la"></div>
+              <details id="raw-latin">
+                <summary>Latin tel que la base l’écrit</summary>
+                <pre id="raw-latin-text" lang="la"></pre>
+              </details>
+            </section>
+            <section aria-labelledby="french-title">
+              <h3 id="french-title">Français</h3>
+              <div id="french"></div>
+              <form id="correction" hidden>
+                <label for="corrected">Votre correction</label>
+                <textarea id="corrected" lang="fr" spellcheck="true"></textarea>
+              </form>
+              <div id="corrected-view" hidden>
+                <h3>Texte corrigé</h3>
+                <p id="corrected-text" class="said" lang="fr"></p>
+              </div>
+            </section>
+          </div>
+
+          <section class="source" aria-labelledby="source-title">
+            <h3 id="source-title">Source du français</h3>
+            <dl id="source"></dl>
+          </section>
+        </article>
+      </main>
+    </div>
+
+    <footer class="actions">
+      <div class="deciding" id="deciding">
+        <button type="button" id="accept" class="primary" aria-keyshortcuts="A">Accepter <kbd>A</kbd></button>
+        <button type="button" id="correct" aria-keyshortcuts="C">Corriger <kbd>C</kbd></button>
+        <button type="button" id="withdraw" hidden>Annuler la relecture</button>
+      </div>
+      <div class="deciding" id="correcting" hidden>
+        <button type="button" id="save" class="primary">
+          Enregistrer la correction <kbd>Ctrl Entrée</kbd>
+        </button>
+        <button type="button" id="cancel">Abandonner <kbd>Échap</kbd></button>
+      </div>
+      <div class="moving">
+        <button type="button" id="previous" aria-keyshortcuts="ArrowLeft">Précédent <kbd>←</kbd></button>
+        <button type="button" id="next" aria-keyshortcuts="ArrowRight">Suivant <kbd>→</kbd></button>
+      </div>
+    </footer>
+  </body>
+</html>
