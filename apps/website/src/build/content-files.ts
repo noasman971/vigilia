@@ -6,6 +6,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative, sep } from 'node:path';
+import { FACES, FONT_LICENSE_FILE } from './fonts.ts';
 import type { SiteMass, SiteTexts, Translation } from '../content/site-content.ts';
 import type { MassLine } from '../content/mass-lines.ts';
 
@@ -39,15 +40,7 @@ function listFiles(directory: string): string[] {
 }
 
 /** Polices du site, et leurs licences. Les autres fichiers de l'app ne sont pas servis. */
-const FONT_FILES: ReadonlySet<string> = new Set([
-  'Cormorant_500Medium.ttf',
-  'Cormorant_600SemiBold.ttf',
-  'EBGaramond_400Regular.ttf',
-  'EBGaramond_400Regular_Italic.ttf',
-  'EBGaramond_600SemiBold.ttf',
-  'OFL-cormorant.txt',
-  'OFL-eb-garamond.txt',
-]);
+const FONT_FILES: ReadonlySet<string> = new Set([...FACES.map(({ file }) => file), FONT_LICENSE_FILE]);
 
 /**
  * Fichiers à servir sous `contenu/`, avec leur place sur le disque. Les textes (`*.json` à la racine) n'y
