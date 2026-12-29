@@ -1,20 +1,31 @@
 ---
-// Cadre commun des pages. Aucune ressource extérieure : ni police, ni image, ni script d'un autre site.
-import PageLinks from '../components/PageLinks.astro';
-import { INFORMATION_PAGES, SOURCE_CODE_URL, type PagePath } from '../build/links.ts';
+// Cadre commun des pages. Aucune ressource extérieure : polices, images et scripts sont servis par le site.
+import PageFooter from '../components/PageFooter.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { buildFontFaces } from '../build/fonts.ts';
+import { readSiteOnce } from '../build/read-site.ts';
+import { buildDayColorScript } from '../content/day-color.ts';
+import { PAGE_TITLES, type PageName } from '../content/site-content.ts';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
 interface Props {
-  title: string;
+  /** Titre de l'onglet d'une page hors du menu et du pied de page. */
+  title?: string;
   description: string;
-  current: PagePath | null;
+  page: PageName | null;
+  /** Prière montrée. */
+  item?: string;
+  /** Vrai si le navigateur refait la page : elle dépend du jour, de la langue ou de la taille choisis. */
+  isLive?: boolean;
 }
-const { title, description, current } = Astro.props;
+const { description, page, item, isLive = false } = Astro.props;
+const title = page === null ? Astro.props.title : PAGE_TITLES[page];
+const { content } = readSiteOnce(import.meta.env.BASE_URL);
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-base={content.base}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,21 +36,17 @@ const { title, description, current } = Astro.props;
       // Avant le premier affichage. Sans les modules, la page reste dans sa forme lisible sans JavaScript.
       if ('noModule' in HTMLScriptElement.prototype) document.documentElement.classList.add('js');
     </script>
+    <script is:inline set:html={buildDayColorScript(content.days)} />
+    <style is:inline set:html={buildFontFaces(content)} />
   </head>
   <body>
-    <a class="skip" href="#contenu">Aller au contenu</a>
-    <slot />
-    <footer>
-      <nav class="menu" aria-label="Informations">
-        <ul>
-          <PageLinks pages={INFORMATION_PAGES} current={current} />
-          <li class="small-caps"><a class="target" href={SOURCE_CODE_URL}>Code source</a></li>
-        </ul>
-      </nav>
-      <p class="colophon">
-        <span>Ce site n’a ni traceur ni cookie, et n’appelle aucun service extérieur.</span>
-        <span>Vigilia est un nom provisoire.</span>
-      </p>
-    </footer>
+    <a class="saut" href="#contenu">Aller au contenu</a>
+    <PageHeader content={content} page={page} />
+    <main id="contenu" tabindex="-1" data-page={page} data-item={item} data-live={isLive ? '' : undefined}><slot /></main>
+    <PageFooter content={content} isHidden={page === 'missel'} />
+    <p class="annonce" id="annonce" role="status"></p>
+    <script>
+      import '../client/site.ts';
+    </script>
   </body>
 </html>

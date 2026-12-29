@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL, URL } from 'node:url';
 
 process.env.ASTRO_TELEMETRY_DISABLED = '1';
 
-// Le dossier du site, quel que soit celui de l'appelant : `src/build/read-calendar.ts` en dépend.
+// Le dossier du site, quel que soit celui de l'appelant : `src/build/read-site.ts` en dépend.
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 
 const astroPackage = createRequire(import.meta.url).resolve('astro/package.json');

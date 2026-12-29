@@ -1,24 +1,26 @@
 ---
-// Page de texte : confidentialité, crédits, dons, mentions légales.
-import PageHeader from '../components/PageHeader.astro';
+// Page de texte : un titre, puis le texte.
 import Page from './Page.astro';
-import type { PagePath } from '../build/links.ts';
+import type { PageName } from '../content/site-content.ts';
 
 interface Props {
   title: string;
   description: string;
-  current: PagePath | null;
+  page: PageName | null;
   /** Texte juridique non relu : la page le dit en tête. */
   isLegalDraft?: boolean;
 }
-const { title, description, current, isLegalDraft = false } = Astro.props;
+const { title, description, page, isLegalDraft = false } = Astro.props;
 ---
 
-<Page title={`${title}, Vigilia`} description={description} current={current}>
-  <PageHeader current={current} />
-  <main id="contenu" class="column text-page">
-    <h1 class="heading">{title}</h1>
-    {isLegalDraft && <p class="draft">Brouillon à relire par un juriste avant la mise en ligne.</p>}
-    <slot />
-  </main>
+<Page title={`${title}, Vigilia`} description={description} page={page}>
+  <section class="b">
+    <div class="pa">
+      <h1>{title}</h1>
+      <div style="margin-top:22px">
+        {isLegalDraft && <p>Brouillon à relire par un juriste avant la mise en ligne.</p>}
+        <slot />
+      </div>
+    </div>
+  </section>
 </Page>

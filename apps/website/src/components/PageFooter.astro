@@ -1,0 +1,58 @@
+---
+// Pied de page : les liens du site, en trois groupes.
+import { hasPage, linkTo, type PageName, type SiteContent } from '../content/site-content.ts';
+import { SOURCE_CODE_URL } from '../views/html.ts';
+
+interface Props {
+  content: SiteContent;
+  isHidden: boolean;
+}
+const { content, isHidden } = Astro.props;
+const GROUPS: readonly (readonly [string, readonly (readonly [PageName, string])[]])[] = [
+  [
+    'Prier',
+    [
+      ['messe', 'Messe du jour'],
+      ['missel', 'Ordinaire de la messe'],
+      ['calendrier', 'Calendrier'],
+      ['prieres', 'Prières et chapelets'],
+    ],
+  ],
+  [
+    'Le projet',
+    [
+      ['application', 'L’application'],
+      ['dons', 'Soutenir Vigilia'],
+    ],
+  ],
+  [
+    'Informations',
+    [
+      ['confidentialite', 'Confidentialité'],
+      ['credits', 'Crédits et licences'],
+      ['mentions-legales', 'Mentions légales'],
+    ],
+  ],
+];
+---
+
+<footer hidden={isHidden}>
+  <div>
+    <p class="nom">Vigilia</p>
+    <p>Application de prière selon les livres liturgiques de 1962. Gratuite, sans publicité, sans compte.</p>
+  </div>
+  {
+    GROUPS.map(([title, links]) => (
+      <nav aria-label={title}>
+        <h2>{title}</h2>
+        {links
+          .filter(([name]) => hasPage(content, name))
+          .map(([name, label]) => (
+            <a href={linkTo(content, name)}>{label}</a>
+          ))}
+        {title === 'Le projet' && <a href={SOURCE_CODE_URL}>Code source</a>}
+      </nav>
+    ))
+  }
+  <p class="fin">Maquette du 24 décembre 2026. Textes, traductions et gravures à valider avant la mise en ligne.</p>
+</footer>

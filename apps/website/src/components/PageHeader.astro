@@ -1,14 +1,29 @@
 ---
-// En-tête des pages autres que l'accueil : le nom, puis le menu.
-import MainMenu from './MainMenu.astro';
-import { buildPageUrl, type PagePath } from '../build/links.ts';
+// En-tête, à la couleur du jour. Sans JavaScript, le menu reste ouvert.
+import { hasPage, linkTo, type PageName, type SiteContent } from '../content/site-content.ts';
 
 interface Props {
-  current: PagePath | null;
+  content: SiteContent;
+  page: PageName | null;
 }
+const { content, page } = Astro.props;
+const LINKS = [
+  ['messe', 'Messe du jour'],
+  ['calendrier', 'Calendrier'],
+  ['prieres', 'Prières'],
+  ['application', 'L’application'],
+  ['dons', 'Soutenir'],
+] as const;
 ---
 
-<header class="column page-header">
-  <p class="brand"><a class="target" href={buildPageUrl(import.meta.env.BASE_URL, '')}>Vigilia</a></p>
-  <MainMenu current={Astro.props.current} />
+<header id="haut">
+  <a class="nom" href={linkTo(content, 'accueil')}><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM12 18v15M7 24h10" fill="none" stroke="currentColor" stroke-width="2"></path></svg>Vigilia</a>
+  <nav id="nav" aria-label="Menu principal">
+    {
+      LINKS.filter(([name]) => hasPage(content, name)).map(([name, label]) => (
+        <a href={linkTo(content, name)} data-nav={name} aria-current={name === page ? 'page' : undefined}>{label}</a>
+      ))
+    }
+  </nav>
+  <button id="ham" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"></path></svg></button>
 </header>
