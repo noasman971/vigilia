@@ -14,6 +14,9 @@ propriétaire à la fin. Elle suit `docs/etudes/bible.md` : mêmes marques (**lu
    mettre ces livres dans leur propre fichier.
 4. Un livre se lit autrement qu'une Bible : ni versets, ni numérotation à accorder. L'écran est plus simple.
 
+**Depuis** (29 décembre 2026) : l'*Imitation* est lisible dans l'app, et les quatre livres sont accordés par le propriétaire (issue 28). Format, commande
+et fautes de la transcription : [livres.md](../livres.md).
+
 ## Les livres étudiés
 
 La spécification ne demande qu'une chose : « seulement des éditions et traductions aux droits établis »

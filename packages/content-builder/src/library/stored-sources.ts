@@ -22,9 +22,9 @@ export const storedSourcesSchema = z.array(storedSourceSchema);
 
 export type StoredSource = z.infer<typeof storedSourceSchema>;
 
-/** Un livre d'un commentaire, toute la carte et toutes les introductions se comptent pour un document. */
+/** Un livre, un livre d'un commentaire, toute la carte et toutes les introductions se comptent pour un document. */
 export const claimDocument = (name: string): string =>
-  /^(?:commentary\/[^/]+\/[^/]+|map|introduction)(?=\/|$)/u.exec(name)?.[0] ?? name;
+  /^(?:book\/[^/]+|commentary\/[^/]+\/[^/]+|map|introduction)(?=\/|$)/u.exec(name)?.[0] ?? name;
 
 /** Ce que la bibliothèque garde d'une fiche. */
 export const describeSource = (

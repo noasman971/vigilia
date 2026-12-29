@@ -1,5 +1,6 @@
 /** Réglages gardés : lus une fois, écrits à chaque changement. Module pur, le stockage en argument. */
 import { forgetLuminousPlace, forgetRosaryPlace } from '../devotions/rosary-place.ts';
+import { forgetBookPlaces } from './book-place.ts';
 import { forgetHourPosition } from './hour-position.ts';
 import { forgetReadingPosition } from './reading-position.ts';
 import { DEFAULT_SETTINGS, parseSettings, type AppSettings } from './settings.ts';
@@ -42,6 +43,7 @@ export function createSettingsSession(store: PreferencesStore): SettingsSession 
     forgetReadingPosition(store);
     forgetHourPosition(store);
     forgetRosaryPlace(store);
+    forgetBookPlaces(store);
   };
   const publish = (next: AppSettings) => {
     settings = next;

@@ -275,6 +275,19 @@ avant qu'il soit prêt.
 - **« Mes versets »** réunit surlignages, signets et notes. Ils restent sur le téléphone, et entrent dans la sauvegarde.
 - Quelles Bibles : celles que l'app contient. Leurs droits : [ADR 0011](decisions/0011-choix-de-la-bible-francaise.md).
 
+## Livres
+
+Règles et format : [livres.md](livres.md).
+
+- **La liste** dit le titre, l'auteur et le traducteur. On y va par « Découvrir ».
+- **La table** d'un livre : « Commencer la lecture », ou « Reprendre la lecture » et le nom du chapitre où l'on en est. Ses parties se
+  déplient ; celle qu'on lit est ouverte, et « Vous en êtes là » y marque le chapitre.
+- **La lecture** : un chapitre par page, à la taille de texte de l'app, réglable sans quitter la page. En bas, le chapitre suivant, puis le
+  précédent. « Retour » ramène à la table.
+- **On reprend à la même ligne**, app fermée ou non, sans limite de temps : un livre se lit en plusieurs mois. « Reprendre là où j'étais »,
+  dans les réglages, l'arrête.
+- **« À propos de ce livre »**, au bout de la table : édition, licence, source, ce qui n'y est pas.
+
 ## Lectio divina
 
 Si l'app a une Bible en français. Une lecture de la Bible en 260 jours, sans date : « Rien ne presse ». Un jour manqué ne se dit pas.

@@ -25,6 +25,7 @@
     "contenu:construire": "npm run contenu:construire -w @vigilia/content-builder --",
     "contenu:bibliotheque": "npm run contenu:bibliotheque -w @vigilia/content-builder --",
     "contenu:dioceses": "npm run contenu:dioceses -w @vigilia/content-builder --",
+    "contenu:livres": "npm run contenu:livres -w @vigilia/content-builder --",
     "contenu:eglises": "npm run contenu:eglises -w @vigilia/content-builder --",
     "contenu:comparer": "npm run contenu:comparer -w @vigilia/reference-comparison --",
     "contenu:non-regression": "npm run contenu:non-regression -w @vigilia/reference-comparison --",

@@ -87,10 +87,12 @@ describe('phrases de « Mes données »', () => {
     expect(describeUntouched({ ...WHOLE, hasDiary: false })).toMatch(/plus ancien : votre lectio divina, /);
   });
 
-  test('l’effacement nomme les quatre places, les noms du canon, l’examen et le cahier', () => {
+  test('l’effacement nomme les cinq places, les noms du canon, l’examen et le cahier', () => {
     for (const describeWith of [describeErasure, describeErased]) {
       const sentence = describeWith(false).toLowerCase();
-      expect(sentence).toMatch(/votre place dans la messe, dans la bible, dans l’office et dans le chapelet/);
+      expect(sentence).toMatch(
+        /votre place dans la messe, dans la bible, dans l’office, dans le chapelet et dans vos livres/,
+      );
       for (const words of [...SECRETS, 'votre diocèse', 'les noms saisis au canon'])
         expect(sentence, words).toContain(words);
     }

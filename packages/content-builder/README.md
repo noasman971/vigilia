@@ -18,6 +18,7 @@ Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-def
 | `npm run contenu:bibliotheque -- --prive` | Produit `content/private/bibliotheque.sqlite` : toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée ni versionnée.** |
 | `npm run contenu:eglises` | Refait les relevés de Confessio et d'OpenStreetMap dans `content/private/bibliotheque` (réseau). Règles : `docs/eglises.md`. |
 | `npm run contenu:dioceses` | Refait les limites des diocèses et la liste des évêques dans `content/private/bibliotheque`, puis compare à Wikidata (réseau). Règles : `docs/dioceses.md`. |
+| `npm run contenu:livres` | Va chercher les livres à lire dans Wikisource, les découpe en chapitres et les écrit dans `content/private/bibliotheque` (réseau). Règles : `docs/livres.md`. |
 | `npm run test:contenu` | Teste la base publique (`test-content/`). Échoue si elle n'est pas construite. |
 | `npm run verifier-droits` | Contrôle les fiches, les actifs, les fichiers versionnables, la base publique (droits, schéma, empreinte, exclusions, langue), la bibliothèque publique (droits, schéma) et les licences des dépendances. |
 | `npm run contenu:non-regression` | Compare la base publique à `.cache/reference/public-phase-0.sqlite`, texte par texte. En local seulement. Outil dans `tools/reference`. |

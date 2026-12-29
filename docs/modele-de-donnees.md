@@ -676,7 +676,7 @@ Les deux bases sont ignorées par Git. Même schéma, cinq tables, toutes `WITHO
 | `bibles` | `id` (clé), `position`, `name`, `detail`, `language`, `psalm_numbering`, `credit`, `source_id`, `rights_status` | Une ligne par Bible, dans l'ordre du choix. `language` : `la` ou `fr`. `psalm_numbering` : `vulgate` ou `hebrew`. `credit` : la mention que la licence demande, vide si elle n'en demande pas. `source_id` : fiche de `content/sources` |
 | `books` | `id` (clé), `position`, `name`, `latin_name`, `section`, `chapter_count` | Les livres, dans l'ordre de la Vulgate, communs à toutes les Bibles. `section` : `law`, `history`, `wisdom`, `prophets`, `gospels`, `acts-and-letters`, `revelation` |
 | `verses` | `bible`, `book`, `chapter`, `verse` (clé, à quatre), `text`, `ends_paragraph` | Un verset. `ends_paragraph` : 1 si un alinéa finit après lui |
-| `documents` | `name` (clé), `content` | Un document, en JSON : `devotions`, `rosaries`, `days`, `mass/…`, `commentary/<commentaire>/<livre>/<chapitre>`, `introduction/…`, `churches/…`, `map/…`, `sources` ; dans la privée, `rosary` aussi |
+| `documents` | `name` (clé), `content` | Un document, en JSON : `devotions`, `rosaries`, `days`, `mass/…`, `commentary/<commentaire>/<livre>/<chapitre>`, `introduction/…`, `churches/…`, `map/…`, `books`, `book/<livre>`, `book/<livre>/<chapitre>` ([livres.md](livres.md)), `sources` ; dans la privée, `rosary` aussi |
 
 Règles :
 
@@ -717,7 +717,7 @@ présente dans les deux, arrête la construction.
 | `bible` | Une Bible : `id`, `position` (son rang dans le choix), `name`, `detail`, `language`, `psalmNumbering`, `credit` |
 | `verses` | Un livre : `bible`, `book`, et `chapters`, `{ chapitre : { verset : texte } }`. « ¶ » à la fin d'un verset : un alinéa finit là |
 | `documents` | Des documents entiers, par nom : `commentary/fillion/gn/1` |
-| `parts` | La part d'un document que plusieurs sources font ensemble : `devotions`, `rosaries`, `mass/french`. Deux sources qui donnent la même clé arrêtent la construction. Dans `mass/french`, un texte par clé du bloc latin : `page`, et `text` ; ou `pieces`, `[nombre de lettres latines, français ou null]`, quand le livre n'a pas quelques mots du latin |
+| `parts` | La part d'un document que plusieurs sources font ensemble : `devotions`, `rosaries`, `mass/french`, `books`. Deux sources qui donnent la même clé arrêtent la construction. Dans `mass/french`, un texte par clé du bloc latin : `page`, et `text` ; ou `pieces`, `[nombre de lettres latines, français ou null]`, quand le livre n'a pas quelques mots du latin |
 
 - Dans une citation des Pères (`[auteur, ouvrage, texte]`), un saut de ligne dans le texte ouvre un alinéa de la même citation. Un
   auteur vide veut dire que le nom n'est pas connu : on ne le devine pas.
@@ -757,7 +757,7 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
   diffère), ce document, dans la même PR. Les anciennes copies sont refusées par `contenu:app` et par `verifier-droits`.
 - **Réglages et position de lecture** (phase 3) : base `preferences` d'`expo-sqlite/kv-store`, hors de la base de
   contenu et de la bibliothèque. Une valeur par clé, en JSON : `settings.v1`, `reading-position.v1`, `hour-place.v1`,
-  `rosary-place.v1`, et `theme-before-church.v1` (thème à rendre en quittant « Église »). Une valeur illisible est ignorée.
+  `rosary-place.v1`, `book-places.v1`, et `theme-before-church.v1` (thème à rendre en quittant « Église »). Une valeur illisible est ignorée.
 - **Autres données de l'utilisateur**, dans la même base `preferences` : neuvaines (`novenas.v1`), rappels
   (`reminders.v1`, format prêt, aucun rappel posé), écran « Moi » (`personal.v1`), surlignages, signets et notes de la Bible
   (`bible-notes.v2`, qui reprend `bible-notes.v1`). La sauvegarde porte les réglages, les rappels, les neuvaines,

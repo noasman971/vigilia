@@ -45,6 +45,16 @@ export type {
 } from './library-schema.ts';
 
 export type {
+  BookChapterDocument,
+  BookChapterEntry,
+  BookDocument,
+  BookLine,
+  BookMisprint,
+  BookPart,
+  BookSummary,
+} from './book-documents.ts';
+
+export type {
   DioceseBishops,
   DioceseDocumentName,
   DioceseLimits,

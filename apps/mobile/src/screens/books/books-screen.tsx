@@ -1,6 +1,7 @@
 import { useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
 import { PixelRatio, StyleSheet, View } from 'react-native';
+import { listBooks, nameHands, type ListedBook } from '../../books/book-texts';
 import type { ShelfBook } from '../../companion/texts';
 import { useDevotions } from '../../companion/use-texts';
 import { useLibrary } from '../../library/library-context';
@@ -14,6 +15,7 @@ import { BottomSheet } from '../../ui/bottom-sheet';
 import { WIDE_BUTTON } from '../../ui/button-line';
 import { CoverHeader, PageText, ScrollPage } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
+import { Row, RowGroup } from '../../ui/rows';
 import { Touchable } from '../../ui/touchable';
 import { BINDING, describeShelf, LINE, SHELF_GAP, SHELF_MARGIN, type Shelf } from './shelf-sizes';
 
@@ -33,7 +35,9 @@ const GILT_LINE = '#f1dfb455';
 /** « Livres » : une étagère, reliures de face. */
 export function BooksScreen() {
   const { shelf: allBooks } = useDevotions();
-  const bibles = useLibrary()?.bibles ?? [];
+  const library = useLibrary();
+  const bibles = library?.bibles ?? [];
+  const readable = listBooks(library);
   const shelf = allBooks.filter(({ id }) => {
     const needed = BIBLES[id];
     return needed === undefined || bibles.some((bible) => bible.id === needed);
@@ -46,9 +50,13 @@ export function BooksScreen() {
     <>
       <ScrollPage bottom="alone" isFullBleed>
         <CoverHeader title="Livres" gravure="livres" focus={[50, 45]} ground={useSectionGround('red')} />
-        {shelf.length === 0 ? (
-          <PageText>Les livres ne sont pas dans cette version de l’app.</PageText>
-        ) : (
+        <View style={styles.content}>
+          {readable.length > 0 && <ReadableBooks books={readable} />}
+          {shelf.length === 0 && readable.length === 0 && (
+            <PageText>Les livres ne sont pas dans cette version de l’app.</PageText>
+          )}
+        </View>
+        {shelf.length > 0 && (
           <BookShelf
             books={shelf}
             onChoose={(book) => {
@@ -91,6 +99,23 @@ export function BooksScreen() {
         </View>
       </BottomSheet>
     </>
+  );
+}
+
+/** Livres qui se lisent ici : leur titre, leur auteur et leur traducteur. */
+function ReadableBooks({ books }: { readonly books: readonly ListedBook[] }) {
+  const router = useRouter();
+  return (
+    <RowGroup>
+      {books.map((book) => (
+        <Row
+          key={book.id}
+          title={book.title}
+          text={nameHands(book)}
+          onPress={() => router.navigate({ pathname: '/livre/[livre]', params: { livre: book.id } })}
+        />
+      ))}
+    </RowGroup>
   );
 }
 
@@ -141,6 +166,7 @@ function Binding({ book, shelf, onPress }: BindingProps) {
 }
 
 const styles = StyleSheet.create({
+  content: { paddingTop: SPACE[5] },
   shelf: {
     flexDirection: 'row',
     flexWrap: 'wrap',
