@@ -22,6 +22,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **La vitesse de l'app, mesurée écran par écran** (29 décembre 2026) : durées, attentes classées et ce qui n'est pas mesuré, dans
+  `docs/performance.md`. iPhone simulé seulement ; rien n'est changé dans l'app.
 - **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905, le canon d'un paroissien de 1913 et
   le propre du *Missel des fidèles* de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3320 textes. Restent en
   latin saint Joseph au canon, ajouté en 1962, le *Communicántes* et le *Hanc ígitur* des grandes fêtes et de leurs octaves, et les fêtes

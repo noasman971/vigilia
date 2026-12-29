@@ -103,6 +103,7 @@ npm run android -w @vigilia/mobile   # l'app, dans Expo Go : voir apps/mobile/RE
 ```
 
 Essayer l'app sur son propre téléphone, pas à pas : [docs/essai-sur-telephone.md](docs/essai-sur-telephone.md).
+Où l'app fait attendre, et combien : [docs/performance.md](docs/performance.md).
 
 ## Commandes
 
