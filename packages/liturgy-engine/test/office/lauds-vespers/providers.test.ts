@@ -156,6 +156,21 @@ describe('table de Laudes et de Vêpres', () => {
       expect(omitted.progress).toBeUndefined();
     });
 
+    // Même un mercredi de l'Avent, dont le temps les demande : la raison n'est ni le temps, ni le n. 260.
+    test.each(['lauds', 'vespers'] as const)(
+      'Petit Office : omises par l’office même, sans numéro (%s)',
+      (hour) => {
+        const day = { ...PENITENTIAL, file: 'Commune/C12A', votive: 'C12' } as const;
+        const omitted = LAUDS_VESPERS_PROVIDERS[hour]['Preces Feriales'](createContext(hour, { day }));
+        expect(omitted.parts[0]?.omission).toMatchObject({
+          part: 'preces',
+          reason: 'office',
+          codeNumbers: [],
+        });
+        expect(omitted.progress).toBeUndefined();
+      },
+    );
+
     test('samedi des Quatre-Temps : à Laudes, jamais à Vêpres', () => {
       const day = { ...PENITENTIAL, file: 'Tempora/Adv3-6', week: 'Adv3', dayOfWeek: 6 } as const;
       const saturday = { day };

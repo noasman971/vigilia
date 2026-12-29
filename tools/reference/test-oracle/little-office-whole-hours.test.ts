@@ -24,6 +24,7 @@ const runHours = useHoursOracle();
 
 /** Jours, un par lancement de Perl. */
 const DATES = [
+  '1940-04-30', // litanies aussi le mardi des Rogations, Pâques étant le 24 mars
   '2026-01-31', // veille de la Septuagésime, sous le formulaire de Noël
   '2026-02-11', // Te Deum rendu sous le formulaire du Carême
   '2026-03-24', // premières Vêpres de l'Annonciation
@@ -33,7 +34,7 @@ const DATES = [
   '2026-10-07',
   '2026-12-08', // Te Deum rendu sous le formulaire de l'Avent
   '2026-12-24', // d'un formulaire à l'autre, à Vêpres
-  '2046-04-30', // litanies des Rogations d'avril
+  '2046-04-30', // litanies du lundi des Rogations, en avril
 ] as const;
 
 let database: OpenedContentDatabase | undefined;
@@ -73,6 +74,6 @@ describe('Petit Office', () => {
       ['Laudes', 'Preces Feriales', DATES.length],
       ['Vespera', 'Preces Feriales', DATES.length],
     ]);
-    expect(comparison.countsByHour.get('Laudes')?.sections['Litaniæ']).toMatchObject({ identical: 1 });
+    expect(comparison.countsByHour.get('Laudes')?.sections['Litaniæ']).toMatchObject({ identical: 2 });
   });
 });

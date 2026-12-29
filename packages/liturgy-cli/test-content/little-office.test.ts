@@ -8,12 +8,18 @@ import { afterAll, describe, expect, test } from 'vitest';
 import { createTextLookup, readCalendarData } from '@vigilia/content-reader';
 import { openContentDatabase } from '@vigilia/content-reader/node';
 import {
+  composeHour,
   computeHour,
+  computeHourOffice,
+  computeLittleOffice,
   computeLittleOfficeHour,
   convertDayOfYearToDate,
+  countDaysInYear,
   formatCivilDate,
+  getRubricDecision,
   getRuleCatalogueEntry,
   OFFICE_HOURS,
+  openLittleOfficeContext,
   parseCivilDate,
   parseEngineSettings,
   type ComposedHour,
@@ -326,13 +332,35 @@ describe('computeLittleOfficeHour', () => {
     expect(antiphon !== undefined && 'text' in antiphon && antiphon.text).toContain(`{:S-${name}:}`);
   });
 
-  // Usage de DO (`sm` l. 439-443) : il change le verset de tout office ce jour-là, le Petit Office compris.
-  test('Matines du 24 décembre : le verset de la vigile de Noël, comme DO', () => {
-    const [last] = listItems(compute('2026-12-24', 'matins'), 'nocturns').flatMap((item) =>
-      'sources' in item ? item.sources.filter(({ section }) => / Versum$/u.test(section)) : [],
+  // Verset du nocturne. DO y met, à tout office, celui de la vigile de Noël (`sm` l. 439-443) ; aux octaves de Pâques et de la
+  // Pentecôte, le premier de la liste (l. 445-449) ; sinon le dernier. Les trois du formulaire ont le même texte.
+  test.each([
+    ['2026-12-24', 'Psalterium/Psalmi/Psalmi matutinum', 'Nat24 Versum'],
+    ['2026-04-04', 'Commune/C12Q', 'Nocturn 3 Versum'],
+    ['2026-04-05', 'Commune/C12', 'Nocturn 1 Versum'],
+    ['2026-04-08', 'Commune/C12', 'Nocturn 1 Versum'],
+    ['2026-04-12', 'Commune/C12', 'Nocturn 3 Versum'],
+    ['2026-05-23', 'Commune/C12', 'Nocturn 3 Versum'],
+    ['2026-05-24', 'Commune/C12', 'Nocturn 1 Versum'],
+    ['2026-05-30', 'Commune/C12', 'Nocturn 1 Versum'],
+    ['2026-05-31', 'Commune/C12', 'Nocturn 3 Versum'],
+  ])('Matines du %s : verset de %s [%s], comme DO', (date, file, section) => {
+    const sources = listItems(compute(date, 'matins'), 'nocturns').flatMap((item) =>
+      'sources' in item ? item.sources.filter((source) => / Versum$/u.test(source.section)) : [],
     );
-    expect(last).toMatchObject({ file: 'Psalterium/Psalmi/Psalmi matutinum', section: 'Nat24 Versum' });
+    expect(sources).toContainEqual(expect.objectContaining({ file, section }));
+    expect(new Set(sources.map((source) => source.section))).toEqual(new Set([section]));
   });
+
+  // Mercredi des Quatre-Temps de Carême : le temps les demande, et l'office du jour les dit.
+  test.each(['lauds', 'vespers'] as const)(
+    '%s : preces omises par l’office même, jamais par le temps',
+    (hour) => {
+      const readOmission = ({ parts }: ComposedHour) => parts.find(({ key }) => key === 'preces')?.omission;
+      expect(readOmission(compute('2026-02-25', hour))).toMatchObject({ reason: 'office', codeNumbers: [] });
+      expect(readOmission(computeHour(parseCivilDate('2026-02-25'), hour, INPUT))).toBeNull();
+    },
+  );
 
   // DO garde l'Écriture du jour à la place de la mémoire (`hc` l. 1896-1897) ; sa règle fait dire ici les litanies des Rogations
   // (`sp` l. 360-364). Question ouverte : `aprilRogationLitanies`.
@@ -363,6 +391,47 @@ describe('computeLittleOfficeHour', () => {
       '12-31',
     ]);
     expect(listDays('littleOfficeTeDeum', 'matins')).toEqual(['02-02', '02-11', '03-25', '12-08']);
+  }, 300_000);
+
+  // Nombres écrits au registre (`appliesOn`) et à docs/office.md, section 12.
+  test('les deux questions du registre, 2020-2050 : ses nombres de jours', () => {
+    const teDeumDays = new Map<string, number>();
+    const evenings = new Map<string, number>();
+    const add = (counts: Map<string, number>, key: string) => counts.set(key, (counts.get(key) ?? 0) + 1);
+    const { data, settings } = INPUT;
+    const open = (date: ReturnType<typeof convertDayOfYearToDate>, hour: OfficeHour) =>
+      computeLittleOffice(computeHourOffice(date, hour, data, settings), data, settings);
+    for (let year = 2020; year <= 2050; year += 1) {
+      for (let dayOfYear = 1; dayOfYear <= countDaysInYear(year); dayOfYear += 1) {
+        const date = convertDayOfYearToDate(year, dayOfYear);
+        const day = formatCivilDate(date).slice(5);
+        const matins = open(date, 'matins');
+        if (matins.explanation.decisions.some(({ decisionId }) => decisionId === 'littleOfficeTeDeum')) {
+          add(teDeumDays, /^0[34]-/u.test(day) ? 'Annonciation' : day);
+          if (matins.week.startsWith('Pasc')) add(teDeumDays, 'dont après Pâques');
+        }
+        const vespers = open(date, 'vespers');
+        if (vespers.file !== 'Commune/C12N') continue;
+        const composed = composeHour(openLittleOfficeContext(vespers, INPUT));
+        if (listDecisions(composed).includes('littleOfficeChristmasVespersPrayer')) {
+          add(evenings, vespers.side === 1 ? 'premières Vêpres' : 'secondes Vêpres');
+        }
+      }
+    }
+    expect(Object.fromEntries(teDeumDays)).toEqual({
+      '02-02': 13,
+      '02-11': 15,
+      Annonciation: 31,
+      'dont après Pâques': 8,
+      '12-08': 31,
+    });
+    expect(Object.fromEntries(evenings)).toEqual({ 'premières Vêpres': 227, 'secondes Vêpres': 1044 });
+    expect(getRubricDecision('littleOfficeTeDeum').appliesOn).toMatchObject({
+      expectedCount: 13 + 15 + 31 + 31,
+    });
+    expect(getRubricDecision('littleOfficeChristmasVespersPrayer').appliesOn).toMatchObject({
+      expectedCount: 227 + 1044,
+    });
   }, 300_000);
 
   test('chaque étape de l’explication se dit en entier', () => {

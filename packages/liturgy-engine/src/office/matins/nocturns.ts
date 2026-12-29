@@ -5,7 +5,7 @@
  * Psaumes, antiennes et verset de chaque nocturne (`docs/office.md`, section 5.3 ; CR n. 161-163, 204-207, à vérifier).
  * Trois nocturnes ont chacun le verset de leur liste. Un nocturne unique dit tous les psaumes de la liste, neuf ou
  * trois, et un seul verset (`selectSingleVersicle`). Le Petit Office (« votive nocturn ») ne dit que les trois psaumes du
- * nocturne qui revient au jour, et le même verset (section 12).
+ * nocturne qui revient au jour, et un verset (`selectVotiveVersicle` ; section 12).
  *
  * Une branche de DO n'est pas portée, faute d'office qui la suive en 1960 : les versets du temps à trois nocturnes sans
  * antiennes propres (l. 342-360 ; en Avent, en Carême et au temps pascal, tout office du temps à neuf leçons et sans ces
@@ -118,8 +118,9 @@ function selectLastVersicleRule({ versicleSeason }: MatinsPsalmTable): MatinsRul
 }
 
 /**
- * Verset d'un nocturne unique, premier cas qui convient (l. 372-449). Pâques, la Pentecôte et leurs octaves n'en ont
- * qu'un dans leur liste : c'est aussi le dernier.
+ * Verset d'un nocturne unique, premier cas qui convient (l. 372-449). À l'office du jour, Pâques, la Pentecôte et leurs
+ * octaves n'en ont qu'un dans leur liste : le premier, que DO y prend (l. 445-449), est aussi le dernier. Le Petit Office
+ * en a trois : `selectVotiveVersicle`.
  */
 function selectSingleVersicle(context: MatinsContext, table: MatinsPsalmTable): OfficeText | HourAbsence {
   const { date, dayOfWeek } = context.office;
@@ -153,15 +154,23 @@ function readTable(context: MatinsContext): MatinsPsalmTable | HourAbsence {
 }
 
 /**
- * « Votive nocturn » (l. 451-458) : les psaumes d'un nocturne du tableau, selon le jour de la semaine. Le verset, choisi
- * avant, reste celui du nocturne unique.
+ * Verset du « votive nocturn », choisi avant ses psaumes : celui du nocturne unique ; aux octaves de Pâques et de la
+ * Pentecôte, le premier de la liste (l. 445-449). Les trois versets de `Commune/C12` renvoient au même texte : la
+ * comparaison avec DO ne voit pas lequel est pris.
  */
+function selectVotiveVersicle(context: MatinsContext, table: MatinsPsalmTable): OfficeText | HourAbsence {
+  if (!/Pasc[07]/.test(context.office.week)) return selectSingleVersicle(context, table);
+  noteRuleOnce(context.texts.reader.decisions.recorder, 'littleoffice.versicle-of-paschal-octaves');
+  return table.nocturns[0]!.versicle;
+}
+
+/** « Votive nocturn » (l. 451-458) : les psaumes d'un nocturne du tableau, selon le jour de la semaine. */
 function selectVotiveNocturn(context: MatinsContext, table: MatinsPsalmTable): NocturnLines {
   const nocturn = selectWeekdayNocturn(context.office.dayOfWeek);
   noteRuleOnce(context.texts.reader.decisions.recorder, 'littleoffice.votive-nocturn', { nocturn });
   return {
     psalms: table.nocturns[nocturn - 1]?.psalms ?? [],
-    versicle: selectSingleVersicle(context, table),
+    versicle: selectVotiveVersicle(context, table),
   };
 }
 
