@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { toReaderProps } from '../../accessibility/reader-words';
 import { SpokenStatus } from '../../accessibility/spoken-status';
 import { useContentState, type ContentState } from '../../content/content-context';
 import { DayLamp } from '../../light/day-lamp';
@@ -91,11 +92,13 @@ function Progress({ progress }: { readonly progress: ProgressView }) {
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel="Installation des textes"
-      accessibilityState={{ busy: true }}
-      accessibilityValue={{
-        ...(percent === null ? {} : { min: 0, max: 100, now: percent }),
-        text: describeSpokenProgress(progress),
-      }}
+      {...toReaderProps(Platform.OS, {
+        accessibilityState: { busy: true },
+        accessibilityValue: {
+          ...(percent === null ? {} : { min: 0, max: 100, now: percent }),
+          text: describeSpokenProgress(progress),
+        },
+      })}
       style={[styles.progress, { minHeight: measure('count') + measure('small') }]}
     >
       {percent !== null && (

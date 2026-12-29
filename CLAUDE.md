@@ -777,6 +777,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   l'ôter avant.
 - **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
 
+- **Rôle ou état d'une touche sur iPhone** : React Native 0.88 dit « radio button », « checked », « expanded », « busy » en anglais, son fichier français
+  est vide. Passer par `Touchable`, ou par `toReaderProps` (`accessibility/reader-words.ts`). Gardé par `test-ui/voiceover.test.tsx`.
 - **Commentaire d'un chapitre de la Bible** : ne jamais lire `commentary/<auteur>/<livre>/<chapitre>` au numéro de la Bible ouverte ; passer par
   `findCommentaryChapter`, et donner `bible` à `useChapterComments` et à `CommentarySheet`.
 - **Vitest garde les modules transformés sur disque** (`fsModuleCache`) : une mutation faite par un greffon semble sans effet. Mettre

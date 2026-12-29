@@ -1,5 +1,6 @@
 import { useState, type ReactNode, type Ref } from 'react';
 import {
+  Platform,
   Pressable,
   StyleSheet,
   type HostInstance,
@@ -7,6 +8,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import { toReaderProps } from '../accessibility/reader-words';
 import { useAppTheme } from '../theme/app-theme';
 import { STROKE, TARGET } from '../theme/tokens';
 
@@ -29,16 +31,25 @@ export type TouchableProps = Omit<PressableProps, 'style' | 'children'> & {
 /**
  * Tout ce qui se touche : 48 dp au moins, un peu plus pâle sous le doigt, un cadre quand un clavier y arrive. Son fond ne
  * change jamais sous le doigt : un nom écrit en clair y disparaîtrait. Le cadre est dessiné à l'intérieur : aucune barre
- * voisine ne le cache.
+ * voisine ne le cache. Le lecteur d'écran de l'iPhone a ses propres mots (`toReaderProps`).
  */
-export function Touchable({ style, onFocus, onBlur, children, ...rest }: TouchableProps) {
+export function Touchable({
+  accessibilityRole = 'button',
+  accessibilityState,
+  accessibilityValue,
+  style,
+  onFocus,
+  onBlur,
+  children,
+  ...rest
+}: TouchableProps) {
   const { colors } = useAppTheme();
   const [isFocused, setFocused] = useState(false);
   return (
     <Pressable
-      accessibilityRole="button"
       unstable_pressDelay={PRESS_DELAY}
       {...rest}
+      {...toReaderProps(Platform.OS, { accessibilityRole, accessibilityState, accessibilityValue })}
       onFocus={(event) => {
         setFocused(true);
         onFocus?.(event);
