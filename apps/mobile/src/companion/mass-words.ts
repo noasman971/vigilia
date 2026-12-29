@@ -32,7 +32,10 @@ export type MassNote = {
 export type MassWords = {
   /** Par « partie|clé du bloc » (`keyOf`). */
   readonly french: Readonly<Record<string, readonly FrenchPiece[]>>;
-  /** Par « partie|clé du bloc|rang de ce bloc dans la partie » : 1 pour le premier, -1 pour le dernier. */
+  /**
+   * Par « partie|clé du bloc|rang de ce bloc dans la partie » : 1 pour le premier, -1 pour le dernier. Pour un titre, le premier
+   * morceau se pose devant lui, le second dessous.
+   */
   readonly aids: Readonly<Record<string, readonly (readonly [letters: number, readonly MassAid[]])[]>>;
   readonly notes: readonly MassNote[];
 };
@@ -53,5 +56,9 @@ export function readMassWords(library: Library | null): MassWords {
 /** Vrai : la messe a du français, la langue se choisit. */
 export const hasFrenchMass = ({ french }: MassWords): boolean => Object.keys(french).length > 0;
 
-/** Vrai : les gestes, les notes et les rubriques en français sont là. */
+/** Vrai : la messe a des notes, d'un genre au moins. */
 export const hasMassNotes = ({ notes }: MassWords): boolean => notes.length > 0;
+
+/** Vrai : elle en a de ce genre. L'app publique n'a que des explications, celles de Dom Guéranger. */
+export const hasNotesOfKind = ({ notes }: MassWords, wanted: MassNote['kind']): boolean =>
+  notes.some(({ kind }) => kind === wanted);

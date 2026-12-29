@@ -27,10 +27,11 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
   les rappels des prières (phase 6), le français de la messe et de l'office (phase 7), le verrou du carnet (phase 8). Voir
   [apps/mobile](apps/mobile/README.md) et l'[ADR 0016](docs/decisions/0016-le-melange-des-deux-versions.md).
 - **Les Bibles et les textes français** viennent d'une seconde base, la bibliothèque : chapelet, lectio divina, examen de
-  conscience, vies de saints, livres, églises. **Six sources sont dans ce dépôt**, `content/bibliotheque` : les Bibles
-  Fillion, Crampon (1894) et Glaire, la Chaîne d'or, en deux parts, et les méditations du chapelet (ADR 0016). L'app construite d'un clone garde le même dessin ; ce qui n'a pas de texte
+  conscience, vies de saints, livres, églises. **Sept sources sont dans ce dépôt**, `content/bibliotheque` : les Bibles
+  Fillion, Crampon (1894) et Glaire, la Chaîne d'or, en deux parts, les méditations du chapelet et les explications de la messe par Dom
+  Guéranger (ADR 0016). L'app construite d'un clone garde le même dessin ; ce qui n'a pas de texte
   prend celui de la base publique, en latin, ou ne se montre pas. La bibliothèque publique ne
-  prend que les sources aux droits clairs : aujourd'hui ces trois Bibles, la Chaîne d'or et les listes d'églises. Les autres
+  prend que les sources aux droits clairs : aujourd'hui ces sept-là et les listes d'églises. Les autres
   attendent leurs droits. Voir [docs/sources-et-droits.md](docs/sources-et-droits.md),
   l'[ADR 0011](docs/decisions/0011-choix-de-la-bible-francaise.md) et
   l'[ADR 0012](docs/decisions/0012-devotions-et-rappels.md).
@@ -78,7 +79,7 @@ l'origine des textes suffisent au propriétaire, qui l'a décidé le 28 décembr
 ([ADR 0006](docs/decisions/0006-divinum-officium-reference-latine.md)). L'une des numérisations est annoncée pour un usage non
 commercial : l'app reste gratuite.
 Les traductions françaises de Divinum Officium ont des ayants droit distincts : elles ne sont **ni publiées ni
-versionnées ici**. De la bibliothèque, ce dépôt n'a que six sources, au domaine public ou sous CC BY-SA 4.0
+versionnées ici**. De la bibliothèque, ce dépôt n'a que sept sources, au domaine public ou sous CC BY-SA 4.0
 ([content/bibliotheque](content/bibliotheque/README.md)) ; des autres, seulement les fiches de droits. Voir
 [docs/sources-et-droits.md](docs/sources-et-droits.md).
 

@@ -229,6 +229,8 @@ export function accompany(
       if (waits) conclusion.awaited = { id: pieceId, block, paragraphs };
       else addFrench(pieceId, block, paragraphs);
     });
+    // Un titre ne se coupe pas : son second morceau est ce qui se lit dessous.
+    if (anchor.isPartTitle) addAids(`${id}-under`, partId, aids[1]?.[1] ?? []);
   }
   release(conclusion.awaited);
   return { blocks, standIns };

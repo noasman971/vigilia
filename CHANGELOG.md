@@ -22,6 +22,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Des explications de la messe dans l'app publique** (29 décembre 2026) : 73 passages de Dom Guéranger, *L'Année liturgique*, 1911, domaine
+  public, chacun à sa place dans la messe, basse ou chantée. « Notes explicatives » les cache. L'app d'essai garde celles du
+  propriétaire (ADR 0016).
 - **Les Bibles Fillion et Crampon (1894) dans le dépôt public et dans l'app publique**, avec leurs commentaires et leurs introductions, par
   décision du propriétaire (29 décembre 2026). Les mentions légales de Scriptura disent cette reprise bienvenue si on le cite avec
   l'édition : c'est fait dans « Sources et licences », sur chaque verset partagé et dans chaque dossier (ADR 0016).

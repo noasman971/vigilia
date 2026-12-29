@@ -20,8 +20,14 @@ describe('réglages de l’écran', () => {
   });
 
   it('ceux qui n’agissent pas avec les textes de cette app se masquent, eux seuls', () => {
-    const listHidden = (hasFrench: boolean, hasMassNotes: boolean, hasRosaryForms: boolean) => {
-      const texts = { hasFrench, hasMassNotes, hasRosaryForms };
+    const listHidden = (
+      hasFrench: boolean,
+      hasMassNotes: boolean,
+      hasRosaryForms: boolean,
+      hasAllNotes = hasMassNotes,
+    ) => {
+      const kinds = { hasMassGestures: hasAllNotes, hasServerCues: hasAllNotes };
+      const texts = { hasFrench, hasMassNotes, hasRosaryForms, ...kinds };
       const shown = new Set(GROUPS.flatMap((group) => listActiveFields(group, texts)));
       return fields.filter((field) => !shown.has(field)).map(({ key }) => key);
     };
@@ -29,6 +35,8 @@ describe('réglages de l’écran', () => {
     expect(listHidden(true, true, true)).toEqual([]);
     expect(listHidden(true, true, false)).toEqual(['rosaryForm']);
     expect(listHidden(true, false, false)).toEqual([...notes, 'rosaryForm']);
+    // Des explications seules, comme dans l'app publique.
+    expect(listHidden(true, true, true, false)).toEqual(['showGestures', 'showServerCues']);
     expect(listHidden(false, false, false)).toEqual(['language', ...notes, 'rosaryForm']);
   });
 

@@ -63,6 +63,18 @@ describe('buildMassBlocks', () => {
     expect(listKinds({ companion } as Partial<MassBlocksOptions>)).toEqual(listKinds());
   });
 
+  test('des explications sans gravures : l’app pose les siennes ; avec les leurs, elle n’en ajoute pas', () => {
+    const canon = buildMassPage(mass([part('canon', [paragraph(piece(LOREM))])]), NO_TEXTS, SETTINGS);
+    const countEngravings = (kind: 'n' | 'i') => {
+      const words = { ...NO_MASS_WORDS, notes: [{ kind, text: 'Note inventée.' }] };
+      const companion = { ...accompanyInLatin(canon.blocks), words };
+      const kinds = listKinds({ page: canon, showEngravings: true, companion });
+      return kinds.filter((line) => line.endsWith('engraving')).length;
+    };
+    expect(countEngravings('n')).toBeGreaterThan(0);
+    expect(countEngravings('i')).toBe(0);
+  });
+
   test('l’encart d’installation passe avant la tête ; l’action liturgique a sa phrase', () => {
     const heading = massHeading({ celebration: 'Action liturgique' });
     expect(listKinds({ keepsPreviousVersion: true, heading }).slice(0, 3)).toEqual([

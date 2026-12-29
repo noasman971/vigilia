@@ -148,8 +148,8 @@ apps/mobile/assets/content/bibliotheque.db    ignorée par Git, livrée avec l'a
 src/library/ : useLibrary()             Bible, messe, prières, chapelets, églises
 ```
 
-**Six sources seulement sont dans le dépôt** (ADR 0016, notes du 28 et du 29 décembre 2026) : les Bibles Fillion, Crampon (1894) et
-Glaire, les deux parts de la Chaîne d'or et les méditations du chapelet. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.
+**Sept sources seulement sont dans le dépôt** (ADR 0016, notes du 28 et du 29 décembre 2026) : les Bibles Fillion, Crampon (1894) et
+Glaire, les deux parts de la Chaîne d'or, les méditations du chapelet et les explications de la messe par Dom Guéranger. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.
 
 **Une seule construction, deux versions.** `npm run contenu:bibliotheque -- --prive` prend toutes les sources, quel que soit leur
 statut, et écrit `content/private/bibliotheque.sqlite` : pour un essai sur son propre téléphone, jamais diffusée. Elle y ajoute ce que

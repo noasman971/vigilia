@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { hasFrenchMass, hasMassNotes } from '../companion/mass-words';
+import { hasFrenchMass, hasMassNotes, hasNotesOfKind } from '../companion/mass-words';
 import { useMassWords } from '../companion/use-texts';
 import { useSettings } from '../preferences/settings-context';
 import type { ReadingTab } from '../reading/reading-row-presence';
@@ -42,6 +42,11 @@ function TextSettings({ tab }: Pick<TextSettingsSheetProps, 'tab'>) {
   const words = useMassWords();
   const isMass = tab === 'mass';
   const hasNotes = hasMassNotes(words);
+  const massSwitches = hasNotesOfKind(words, 'g')
+    ? MASS_SWITCHES
+    : hasNotes
+      ? NOTED_MASS_SWITCHES
+      : LATIN_MASS_SWITCHES;
   return (
     <View style={styles.settings}>
       {isMass && hasFrenchMass(words) && (
@@ -63,7 +68,7 @@ function TextSettings({ tab }: Pick<TextSettingsSheetProps, 'tab'>) {
       <SettingBlock label="Lumière">
         <LightCards />
       </SettingBlock>
-      <Switches keys={!isMass ? PRAYER_SWITCHES : hasNotes ? MASS_SWITCHES : LATIN_MASS_SWITCHES} />
+      <Switches keys={isMass ? massSwitches : PRAYER_SWITCHES} />
     </View>
   );
 }
@@ -79,7 +84,7 @@ const SWITCHES = {
 } as const;
 type SwitchName = keyof typeof SWITCHES;
 
-/** Interrupteurs de la messe avec ses notes, de la messe sans elles, des autres prières. */
+/** Interrupteurs de la messe avec ses gestes et ses notes, des autres prières, de la messe en latin, sans notes puis avec. */
 const MASS_SWITCHES: readonly SwitchName[] = [
   'showGestures',
   'showExplanations',
@@ -88,6 +93,7 @@ const MASS_SWITCHES: readonly SwitchName[] = [
 ];
 const PRAYER_SWITCHES: readonly SwitchName[] = ['showEngravings', 'showRubrics', 'showVerseNumbers'];
 const LATIN_MASS_SWITCHES: readonly SwitchName[] = [...PRAYER_SWITCHES, 'showLowMassPrayers'];
+const NOTED_MASS_SWITCHES: readonly SwitchName[] = ['showExplanations', ...LATIN_MASS_SWITCHES];
 
 function Switches({ keys }: { readonly keys: readonly SwitchName[] }) {
   const { settings, updateSettings } = useSettings();

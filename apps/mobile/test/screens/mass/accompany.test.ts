@@ -66,6 +66,37 @@ describe('accompany', () => {
     expect(standIns.has('a')).toBe(true);
   });
 
+  it('des explications sans français ni gestes : elles se posent, et tout le latin reste', () => {
+    const aids = { [`${KEY}|1`]: [[99, [[0, '']]]] } as const;
+    const words: MassWords = { french: {}, aids, notes: [{ kind: 'n', text: 'Explication inventée.' }] };
+    for (const language of ['latin', 'both', 'french'] as const) {
+      expect(run({ language }, words).blocks.map(({ kind }) => kind)).toEqual([
+        'explanation',
+        'text',
+        'text',
+      ]);
+    }
+    expect(run({ showExplanations: false }, words).blocks).toEqual(BLOCKS);
+  });
+
+  it('sous un titre : le premier morceau devant lui, le second dessous', () => {
+    const place = { partId: 'lorem', isPartTitle: true, kind: 'partTitle', spaceBefore: 1 } as const;
+    const words = { title: 'Lorem', latin: null, nature: 'ordinaire', spoken: 'Lorem' };
+    const title = { id: 'titre', ...place, ...words } as unknown as MassPageBlock;
+    const blocks = [title, ...BLOCKS];
+    const notes = ['Avant.', 'Dessous.'].map((note) => ({ kind: 'n', text: note }) as const);
+    const pieces = [
+      [5, [[0, '']]],
+      [0, [[1, '']]],
+    ] as const;
+    const aids = { [`lorem|${keyOf(title)}|1`]: pieces };
+    const shown = accompany(blocks, blocks, { french: {}, aids, notes }, SETTINGS, 'white').blocks;
+    expect(shown.map((block) => ('text' in block ? block.text : block.kind))).toEqual([
+      ...['Avant.', 'partTitle', 'Dessous.', 'text', 'text'],
+    ]);
+    expect(new Set(shown.map(({ id }) => id)).size).toBe(5);
+  });
+
   it('sans texte dans la bibliothèque, le latin reste tel quel', () => {
     const { blocks } = run({}, { french: {}, aids: {}, notes: [] });
     expect(blocks).toEqual(BLOCKS);

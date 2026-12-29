@@ -640,7 +640,17 @@ L'app change l'affichage, jamais un texte ni une règle. Le choix du propriétai
 - **La feuille des parties** ne liste que les parties de la page. À la messe chantée, avec les notes, les prières après la messe
   basse n'y sont pas. Une partie omise y reste, avec « pas aujourd'hui » ou « pas à cette messe ».
 - **Sans le français de la messe** : le latin entier, avec ses rubriques. Rien ne dit un manque. C'est le cas aujourd'hui : la
-  bibliothèque n'a pas ce texte.
+  bibliothèque publique n'a pas ce texte.
+- **Les explications publiques** sont de Dom Guéranger (*L'Année liturgique*, *Le Temps après la Pentecôte*, tome I, 1911, pages 38 à
+  73) : 73 passages, dans la graphie du livre (« Eglise », « Epître »). Quatre ne se montrent qu'à la messe chantée : l'encens, deux
+  fois, le diacre, le baiser de paix. « Notes explicatives » les cache. Fichier : `content/bibliotheque/messe-gueranger/messe.json`.
+- **Leur place** se dit par la clé latine du bloc qu'elles précèdent (`companion-keys.ts`). Relevée sur chaque messe de 2020 à 2050 : aucune
+  deux fois à la même messe. Une messe sans Gloria, sans Credo ou sans Alléluia n'a pas l'explication correspondante. L'Alléluia finit
+  souvent le verset du graduel : le verset se coupe là, sans perdre un mot. Après 2050, un verset jamais vu n'aurait que cette explication en moins.
+- **Accrochée au titre d'une partie**, une note a deux places : le premier morceau se lit devant le titre (elle parle de ce qui précède, comme
+  dans les notes du propriétaire), le second dessous (elle ouvre la partie, comme chez Dom Guéranger). La gravure de la partie reste sous le titre.
+- **Des explications sans gestes ni consignes** : ces deux réglages ne se montrent pas, et l'app pose elle-même ses gravures
+  (`hasNotesOfKind`). Dans l'app d'essai, les notes du propriétaire prennent la place de celles-ci, jamais les deux ensemble (`standsInFor`).
 
 ### L'évangile du jour
 

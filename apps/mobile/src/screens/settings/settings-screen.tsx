@@ -3,7 +3,7 @@ import { Fragment, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SPACE } from '../../theme/tokens';
 import { PrayerWords } from '../../companion/prayer-words';
-import { hasFrenchMass, hasMassNotes } from '../../companion/mass-words';
+import { hasFrenchMass, hasMassNotes, hasNotesOfKind } from '../../companion/mass-words';
 import { hasTwoTongues } from '../../companion/texts';
 import { useDevotions, useMassWords } from '../../companion/use-texts';
 import { useLibrary } from '../../library/library-context';
@@ -59,6 +59,8 @@ function useSettingTexts(): SettingTexts {
   return {
     hasFrench: hasFrenchMass(words) || prayers.some(hasTwoTongues),
     hasMassNotes: hasMassNotes(words),
+    hasMassGestures: hasNotesOfKind(words, 'g'),
+    hasServerCues: hasNotesOfKind(words, 's'),
     hasRosaryForms: library?.rosary != null,
   };
 }

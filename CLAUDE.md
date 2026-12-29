@@ -10,14 +10,15 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 
 **Le mélange des deux versions** (28 décembre 2026, branche `feature/app-melange`) : ADR 0016, choix du propriétaire écran par écran entre sa maquette D
 (ADR 0014) et la version de Nadleycode (PR `noasman971/vigilia#30`, ADR 0015). Le code vient de Nadleycode, sans ses textes.
-- **Six textes de la bibliothèque dans le dépôt, et eux seuls** (propriétaire, 28 et 29 décembre 2026) : `bible-fillion`, `bible-crampon-1894`, `bible-glaire`,
-  `chaine-d-or-marc`, `chaine-d-or-peronne`, `meditations-chapelet` (CC BY-SA 4.0), dans `content/bibliotheque/`. Liste blanche : `isVersioned` (`library-sources.ts`) et `.gitignore`, comparés par un test.
+- **Sept textes de la bibliothèque dans le dépôt, et eux seuls** (propriétaire, 28 et 29 décembre 2026) : `bible-fillion`, `bible-crampon-1894`, `bible-glaire`,
+  `chaine-d-or-marc`, `chaine-d-or-peronne`, `meditations-chapelet` (CC BY-SA 4.0), `messe-gueranger` (explications de la messe), dans `content/bibliotheque/`. Liste blanche : `isVersioned` (`library-sources.ts`) et `.gitignore`, comparés par un test.
   Les autres, un dossier par source, dans `content/private/bibliotheque/` (hors de Git), une fiche par source.
   Fillion et Crampon : citer Scriptura et l'édition partout où le texte sort (fiche, `credit`, `LICENCE.md`). Tours reste privée (La Porte Latine).
   `npm run contenu:bibliotheque -- --prive` fait la bibliothèque d'essai, sans option la publique (`libre` et `licence_ouverte` seulement).
   L'app d'essai : `npm run start:prive -w @vigilia/mobile`. Ne jamais merger les branches de Nadleycode : `content/bibliotheque/` y est versionné (83 Mo).
 - **Le même dessin avec ou sans textes.** Un texte absent laisse la place au texte public, latin compris ; sinon son élément se masque. Test :
-  `apps/mobile/test-ui/without-texts.test.tsx`. Le français de la messe manque (missel du Barroux, accord à demander).
+  `apps/mobile/test-ui/without-texts.test.tsx`. Le français de la messe manque (missel du Barroux, accord écrit à obtenir).
+  Les explications publiques sont de Dom Guéranger ; celles de la maquette restent privées, et les remplacent dans l'app d'essai (`standsInFor`).
 - **Examen, cahier et date de confession** : dans le coffre chiffré de l'ADR 0013, par `companion/diary-store.ts`. Les écrans passent par
   `useDiary` et `changeDiary`, jamais par le coffre. Un build Android les garde encore en clair (lot C6).
 - **Églises** : `docs/eglises.md`. Toutes celles de Confessio, même sans horaire, par morceaux (`churches/c<n>`). Un lieu d'OpenStreetMap sans communauté nommée reste dehors. La position ne quitte jamais le téléphone ; aucun lieu de la FSSPX dans l'app, ni carte ni liste (propriétaire, 28 décembre 2026).

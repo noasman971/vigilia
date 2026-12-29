@@ -107,6 +107,22 @@ Décision du propriétaire. Elle remplace la condition d'un accord écrit de Scr
 - **Restent dehors** : Tours, dont l'édition numérique est de La Porte Latine, et le plan de lectio.
 - **Effet** : la bibliothèque publique a trois Bibles, Fillion proposée d'abord, comme dans l'app d'essai.
 
+### Note du 29 décembre 2026 : les explications de la messe, par Dom Guéranger
+
+Demande du propriétaire, le même jour : garder les explications de sa maquette dans l'app d'essai, et prendre celles de *L'Année liturgique*
+pour l'app publique.
+
+| Source | Droits | Taille |
+|---|---|---|
+| `messe-gueranger` : 73 explications de l'ordinaire de la messe | Domaine public : livre de 1911, auteurs morts en 1875 et en 1916 | 0,1 Mo |
+
+- **Pourquoi pas celles de la maquette** : leurs mots viennent d'un missel édité, dont l'abbaye demande un accord écrit. Elles restent dans
+  `content/private/`, et l'app d'essai les montre à la place de celles-ci (`standsInFor: 'messe-barroux'`).
+- **Ce que le livre ne donne pas** : une traduction de l'ordinaire. Dom Guéranger propose des prières dans le même esprit, sans traduire.
+  L'app ne les prend pas : à côté du latin, on les lirait comme sa traduction. Le français de la messe manque donc toujours.
+- **Écartés** : le *Liber Sacramentorum* de Schuster (traducteur français non trouvé, droits non prouvés) ; le missel de Dom Lefebvre (libre
+  en 2037).
+
 ## À décider par le propriétaire
 
 - Bible de Tours : l'accord de La Porte Latine, avant toute diffusion, dépôt public compris.
