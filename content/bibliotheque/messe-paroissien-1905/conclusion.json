@@ -1,0 +1,46 @@
+{
+ "parts": {
+  "mass/french": {
+   "conclusion|benedicatvosomnipotensdeus": {
+    "page": "vue 233",
+    "text": "Que Dieu tout-puissant,"
+   },
+   "conclusion|pateretfiliusetspiritussanctus": {
+    "page": "vue 233",
+    "text": "le Père, et le Fils, et le Saint-Esprit, vous bénisse."
+   },
+   "conclusion|placeattibisanctatrinitasobsequiumservitutismeaeetpraestautsacrificiumquodoculistuaemaiestatisindignusobtulitibisitacceptabilemihiqueetomnibusproquibusilludobtulisittemiserantepropitiabileperchristumdominumnostrumamen": {
+    "page": "vue 232",
+    "text": "Recevez favorablement, ô Trinité sainte, l’hommage et l’aveu de ma parfaite dépendance : ayez pour agréable le sacrifice que j’ai offert à votre Majesté, tout indigne que j’en suis, et faites par votre bonté qu’il m’obtienne miséricorde, et à tous ceux pour qui je l’ai offert. Par Jésus-Christ Notre-Seigneur. Ainsi soit-il."
+   },
+   "conclusion|signed:amen": {
+    "page": "vue 233",
+    "text": "Ainsi soit-il."
+   },
+   "conclusion|signed:benedicamusdomino": {
+    "page": "vue 232",
+    "text": "Bénissons le Seigneur."
+   },
+   "conclusion|signed:deogratias": {
+    "page": "vue 231",
+    "text": "Rendons grâces à Dieu."
+   },
+   "conclusion|signed:dominusvobiscum": {
+    "page": "vue 231",
+    "text": "Le Seigneur soit avec vous."
+   },
+   "conclusion|signed:etcumspiritutuo": {
+    "page": "vue 231",
+    "text": "Et avec votre esprit."
+   },
+   "conclusion|signed:itemissaest": {
+    "page": "vue 231",
+    "text": "Allez la Messe est dite."
+   },
+   "conclusion|signed:requiescantinpace": {
+    "page": "vue 232",
+    "text": "Qu’ils reposent en paix."
+   }
+  }
+ }
+}

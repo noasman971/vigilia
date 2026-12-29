@@ -1,0 +1,26 @@
+{
+ "parts": {
+  "mass/french": {
+   "collect|oremus": {
+    "page": "vue 223",
+    "text": "Prions"
+   },
+   "collect|signed:amen": {
+    "page": "vue 209",
+    "text": "Ainsi soit-il."
+   },
+   "collect|signed:deogratias": {
+    "page": "vue 231",
+    "text": "Rendons grâces à Dieu."
+   },
+   "collect|signed:dominusvobiscum": {
+    "page": "vue 196",
+    "text": "Le Seigneur soit avec vous."
+   },
+   "collect|signed:etcumspiritutuo": {
+    "page": "vue 196",
+    "text": "Et avec votre esprit."
+   }
+  }
+ }
+}

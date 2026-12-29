@@ -21,7 +21,7 @@ import {
 
 const DECISIONS: readonly RubricDecision[] = RUBRIC_DECISIONS;
 
-/** Les 17 réglages courants autres que `do` (ADR 0008, section 7.6). */
+/** Les 22 réglages courants autres que `do` (ADR 0008, section 7.6 ; trois de l'office, lot L7 de la phase 5). */
 const CURRENT_OPTIONS_OTHER_THAN_DO = {
   massPrecedenceRanks: 'office-ranks',
   saturdayJanuary12Office: 'saturday-office',
@@ -42,6 +42,9 @@ const CURRENT_OPTIONS_OTHER_THAN_DO = {
   pentecostVigilOfficeColor: 'white-until-mass',
   dedicationFeasts: 'all-dedications',
   sungMassCommemorations: 'privileged-only',
+  sameClassConcurrence: 'preceding-day',
+  secondClassFeastBeforeFirstClass: 'nothing-of-day',
+  holyWeekAntiphonAlleluia: 'omitted',
 };
 
 describe('politiques', () => {
@@ -71,7 +74,7 @@ describe('politiques', () => {
     }
   });
 
-  it('réglages courants autres que do : les 19 de l’ADR 0008, section 7.6', () => {
+  it('réglages courants autres que do : les 22 de l’ADR 0008, section 7.6', () => {
     const current = Object.fromEntries(
       DECISIONS.map((decision) => [decision.id, describeCurrentOption(decision)]).filter(
         ([, option]) => option !== 'do',

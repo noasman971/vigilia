@@ -1,7 +1,10 @@
 # Modèle de données
 
-État : phase 2 finie ; dernier changement au lot P06 (base reconstruite à l'identique au lot P17,
-empreinte `sha256:836bc43e…`). Schéma de la base de contenu, **version 2**. La version 1 est décidée par
+Ce document décrit deux schémas : la **base de contenu** (version 2, le latin du missel et du bréviaire), et la
+**bibliothèque** (version 1, les Bibles et les textes du chapelet, 26 décembre 2026 : section « La bibliothèque »).
+
+Base de contenu : dernier changement le 24 décembre 2026 (lot L0 : six gabarits des heures,
+empreinte `sha256:d29ade9c…` ; schéma inchangé). Schéma **version 2**. La version 1 est décidée par
 [l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md) (section 2). La version 2 ajoute la table
 `temporal_substitutions` ([ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md),
 section 4.4).
@@ -20,6 +23,7 @@ Source de vérité : `CONTENT_DATABASE_SCHEMA_SQL` dans
 - Chaque construction écrit aussi un rapport à côté de la base : `public-report.json` ou
   `prive-report.json` (chiffres par corpus, exclusions, renvois introuvables, contrôle de langue).
 - Aucune base n'est versionnée : `.gitignore`, `verifier-droits` et la CI le contrôlent.
+- Les Bibles n'y sont pas : elles ont leur propre base, « La bibliothèque », plus bas.
 
 ## Schéma SQL, version 2
 
@@ -115,7 +119,8 @@ Une ligne par nom (`CONTENT_METADATA_NAMES`), valeurs en texte :
 
 ### `sources`
 
-Une ligne par fiche de `content/sources/` retenue pour cette base : copie de la fiche.
+Une ligne par fiche de `content/sources/` retenue pour cette base : copie de la fiche. Seules les sources de ses propres textes et de
+son calendrier y entrent (`divinum-officium.json`) ; celles de la bibliothèque ont leur place dans son document `sources`.
 
 | Colonne | Contenu |
 |---|---|
@@ -134,8 +139,8 @@ Une ligne par section de fichier de Divinum Officium, après résolution, et par
 |---|---|
 | `id` | Numéro interne, valable pour **une** construction. Jamais stocké hors de la base |
 | `domain` | `missa` (messe) ou `horas` (office) |
-| `file` | Chemin relatif au dossier de langue, sans `.txt`, avec « / » (`Sancti/10-07`) |
-| `section` | Nom de section (`Introitus`) ; `__preamble` pour un fichier sans en-tête (psaumes, ordinaire de la messe) |
+| `file` | Chemin relatif au dossier de langue, sans `.txt`, avec « / » (`Sancti/10-07`). Gabarit d'une heure : relatif au dossier du domaine (`Ordinarium/Laudes`) |
+| `section` | Nom de section (`Introitus`) ; `__preamble` pour un fichier sans en-tête (psaumes, ordinaire de la messe, gabarits des heures) |
 | `variant_condition` | Condition de l'en-tête de section, gardée parce qu'elle dépend du jour ; `''` sinon |
 | `language` | Code de langue du **corpus** (`la`, `fr`), pas du texte (voir « Tri du contenu ») |
 | `position` | Rang de la section dans le fichier, compté avant le retrait des sections vides et des exclusions |
@@ -150,6 +155,20 @@ Dossiers lus (`includedFolders` de `packages/content-builder/divinum-officium.js
 |---|---|
 | `missa` | `Commune`, `Sancti`, `Tempora`, `Ordo` |
 | `horas` | `Commune`, `Sancti`, `Tempora`, `Psalterium`, `Martyrologium`, `Appendix` |
+
+**Gabarits des heures** (`languageIndependentFolders` du corpus latin, depuis le 24 décembre 2026) : six
+textes, `horas/Ordinarium/` `Completorium`, `Laudes`, `Matutinum`, `Minor` (tierce, sexte, none), `Prima` et
+`Vespera`. Ils donnent l'ordre des parties d'une heure : titres « # », appels « $ » et « & », conditions.
+Leur dossier est `web/www/horas/Ordinarium`, hors des dossiers de langue : Divinum Officium les lit une
+fois, pour toutes les langues. Ils entrent donc avec le corpus latin seul, jamais une seconde fois avec le
+français.
+
+- Une ligne par fichier : `section = '__preamble'`, `language = 'la'`, `position = 0`.
+- Texte **brut** : rien n'est tranché, même pour 1960. Seule la fin de ligne du fichier est ôtée. Remettre un
+  saut de ligne redonne le fichier, octet pour octet (`test:contenu`, empreintes SHA-256).
+- `is_day_dependent = 1` : des lignes conditionnelles restent. En 1960, le jour ne change pourtant aucune
+  ligne non vide ([fidelite.md](fidelite.md), « Gabarits des heures »).
+- Un en-tête de section dans un tel fichier arrête la construction : il serait lu autrement.
 
 **Clé stable** : `(domain, file, section, variant_condition, language)`, contrainte `UNIQUE`. Les
 données de l'utilisateur (notes, signets) s'y réfèrent, jamais à `id`. Deux corpus qui produiraient la
@@ -210,8 +229,8 @@ sans correction et noté, avec sa raison, dans `calendarTitles` de
 `packages/content-builder/language-check-exceptions.json`. Son sort : il reste dans la base tel quel, et
 rien ne le montre. Le moteur et la ligne de commande ne se servent pas de la colonne `title` : ils
 prennent les titres dans `[Rank]` et `[Officium]` du fichier, en latin pour `Sancti/05-26o`
-(**vérifié**, 23 décembre 2026). Le calendrier de l'app (phase 4) doit faire de même. Montrer cette
-colonne, ou écarter ce titre, se demande d'abord au propriétaire.
+(**vérifié**, 23 décembre 2026). Le calendrier de l'app fait de même (`apps/mobile/src/liturgy/day-view.ts`).
+Montrer cette colonne, ou écarter ce titre, se demande d'abord au propriétaire.
 
 ### `temporal_substitutions`
 
@@ -260,7 +279,8 @@ un texte relu.
 3. `COMMIT`, puis `VACUUM`. En cas d'erreur, la base à moitié écrite est supprimée.
 
 Ordre d'insertion, donc des `id` : corpus de `corpora`, domaines `missa` puis `horas`, dossiers de
-`includedFolders`, fichiers triés par chemin avec « / », sections dans l'ordre du fichier. Les `id`
+`includedFolders` puis de `languageIndependentFolders`, fichiers triés par chemin avec « / », sections dans
+l'ordre du fichier. Les gabarits des heures ferment donc le corpus latin. Les `id`
 sont donc les mêmes sous Windows et sous Linux (**supposé** pour Linux : la CI construit la base, mais
 ne compare pas les `id`).
 
@@ -279,7 +299,9 @@ ne compare pas les `id`).
   `user_version`, `database_kind` = `public`, `languages` et `text_count` égaux à ceux de `texts`,
   `divinum_officium_commit` égal au commit de `divinum-officium.json`. `built_at`, `vigilia_commit` et
   `divinum_officium_repository` ne sont pas contrôlés. Détail : [sources-et-droits.md](sources-et-droits.md).
-- L'empreinte du **fichier**, pour l'app (phase 3), se calculera après coup. Elle n'est pas dans la base.
+- L'empreinte du **fichier** n'est pas dans la base. L'app s'en sert (phase 3) : Metro donne le MD5 de la base livrée,
+  l'installation le compare à celui du fichier reçu, et le met dans son nom, `contenu-<MD5>.db`
+  (`apps/mobile/src/content/install-content.ts`).
 
 ## Variantes et textes dépendant du jour
 
@@ -431,17 +453,19 @@ ne compare pas les `id`).
 
   Le renvoi est alors gardé tel quel, sans marque `⟦manquant`, comme dans la sortie de `setupstring`,
   et le texte devient dépendant du jour. Les autres renvois de ces sections sont développés comme
-  ailleurs. Ce que `getrefs` en fait à l'affichage (séparateurs `_`, fichier `Feria`, octave déjà
-  commémorée, section visée présente) n'est pas repris. À la messe, rien à faire : aucun de ces 20 textes
-  n'y est lu (**mesuré**, 2020-2050). Pour l'office : à écrire et à comparer jour par jour en phase 5.
+  ailleurs. À la messe, rien à faire : aucun de ces 20 textes n'y est lu (**mesuré**, 2020-2050). Pour
+  l'office, le moteur les développe selon le côté de l'heure depuis le lot L4 de la phase 5
+  (`src/office/texts/inserted-references.ts`, `expandInsertedReferences` ; [office.md](office.md), 6.1) :
+  séparateurs `_` et octave déjà commémorée compris ; pas le fichier `Feria`, qu'aucun renvoi ne vise.
 - Toute autre cible introuvable garde la marque `⟦manquant …⟧`, même dans une section gardée brute.
 
 **Algorithme de la phase 2** (porté de `SetupString.pl` pour la messe au lot P13 : `src/text/`,
 `text-resolution.ts`, `kept-references.ts`, `text-conditions.ts` ; règles dans
 [messe.md](messe.md), « Composition des propres ». Confirmé par la comparaison jour par jour : 0 écart
 de fidélité sur les dix sections des propres, 11 592 messes de 2020-2050, 273 sections identiques aux
-lignes vides près. L'office (heures) le reprendra en phase 5 ; aucune décision de rubriques ici, hors
-du point `nonRubrica1960Condition`) :
+lignes vides près. L'office (heures) le reprend depuis le lot L4 de la phase 5, avec `TextReader.office` :
+conditions de l'heure, commun pascal, renvois des mémoires laissés à `getrefs` ; [office.md](office.md),
+section 6.1. Aucune décision de rubriques ici, hors du point `nonRubrica1960Condition`) :
 
 1. **Variante** (`setupstring_parse_file`) : parmi les lignes de même `(domain, file, section,
    language)`, garder celle de plus grande `position` dont la condition est vraie. `''` l'est
@@ -454,10 +478,12 @@ du point `nonRubrica1960Condition`) :
    par une variante de repli.
 2. **Conditions** : si `is_day_dependent`, appliquer `processConditionalLines` au contenu, **avant**
    les renvois. Il ôte aussi le « ~ » de tête des lignes échappées (plus haut), une seule fois. **Jamais
-   sur `__preamble`** : Divinum Officium lit psaumes et ordinaire par `do_read`,
-   et `processConditionalLines` ôterait des titres et des versets aux 52 préambules marqués (ex.
-   `Psalm223` perd son titre et son premier verset). La phase 2 ne les lit pas ; leur traitement
-   s'établit en phase 3 pour l'ordinaire de la messe, en phase 5 pour les psaumes.
+   sur un psaume, l'invitatoire ni l'ordinaire de la messe** : Divinum Officium les lit par `do_read`,
+   et `processConditionalLines` ôterait des titres et des versets à ces 52 préambules marqués (ex.
+   `Psalm223` perd son titre et son premier verset). **Seule exception parmi les `__preamble`** : les six
+   gabarits `horas/Ordinarium/`, que Divinum Officium passe à `process_conditional_lines` à chaque heure
+   (`horas.pl`, l. 597). L'ordinaire de la messe se lit brut depuis la phase 3
+   ([messe.md](messe.md), « Ordinaire de la messe ») ; le traitement des psaumes s'établit en phase 5.
 3. **Renvois gardés** : résoudre chaque renvoi restant comme la construction (héritage, repli
    messe ↔ office, substitutions), puis appliquer à la cible les étapes 1 et 2. Après l'étape 2, il
    peut rester un renvoi relatif venu d'une ligne `(condition) @:Section` : le résoudre dans le fichier
@@ -478,14 +504,15 @@ du point `nonRubrica1960Condition`) :
      (test `/C[123]/` : `C10` à `C12Q` compris, pas seulement les communs `C1` à `C3`).
    Code de la construction : `isChangedByPaschalCommon`, même expression.
 
-Chiffres de la base publique (latin), mesurés le 10 décembre 2026 (après le lot P04 et sa relecture) :
+Chiffres de la base publique (latin), mesurés le 10 décembre 2026 (après le lot P04 et sa relecture) ; les
+lignes qui comptent les gabarits des heures, le 24 décembre 2026 :
 
 | Mesure | Valeur |
 |---|---|
-| Lignes `is_day_dependent = 1` | 465 (200 avant les renvois gardés, 284 avant les règles de `getrefs`, 292 avant la règle `…:Oratio`, 304 avant les renvois de domaine, 327 avant les héritages de domaine) |
+| Lignes `is_day_dependent = 1` | 471 (465 avant les gabarits des heures, 200 avant les renvois gardés, 284 avant les règles de `getrefs`, 292 avant la règle `…:Oratio`, 304 avant les renvois de domaine, 327 avant les héritages de domaine) |
 | dont avec au moins une ligne `@` gardée | 349 (188 avant les renvois de domaine, 211 avant les héritages) |
 | dont avec un renvoi gardé, toutes formes | 351 (190, 213) |
-| dont `__preamble` | 52 |
+| dont `__preamble` | 58 (52 avant les gabarits des heures) |
 | Lignes de renvoi gardé | 473 : 457 commencent par `@`, 16 suivent une condition (311 avant les renvois de domaine, 335 avant les héritages) |
 | dont renvois de domaine | 24 lignes, dans 24 textes (18 renvois distincts) |
 | dont héritages de domaine | 138 lignes `@Parent:Section`, chacune seule dans son texte |
@@ -494,7 +521,7 @@ Chiffres de la base publique (latin), mesurés le 10 décembre 2026 (après le l
 | Lignes échappées « ~ » | 3, dans `missa/Tempora/Quad6-6 [Prelude]` |
 | Lignes avec `variant_condition <> ''` | 106 |
 | Les deux à la fois | 9 |
-| Lignes qui dépendent du jour, en tout | 562 (401 avant les renvois de domaine, 424 avant les héritages) |
+| Lignes qui dépendent du jour, en tout | 568 (562 avant les gabarits des heures, 401 avant les renvois de domaine, 424 avant les héritages) |
 | Clés à plusieurs variantes | 34 |
 | Clés à une seule variante, conditionnelle | 57 |
 
@@ -538,8 +565,8 @@ dont les types sont dans `packages/content-schema/src/engine-data.ts`.
 
 ## Langues et traductions
 
-- **Plusieurs langues** : une ligne par langue, même clé sans la langue. L'app joint le latin et la
-  traduction par `(domain, file, section, variant_condition)`.
+- **Plusieurs langues** : une ligne par langue, même clé sans la langue. L'app joindra le latin et la
+  traduction par `(domain, file, section, variant_condition)` (phase 7 ; la base publique n'a que le latin).
 - **Une seule source par texte et par langue**. Deux corpus de même langue restent possibles, chacun
   limité par `includedPaths`.
 - **Remplacer une traduction** : nouvelle fiche dans `content/sources/`, puis changer le `sourceId` d'un
@@ -581,20 +608,22 @@ ADR 0007, section 4) :
 
 ## Chiffres au commit épinglé `12159e71`
 
-Mesurés le 10 décembre 2026, après le lot P04 et sa relecture (rapports de construction et requêtes
-sur les bases) :
+Base publique : mesurés le 24 décembre 2026, avec les gabarits des heures. Base privée : mesurés le
+10 décembre 2026, après le lot P04 et sa relecture, avant les gabarits (pas reconstruite depuis ; attendu en
+latin : les nombres de la base publique). Rapports de construction et requêtes sur les bases :
 
 | Base | Textes | Dépendant du jour | Exclus | Renvois introuvables | Textes avec la marque | Substitutions refusées |
 |---|---|---|---|---|---|---|
-| Publique, latin | 36 661 | 465 | 321 : 277 par fichier, 41 `Comment`, 3 sections | 11 | 11 | 0 |
+| Publique, latin | 36 667 | 471 | 321 : 277 par fichier, 41 `Comment`, 3 sections | 11 | 11 | 0 |
 | Privée, latin | 36 661 | 465 | 321 | 11 | 11 | 0 |
 | Privée, français | 19 730 | 55 | 161 : 160 par fichier, 1 section | 27 | 28 | 0 |
 
 - « Renvois introuvables » : `missingReferenceCount` du rapport de construction (renvois distincts
   notés) ; « textes avec la marque » : textes dont le contenu contient `⟦manquant`.
 - Empreinte du contenu de la base publique :
-  `sha256:836bc43e79e84cebd9982a962a6e99c55729845148fa63ad8db40dec35e6c9cb` (lot P06 : table
-  `temporal_substitutions` et champ `edition` de `do-latin`, textes inchangés). Avant :
+  `sha256:d29ade9ce16beb8db7491a3e12d527875db5841c8b84b2c567c01be96de77104` (24 décembre 2026 : six
+  gabarits des heures et champ `edition` de `do-latin`, autres textes inchangés). Avant :
+  `836bc43e…` (lot P06 : table `temporal_substitutions` et champ `edition` de `do-latin`, textes inchangés),
   `07b7dc18…` (après la relecture du lot P04), `042250aa…`
   (avant les héritages de domaine, relecture du lot P04), `1f7470f6…`
   (avant les renvois de domaine et les lignes échappées, lot P04), `597321c5…`
@@ -603,24 +632,97 @@ sur les bases) :
   Base privée : `sha256:1259399a…` (`de6664db…` avant le lot P06, `4270f8a2…` avant la relecture
   du lot P04, `5c9f18ed…` avant le lot P04).
 - Remplacements du temporal : 25 lignes dans chaque base ; 1 ligne écartée (`C05-18`).
-- Base publique par domaine : 28 357 textes de l'office, 8 304 de la messe.
-- 211 sections `__preamble` (psaumes, cantiques, ordinaire de la messe).
+- Base publique par domaine : 28 363 textes de l'office, 8 304 de la messe.
+- 217 sections `__preamble` (psaumes, cantiques, ordinaire de la messe, six gabarits des heures).
 - Calendrier : 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`), identiques à la phase 0.
-- Contrôle de langue : 36 661 textes et 336 titres contrôlés ; 0 texte et 1 titre déclenchés, ce titre
+- Contrôle de langue : 36 667 textes et 336 titres contrôlés ; 0 texte et 1 titre déclenchés, ce titre
   étant noté dans les exceptions.
 - Phase 0 : 36 982 textes latins, 205 dépendant du jour. La différence de textes (321) et la baisse à
   200 dépendant du jour (5) viennent exactement des exclusions : vérifié par
   `npm run contenu:non-regression`. Puis les renvois gardés font passer 84 textes fixes à « dépendant
   du jour » (284), puis la règle `Octava` de `getrefs` 8 autres (292), puis sa règle `…:Oratio` 12
   autres (304), puis les renvois de domaine 23 autres (327 ; un 24e texte l'était déjà), puis les
-  héritages de domaine 138 autres (465). Voir
+  héritages de domaine 138 autres (465), puis les six gabarits des heures (471). Voir
   [fidelite.md](fidelite.md).
 
 ## Recherche plein texte
 
 La base ne contient pas d'index FTS5 : `node:sqlite` de Node 22.14 n'a pas le module FTS5
-(« no such module: fts5 », SQLite 3.47.2). L'app construira l'index dans une base à elle (phase 3), à
-partir de `texts.id` et `texts.content`, et le reconstruira à chaque remplacement de la base.
+(« no such module: fts5 », SQLite 3.47.2). Depuis la phase 3, l'app construit l'index sur le téléphone, dans une base
+à part, au cache (`apps/mobile/src/search/build-index.ts`) :
+
+- il couvre les textes latins de la messe, communs compris, et les titres des formulaires ; pas encore l'office ;
+- il ne garde que des mots repliés (sans accents, « i » pour « j ») et les numéros `texts.id` ;
+- son nom porte celui de la base de contenu, donc son MD5 : une autre base donne un autre index, et l'ancien est effacé.
+
+## La bibliothèque
+
+Seconde base, à part ([architecture.md](architecture.md), « La bibliothèque »). Source de vérité :
+`LIBRARY_DATABASE_SCHEMA` dans `packages/content-schema/src/library-schema.ts`, **version 1**, dans `PRAGMA user_version`.
+
+| Version | Chemin | Commande | Contenu |
+|---|---|---|---|
+| Publique | `content/build/bibliotheque.sqlite` | `npm run contenu:bibliotheque` | Les sources au statut `libre` ou `licence_ouverte`, et rien d'autre |
+| Privée | `content/private/bibliotheque.sqlite` | `npm run contenu:bibliotheque -- --prive` | Toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée** |
+
+Une seule construction pour les deux (`src/library/library-assembly.ts` du constructeur). Les textes viennent de deux dossiers, un
+sous-dossier par source : `content/bibliotheque/<id>/`, dans le dépôt, pour les sources que le propriétaire y a admises, et
+`content/private/bibliotheque/<id>/`, hors du dépôt, pour les autres. En CI et dans un clone, la publique n'a que les premières.
+Les deux bases sont ignorées par Git. Même schéma, cinq tables, toutes `WITHOUT ROWID` :
+
+| Table | Colonnes | Sens |
+|---|---|---|
+| `metadata` | `name` (clé), `value` | Une ligne : `kind`, « public » ou « private » |
+| `bibles` | `id` (clé), `position`, `name`, `detail`, `language`, `psalm_numbering`, `credit`, `source_id`, `rights_status` | Une ligne par Bible, dans l'ordre du choix. `language` : `la` ou `fr`. `psalm_numbering` : `vulgate` ou `hebrew`. `credit` : la mention que la licence demande, vide si elle n'en demande pas. `source_id` : fiche de `content/sources` |
+| `books` | `id` (clé), `position`, `name`, `latin_name`, `section`, `chapter_count` | Les livres, dans l'ordre de la Vulgate, communs à toutes les Bibles. `section` : `law`, `history`, `wisdom`, `prophets`, `gospels`, `acts-and-letters`, `revelation` |
+| `verses` | `bible`, `book`, `chapter`, `verse` (clé, à quatre), `text`, `ends_paragraph` | Un verset. `ends_paragraph` : 1 si un alinéa finit après lui |
+| `documents` | `name` (clé), `content` | Un document, en JSON : `devotions`, `rosaries`, `days`, `mass/…`, `commentary/<commentaire>/<livre>/<chapitre>`, `introduction/…`, `churches/…`, `map/…`, `sources` ; dans la privée, `rosary` aussi |
+
+Règles :
+
+- **`sources`** : une entrée par source, `id`, `name`, `authors`, `edition`, `url`, `license`, `rightsStatus`, `toProve` si la fiche
+  l'a, et `documents`, les documents qu'elle donne. `verifier-droits` la compare aux fiches ; l'app l'affiche.
+- **`rosaries` et `rosary`** sont deux documents : les chapelets pas à pas, et les textes des documents du propriétaire.
+- **`credit`** : la mention du fichier de la Bible ; à défaut, celle du catalogue (`library-sources.ts`). Elle suit un verset partagé.
+- **Le texte est celui de la source.** Les numéros des versets aussi : aucun n'est changé pour faire répondre deux Bibles.
+  Le signe d'alinéa de la Vulgate passe dans `ends_paragraph`. Un blanc (espace ou retour à la ligne) est remis entre deux
+  mots collés dans deux Bibles seulement, la néo-Crampon et la Vulgate, d'après une liste écrite (`src/library/glued-words.ts`
+  du constructeur). Fiches : `content/sources/bible-*.json`.
+- **Psaumes** : la néo-Crampon suit l'hébreu, les autres Bibles la Vulgate. L'app traduit le numéro
+  (`apps/mobile/src/library/psalm-numbers.ts`), la base garde celui de la source.
+- **`rosary`** : type `RosaryTexts` de l'app (`src/library/rosary-texts.ts`). Titres, fruits, passages et méditations des vingt
+  mystères, paroles des prières. Contrôlé champ par champ à l'ouverture.
+- **`rights_status`** recopie la fiche. `verifier-droits` compare les deux dans la version publique.
+- Pas d'empreinte dans la base : deux constructions depuis les mêmes sources donnent les mêmes octets, et la commande
+  affiche leur SHA-256. Pas de rapport écrit non plus : les comptes sont affichés.
+
+Mesuré sans la liste des villes ni le fond de carte, absents de ce poste : la publique le 29 décembre 2026, la privée le 28 (sans aucun
+français de la messe). D'un clone, sans les églises : 9 sources, 4 332 documents, les trois mêmes Bibles, 63 700 992 octets.
+
+| | Publique | Privée |
+|---|---|---|
+| Sources, documents | 12, 4 412 | 20, 5 866 |
+| Bibles, dans l'ordre du choix | Fillion, Crampon (1894), Glaire | Fillion, Vulgate, Tours, Crampon (1894), Glaire, Néo-Crampon |
+| Versets | 35 808, 35 730, 35 815 | 35 808, 35 809, 35 806, 35 730, 35 815, 35 530 |
+| Taille | 73 191 424 octets | 101 941 248 octets |
+
+### Fichiers de la bibliothèque
+
+Des JSON, dans `content/bibliotheque/<id>/` ou `content/private/bibliotheque/<id>/` et leurs sous-dossiers. Un fichier porte une ou
+plusieurs de ces clés ; une autre clé, un dossier absent du catalogue, un dossier du dépôt qui n'y est pas admis, ou une source
+présente dans les deux, arrête la construction.
+
+| Clé | Contenu |
+|---|---|
+| `bible` | Une Bible : `id`, `position` (son rang dans le choix), `name`, `detail`, `language`, `psalmNumbering`, `credit` |
+| `verses` | Un livre : `bible`, `book`, et `chapters`, `{ chapitre : { verset : texte } }`. « ¶ » à la fin d'un verset : un alinéa finit là |
+| `documents` | Des documents entiers, par nom : `commentary/fillion/gn/1` |
+| `parts` | La part d'un document que plusieurs sources font ensemble : `devotions`, `rosaries`, `mass/french`. Deux sources qui donnent la même clé arrêtent la construction |
+
+- Dans une citation des Pères (`[auteur, ouvrage, texte]`), un saut de ligne dans le texte ouvre un alinéa de la même citation. Un
+  auteur vide veut dire que le nom n'est pas connu : on ne le devine pas.
+- La clé d'un commentaire est le premier verset du passage. Quand une note de Fillion commence par un intervalle de versets, sa clé
+  est le premier de cet intervalle, dans son chapitre.
 
 ## Fiches de sources et manifeste des actifs
 
@@ -628,7 +730,7 @@ Fichiers JSON versionnés dans `content/sources/`, validés par zod (`@vigilia/c
 champ inconnu est refusé.
 
 - `<id>.json` : fiche d'une source. Champs `id`, `name`, `authors`, `edition`, `url`, `license`,
-  `rightsStatus`, `proof`, `digitalFile`, `note` ; facultatifs `repositoryRightsStatus` et `review`
+  `rightsStatus`, `proof`, `digitalFile`, `note` ; facultatifs `toProve` et `review`
   (`reviewer`, `reviewedOn`). `id` égale le nom du fichier ; `assets` est réservé.
 - `assets.json` : `{ "assets": [...] }`, chaque actif avec `path`, `origin`, `license`, `rightsStatus`,
   `proof`, `sha256`.
@@ -639,8 +741,9 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
 ## Migrations
 
 - **Base de contenu** : jamais migrée sur place. Elle est reconstruite de zéro, puis remplacée entière
-  dans l'app (phase 3 : copie, contrôle de l'empreinte du fichier, échange atomique, retour arrière).
-  **À venir.**
+  dans l'app. Fait en phase 3 ([ADR 0009](decisions/0009-architecture-de-l-app.md)) : copie vers un fichier
+  « .partiel », contrôle du MD5, renommage. La version précédente ne s'efface qu'une fois la nouvelle ouverte ; si la
+  nouvelle ne s'installe pas, elle reste en service.
 - Un lecteur lit d'abord `PRAGMA user_version`. Version inconnue : il s'arrête avec un message clair.
   `verifier-droits` refuse déjà une base publique d'un autre schéma (« reconstruis-la »).
 - **Changer le schéma** : une ADR, `CONTENT_DATABASE_SCHEMA_VERSION` + 1, le SQL, les lecteurs, ce
@@ -649,9 +752,22 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
 - `compareContentDatabases` lit les schémas 0 (phase 0, noms français), 1 et 2. Il compare
   `temporal_substitutions` quand la référence l'a ; face à une référence aux schémas 0 ou 1, les lignes
   du candidat sont comptées sans être comparées.
-- **Données de l'utilisateur** : seconde base SQLite, jamais mêlée au contenu, avec migrations testées
-  depuis chaque version publiée. **À venir** (phase 3 et suivantes). Une clé qui disparaît laissera
-  une annotation orpheline, montrée comme « texte introuvable ».
+- **Bibliothèque** : même règle, avec `LIBRARY_DATABASE_SCHEMA_VERSION`. Elle se reconstruit et se remplace seule. Changer son
+  schéma : le SQL et la version, le constructeur, l'app (`src/library/open-library.ts`, qui ne compile plus si la version
+  diffère), ce document, dans la même PR. Les anciennes copies sont refusées par `contenu:app` et par `verifier-droits`.
+- **Réglages et position de lecture** (phase 3) : base `preferences` d'`expo-sqlite/kv-store`, hors de la base de
+  contenu et de la bibliothèque. Une valeur par clé, en JSON : `settings.v1`, `reading-position.v1`, `hour-place.v1`,
+  `rosary-place.v1`, et `theme-before-church.v1` (thème à rendre en quittant « Église »). Une valeur illisible est ignorée.
+- **Autres données de l'utilisateur**, dans la même base `preferences` : neuvaines (`novenas.v1`), rappels
+  (`reminders.v1`, format prêt, aucun rappel posé), écran « Moi » (`personal.v1`), surlignages, signets et notes de la Bible
+  (`bible-notes.v2`, qui reprend `bible-notes.v1`). La sauvegarde porte les réglages, les rappels, les neuvaines,
+  `personal.v1` et `bible-notes.v2` (`apps/mobile/src/backup`) ; un fichier d'avant le 26 décembre 2026 n'a pas ces deux-là.
+- **Lectio, examen, cahier, églises** (28 décembre 2026) : `diary.v1` (lectio, commentaire choisi, rappel de confession, lieu d'où l'on
+  cherche), et `churches-update.v1` (derniers horaires reçus de Confessio). L'examen, le cahier et la date de confession vont dans le
+  coffre chiffré de l'ADR 0013 ; là où le téléphone n'en a pas encore (build Android), ils restent dans `diary.v1`. `vault-erasure.v1`
+  retient un effacement du coffre à finir. Ce que la sauvegarde en prend : `docs/vie-privee.md`.
+- **Notes liées aux textes liturgiques, carnet** : autre base SQLite, avec migrations testées depuis chaque version
+  publiée. **À venir** (phase 8). Une clé qui disparaît laissera une annotation orpheline, montrée comme « texte introuvable ».
 
 ## Limites de la version 2
 

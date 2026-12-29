@@ -10,15 +10,20 @@ import {
   OFFICE_KEYS,
   PROPER_SECTIONS,
   describeUnitKey,
-  isTextFamily,
+  isOrdinaryFamily,
+  isProperFamily,
   type ComparableDay,
   type ComparableValue,
   type KeyFamily,
 } from './comparable-day.ts';
+import { compareOrdinaryValues, ORDINARY_KEYS } from './compare-ordinary.ts';
 import { compareProperTexts, type UnitStatus } from './compare-propers.ts';
 import type { SideValues } from './vigilia-side.ts';
 
-/** Résultat d'une unité comparée : statut et valeurs des deux côtés (textes normalisés en clair). */
+/**
+ * Résultat d'une unité comparée : statut et valeurs des deux côtés (textes des propres normalisés, en
+ * clair ; ordinaire : empreinte et extrait, `compareOrdinaryValues`).
+ */
 export type UnitOutcome = {
   unit: string;
   family: KeyFamily;
@@ -53,6 +58,11 @@ function collectReferenceMasses(
       const family: KeyFamily = `missa.propers.${section}`;
       setIfActive(values, active, family, describeUnitKey(identity, family), texts[section] ?? null);
     }
+    const ordinary = day.ordinary.get(massNumber);
+    for (const key of ORDINARY_KEYS) {
+      const family: KeyFamily = `missa.ordinary.${key}`;
+      setIfActive(values, active, family, describeUnitKey(identity, family), ordinary?.[key] ?? null);
+    }
   }
 }
 
@@ -84,7 +94,7 @@ export function areComparableValuesEqual(left: ComparableValue, right: Comparabl
 }
 
 function compareUnit(family: KeyFamily, reference: ComparableValue, vigilia: ComparableValue): UnitStatus {
-  if (isTextFamily(family)) return compareProperTexts(reference, vigilia);
+  if (isProperFamily(family)) return compareProperTexts(reference, vigilia);
   return areComparableValuesEqual(reference, vigilia) ? 'identical' : 'different';
 }
 
@@ -101,6 +111,8 @@ export function compareSideValues(reference: SideValues, vigilia: SideValues): U
     const family = (reference.get(unit) ?? vigilia.get(unit))!.family;
     const referenceValue = reference.get(unit)?.value ?? null;
     const vigiliaValue = vigilia.get(unit)?.value ?? null;
+    if (isOrdinaryFamily(family))
+      return { unit, family, ...compareOrdinaryValues(referenceValue, vigiliaValue) };
     return {
       unit,
       family,

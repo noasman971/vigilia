@@ -2,6 +2,7 @@
 // ADR 0008, section 4.4).
 // Ils exigent content/build/public.sqlite : sans elle, ce fichier échoue avec un message qui dit
 // comment la construire.
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { DatabaseSync, type SQLOutputValue } from 'node:sqlite';
 import { afterAll, describe, expect, test } from 'vitest';
@@ -33,10 +34,24 @@ import { DEFAULT_CONTENT_PATHS } from '../src/paths.ts';
  * sections [Commemoratio…] dont le renvoi « …:Oratio » donne antienne, verset et oraison ; puis 23
  * textes de l'office qui gardent un renvoi de domaine (ADR 0008, section 4.5 : 24 textes, dont
  * C12N [Special Completorium], déjà dépendant du jour ; EXPECTED_DOMAIN_REFERENCE_TEXTS) ; puis 138
- * sections héritées que la messe hérite d'un autre texte (EXPECTED_INHERITED_DOMAIN_REFERENCES).
+ * sections héritées que la messe hérite d'un autre texte (EXPECTED_INHERITED_DOMAIN_REFERENCES) ; puis
+ * les six gabarits des heures, bruts, conditions gardées (EXPECTED_HOUR_TEMPLATE_FINGERPRINTS, phase 5).
  */
-const EXPECTED_LATIN_TEXT_COUNT = 36_661;
-const EXPECTED_DAY_DEPENDENT_LATIN_TEXT_COUNT = 465;
+const EXPECTED_LATIN_TEXT_COUNT = 36_667;
+const EXPECTED_DAY_DEPENDENT_LATIN_TEXT_COUNT = 471;
+/**
+ * Gabarits des heures : empreinte SHA-256 de chaque fichier `web/www/horas/Ordinarium/<Heure>.txt` au
+ * commit épinglé. La base garde le texte sans son dernier saut de ligne : le remettre rend le fichier,
+ * octet pour octet. Aucune copie de Divinum Officium n'est donc nécessaire ici.
+ */
+const EXPECTED_HOUR_TEMPLATE_FINGERPRINTS: Record<string, string> = {
+  Completorium: 'da85dc43d25c881b17285b210ced7cf2645cf3474efae2f54c0d473797cddc4f',
+  Laudes: '4172699fa75562c1839694a3813190a70eca7c25cd8fe134234aebd32c898536',
+  Matutinum: 'a44118fb7dc20ab573e913ec06f066dae891051083be7a607063e6c8f9dc00d0',
+  Minor: '8ea65f5059933fa12e13e3279733a19767d8b2b5c0d15abc37a8e0365c60bfcb',
+  Prima: '5ea2c8d743d6b15b5a97a73607e56c57df5e38a1c80469c82945084df1e79931',
+  Vespera: 'eefeec6e763a8ddc8ac5e6c415f5b8969531976576c40685d19419747c4466d3',
+};
 /**
  * Renvois gardés vers un fichier hors de la base : SanctiM/, dans Tempora/Nat07 à Nat12 [Responsory2].
  * Leur cible fait plusieurs lignes : la développer changerait la portée des conditions. En 1960,
@@ -579,6 +594,34 @@ describe('base publique', () => {
       const processed = processConditionalLines(content.split('\n'), { subjects });
       expect(processed.isDayDependent).toBe(false);
       expect(processed.lines).toEqual(content.split('\n').map((line) => line.replace(/^~/, '')));
+    }
+  });
+
+  test('gabarits des heures : six fichiers, une seule fois, égaux au fichier octet pour octet', () => {
+    const rows = database
+      .prepare(
+        `SELECT domain, file, section, variant_condition, language, position, is_day_dependent, content
+         FROM texts WHERE file LIKE 'Ordinarium/%' ORDER BY file`,
+      )
+      .all();
+    expect(rows.map((row) => row.file)).toEqual(
+      Object.keys(EXPECTED_HOUR_TEMPLATE_FINGERPRINTS).map((hour) => `Ordinarium/${hour}`),
+    );
+    for (const { file, content, ...columns } of rows) {
+      expect(columns, String(file)).toEqual({
+        domain: 'horas',
+        section: '__preamble',
+        variant_condition: '',
+        language: 'la',
+        position: 0,
+        is_day_dependent: 1,
+      });
+      const fingerprint = createHash('sha256')
+        .update(`${String(content)}\n`)
+        .digest('hex');
+      expect(fingerprint, String(file)).toBe(
+        EXPECTED_HOUR_TEMPLATE_FINGERPRINTS[String(file).slice('Ordinarium/'.length)],
+      );
     }
   });
 

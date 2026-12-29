@@ -8,10 +8,16 @@
  * condition, ADR 0008, section 4.2) ; la comparaison avec DO le mesure sur 2020-2050.
  */
 import type { FileId, TextDomain } from '@vigilia/content-schema';
-import { readOfficeHeaders, readOfficeString, type OfficeHeaders } from '../calendar/office-string.ts';
+import {
+  readCivilDate,
+  readOfficeHeaders,
+  readOfficeString,
+  type OfficeHeaders,
+} from '../calendar/office-string.ts';
 import { findFileHeaders, findHeaderReadingDomain } from '../data/office-header.ts';
 import type { RankLine } from '../data/rank-line.ts';
 import { matchesRule, type RuleLines } from '../data/rule-lines.ts';
+import type { OfficeSide } from '../office/office-types.ts';
 import type { OccurrenceInput } from '../precedence/occurrence-state.ts';
 
 /** Oraison de la messe dont on compose les mémoires (`$type` de `oratio`). */
@@ -31,6 +37,15 @@ export type CommemorationDay = {
   /** Vrai si `$dayname[1]` (titre et rang ancien du gagnant de l'occurrence) contient « Feria ». */
   readonly isFeriaDayName: boolean;
 };
+
+/**
+ * Côtés d'une mémoire : celui dont DO lit l'antienne, le verset et l'oraison (`$ind`), et celui de l'office dit
+ * (`$vespera`). `1` : Ires Vêpres ; `2` : Laudes ; `3` : IIes Vêpres.
+ */
+export type CommemorationSides = { readonly memory: OfficeSide; readonly office: OfficeSide };
+
+/** À Laudes, un seul côté. */
+const LAUDS_SIDES: CommemorationSides = { memory: 2, office: 2 };
 
 /**
  * Vrai si le fichier a la section (nom présent dans `sectionNames`), lu dans le domaine de
@@ -100,11 +115,14 @@ function findSundayFile(file: FileId): FileId {
   return file.replace(/-[0-9]/, '-0').replace(/Epi1-0/, 'Epi1-0a');
 }
 
-/** Vrai si une oraison est trouvée (l. 727-750) : propre, du dimanche, `Oratio 2`, commun, pape. */
+/** Côtés où une section se cherche : le sien, puis l'autre (« 4 - $ind » : à Laudes, le même). */
+const listReadSides = ({ memory }: CommemorationSides): number[] => [memory, 4 - memory];
+
+/** Vrai si une oraison est trouvée (l. 727-750) : propre, du dimanche, `Oratio <côté>`, commun, pape. */
 function hasOfficeOration(
   file: FileId,
   office: OfficeHeaders,
-  communes: readonly FileId[],
+  { communes, sides }: { readonly communes: readonly FileId[]; readonly sides: CommemorationSides },
   day: CommemorationDay,
 ) {
   const { input } = day;
@@ -115,26 +133,45 @@ function hasOfficeOration(
     ['OratioW', 'Oratio'].some((s) => hasSectionName(input, sunday, s))
   )
     return true;
-  if (hasOfficeSection(input, office, file, 'Oratio 2')) return true;
+  if (listReadSides(sides).some((side) => hasOfficeSection(input, office, file, `Oratio ${side}`)))
+    return true;
   if (communes.some((commune) => hasSectionName(input, commune, 'Oratio'))) return true;
   return /OPapa(e)?([CMD])=(.*?);/i.test(office.rule.text);
 }
 
 /**
- * Vrai si une antienne est trouvée (l. 763-796) : propre, dimanche après l'Épiphanie, commun, 21 et 23
- * décembre.
+ * Vrai si DO passe l'antienne propre du côté lu, aux IIes Vêpres du dimanche dans l'octave de l'Épiphanie et du 12 janvier
+ * (l. 764) : il prend celle de l'autre côté, sinon celle du commun.
+ */
+function isOwnAntiphonSkipped(day: CommemorationDay, { office }: CommemorationSides): boolean {
+  return office === 3 && /Epi1-0a|01-12t/.test(day.winnerFile ?? '');
+}
+
+/** Antienne « O » de l'Avent, ou des Laudes des 21 et 23 décembre (l. 779-795). */
+function hasAdventAntiphon(file: FileId, day: CommemorationDay, { memory }: CommemorationSides): boolean {
+  const { month, day: dayOfMonth } = readCivilDate(day.input);
+  if (month !== 12 || !/tempora/i.test(file)) return false;
+  return memory === 2 ? dayOfMonth === 21 || dayOfMonth === 23 : dayOfMonth >= 17 && dayOfMonth <= 23;
+}
+
+/**
+ * Vrai si une antienne est trouvée (l. 763-796) : propre, dimanche après l'Épiphanie, commun, pape confesseur aux IIes
+ * Vêpres, fin de l'Avent.
  */
 function hasOfficeAntiphon(
   file: FileId,
   office: OfficeHeaders,
-  communes: readonly FileId[],
+  { communes, sides }: { readonly communes: readonly FileId[]; readonly sides: CommemorationSides },
   day: CommemorationDay,
 ): boolean {
   const { input } = day;
-  if (hasOfficeSection(input, office, file, 'Ant 2') || /Epi[2-6]-0/.test(file)) return true;
-  if (communes.some((commune) => hasSectionName(input, commune, 'Ant 2'))) return true;
-  const { month, day: dayOfMonth } = input.date;
-  return /tempora/i.test(file) && month === 12 && (dayOfMonth === 21 || dayOfMonth === 23);
+  const { memory } = sides;
+  const ownSides = isOwnAntiphonSkipped(day, sides) ? [4 - memory] : listReadSides(sides);
+  if (ownSides.some((side) => hasOfficeSection(input, office, file, `Ant ${side}`))) return true;
+  if (/Epi[2-6]-0/.test(file)) return true;
+  if (communes.some((commune) => hasSectionName(input, commune, `Ant ${memory}`))) return true;
+  if (memory === 3 && /OPapa(?:e)?C=(?:.*?);/i.test(office.rule.text)) return true;
+  return hasAdventAntiphon(file, day, sides);
 }
 
 /** Vrai si la règle du jour refuse la mémoire (« no [mot] commemoratio », l. 661-666). */
@@ -156,17 +193,37 @@ function isMinorOfficeRefused(rank: RankLine | null, day: CommemorationDay): boo
   );
 }
 
+/** Mots de la ligne de rang d'un office dont la mémoire reste aux IIes Vêpres d'un jour de Ire classe (l. 670-677). */
+const KEPT_UNDER_FIRST_CLASS = /Adv|Quad|Passio|Epi|Corp|Nat|Cord|Asc|Dominica|;;6/i;
+
+/** Mémoire du jour refusée aux IIes Vêpres d'un jour de Ire classe (l. 670-677 ; CR n. 111a, à vérifier). */
+function isRefusedUnderFirstClass(
+  rank: RankLine | null,
+  day: CommemorationDay,
+  { memory }: CommemorationSides,
+): boolean {
+  return memory === 3 && day.rank >= 6 && !KEPT_UNDER_FIRST_CLASS.test(rank?.line ?? '');
+}
+
 /**
- * `getcommemoratio` de l'office à Laudes (`$ind` = 2) : vrai si DO compose la mémoire.
- * @param file Fichier de la liste.
- * @param day Jour (domaine `horas`).
+ * `getcommemoratio` de l'office (l. 651-829) : vrai si DO compose la mémoire. Aux IIes Vêpres, la règle du jour ne refuse
+ * pas la mémoire du lendemain (l. 661-666).
+ * @param file Fichier de la liste, ou office de la concurrence.
+ * @param day Jour (domaine `horas`) ; pour un office du lendemain, `input` lit sa semaine du mois.
+ * @param sides Côtés ; Laudes par défaut.
  */
-export function isOfficeCommemorationComposed(file: FileId, day: CommemorationDay): boolean {
-  if (isRefusedByDayRule(day.rule, file)) return false;
+export function isOfficeCommemorationComposed(
+  file: FileId,
+  day: CommemorationDay,
+  sides: CommemorationSides = LAUDS_SIDES,
+): boolean {
+  const isNextUnderSecondVespers = sides.office === 3 && sides.memory === 1;
+  if (!isNextUnderSecondVespers && isRefusedByDayRule(day.rule, file)) return false;
   const office = readOfficeString(file, day.input);
   if (office === null || isMinorOfficeRefused(office.rank, day)) return false;
-  const communes = listOfficeCommunes(office, day);
-  return hasOfficeOration(file, office, communes, day) && hasOfficeAntiphon(file, office, communes, day);
+  if (isRefusedUnderFirstClass(office.rank, day, sides)) return false;
+  const found = { communes: listOfficeCommunes(office, day), sides };
+  return hasOfficeOration(file, office, found, day) && hasOfficeAntiphon(file, office, found, day);
 }
 
 /** Commun lu par `getcommemoratio` de la messe (l. 523-528), ou `null`. */

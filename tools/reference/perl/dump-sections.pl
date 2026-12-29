@@ -8,14 +8,17 @@
 # Avis complet de la licence MIT : THIRD_PARTY_LICENSES.md.
 #
 # Usage, avec pour dossier courant la racine de la copie de Divinum Officium :
-#   perl dump-sections.pl missa:Commune missa:Sancti ... horas:Appendix
-# Un argument par dossier lu (« includedFolders » de divinum-officium.json).
+#   perl dump-sections.pl missa:Commune missa:Sancti ... horas:Appendix raw:horas:Ordinarium
+# Un argument par dossier lu (« includedFolders » de divinum-officium.json) ; « raw: » devant un dossier
+# rangé hors du dossier de langue (« languageIndependentFolders » : web/www/horas/Ordinarium).
 #
 # Réglages : version « Rubrics 1960 - 1960 », langue de repli « English », dossier latin.
 # Pour chaque fichier .txt du dossier (récursivement, ordre des octets), appelle
 # setupstring('Latin', fichier). Si le résultat n'a aucune section, rappelle setupstring avec
 # 'resolve@' => 0 (RESOLVE_NONE) et ne garde que « __preamble » : sans ce rappel, setupstring
 # supprime le préambule, et aucun psaume ni ordinaire de la messe ne sortirait.
+# Un fichier d'un dossier « raw: » est rendu par do_read seul, sous « __preamble » : getordinarium
+# (horas/horas.pl) le lit ainsi, avant de juger ses conditions selon le jour.
 #
 # Sortie standard (UTF-8) : une ligne par section non vide,
 #   domaine TAB fichier sans .txt TAB section TAB texte
@@ -63,12 +66,14 @@ require $setup_string;
 my @folders;
 die "dump-sections.pl : aucun dossier demandé (attendu : missa:Commune horas:Psalterium …).\n" unless @ARGV;
 for my $argument (@ARGV) {
-  my ($domain, $folder) = $argument =~ m{\A([a-z]+):([^/\\:]+)\z}
-    or die "dump-sections.pl : argument invalide « $argument » (attendu : domaine:dossier).\n";
+  my ($raw_mark, $domain, $folder) = $argument =~ m{\A(raw:)?([a-z]+):([^/\\:]+)\z}
+    or die "dump-sections.pl : argument invalide « $argument » (attendu : domaine:dossier ou raw:domaine:dossier).\n";
   die "dump-sections.pl : domaine inconnu « $domain ».\n" unless $KNOWN_DOMAINS{$domain};
-  my $directory = "web/www/$domain/Latin/$folder";
+  my $is_raw = defined $raw_mark ? 1 : 0;
+  my $prefix = $is_raw ? "web/www/$domain/" : "web/www/$domain/Latin/";
+  my $directory = "$prefix$folder";
   die "dump-sections.pl : dossier absent de la copie : $directory.\n" unless -d $directory;
-  push @folders, [$domain, $folder, $directory];
+  push @folders, [$domain, $directory, $prefix, $is_raw];
 }
 
 # Liste les fichiers .txt d'un dossier, récursivement, triés par octets.
@@ -95,14 +100,13 @@ my @raw_preamble_differences;
 my $current_domain = '';
 
 for my $entry (@folders) {
-  my ($domain, $folder, $directory) = @$entry;
+  my ($domain, $directory, $prefix, $is_raw) = @$entry;
   if ($domain ne $current_domain) {
     $current_domain = $domain;
     $datafolder = "web/www/$domain";
     $missa = $domain eq 'missa' ? 1 : 0;
     %setupstring_caches_by_version = ();
   }
-  my $prefix = "web/www/$domain/Latin/";
   for my $path (list_text_files($directory)) {
     my $relative = substr($path, length $prefix);
     my $file_key = $relative =~ s/\.txt\z//r;
@@ -111,8 +115,11 @@ for my $entry (@folders) {
     $file_count++;
 
     my %sections;
-    my $resolved = main::setupstring('Latin', $relative);
-    if (ref $resolved eq 'HASH' && %$resolved) {
+    my $resolved = $is_raw ? undef : main::setupstring('Latin', $relative);
+    if ($is_raw) {
+      $sections{'__preamble'} = join("\n", DivinumOfficium::FileIO::do_read($path));
+      $preamble_count++;
+    } elsif (ref $resolved eq 'HASH' && %$resolved) {
       %sections = %$resolved;
     } else {
       my $unresolved = main::setupstring('Latin', $relative, 'resolve@' => $RESOLVE_NONE);

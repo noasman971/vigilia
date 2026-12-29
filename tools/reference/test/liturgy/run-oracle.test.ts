@@ -15,6 +15,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { computeSha256Label } from '../../src/liturgy/oracle-fingerprints.ts';
 import { buildOracleManifest, type OracleCacheKey } from '../../src/liturgy/oracle-manifest.ts';
 import {
+  ORDINARY_ZERO_DIAGNOSTICS,
   TRANSFER_TABLES_ZERO_DIAGNOSTICS,
   ZERO_DIAGNOSTICS,
   buildOracleJobArguments,
@@ -36,7 +37,7 @@ const SCRIPTS = { liturgyOracle: 'liturgy-oracle.pl', transferTables: 'transfer-
 
 describe('listOracleJobs et arguments', () => {
   test('tables de transfert d’abord, puis propres, office et messe par année', () => {
-    const jobs = listOracleJobs([2026, 2027], true);
+    const jobs = listOracleJobs([2026, 2027], { shouldIncludePropers: true, shouldIncludeOrdinary: false });
     expect(jobs.map(describeOracleJobFileName)).toEqual([
       'transfer-tables.json',
       'propers-2026.jsonl',
@@ -46,11 +47,32 @@ describe('listOracleJobs et arguments', () => {
       'horas-2027.jsonl',
       'missa-2027.jsonl',
     ]);
-    expect(listOracleJobs([2026], false).map((job) => job.kind)).toEqual([
-      'transfer-tables',
-      'horas',
-      'missa',
+    const listKinds = (shouldIncludePropers: boolean, shouldIncludeOrdinary: boolean) =>
+      listOracleJobs([2026], { shouldIncludePropers, shouldIncludeOrdinary }).map((job) => job.kind);
+    expect(listKinds(false, false)).toEqual(['transfer-tables', 'horas', 'missa']);
+    expect(listKinds(false, true)).toEqual(['transfer-tables', 'ordinary', 'horas', 'missa']);
+    expect(listKinds(true, true)).toEqual(['transfer-tables', 'ordinary', 'propers', 'horas', 'missa']);
+  });
+
+  test('ordinaire : son propre processus, domaine missa, jamais avec les propres ni le texte final', () => {
+    const args = buildOracleJobArguments({ kind: 'ordinary', year: 2026 }, SCRIPTS);
+    expect(args.slice(1, 3)).toEqual(['--domain', 'missa']);
+    expect(args.filter((argument) => /^--(?:propers|ordinary|final-text)$/u.test(argument))).toEqual([
+      '--ordinary',
     ]);
+  });
+
+  test('ordinaire : un appel sans prière de ce nom est un problème', () => {
+    const diagnostics = Object.fromEntries(ORDINARY_ZERO_DIAGNOSTICS.map((name) => [name, 0]));
+    const output = { kind: 'ordinary' as const, year: 2026, sha256: computeSha256Label(''), unitCount: 2 };
+    const list = (changes: Record<string, number>) =>
+      listOutputProblems('ordinary-2026.jsonl', {
+        ...output,
+        diagnostics: { ...diagnostics, units: 2, ...changes },
+      });
+    expect(list({})).toEqual([]);
+    expect(list({ 'unknown-calls': 1 })).toEqual(['ordinary-2026.jsonl : unknown-calls = 1 (0 attendu).']);
+    expect(list({ units: 3 })).toEqual(['ordinary-2026.jsonl : 3 unités annoncées, 2 lignes.']);
   });
 
   test('une année entière par processus ; les propres passent par le domaine missa', () => {

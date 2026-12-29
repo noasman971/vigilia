@@ -20,17 +20,23 @@ import { CLASS_COMMENT, type TestDay } from './liturgical-day.ts';
 export type TestCommemorations = TestDay & { readonly said: readonly string[] };
 
 /**
- * En-têtes d'un office qui peut être commémoré, dans les deux domaines : [Rank], [Oratio], [Ant 2],
- * et [Rule] si donnée.
+ * En-têtes d'un office qui peut être commémoré, dans les deux domaines : [Rank], [Oratio], [Ant 2] (ou une
+ * autre antienne), et [Rule] si donnée.
  * @param file Fichier.
  * @param rank Ligne de [Rank].
  * @param rule Texte de [Rule].
+ * @param antiphon Section de l'antienne : « Ant 1 » ou « Ant 3 » aux Vêpres.
  */
-export function commemoratedHeaders(file: string, rank: string, rule?: string): TestHeader[] {
+export function commemoratedHeaders(
+  file: string,
+  rank: string,
+  rule?: string,
+  antiphon = 'Ant 2',
+): TestHeader[] {
   return (['horas', 'missa'] as const).flatMap((domain) => [
     { domain, file, section: 'Rank', text: rank },
     { domain, file, section: 'Oratio', text: 'Oratio' },
-    { domain, file, section: 'Ant 2', text: 'Antiphona' },
+    { domain, file, section: antiphon, text: 'Antiphona' },
     ...(rule === undefined ? [] : [{ domain, file, section: 'Rule', text: rule }]),
   ]);
 }
