@@ -19,7 +19,7 @@ import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
-import { ButtonLine, WIDE_BUTTON } from '../../ui/button-line';
+import { ButtonLine } from '../../ui/button-line';
 import { Fold } from '../../ui/fold';
 import { EmptyCard, NoticeCard } from '../../ui/notice-card';
 import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
@@ -28,6 +28,7 @@ import { Row, RowGroup } from '../../ui/rows';
 import { countWords } from '../confession/fault-words';
 import { CreditLink, MAP_COPYRIGHT } from './church-credits';
 import { ASK_THERE } from './church-list';
+import { ChurchButton, ChurchButtons } from './church-buttons';
 import { RouteButton } from './route-button';
 import { useChurchDirectory, useMinute } from './use-churches';
 
@@ -143,12 +144,14 @@ function nameOther({ source, indication }: Church): string {
 function ChurchLinks({ church }: { readonly church: Church }) {
   const { url } = church;
   return (
-    <ButtonLine>
-      <RouteButton church={church} />
-      {/^https?:/u.test(url) && (
-        <PillButton label="Site internet" onPress={() => void Linking.openURL(url)} style={WIDE_BUTTON} />
-      )}
-    </ButtonLine>
+    <View style={styles.links}>
+      <ChurchButtons>
+        <RouteButton church={church} />
+        {/^https?:/u.test(url) && (
+          <ChurchButton label="Site internet" onPress={() => void Linking.openURL(url)} />
+        )}
+      </ChurchButtons>
+    </View>
   );
 }
 
@@ -320,6 +323,7 @@ function CheckNotice({ church, today, isSilent, timesDate }: CheckNoticeProps) {
 
 const styles = StyleSheet.create({
   head: { gap: SPACE[1], paddingHorizontal: SPACE[5] },
+  links: { paddingHorizontal: SPACE[5], paddingTop: SPACE[4] },
   others: { paddingTop: SPACE[3] },
   day: {
     flexDirection: 'row',

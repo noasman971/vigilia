@@ -29,11 +29,11 @@ export function findComing(
   directory: ChurchDirectory,
   church: Church,
   clock: (timeZone: string) => LocalTime,
-  accepts: (slot: Slot) => boolean = () => true,
+  accepts: (slot: Slot, now: LocalTime) => boolean = () => true,
 ): Coming | null {
   for (const own of [church, ...directory.findOthers(church.id)]) {
     const now = clock(own.timeZone);
-    const slot = findComingSlot(own, now, directory.releaseDate, accepts);
+    const slot = findComingSlot(own, now, directory.releaseDate, (coming) => accepts(coming, now));
     if (slot !== undefined) return { church: own, slot, now };
   }
   return null;

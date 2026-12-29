@@ -180,3 +180,6 @@ export const MAP_COLORS: Readonly<Record<ThemeName, MapColors>> = {
   dark: { water: '#14262d', garden: '#23291a', road: '#4b4031', roadEdge: '#15110b' },
   church: { water: '#0b1214', garden: '#17150a', road: '#38271a', roadEdge: '#0a0705' },
 };
+
+/** Ombres de ce qui est posé sur la carte : un bouton, puis le panneau du bas. */
+export const MAP_SHADOW = { button: '0 2px 8px #00000038', panel: '0 -4px 24px #00000033' } as const;

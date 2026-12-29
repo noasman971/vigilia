@@ -30,6 +30,8 @@ export type MapLevel = {
   /** Dp par unité de tuile. */
   readonly unit: number;
   readonly tiles: readonly PlacedTile[];
+  /** Vrai : la bibliothèque a toutes les tuiles de la vue à ce niveau. */
+  readonly isWhole: boolean;
 };
 
 export const TILE_SIDE = 1024;
@@ -72,10 +74,14 @@ export function readLevels(library: Library, map: MapScale, reach: number): read
     const column = (left: number) => Math.floor((x + (left - width / 2) / scale + Math.PI) / side);
     const row = (top: number) => Math.floor((Math.PI - y + (top - height / 2) / scale) / side);
     const tiles: PlacedTile[] = [];
+    let isWhole = true;
     for (let a = column(0); a <= column(width); a++) {
       for (let b = Math.max(0, row(0)); b <= Math.min(count - 1, row(height)); b++) {
         const tile = readTile(library, `${zoom}/${((a % count) + count) % count}/${b}`);
-        if (tile === null) continue;
+        if (tile === null) {
+          isWhole = false;
+          continue;
+        }
         tiles.push({
           ...{ key: `${zoom}/${a}/${b}`, tile },
           x: width / 2 + (a * side - Math.PI - x) * scale,
@@ -83,7 +89,7 @@ export function readLevels(library: Library, map: MapScale, reach: number): read
         });
       }
     }
-    return { zoom, unit: (side * scale) / TILE_SIDE, tiles };
+    return { zoom, unit: (side * scale) / TILE_SIDE, tiles, isWhole };
   });
 }
 

@@ -19,17 +19,22 @@ const describeOwnPosition = ({ lat, lon }: Found): Place => ({
   lon: round(lon),
 });
 
-/** « Autour de moi » : le lieu d'où l'on cherche devient celui du téléphone, ou l'app dit pourquoi non. */
-export async function locateMe(): Promise<void> {
+/**
+ * « Autour de moi » : le lieu d'où l'on cherche devient celui du téléphone, ou l'app dit pourquoi non.
+ * @returns Ce lieu, ou `null`.
+ */
+export async function locateMe(): Promise<Place | null> {
   say('Recherche de votre position…', SEARCH_MS);
   const answer = await findPosition();
   if (answer.status !== 'found') {
     const reason = answer.status === 'refused' ? 'n’est pas permise ici' : 'n’est pas disponible';
     say(`La position ${reason}. Tapez votre ville.`, ANSWER_MS);
-    return;
+    return null;
   }
-  changeDiary((diary) => ({ ...diary, place: describeOwnPosition(answer) }));
+  const own = describeOwnPosition(answer);
+  changeDiary((diary) => ({ ...diary, place: own }));
   say('');
+  return own;
 }
 
 /** À l'ouverture de l'écran, sans rien annoncer. Une ville choisie pendant la recherche l'emporte. */

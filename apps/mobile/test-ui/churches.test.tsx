@@ -1,8 +1,11 @@
 // « Où se confesser » : la position demandée une fois, la ville écrite, la messe traditionnelle, et l'horaire remis à jour.
-import { act, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
-import { Keyboard, Linking, StyleSheet } from 'react-native';
+import { Keyboard, Linking, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { State, type LegacyTapGesture } from 'react-native-gesture-handler';
+import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { changeDiary } from '../src/companion/use-diary';
+import type { WindowSize } from '../src/layout/screen-shape';
 import type { PositionPermission } from '../src/screens/churches/position-permission';
 import { say } from '../src/ui/brief-notice';
 import {
@@ -29,6 +32,21 @@ jest.mock('../src/screens/churches/confessio-port', () => ({
   askConfessio: (address: string) => mockPhone.ask(address),
 }));
 
+/** Le téléphone des tests est large ; la carte s'essaie sur un téléphone ordinaire. */
+const PHONE: WindowSize = { width: 390, height: 844, fontScale: 1 };
+let mockWindow: WindowSize | null = null;
+jest.mock('../src/layout/use-safe-window', () => {
+  const { useSafeWindow } = jest.requireActual<typeof import('../src/layout/use-safe-window')>(
+    '../src/layout/use-safe-window',
+  );
+  return {
+    useSafeWindow: () => {
+      const window = useSafeWindow();
+      return mockWindow ?? window;
+    },
+  };
+});
+
 /** Relevé du 23 décembre 2026, jour de ces tests. */
 const RELEASE = { le: '2026-12-23', depuis: '2026-12-23T08:00:00.000Z' };
 /** Seul fond de carte de la bibliothèque, au premier niveau : celui d'une autre ville. Bourg-Inventé n'en a pas. */
@@ -41,6 +59,7 @@ const churches = makeLibrary({
       confessio(uuid('1'), { name: 'Église proche', lat: goNorth(1), dates: [1, 600, 660] }),
       confessio(uuid('2'), { name: 'Église lointaine', lat: goNorth(6), dates: [0, 1020, 1080] }),
       confessio(uuid('3'), { name: 'Église du sud', lat: -0.51, dates: [1, 600, 660] }),
+      confessio(uuid('4'), { name: 'Église ouverte', lat: -0.508, dates: [0, 600, 1410] }),
     ],
   },
   traditional: {
@@ -49,11 +68,13 @@ const churches = makeLibrary({
       traditional(1, 'IBP', { name: 'Oratoire inventé', lat: goNorth(8), sentences: [0] }),
       traditional(2, 'FSSP', { name: 'Chapelle inventée', lat: goNorth(24) }),
       traditional(3, '', { name: 'Chapelle sans mention', lat: goNorth(0.1) }),
+      traditional(4, 'ICRSP', { name: 'Oratoire du sud', lat: -0.492 }),
     ],
   },
   quiet: [
     { id: uuid('8'), name: 'Église muette', lat: goNorth(0.4) },
     { id: uuid('9'), name: 'Autre église muette', lat: goNorth(5) },
+    { id: uuid('7'), name: 'Église muette du sud', lat: -0.49 },
   ],
   localMass: [{ name: 'Chapelle d’ailleurs', lat: goNorth(12), rite: 1, rules: [[127, 1020, 1080]] }],
   others: { 'churches/c-towns': ['Bourg-Inventé|00000|48|2|3'] },
@@ -63,10 +84,14 @@ deliverLibrary({
   readDocument: (name) => (name === GROUND ? {} : churches.readDocument(name)),
 });
 
+/** Midi à Paris, où sont ces églises : un poste réglé ailleurs voit les mêmes heures. */
+const NOON_IN_PARIS = new Date('2026-12-23T11:00:00Z');
 const NOT_AVAILABLE = { status: 'unavailable' } as const;
 beforeEach(() => {
   takeReadyPhone();
+  jest.setSystemTime(NOON_IN_PARIS);
   say('');
+  mockWindow = null;
   mockPhone.permission = 'unasked';
   mockPhone.ask.mockReset();
   mockPhone.ask.mockResolvedValue(null);
@@ -146,6 +171,166 @@ describe('la carte', () => {
     await press('button', /^© OpenStreetMap/);
     expect(screen.getByText(/^Horaires : Confessio, au .*\(ODbL\)$/)).toBeOnTheScreen();
     expect(screen.getByText('Fond de carte : OpenFreeMap')).toBeOnTheScreen();
+  });
+
+  const openMap = async (window: WindowSize | null = PHONE) => {
+    mockWindow = window;
+    chooseTown(MAPPED_PLACE);
+    await open();
+  };
+  const row = (name: string) => screen.queryAllByRole('button', { name: new RegExp(`^${name}`, 'u') });
+  /** Le doigt descend au milieu de la carte jusqu'à toucher cette église : toutes ont ici la même longitude. */
+  const touch = async (name: string) => {
+    for (let y = 140; y < 480; y += 12) {
+      const x = PHONE.width / 2;
+      await act(async () =>
+        fireGestureHandler<LegacyTapGesture>(getByGestureTestId('map-tap'), [
+          { state: State.BEGAN, x, y },
+          { state: State.ACTIVE, x, y },
+          { state: State.END, x, y },
+        ]),
+      );
+      await settle();
+      const peek = screen.queryByTestId('church-peek');
+      if (peek !== null && within(peek).queryByRole('header', { name }) !== null) return;
+    }
+    throw new Error(`« ${name} » ne se touche nulle part sur la carte.`);
+  };
+  const countShown = () => String(screen.getByTestId('panel-count').props.children);
+
+  it('prend tout l’écran ; le panneau compte les églises de la vue, la plus proche d’abord', async () => {
+    await openMap();
+    expect(countShown()).toBe('4 églises');
+    expect(screen.getByText(/^2 avec une heure connue\. La plus proche d’abord\.$/)).toBeOnTheScreen();
+    const distances = within(screen.getByTestId('map-panel'))
+      .getAllByText(/^\d+(,\d+)?\s(m|km)$/u)
+      .map(({ props }) => String(props.children));
+    // Celles qui ont une heure, puis les autres.
+    expect(distances.map((words) => words.replace(/\s/u, ' '))).toEqual([
+      '900 m',
+      '1,1 km',
+      '900 m',
+      '1,1 km',
+    ]);
+    expect(screen.getByRole('button', { name: 'Autour de moi' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Agrandir la carte' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Voir plus large' })).toBeOnTheScreen();
+  });
+
+  it('chaque pastille filtre la carte et la liste ; « Tout effacer » les ôte toutes', async () => {
+    await openMap();
+    await press('switch', 'Confession maintenant');
+    expect(countShown()).toBe('1 église');
+    expect(row('Église ouverte')).toHaveLength(1);
+    expect(row('Église du sud')).toHaveLength(0);
+    // À côté du nombre, pas dans la rangée : une pastille de plus y pousserait les autres sous le doigt.
+    const clear = within(screen.getByTestId('map-panel')).getByRole('button', { name: 'Tout effacer' });
+    expect(screen.getAllByRole('button', { name: 'Tout effacer' })).toEqual([clear]);
+    await press('button', 'Tout effacer');
+    expect(countShown()).toBe('4 églises');
+    expect(screen.queryByRole('button', { name: 'Tout effacer' })).toBeNull();
+    await press('switch', 'Heure connue');
+    expect(countShown()).toBe('2 églises');
+    await press('switch', 'Messe traditionnelle');
+    // Ensemble : aucune église de cette messe n'a ici d'heure connue.
+    expect(countShown()).toBe('Aucune église');
+    expect(screen.getByText(/Aucune église ne répond à vos filtres/)).toBeOnTheScreen();
+    await press('switch', 'Heure connue');
+    expect(countShown()).toBe('1 église');
+  });
+
+  it('rien ne répond : elle propose d’élargir, et dit s’il n’y a rien à portée', async () => {
+    await openMap();
+    await press('button', /^Communauté/);
+    await press('radio', 'Communauté : Bon-Pasteur');
+    await press('button', 'Revenir à la carte');
+    expect(countShown()).toBe('Aucune église');
+    await press('button', 'Élargir la carte');
+    // Le seul lieu de cette communauté est à des milliers de kilomètres.
+    expect(screen.getByText(/Aucune église ne répond, même en élargissant/)).toBeOnTheScreen();
+  });
+
+  it('les filtres ouverts : le jour et la communauté, et le nombre d’églises qui répondent', async () => {
+    await openMap();
+    await press('button', /^Jour de confession/);
+    expect(screen.getByRole('header', { name: 'Filtrer les églises' })).toBeOnTheScreen();
+    await press('radio', /24 décembre/);
+    await press('button', 'Voir 1 église');
+    expect(countShown()).toBe('1 église');
+    expect(screen.getByRole('button', { name: 'Jour de confession : Demain' })).toBeOnTheScreen();
+  });
+
+  it('une église touchée : sa fiche monte, avec son nom, sa distance, son heure et son rite', async () => {
+    await openMap();
+    await touch('Église ouverte');
+    // La liste descend derrière la fiche : un lecteur d'écran n'entend que la fiche.
+    const peek = within(screen.getByTestId('church-peek'));
+    expect(peek.getByText(/^Confession : maintenant, jusqu’à 23/)).toBeOnTheScreen();
+    expect(screen.queryByTestId('map-panel')).toBeNull();
+    expect(screen.getByText(/, à 900\sm$/u)).toBeOnTheScreen();
+    expect(screen.getByText('Rite non indiqué')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Voir' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Itinéraire' })).toBeOnTheScreen();
+    await press('button', 'Fermer');
+    expect(screen.queryByTestId('church-peek')).toBeNull();
+    expect(screen.getByTestId('map-panel')).toBeOnTheScreen();
+  });
+
+  it('un filtre choisi ferme la fiche : elle cacherait ses réponses, ou qu’il n’y en a pas', async () => {
+    await openMap();
+    await touch('Église ouverte');
+    expect(screen.getByRole('button', { name: 'Fermer' })).toBeOnTheScreen();
+    await press('switch', 'Heure connue');
+    expect(screen.queryByRole('button', { name: 'Fermer' })).toBeNull();
+    expect(screen.queryByTestId('church-card')).toBeNull();
+  });
+
+  it('à 200 %, la fiche s’arrête sous les filtres : ses mots défilent, ses boutons restent', async () => {
+    await openMap({ ...PHONE, fontScale: 2 });
+    await userEvent.setup().type(screen.getByLabelText('Ville, code postal ou église'), 'oratoire du sud');
+    await press('button', /^Oratoire du sud/);
+    const card = screen.getByTestId('church-card');
+    const { maxHeight } = StyleSheet.flatten(card.props.style as StyleProp<ViewStyle>) ?? {};
+    // Sous le champ et les pastilles, deux touches de 48 au moins ; sur les onglets, qui prennent deux lignes.
+    expect(maxHeight).toBeLessThan(PHONE.height - 2 * 48 - 2 * 48);
+    const words = within(within(card).getByTestId('church-card-words'));
+    expect(words.getByText('Messe traditionnelle, Institut du Christ-Roi (ICRSP)')).toBeOnTheScreen();
+    expect(words.queryByRole('button')).toBeNull();
+    expect(within(card).getByRole('button', { name: 'Itinéraire' })).toBeOnTheScreen();
+  });
+
+  it('une fiche qui couvre toute la carte ôte aussi les boutons : ils passeraient sous le champ', async () => {
+    await openMap({ ...PHONE, fontScale: 2 });
+    expect(screen.getByRole('button', { name: 'Autour de moi' })).toBeOnTheScreen();
+    await touch('Église ouverte');
+    const card = screen.getByTestId('church-card');
+    await act(async () => fireEvent(card, 'layout', { nativeEvent: { layout: { height: 540 } } }));
+    expect(screen.queryByRole('button', { name: 'Autour de moi' })).toBeNull();
+    await press('button', 'Fermer');
+    expect(screen.getByRole('button', { name: 'Autour de moi' })).toBeOnTheScreen();
+  });
+
+  it('chercher une église y amène la carte, sans changer le lieu d’où l’on part', async () => {
+    await openMap();
+    await userEvent.setup().type(screen.getByLabelText('Ville, code postal ou église'), 'oratoire du sud');
+    await press('button', /^Oratoire du sud/);
+    expect(screen.getByRole('header', { name: 'Oratoire du sud' })).toBeOnTheScreen();
+    expect(screen.getByText('Messe traditionnelle, Institut du Christ-Roi (ICRSP)')).toBeOnTheScreen();
+    expect(screen.getByPlaceholderText('Autreville')).toBeOnTheScreen();
+  });
+
+  it('sur un écran large, la liste est à côté, et la fiche y prend sa place', async () => {
+    await openMap(null);
+    expect(countShown()).toBe('4 églises');
+    expect(screen.queryByTestId('map-panel')).toBeNull();
+    expect(row('Église ouverte')).toHaveLength(1);
+    await userEvent.setup().type(screen.getByLabelText('Ville, code postal ou église'), 'oratoire du sud');
+    const [found] = row('Oratoire du sud');
+    if (found === undefined) throw new Error('Aucune réponse.');
+    await userEvent.setup().press(found);
+    await settle();
+    expect(screen.getByRole('header', { name: 'Oratoire du sud' })).toBeOnTheScreen();
+    expect(row('Église ouverte')).toHaveLength(0);
   });
 
   it('n’a pas de fond : la liste seule, rangée par distance, sans carte ni crédit de fond', async () => {

@@ -16,7 +16,8 @@ export type MapName = {
 export const NAME_SIZES = { strong: 13, soft: 11.5 } as const;
 /** Chasse moyenne de Noto Sans, en part du corps : une estimation large suffit pour ne pas se toucher. */
 const LETTER_WIDTH = 0.6;
-const MOST_NAMES = 12;
+/** Au plus de noms, et place qu'il faut à chacun, en dp carrés : un petit cadre en garde assez pour s'y retrouver. */
+const NAMES = { least: 12, room: 29_000 } as const;
 const SHIFTS = [0, -20, 20, -30, 30] as const;
 
 type Candidate = MapName & { readonly rank: number };
@@ -51,8 +52,9 @@ export function placeNames(
   const taken: Frame[] = [...marks];
   const said = new Set<string>();
   const placed: MapName[] = [];
+  const most = Math.max(NAMES.least, Math.round((width * height) / NAMES.room));
   for (const { name, x, y, isSoft } of listCandidates(levels, reach)) {
-    if (placed.length >= MOST_NAMES) break;
+    if (placed.length >= most) break;
     const folded = foldName(name);
     const wide = name.length * LETTER_WIDTH * (isSoft ? NAME_SIZES.soft : NAME_SIZES.strong);
     const isOut = y < 12 || y > height - 12 || x < wide / 2 + 6 || x > width - wide / 2 - 6;

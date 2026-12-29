@@ -20,7 +20,7 @@ const GAP = 3;
 const MAX_ROUNDS = 8;
 
 export function measureClusterRadius(count: number): number {
-  if (count < 2) return 6;
+  if (count < 2) return 12;
   if (count < 10) return 13;
   if (count < 100) return 15;
   return count < 1000 ? 18 : 21;
