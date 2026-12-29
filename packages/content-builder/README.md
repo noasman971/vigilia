@@ -1,6 +1,7 @@
 # @vigilia/content-builder
 
-Construit la base de contenu à partir de Divinum Officium et contrôle les droits. Node seulement.
+Construit la base de contenu à partir de Divinum Officium, la bibliothèque (Bibles, commentaires, prières, églises), et contrôle
+les droits. Node seulement.
 Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-definitif-du-contenu.md`.
 
 ## Commandes (à la racine du dépôt)
@@ -13,8 +14,11 @@ Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-def
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée. Jamais en CI. |
 | `npm run contenu:construire` | Produit `content/build/public.sqlite` (publiable) et `content/build/public-report.json`. Ne télécharge jamais. |
 | `npm run contenu:construire -- --prive` | Produit `content/private/prive.sqlite` et `prive-report.json` : avec le français aux droits non clarifiés. **Jamais diffusée ni versionnée.** |
+| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite` : les sources de `content/bibliotheque` et de `content/private/bibliotheque` au statut publiable. Dit ce qui manque et ce qui reste dehors. Dans un clone et en CI : les textes du dépôt seulement. Ne télécharge jamais. |
+| `npm run contenu:bibliotheque -- --prive` | Produit `content/private/bibliotheque.sqlite` : toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée ni versionnée.** |
+| `npm run contenu:eglises` | Refait les relevés de Confessio et d'OpenStreetMap dans `content/private/bibliotheque` (réseau). Règles : `docs/eglises.md`. |
 | `npm run test:contenu` | Teste la base publique (`test-content/`). Échoue si elle n'est pas construite. |
-| `npm run verifier-droits` | Contrôle les fiches, les actifs, les fichiers versionnables, la base publique (droits, schéma, empreinte, exclusions, langue) et les licences des dépendances. |
+| `npm run verifier-droits` | Contrôle les fiches, les actifs, les fichiers versionnables, la base publique (droits, schéma, empreinte, exclusions, langue), la bibliothèque publique (droits, schéma) et les licences des dépendances. |
 | `npm run contenu:non-regression` | Compare la base publique à `.cache/reference/public-phase-0.sqlite`, texte par texte. En local seulement. Outil dans `tools/reference`. |
 | `npm run contenu:comparer` | Compare les textes latins de la base au moteur Perl de Divinum Officium. Outil dans `tools/reference`. |
 | `npm test` | Tests unitaires : sans base ni réseau. |
@@ -32,13 +36,15 @@ Validée par zod (`divinumOfficiumConfigSchema`). Un champ inconnu ou un doublon
 - `commit` : commit épinglé. Pour le changer : modifier ce champ, supprimer `.cache/divinum-officium`,
   relancer `npm run contenu`, puis comparer les chiffres.
 - `publicSparseCheckoutPaths` : motifs sparse-checkout « no-cone » toujours récupérés (dossiers latins,
-  `horas/Help`, `Tabulae`, moteur Perl, `LICENSE`, `README.md`, et le code Perl MIT de
+  `horas/Ordinarium`, `horas/Help`, `Tabulae`, moteur Perl, `LICENSE`, `README.md`, et le code Perl MIT de
   `web/cgi-bin/horas/` et `web/cgi-bin/missa/`, lu par `tools/reference`).
 - `privateSparseCheckoutPaths` : le français, récupéré seulement avec `-- --prive`.
 - `corpora` : corpus lus, dans l'ordre. `languageFolder` (dossier de Divinum Officium), `language`
   (code écrit dans la base), `sourceId` (fiche de `content/sources/`). Deux corpus peuvent avoir la
   même langue ; une fiche ne sert qu'à un corpus. `includedPaths`, facultatif, limite un corpus à
-  certains fichiers.
+  certains fichiers. `languageIndependentFolders`, facultatif : dossiers « domaine/dossier » hors des
+  dossiers de langue (`horas/Ordinarium`, les six gabarits des heures). Chaque fichier entre brut, en
+  `__preamble`, conditions gardées. Un tel dossier n'appartient qu'à un corpus : le latin.
 - `calendarSourceId` : fiche du calendrier et des remplacements du temporal (`Generale.txt`). Elle
   doit être retenue par la construction.
 - `includedFolders` : dossiers lus dans `missa` et `horas`.
@@ -119,12 +125,12 @@ télécharge sans prévenir. Le code passe `GIT_NO_LAZY_FETCH=1` à ses lectures
   écrit ; notés sur toutes les sections résolues, textes exclus compris, comme les renvois
   introuvables), textes déclenchés.
 
-Chiffres au commit `12159e71` de Divinum Officium (vérifiés le 10 décembre 2026, après le lot P06 ;
-textes et calendrier inchangés depuis la relecture du lot P04) :
+Chiffres au commit `12159e71` de Divinum Officium (base publique et calendrier : vérifiés le
+24 décembre 2026, avec les six gabarits des heures ; base privée : le 10 décembre 2026, après le lot P06) :
 
 | Base | Textes | Exclus |
 |---|---|---|
-| Publique, `la` | 36 661, dont 465 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
+| Publique, `la` | 36 667, dont 471 dépendant du jour, 11 avec la marque `⟦manquant` | 321 : 277 par fichier, 41 `Comment`, 3 sections |
 | Privée, `fr` | 19 730, dont 55 dépendant du jour, 28 avec la marque `⟦manquant` | 161 : 160 par fichier, 1 section |
 | Calendrier | 336 lignes, 280 valeurs de `month_day` (279 jours et `01-00`, fête sans date fixe) | 0 |
 | Remplacements du temporal | 25 lignes de `temporal_substitutions`, dans chaque base | 1 ligne écartée (`C05-18`, jamais lue par Divinum Officium) |
@@ -132,7 +138,7 @@ textes et calendrier inchangés depuis la relecture du lot P04) :
 0 texte et 1 titre du calendrier déclenchés par le contrôle de langue (le titre est noté dans
 `calendarTitles`), 0 substitution refusée. `domainReferences` : 158 en latin (18 renvois écrits,
 140 héritages, dont 2 dans un fichier exclu), 2 en français. Empreinte du contenu de la base publique :
-`sha256:836bc43e…` (`07b7dc18…` avant P06, `042250aa…` avant la relecture de P04, `1f7470f6…` avant
+`sha256:d29ade9c…` (`836bc43e…` avant les gabarits des heures, `07b7dc18…` avant P06, `042250aa…` avant la relecture de P04, `1f7470f6…` avant
 P04) ; base privée : `sha256:1259399a…` (`de6664db…` avant P06). Chiffres courants :
 `docs/modele-de-donnees.md`.
 
@@ -149,6 +155,53 @@ de domaine est gardé aussi, et une section héritée que la messe hérite d'un 
 contexte »). Dans un tel texte, les lignes déjà traitées qui commencent par une parenthèse ou par « ~ »
 sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `docs/modele-de-donnees.md`.
 
+## La bibliothèque : `src/library/`
+
+Seconde base, à part du latin. Conception : `docs/architecture.md`, « La bibliothèque » ; schéma et forme des fichiers :
+`docs/modele-de-donnees.md` ; droits : `docs/sources-et-droits.md`, ADR 0011, 0012 et 0016.
+
+Textes, dans `content/private/`, ignoré par Git, sauf les sources admises dans le dépôt, dans `content/bibliotheque/<id>/`
+(`isVersioned`, `library-sources.ts` ; ADR 0016, note du 28 décembre 2026) :
+
+| Dossier | Fichiers | Entre dans |
+|---|---|---|
+| `bibliotheque/<id>/` | Un dossier par source, qui porte le nom de sa fiche | la publique si la fiche est publiable, et la privée |
+| `bibles/` | `livres.json` (livres et chapitres), `b0.json` à `b10.json` (versets) | la privée, si aucune autre source ne donne la même Bible |
+| `chapelets/` | `documents.json` (les cinq documents du propriétaire), `prieres.json` (signe de croix, Notre Père) | la privée : document `rosary` |
+
+| Module | Rôle |
+|---|---|
+| `assemble-library.ts`, `library-assembly.ts` | La commande, et la construction, une seule pour les deux versions : choisir les sources selon leur fiche, écrire, relire, dire les comptes |
+| `library-sources.ts` | Le catalogue : chaque source, ce qu'elle apporte, sa mention, et si ses textes sont admis dans le dépôt |
+| `versioned-texts.ts` | Les textes admis dans le dépôt, pour `verifier-droits` : la liste blanche, et une fiche publiable pour chacun |
+| `library-files.ts` | Lecture des fichiers d'une source, validée par zod |
+| `bible-books.json` | Les 73 livres, dans l'ordre de la Vulgate |
+| `church-emails.ts` | Ôte les adresses électroniques des documents `churches/…`, quelle que soit la source |
+| `stored-sources.ts` | Le document `sources` : ce que la base garde de chaque fiche |
+| `owner-texts.ts` | Les textes du propriétaire, mis sous la même forme. Version privée seulement |
+| `library-catalogue.ts` | Ses quatre Bibles : nom, rang, mention, fiche |
+| `bible-sources.ts` | Lecture des fichiers de ses Bibles, validée par zod |
+| `glued-words.ts` | Les seuls endroits où un blanc est remis entre deux mots collés, et la liste de ceux qui restent |
+| `word-documents.ts`, `typography.ts`, `rosary-*.ts` | De ses documents au JSON du chapelet : seule la typographie change |
+| `library-database.ts` | Écriture dans un fichier provisoire, en une transaction, puis renommage |
+| `library-check.ts`, `rosary-check.ts` | Relecture de ses textes dans la base, face à leurs fichiers |
+| `library-rights.ts` | `checkPublicLibrary`, pour `verifier-droits` |
+
+- **Publique** : une source n'y entre que si sa fiche est `libre` ou `licence_ouverte`. Les textes des autres ne sont pas même
+  ouverts. Les textes du propriétaire n'y entrent jamais, quel que soit leur statut.
+- **Textes absents** : la commande les nomme et continue. Des textes sans fiche restent dehors, et elle le dit. Un dossier que le
+  catalogue ne connaît pas arrête tout.
+- **Rien n'est perdu ni changé** : chaque verset des Bibles du propriétaire est relu et comparé à sa source ; à la première
+  différence, la commande échoue et l'ancien fichier reste en place. Les autres Bibles sont recopiées telles quelles et comptées.
+- **Annuaires d'églises** : leurs adresses électroniques sont ôtées, dans les deux bibliothèques ; les fichiers de
+  `content/private/` ne changent pas. Numéros de téléphone et noms de prêtres restent : au propriétaire d'en décider.
+- Mêmes sources, mêmes octets.
+- **Ajouter une source** : sa fiche dans `content/sources/`, une ligne dans `library-sources.ts`, ses fichiers dans
+  `content/private/bibliotheque/<id>/`. Accord du propriétaire d'abord, comme pour toute source. Pour l'admettre dans le dépôt :
+  `content/bibliotheque/README.md`. Une source présente dans les deux dossiers arrête la construction.
+
+Mesures : `docs/modele-de-donnees.md`, « La bibliothèque ».
+
 ## Contrôle des droits : `src/verify-rights.ts`
 
 Échoue (code 1, problèmes listés en français) si :
@@ -160,9 +213,11 @@ sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `
   - se trouve sous `content/private/`, `content/build/` ou `.cache/` ;
   - est une base : par son nom (`.sqlite`, `.sqlite3`, `.db`, `.db3`, `.s3db`, `.sl3` et leurs fichiers
     annexes) ou par son en-tête (`SQLite format 3`) ;
-  - se trouve sous `content/` sans être une fiche `content/sources/*.json` ou un `README.md` ;
+  - se trouve sous `content/` sans être une fiche `content/sources/*.json`, un `README.md`, ou un `.json` (ou `LICENCE.md`) d'une
+    source admise de `content/bibliotheque/` ;
   - est un média (`DECLARED_MEDIA_EXTENSIONS` de `@vigilia/content-schema`) ou un fichier binaire
     (octet nul dans les 8 000 premiers octets), absent de `assets.json` ;
+- une source de `content/bibliotheque/` n'a pas de fiche valide, ou sa fiche n'est pas publiable ;
 - `content/build/public.sqlite` existe et :
   - n'est pas au schéma courant (version 2) ;
   - a un objet de `sqlite_master` (table, index, vue, déclencheur) en plus, en moins ou différent de
@@ -179,6 +234,10 @@ sont échappées par un « ~ », que `processConditionalLines` ôte. Détail : `
   - contient un texte latin ou un titre du calendrier déclenché par le contrôle de langue, hors des
     exceptions de `language-check-exceptions.json` (`exceptions` pour les textes, `calendarTitles` pour
     les titres ; une exception qui ne vise rien est aussi un problème) ;
+- `content/build/bibliotheque.sqlite` existe et : est illisible, d'un autre schéma, ou garde des pages libres ou des octets de trop
+  (`src/database-layout.ts`, commun aux deux bases) ; n'est pas du genre `public` ; a une Bible, une
+  source ou un document sans fiche publiable, une source citée autrement que sa fiche, ou des versets d'une Bible inconnue. La copie de
+  l'app (`apps/mobile/assets/content/bibliotheque.db`) n'est **pas** contrôlée ;
 - `package-lock.json` existe et un paquet n'a pas de licence, a une licence illisible, ou n'est sous
   GPL, AGPL ou LGPL sans autre option (`src/dependency-licenses.ts`).
 

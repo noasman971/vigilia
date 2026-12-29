@@ -1,0 +1,55 @@
+/**
+ * Aucun lieu de la FSSPX dans l'app : ni carte, ni liste, ni recherche, ni proposition (propriétaire, 28 décembre 2026 ;
+ * ADR 0016). Tout par règle, quel que soit le relevé, et pour les horaires reçus en direct aussi. Pur.
+ */
+import { foldName, measureDistance, type Point } from './church-geometry.ts';
+import type { Church } from './church-types.ts';
+
+/** Son sigle, son nom entier, son annuaire. « Saint-Pie X » seul est le nom de bien des paroisses. */
+const SIGNS =
+  /f?sspx|laportelatine\.org|piusx\.org\.pl|(?:fraternit\w*|society|priesterbruderschaft|priesterbroederschap|bractw\w+|hermandad|fraternidad\w*)[^\n]{0,30}\b(?:pie|pius|pio|piusa) (?:x|the tenth)\b/u;
+
+type Named = Pick<Church, 'name' | 'url' | 'indication' | 'note'>;
+
+/** Vrai si une fiche dit elle-même qu'elle est de la FSSPX. */
+export const isNamedExcluded = ({ name, url, indication = '', note = '' }: Named): boolean =>
+  SIGNS.test(foldName([name, url, indication, note].join('\n')));
+
+/** Même lieu, en km. Plus loin, une paroisse de la même rue disparaîtrait. */
+const SAME_PLACE = 0.04;
+/** Le point d'une église pas encore chargée est juste à 300 m près : en km, de quoi ne pas en manquer une. */
+const ROUGH_PLACE = 0.6;
+/** Cases d'un centième de degré, un kilomètre du nord au sud. */
+const CELL = 100;
+const NEIGHBOURS = [-1, 0, 1];
+
+export type ExcludedPlaces = {
+  /** Vrai : cette église n'entre pas dans l'app. */
+  isExcluded(church: Named & Point): boolean;
+  /** Vrai : un lieu écarté est tout près. Charger l'église avant de la nommer. */
+  isNear(point: Point): boolean;
+};
+
+/** @param places Lieux que le relevé d'OpenStreetMap a reconnus : un autre annuaire ne dit pas toujours à qui est la chapelle. */
+export function describeExclusion(places: readonly (readonly [lat: number, lon: number])[]): ExcludedPlaces {
+  const cells = new Map<string, Point[]>();
+  const nameCell = (row: number, column: number) => `${row},${column}`;
+  for (const [lat, lon] of places) {
+    const cell = nameCell(Math.round(lat * CELL), Math.round(lon * CELL));
+    cells.set(cell, [...(cells.get(cell) ?? []), { lat, lon }]);
+  }
+  const isWithin = (point: Point, distance: number): boolean => {
+    const [row, column] = [Math.round(point.lat * CELL), Math.round(point.lon * CELL)];
+    return NEIGHBOURS.some((down) =>
+      NEIGHBOURS.some((right) =>
+        cells
+          .get(nameCell(row + down, column + right))
+          ?.some((place) => measureDistance(place, point) < distance),
+      ),
+    );
+  };
+  return {
+    isExcluded: (church) => isNamedExcluded(church) || isWithin(church, SAME_PLACE),
+    isNear: (point) => isWithin(point, ROUGH_PLACE),
+  };
+}

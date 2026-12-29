@@ -2,7 +2,7 @@
 // 535-576 ; `getrefs`, l. 954-1146) (licence MIT, Copyright (c) 2026 Divinum Officium). Avis complet de la
 // licence : THIRD_PARTY_LICENSES.md.
 /**
- * Sections `[Commemoratio…]` d'un office, à Laudes (lot P11 ; `docs/calendrier.md`, « Commémoraisons
+ * Sections `[Commemoratio…]` d'un office, à Laudes et à Vêpres (lots P11 et L7 ; `docs/calendrier.md`, « Commémoraisons
  * (lot P11) ») : DO développe les renvois (`getrefs`), coupe le texte aux lignes de titre « ! », écarte
  * des pièces et donne une clé à chacune. Le moteur ne lit que l'instantané du calendrier : un renvoi
  * `@Fichier:…Oratio…` devient le titre que DO lui donne (« !Commemoratio » et l'[Officium] du fichier,
@@ -101,11 +101,12 @@ export function isPieceOmitted(piece: string, context: PieceContext): boolean {
 }
 
 /**
- * Clé d'une pièce gardée (l. 321-334, 563-572) : dimanche 3000, octave 7900 + indice, sinon 9900 + indice.
+ * Clé d'une pièce gardée (l. 321-334, 443-450, 563-572) : dimanche 3000, octave 7900 + indice, sinon 9900 + indice.
  * @param piece Pièce.
  * @param index Indice de DO après incrément (`$ccind`).
+ * @param hasOctaveKey Faux pour l'office de la concurrence, où une octave n'a pas de clé à part.
  */
-export function computePieceKey(piece: string, index: number): number {
+export function computePieceKey(piece: string, index: number, hasOctaveKey = true): number {
   if (SUNDAY_PATTERN.test(piece)) return 3000;
-  return OCTAVE_PATTERN.test(piece) ? index + 7900 : index + 9900;
+  return hasOctaveKey && OCTAVE_PATTERN.test(piece) ? index + 7900 : index + 9900;
 }

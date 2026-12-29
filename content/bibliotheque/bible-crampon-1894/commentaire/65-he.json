@@ -1,0 +1,1250 @@
+{
+ "documents": {
+  "commentary/crampon/he": {
+   "introduction": [
+    "CETTE épître est un écrit canonique, composé sous l’inspiration de l’Esprit-Saint et faisant partie de la sainte Écriture. Mais est-elle l’œuvre de S. Paul ? Ce dernier point n’appartient pas à la foi.",
+    "D’après Eusèbe (⟦Hist. eccl.⟧ vi, 25), voici comment s’exprimait au IIIe siècle, au sujet de l’épître aux Hébreux, un écrivain aussi renommé par l’étendue de l’érudition que par la finesse du sens critique, Origène : « Le style n’a pas la rudesse de celui de l’Apôtre, et l’arrangement des mots, la syntaxe, est plus hellénique et plus régulière, comme l’avouera quiconque est capable d’apprécier la différence des styles. Mais les pensées sont également dignes d’admiration et ne diffèrent pas de celles qu’on rencontre dans les lettres de Paul : c’est ce que reconnaîtra également quiconque est familier avec ses écrits. Pour moi, si j’avais à exprimer mon sentiment, je dirais que les pensées sont de l’Apôtre, mais que le style et les phrases sont d’un autre, qui aurait conservé de mémoire les enseignements de Paul et les aurait rédigés ensuite. Si donc quelque Église tient cette épître comme étant de Paul, il n’y a qu’à l’approuver ; car ce ne peut être sans raison que les anciens nous l’ont transmise comme son œuvre. Mais quel est précisément celui qui l’a écrite ? Dieu seul le sait. Parmi les renseignements que l’histoire nous a fournis, les uns veulent qu’elle ait été rédigée par Clément, qui fut évêque de Rome, les autres par Luc, qui écrivit l’Évangile et les Actes. »",
+    "La question est encore aujourd’hui débattue, et résolue à peu près de la même manière. Pour les enseignements qu’elle contient, l’épître est de S. Paul ; mais c’est un de ses disciples qui en a été le rédacteur et qui lui a donné cette forme élégante et soignée que ne connaissent pas les lettres dictées par l’Apôtre. Celui-ci, le travail achevé, y a ajouté de sa main les informations personnelles et les salutations qui la terminent (xiii, 18-25). Mais quel est ce disciple ? Les Pères de l’Église ont pensé à S. Clément de Rome, à S. Luc, à S. Barnabé.",
+    "D’après Clément d’Alexandrie (Eusèbe, ⟦H. eccl.⟧ vi, 14, l’épître écrite en hébreu par S. Paul a été traduite en grec par S. Luc. ⟦Hypothèse difficile à soutenir⟧ : la langue est trop pure, le style trop élégant, les hébraïsmes trop rares, les citations trop constamment faites sur les LXX, même quand cette version s’écarte le plus du texte des Massorètes, pour qu’il soit possible de penser à une traduction d’un original hébreu. Même, dans l’une de ces citations (vii, 15-18), c’est le mot grec ⟦διαθήκη⟧ qui sert de base à l’argumentation et lui donne sa force, alors que l’hébreu ⟦Berith⟧ serait sans valeur. Plusieurs autres offrent des paronomases élégantes et expressives qu’on ne s’explique bien que si l’auteur a pensé et écrit en grec (voy. i, 1 ; ii, 8, 10, 18 ; v, 8 ; x, 38, 39 ; xiii, 14). C’est aussi du grec que dérivent immédiatement les deux plus anciennes versions de l’épître, la syriaque et la latine, tandis qu’on ne trouve aucune trace d’un texte primitif hébreu.",
+    "Serait-il plus vrai, ainsi que le pensent plusieurs critiques récents, que l’épître a été non pas traduite, mais écrite en grec par l’auteur des Actes sous l’inspiration de l’Apôtre ? On ne saurait nier qu’il y a entre les écrits de S. Luc et l’épître aux Hébreux d’assez nombreuses ressemblances de mots. Cependant cet argument, le principal, s’il n’est pas le seul, semble peu décisif. Des ressemblances tout aussi nombreuses et également remarquables se rencontrent entre les autres lettres de l’Apôtre et celle-ci. En outre, plus d’un passage de notre lettre suppose presque nécessairement un auteur hébreu d’origine et d’éducation. Or, S. Luc est un Grec d’Antioche.",
+    "À ce point de vue, il conviendrait plutôt de penser à Barnabé. « Il était de la génération subapostolique. Ayant vécu dans l’intimité de S. Paul et l’ayant souvent entendu parler, il était bien au courant des doctrines de l’Apôtre. Il avait entendu la prédication qui formait le fond de la tradition orale et connaissait probablement les écrits de S. Luc et de S. Pierre… Lévite, il était au courant des rites mosaïques pour les avoir pratiqués. Natif de Chypre, il a parlé le grec dès son enfance, mais a pu recevoir son éducation à Alexandrie, vu les rapports fréquents entre Alexandrie et l’île de Chypre… Enfin, il était au mieux avec la communauté de Jérusalem à cause de sa générosité. » (Act. xi, 24).⸨1⸩ – Sans doute, il serait difficile d’attribuer au même personnage la lettre qui porte le nom de Barnabé et l’épître aux Hébreux, tant ces deux écrits diffèrent pour la langue et pour les doctrines. Mais il est assez généralement admis aujourd’hui que cette lettre – écrite vers 130-140 – a pour auteur un chrétien d’Alexandrie. Dès lors l’attribution à Barnabé de la rédaction de l’épître aux Hébreux gagne en vraisemblance. Elle a en sa faveur le témoignage très net de Tertullien (De pudic. 20. M. 2, 1021). Malheureusement il semble que ce soit le seul ; et le silence des Églises d’Orient, s’il n’infirme pas entièrement les raisons favorables à cette hypothèse, semble du moins imposer quelque réserve dans l’affirmation.",
+    "Le témoignage des Pères est plus favorable à S. Clément de Rome. Et en effet, sa lettre aux Corinthiens renferme non seulement des passages entiers textuellement empruntés à l’épître aux Hébreux, mais encore un grand nombre de pensées communes aux deux épîtres. Si S. Clément cite avec cette prédilection et cette fidélité, n’est-ce point parce que rédacteur de l’Épître sous l’inspiration de l’Apôtre, il s’est approprié la doctrine à laquelle il avait donné en partie son expression ?",
+    "Les conjectures se sont aussi portées de nos jours, même parmi les catholiques, sur un autre disciple et collaborateur de l’Apôtre : Silvanus ou Silas (voy. I Thess. i, 1 ; I Cor. xii, 28 ; xiv, 3 ; Act. xv, 22 ; xxii, 40 ; xiv, et xvii, 10-14 ; xviii, 5 ; II Cor. i, 19), ou l’Alexandrin Apollos « homme éloquent et puissant dans les Écritures » (Act. xviii, 24 – xix, 1. Comp. I Cor. iii, 5 sv. ; xvi, 12). Mais dépourvue de tout fondement soit historique, soit exégétique, cette hypothèse déjà proposée par Luther, semble trop invraisemblable.",
+    "L’épître est adressée aux Hébreux,⸨2⸩ c’est-à-dire aux Juifs convertis de Jérusalem et de la Palestine ; c’est à eux qu’on donnait alors ce nom, parce que leur langue maternelle était l’hébreu vulgaire ou araméen, pour les distinguer des Juifs hellénistes, ou parlant grec, répandus sur toute la surface de la terre. Elle fut écrite avant la ruine de Jérusalem ; car l’auteur suppose en plusieurs endroits le temple encore debout et les cérémonies judaïques encore en usage.",
+    "Les Églises de la Palestine avaient à souffrir de violentes persécutions de la part des Juifs restés incrédules (⟦Hébr. x⟧, 32-36 : comp. ⟦Act. viii⟧, 1-3 ; xii, 1-5 ; xxi, 27). De plus, les chrétiens de Jérusalem avaient perdu, vers l’an 62, dans la personne de l’apôtre S. Jacques, leur pasteur et leur soutien principal. À ces maux, qui avaient un douloureux écho dans le cœur de Paul, venait se joindre la plus grande inquiétude au sujet de l’avenir de ces chrétientés. Il voyait persister dans leur sein un attachement obstiné aux prescriptions mosaïques, aux cérémonies de l’ancien culte national, dont ils avaient chaque jour sous les yeux le spectacle imposant. Cet attachement était un péril pour la persévérance de plusieurs, pour la pureté de la foi de tous. Dans son dernier voyage à Jérusalem, l’Apôtre n’avait pu faire entendre à ces chrétientés les exhortations qu’il s’était sans doute promis de leur adresser (⟦Act. xxi⟧, 27). Après deux ans de captivité à Rome, entrevoyant sa délivrance prochaine, peut-être même déjà libre, il se propose de visiter ses chers compatriotes ; mais il veut, comme il avait fait quelques années auparavant pour les fidèles de Rome, se faire précéder d’une lettre.",
+    "Telles sont les circonstances dans lesquelles fut écrite notre épître. Son but est d’affermir la foi des chrétiens de la Palestine, de les encourager à la constance dans les persécutions et de les préserver de l’apostasie. Quoique l’enseignement doctrinal et l’exhortation s’y trouvent souvent mêlés, on peut y distinguer, comme dans la plupart des lettres de S. Paul, une partie principalement dogmatique et une partie parénétique et morale.",
+    "I. PARTIE DOGMATIQUE (i-x, 18) : supériorité de la loi nouvelle sur la loi ancienne.",
+    "1° Au point de vue du ⟦médiateur⟧ (i-iv, 13).",
+    "2° Au point de vue du ⟦sacerdoce⟧ (iv, 14 – x, 18).",
+    "Conclusion : l’Évangile une fois donné, le judaïsme n’a plus de but ni de sens.",
+    "II. PARTIE MORALE (x, 19-xiii, 17).",
+    "1° Exhortation à la persévérance dans la foi (x, 19 – xii, 13).",
+    "2° Recommandations diverses sur les vertus chrétiennes (xii, 14-xiii, 17).",
+    "⟦Épilogue⟧ (xiii, 18-25)."
+   ],
+   "notes": [
+    "Jacquier, Histoire des livres du N. T., page 483-484, Paris 1903.",
+    "Les mots ad Hebreos que nous lisons en tête de l’épître ne sont pas de l’auteur ; mais ils remontent très haut, puisque Tertullien les trouvait déjà sur son exemplaire."
+   ],
+   "titles": {
+    "1": "1° – CHAP. I, 5–14. – Jésus-Christ seul est le Fils de Dieu par origine et par nature [vers. 5–6]. Les Anges ne sont que serviteurs ; le Fils est Roi, Créateur et Maître de toutes choses [7–14]. Tantum veteri testamento per Angelos dato novum per Christum datum præfertur, quantum Christus Angelis dignior est, quos origine, dominio, potentia et honore antecellit.",
+    "2": "2° – CHAP. II, 1–18. – Exhortation à s’attacher avec fermeté au salut de la nouvelle alliance. Si la parole des Anges exigeait l’obéissance, combien plus la parole de Jésus-Christ ! [vers. 1–4]. Abaissé pendant sa vie terrestre un peu au-dessous des Anges, le Christ est maintenant couronné de gloire [5–9]. Pourquoi il convenait qu’il souffrît [10–18]. Cum Angelicorum præceptorum transgressio dignam acceperit ultionem, multo magis ea sequetur transgressores præceptorum Christi: qui per susceptam humanitatem et crucem minoratus est ab angelis, et ex eo factus auctor salutis in ipsum credentium.",
+    "3": "1° – CHAP. III, 1–6. – Jésus-Christ médiateur fidèle comme Moïse. Il lui est supérieur, parce qu’il est le constructeur et le chef de la maison de Dieu où Moïse ne fut que serviteur. 2° – CHAP. III, 7–IV, 13. – Exhortation morale. Ne pas imiter à l’égard de Jésus-Christ l’incrédulité et la désobéissance des anciens Israélites à leur médiateur Moïse : leur châtiment [vers. 7–19]. La terre promise figure du repos de Dieu qui nous est aussi promis [IV, 1–10]. Pour mériter ce repos, mettre en œuvre la parole de Dieu vivante et puissante [11–13]. Longe excellentior est Christus, utpote Filius, quam Moyses qui famulus fidelis erat in domo Dei ; curandum igitur ut huic in omnibus obtemperemus, ne in modum incredulorum Judæorum ab ejus requie repellamur.",
+    "4": "1° – CHAP. IV, 14–V, 10. – Preuve de cette affirmation. Courte introduction [vers. 14–16]. Les deux conditions requises dans le grand prêtre : la vocation divine, la similitude de nature [V, 1–4]. Elles sont réalisées en Jésus-Christ [5–10]. Quandoquidem Judæi ob incredulitatem non introierunt in promissam requiem, et reliquum est ut alii ingrediantur, curandum est ne ea frustremur, sed credentes, in ipsam admittamur : de vivo et efficaci Dei verbo quod omnia conspicit, deque ejus infirmitate, ut nostris compateretur infirmitatibus.",
+    "5": "2° – CHAP. V, 11–VI, 20. – Avertissement pour préparer les auditeurs à comprendre ces grandes vérités. Leur lenteur à comprendre et leur imperfection [vers. 11–14]. Danger de perte irrémédiable auquel ils seraient exposés s’ils se négligent [VI, 1–8]. Encouragement par le souvenir de leurs œuvres passées [9–12], et surtout par le motif de la fidélité de Dieu démontrée dans l’histoire d’Abraham [13–20]. Christus debito ordine factus noster pontifex, precesque Patri offerens, exauditus est : et discens ex iis quæ passus est obedientiam, factus est omnibus obtemperantibus causa salutis æternæ : sed reconditorum de ipso mysteriorum capaces non erant ii ad quos hic scribebat Apostolus.",
+    "6": "Non intendit de primis fidei initiis tractare, quandoquidem rebaptizari nequeunt qui post susceptum baptismum, rursum in peccata relabuntur, imo timenda illis est æterna maledictio : consolando autem Hebræos hortatur ut Abrahæ longanimitatem imitantes, reddant se participes eorum quæ jurejurando promisit illi Deus.",
+    "7": "1°–CHAP. VII, 1–19. – La réalité du sacerdoce de Jésus-Christ [vers. 1–3]. Melchisédech, simple figure de Jésus-Christ, est supérieur à Abraham [4–6ᵃ], par conséquent aux prêtres lévitiques [6ᵇ–10], dont le sacerdoce est impuissant et temporaire, tandis que celui de Jésus-Christ est éternel [11–19]. 2° – CHAP. VII, 20–28. – Autres prérogatives du sacerdoce de Jésus-Christ. Seul Jésus a été établi prêtre avec serment [vers. 20–22], prêtre unique [23–25] et parfait [26–28]. Cum Melchisedech sacerdotium, ex decimarum acceptione et benedictione Leviticum excelleret, Christi sacerdotium necessitate quadam secundum ordinem Melchisedech in perpetuum institutum, ac juramento firmatum præcellit Leviticum, et ipsum una cum lege evacuat.",
+    "8": "1° – CHAP. VIII, 1–13. – Jésus-Christ est ministre du sanctuaire véritable [vers. 1–5]. Il est médiateur d’une alliance nouvelle, plus excellente, et fondée sur de meilleures promesses [6–13].Excellentius est Christi sacerdotium Levitico, cum ipse in dextera Patris sedeat in cœlis, et majorum sacramentorum minister fuerit quam sacerdotes veteris legis : ostendit etiam novi testamenti necessitatem ex imperfectione veteris, et ex promissione Dei per Jeremiam.",
+    "9": "2° – CHAP. IX, 1–14. – Les rites, les offrandes et les sacrifices du culte mosaïque étaient multiples et magnifiques, mais inefficaces [vers. 1–10]. Efficacité du sacrifice de Jésus-Christ au point de vue de la purification et de la sanctification intérieures [11–14]. 3° – CHAP. IX, 15–28. – La mort de Jésus-Christ condition nécessaire de sa médiation. Tout testament doit être scellé par la mort du testateur [vers. 15–17]. Le sang dans l’ancienne alliance [18–22]. Le sang de Jésus-Christ : offert une seule fois, il est efficace pour toujours [23–28]. Ex his quæ in veteri erant testamento et imperfectione illarum hostiarum, ostendit novi perfectionem, in quo Christus pontifex et hostia semel oblata emundat conscientiam a peccatis : quem ad testamenti sui confirmationem mori fuit necesse.",
+    "10": "4° – CHAP. X, 1–18. – La mort de Jésus-Christ nécessaire pour notre sanctification. La multiplicité des sacrifices dans l’ancienne loi, preuve de leur impuissance à effacer le péché [vers. 1–5] ; c’est pourquoi Jésus-Christ s’est offert comme victime volontaire [6–10]. Les sacrifices de l’ancienne loi, sans cesse renouvelés ; le sacrifice de Jésus-Christ unique et parfait [11–18]. 1° – CHAP. X, 19–31. – Premier motif de persévérance. Le sévère jugement de Dieu contre les apostats. 2° – CHAP. X, 32–39. – Deuxième motif de persévérance. Le souvenir de leur précédente constance ; la récompense ne tardera pas. Propter imperfectionem hostiarum veteris testamenti necessarium fuit novum induci, cujus unica hostia auferrentur universa peccata : cui nisi fide, spe, caritate, ac bonis operibus adhæserimus, acerbius puniemur quam veteris testamenti transgressores : laudat interim Hebræos quod et multa passi sint, et patientibus adstiterint.",
+    "11": "3° – CHAP. XI. – Troisième motif de persévérance : les grands avantages de la foi montrés par l’exemple des saints. Nature de la foi, et exemples tirés de l’histoire primitive [vers. 1–7] ; de l’histoire des Patriarches [8–22], de celle de Moïse [23–29] et des Ancêtres depuis leur entrée dans la Terre promise [30–38]. Conclusion [39–40]. Fidem magnifice commendat ex actis patrum, a mundi exordio usque ad David ac prophetas : et in universum quanta patrarint ac passi sint per fidem : nec tamen plenam adhuc acceperunt retributionem.",
+    "12": "4° – CHAP. XII, 1–13. – Deux autres motifs de persévérance. – a) L’exemple de Jésus-Christ [vers. 1–3]. – b) Les épreuves sont un témoignage du paternel amour de Dieu : attestation de l’Écriture [4–6] ; la fin que Dieu se propose quand il châtie [7–11]. Conclusion [12–13]. CHAP. XII, 14 – XIII, 17. – Paix avec tous et sainteté de vie [vers. 14–29]. Quelques autres vertus [XIII, 1–6]. Attachement constant et vigilant à la foi [7–9]. S’affranchir entièrement de la Synagogue [10–15]. Libéralité entre les frères et obéissance aux supérieurs. Priscorum imo Christi exemplo inducit ad tolerandas viriliter afflictiones, revocans a peccatis ; et ex novi testamenti super vetus excellentia deterret ab inobedientia, ne majora quam Judæi pati cogamur supplicia.",
+    "13": "CHAP. XIII, 18–25. – Il se recommande aux prières des lecteurs [vers. 18–19], et prie pour eux [20–21]. Dernières recommandations [22–25]. Ad varias hortatur virtutes, jubens cavere ab extranea doctrina, ac memoriam refricans altaris et hostiarum veteris novique testamenti, et subinde monens ut præpositis obtemperent : orat ut pro se precentur, idem vicissim pro illis agens, additis mutuis salutationibus."
+   }
+  },
+  "commentary/crampon/he/1": {
+   "1": [
+    [
+     "",
+     "⟦À plusieurs reprises⟧, litt. ⟦en plusieurs parties⟧, par fragments, les divers personnages de l’ancien Testament favorisés de quelque révélation concernant le salut du monde par le Messie, n’en ayant reçu chacun qu’une partie, tandis que, dans la nouvelle alliance, Dieu a révélé par son Fils la vérité tout entière. – ⟦En plusieurs manières⟧ : par des songes, des visions, des paroles articulées, tandis que, de nos jours, la Vérité elle-même s’est incarnée et a apparu dans le Fils. – ⟦Prophètes⟧, dans le sens large : tous ceux dont Dieu s’est servi pour communiquer ses révélations, tels que les Patriarches (⟦Gen.⟧ xx, 7) etc., Moyse, (ii, 2 ; iii, 2 sv. ; comp. ⟦Deut.⟧ xxiv, 10), David (iv, 7) etc. – ⟦Le Fils⟧, comp. ⟦Luc.⟧ xxii, 66-70."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Héritier⟧ : fils, héritier, Seigneur, sont pour l’Apôtre des idées corrélatives (Gal. iv, 7 ; Ps. ii, 8). Étant Dieu, le Christ était dès le commencement Seigneur de toutes choses ; comme homme, il l’est devenu, et cela en accomplissant, comme Homme-Dieu, la seconde création, c’est-à-dire en sauvant toute créature (⟦Matth. xxviii⟧, 18 ; ⟦Phil. ii.⟧ 9 sv.). Il a ainsi fondé un royaume qui s’accroît avec le nombre des fidèles, jusqu’à ce que, Dieu ayant mis ses ennemis sous ses pieds, il revienne à la fin des temps prendre pleine possession de son héritage et inaugurer son règne glorieux (I Cor. xv, 25 sv.). – Créé le monde : comp. ⟦Jean⟧, i, 3-10 ; I Cor. viii, 6 ; Col. i, 16."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Rayonnement⟧, image réfléchie ; ou bien ⟦reflet⟧ (comp. ⟦Sag. vii⟧, 26), ces deux sens du mot grec conviennent également au Fils de Dieu ; le premier exprime mieux l’identité de nature entre le Fils et le Père. – ⟦De sa gloire⟧ ; litt. ⟦de son éclat⟧, de sa splendeur : la lumière est le symbole biblique de l’infinie perfection de Dieu. Comme la lumière ne peut exister sans son rayonnement, le Fils est donc coéternel au Père. – ⟦Empreinte de sa substance⟧ ou ⟦de son essence⟧, de son être. Comme l’empreinte d’un sceau montre jusque dans les moindres détails la nature du sceau qu’elle reproduit, ainsi J.-C. porte tous les traits de la nature du Père, il en est la ⟦forme⟧ parfaite (⟦Phil. ii.⟧ 6), et par conséquent la révélation, la manifestation extérieure ; « celui qui le voit, voit le Père » (⟦Jean⟧, xiv. 9). Le Fils est donc consubstantiel au Père. – ⟦Soutient⟧, conserve, ⟦toutes choses par la parole de sa puissance⟧, par la parole qui appartient à sa puissance, que dit sa puissance en passant à l’acte : par un mot il a créé le monde (⟦Ps. xxxiii⟧ [32], 9), par un mot il le conserve (⟦Col. i.⟧ 18). D’autres, ⟦par sa parole puissante⟧ : hébraïsme. – ⟦Après avoir fait⟧ par le sacrifice de la croix : de bons manuscrits ajoutent, ⟦par lui-même⟧, étant à la fois, prêtre et victime. – ⟦S’est assis⟧, comme homme (⟦Ps. cx⟧ [109], 1) ; comme Dieu, il « est dans le sein du Père (⟦Jean⟧, i, 18). » Par son sacrifice volontaire, J.-C. n’a pas seulement satisfait à la justice divine pour les péchés des hommes, il a aussi mérité pour lui-même, pour sa nature humaine, d’être élevé au-dessus de toute créature (Luc, xxiv, 26 ; ⟦Phil. ii.⟧ 8 sv.)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Devenu⟧, par l’union de la personne divine du Verbe avec la nature humaine, ⟦supérieur⟧ en dignité, plus grand que les anges : le but de l’épître étant de montrer que tout ce que les Juifs vénéraient le plus dans leur histoire et dans leurs institutions religieuses ne peut soutenir aucune comparaison avec J.-C. et son œuvre, l’auteur devait mettre en relief la supériorité infinie du Sauveur sur les anges, par le ministère desquels Dieu s’était plus d’une fois révélé aux pères. – ⟦Il a hérité⟧, reçu, en tant que Christ, dès le premier moment de l’Incarnation, ⟦un nom⟧, le nom de ⟦Fils⟧ (vers. 5), qu’il avait de toute éternité comme Verbe engendré par le Père."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Tu es mon fils⟧, etc. Suivant quelques auteurs, même catholiques, ces paroles sont dites dans leur sens historique et immédiat de David recevant l’onction royale et inaugurant son règne sur le mont Sion. Elles ne se rapporteraient au Roi-Messie que dans le sens figuré et prophétique. Sans doute, pris en lui-même, le nom de Fils pourrait être donné à David, comme il l’est II Sam. vii, 14. Mais, même en admettant que dans plusieurs passages le sens littéral du Psaume ait pour objet le roi David, il est difficile qu’il en soit ainsi dans ce verset. La prérogative dont il s’agit est trop magnifique pour être attribuée à un homme ordinaire ; même pour célébrer l’élection et la prédestination éternelle de David, et son investiture par une intervention spéciale de Dieu ces paroles semblent disproportionnées. L’hébreu ialâd, comme le grec γεννᾶν et le latin genui ne peuvent être entendus que d’une génération véritable. C’est le sens naturel et rien dans le contexte ne permet de l’élargir. Vérifiées dans la génération éternelle du Verbe, ces paroles s’appliquent aussi au Verbe incarné dans les moments de sa vie terrestre où il a plus spécialement manifesté son origine et sa nature divine, p. ex. son baptême, sa résurrection (Act. xiii, 33), son ascension. Comp. Hébr. v, 5."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Que tous les anges, etc. Citation de Ps. xcvii [96], 7, d’après les Septante. Sens : Lorsque Dieu, à la fin des temps, introduira de nouveau (il le fit une première fois par l’incarnation) dans le monde, qui est son héritage, pour en prendre possession, le Christ, Premier-né (Rom. viii, 29 ; comp. Col. i, 18 ; Apoc. i, 5), comme homme, par rapport aux chrétiens qui sont ses frères et les fils adoptifs de Dieu (ii, 10 sv. Comp. Phil. ii, 9 sv.)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Celui qui, etc. Citation du Ps. civ [103], 4 d’après les Septante. Le texte hébreu dit : « des tourbillons tu fais tes envoyés, et exécuteurs de tes jugements les feux flamboyants. » Dans les manifestations par lesquelles la divinité se communique aux hommes, les anges, d’après la Sainte Écriture, sont comme l’âme du phénomène, terrible ou merveilleux, sous lequel le Dieu invisible cache sa majesté. Le sens du vers. est que toute l’énergie et la rapidité d’action propre aux anges est au pouvoir de Dieu, et qu’il emploie cette force pour être l’âme et le moteur de ces phénomènes quand ils doivent exécuter ses conseils ou ses jugements. L’interprétation que donne S. Paul de ce verset est donc parfaitement conforme au sens qu’a voulu y mettre et qu’y a exprimé le Psalmiste inspiré."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Son trône, etc. Citation du Ps. xlv (44), 6, 7. Ce psaume est certainement messianique. « Quel homme, si lourd d’esprit soit-il, ne reconnaîtrait ici le Christ, auquel nous croyons, et que nous prêchons. » Saint ⟦Augustin, Cité de Dieu⟧, xvii, 16. Soit directement et au sens littéral, soit peut-être sous la figure des noces d’un roi, probablement de Salomon avec une princesse égyptienne, le psalmiste célèbre l’union mystique du Roi-Messie, beau et brave, avec l’Église, c.-à-d. avec la postérité d’Israël convertie à l’Évangile et amenant au Roi sauveur les nations païennes. – Au témoignage de l’Apôtre, confirmant celui des LXX, l’écrivain inspiré donne donc ici au Messie le titre de Dieu. Aquila traduit de même ὁ θρόνος σου, θεέ. – ⟦La justice⟧, dans le sens large, très usité, d’obéissance à toutes les volontés de Dieu. – ⟦D’une huile d’allégresse⟧ : le Fils de Dieu fait homme est appelé le Messie, le Christ, c’est-à-dire l’Oint par excellence, parce que, au moment de l’incarnation, la nature humaine, en s’unissant à la divinité, a reçu, comme par une onction invisible, la plénitude de l’Esprit-Saint. Toutefois ce n’est pas de cette onction qu’il s’agit ici, mais de la glorification de l’Homme-Dieu après sa résurrection et surtout après son ascension, glorification qui l’éleva au-dessus de tous les hommes, ses compagnons et ses frères. ⟦L’huile d’allégresse⟧, l’huile parfumée que dans certaines circonstances on répandait sur la tête de celui que l’on voulait honorer. Comp. ⟦Ps.⟧ civ (103), 15 ; ⟦Is.⟧ lxi, 3 ; image de la gloire suprême dont jouit le Sauveur, après ses humiliations et ses souffrances, éternellement assis avec ses rachetés (ii, 11 ; ⟦Rom.⟧ viii, 17) au festin des noces célestes. Comp. ⟦Matth.⟧ xxii, 2 sv. ; xxvi, 29 ; ⟦Apoc.⟧ xxi, 2-4."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Et⟧ (il dit à son Fils) : ⟦Toi, Seigneur⟧ : citation du ⟦Ps.⟧ ci (100), 26-28. Ce qui est dit dans ce Psaume de Jéhovah, le Dieu qui s’est révélé dans l’ancienne alliance, S. Paul le dit ici, au même titre, de J.-C. qui est donc véritablement Dieu. – ⟦Tu demeures⟧ ; d’autres manuscrits et la Vulgate, ⟦tu demeureras⟧. – ⟦Tu les rouleras⟧ ; d’autres manuscrits et la Vulg., ⟦tu les changeras⟧."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Assieds-toi⟧, etc., citation du ⟦Ps.⟧ cix (110), 1, où le Messie (⟦Matth.⟧ xxii, 43) est représenté sous les traits d’un souverain, réunissant en lui la double dignité de roi et de prêtre. Comp. ⟦Act.⟧ ii, 34, 35 ; I ⟦Cor.⟧ xv, 24-26. – ⟦Hériter le salut⟧, non pas commencé par la foi, mais consommé dans la gloire."
+    ]
+   ]
+  },
+  "commentary/crampon/he/2": {
+   "1": [
+    [
+     "",
+     "⟦C’est pourquoi⟧, à cause de l’excellence de J.-C. – ⟦Aux choses⟧, à la loi et à la doctrine de l’Évangile. – ⟦Entraînés⟧ : image empruntée à un vaisseau que la violence du vent ou du courant emporte loin du port. Ainsi le chrétien, s’il ne s’attache pas fortement à l’Évangile, sera entraîné par le courant du monde et l’inconstance de sa propre nature. Vulgate, ⟦de peur que⟧, comme un vase fêlé, ⟦nous ne laissions écouler⟧ la précieuse liqueur ; sans figure : nous ne nous laissions dissiper par les soucis, les jouissances et les distractions de ce monde."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦La parole⟧, la loi mosaïque, ⟦promulguée⟧ sur le Sinaï, non immédiatement par Dieu, mais ⟦par des anges⟧. Telle était la tradition des Juifs (⟦Act.⟧ vii, 53 ; ⟦Gal.⟧ iii, 19. Comp. ⟦Deut.⟧ xxxiii, 2). – ⟦Transgression⟧ de cette loi. – ⟦Rétribution⟧, dans le mauvais sens : châtiment."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Par ceux⟧, les apôtres et les disciples immédiats de J.-C."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Les dons du Saint-Esprit⟧ : voy. I Cor. xii, 1-6. – ⟦Sa volonté⟧, la volonté de Dieu."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Des anges avaient promulgué la loi mosaïque et présidé au développement historique de l’ancienne alliance (⟦Dan.⟧ x, 13, 20, 21 ; xii, 1 ; ⟦Tob.⟧ xii, 15). Il n’en saurait être de même pour le monde à venir, la nouvelle alliance, le monde nouveau sorti de l’Évangile."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Quelqu’un… quelque part⟧ : les lecteurs connaissent assez l’Écriture pour n’avoir pas besoin d’indications plus précises. Le passage est tiré du ⟦Ps.⟧ viii, 5-7, qui décrit la grandeur de l’homme et sa domination sur la nature physique. Comme la pensée du Psalmiste a pour objet l’homme idéal, tel qu’il est sorti des mains du Créateur, S. Paul en fait naturellement l’application au Christ, l’homme par excellence, qui commande à la nature, etc. – ⟦Qu’est-ce que⟧, etc. L’homme pris extérieurement semble petit et faible en face des grandes œuvres de la nature, mais en réalité il lui est infiniment supérieur. – ⟦Abaissé⟧ : il s’agit de J.-C. comme homme, pendant le cours de sa vie terrestre ; mais ensuite, après sa résurrection et son ascension, vous l’avez couronné, etc. – ⟦Pour un peu de temps⟧ ou mieux avec l’hébreu : vous l’avez fait de peu inférieur aux anges (élohim). Le gr. βραχύ τι peut s’employer indifféremment dans l’une ou dans l’autre acception."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦En effet⟧ : Paul insiste sur les derniers mots du vers. 7 et y trouve la raison du vers. 5 : ce n’est pas aux anges, c’est au Christ que Dieu a donné le gouvernement du monde nouveau (chrétien). – ⟦Cependant⟧ : à cette objection, Paul ne répond qu’en partie (v. 9) ; il laisse aux lecteurs à tirer la conclusion : le reste de la prophétie s’accomplira également ; Dieu mettra tout sous les pieds de J.-C. – ⟦Afin que⟧ se lie, ou bien à ce qui précède immédiatement : qu’il a volontairement souffert, afin de sauver tous les hommes en mourant pour eux ; ou bien à : qui a été abaissé, etc., afin que, selon la grâce miséricordieuse de Dieu, qui avait décrété de sauver ainsi le genre humain, il mourût pour tous."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les souffrances et la mort de J.-C. ne doivent pas être pour la foi des Hébreux un sujet de scandale ; en effet, etc. – Élevât à la perfection, litt. consommât : il s’agit de la glorification de l’humanité sainte du Sauveur : comp. Luc, xxiv, 26 ; Phil. ii, 8."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Celui qui sanctifie, le Sauveur des hommes, J.-C., et ceux qui sont sanctifiés, sauvés, les hommes, doivent être issus d’un seul, d’Adam ; en d’autres termes : le Christ devait être pour un peu de temps abaissé au-dessous des anges, être un homme, souffrir et mourir, afin de pouvoir racheter l’humanité : pourquoi ? parce que, la souffrance étant pour l’homme tombé la seule voie qui pût le conduire à la gloire, il convenait que l’Auteur de notre salut suivit la même voie pour arriver à la glorification. – D’autres, rapportant car à un grand nombre de fils, traduisent, sont tous d’un seul. Sens : Je dis un grand nombre de fils, car J.-C. et les hommes rachetés par lui ont un seul et même Père, qui est Dieu ; ils sont ses enfants, J.-C. par nature, les fidèles par adoption ; et c’est pourquoi Jésus n’a pas honte de les appeler ses frères."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "J’annoncerai, etc. Ps. xxii (21), 23. David, qui parle dans ce Psaume, est la figure de J.-C. (Matth. xxvii, 46 ; Jean, xix, 24). – Les deux citations suivantes sont de Is. viii, 17 sv. Comp. II Sam. xxii, 3. Je mettrai ma confiance en Dieu : c’est comme homme que le Christ parle ainsi. – Les (Vulg. mes) enfants : ce nouveau rapport suppose également l’unité de nature entre J.-C. et les hommes : il est notre père en tant que second Adam."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le sang et la chair, la nature humaine. – Le diable avait l’empire de la mort, parce qu’il est le premier auteur du péché."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "La crainte de la mort pesait comme un cauchemar sur l’humanité. J.-C. nous en a délivrés par sa doctrine et sa résurrection. Selon d’autres, la pensée serait : Le Christ a souffert la mort pour affranchir le peuple juif retenu dans la servitude de la loi mosaïque par la crainte de la mort, que cette loi édictait dans un si grand nombre de cas."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Il vient en aide. D’autres : nulle part il ne prend, c’est-à-dire nulle part il n’est dit qu’il se soit uni à la nature angélique. La raison pour laquelle J.-C. devait prendre la nature humaine, c’est qu’il voulait sauver, non des anges, mais les hommes. En effet, pour que ses mérites pussent devenir le bien de l’humanité, il fallait qu’il en fît partie comme d’un tout organique. – À la postérité d’Abraham, aux enfants soit charnels, soit spirituels d’Abraham, aux hommes en général. Paul aurait pu dire d’Adam ; mais il préfère l’autre expression, à cause des promesses faites à la race d’Abraham et parce qu’il s’adresse à des Hébreux."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦En tout⟧, sauf le péché (iv, 14). – ⟦Des péchés du peuple⟧, pour ⟦de nos péchés⟧. ⟦Du peuple⟧ est amené par les passages du Lévitique où il est parlé de cette fonction du grand prêtre juif (iv, 15 sv. ; xvi, 1 sv.)."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Tenté⟧ (⟦Luc⟧, xxii, 28), éprouvé. J.-C. a voulu, en se faisant homme, éprouver en lui-même, connaître pratiquement les souffrances de l’humanité. Voy. iv, 15 sv. – Vulg. ayant été tenté lui-même dans ce qu’il a souffert. Mais on peut très bien donner à ⟦in eo⟧, ἐφ’ ᾧ la signification causale : parce qu’il a souffert."
+    ]
+   ]
+  },
+  "commentary/crampon/he/3": {
+   "1": [
+    [
+     "",
+     "Jésus est apôtre de notre foi ; c’est-à-dire envoyé de Dieu pour l’annoncer aux hommes, et grand prêtre, réconciliant sans cesse l’humanité avec Dieu ; il réunit deux fonctions que Dieu avait partagées entre Moïse et Aaron."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Moïse appelé (Nombr. xii, 7) « fidèle dans toute la maison de Dieu » dans sa mission de chef du peuple de Dieu. Ce point de ressemblance établi, Paul montre ensuite la supériorité de Jésus sur Moïse."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Que la maison même (traduire la Vulg. comme s’il y avait domo au lieu de domûs), y compris ceux qui l’habitent, les serviteurs qui y sont attachés ; cette maison, c’est l’ancienne alliance, y compris Moïse ; et celui qui l’a construite, c’est J.-C."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Sens : Comment peut-on dire que J.-C. a fondé la maison d’Israël, toujours appelée dans l’ancien Testament la maison de Jéhovah ? Le voici : Toute maison a été bâtie par quelqu’un, quoique, en dernière analyse, Dieu, le Créateur de toutes choses, en doive être regardé comme le premier auteur. Il en est ainsi de la maison d’Israël, de l’ancienne théocratie ; c’est Dieu sans doute qui en est la cause première, mais cela n’exclut pas que le Christ en puisse être considéré comme l’architecte et l’ordonnateur ; car c’est par son Fils, le Verbe éternel, que Dieu a fait toutes choses ; et c’est aussi lui qui était présent dans les théophanies de l’A. T., par lesquelles Dieu préparait son peuple à l’avènement du Messie."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Sa maison, la maison de Dieu. Ce qui devait être dit, ce que Jéhovah voulait faire connaître à son peuple : Moïse était l’écho fidèle des révélations divines."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "À la tête, sur (non pas dans comme Moïse, le serviteur) sa maison, qui est en même temps celle de son Père, l’Église chrétienne. – Profession ouverte : comp. Rom. v, 2 sv. ; Matth. v, 10 sv. – D’autres : la confiance. – L’espérance qui fait notre gloire ; d’autres, l’allégresse de notre espérance."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "C’est pourquoi se rattache au verset 12 ; ce qui suit, jusqu’à la fin du vers. 11, forme une sorte de parenthèse. – Aujourd’hui, etc. : citation, d’après les Septante, du Ps. xcv (94), 7-11 : le Psalmiste a en vue l’histoire racontée Exod. xvii, 1-7 ; Nombr. xx, 1 sv. S. Paul en fait l’application à son temps, à l’époque de la nouvelle alliance. – Dans mon repos, la terre de Chanaan, figure du royaume de Dieu, de l’héritage céleste des chrétiens."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Un cœur mauvais, mal disposé (comp. Matth. v, 34 sv.), et incrédule, c’est-à-dire se défiant de Dieu, faute de croire pratiquement à sa toute-puissance et à sa véracité, et aboutissant à l’apostasie."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Aussi longtemps qu’il y a pour nous un aujourd’hui, tout le temps de la vie, qui est aussi le temps de la grâce."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Participants du Christ, de sa vie, de ses grâces, de sa gloire éternelle : voilà ce qu’il s’agit de conserver ou de perdre. – D’autres traduisent le grec : Pourvu que nous retenions fermement jusqu’à la fin notre conviction ou notre assurance première, c’est-à-dire la confiance chrétienne que nous avions au commencement."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Pendant qu’il est dit, aussi longtemps que la voix miséricordieuse de Dieu se fait entendre à nous, que Dieu nous adresse, en quelque sorte, les paroles qui suivent."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "La Vulgate (lisant τινὲς au lieu de τίνες) donne ce verset sans interrogation : Car quelques-uns après avoir entendu la voix de Dieu, se sont révoltés, mais non pas tous ceux, etc. : mais la forme interrogative employée aussi dans les vers. 17, 18, paraît préférable."
+    ]
+   ]
+  },
+  "commentary/crampon/he/4": {
+   "1": [
+    [
+     "",
+     "La promesse d’entrer dans son repos (vers. 7-11) ; sans figure : la promesse du salut par la foi en J.-C. nous est adressée."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Le joyeux message, la promesse d’entrer dans le repos de Dieu, dans le ciel, figuré par la terre de Chanaan. – Chez ceux qui, etc. en lisant avec les meilleurs manuscrits τοῖς ἀκούσασιν. – La Vulg. a lu : τοῖς ἀκουσθεῖσιν : n’étant pas mêlée avec la foi aux choses qu’ils avaient entendues. – Au lieu du singulier συγκεκραμένος quelques-uns lisent le pluriel : n’étant pas unis par la foi à ceux qui entendirent, c’est-à-dire qui reçurent par la foi les paroles de la promesse, p. ex. Josué et Caleb (comp. Nombr. xiii et xiv)."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Nous entrerons, litt. nous entrons, nous avons la certitude d’être admis. – Nous les croyants : c’est par leur incrédulité que les Israélites dont parle le Psalmiste ont été exclus de la promesse. La foi – évidemment la foi qui agit – est donc la condition et le titre de notre entrée dans ce repos dont la terre de Chanaan était la figure. Que le Psalmiste ait eu en vue ce repos du ciel, l’Apôtre va le prouver en commentant le texte sacré."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Quelque part : les lecteurs savaient où (Gen. ii, 2). – Et ici, dans le passage du Ps. xcv. (94) que nous venons de rapporter (vers. 3). Paul laisse au lecteur à tirer la conclusion : dans ces deux passages, il est également question du repos de Dieu, par conséquent d’un repos qui dure toujours, qui vous est offert et que vous devez mériter par la foi (vers. 6 sv.)."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Melchisédech : citation du Ps. cx (109), 4. Voy. l’explication au chap. vii."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Dans David, soit dans le livre des Psaumes, dont David est le principal auteur, soit plutôt par l’organe de David auteur de ce Psaume. – Longtemps après l’entrée des Hébreux en Chanaan."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Le repos véritable, supérieur, le repos de Dieu."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Un jour de repos (litt. un repos de sabbat), semblable au repos de Dieu après la création, où le chrétien se reposera de ses œuvres, c’est-à-dire de ses travaux, de ses combats et de ses souffrances. Comp. Apoc. xiv, 13."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Ne tombe, ne périsse ainsi que les Israélites incrédules dans le désert. Voy. iii, 17. Vulg., ne tombe dans le même exemple, etc."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "La parole de Dieu, non pas le Verbe, dont il n’a pas été question jusqu’ici ; mais d’une manière générale les paroles de promesse et de menace ; en particulier la menace prononcée contre les incrédules dans le Psaume xcv (94). Voy. iii, 11, 18, 19 ; iv, 3. Cette menace s’accomplirait infailliblement ; car la parole de Dieu est vivante, toujours en vigueur ; elle est efficace, c’est-à-dire active ἐνεργής (le codex B et S. Jér. ἐναργής, manifeste), ayant son accomplissement (Is. lv, 10 sv.). – Épée : cette comparaison n’a pas pour but de restreindre la signification de la parole de Dieu exclusivement ni même principalement à la parole qui juge et châtie les pécheurs, les transperçant en quelque sorte comme un glaive (Sag. xviii, 15 sv. ; Apoc. 1, 18) ; par cette image l’Apôtre veut dépeindre au vif l’efficacité pénétrante de la parole divine quelle qu’elle soit. – L’âme et l’esprit ne sont pas deux substances distinctes dans l’homme. Le premier de ces mots s’applique aux facultés sensitives de l’âme humaine, en tant qu’elle anime le corps, en reçoit des impressions, etc. ; le second désigne l’âme en tant que principe pensant et voulant. Comp. I Thess. v, 23. – Leurs jointures, etc. : image empruntée à la structure du corps, pour désigner les parties les plus intimes, les plus secrètes de l’âme et de l’esprit. – Elle juge, etc. : par conséquent aussi l’incrédulité cachée dans le cœur (Jean, xii, 48). C’est l’un des attributs les plus caractéristiques de Dieu, et qui lui appartient en propre « de scruter les reins et les cœurs » Apoc. ii, 23. Comp. Rom. viii, 27, etc."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Ainsi rattache ce qui suit à ii, 17 et iii, 1. – Traversé les cieux : les grands prêtres hébreux traversaient le temple terrestre pour arriver au Saint des saints, au pied de l’arche, symbole de la présence de Dieu : Jésus, notre pontife, a traversé les cieux pour arriver jusqu’à Dieu même et s’asseoir à sa droite (comp. vii, 28 ; ix, 7 sv.)."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Trône de la grâce : probablement allusion au propitiatoire (couvercle de l’arche) de l’ancienne alliance, trône d’où Dieu rendait ses oracles. Le grand prêtre, représentant de toute la nation, s’en approchait une fois chaque année pour offrir un sacrifice en expiation des péchés du peuple. Le trône de la grâce, ce serait suivant les uns Dieu le Père, auprès duquel J.-C., prêtre de la loi nouvelle, nous sert de médiateur, faisant valoir pour nous les mérites de son intercession et de son sacrifice ; mais la plupart des interprètes pensent que cette expression désigne J.-C. lui-même, fils de Dieu et dispensateur des grâces qu’il nous a méritées. – En temps opportun ; litt. pour un secours opportun, qui nous arrive quand nous en avons besoin ; ou bien : en un temps où il est possible encore d’être secouru."
+    ]
+   ]
+  },
+  "commentary/crampon/he/5": {
+   "1": [
+    [
+     "",
+     "En effet, relie ce qui suit à iv, 15. – Tout grand prêtre doit appartenir à l’humanité et en même temps être élevé au-dessus d’elle, afin que, comme médiateur, il rétablisse l’union entre Dieu et l’homme, brisée par le péché : c’est la première condition du pontificat ; voyez la deuxième vers. 4."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Aaron : voy. Exod. xxviii, 1 ; Comp. xxiv, 4 sv. ; Lév. viii, 1 ; Nombr. iii, 10."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La gloire : ce mot se trouve souvent dans S. Jean (comp. viii, 54) pour signifier la glorification de J.-C. auprès de son Père après sa résurrection et son ascension, glorification qui inaugura tout à la fois son règne et son pontificat. Dans sa vie terrestre, c’était la victime chargée des iniquités du monde, l’Agneau de Dieu immolé pour le péché. Dans la gloire du ciel, il est le grand prêtre perpétuel qui représente son peuple, les fidèles, auprès de son Père. – Aujourd’hui (citation du Ps. ii, 7), au jour de l’éternité. Il s’agit en effet au sens littéral de la filiation divine du Messie. Mais la filiation divine étant l’origine et le titre de son sacerdoce, S. Paul a pu légitimement entendre cet aujourd’hui soit du jour de l’Incarnation du Fils de Dieu, soit du jour de sa Résurrection (Act. xiii, 33), quand le Père, en présence du monde entier, proclama de fait le Christ, l’Homme-Dieu, son Fils et le Roi de l’univers. La gloire dont Jésus-Christ fut alors revêtu, récompense de son sacrifice sur la croix (vii, 28 ; ix, 12 ; x, 12 ; xii, 2 ; Phil. ii, 9 sv.), a été la manifestation indirecte, mais certaine, et le fruit de son sacerdoce."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "De sa chair, de sa vie passible et mortelle. – Présenté : c’est l’expression consacrée pour l’action du prêtre offrant à Dieu un sacrifice. – Des supplications, etc. : allusion à la prière du Sauveur dans son délaissement sur la croix, ou plus probablement à sa prière et à son agonie dans le jardin de Gethsémani. Comp. aussi Ps. xxii, (21), 25. – Le sauver de l’empire, des liens de la mort, en le ressuscitant. – Pour sa piété (ἀπὸ τῆς εὐλαβείας), sa soumission respectueuse à la volonté du Père céleste (Matth. xxvi, 42). La préposition ἀπὸ peut fort bien recevoir le sens de pour, à cause de. Comp. Matth. xiii, 44 ; xviii, 7 ; Jean, xxi, 6 ; Act. xxii, 11. – On peut aussi laisser à la préposition sa signification ordinaire et prendre εὐλαβεία dans le sens de crainte, frayeur (comp. xii, 28 et dans la version des LXX, Jos. xxii, 24 ; Prov. xxviii, 14). Sens : ayant été exaucé et délivré des angoisses qui l’étreignaient (Matth. xxvi, 37 sv.) quand un ange vint le fortifier (Luc. xxii, 43)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Fils ; la Vulg. ajoute de Dieu. – Appris pratiquement, pratiqué, l’obéissance."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Élevé à la perfection, litt. achevé, consommé. Par son obéissance, le Christ fut, quant à sa nature humaine, rendu parfait ; il atteignit le but pour lequel l’homme en général avait été créé de Dieu à l’origine (ii, 10). D’autres traduisent, consommé, exalté, dans la gloire, après son ascension."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Ce verset introduit le développement qui commence au chapitre vi, 20 ; vii, 1 sv. Les versets v, 11 ; vi, 19 forment une digression, mais qui se rattache étroitement au but poursuivi par l’Apôtre."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Nous avons à dire : il les dira chapitre vii, sv. – Devenus, sans doute par suite de votre excessif attachement à la loi mosaïque."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Depuis longtemps, litt. en raison du temps depuis lequel vous êtes chrétiens. – Lait : comp. I Cor. iii, 2."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La parole de justice, c.-à-d. les points les plus élevés de la doctrine chrétienne, (la sagesse de I Cor. ii, 6 sv.), par exemple, le sacerdoce de J.-C. selon l’ordre de Melchisédech."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le sens, τὰ αἰσθητήρια, les organes des sens ; ici les facultés spirituelles, le jugement. Comp. I Jean, v, 20 ; Luc, xxiv, 45 ; I Cor. ii, 14. – Le bien du mal, ici, le vrai du faux."
+    ]
+   ]
+  },
+  "commentary/crampon/he/6": {
+   "1": [
+    [
+     "",
+     "1-2. C’est pourquoi : puisque chrétiens depuis si longtemps, vous devez être, non des enfants, mais des maîtres, élevons-nous, vous et moi, à l’enseignement parfait, litt. à la perfection, exposons ce qui convient aux parfaits, les points les plus élevés de la doctrine évangélique, sans revenir aux premières assises de l’édifice, aux premiers éléments, qui sont, entre autres, la doctrine du renoncement aux œuvres mortes, au péché, qui donne la mort à l’âme (comp. ix, 13 sv.), de la foi en Dieu, non spéculative, mais accompagnée d’amour, des baptêmes, ablutions juives, baptême de Jean-Baptiste et baptême chrétien, de l’imposition des mains, c’est-à-dire du sacrement de confirmation qui, à l’origine, suivait immédiatement le baptême, de la résurrection des morts à la fin du monde et du jugement éternel, qui prononcera des arrêts pour l’éternité. Dans toute cette doctrine, objet ordinaire de l’enseignement donné aux néophytes, il n’est question ni de l’expiation des péchés par le sacrifice de J.-C., ni de la régénération et de la sanctification du pécheur par le Saint-Esprit, ni de ses progrès dans la communion intime et vivante avec Dieu, etc."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "L’Apôtre exposera en effet ces points plus élevés de la doctrine chrétienne au chapitre suivant, après la digression des versets 4-20."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Éclairés, soit sur la doctrine chrétienne par les instructions du catéchuménat préparatoires au baptême ; soit d’une manière plus générale par la lumière de la foi et de la grâce qui nous a incorporés à J.-C. la véritable lumière du monde (comp. Jean, i, 4, 5 ; viii, 12 ; II Tim. i, 10). Dans notre épître même (x, 32), devenir chrétien, c’est passer des ténèbres à la lumière. C’est plus tard seulement, par une métonymie toute naturelle, que le Baptême a été appelé φωτισμός, illumination. – À la grâce de la foi s’est ajoutée l’expérience personnelle de ses bienfaits. Ils ont goûté le don céleste, plus probablement Jésus-Christ lui-même, (Jean, iv, 10 ; Rom. v, 15 ; viii, 32) vivant dans le justifié ; et par lui, toute grâce, y comprise la Sainte Eucharistie. – Au Saint-Esprit et à ses dons, par l’imposition des mains (vers. 2), c’est-à-dire le sacrement de Confirmation."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La bonne parole, l’Évangile avec ses promesses et ses consolations (comp. Zach. i, 13). – Les œuvres merveilleuses qu’ils ont vues ou opérées eux-mêmes par les dons extraordinaires du Saint-Esprit, du siècle à venir, du temps du Messie, qui embrasse le présent et l’avenir (ii, 5)."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Pour leur part ou pour leur malheur. – À l’ignominie du supplice de la croix. – Il est impossible que ces chrétiens tombés par l’apostasie volontaire soient renouvelés : d’après l’interprétation assez générale il s’agit d’une impossibilité morale, dans le sens de grande difficulté. Peut-être pourtant pourrait-on laisser à ce mot le sens absolu qu’il a toujours dans notre épître (vi, 18 ; x, 4 ; xi, 6). Il s’agit ici de l’endurcissement volontaire vis-à-vis de la vérité connue, par conséquent du péché contre l’Esprit-Saint dont le Sauveur dit qu’il ne sera remis ni en ce monde ni en l’autre (Matth. xii, 31 sv.), parce que ce péché étant dû à une perversion de l’esprit et à une obstination de la volonté a pour conséquence le défaut des dispositions requises pour obtenir le pardon. Du reste l’apôtre ne dénie pas à Dieu le pouvoir de fléchir par des grâces extraordinaires même ces volontés rebelles tout en respectant leur liberté. C’est pour les ministres de l’Évangile, et avec les moyens ordinaires de conversion, qu’il affirme l’impossibilité de renouveler (ἀνακαινίζειν, à l’actif), en les ramenant à de meilleurs sentiments (εἰς μετανοίαν), les chrétiens dont il parle. Notre texte ne pose donc pas non plus de limites au pouvoir qu’a l’Église de remettre les péchés, ce pouvoir ayant pour condition un véritable repentir dans le pécheur (comp. x, 26). Plusieurs Pères : il est impossible qu’ils soient renouvelés par un second Baptême, représentation mystique de la mort et de la résurrection de J.-C. (Rom. vi, 4 sv.). Mais il s’agit ici d’un renouvellement qui dispose à la pénitence, ce qui ne convient guère au Baptême. De plus on ne voit pas bien comment le Baptême livre à l’ignominie le Fils de Dieu."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Confirmation de ce qui précède par une comparaison. À ceux pour qui (Vulg. par qui) elle est cultivée. – Elle a part de plus en plus, etc."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "À des choses meilleures (τὰ κρείττονα avec l’art.) ; nous sommes convaincus que vous êtes dans ces dispositions plus excellentes, qui vous feront persévérer, etc. – Auxquelles est attaché le salut ; litt. près du salut, y attenant, correspond à près d’être maudite (vers. 8)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Pour son nom, pour Dieu lui-même, en secourant vos frères, les chrétiens, qui sont ses enfants."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Jusqu’à la fin, jusqu’au terme où l’espérance fera place à la possession."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Ceux : Abraham et tous les croyants ; selon la Vulgate, les croyants seulement, les fidèles ; d’où le futur, hériteront."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "13-15. Dans le sens figuré la promesse faite à Abraham (Gen. xxii, 17 ; comp. xii 7 ; xvii, 5 sv.) a pour objet, suivant l’interprétation authentique de l’Apôtre (Rom. ix, 6 sv. ; Gal. iii, 16 ; iv, 22 sv.), le salut donné au monde par J.-C., et la multiplication de sa postérité spirituelle. Le saint patriarche ayant, par sa foi persévérante, obtenu l’effet de cette promesse, l’auteur le propose en exemple aux chrétiens."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Par celui, Dieu."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Son dessein de bénir Abraham et de faire sortir de sa race le salut du monde, le Messie. – Aux héritiers de la promesse, ceux qui incorporés au Christ par la foi et la grâce sont sa véritable postérité (Gal. iii, 29)."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Deux choses immuables, la promesse et le serment. – Un refuge au sein de l’Église chrétienne contre les orages et les misères de la vie. – À tenir ferme, à nous attacher par la foi au salut promis, objet de notre espérance (comp. Rom. viii, 24 ; Col. i, 5). D’autres : … nous ayons une puissante consolation dans les souffrances de cette vie, nous qui nous sommes hâtés de saisir, par la foi chrétienne, le salut promis, objet de notre espérance."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Une ancre, symbole de l’espérance chez les anciens. – Du voile placé à l’entrée du saint des saints (Exod. xxxvi, 31 sv.), qui était la figure du ciel (ix, 23 sv.). Ainsi l’ancre de l’espérance chrétienne, au lieu de descendre au fond de la mer, va se fixer en Dieu, dans le ciel même ; et tandis que le vaisseau retenu sur ses ancres, est condamné au repos, l’âme chrétienne reçoit de l’espérance même qui l’affermit une puissante impulsion dans sa course vers la patrie céleste."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Pour nous y introduire à sa suite (Jean, xiv, 2, 3 ; Hébr. ix, 24). – Melchisedech : ces derniers mots ramènent à la pensée de v, 6-10, que l’auteur va maintenant développer."
+    ]
+   ]
+  },
+  "commentary/crampon/he/7": {
+   "1": [
+    [
+     "",
+     "Roi chananéen de Salem."
+    ],
+    [
+     "",
+     "Ce chapitre renferme l’explication des paroles du Ps. cx (109) citées plus haut : « Tu es prêtre pour toujours, selon l’ordre de Melchisédech. » L’auteur suit pas à pas l’histoire de Melchisédech telle qu’elle est racontée dans la Genèse (ch. xiv). Là, ce personnage entre brusquement en scène ; le livre sacré, qui nous donne si minutieusement la généalogie des patriarches, ne nous dit pas quel est son père, quelle est sa mère, quels sont ses ancêtres ; rien de sa naissance, rien non plus de sa mort : c’est un être mystérieux qui apparaît tout à coup dans l’histoire, et disparaît sans laisser de trace. Son nom même est significatif : il s’appelle Melchisédech, c’est-à-dire, roi de justice ; il est roi de Salem, c’est-à-dire de la paix ; de plus, il est prêtre, et prêtre du vrai Dieu, qu’Abraham adorait, dans un temps où l’idolâtrie régnait partout. Enfin, il est dit de lui qu’il bénit Abraham et qu’il en reçut la dîme, ce qui le met au-dessus du grand ancêtre du peuple choisi, et par conséquent d’Aaron et du sacerdoce lévitique. En tout cela, l’auteur va nous le montrer, il est la figure de Jésus-Christ."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "D’après une antique tradition, suivie par S. Jérôme (Quæst. in Gen. M. xx, 989) la future Jérusalem. Comp. Ps. lxxvi, (75), 3 hebr., qui donne à Jérusalem le nom de Salem. Dans un autre de ses écrits (Epist. ad Evangelium, M. xxii, 680) S. Jérôme identifie cette ville avec le Saleim actuel, près d’Ainon (Jean, iii, 23) à 8 milles romains de Bethschéan (auj. Beisan), autrefois Scythopolis. Le raisonnement de l’Apôtre est indépendant de la solution donnée à cette question de Géographie ; il se fonde sur la dignité royale de Melchisédech et sur la signification du nom de Salem, siège de sa royauté."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Qui est fait, présenté dans la sainte Écriture, comme semblable, sous tous ces rapports, au Fils de Dieu, lequel est sans père, comme homme ; sans mère, comme Dieu ; sans généalogie comme grand prêtre ne descendant pas de la tribu de Lévi, encore moins d’Aaron ; roi de justice et de paix (Ps. lxxii (71), 2 ; Is. ix, 6 ; Jér. xxxiii, 15) ; sans commencement ni fin de vie, comme Dieu. – À perpétuité, l’Écriture ne disant rien ni de sa mort, ni de son successeur."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le patriarche, avec emphase : le père du peuple choisi de Dieu !"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ceux de la tribu de Lévi qui, descendant de la famille d’Aaron, obtiennent, etc. Sens : le privilège de la dîme, accordé par la loi aux Lévites et aux prêtres, montre l’excellence du sacerdoce lévitique ; mais combien est plus élevé le sacerdoce de Melchisédech, qui leva la dîme, etc. C’est bien lui-même qui réclamait la dîme, comme une reconnaissance de son souverain domaine, et il était censé la donner à ses prêtres pour leur entretien (Lév. xxvii, 30)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ici, dans le sacerdoce lévitique ; là, dans le cas de Melchisédech, déclaré vivant, soit par le silence de l’Écriture sur sa mort, soit par le témoignage plus direct du Psalmiste : « Tu es prêtre selon l’ordre (à la manière) de Melchisédech pour toujours. »"
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Lévi, le père et le représentant du sacerdoce mosaïque. – De son père, de son aïeul Abraham. Conclusion : le sacerdoce lévitique est donc inférieur à celui de Melchisédech, et par suite à celui de J.-C."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "La perfection intérieure de l’homme, savoir le pardon de ses péchés et son union avec Dieu, la justification. – Qu’il parût, que fût annoncé par le Psalmiste, un prêtre d’une autre sorte, etc."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Car : c’est chose grave qu’un changement de sacerdoce, car, etc."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "13-14. Car : ce changement de sacerdoce a eu lieu ; car J.-C., auquel se rapportent les paroles du Psalmiste, appartient, non à la tribu de Lévi, mais à celle de Juda."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Que les paroles du Psalmiste annoncent un nouveau sacerdoce et une loi nouvelle, cela devient plus évident encore, si nous voyons que le nouveau prêtre selon l’ordre de Melchisédech est institué pour toujours, qu’il ne doit ni mourir ni avoir de successeur. – À la ressemblance de Melchisédech : aux raisons déjà données, les Pères ajoutent que J.-C. s’offre en sacrifice sur l’autel eucharistique sous les espèces du pain et du vin (Gen. xiv, 18). – D’après la loi d’une ordonnance charnelle, d’après la règle d’une ordonnance qui se rapporte à des hommes mortels, lesquels doivent se succéder de père en fils."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "18-19. Raison pour laquelle le sacerdoce lévitique et la Loi ancienne devaient être abrogés : ils étaient impuissants à justifier l’homme (x, 1 ; Gal. iii, 24). – Ordonnance relative au sacerdoce mosaïque. – La loi, l’ensemble de toutes les institutions de l’ancienne alliance. – Nous nous approchons du trône de Dieu avec une pleine confiance, tandis que les Israélites ne pouvaient entrer dans le saint des saints, si ce n’est le grand prêtre, et encore une seule fois l’année."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "20-22. Nouvelle raison de l’excellence du sacerdoce de J.-C. : il a été institué avec serment (Ps. cx (109), 4)."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "23-24. Autre prérogative du sacerdoce de J.-C. : il durera toujours. Qui ne se transmet point : comme il n’y a dans l’Église qu’un seul sacrifice, le sacrifice de la croix, qui se renouvelle et se continue chaque jour par la sainte messe, il n’y a aussi qu’un seul sacerdoce, celui de J.-C. Les prêtres catholiques ne sont pas, à proprement parler les successeurs de J.-C., mais ses vicaires et ses ministres. D’autres, qui n’est pas commutable (Vulg. éternel), qui ne doit pas être remplacé par un autre."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "S’approchant de Dieu par lui, expression de l’ancien Testament : le peuple d’Israël s’approchait de Dieu par ses prêtres offrant des sacrifices. – Intercéder, dans le ciel, où, assis à la droite de son Père, il continue ses fonctions sacerdotales."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Saint, digne par la pureté de sa vie d’être voué au culte de Dieu. C’est ainsi que déjà les prêtres lévitiques devaient être saints (Lév. xxi, 6). S. Paul veut de même que l’évêque soit saint, ὅσιος (Tit. i, 8) ; et que les hommes, dans les prières publiques, lèvent vers Dieu des mains saintes (I Tim. ii, 8). Jésus-Christ, est le saint par excellence, le saint de Dieu (Act. ii, 27 ; xiii, 35 cit. du Ps. xvi, 15, 10). – Innocent (ἄκακος), pur de tout mal du péché. Comp. Luc. xxii, 9. – Sans tache, comp. Lév. xxi, 17. – Élevé au dessus des cieux : comp iv, 14 ; Éph. iv, 10."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Chaque jour : le grand prêtre n’offrait qu’une fois par an, du moins à l’origine, un sacrifice d’expiation pour lui et pour le peuple (Lév. xvi, 6 sv.). Peut-être faut-il entendre ici à la fois le grand prêtre comme représentant de tout le sacerdoce lévitique et les prêtres en général. L’apôtre ferait allusion non seulement au sacrifice du grand jour de l’Expiation, mais aussi au minchah-thamid ou sacrifice perpétuel que le grand prêtre était tenu d’offrir tous les jours (Lév. vi, 14 sv.), et aux sacrifices quotidiens (Exod. xxix, 38 sv. ; Nombr. xxviii, 3 sv.) qu’il offrait par l’intermédiaire des prêtres ses représentants. – L’expression grecque καθ’ἡμεραν permet aussi de traduire : au jour fixé de la grande Expiation. – Ceci, offrir un sacrifice pour les péchés du peuple. – Une fois pour toutes : par sa mort sur la croix, J.-C. a opéré une fois pour toutes la rédemption des hommes, et payé la dette du péché pour toute l’humanité ; mais cette rédemption objective, chaque fidèle doit se l’appliquer à lui-même, en particulier par le saint sacrifice de la Messe, qui est la représentation réelle et le renouvellement."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "La Loi mosaïque. – La faiblesse morale. – La parole du serment : voyez vers. 20, 21. – Arrivé à la perfection, grand prêtre parfait, gr. τετελεωμένος, consommé dans la gloire et pour toujours. L’opposition entre le Fils et les hommes est une preuve de la divinité de Jésus-Christ. Comp. v, 9, note."
+    ]
+   ]
+  },
+  "commentary/crampon/he/8": {
+   "2": [
+    [
+     "",
+     "Du vrai sanctuaire, etc. : du ciel, dont le saint des saints et le tabernacle des Hébreux étaient la figure."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Car : J.-C. continue dans le ciel son sacerdoce (vers. 1) ; il est donc grand prêtre d’un sanctuaire et d’un tabernacle céleste (vers. 2) ; car, étant véritablement prêtre, il doit offrir (vers. 3), et pour pouvoir offrir, il doit avoir un lieu de culte ; or, ce lieu de culte, il ne pouvait l’avoir sur la terre ; car n’étant pas descendant d’Aaron, il ne peut être investi du sacerdoce légal, celui des prêtres lévitiques, le seul qui donne accès dans le sanctuaire mosaïque, et qui subsiste toujours."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Des choses célestes, de ce que fait le grand prêtre Jésus dans le tabernacle du ciel. D’autres : Lesquels desservent (remplissent le ministère sacerdotal dans) un tabernacle, image et ombre du sanctuaire du ciel, où Jésus exerce les fonctions de grand prêtre. – Aie soin, voyez Exod. xxv, 8, 40. Comp. Act. vii, 44. Ces mots font clairement entendre que le tabernacle devait avoir une signification symbolique, qu’il n’était que la figure d’une réalité céleste. Voy. ch. ix."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Mais annonce un contraste avec la supposition du vers. 4. – Promesses, non de la terre de Chanaan, mais de l’éternelle béatitude."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Sans défaut : voy. vii, 19. – C’est bien un blâme etc. La Vulgate, d’après une autre leçon : C’est en les (les Israélites) blâmant que Dieu dit. Dans ce passage, Dieu blâme plutôt le peuple que la loi ; mais voy. Act. xv, 10."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Voici, etc. : cit. de Jér. xxxi, 31-34, d’après les Septante. – Les jours, les temps messianiques, viennent, Vulg. viendront. – ⟦Je consommerai⟧ : les LXX, ⟦je contracterai⟧ ; de même l’hébreu (⟦Carithi⟧) et la Vulg. de Jérém. (⟦feriam⟧). L’Apôtre emploie à dessein une autre expression : ⟦je consommerai⟧, ⟦συντελέσω⟧ qui indique une chose portée à sa perfection et par suite immuable. – ⟦Je les ai délaissés⟧ : hébr. et Vulg. et ego dominatus sum eorum, ⟦et moi j’étais leur Ba’al⟧, leur époux. Comp. ⟦Os.⟧ ii, 19 sv. D’autres : ⟦et moi j’ai agi avec eux comme un maître dur⟧. Les LXX ont sans doute lu ⟦ga’althi⟧ (comp. ⟦Jér.⟧ xiv, 19), ⟦je les ai eus en abomination, je les ai rejetés⟧ : cette leçon paraît assez vraisemblable. – ⟦Esprit…⟧ ⟦cœur⟧ : à la différence des lois mosaïques, gravées sur la pierre. Comp. ⟦Ezéch.⟧ xi, 19 ; xxxvi, 26 ; ⟦Rom.⟧ v, 5 ; II ⟦Cor.⟧ iii, 3-9."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Aucun n’enseignera⟧ : ce qui n’exclut pas l’enseignement extérieur et doctrinal de l’Église ; S. Paul lui-même nous apprend que le magistère extérieur est l’un des éléments constitutifs de l’Église (⟦Éph.⟧ iv, 11 sv. ; I ⟦Tim.⟧ iii, 15) ; il insiste plus d’une fois sur l’obligation grave soit, pour les fidèles, de s’en tenir à ses enseignements (⟦Gal.⟧ i, 18 sv.) ; soit, pour les chefs de l’Église, de choisir avec soin les hommes chargés d’enseigner la foi (I ⟦Tim.⟧ iv, 11, 13, 16 ; II ⟦Tim.⟧ ii, 2 ; iv, 2, 5 ; ⟦Tit.⟧ i, 5, 9 ; ii, 1). L’opposition établie entre les deux alliances n’est pas absolue, comme si Dieu n’était connu dans l’ancienne alliance que tout extérieurement. Alors comme maintenant le Saint-Esprit donnait la connaissance intime des choses du salut. Mais c’était par une grâce qui appartient en propre à l’alliance nouvelle ; de plus, cette connaissance est désormais plus universelle, plus parfaite et plus intime. Comp. I ⟦Jean⟧, ii, 20, 27. Dans les phrases comparatives l’hébreu nie d’ordinaire le moins et n’affirme que le plus, p. ex. J’ai aimé Jacob et j’ai détesté Ésaü, c’est-à-dire je l’ai moins aimé (⟦Rom.⟧ ix, 13). – ⟦Son concitoyen⟧ ; Vulg. ⟦son prochain⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Je pardonnerai⟧. L’alliance ancienne n’avait pas en elle-même la vertu de détruire l’obstacle principal entre l’homme et Dieu, le péché. Il n’en sera plus ainsi dans l’alliance nouvelle. Par les mérites et les satisfactions de Jésus-Christ, qui lui appartiennent en propre (comp. v, 9 ; vii 25-27), elle remet les péchés, et en rendant la grâce, rétablit l’harmonie brisée entre Dieu et l’homme. Comp. Ezéch. xxxiii. 14-16 ; Is. xliii, 25 ; Rom. xi, 27."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Disparaître ; Vulg. périr."
+    ]
+   ]
+  },
+  "commentary/crampon/he/9": {
+   "1": [
+    [
+     "",
+     "Le sanctuaire terrestre, le tabernacle des Hébreux."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Un tabernacle, une tente dressée, composée de deux parties : la première nommée le saint, avec un voile à l’entrée ; la seconde appelée le saint des saints (c’est-à-dire, le lieu très saint), et séparée de la première par un autre voile. Dans le saint se trouvaient, sans parler de l’autel des parfums, le chandelier d’or à sept branches, et la table de proposition, où douze pains étaient posés devant le Seigneur, symbole du sacrifice perpétuel que devaient lui offrir les douze tribus."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Un autel d’or, etc. grec θυμιατήριον : la Vulg. un encensoir d’or. Les LXX sont favorables à cette interprétation. Pour désigner l’autel des parfums ils emploient toujours le mot θυσιαστήριον. Suivant quelques exégètes, l’auteur sacré veut parler d’un vase à feu dans lequel le grand prêtre aurait versé, en entrant dans le saint des saints, les charbons pris sur l’autel des parfums (Exod. xxvii, 3 ; xxxiii, 3). Mais nulle part, même dans ses descriptions si détaillées du mobilier sacré (comp. Exod. xxv, sv. : xxxvi, sv.) et des cérémonies de la grande Expiation (Lév. xvi, 12), Moïse ne parle d’un encensoir d’or. D’autre part le mot grec θυμιατήριον s’employait aussi – sinon du temps des LXX – au moins dans la langue usitée au premier siècle, dans le sens d’autel. C’est pourquoi l’opinion la plus commune admet qu’il s’agit ici de l’autel des parfums (Exod. xxx, 1, 10 ; xxxvii, 25-28 ; comp. I (3) Rois, vii, 48. Construit en bois de sétim (acacia), il était tout revêtu d’or (Exod. xxxvii, 26 ; d’où l’appellation : autel d’or (Exod. xl, 5). Il serait surprenant que S. Paul n’en eût pas fait mention ici, tandis qu’on s’explique moins bien pourquoi il aurait nommé un encensoir d’or, entièrement inconnu d’ailleurs. Cet autel se trouvait, il est vrai, dans le Saint ; mais si près du saint des saints, tout contre le voile, qu’on pouvait le regarder comme en faisant partie comp. I (3) Rois, vi, 22. Le grec ἔχουσα ne dit pas plus. Dans son énumération, S. Paul se préoccupe moins d’assigner la place exacte des différentes pièces, que de désigner l’objet et d’en indiquer l’usage. – La manne, etc. D’après I (3) Rois viii, 9 ; II Par. v, 10, l’arche ne renfermait que les deux tables de la Loi. Mais la remarque même du livre des Rois, et de l’auteur des Chroniques semble bien indiquer que primitivement l’arche renfermait encore autre chose. De fait, d’après Exod. xvi, 32-34 la manne doit être placée devant le Seigneur qui habitait sur l’arche, litt. devant le Témoignage ou tables de la Loi. De même le bâton d’Aaron (Nombr. xvii, 10)."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "L’arche avait un couvercle d’or, le propitiatoire, surmonté de deux chérubins d’or, aux ailes étendues, qui formaient comme le trône de Dieu ; de là cette expression : Chérubins de la gloire ou de la majesté divine, qui lui appartiennent et en sont comme les porteurs. voy. Exod. xxv, 17 note. – De parler en détail, d’expliquer la signification symbolique de ces choses."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Entrent (Vulg. entraient) pour offrir matin et soir l’encens et les parfums, préparer les lampes du chandelier (Exod. xxx, 7 sv.) et, tous les sabbats, remplacer les pains de proposition (Lév. xxiv, 8). – Une fois l’année, le jour de la fête de l’expiation : voyez Lév. xvi."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Du saint des saints véritable, du ciel. – La partie antérieure du tabernacle ; litt. le premier tabernacle, le saint, qui figurait le peuple d’Israël et l’ancienne alliance. Le ciel n’a été ouvert aux hommes que le jour où Jésus glorifié y fit son entrée."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Le temps présent, antérieur au Messie ; l’auteur parle du point de vue de l’ancienne alliance. Comp. le siècle futur pour le temps postérieur au Messie (vi, 5). – Au lieu de καθ’ ἥν (figure… selon laquelle c’est-à-dire qui signifie), une autre leçon donne καθ’ ὅν, le temps présent durant lequel… – Ordonnances charnelles qui ne vont qu’à procurer la sainteté extérieure et légale. – Jusqu’à une époque, jusqu’à ce que le Messie substitue la nouvelle loi, la loi d’amour et de justice, à l’ancienne."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Grand prêtre qui nous mérite et nous obtient les biens à venir (du point de vue de l’ancienne alliance), savoir la rédemption éternelle (vers. 12), la perfection (x, 1), en un mot la justification. – Le tabernacle : soit son propre corps, en l’immolant sur la croix (S. Chrys.), soit l’Église militante que J.-C. a fondée avant de monter au ciel, soit plutôt avec S. Thomas, les régions inférieures du ciel, qui forment comme un avant-ciel et répondent au saint du tabernacle mosaïque (comp. iv, 14 ; vii, 26 ; Éph. iv, 10). – Création terrestre : voyez vers. 1."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Le saint des saints véritable, le ciel. – Une rédemption éternelle, suffisante pour tous les hommes et pour tous les temps."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La cendre d’une vache : voy. Nombr. xix. – La pureté extérieure et légale."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Par l’Esprit éternel (Vulg. par l’Esprit-Saint, variante fausse quant à l’expression, mais exacte pour le sens). Jésus-Christ s’offre par l’Esprit éternel, c’est-à-dire, animé, porté, consacré pour cet acte par l’Esprit de Dieu qui est en lui sans mesure dans une harmonie ineffable avec Dieu qui s’associe à son œuvre par son Esprit. Ici, comme Rom. i, 4 ; I Tim. iii, 16, ces mots expriment la nature divine du Christ, d’où son sacrifice tire une valeur infinie. Éternel rappelle et explique la rédemption éternelle du vers. 12 : c’est l’œuvre de Dieu accomplie pour l’éternité. – Œuvres mortes, péchés (vi, 1)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Pour cela : parce que le grand prêtre Jésus nous a sanctifiés, ce que la première alliance était incapable de faire, etc."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Testament : le mot grec διαθήκη, a le double sens d’alliance et de testament. Comme la seconde alliance renferme la promesse d’un héritage éternel, de la béatitude céleste, que Jésus-Christ nous a méritée, elle prend, considérée de ce côté, le caractère de testament. – Intervienne, ou, selon d’autres, soit constatée."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voilà pourquoi se rattache au vers. 15. L’auteur laisse là l’idée de testament pour revenir à celle d’alliance. Dans toute l’antiquité, les alliances et les contrats étaient consacrés par l’effusion du sang."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Moïse : voy. Exod. xxiv, 3-8 et pour les rites Nombr. xix, 6 sv. ; Lév. xiv, 5 sv. L’auteur ajoute au récit biblique plusieurs traits empruntés sans doute à la tradition juive. – Ceci est le sang : Exod. xxiv, 8 ; comp. Marc, xiv, 24."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Presque tout : quelques souillures légères s’expiaient avec des ablutions d’eau (Exod. xix, 10 ; Lév. xvi, 26 sv.), par le feu (Lév. v, 11 sv.) ou par les deux à la fois (Nombr. xxxi, 22 sv.). – Purifié… rémission : il ne s’agit que d’une purification ou d’une rémission des fautes extérieure et légale : les anciens sacrifices n’allaient pas, par eux-mêmes, au-delà ; la foi au Messie, avec les dispositions intérieures convenables, pouvait seule procurer la véritable justification. Voy. Lév. xvii, 11 avec son commentaire."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Les images : le tabernacle mosaïque et ses ustensiles, types du sanctuaire du ciel. – De cette manière : vers. 19-21. – Les choses célestes, le ciel. – Par des sacrifices, par le sacrifice de Jésus-Christ, sa mort sur la croix. Le pluriel s’explique par l’antithèse entre le second membre et le premier."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Car c’est dans le ciel même que le Christ (Vulg. Jésus) est entré. – Maintenant, toujours, à partir de maintenant. – Devant la face de Dieu, qui ne se montrait au grand prêtre juif qu’environné d’un nuage (Lév. xvi, 2)."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Supérieur aux sacrifices de l’ancienne Loi par la personne qui l’offre, le sacrifice de Jésus-Christ l’emporte encore parce qu’une fois offert, son efficacité ne s’épuise pas : et parce que le sang de ce sacrifice n’est pas le sang étranger des victimes, mais le propre sang de Jésus-Christ."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "L’apôtre va prouver que le sacrifice de Jésus-Christ n’a pas besoin d’être renouvelé. Il part de cette double supposition, qu’il n’énonce pas, que J.-C. seul pouvait expier les péchés (comp. x, 4, 5) et que d’autre part Dieu voulant sincèrement sauver tous les hommes (I Tim. ii, 4), veut donc aussi l’expiation de tous les péchés. Or, au péché d’origine se sont ajoutés à travers les siècles des péchés personnels sans nombre propres à chaque génération. Si le sacrifice de Jésus-Christ n’a qu’une efficacité limitée, il aurait donc dû s’immoler plusieurs fois. Mais, ajoute l’Apôtre, c’est un fait, Jésus-Christ n’est mort qu’une fois (vers. 26) ; et en droit d’après la loi ordinaire, il ne pouvait mourir qu’une fois (vers. 27, 28). – À la fin (litt. consommation) des siècles, par opposition à la création du monde, désigne les temps messianiques, la période chrétienne du monde, qui en est aussi la dernière (S. Thomas ; comp. I Cor. x, 11 ; Gal. iv, 4 ; Éph. i, 10). – Le jugement général. – Ôter, en les portant, en les prenant sur lui, les péchés de plusieurs : J.-C. est mort et a satisfait pleinement pour tous ; mais tous ne s’appliquent pas à eux-mêmes, le fruit de la rédemption. Comp. Is. liii, 12 ; Matth. xxvi, 28. – Sans péché, sans être de nouveau chargé des péchés du monde. – Une seconde fois, à son second avènement."
+    ]
+   ]
+  },
+  "commentary/crampon/he/10": {
+   "1": [
+    [
+     "",
+     "Inefficacité des sacrifices de l’ancienne loi. 1). Ils sont imparfaits comme l’alliance dont ils font partie (vers. 12) ; 2) il est nécessaire d’y rappeler chaque année le souvenir des péchés (vers. 3) ; 3) entre le péché à expier et la nature de ces sacrifices il n’y a pas de proportion (vers. 4) ; 4) l’Écriture affirme leur insuffisance (vers. 5-20). ⟦En effet⟧, rattache ce qui suit à la fin du chapitre précédent, spécialement au v. 25. – ⟦Une ombre⟧, sans la réalité, mais la figurant ; ⟦des biens⟧, des grâces de salut en Jésus-Christ que nous trouvons dans la seconde alliance ; à venir : du point de vue de l’ancienne loi (comp. ix, 11). – ⟦L’image même⟧, litt. l’image vraie et substantielle, la réalité même (le corps, Col. ii, 17) de ces biens. C’est dans ce sens que le Christ est dit l’image (substantielle) du Père (II Cor. iv, 4 ; Col. i, 15). – ⟦À la perfection⟧, à la justification. Comp. vii, 19 ; ix, 9. – ⟦Ceux qui s’approchent⟧ de l’autel : les prêtres qui offrent, et les fidèles qui fournissent les victimes. Comp. vii, 25-27."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦N’aurait-on pas cessé⟧ : la Vulgate et plusieurs manuscrits, ⟦on aurait cessé⟧. L’auteur a en vue, moins les péchés individuels et distincts, que le péché pris à sa racine, dans son principe, en tant qu’il sépare l’homme de Dieu, en d’autres termes, l’état de chute ; tous les autres péchés d’action ne sont que les manifestations diverses de ce péché unique. Or, il fallait que ce péché radical fût expié une fois pour toutes ; alors seulement tous les péchés actuels pouvaient être pardonnés et détruits."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Le Christ dit⟧ : l’auteur met dans la bouche de Jésus au moment de son incarnation ce que David dit de lui-même, Ps. xl (39), 7-8. Il le peut, puisque David parle ici comme figure typique du Messie. – ⟦Vous m’avez formé un corps⟧ ; en hébreu, ⟦vous m’avez percé les oreilles⟧, en signe de ma dépendance, de ma soumission parfaite à votre volonté (voy. ⟦Exod.⟧ xxi, 5) ; ou bien, ⟦vous m’avez ouvert les oreilles⟧, pour que je reçoive et exécute vos ordres. La leçon des Septante suivie par notre auteur, due peut-être à une altération du texte, fait mieux ressortir l’obéissance du Christ dans son incarnation, sans changer essentiellement la pensée de l’hébreu actuel. ⟦Rouleau⟧, litt. ⟦tête⟧, petite pomme à l’extrémité du bâton autour duquel s’enroulaient les bandes de parchemin ou de papyrus qui formaient ⟦le livre⟧ : le livre de la Loi."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Au premier point⟧, les sacrifices de l’ancienne loi, il substitue le second, l’accomplissement de la volonté divine par le Christ."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Cette volonté⟧ du Père, à laquelle Jésus s’est soumis en offrant son corps en sacrifice sur la croix."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Comment Jésus-Christ accomplit la fonction de son sacerdoce. – ⟦Se tient debout⟧, dans l’attitude du serviteur, par opposition à ⟦s’est assis⟧ (vers. 12)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Marchepied : allusion à Ps. cx (109), 1. Alors son rôle de médiateur prendra fin ; il remettra le royaume à son Père, qui sera « tout en tous » l Cor. xv, 22 sv."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Ceux qui sont sanctifiés et qui le seront jusqu’à la fin du monde. C’est à chacun de nous, de s’appliquer, par la foi et l’amour, les fruits de cet unique sacrifice."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "L’Apôtre va prouver ce qu’il vient d’avancer vers. 14. Il le fait par une citation de Jér. xxxi, 31-34. Voyez chap. viii, 8 sv."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Dans le sanctuaire du ciel. – Par ou avec le sang de Jésus : comp. ix, 7. – Nouvelle, récemment ouverte. – Vivante : qui restera toujours ouverte pour conduire à la vie. Comp. iv, 12. – À travers le voile : quand le grand prêtre hébreu voulait pénétrer dans le saint des saints, il fallait tirer le voile qui en fermait l’entrée ; de même Jésus, avant de pouvoir entrer dans le véritable sanctuaire, le ciel, dut faire tomber l’enveloppe sensible, la chair, qui voilait sa divinité. Voilà pourquoi, d’après Matth. xxvii, 51, à la mort de Jésus, le voile du temple se déchira, pour montrer que le voile tendu jusque-là devant le sanctuaire du ciel, savoir la chair du Sauveur, était en quelque sorte déchiré, et que l’entrée en était ouverte et à notre grand prêtre et à nous."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "La maison de Dieu, l’Église, militante sur terre, triomphante au ciel. Comp. iii, 6 ; Éph. i, 22 ; I Tim. iii, 15. – Approchons-nous de Dieu (vii, 25), ou du trône de grâce (iv, 16). – Le cœur purifié par une aspersion, l’aspersion intérieure du sang de Jésus-Christ : allusion aux aspersions de sang et d’eau qui avaient lieu dans le culte lévitique (Exod. xxix, 21 ; Lév. viii, 30 ; xvi, 4), et sans doute aussi dans le baptême chrétien, qui en lavant le corps purifie l’âme."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "La confession, ou profession de notre espérance, la ferme attente de la résurrection, de la vie éternelle."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Nos assemblées, les assemblées chrétiennes pour le service divin, accompagnées d’exhortations adressées aux fidèles. Car ces chrétiens convertis du judaïsme assistaient encore aux assemblées du culte juif ; S. Paul veut qu’ils aient entre eux des réunions particulières. – Le jour du second avènement de Jésus-Christ et du jugement dernier. Parmi les premiers chrétiens, plusieurs, témoins des rapides progrès de l’Évangile et désirant ardemment être réunis à Jésus-Christ, regardaient ce jour comme prochain. Mais c’est une opinion qu’il n’est pas permis d’attribuer à l’Apôtre ; il la réprouve expressément dans sa lettre aux fidèles de Thessalonique II Thess. ii, 2 sv. Comp. II Pier. iii, 8."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Si nous péchons volontairement : il s’agit du péché d’apostasie volontaire, avec résistance à la vérité connue. Comp. vi, 4-5. L’auteur avait sans doute à l’esprit Nombr. xv, 27. – Plus de sacrifice : le seul sacrifice par les mérites duquel ils pourraient recevoir le pardon de leurs péchés est celui de J.-C. ; or, par l’apostasie, ils rejettent ce bienfait."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Celui qui a violé, rejeté la loi de Moïse, pour passer à l’idolâtrie Deut. xvii, 2 sv. – Profane, et par conséquent sans efficacité pour le salut. – Le sang avec lequel J.-C. a cimenté la nouvelle alliance. – L’Esprit-Saint, dispensateur de la grâce, par laquelle nous nous approprions le sacrifice du Sauveur. Comp. Matth. xii, 31 sv."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "À moi appartient, etc. Deut. xxxii, 35. Contrairement à l’usage constant de l’auteur de cette lettre, ce texte n’est pas cité d’après les LXX, mais d’après l’hébreu, comme Rom. xii, 19. – Jugera, punira même son peuple, s’il est coupable, Deut. xxxii, 36 et Ps. cxxxv (134), 14. – Terrible : comp. Luc, xii, 4 sv."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Premiers jours : les persécutions (Act. viii, 2) que vous avez si vaillamment souffertes dans les premiers temps de votre conversion."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Prisonniers en lisant avec la Vulgate τοῖς δεσμίοις au lieu de la leçon du texte reçu et d’un grand nombre de manuscrits τοῖς δεσμοῖς μου, de mes liens, allusion à la captivité de l’Apôtre. – Richesse meilleure, l’éternelle félicité (Matth. vi, 9 ; Luc. xii, 33)."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "N’abandonnez pas, ne rejetez pas, par une apostasie délibérée, votre assurance, la franche et courageuse profession de votre foi."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "Celui qui doit venir, citation d’Habacuc, ii, 3 sv. Dans ce passage Dieu révèle au prophète l’anéantissement prochain de la puissance chaldéenne, décidé dans ses conseils. D’après l’hébreu : « La vision attend encore le temps fixé ; elle se hâte vers son terme et ne mentira pas ; si elle tarde attends-la, car elle arrivera certainement, elle ne manquera pas. Celui dont l’âme s’enfle au dedans de lui (probablement il s’agit des Chaldéens, ses ennemis) n’est pas dans le droit chemin ; mais le juste vivra par sa foi, » c’est-à-dire mon peuple, s’il vit dans la justice, sera délivré moyennant sa foi. Suivant son habitude S. Paul cite d’après les LXX, mais avec quelque liberté. Il ajoute les mots : car encore un peu, bien peu de temps. Au lieu de Dieu qui doit venir (LXX, ἐρχόμενος) châtier les Chaldéens, il nomme le Messie (ὁ ἐρχόμενος Dan. vii, 13 ; Zach ix, 9 ; ⟦Mal.⟧ iii, 1 ; ⟦Matth.⟧ xi, 3 ; ⟦Luc.⟧ vii, 19), et applique l’oracle dans le sens éloigné et typique à la catastrophe finale du monde, où tous les ennemis de Dieu seront châtiés (vers. 25). Mais peut-il présenter cet événement comme prochain ? Peut-être parce qu’il a en vue l’heure prochaine pour chacun du jugement particulier, où se réalise déjà l’avènement final du Sauveur ; ou bien plutôt parce qu’il pense à la ruine prochaine de Jérusalem, intimement liée au drame de la catastrophe finale, dont elle est comme le premier acte et le prélude symbolique. Pour les chrétiens, la ruine de la cité orgueilleuse marquera le triomphe de Jésus-Christ et confirmera leur foi. – Vivra, Vulgate ⟦vit⟧, de cette vie surnaturelle qui est l’objet de la promesse (vers. 36) et notre récompense (vers. 33). – ⟦Par la foi⟧, celle dont il va être question dans le chapitre suivant. – ⟦S’il se retire⟧, c’est-à-dire se décourage et renonce à sa foi par l’apostasie."
+    ]
+   ]
+  },
+  "commentary/crampon/he/11": {
+   "1": [
+    [
+     "",
+     "⟦La substance⟧, la réalité ; la foi donne une réalité à ce qui, par rapport à nous, est encore à venir ; elle le saisit comme actuellement présent. Par elle, l’objet de notre espérance existe déjà en nous, comme l’arbre est dans sa semence (S. Thomas). – D’autres : ⟦La foi est une ferme attente⟧, le mot ὑπόστασις a en effet cette signification. ⟦Ps.⟧ xxxix (38), 8 ; ⟦Ruth⟧, i, 12. – ⟦Conviction⟧ ; d’autres, ⟦démonstration⟧. S. Jean Chrysostome : « La foi est une vue de ce qui est caché, et elle nous donne sur l’invisible la même certitude que celle que nous avons pour les choses qui sont sous nos yeux. Ce dont la réalité ne paraît point encore, la foi nous en donne la substance, ou plutôt elle l’est elle-même. Ainsi la résurrection n’est pas encore présente, mais par la foi elle existe déjà dans notre âme. »"
+    ],
+    [
+     "",
+     "Les sept chapitres consacrés par l’Ecclésiastique (xliv-l) à l’éloge « des hommes glorieux qui sont nos pères, » offrent une grande analogie avec celui qui nous occupe."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Les anciens⟧, patriarches et prophètes. – ⟦Le témoignage⟧ qu’ils étaient agréables à Dieu."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Par la parole de Dieu⟧ : allusion à ⟦et Dieu dit⟧, souvent répété dans le récit de la création (⟦Gen.⟧ i). ⟦Le monde⟧, litt. ⟦les siècles⟧, c’est-à-dire les choses dont le temps mesure la durée. – ⟦De choses visibles⟧, mais a été fait par la parole toute puissante de Dieu, réalisant au dehors les idées éternelles cachées dans son intelligence. Bien que cette origine du monde physique soit contraire à l’expérience, qui nous montre les choses visibles sortant des choses visibles, par exemple la plante de sa semence, nous la tenons pourtant pour certaine par un acte de notre foi. Cette foi nous donne aussi la certitude que l’objet de nos espérances, bien qu’encore invisible, sera un jour une réalité dont nous jouirons. Vulgate : Par la parole de Dieu, tout ce qui compose la création matérielle est passé, soit du chaos informe (comp. ⟦Sag.⟧ xi, 18), soit des idées éternelles de Dieu, à l’existence visible. Liaison du vers. 3 : amené par le vers. 2 à rappeler la foi des ⟦anciens⟧, l’auteur aurait pu commencer par Adam, rendant le premier, par un acte de foi, hommage au Créateur ; il a préféré constater cette foi dans tous les chrétiens."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Par la foi ne se rapporte pas seulement à l’adjectif plus excellent, mais à toute la pensée. Voy. Gen. iv, 4 sv. – Il parle toujours : allusion aux paroles de Dieu à Caïn : « Qu’as-tu fait ? La voix du sang de ton frère crie vers moi. » Gen. iv, 10. Comp. Hébr. xii, 24. Telle est la puissance de la foi sur le cœur de Dieu ! D’autres : il parle encore par son exemple, consigné dans les premières pages de l’Écriture."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Énoch, dont la Genèse (v, 24) dit : « Il marcha devant le Seigneur, et il ne parut plus, parce que Dieu l’enleva. » Comp. Eccli. xliv, 16. – Le rémunérateur, par les biens surnaturels de l’autre vie."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Divinement averti, Gen. viii, 5. – C’est par elle, par la foi (les Pères grecs : par l’arche) sauvant sa famille, et condamnant l’incrédulité du monde, à la fois par son exemple et par l’annonce des menaces divines contre les incrédules. Comp. Matth. xxiv, 37 sv. ; I Pier. iii, 20 ; II Pier. ii, 5. Héritier de la justice… Gen. vi, 9."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Où il allait : Dieu le lui manifesta ensuite, dans la vallée de Mambré, ⟦Gen.⟧ xii, 7. – Il fut étranger (gr. παρῴκησεν) dans une terre étrangère où il n’avait ni demeure fixe (⟦Gen.⟧ xii, 8 ; xiii, 3 ; xviii, 1 sv.) ni même le droit d’en acquérir une (⟦Gen.⟧ xxiii, 4) ; mais sa foi lui donnait la ferme assurance qu’il entrerait un jour en possession du véritable objet des promesses divines (vers. 13), dont la terre de Chanaan était la figure, dans la cité aux solides fondements (par opposition aux tentes,) la Jérusalem céleste (comp. xii, 22 ; xiii, 14 ; ⟦Apoc.⟧ xxi, 14) récompense de la foi (x, 35)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Sara⟧ ; la Vulgate ajoute ⟦stérile⟧. – ⟦Comme les étoiles⟧, etc. ⟦Gen.⟧ xxii, 17."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Dans la foi⟧ ; litt. ⟦selon la foi⟧, ce qui peut s’expliquer, ou bien : dans des sentiments conformes à la foi ; ou bien : conformément à la nature même de la foi. – ⟦Étrangers⟧ : allusion aux paroles d’Abraham aux fils de Heth, ⟦Gen.⟧ xxiii, 4 ; d’Isaac, xxvi, 3 ; de Jacob mourant, ⟦Gen.⟧ xlvii, 9. – ⟦Celle d’où ils étaient sortis⟧, la Chaldée. – ⟦Leur Dieu⟧, « le Dieu d’Abraham, de Jacob, » etc. ⟦Exod.⟧ iii, 6, 15 ; ⟦Matth.⟧ xxii, 32, ⟦Luc.⟧ xx, 37."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Abraham⟧ : voy. ⟦Gen.⟧ xxii, 1 sv. et comp. ⟦Jacq.⟧ ii, 21. ⟦Offrit⟧, litt. ⟦avait offert⟧ : dans le cœur et dans la volonté du saint patriarche l’oblation était complète. – ⟦En figure⟧, moins comme son propre fils, que comme le fils de la promesse en figure du sacrifice et de la résurrection de J.-C. D’autres, ⟦aussi le recouvra-t-il en quelque sorte⟧, des bras de la mort, par une espèce de résurrection, image de la résurrection des morts."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "20-22. ⟦Jacob⟧ et ⟦Esau⟧, l’aîné ne venant qu’en second lieu : voyez ⟦Gen.⟧ xxvii, 27 sv. – ⟦En vue⟧, prophétisant des choses à venir, avec la foi assurée que Dieu les réaliserait. – ⟦Et que⟧, voyant dans Joseph, le sauveur de ses frères et le maître de l’Égypte, une figure du Christ, sauveur des hommes et souverain Seigneur du monde, il témoigna sa foi en rendant hommage au sceptre de son fils, symbole de la dignité royale. Voy. Gen. xlvii, 31, d’après les Septante. Ils ont lu matteh (bâton) au lieu de mittah (lit). Le texte hébreu : Israël adora en se tournant vers la tête de son lit. – Près de sa fin : voy. Gen. l, 24 sv. – Fit mention (Gen. l, 23 sv.) avec foi en la parole de Dieu (Gen. xv, 16)."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "ʲGen. 27, 27. 39. ᵏGen. 48, 15. Eccl. 44, 21."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Moïse : voyez Exod. ii, 2 sv. Peut-être allusion à une tradition d’après laquelle Dieu aurait annoncé en songe à Amram, père de Moïse, les hautes destinées de son Fils. Voy. Josèphe, Ant. jud. ii, c. 5."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Par la foi aux promesses faites à ses pères. Voyez Exod. ii, 11 sv. – Que de goûter, etc., que de mener une vie luxueuse à la cour des Pharaons, après avoir renoncé au vrai Dieu et renié son peuple. – L’opprobre du Christ : Paul appelle ainsi les opprobres que Moïse et le peuple de Dieu devaient avoir à souffrir, non seulement parce qu’ils étaient la figure de ceux de Jésus-Christ, mais encore parce que, dit Estius, l’injure faite aux membres rejaillit sur le chef : comp. II Cor. 1, 5. Comp. Ps. lxix (68), 10 que S. Paul Rom. xv, 3 applique au Christ. – La récompense : la possession de la terre de Chanaan, et surtout le salut promis en J.-C. Comp. x, 35 ; Rom. viii, 18 ; II Cor. iv, 1."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Quitta l’Égypte : voyez Exod. xii, 37 sv. – Voyait, tant étaient vives sa foi et confiance en Dieu. – La Pâque : voyez Exod. xii, 7, 22 sv."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "La mer Rouge : voy. Exod. xiv, 13-18 et 22 sv. – Les murailles de Jéricho : voyez Jos. vi, 5 sv. – Rahab : voyez Jos. ii, 11 ; vi, 17 sv. Comp. Jac. ii, 25. Épousée par Salomon (Matth. i, 5), Rahab eut l’honneur de compter parmi les ascendants de David et de Jésus-Christ. – Les rebelles, les habitants de Jéricho qui, quoiqu’ils eussent entendu parler de merveilles que Dieu avait opérées en faveur de son peuple, refusaient de lui ouvrir leurs portes."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Conquis des royaumes : les Juges et David. Ont exercé, rendu la justice à ceux qu’ils avaient à gouverner ; tel fut Samuel (I Rois xii, 3, sv.). – Des promesses pour l’avenir : tels furent les Prophètes. D’autres, obtinrent l’effet des promesses : tel fut David, à qui la royauté avait été promise. – Des lions : tels furent Samson (Jug. xiv, 6) David (II Sam. xvi, 34 sv.), Daniel (Dan. vi, 17). – Du feu : les trois compagnons de Daniel (Dan. iii, 27). – De l’épée : David (I Sam. xviii, 11), Élie (I Rois xix, 1 sv.), Élisée (II Rois vi, 13 sv.), Mattathias (I Mach. ii, 28). – De la maladie : Ézéchias (II Rois, xx) ; peut-être les Machabées et le peuple juif à cette époque. – Des armées ennemies : Gédéon (Jug. vii), Jonathas (I Rois, xiv), et peut-être encore les Machabées, comme le donnerait à entendre la qualification ἀλλοτρίων."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Des femmes : la veuve de Sarepta (I Rois, xvii, 17), la Sunamite (II Rois, iv, 17 sv.). – Tortures : tel le saint vieillard Éléazar, les 7 frères Machabées (II Mach. vi, 18 sv.). – Meilleure résurrection, non pas à la vie mortelle, comme ceux du v. 35, mais à la vie glorieuse, comme II Mach. vii, 9 sv. – Les chaînes, etc. : Jérémie. Voy. par ex. chap. xx, xxxii, xxxvii. – Lapidés : Zacharie, fils de Joiada (II Paral. xxiv, 20 ; comp. Matth. xxiii, 35). – Sciés : Isaïe. – Éprouvés, tentés : comment ? Ce mot manque dans plusieurs manuscrits et anciennes versions. Au lieu de ἐπειράσθησαν quelques-uns proposent de lire ἐπυράσθησαν, ils ont été livrés au feu, comme par ex. les frères Machabées chap. vii, 5. Mais cette leçon, plus facile pour le sens, paraît trop conjecturale. – De l’épée : tels ces prophètes que fit mourir Jézabel (I Rois, xix, 10), Urie, frappé par le roi Joackim (Jér. xxvi, 23) et ces 8.000 Juifs que le roi Antiochus fit périr trois jours après la prise de Jérusalem (II Mach. v, 13). – Peaux de brebis, p. ex. Élie (I Rois, xix, 13-19). Comp. Zach. xiii, 4."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "⟦Ont reçu⟧ dans l’Écriture. – Tous ces saints personnages ne sont pas entrés tous de suite en possession de la béatitude céleste, objet de la promesse. Il leur fallut attendre que Jésus-Christ eût scellé par sa mort la nouvelle alliance, meilleure que l’ancienne par le Médiateur qui l’établit (vii, 22) par les promesses qu’elle contient (viii, 6) et par son efficacité. – Pour nous : si vos pères, au milieu des plus dures épreuves, ont attendu avec tant de persévérance l’accomplissement d’une promesse si éloignée, combien plus votre foi et votre espérance doivent-elles être fermes ! – Sans nous, avant nous ; à la perfection, c’est-à-dire soit à la béatitude complète pour l’âme et pour le corps, ce qui aura lieu en même temps pour tous les saints après la résurrection ; soit plutôt à la vision béatifique, qui fut différée pour les saints de l’A. T., tandis que dans l’alliance nouvelle elle devient le partage des justes aussitôt après leur mort."
+    ]
+   ]
+  },
+  "commentary/crampon/he/12": {
+   "1": [
+    [
+     "",
+     "Rejetons, comme les athlètes qui doivent courir dans l’arène, ce qui pourrait retarder notre course, tout fardeau inutile, par ex. les soucis du siècle, etc."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "L’auteur, le guide (gr. ἀρχηγὸς) qui nous a précédés dans ce combat de la foi et nous donne le parfait modèle de la confiance absolue en Dieu. Le consommateur de notre foi, parce qu’il l’affermit par son exemple, la perfectionne par sa grâce, et la conduit à son glorieux achèvement, la vision intuitive (x, 35). – Au lieu de la joie : pouvant mener une vie heureuse sans mélange de souffrances, il préféra choisir, etc. La Vulg. peut être interprétée dans le même sens. D’autres : En vue ou à cause de la joie qui lui était réservée, de la béatitude céleste qu’il devait par sa passion mériter pour lui et pour nous. Mais, quoique possible en lui-même, ce sens affaiblit notablement la valeur de l’exemple de Jésus-Christ, et il rend mal l’opposition voulue par l’auteur sacré entre la vie heureuse et l’opprobre de la croix. De plus, la récompense accordée à l’humanité de J.-C., ce n’est pas proprement la joie (ἀντὶ τῆς χαρᾶς), mais la gloire à la droite de Dieu, dont il est fait mention dans ce verset même. Comp. Phil. ii, 9 sv."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le péché, de l’incrédulité, personnifié et présenté sous la figure d’un adversaire, d’un lutteur, dont il faut repousser les coups."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "L’exhortation, Vulg. La consolation, mais sans exclure l’idée d’exhortation. Citation de Prov. iii, 11 sv., d’après les LXX. Les paroles de l’auteur sacré sont données par S. Paul comme les propres paroles de Dieu. – Ne méprise pas, ne fais pas peu de cas. – Le châtiment, gr. παιδείαν, la discipline du Seigneur : les tribulations sont des moyens dont se sert sa providence pour purifier et parfaire ses serviteurs."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Texte hébreu : Car le Seigneur châtie celui qu’il aime et il se complaît en lui comme un père en son fils."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Que vous êtes éprouvés, en lisant avec la Vulgate, un grand nombre de manuscrits et les meilleures éditions critiques : εἰς παιδείαν. – D’autres, avec le texte reçu : Si vous endurez (εἰ au lieu de εἰς) la correction c’est que Dieu…"
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Père des esprits, Dieu, par opposition aux pères selon la chair, nos parents. – La vie spirituelle et surnaturelle (Rom. viii, 13 sv.). – Pour peu de jours : leur correction se rapportait aux jours si courts de notre vie terrestre ; celle de Dieu a pour but notre vie éternelle. D’autres, pour, pendant le temps si court de notre enfance. – Comme ils le trouvaient bon, quelquefois par passion, par erreur, etc."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Un fruit de justice, un accroissement de sainteté, lequel est accompagné de la paix intérieure. Jacq. i, 2 sv."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Vos mains languissantes, image empruntée aux combats des athlètes (v. 1,4) : comp. Is. xxxv, 3. – Des voies droites, quant à la foi : comp. Prov. iv, 26. – Ce qui est boiteux, en gr. τὸ χώλον le neutre pour le masculin : le chrétien faible et chancelant dans la foi. Comp. I Rois, xviii, 21."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "La paix : comp. Rom. xii, 18. – Ne verra le Seigneur J.-C. : comp. Matth. v, 8."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Ne manque à (litt. ne reste en arrière de) la grâce de Dieu, surtout sous le rapport de la foi, d’après le contexte. – Racine d’amertume, des hommes qui par leurs doctrines perverses et leurs mauvais exemples pourraient être pour plusieurs, ou mieux, pour la communauté, (grec οἱ πολλοὶ) une cause de trouble et de chute. La figure est empruntée à Deut. xxix, 18 d’après les LXX. Moïse ordonne de ne pas souffrir parmi le peuple élu un seul violateur du pacte de l’alliance, parce qu’il serait, parmi ses frères, une racine produisant le fiel et l’amertume. D’après l’hébreu : « qu’il n’y ait parmi vous aucune racine poussant des rejetons dans le trouble et l’amertume. » – D’autres : racine d’amertume, c’est-à-dire les passions déréglées, telles que la haine, la jalousie, etc. – Profane, faisant peu de cas des choses sacrées, puisqu’il renonça, pour une satisfaction grossière, à la bénédiction à laquelle il avait droit, comme étant l’aîné (Gen. xxvii). Les chrétiens sont en quelque sorte les premiers-nés de Dieu (vers. 23). *Agg. 2, 7."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Vous savez ; Vulg. sachez. Gen. xxvii, 30 sv.⟧ Transition : quel serait votre crime et quel serait votre châtiment, si vous trahissiez votre foi et vos devoirs de chrétiens ! C’est ce que vous montrera le caractère de l’ancienne loi comparé avec celui de la nouvelle."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "18-21. Voyez *Exod. xix et xx. – Ni d’un feu ardent ; d’autres et qui était embrasée par le feu. – Demandèrent : voyez Exod. xx, 18 sv. Comp. Deut. v, 22 sv. – Ne pouvaient supporter, tant cette défense leur causait d’effroi Exod. xix, 12 sv. – Je suis épouvanté, etc. Moïse parla ainsi dans une autre circonstance, à la vue de la prévarication du peuple adorant le veau d’or (Deut. ix, 19)."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Jérusalem et le mont Sion, centres de l’ancienne théocratie, figurent le royaume du Messie, l’Église chrétienne, qui combat sur la terre et triomphe dans le ciel. Sens : Vous faites partie de cette Église. Comp. xi, 16 ; Gal. iv, 26.⟧"
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Des premiers-nés, des chrétiens fidèles qui vivent sur la terre : vous êtes entrés en communion avec eux, vous êtes devenus un des leurs. – Du Juge, de Dieu, qui récompensera votre constance. – Des esprits, des âmes des justes qui, parvenues à l’éternelle béatitude, forment l’Église triomphante et n’attendent plus que la glorification de leurs⟧ corps, laquelle aura lieu à la fin du monde. Comp. I Pier. iii, 19."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Du sang de l’aspersion (Vulg. de l’aspersion du sang), du sang de J.-C. avec lequel il est entré dans le sanctuaire du ciel (ix, 13 ; xiv, 18-20, 14). – Qui parle mieux que celui d’Abel : celui-ci demande vengeance (voyez xi, 4 et Gen. iv, 20) ; celui-là demande et obtient le pardon des hommes coupables ; ou, plus simplement, qui parle avec plus de force.⟧"
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Refuser d’écouter, à l’exemple des Israélites (vers. 19). – Celui qui parle : soit Dieu lui-même, soit J.-C., le Verbe incarné. – Celui qui publiait : Dieu ; d’autres : l’ange qui parlait au peuple au nom et à la place de Dieu. – Il nous parle, par l’Homme-Dieu, J.-C., du haut des cieux, de la montagne de Sion.⟧"
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "26-27. ⟦Autre motif d’être ferme dans la foi : caractère transitoire de l’ancienne alliance, perpétuité de la nouvelle. Alors, sur le Sinaï, Exod. xix, 18. – Cette promesse, Aggée, ii, 7. L’auteur raisonne ainsi : L’ébranlement du Sinaï annonçait une sorte de révolution dans l’ordre spirituel, savoir l’institution de l’ancienne alliance. Mais cette alliance ne devait pas toujours durer ; car Dieu, par le prophète Aggée, annonce un second ébranlement, qui secoue à la fois la terre et le ciel même, pour signifier l’établissement⟧ d’une nouvelle alliance, supérieure à l’ancienne et qui ne sera jamais abolie, puisqu’il n’est question nulle part d’un troisième ébranlement."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "28-29. La grâce, la foi chrétienne, le christianisme. D’autres : montrons notre reconnaissance en rendant à Dieu, etc. – Notre Dieu, comme le Jéhovah de l’ancienne alliance, est un feu dévorant, jaloux et terrible (comp. Deut. iv, 24), qui punit sévèrement l’apostasie."
+    ]
+   ]
+  },
+  "commentary/crampon/he/13": {
+   "1": [
+    [
+     "",
+     "L’amour fraternel : comp. vi, 10 ; x, 33 sv. – L’hospitalité : comp. Rom. xii, 13 ; I Tim. iii, 2. – Quelques-uns : Abraham (Gen. xviii), et Lot (Gen. xix). Dans un corps fragile, exposé aux mêmes souffrances."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Vous contentant : comp. Matth. vi, 34. – A dit : Deut. xxxi, 6 ; Jos. i, 5. – Le Seigneur, citation de Ps. cxviii (117), 6. Les chrétiens de Jérusalem et de la Palestine, auxquels cette lettre est adressée, ayant sous les yeux les cérémonies du culte mosaïque, les sacrifices et les repas sacrés qui les suivaient, pouvaient être tentés d’y prendre part. Les versets 7-17 ont pour but de les en détourner."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Conducteurs, les chefs spirituels de l’Église de Jérusalem, évêques, prêtres, diacres, qui étaient déjà morts, par exemple S. Étienne, S. Jacques, le frère de S. Jean, et S. Jacques, évêque de Jérusalem."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "8-9. Liaison : ces chefs spirituels avaient vu le Christ, et ils l’ont reconnu pour le véritable Messie ; or, ce Christ que vous ne voyez pas est toujours le même ; ne vous laissez donc pas entraîner, etc. – Doctrines diverses, surtout celle des judaïsants, qui voulaient conserver dans le christianisme des éléments empruntés à la religion mosaïque. – Par la grâce. À l’inefficacité des sacrifices légaux, peut-être encore offerts au temple et auxquels certains chrétiens pouvaient être tentés de prendre part, l’apôtre oppose l’efficacité du sacrifice offert sur la croix par notre médiateur Jésus. Son fruit propre est la grâce et tout l’ensemble des moyens de sanctification que Jésus-Christ nous a mérités par sa passion et par sa mort (ii, 9 ; iv, 16 ; x, 29 ; xii, 15). Cette grâce qui seule sanctifie intérieurement et affermit le cœur nous est donnée d’une manière excellente par le moyen de la Sainte Eucharistie. – Aliments, repas sacrés où l’on mangeait la part de la victime qui revenait à celui qui l’avait fournie."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Un autel où, sous les espèces du pain et du vin, Jésus-Christ lui-même s’offre en victime, et se donne en nourriture (vers. 12). Estius, après S. Thomas, entend par autel la croix de Jésus-Christ, aux mérites duquel les chrétiens seuls participent par la foi."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Car introduit la preuve que les Juifs comme tels ne peuvent avoir part à l’autel des chrétiens : c’est que, dans la fête de l’expiation (Lév. xvi, 27 : comp. Lév. iv, 12, 21 ; vi, 30) le sang des victimes était porté par le grand prêtre dans le saint des saints ; mais les corps étaient brûlés hors du camp : à l’époque où cette cérémonie fut instituée les Israélites campaient dans le désert. L’Apôtre voit une figure du sacrifice de Jésus-Christ non seulement dans les victimes immolées, mais aussi dans le rite qui accompagnait cette immolation. Ce rite signifiait que le péché, dont on avait comme chargé la victime, était banni de la communauté et détruit. Jésus-Christ, véritable victime expiatoire pour les péchés du monde, a été crucifié hors de la porte de Jérusalem (Matth. xxvii, 33 ; Jean, xix, 20) ; son corps est de fait en dehors de la communauté juive ; nul ne peut en manger, s’il reste dans l’intérieur du camp, c’est-à-dire s’il attend son salut dans les institutions mosaïques. On sait que la colline du Golgotha, située hors de Jérusalem à l’époque de notre Seigneur, est maintenant à l’intérieur, la ville s’étant beaucoup étendue, depuis, du côté du nord-ouest."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Hors du camp, c’est-à-dire hors de Jérusalem et du judaïsme, si nous voulons avoir part à son sacrifice, qui se continue dans la sainte Eucharistie. – En portant courageusement pour sa cause les opprobres, les mauvais traitements et les persécutions que nous avons à endurer pour lui demeurer fidèles. Comp. x, 32 sv. ; xi, 36 ; xii, 1 sv."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Celle qui est à venir, la Jérusalem céleste."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Par lui, notre grand prêtre dans le ciel. – Un sacrifice, non d’animaux, mais spirituel, non des productions de la terre, mais le fruit des lèvres, non à certains jours, mais sans cesse."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "La libéralité, grec κοινωνίας (Comp. Rom. xii, 13 ; xv, 26 ; II Cor. ix, 13), la générosité à l’égard des chrétiens leurs frères par la communication de leurs biens, c’est-à-dire l’aumône. Prend plaisir : Vulg. promeretur, déponent avec le sens passif."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Que je vous sois rendu : plusieurs pensent que l’Apôtre était alors prisonnier à Rome."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Le grand Pasteur : comp. I Pier. v, 4 ; Jean, x, 11, 16. – Par le sang, peut se joindre à Pasteur, Jésus nous ayant rendus à la vie, réconfortés et nourris par son sang ; ou bien à ramené : Dieu a ramené Jésus-Christ d’entre les morts et l’a fait monter au ciel par ou avec son sang, que, grand prêtre éternel, il offre sans cesse pour nous (S. Thomas). Ce sens convient assez bien à tout l’ensemble de l’épître. – D’une alliance éternelle, de la nouvelle alliance, qui ne sera jamais remplacée par une autre. – En opérant en vous par sa grâce, à laquelle l’homme doit coopérer. – Par Jésus-Christ se rapporte à opérant et auquel à Jésus-Christ."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Prendre en bonne part, litt. supporter : comp. Rom. xv, 15 sv. – Brièvement, eu égard à l’importance du sujet et aux besoins de ses lecteurs."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Il semble résulter de ce passage : 1. que Timothée avait été aussi prisonnier ; 2. que, après avoir été mis en liberté, il avait reçu de Paul quelque mission ; 3. enfin que ce dernier espérait être prochainement relâché."
+    ]
+   ]
+  }
+ }
+}

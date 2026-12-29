@@ -1,0 +1,12 @@
+{
+  "id": "bible-fillion",
+  "name": "La Sainte Bible, traduction et commentaires de l'abbé Fillion, d'après Scriptura",
+  "authors": ["Louis-Claude Fillion, prêtre de Saint-Sulpice (mort en 1927)"],
+  "edition": "Texte : La Sainte Bible, traduction et commentaires de Fillion (Letouzey et Ané, 1922-1925), 73 livres, traduite de la Vulgate, avec ses introductions. Édition numérique : Scriptura, scriptura.fsspx.org, d'après les exemplaires d'archive.org, EPUB en version 1.12, 17 décembre 2026.",
+  "url": "https://scriptura.fsspx.org/",
+  "license": "Œuvre du domaine public. Édition numérique reprise d'un EPUB, en citant Scriptura et la source de l'édition, comme ses mentions légales le demandent. Changé ici : la forme du fichier, pas les mots",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Œuvre : l'auteur est mort en 1927, elle est libre en France depuis 1998 (ADR 0011, section 2). Fichier : mentions légales de Scriptura, https://scriptura.fsspx.org/fr/mentions-legales (page mise à jour le 6 décembre 2026, relue le 29 décembre 2026). « Sources des textes » : les éditions imprimées reproduites sont du domaine public, et celle-ci est numérisée par Scriptura. « Propriété intellectuelle » : « Reprendre les textes, par les EPUB, l’API publique ou le lecteur à intégrer, est bienvenu en citant Scriptura et la source de l’édition ». Cette phrase suffit au propriétaire (29 décembre 2026), dépôt public compris. Ce n'est pas une licence type, et la page réserve à l'éditeur la mise en forme, les corrections, la structure des textes et le code du site : rien n'en est repris que le texte des EPUB.",
+  "digitalFile": "EPUB de Scriptura, version 1.12, sha256:273c07f2188a5000387dd41cd9586fefaf9688bc457f2e19a10bb8ecdcd0fb22. Textes : content/bibliotheque/bible-fillion/.",
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. Texte comparé verset par verset à l'EPUB le 27 décembre 2026 : 28 versets sur 35 808 diffèrent, presque toujours par deux mots que l'EPUB colle. Les copies en ligne ont des majuscules que le livre n'a pas et un psaume 17 abîmé (ADR 0011, section 2) : texte gardé tel quel, non comparé à l'imprimé. Admis dans le dépôt public par le propriétaire le 29 décembre 2026. Mentions : content/bibliotheque/bible-fillion/LICENCE.md."
+}

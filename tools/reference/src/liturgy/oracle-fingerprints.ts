@@ -4,8 +4,9 @@
  * - Par sortie (sorte, année) : sha256 du fichier, noté au manifeste (`oracle-manifest.ts`).
  * - Par unité (date, sorte, messe) : sha256 des lignes de l'unité, 16 premiers caractères
  *   hexadécimaux, dans `oracle-line-fingerprints.json`. Les sections des propres d'une messe forment
- *   une seule unité. `--compare-fingerprints <fichier>` liste les jours où deux fichiers d'empreintes
- *   diffèrent (par exemple Windows face à Linux).
+ *   une seule unité. L'ordinaire d'une messe est sa ligne, qui cite ses textes par leur empreinte, et la
+ *   ligne des prières, commune à toutes. `--compare-fingerprints <fichier>` liste les jours où deux
+ *   fichiers d'empreintes diffèrent (par exemple Windows face à Linux).
  */
 import { createHash, type Hash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -13,6 +14,7 @@ import { validateWithSchema } from '@vigilia/content-schema';
 import * as z from 'zod';
 import { describeRepositoryPath } from '../paths.ts';
 import { describeOracleUnit, ORACLE_OUTPUT_KINDS, type OracleOutputKind } from './oracle-line.ts';
+import { isOrdinaryDefinition, isOrdinaryPrayers } from './ordinary-output.ts';
 
 /** Version du format de `oracle-line-fingerprints.json`. */
 export const LINE_FINGERPRINTS_SCHEMA_VERSION = 1;
@@ -73,17 +75,23 @@ function readUnitIdentity(line: string): { date: string; massNumber: number | nu
 
 /**
  * Empreintes des unités d'une sortie annuelle : sha256 des lignes de chaque unité, dans l'ordre du
- * fichier, chacune suivie de « \n ».
+ * fichier, chacune suivie de « \n ». Ordinaire : les définitions ne comptent pas, et la ligne des
+ * prières précède la ligne de chaque messe.
  * @param text Contenu de la sortie (JSONL).
  * @param kind Sorte de la sortie.
  * @returns Unité → 16 premiers caractères hexadécimaux, unités triées.
  */
 export function computeUnitFingerprints(text: string, kind: OracleOutputKind): Record<string, string> {
   const hashes = new Map<string, Hash>();
+  let shared = '';
   for (const line of text.split('\n')) {
-    if (line === '') continue;
+    if (line === '' || (kind === 'ordinary' && isOrdinaryDefinition(line))) continue;
+    if (kind === 'ordinary' && isOrdinaryPrayers(line)) {
+      shared = `${line}\n`;
+      continue;
+    }
     const unit = describeOracleUnit(readUnitIdentity(line), kind);
-    const hash = hashes.get(unit) ?? createHash('sha256');
+    const hash = hashes.get(unit) ?? createHash('sha256').update(shared);
     hashes.set(unit, hash.update(`${line}\n`));
   }
   const entries = [...hashes].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));

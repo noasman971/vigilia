@@ -1,0 +1,964 @@
+{
+ "documents": {
+  "commentary/crampon/ba": {
+   "introduction": [
+    "# I.",
+    "Le livre inséré dans les LXX et dans notre Vulgate sous le nom de Baruch se compose de deux écrits : d’une prophétie (i-v), et d’une lettre du prophète Jérémie aux exilés (vi).",
+    "1. La Prophétie a pour but de porter les Juifs exilés à Babylone à faire pénitence et à se confier avec une foi inébranlable au Dieu qui les châtie.",
+    "Le ⟦prologue⟧ (i, 1-14) nous renseigne sur l’auteur du livre, sur les circonstances dans lesquelles il fut publié et sur sa destination.",
+    "Ensuite, ⟦deux parties⟧ bien distinctes :",
+    "La ⟦Première Partie⟧ (i, 15-iii, 8) est une longue prière mise sur les lèvres du peuple repentant. Nous avons péché ; la captivité, avec ses pesantes servitudes, est le châtiment sévère, mais juste, de nos longues infidélités (i, 15-ii, 29). L’humble aveu de nos fautes nous obtiendra le pardon ; et nous verrons l’accomplissement des promesses (ii, 30-iii, 8).",
+    "⟦Deuxième Partie⟧ : Exhortation du prophète aux exilés (iii, 9-v, 9). Si le peuple dépérit en terre étrangère, c’est qu’il a quitté les voies de la vraie sagesse (iii, 9-31). Cette sagesse, Dieu seul la connaît ; lui seul peut la donner. Il l’a révélée aux fils d’Israël ; il la leur a manifestée dans sa Loi. Observer fidèlement ses préceptes, voilà le chemin du salut que Dieu leur a préparé (iii, 32-iv, 4). Car si le Seigneur, justement irrité, les châtie, il ne veut pas les perdre. – Il est vrai, Jérusalem leur mère, désolée de leur calamité présente, ne peut rien pour eux (iv, 4-20) ; mais « qu’ils aient bon courage » : « celui qui vous a emmenés se souviendra de vous. » La captivité finira ; les oppresseurs seront punis ; les « dispersés » reviendront « tous ensemble de l’Orient à l’Occident, sur la parole du Saint » (iv, 21-37) ; Jérusalem sera environnée d’une gloire nouvelle plus grande qu’auparavant (v, 1-9). Tel est le contenu de la prophétie.",
+    "2. Nous n’avons plus aujourd’hui cet écrit que dans le texte grec des LXX. Le texte original était certainement l’hébreu. « Presque tous les critiques sérieux en conviennent » dit M. Trochon. Certains hébraïsmes caractéristiques ne s’expliquent guère autrement. Il faut signaler entre autres plusieurs particularités de vocabulaire ou de syntaxe, et certains contresens de mots, à travers lesquels il est difficile de bien saisir la pensée de l’auteur sans recourir à l’expression hébraïque correspondante. On peut mentionner, à titre d’exemples, la répétition du pronom démonstratif après le pronom relatif, comme ii, 4 (et avec quelques légères différences ii, 13-29 ; iii, 8) : οὐ διέσπειρεν αὐτοὺς Κύριος ἐκεῖ : les nations parmi lesquelles le Seigneur les a dispersés. C’est l’hébreu ’ascher … schâm. – De même ii, 26 : τὸν οἶκον οὗ ἐπεκλήθη τὸ ὄνομα σου ἐπ' αὐτῷ, la maison sur laquelle votre nom a été invoqué ; ii, 17 : οἱ τεθνήκοτες … ὧν ἐλήφθη τὸ πνεῦμα αὐτῶν, les morts dont le souffle a été repris ; i, 17 : ὧν ἡμάρτομεν ἔναντι Κυρίου, où le pronom relatif ὧν ne se rapporte à rien ni de ce qui précède ni de ce qui suit, mais répond à l’indéfini 'ascher. Il faut traduire : parce que nous avons péché en votre présence (contre vous). – Il est manifeste aussi que le substantif μάννα (μάννα dans quelques manuscrits) i, 10 est une transcription de l’hébreu ⟦minchah⟧, offrande. Le verbe ἐργάζεσθαι (i, 22) dans le sens de servir, rendre un culte, est une traduction servile de l’hébreu ⟦’ʿabad⟧ ; ἡ βόμβησις (ii, 29) dans le sens de multitude essaie de rendre l’hébreu ⟦hamôn⟧ ; comme plus haut ii, 19 τον ἔλεον essayait de rendre ⟦thachûn⟧, ⟦thechûnâh⟧, prière. Plus loin, iv, 20 σάκκον τῆς δεήσεως ne se comprend guère si l’on ne substitue à δεήσεως l’hébreu ⟦canûth⟧ : le cilice de l’affliction.",
+    "Ces hébraïsmes, et plusieurs autres dont on trouvera la liste dans des ouvrages spéciaux, ne ressemblent pas à ceux qu’un Juif parlant le grec pouvait puiser dans la lecture habituelle des LXX. Tout porte à croire qu’ils sont dûs à l’influence du texte hébreu original ; le texte grec est l’œuvre d’un traducteur.",
+    "On sait en effet que la prophétie de Baruch figurait dans les Hexaples d’Origène, où elle était marquée comme les autres livres sacrés, d’astérisques et d’obèles. Le grand Docteur possédait donc le texte hébreu de notre écrit. De fait, dans un manuscrit de la version syro-hexaplaire conservé à Milan on rencontre trois fois, cette indication : ceci ne se trouve pas dans l’hébreu.⸨1⸩ – On sait aussi que Baruch avait été traduit par Théodotion. Enfin l’un des psaumes apocryphes attribués à Salomon, le IIᵉ, reproduit sensiblement Baruch, ch. iv et v. – Or ils sont écrits en hébreu.",
+    "À quelle époque le texte hébreu de Baruch a-t-il disparu ? Saint Épiphane (310 ou 320-403) nomme encore Baruch avec Jérémie dans un catalogue des livres sacrés écrits en langue hébraïque. Saint Jérôme n’a plus connu que le texte grec ; il ne voulut pas le traduire.⸨2⸩",
+    "De toutes les versions de Baruch, celle des LXX est la seule qui soit immédiate. Il a paru à de bons juges qu’elle pourrait sans invraisemblance être attribuée au même auteur que la traduction de Jérémie.⸨3⸩ Notre version latine Vulgate dérive immédiatement des LXX ; c’est un reste de l’ancienne Itala. Saint Jérôme ne l’a pas retouchée. Elle suit le grec de très près, parfois servilement. Elle offre en assez grand nombre les tournures et les expressions de ce latin populaire – probablement du dialecte africain – qui est suivant beaucoup d’auteurs celui de cette ancienne version.⸨4⸩",
+    "3. Écrite primitivement en hébreu, notre prophétie est bien de l’auteur auquel l’attribuent les LXX et la Vulgate.",
+    "1° Tout d’abord nous sommes en droit d’affirmer qu’elle est toute entière d’un seul et même écrivain.",
+    "L’unité de pensée et de plan, attestée par notre analyse, en fait foi. Sans doute on a signalé dans les deux parties une différence de diction et de ton. Dans l’exhortation, la langue est plus pure, plus élégante et le style plus animé. C’est que la prière dont se compose la première partie avait depuis longtemps passé dans la liturgie quand notre version fut faite. On conçoit donc fort bien que le traducteur ait dû s’astreindre à reproduire aussi fidèlement que possible, non-seulement la pensée, mais jusqu’aux constructions et aux formes du texte original. Aussi les hébraïsmes sont-ils plus nombreux dans les deux premiers chapitres.",
+    "2° D’après le prologue i, 1, la prophétie a été « écrite » par Baruch, fils de Nérias et frère de Saraïa, personnage important de la cour du roi Sédécias, qui accompagna ce prince à Babylone et porta aux exilés la prophétie de Jérémie contre les Chaldéens (⟦Jer.⟧ li, 59 sv.). Or c’est ce même Baruch qui fut, nous le savons, le disciple fidèle et le secrétaire du grand prophète (⟦Jer.⟧ xxxvi, 4-32). Nous les rencontrons ensemble à Jérusalem pendant le dernier siège (xxxii, 12) ; quand la ville est prise, tous les deux rendus à la liberté par Nabuzardan, général du roi de Babylone, se retirent à Maspha, avec Godolias et le menu peuple laissé dans le pays (xliii, 2-3 ; comp. xxxix, 11-13 ; xl, 2 sv.). Tous deux, entraînés de force en Égypte par les révoltés, s’établissent avec ces infortunés à Taphnès dans le Delta (⟦Jer.⟧ xliii, 1-7), prodiguant les conseils et les exhortations, sans avoir hélas ! la consolation de les voir suivis (⟦Jer.⟧ xliv, 15 sv.).",
+    "Cinq ans après la destruction de la Ville Sainte, Baruch est à Babylone (⟦Bar.⟧ i, 1). Il est assez probable que Jérémie, son maître, l’y avait envoyé pour porter aux exilés ses avis et ses encouragements (Comp. ⟦Jér.⟧ xxix, 1 sv.). Là, à l’époque anniversaire de la grande catastrophe, au cinquième mois (II ⟦Rois⟧, xxv, 8 ; ⟦Jér.⟧ lii, 12), le septième jour du mois, en présence de Jéchonias, fils de Joakim, des grands, des prêtres et de tout le peuple, sur les bords du Sodi, il lit un livre qui émeut profondément toute l’assistance (⟦Bar.⟧ i, 2-5). Quand il a fini sa lecture, les pleurs coulent ; on jeûne, on fait des prières solennelles, on recueille des aumônes afin de faire offrir à Jérusalem, sur les débris du temple incendié, des sacrifices d’expiation. On lui donne la mission d’aller lire les paroles de ce même livre aux misérables restes du peuple demeurés dans le pays dévasté (1, 10).",
+    "3° Que lui-même ait écrit ce livre, sous la dictée du S. Esprit, il le déclare en termes exprès ; et toute la tradition, tant juive que chrétienne, a reçu son témoignage. Aucune raison sérieuse ne permet jusqu’ici de le récuser. Toutes celles que l’on a apportées en faveur d’une rédaction plus récente, – vers la fin de l’exil, par exemple, – ou s’appuient sur un faux supposé ou manquent de force probante.",
+    "Un contemporain, nous dit-on, tel que Baruch le disciple de Jérémie n’eût jamais attribué à Joakim la qualité de grand-prêtre. Au contraire, de la part d’un auteur postérieur à l’exil une telle erreur n’a rien qui doive surprendre. – Aussi notre auteur n’a-t-il pas commis cet anachronisme. Son Joakim est prêtre, ⟦ὁ ἔχομεν⟧ (i, 7) ; il semble avoir appartenu à la famille pontificale, et suppléait peut-être à Jérusalem le grand-prêtre Josedec, alors captif à Babylone (comp. ⟦Jer.⟧ lii, 24 et I ⟦Par.⟧ v, 38-39 ; Vulg. vi, 14-15 ; II ⟦Rois⟧, xxv, 18-21.). L’objection part donc d’un faux supposé.",
+    "Faux supposé encore, de prétendre que Jéchonias ne pouvait alors grouper autour de lui l’auditoire dont il est question i, 4, puisqu’il était captif. – Il faut se souvenir en effet que tous les captifs n’étaient pas devenus esclaves. La plupart des déportés jouissaient à Babylone d’une assez grande liberté. Plusieurs d’entre eux avaient conquis, dès les premiers temps de l’exil, une situation assez importante. Jéchonias en particulier, qui s’était librement remis entre les mains des Chaldéens (II ⟦Rois⟧, xxiv, 7-15), devait être traité avec quelques égards. Ne pouvait-il faire de sa maison un centre de réunion pour les exilés, comme le faisait plus de vingt ans auparavant Joakim, le mari de la chaste Susanne (⟦Dan.⟧ xiii, 4) ? Il n’y a donc aucune contradiction entre ⟦Bar.⟧ i, 4 sv. et II ⟦Rois⟧, xxv, 27 ; ⟦Jer.⟧ lii, 31.",
+    "Il est vrai que notre livre fait mention d’un fils de Nabuchodonosor, nommé Baltassar (i, 11), dont aucun document n’a encore révélé l’existence. Mais l’histoire de Babylone nous est-elle donc si parfaitement connue que nous soyons en droit d’opposer le silence des rares documents déchiffrés jusqu’ici, à l’affirmation certaine d’un écrivain qui se dit contemporain des événements et dont aucune raison ne permet de soupçonner la bonne foi ?",
+    "Mais, ajoute-on, comment un livre composé par le secrétaire de Jérémie en pleine captivité, peut-il parler de la restitution des vases sacrés du temple ? N’est-il pas constant que ces objets ne furent restitués que beaucoup plus tard, par Cyrus (I ⟦Esdr.⟧ i, 7. Voy. ⟦Dan.⟧ i, 2 ; II ⟦Par.⟧ xxxvi, 7) ? L’auteur s’est donc involontairement trahi : il a écrit après l’exil. – Erreur ! notre auteur ne dit pas ce que l’on voudrait lire dans son livre. Il dit seulement que les exilés réussirent à recouvrer par achat ou autrement les vases d’argent (1, 8) fabriqués par ordre de Sédécias quand le roi de Babylone eut enlevé du temple tout le mobilier sacré.⸨5⸩ Les vases d’or restèrent à Babylone dans le temple du dieu de Nabuchodonosor (⟦Dan.⟧ i, 2) jusqu’à l’avènement de Cyrus et à son édit libérateur.",
+    "Enfin il n’y a pas contradiction entre iii, 11 où il est dit du peuple qu’il a vieilli sur la terre étrangère et i, 10-14 d’où il semblerait résulter que le temple est toujours debout, avec son autel et son culte. En effet, d’après Jérémie, xli, 5, le temple, même réduit à un amas de décombres, était toujours aux yeux des Juifs la maison du Seigneur, ⟦Beith-Jehovah⟧ : on y venait offrir à Dieu l’encens et la ⟦minchah⟧. Et quant au peuple, si la Vulgate, traduisant trop littéralement le grec ⟦ἐπαλαιώθης⟧, dit de lui qu’il a ⟦vieilli⟧ (inveterasti), il faut entendre ce terme dans le sens de ⟦flétri⟧.⸨6⸩",
+    "Ces raisons, et quelques autres de moindre valeur, voilà tout ce que la critique négative a trouvé pour s’autoriser à retarder la composition de notre livre jusqu’à l’époque des Ptolémées, ou des Macchabées ou même jusqu’après la destruction de Jérusalem par Vespasien et Titus.",
+    "La thèse traditionnelle garde donc toute sa valeur : notre livre est bien l’œuvre authentique de Baruch, le secrétaire de Jérémie.",
+    "4° L’examen attentif de la prophétie elle-même conduit à la même conclusion. Elle a été écrite en hébreu, nous l’avons vu : c’est au moins un préjugé en faveur de l’époque à laquelle nous la plaçons. De plus, nous ajoutons qu’elle doit être l’œuvre d’un auteur qui est ou Jérémie lui-même ou un écrivain qui a vécu dans sa familiarité. En effet, c’est le même ordre d’idées ; ce sont les mêmes procédés de composition,⸨7⸩ la même manière d’utiliser les écrits des prophètes antérieurs, surtout de Moïse, de Job, d’Isaïe ; c’est le même style et la même langue.⸨8⸩",
+    "La description de la situation des fils d’Israël et de leur pays est d’un témoin qui a vu, qui rapporte des événements récents et qui exprime des sentiments encore vivants. Il voit encore la ville et le temple en flammes (i, 2 comp. II Rois, xxv, 4 et Jér. xxxix, 1 ; lii, 4) et les scènes d’horreur qui ont marqué le dernier siège. Il sait l’histoire des vases d’argent que les captifs renvoient en Palestine ; il rapporte sans étonnement la demande adressée par les exilés à leurs coreligionnaires : que l’on prie pour Nabuchodonosor, pour son fils, et pour la prospérité de son empire. L’auteur se souvenait sans doute des recommandations encore récentes de son maître Jérémie aux malheureux déportés (Jér. xxix, 7). Il se reprend à plusieurs fois à décrire les épreuves endurées, comme il arrive lorsque l’on souffre encore et qu’aucun langage ne semble assez fort pour exprimer avec toute sa vivacité la douleur ressentie. Il dit aussi la cause de la condition humiliée qui est faite à ses compatriotes exilés : ce sont leurs désobéissances envers Dieu. N’est-ce pas encore un écho des exhortations de Jérémie ? Enfin Baruch laisse entrevoir que l’exil sera encore long ; il recommande aux exilés de prier Dieu afin qu’il leur fasse trouver grâce devant leurs maîtres (i, 12 ; et iv, 9 sv.). Est-il possible de ne pas rapprocher ces passages de la célèbre prédiction de Jérémie (xxix, 10) et des conseils qu’il envoyait plusieurs années auparavant aux premiers déportés ?",
+    "Ainsi l’examen des caractères internes atteste à son tour l’authenticité de la prophétie de Baruch et donne raison à la tradition.",
+    "4. Comme le livre de Baruch ne figurait pas dans le canon des Juifs, quelques exégètes ont pu avant le concile de Trente hésiter à le recevoir. De fait, il est rangé parmi les livres dits deutero-canoniques. Mais, on le sait, le sens de cette dénomination est purement historique. En ce qui concerne Baruch en particulier, il a toujours été reçu dans l’Église comme Écriture inspirée.⸨9⸩ Si le nom de Baruch est rarement prononcé dans les anciens catalogues et dans les écrits de plusieurs Pères ou auteurs ecclésiastiques, c’est que dans le canon chrétien son livre ne faisait qu’un avec la prophétie de Jérémie : on le citait sous le nom de ce prophète. Cependant beaucoup de Pères et d’anciens écrivains l’ont connu et l’ont cité sous son nom. C’est surtout le passage iii, 36-38 que la plupart d’entre eux se sont plû à citer et à commenter. Dans ce « Dieu », (« notre Dieu ») qui « a trouvé le chemin de la Sagesse, qui l’a donnée à Jacob son serviteur et à Israël son bien-aimé », et « après cela, a été vu sur la terre et a conversé avec les hommes », ils ont reconnu le Fils de Dieu incarné, manifesté au prophète et annoncé par lui.",
+    "Dans son décret, le concile de Trente mettant fin à toutes les hésitations a nommé séparément « Jérémie et Baruch. »",
+    "# II.",
+    "La ⟦Lettre de Jérémie⟧ (Bar. vi) a pour but de prémunir les exilés contre les séductions de l’idolâtrie. Péril réel, soit à cause des dispositions des exilés eux-mêmes, soit à cause de l’influence que devait naturellement exercer sur leurs esprits le spectacle des magnifiques cérémonies du culte chaldéen, et le caractère religieux du peuple au milieu duquel ils vivaient.",
+    "⟦Pensée fondamentale⟧, longuement développée : les idoles ne sont que vanité et mensonge, impuissantes à se défendre elles-mêmes. Il ne faut donc ni les craindre, ni mettre sa confiance en elles.",
+    "La lettre est de Jérémie. Nous n’avons plus le texte hébreu primitif.",
+    "Mais c’est bien le style et la manière du prophète (comp. ⟦Jér.⟧ x, 1-16) ; c’est aussi son zèle pour le service du Dieu de l’Alliance et son amour pour ses frères. – On admire l’exactitude parfaite des renseignements qu’elle contient sur les coutumes et sur les cérémonies religieuses des Chaldéens. – L’auteur de ⟦II Mach.⟧ ii, 2 a connu cette lettre : « Jérémie leur donna ‘l’ordre de ne pas oublier les commandements du Seigneur et de ne pas s’égarer dans leur cœur en voyant les idoles d’or et d’argent… et à n’éloigner jamais la loi de leur cœur.’ »⸨10⸩.",
+    "⟦L’autorité divine⟧ de cet écrit nous est garantie par son origine, par la tradition, par la canonicité reconnue du livre de Baruch, dont elle faisait partie à l’époque du concile de Trente, et par conséquent par le jugement solennel et infaillible de l’Église."
+   ],
+   "notes": [
+    "L’hexaplaire syriaque est une version syriaque de l’Ancien Testament faite sur les LXX d’après les Hexaples d’Origène. Elle date des premières années du 7ᵉ siècle (616-617), et a pour auteur Paul, évêque de Tella de Mauzalat. « Elle reproduit consciencieusement les additions et les variantes marquées par des astériques et des obèles, ainsi que les notes marginales relatives à des versions grecques autres que les LXX. » Voy. R. Duval, Anciennes littératures chrétiennes ; la Littérature syriaque, p. 64 sv. Paris, 1899 – Cornely, introd. I, p. 409, 2ᵉ édit.",
+    "S. Épiphan., Hœr. viii, 6. M. xli, c. 213. S. Hier. in Jerem. Prolog. M. xxiv, c. 706. Præf. in Jerem.",
+    "Par ex. Knabenbauer, in Dan. et Bar. p. 444-445.",
+    "On en trouvera une assez longue liste dans le P. Knabenbauer, l. c. p. 445 sv. Voir aussi Cornely, introd. I, p. 381 sv. 2ᵉ édit. – Signalons, comme exemples, les adjectifs en ⟦bilis⟧ dans le sens actif (i, 18) : ⟦subjectibiles⟧, prompts à se soumettre etc. ; – la préposition ⟦in⟧ avec l’ablatif au lieu de l’accusatif, ii, 4-12, 25-27 ; iii, 7-32 ; iv, 35 etc. ; – l’article grec, rendu par le pronom démonstratif ⟦ille⟧ (ii, 27 ; iii, 26) ou par le pronom adjectif ⟦ipse⟧ (iii, 4) etc. – Sabatier, Bibliorum sacrorum latinae versiones antiquæ, II, reproduit une autre recension de cette version. Plus élégante, de latinité plus correcte que la Vulgate, elle est moins fidèle. Voyez Knabenbauer, l. c. p. 446-447.",
+    "Comp. I ⟦Reg.⟧ xiv, 25-28. Les boucliers d’or laissés par Salomon ayant été enlevés par Sésac, roi d’Égypte, Roboam en fit faire d’autres, en argent.",
+    "Tel est le sens de l’hébreu ⟦Balâh⟧ que les LXX rendent habituellement par le verbe παλαιοῦν ; par exemple ⟦Deut.⟧ xxix, 4 (de vêtements usés qui tombent) ; ⟦Jos.⟧ ix, 13 ; ⟦Job.⟧ xiii, 28 (de Job lui-même flétri et usé par l’adversité) ; ⟦Ps.⟧ xxxii (xxxi), 3 (mes os se consumaient) ; xlix (xlviii), 15 (leur substance se consumera au schéol) ; cii (ci), 27 (eux tous s’useront comme un vêtement) ; ⟦Thren.⟧ iii, 4 (il a fait se flétrir ma peau et ma chair) etc.",
+    "Voyez Knabenbauer, l. c. p. 436.",
+    "Moïse : i, 20 et Deuter. xxviii, 15 ; Lév. xxvi. ii, 2 et Deuter. xxviii, 53. ii, 16 et Deuter. xxvi, 15. Comp. Is. lxiii, 15. ii, 29 et Lev. xxvi, 14 ; Deut. xxviii, 13. Job : iii, 15 et Job. xxviii, 12 sv. Isaïe : ii, 16-17 et Is. lxiii, 15 ; xxxvii, 17. iv, 36 et Is. xi, 11 ; xliii, 5 ; xlix, 18 ; lx, 4 ; v, 1 sv. et Is. li, 9-17 ; lii, 1-2.",
+    "Pour l’indication des témoignages, voyez Cornely, Introd. II, 2, p. 426 ; Knabenbauer, in Baruch, p. 435-436 et 488-489 où il nomme avec références détaillées, plus de trente Pères, qui ont commenté iii, 36-38 comme Écriture divine, alléguée soit sous le nom de Jérémie, soit sous le nom de Baruch, soit simplement comme θεῖα γραφή.",
+    "Pour plus de détails voyez le Commentaire. – On peut consulter aussi le R. P. ⟦Knabenbauer⟧, in ⟦Danielem et Baruch⟧, p. 447-450 ; M. ⟦Vigouroux⟧, Bible et Découvertes, t. IV, 4ᵉ édit. p. 342 sv."
+   ],
+   "titles": {
+    "1": "CHAP. I, 15 – II, 10. – Confession des péchés.",
+    "2": "CHAP. II, 11 – III, 8. – Prière.",
+    "3": "CHAP. III, 9 – IV, 8. – Qu’Israël recherche la vraie sagesse et se convertisse. Perseverant confiteri peccata sua et patrum suorum, obsecrantes Deum pro misericordia : Israel in captivitatem ductus est, eo quod dereliquerit viam sapientiæ quæ non invenitur a potentibus, divitibus, aut gigantibus : sed populo Israel tradita fuerat a Deo, cui omnes suæ creaturæ obediunt : additurque de Christi adventu in carnem.",
+    "4": "CHAP. IV, 30 – V, 9. – Joyeuse promesse à Jérusalem : ses fils lui reviendront. Jerusalem suam luget desolationem, hortaturque filios suos ut forti sint animo : nam sicut propter ipsorum peccata Deus eos tradidit adversariis, ita eis liberatis puniet hostes ipsorum.",
+    "5": "Jubetur Jerusalem luctum exuere, eo quod filii ejus cum ignominia ducti in captivitatem, cum gloria sint ad eam reducendi.",
+    "6": "CHAP. VI. – Introduction [vers. 1–6]. Vanité des idoles [8–72]."
+   }
+  },
+  "commentary/crampon/ba/1": {
+   "1": [
+    [
+     "",
+     "1. ⟦Les paroles du livre⟧ : elles commencent au vers. 15. – Sur la généalogie de Baruch, comp. ⟦Jér.⟧ xxxii, 12 ; xxxvii, 3 ; I ⟦Par.⟧ xv, 20. – ⟦Sédéï⟧ (Ἀσαδίας, hébreu ⟦Chasadiah⟧) ; voy. I ⟦Par.⟧ iii, 20. – ⟦Sédécias⟧, ⟦Helcias⟧, inconnus."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦La 5ᵉ année⟧ depuis la prise de Jérusalem par Nabuchodonosor (4ᵉ mois de la 11ᵉ année de Sédécias), c.-à-d. l’an 583 av. J.-C. Le mois n’est pas indiqué ; on suppose avec vraisemblance que c’est celui où la ville fut prise. Aussitôt après la catastrophe finale, Baruch avait accompagné Jérémie en Égypte ; si son maître vivait encore 5 ans après, c’est par lui qu’il aurait été envoyé à Babylone pour consoler et encourager les exilés."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Aux oreilles⟧, en présence : hébraïsme : comp. Jér. ii, 2 ; xxvi, 15. etc. ⟦Jéchonias⟧, alors prisonnier à Babylone (⟦Jér.⟧ lii, 31 ; II ⟦Rois⟧, xxv, 27). Voy. l’Introduction, p. 432-433."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Fils des rois⟧, les princes du sang de David, qui avaient été transportés avec Jéchonias. – ⟦Le fleuve Sodi⟧ (gr. Σουδ) n’est pas nommé ailleurs ; c’est peut-être l’un des canaux qui mettaient l’Euphrate en communication avec le Tigre. – L’hébreu donne le nom de fleuve (⟦nahar⟧) à des cours d’eau même de moindre importance (comp. II ⟦Rois⟧, vers. 12), et en particulier à des canaux : ⟦Is.⟧ xix, 6 ; ⟦Ps.⟧ cxxxvii, 1."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦En l’entendant⟧ est ajouté par la Vulg."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Joakim, le prêtre⟧, non le grand prêtre, mais probablement le chef des prêtres qui se trouvaient alors à Jérusalem. Un certain nombre de Juifs qui avaient échappé aux Chaldéens et s’étaient réfugiés chez les nations voisines, étaient sans doute revenus dans la capitale, et avec eux quelques prêtres et lévites. Voy. l’Introduction."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Baruch avait recouvré⟧ : Le grec dit seulement : ἐν τῷ λαβεῖν αὐτόν. Mais d’après l’ensemble du récit dans lequel Baruch joue le principal rôle, ce pronom ne saurait être rapporté à Joakim, nommé incidemment dans le verset précédent. – Le ⟦mois de Sivan⟧ commençait avec la lune de juin. On explique ainsi les données de ce verset : lorsque les vases et ustensiles d’or du temple eurent été, sous Jéchonias, pillés et emportés à Babylone par les Chaldéens, Sédécias en fit faire d’autres en argent, qui furent également pillés à la prise de Jérusalem par Nabuchodonosor ; mais comme ces derniers avaient moins de prix, ils purent être abandonnés à des particuliers de qui on les racheta pour les donner à Baruch, afin qu’il les renvoyât à Jérusalem. Quant aux vases et aux ustensiles d’or, ils furent gardés par Nabuchodonosor et ses successeurs jusqu’à la conquête de Babylone par Cyrus (⟦Dan.⟧ v, 2)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Les otages⟧ : ce mot manque dans la Vulg., qui ajoute ⟦cunctos⟧, tous, devant ⟦les grands⟧ ; ⟦l’Itala⟧ B lit ⟦vinctos⟧ au lieu de ⟦cunctos⟧, leçon préférée par les correcteurs romains de la Vulgate. La traduction des LXX τοὺς δεσμώτας qui répond à l’hébreu ⟦masgêr⟧ (⟦Jer.⟧ xxiv, 1 ; xxix, 2), paraît moins exacte. Ailleurs (II ⟦Rois⟧, xxiv, 14-16) ils traduisent exactement : celui qui enferme. – ⟦Enchaînés⟧ : ajouté par la Vulgate."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Ils dirent⟧, dans la lettre d’envoi. – ⟦Sacrifices d’expiation⟧ ou ⟦pour le péché⟧ : ⟦Lév.⟧ iv, sv.). – Des oblations non sanglantes ; manna dans le grec et la Vulg. répond à l’hébr. minchah, oblation de farine, d’encens et de vin (Lév. ii, 1 sv.). – À l’autel provisoire qu’on avait élevé sur les ruines du temple pour y offrir des sacrifices. Dans la traduction de ce verset, la Vulg. intervertit l’ordre de plusieurs mots."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Pour la vie de Nabuchodonosor : voy. Jér. xxix, 7 et comp. I Tim. ii, 1 sv. – Baltassar, son fils ou son petit-fils ; le mot hébr. ben ne marque rigoureusement que la descendance en ligne directe. Le fils aîné de Nabuchodonosor et son successeur immédiat fut Évilmérodach qui, d’après une tradition juive, était alors en disgrâce, ce qui explique qu’il soit ici passé sous silence. D’autres supposent que Nabuchodonosor avait, outre Évilmérodach, un autre fils nommé Baltassar, qui serait mort avant son père. Cette conjecture n’est pas improbable a priori ; les inscriptions de Nabopolassar, déchiffrées et publiées par le P. Strassmeyer, nous ont bien révélé l’existence d’un frère cadet de Nabuchodonosor nommé Nabusulisia, dont jusqu’ici on n’avait pas le soupçon."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Effet de la prière : le Seigneur nous donnera ; d’autres avec la Vulg., que le Seigneur nous donne, et ainsi pour les verbes suivants. – La lumière, symbole de la prospérité et de la joie. – À l’ombre, sous la protection et avec la faveur de Nabuchodonosor."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Ce livre, le livre de Baruch, qui commence à proprement parler au vers. 15. – Dans la maison du Seigneur, sur les ruines du temple, où l’on avait dressé un autel (vers. 10). – Jours de fête, ἑορτῆς, probablement les 8 jours de la fête des Tabernacles, célébrée deux mois plus tard (le 7e mois), la mission de Baruch ayant eu lieu au 5e (Lév. xxiii, 34 sv. Deut. xvi, 13 sv.). Il y avait assemblée le 1er et le 8e jour. – Jours d’assemblée, où le peuple se réunit ; opportuno de la Vulg., en gr. καιροῦ, répond à l’hébr. moʿed, assemblée."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Et vous direz :"
+    ],
+    [
+     "",
+     "15-18. Comp. Dan. ix, 7-10."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Nous avons péché ; litt., nous qui avons ; ὧν, pour οἵ, est au gén. par attraction de ἡμῶν. – Devant, en face de, contre."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Nous avons manqué de foi, ou d’obéissance : le grec correspondant à ces mots est traduit deux fois dans la Vulg. en termes différents."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Notre folie, légèreté d’esprit, imprudence."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Selon, malgré pour le sens."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Pour servir, Vulgate operari, LXX ἐργάζεσθαι, traduction servile de l’hébr. ibad. 1-2."
+    ]
+   ]
+  },
+  "commentary/crampon/ba/2": {
+   "1": [
+    [
+     "",
+     "Ces deux versets se retrouvent à peu près littéralement dans Dan. ix, 12 sv. – Nos juges, soit les Juges qui ont précédé l’époque des rois, soit plus simplement nos chefs. – Selon ce qui est écrit, etc. Voyez Lév. xxvi, 29 ; Deut. viii, 19 ; xxvii, 14. Ce membre de phrase se lie au vers. 1, ou bien aux premiers mots du verset 2."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Comp. Lament. ii, 20 ; iv, 10."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Stupéfaction : il y a en grec et en lat. pays désert, dévasté ; mais le mot hébr. (leschammah) ainsi traduit signifie plutôt étonnement, stupéfaction."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Nous avons été (Vulg.) : meilleure leçon que celle du texte reçu, ils ont été."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Comp. i, 15."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les vers. 7-17 se retrouvent en grande partie dans Dan. ix, 13-18. En grec, les deux à font difficulté ; beaucoup de manuscrits suppriment le second ; d’autres remplacent le premier par διότι, c’est pourquoi (Vulg. quia)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "De faire revenir, en donnant un sens actif à ἀποστρέψαι ; d’autres, avec la Vulg., prennent ce mot dans le sens neutre : pour que chacun de nous revienne. – Des pensées, etc Vulgate, de ses voies très mauvaises."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "A veillé sur notre malheur, litt. sur les maux, pour qu’ils nous atteignissent sûrement. Comp. Jér. i, 12 ; xxxi, 28 ; xliv, 27. – Les œuvres qu’il nous a commandées, les commandements qu’il nous a faits."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Un nom glorieux, comme on le voit en ce jour, qui subsiste jusqu’à ce jour."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Venez-nous en aide ; litt., tirez-nous du malheur. Voy. Jér. xiv, 7 sv. ; Is. xlviii, 11."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Votre nom, etc. : Israël (Jacob) est appelé de votre nom, votre peuple ; il vous appartient."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Votre demeure sainte ; quelques commentateurs rapprochant de cette expression celles de Deut. xxvi, 15 ; I Rois, viii, 32-39 ; Is. lxiii, 15, croient qu’il s’agit du sanctuaire du ciel. Mais le plus grand nombre entendent le temple sur les ruines duquel était dressé un autel pour les sacrifices. Dieu n’avait-il pas promis que là seraient son cœur et ses regards à jamais (I Rois, ix, 3) ? Que ses yeux y seraient ouverts et son nom présent pour exaucer toute prière (I Rois, viii, 29) ? N’est-ce pas aussi sur ces ruines que dans Jér. xli, 5 des pèlerins apportent leurs offrandes pour être présentées « dans la maison du Seigneur » ? – Songez à nous n’est pas dans la Vulg."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Qui rendent gloire au Seigneur, par des prières solennelles et des sacrifices, comme le font sur la terre les vivants. Le pieux roi Ézéchias fait valoir le même titre, Is. xxxviii, 18 sv. Comp. Ps. vi, 6 ; xxx, 10 ; Eccli. xvii, 22 sv."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Dans la pensée de l’auteur, ces vivants qui louent Dieu, ce sont tout d’abord les Israélites de ce temps ; voilà pourquoi ils les peint comme des malheureux. Ce portrait est celui de l’âme vraiment pénitente. Le texte grec de ce vers, est corrompu ou traduit mal l’hébreu ; nous avons suivi la Vulgate. Liaison : nous qui sommes vivants, malheureux en ce moment, nous vous louerons ; car nous n’attribuons pas votre miséricorde envers nous aux mérites de nos pères ; c’est conformément à votre parole (menaces et promesses) que vous nous avez traités."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "La Vulgate : Ce n’est pas en nous appuyant sur la justice de nos pères et de nos rois que nous répandons notre prière et que nous implorons votre miséricorde. – Le grec, suivi par la recension B de l’Itala, n’a qu’un membre : jactamus misericordiam. Par les mots τον ἔλεον le traducteur de Baruch, comme le fait plus d’une fois celui de Jérémie, a rendu servilement l’hébreu thechounah, prière. Jér. xxxvi, 7 ; xxxvii, 20 ; xxxviii, 26 ; xlii, 2."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "iv, 10. Seigneur notre Dieu."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Ainsi parle le Seigneur : voy. Jér. xxvii, 8, 11 sv. – Inclinez vos épaules sous le joug du roi de Babylone. Votre cou n’est pas dans le grec."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Je ferai … Jérusalem : la Vulg. met ces mots dans le vers. 22, en les traduisant ainsi : je vous ferai disparaître des villes, etc."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Par la peste, en grec ἀποστολῇ, litt. par un fléau envoyé de Dieu. Comme c’est ainsi que le traducteur grec de Jérémie rend le mot hébr. dèber, peste (Jér. xxxii, 36), nous sommes en droit de conclure que l’original, ici encore, avait dèber. Vulgate, emissione, que l’on traduit ordinairement, par l’exil, ce qui est contraire à l’analogie, l’exil n’étant pas nécessairement un genre de mort ; emissione traduit littéralement le grec ἀποστολή, ce qu’on envoie."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Selon votre miséricorde, en ce que vous ne nous avez pas exterminés tout à fait, comme nous l’aurions mérité (Jér. iv, 27 ; v, 10. Comp. Lament. iii, 22). Selon Maldonat, la miséricorde ici consisterait en ce que le châtiment divin a amené la conversion du peuple (vers. 30 sv.)."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "En disant : comp. Deut. xxviii, 62 sv. ; Lév. xxvi, 27 sv. Cette grande multitude, gr. Βόμβησις, correspondant sans doute à l’hébreu hamôn, multitude bruyante."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Je sais bien, en parlant ainsi. – À la tête dure, ou au cou raide. – Ils rentreront en eux-mêmes, ils se convertiront."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Voy. Ezéch. xxvi, 26 sv. Comp. Deut. xxx, 6."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Leurs maximes perverses, plus exactement leurs lois, les lois qu’ils se sont faites en opposition avec la mienne. Comp. Ezéch. xx, 25 sv."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Ejus. Quelques exemplaires de la Vulgate lisent eis. C’est une erreur typographique."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Une alliance (Vulg., une seconde alliance) éternelle : comp. Jér. xxxi, 31 sv. xxxii, 40. Cet oracle n’a été pleinement réalisé que par l’avènement du Messie et par l’institution de son Église sainte et indéfectible."
+    ]
+   ]
+  },
+  "commentary/crampon/ba/3": {
+   "1": [
+    [
+     "",
+     "La Vulg. ajoute en tête de ce verset, et maintenant. – Ἀκηδιῶν est le partic. prés. de ἀκηδιάω, non le gén. plur. de ἀκηδία."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Après ayez pitié, la Vulg. ajoute : parce que vous êtes un Dieu compatissant, et ayez pitié de nous. Comp. ii, 27."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Nous périssons, etc. Vulg., et nous, périrons-nous pour toujours !"
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Des morts d’Israël, les exilés eux-mêmes, accablés de maux et semblables à ceux qui descendent au sombre séjour : si Dieu ne vient à leur aide, c’en est fait de la nation ! Comp. vers. 11 et Ezéch. xxxvii, 12. On sait que dans le langage de l’Écriture les grandes afflictions sont souvent représentées par l’image de la mort. Ainsi I Sam. ii, 6 ; Is. lix, 10 ; Jon. ii, 17 ; Ps. xxx (29) 4 ; lxxxvi 83, 13, etc. Suivant d’autres : Écoutez les pieux Israélites, qui voyant d’avance nos malheurs dans une intuition prophétique, vous ont adressé et peut-être vous adressent encore du sein des limbes des prières se rapportant à notre triste situation. Cette interprétation semble peu en harmonie avec le contexte."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "À cette heure, litt. en ce temps où nous avons tant besoin de secours. – De votre puissance tant de fois mise en œuvre pour sauver votre peuple ; de votre nom, dont l’honneur est engagé, en quelque sorte, dans le salut d’Israël. Voy. ii, 14."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Vous avez mis, par les châtiments dont vous nous avez frappés, votre crainte, etc. – Sincèrement, litt. de tout notre cœur : ces mots ne sont pas dans la Vulg."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Des commandements qui, bien observés, procurent la véritable vie."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Tu languis ; litt. tu vieillis, mais c’est là probablement une traduction inexacte de l’hébr. balah, languir, être abattu, que les LXX rendent aussi par vieillir, Ps. xviii, 46. – Tu te souilles avec les morts, c.-à-d. tu es comme les morts, en proie, pour ainsi dire, à la corruption du tombeau ; ce membre doit exprimer la même pensée que le suivant son parallèle. Suivant d’autres, ces morts ce sont les païens au milieu desquels les Israélites sont forcés de vivre et dont le contact les souille. Jér. ii, 23 ; Ezéch. xx, 31."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Deut. xx. 13."
+    ],
+    [
+     "",
+     "Tu es compté pour rien, méprisé."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "La source de la sagesse. Dieu (Eccli. i, 4). C’est la réponse à la question du verset 10."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La voie de Dieu est celle que Dieu commande de suivre. – La paix, synonyme chez les Hébreux de prospérité et de bonheur."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "La lumière des yeux, le bonheur et la joie. Sens du verset : où se trouvent la prudence, la force, etc., là se trouve une vie longue et heureuse."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Ses trésors, l’endroit où sont cachés ses trésors (comp. Matth. xiii, 52 ; Col. ii, 3). Réponse à l’interrogation : personne autre que Dieu ; par conséquent : Dieu seul peut donner la sagesse. Puis l’auteur montre par des exemples que l’homme par lui-même ne saurait la trouver. Il commence par ces tyrans des temps antiques qui domptaient les peuples et même les animaux, prenaient même les oiseaux du ciel, et qui avaient amassé d’immenses trésors ; que sont-ils devenus ? Ils ont disparu sans avoir acquis la vraie sagesse. Comp. Job, xxviii, 13-22."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Les possessions, ou avec la Vulg. les acquisitions. Réponse sous-entendue à l’interrogation qui précède : il n’en reste rien. – Car, ou parce que : ce mot n’est pas dans la Vulg., qui continue dans tout le vers. 18 l’énumération des versets précédents."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Les jeunes gens, gr. νεώτεροι, de nouvelles générations d’hommes qui, après ceux dont on vient de parler, ont vu la lumière, c.-à-d. sont venus à la vie (comp. Job. iii, 16, 20), n’ont pas, mieux que leurs pères, connu la sagesse."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Ils étaient loin de sa voie : lire dans le grec αὐτῆς au lieu de αὐτῶν. Vulg., elle s’est tenue loin de leur présence."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Chanaan : la plupart des interprètes modernes entendent ce nom dans le sens restreint que lui donne Isaïe xxiii, 11, où il désigne la côte de Phénicie, dont les habitants étaient célèbres par leur commerce et leurs richesses. Mais l’auteur pouvait aussi bien avoir en vue le pays habité par le peuple de Dieu : même là, c’est de Dieu seul que vient la sagesse. – Théman, partie orientale de l’Idumée, renommée pour ses sages : comp. Jér. xlix, 7 ; Abd. 8."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Les fils d’Agar, les Ismaélites, habiles commerçants (Gen. xvi, 15 ; xxxvii, 25). – La prudence qui est de la terre, toute terrestre dans son principe et dans ses vues. Le mot grec οἱ après σύνεσιν ne s’explique pas. La Vulg., que nous suivons ici traduit comme s’il y avait τήν. Comme le mot manque dans plusieurs manuscrits, d’autres, avec plus de raison peut-être, préfèrent le supprimer : qui cherchent la prudence sur la terre. – Merrha, inconnu. D’après une conjecture probable, Médan. Il serait assez naturel que les Madianites, descendants d’Abraham par Cétura et grands marchands (Gen. xxxvii, 28 sv.) fussent nommés ici, comme parfois ailleurs, avec les Ismaélites. – Théman, ville d’Arabie, différente de celle du vers. 22, ou peut-être une tribu commerçante de l’Arabie septentrionale, issue de Théma, fils d’Ismaël (Gen. xxv, 15 ; Jér. xxv, 23). – Les interprètes de paraboles, les auteurs de littérature sapientiale, – le maschal des Hébreux. En grec μυθολόγοι. Certains critiques rationalistes ont cru à tort que ce terme – propre selon eux au grec alexandrin – trahit une rédaction postérieure à l’époque de Baruch."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "La maison de Dieu, le monde, œuvre de Dieu et rempli de sa présence."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Ces géants fameux : allusion à Gen. vi, 1 sv. Comp. Sag. xiv, 6 ; Eccli. xvi, 8. Job, xxii, 15. D’une manière générale l’allusion comprend les diverses populations géantes dont les livres sacrés font mention : tels les Énacim et les Raphaïm (Nombr. viii, 34) de la race desquels descendait Og, le roi de Basan (Deut. iii, 11 ; Jos. xii, 4 ; xiii, 12), les Émim (Deut. ii, 10 sv.), encore florissants du temps d’Abraham (Gen. xiv, 5 sv.), et les Zomzomim (Deut. ii, 20)."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Ce n’est pas eux, mais Israël, etc."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Ils ont péri dans les eaux du déluge."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Qui a passé la mer, comme font les marchands qui vont chercher au loin des choses précieuses."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "La lumière, le soleil personnifié."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Elles sont dans la joie, d’obéir au Créateur : comp. vers. 35 ; selon d’autres : elles brillent de tout leur éclat."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "Il, Dieu, a apparu (parfait prophétique) dans la personne du Verbe incarné : comp. Jean, i, 14 ; Tit. ii, 11 ; iii, 4 ; Hébr. i, 1. Toutefois, de bons exégètes pensent que le sujet de la phrase est « la sagesse. » Le grec porte, au neutre, μετὰ τοῦτο : après que Dieu eut de la sorte donné la sagesse à son peuple (Eccli. xxiv, 10 sv.), elle apparut en personne et conversa avec les hommes. Cette manière d’entendre le v. 37 semble mieux en harmonie avec le contexte précédent où il est toujours question de la sagesse, et avec iv, 1. – Telle est l’opinion de Mald. Malv. Corn. Lapierre, Calmet, Estius, et le P. Knabenbauer. Du reste, comme le Verbe incarné est la Sagesse personnelle, l’interprétation Messianique reste donc entière : Knabenbauer, p. 488-489, cite 26 Pères qui ont interprété ce passage de Notre-Seigneur Jésus-Christ. Comp. Prov. viii, 12 ; Sag. vii, 22 ; Eccli. xxiv, 5 sv."
+    ]
+   ]
+  },
+  "commentary/crampon/ba/4": {
+   "1": [
+    [
+     "",
+     "La sagesse (grec αὕτη) n’est pas autre chose que le livre des commandements de Dieu, et c’est là qu’elle se trouve. Comp. Deut. iv, 6. – La loi mosaïque qui, dans sa partie spirituelle, est complétée par l’Évangile, doit subsister à jamais."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Ta gloire⟧, celle d’être le peuple de Dieu, d’avoir une loi donnée par lui, de posséder la sagesse. – ⟦Tes avantages⟧, grec τὰ συμφέροντά σοι. Vulg. ⟦ta dignité⟧."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Mon peuple⟧, ou, d’après d’autres manuscrits suivis par la Vulg., ⟦peuple de Dieu⟧. – ⟦Souvenir d’Israël :⟧ faibles et réduits à un petit nombre, c’est vous qui conservez la mémoire et le nom d’Israël, et à ce titre Dieu vous garde précieusement."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Vendus, livrés par moi."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Qui vous a faits : la Vulg. ajoute, le Dieu éternel, mots qui, dans le grec, ne viennent qu’au verset suiv. – Aux démons : il y avait probablement en hébr. schédim (Deut. xxxii, 17 ; Ps. cvi, 37) idoles, que les LXX traduisent ordinairement par démons (hébr. ʾelilim, gr. δαιμόνια)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Vous avez contristé, en attirant sur vous par vos péchés le châtiment divin, Jérusalem, personnifiée comme mère des Israélites."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voisines, villes et bourgades voisines de Sion"
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Après captivité, la Vulg. ajoute, de mon peuple."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "D’un grand nombre de mes fils."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Conformément à sa justice, en se conformant à sa volonté souverainement juste."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Qu’elles viennent se lamenter avec moi, unir leurs larmes aux miennes. – Qu’elles se souviennent ; litt., souvenez-vous, changement de personne amené par la vivacité du discours, familier aux écrivains hébreux."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Comp. Deut. xxviii, 49 sv."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Les bien-aimés de la veuve, les fils de Jérusalem, qui continue de parler dans tous ces versets."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Tour plaintif de l’élégie."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Le sac de la supplication, le vêtement sombre et grossier qui convient aux jours de deuil et de supplication."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "22. αἰωνίῳ Vulg., j’espère à jamais. La leçon du grec ἐπὶ τῷ αἰωνίῳ est préférable ; les deux membres suivants offrent le même exemple de l’adjectif pris substantivement."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Votre captivité ; la Vulg. ajoute, venant de Dieu. – Laquelle vous viendra, etc., en manifestant avec éclat la gloire de l’Éternel. Vulg., vous viendra avec… et un éclat éternel."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Votre ennemi, litt. ton ennemi : changement de personne, comme au vers. 14."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Mes fils les plus délicats, élevés délicatement : ce qu’il ne faut pas prendre ici en mauvaise part."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Qui vous a envoyé tous ces maux ; Vulg., qui vous a conduits (en exil) ?"
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Éternelle, d’une durée illimitée."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Ton nom de cité de Jéhovah, cité du Saint (Is. lii, 1 ; lx, 14). – Te consolera par les faits, en te rendant tes enfants."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Malheureux ceux, malheur à ceux, le malheur les attend. Vulg., les méchants qui l’ont tourmentée périront."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Malheureuse celle : Babylone."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Des esprits mauvais, qui se plaisent au milieu des ruines : comp. Is. xiii, 21 ; xxxiv, 14 ; Apoc. xviii, 2 ; Matth. xii, 43."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "De l’Orient jusqu’à l’Occident, de tous les points de la terre. – De la gloire de Dieu, que leur retour fait éclater parmi les nations. Is. xii, 6."
+    ]
+   ]
+  },
+  "commentary/crampon/ba/5": {
+   "1": [
+    [
+     "",
+     "Comp. iv, 20."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Manteau, litt. diploïs, ample vêtement qui fait deux fois le tour du corps. – De la justice, vertu morale : comp. vers. 4. – Mitre, ornement de tête porté par les femmes (Judith, x, 3 ; xvi, 10), ce qui convient à Jérusalem personnifiée. »"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Au lieu de suum in te, de la Vulg., il y a en grec seulement tuum."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Paix, bonheur, fruit de ta justice ; Splendeur, éclat, magnificence, fruit de ta piété. Jérusalem aura désormais la paix et l’honneur comme récompense de sa justice et de sa piété."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Comme un trône royal ; Vulg. d’après plusieurs manuscrits, comme des enfants de roi."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Sans péril, sûrement ; Vulg., rapidement. Comp. Is. xl, 4 ; Luc. iii, 5. – Pour, de manière à faire éclater la gloire de Dieu."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ont prêté : le prophète voit la chose comme déjà faite."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "À la lumière de sa gloire, ou, avec la Vulg., de sa majesté : allusion à la colonne de feu qui guidait les Israélites dans le désert. – Une justice, qui se manifeste dans l’accomplissement des promesses de Dieu à son peuple. – Qui viennent de lui-même : les mérites d’Israël ne sont pour rien dans ces bienfaits de Dieu. Le regard du prophète embrasse la période tout entière qui s’ouvre par le retour et va, en passant par des phases diverses, jusqu’à la création de l’Alliance nouvelle. Pour lui c’est un seul et même tableau. Voyez sur cette particularité du langage prophétique notre introduction générale aux prophètes."
+    ]
+   ]
+  },
+  "commentary/crampon/ba/6": {
+   "1": [
+    [
+     "",
+     "Captifs qui allaient être emmenés : les prisonniers étaient encore à Ribla (II Rois, xxv, 20)."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Sept générations. Jérémie (xxix, 10) assigne à la captivité une durée de 70 ans ; comment faut-il entendre ces sept générations ? Quelques interprètes rapportent cette indication à un retour d’exilés postérieur à celui qui eut lieu sous Cyrus ; d’autres supposent une faute de copiste ; il est peut-être plus simple d’entendre cette expression en un sens indéterminé. Le grec γενεά traduirait l’hébreu Dôr = période indéterminée. Sept périodes c.-à-d. longtemps."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Ces étrangers ; Vulg., les actions de ces étrangers ; le mot factis n’est pas dans le grec."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Mon ange, l’ange gardien d’Israël, l’archange Michel (Dan. x, 13, 21 ; xii, 1. Comp. Exod. xxiii, 22 sv. ; xxxiii, 2). – Il prend soin : d’autres, avec la Vulg., et je (Dieu) rechercherai, c.-à-d. je vengerai votre vie, si l’on vous met à mort."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Dans leur maison, la maison des prostituées. Ou bien : des prostituées qui vivent sous le même toit que les prêtres ; mieux peut-être : sous le même toit que les dieux, dans les temples, chose ordinaire chez les anciens peuples de l’Orient. – La Vulg. traduit la dernière partie du verset : et lorsque les prostituées leur ont rendu cet argent, ils en parent de nouveau leurs dieux."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Vers ; selon d’autres, carie."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Contre l’ennemi qui, la ville prise, enlevait les dieux qui s’y trouvaient. « Ce type de représentation où Mardouk tient un sceptre court à la main est fréquent sur les cylindres ; on représente aussi Mardouk tenant à la main un glaive ou harpé. » (Lenormant, Les premières Civilisations, II, p. 172)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Ainsi en est-il de leurs dieux : tant que l’idole est entière, elle est considérée comme un dieu ; brisée, elle n’est plus rien."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Une maison, un temple, ou bien une maison particulière, dont l’idole est la divinité tutélaire."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Sur un homme, d’après la Vulg., enfermé dans son sépulcre."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Vulg., ils leur allument des lampes, et en grand nombre, et ces dieux, etc."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Ils sont ; en gr. ἔστι : pour εἰσί : l’auteur a dans l’esprit l’idée d’une statue. – Leur cœur, leur intérieur, le dedans du bois dont ils sont faits. – Reptiles, toutes sortes de vers et d’insectes."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "La maison, comme au vers. 16."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "La rouille : expression impropre du langage populaire, quand il s’agit de l’or. Comp. Jacq. v, 3."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Comp. Jér. x, 14 ; Baruch, ii, 17."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Ceux qui les servent semble désigner plutôt les ministres du culte que les adorateurs en général. Comp. vers. 39."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "À des morts qui ne jouissent pas des aliments qu’on dépose sur leurs tombeaux."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Et ne donnent rien, etc. : le contraire avait lieu dans les repas sacrés des Israélites (Deut. xiv, 28 sv.)."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Dans un état impur. La loi juive interdisait l’entrée du temple aux femmes qui se trouvaient dans l’un de ces deux cas (Lév. xii, 4 ; xv, 19 etc.)."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Et pourquoi, etc. Réponse sous-entendue : il n’y a aucune raison pour cela ; car que voyons-nous ? Des femmes, etc. D’autres : est-ce parce que des femmes, etc. ; l’interrogation se continuerait ainsi jusqu’au vers. 33. – ⟦Leurs offrandes⟧, principalement d’aliments : comp. ⟦Dan.⟧ xiv, 10. Les femmes juives étaient exclues de tous les soins du culte proprement dit."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Sont assis⟧ ; il y a en grec διφρεύουσιν, ⟦sont portés sur des chars⟧, ce qui ne s’explique pas. Peut-être la vraie leçon est-elle διημερεύουσιν, ⟦passent la journée⟧. – ⟦La tunique déchirée⟧ et tous les autres signes de deuil, en l’honneur sans doute de dieux qui mouraient pour ressusciter ensuite, comme Adonis, dont le culte était répandu dans tout l’Orient. Ces pratiques de deuil étaient interdites aux prêtres juifs (⟦Lev.⟧ xxi, 5)."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Ils rugissent⟧, comme les prêtres de Baal (⟦I Rois⟧, xviii, 28), en invoquant leurs idoles. – ⟦Festin mortuaire⟧, où l’on se lamentait sur la perte du défunt. Comp. ⟦Jér.⟧ xvi, 7."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Ni même une pièce de monnaie⟧ ; Vulg., ni rendre le mal."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "⟦Aux rochers⟧, durs et insensibles, incapables de se mouvoir."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦Les déshonorent⟧, en demandant à leurs idoles des choses qu’elles sont incapables de faire, ce qui fait éclater leur impuissance. – ⟦Ils le présentent à Bel⟧, grand dieu des Chaldéens ; plus littéralement peut-être : ⟦ils apportent la statue de Bel et lui demandent que le muet parle⟧. – ⟦Entendre quelque chose⟧ ; la Vulg. ajoute, ⟦lui qui n’a pas le mouvement⟧."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Elles n’ont pas le sentiment ; d’autres, ils n’ont pas d’intelligence. Vulg. : et eux, les Chaldéens, comprenant l’impuissance de leurs idoles, les abandonnent et les méprisent, car elles n’ont pas le sentiment."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "42-43. Un passage d’Hérodote (i, 199. Comp. Strabon, xvi, 1) nous fournit l’explication la plus vraisemblable de ces deux versets. Toute femme de Babylone devait, une fois en sa vie, se rendre au temple de Mylitta (la Vénus du pays) pour s’y livrer à un étranger. La tresse de jonc autour de leur tête était un signe de cette obligation et de leur intention de la remplir. Assises sur le chemin, dans les allées qui entouraient le temple, elles brûlaient un gâteau de farine grossière (Théocr. Id. ii, 33), peut-être quelque philtre, une sorte de charme pour provoquer le désir (Vulg. des noyaux d’olives, un mets composé de ces noyaux écrasés). Ce qu’elles regardaient comme un devoir religieux une fois accompli, la tresse de jonc était rompue, pour signifier qu’elles étaient libres."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "⟦Entrainée⟧, par suite d’une feinte résistance, ordinaire aux courtisanes."
+    ]
+   ],
+   "45": [
+    [
+     "",
+     "sv. Comp. Is. xl, 19 ; Jér. x, 3. ⟦Des artisans⟧ : le mot se dit surtout des ouvriers en bois. – ⟦Les ouvriers⟧ ; Vulg. ⟦les prêtres⟧."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Dans la Vulg., au lieu de ⟦esse dii⟧, il faudrait ⟦esse multi temporis⟧."
+    ]
+   ],
+   "47": [
+    [
+     "",
+     "⟦Ils⟧, les ouvriers."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "⟦Aucune œuvre divine⟧, aucune des œuvres qu’un Dieu seul peut faire, comme de donner la vue aux aveugles, la parole aux muets."
+    ]
+   ],
+   "51": [
+    [
+     "",
+     "Lire au commencement du verset : τίνι οὖν οὐ. La Vulgate ajoute quelques mots répétés du vers. 50."
+    ]
+   ],
+   "53": [
+    [
+     "",
+     "⟦Dans leurs propres affaires⟧, litt. pour eux-mêmes. Le manuscrit d’Alex. et d’autres lisent αὐτῶν, c.-à-d. dans les affaires des hommes. – ⟦À des corneilles⟧, dont le vol lourd et pénible ne leur permet pas de s’élever bien haut dans les airs. D’autres autrement."
+    ]
+   ],
+   "58": [
+    [
+     "",
+     "58-62. Les idoles sont inférieures en utilité, en beauté, en puissance, à différentes choses auxquelles on les compare."
+    ],
+    [
+     "",
+     "⟦Dont le maître peut se servir⟧, Vulg. ⟦se glorifie⟧."
+    ]
+   ],
+   "65": [
+    [
+     "",
+     "Maudire, bénir, contribuer à renverser les rois ou à les affermir sur son trône"
+    ]
+   ],
+   "66": [
+    [
+     "",
+     "Des signes, heureux ou funestes, des événements futurs. Comp. Jér. x, 2 ; Matth. xvi, 1 ; Jean, ii, 18."
+    ]
+   ],
+   "67": [
+    [
+     "",
+     "Trouver un abri ; Vulg., fuir sous un toit."
+    ]
+   ],
+   "69": [
+    [
+     "",
+     "Un épouvantail pour les oiseaux n’empêche pas les voleurs."
+    ]
+   ],
+   "70": [
+    [
+     "",
+     "Buisson d’épines, Vulg. aubépine. – Un ⟦Ileu obscur⟧, peut-être le tombeau. La comparaison porte sur l’absence de sensibilité."
+    ]
+   ],
+   "71": [
+    [
+     "",
+     "⟦Le marbre⟧, Vulg. ⟦l’écarlate⟧. – ⟦Une honte⟧ : on se moquera d’un dieu pourri ou mutilé ; ou bien : on sera confus de l’avoir adoré."
+    ]
+   ],
+   "72": [
+    [
+     "",
+     "⟦L’homme juste vaut mieux⟧ que l’adorateur des idoles ; il ne sera pas exposé aux déceptions de ceux qui mettent en elles leur confiance. Le traducteur syriaque ajoute pour compléter la pensée : ⟦il attend le Seigneur⟧ son Dieu."
+    ]
+   ]
+  }
+ }
+}

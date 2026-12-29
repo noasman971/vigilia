@@ -1,0 +1,30 @@
+{
+ "parts": {
+  "mass/french": {
+   "canon|caption:commemoratioprodefunctis": {
+    "page": "vue 220",
+    "text": "Mémoire des morts"
+   },
+   "canon|caption:commemoratioprovivis": {
+    "page": "vue 213",
+    "text": "Mémoire des vivants"
+   },
+   "canon|mementoetiamdominefamulorumfamularumquetuarumetquinospraecesseruntcumsignofideietdormiuntinsomnopacisipsisdomineetomnibusinchristoquiescentibuslocumrefrigeriilucisetpacisutindulgeasdeprecamurpereundemchristumdominumnostrumamen": {
+    "page": "vue 220",
+    "text": "Souvenez-vous aussi, Seigneur, de vos serviteurs et de vos servantes N. et N., qui nous ont précédés avec le signe de la foi, et qui dorment du sommeil de la paix. Nous vous supplions, Seigneur, de leur accorder par votre miséricorde, à eux et à tous ceux qui reposent en Jésus-Christ, le lieu du rafraîchissement, de la lumière et de la paix. Par J.-C. N.-S. Ainsi soit-il."
+   },
+   "canon|peripsumetcumipsoetinipsoesttibideopatriomnipotentiinunitatespiritussanctiomnishonoretgloria": {
+    "page": "vue 222",
+    "text": "et c’est par lui, avec lui et en lui que tout honneur et toute gloire vous sont rendus, ô Dieu, Père tout-puissant, en l’unité du Saint-Esprit."
+   },
+   "canon|peromniasculasaeculorum": {
+    "page": "vue 222",
+    "text": "Dans tous les siècles des siècles."
+   },
+   "canon|signed:amen": {
+    "page": "vue 222",
+    "text": "Ainsi soit-il."
+   }
+  }
+ }
+}

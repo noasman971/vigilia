@@ -13,7 +13,13 @@ import {
   writeLineFingerprints,
   type LineFingerprintsFile,
 } from '../../src/liturgy/oracle-fingerprints.ts';
-import { createMassLine, createOfficeLine, createProperLine, toCanonicalJson } from './oracle-fixtures.ts';
+import {
+  createMassLine,
+  createOfficeLine,
+  createOrdinaryLines,
+  createProperLine,
+  toCanonicalJson,
+} from './oracle-fixtures.ts';
 
 function sha16(text: string): string {
   return createHash('sha256').update(text).digest('hex').slice(0, 16);
@@ -44,6 +50,23 @@ describe('computeUnitFingerprints', () => {
       '2026-01-02|missa:1',
       '2026-01-02|missa:2',
     ]);
+  });
+
+  test('ordinaire : une unité par messe ; un texte ou une prière qui change se voit, sa place non', () => {
+    const compute = (prayer: string, scripts: Record<string, string>) => {
+      const masses = Object.entries(scripts).map(([date, script]) => ({ date, script, calls: {} }));
+      const lines = createOrdinaryLines({ '$Oratio ficta': prayer }, masses).map(toCanonicalJson);
+      return computeUnitFingerprints(`${lines.join('\n')}\n`, 'ordinary');
+    };
+    const reference = compute('Textus.', { '2026-01-01': 'Primus.', '2026-01-02': 'Primus.' });
+    expect(Object.keys(reference)).toEqual(['2026-01-01|ordinary:1', '2026-01-02|ordinary:1']);
+    // Même texte défini plus tôt ou plus tard : la seconde messe garde son empreinte.
+    const moved = compute('Textus.', { '2026-01-01': 'Secundus.', '2026-01-02': 'Primus.' });
+    expect(moved['2026-01-02|ordinary:1']).toBe(reference['2026-01-02|ordinary:1']);
+    expect(moved['2026-01-01|ordinary:1']).not.toBe(reference['2026-01-01|ordinary:1']);
+    const prayed = compute('Alter.', { '2026-01-01': 'Primus.', '2026-01-02': 'Primus.' });
+    expect(prayed['2026-01-01|ordinary:1']).not.toBe(reference['2026-01-01|ordinary:1']);
+    expect(prayed['2026-01-02|ordinary:1']).not.toBe(reference['2026-01-02|ordinary:1']);
   });
 
   test('ligne sans date : erreur', () => {

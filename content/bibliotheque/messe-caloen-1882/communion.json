@@ -1,0 +1,722 @@
+{
+ "parts": {
+  "mass/french": {
+   "communion|aboccultismeismundamedomineetabalienisparceservotuo": {
+    "page": "tome I, vue 369",
+    "text": "Purifiez-moi, Seigneur, de mes péchés secrets, et préservez votre serviteur du commerce de ceux qui vous sont étrangers."
+   },
+   "communion|acceptabissacrificiumiustitiaeoblationesetholocaustasuperaltaretuumdomine": {
+    "page": "tome II, vue 302",
+    "text": "Vous agréerez le sacrifice de justice, les offrandes et les holocaustes sur votre autel, Seigneur."
+   },
+   "communion|adversummeexercebanturquisedebantinportaetinmepsallebantquibibebantvinumegoveroorationemmeamadtedominetempusbeneplacitideusinmultitudinemisericordiaetuae": {
+    "page": "tome I, vue 532",
+    "text": "Ceux qui étaient assis sur leur tribunal parlaient contre moi ; les buveurs me prenaient pour le sujet de leurs chants d’insulte ; pour moi, Seigneur, je dirige ma prière vers vous ; ô Dieu, il est temps de montrer votre bienveillance, selon l’étendue de votre miséricorde"
+   },
+   "communion|amendicovobisquidquidorantespetitiscreditequiaaccipietisetfietvobis": {
+    "page": "tome II, vue 382",
+    "text": "En vérité, je vous le dis, tout ce que vous demanderez dans vos prières, croyez que vous le recevrez et cela vous sera accordé."
+   },
+   "communion|amendicovobisquoduniexminimismeisfecistismihifecistisvenitebenedictipatrismeipossideteparatumvobisregnumabinitiosculi": {
+    "page": "tome II, vue 540",
+    "text": "En vérité je vous le dis : ce que vous avez fait au moindre des miens, c’est à moi que vous l’avez fait : Venez les bénis de mon Père, possédez le royaume qui vous a été préparé dès le commencement du monde."
+   },
+   "communion|amendicovobisquodvosquireliquistisomniaetsecutiestismecentuplumaccipietisetvitamaeternampossidebitis": {
+    "page": "tome II, vue 577",
+    "text": "Je vous le dis en vérité, vous qui avez abandonné toutes choses pour me suivre, vous recevrez le centuple, et la vie éternelle sera votre partage."
+   },
+   "communion|auferameopprobriumetcontemptumquiamandatatuaexquisividominenamettestimoniatuameditatiomeaest": {
+    "page": "tome II, vue 341",
+    "text": "Otez de moi l’opprobre et le mépris, parce que j’ai recherché vos commandements, ô Seigneur ; car votre loi est le sujet de ma méditation."
+   },
+   "communion|beatavisceramariaevirginisquaeportaveruntaeternipatrisfilium": {
+    "page": "tome II, vue 1116",
+    "text": "Heureuses les entrailles de la Vierge Marie, qui ont porté le Fils du Père éternel."
+   },
+   "communion|beatavisceramariaevirginisquaeportaveruntaeternipatrisfiliumalleluia": {
+    "page": "tome II, vue 994",
+    "text": "Heureuses les entrailles de la Vierge Marie, qui ont porté le Fils du Père éternel, alleluia."
+   },
+   "communion|beatimundocordequoniamipsideumvidebuntbeatipacificiquoniamfiliideivocabunturbeatiquipersecutionempatiunturpropteriustitiamquoniamipsorumestregnumcoelorum": {
+    "page": "tome I, vue 810",
+    "text": "Heureux ceux qui ont le cœur pur, parce qu’ils verront Dieu ; heureux les pacifiques parce qu’ils seront appelés les enfants de Dieu ; heureux ceux qui souffrent persécution pour la justice, parce que le royaume des Cieux leur appartient."
+   },
+   "communion|beatusservusquemcumveneritdominusinveneritvigilantemamendicovobissuperomniabonasuaconstitueteum": {
+    "page": "tome II, vue 906",
+    "text": "Heureux le serviteur que son maître à son arrivée trouvera veillant. En vérité, je vous le dis, il l’établira sur tous ses biens."
+   },
+   "communion|beatusservusquemcumveneritdominusinveneritvigilantemamendicovobissuperomniabonasuaconstitueteumalleluia": {
+    "page": "tome II, vue 906",
+    "text": "Heureux le serviteur que son maître à son arrivée trouvera veillant. En vérité, je vous le dis, il l’établira sur tous ses biens."
+   },
+   "communion|benedicimusdeumcoelietcoramomnibusviventibusconfitebimureiquiafecitnobiscummisericordiamsuam": {
+    "page": "tome II, vue 957",
+    "text": "Nous bénissons le Dieu du ciel et nous chanterons sa gloire devant tous ceux qui vivent ; car il a agi envers nous dans sa miséricorde."
+   },
+   "communion|benediciteomnesangelidominidominumhymnumdiciteetsuperexaltateeuminscula": {
+    "page": "tome II, vue 766",
+    "text": "Anges du Seigneur bénissez tous le Seigneur, chantez ses louanges et exaltez-le dans tous les siècles."
+   },
+   "communion|benediciteomnesangelidominidominumhymnumdiciteetsuperexaltateeuminsculaalleluia": {
+    "page": "tome II, vue 760",
+    "text": "Anges du Seigneur, bénissez tous le Seigneur ; chantez ses louanges et exaltez-le dans tous les siècles."
+   },
+   "communion|cantabodominoquibonatribuitmihietpsallamnominidominialtissimi": {
+    "page": "tome II, vue 271",
+    "text": "Je chanterai au Seigneur qui m’a accordé tant de biens, et je célébrerai dans mes cantiques le nom du Seigneur très-haut."
+   },
+   "communion|cantatedominoalleluiacantatedominoetbenedicitenomeneiusbenenuntiatededieindiemsalutareeiusalleluiaalleluia": {
+    "page": "tome II, vue 169",
+    "text": "Chantez au Seigneur, alleluia ; chantez au Seigneur et bénissez son nom ; célébrez chaque jour le salut qu’il nous donne, alleluia, alleluia."
+   },
+   "communion|caroenimmeavereestcibusetsanguismeusvereestpotusquimanducatmeamcarnemetbibitmeumsanguineminmemanetetegoinillo": {
+    "page": "tome II, vue 973",
+    "text": "Ma chair est véritablement une nourriture, et mon sang est véritablement un breuvage. Celui qui mange ma chair et boit mon sang demeure en moi, et je demeure en lui."
+   },
+   "communion|christusresurgensexmortuisiamnonmorituralleluiamorsilliultranondominabituralleluiaalleluia": {
+    "page": "tome II, vue 134",
+    "text": "Le Christ ressuscité ne meurt plus, alleluia : la mort n’aura plus d’empire sur lui, alleluia, alleluia."
+   },
+   "communion|christussemeloblatusestadmultorumexhauriendapeccatasecundosinepeccatoapparebitexspectantibusseinsalutem": {
+    "page": "tome II, vue 582",
+    "text": "Une première fois, le Christ s’est offert pour effacer les péchés de la multitude ; une seconde fois il apparaîtra, non plus pour expier les péchés, mais pour le salut de ceux qui l’attendent."
+   },
+   "communion|circuiboetimmolabointabernaculoeiushostiamiubilationiscantaboetpsalmumdicamdomino": {
+    "page": "tome II, vue 287",
+    "text": "Après une marche sacrée j’offrirai dans son tabernacle un sacrifice de justification, je chanterai des cantiques au Seigneur."
+   },
+   "communion|comeditepinguiaetbibitemulsumetmittiteparteshisquinonpraeparaveruntsibisanctusenimdiesdominiestnolitecontristarigaudiumetenimdominiestfortitudonostra": {
+    "page": "tome II, vue 336",
+    "text": "Mangez des viandes succulentes, buvez du vin mêlé de miel, et faites-en part à ceux qui n’ont rien apprêté ; car c’est le saint jour du Seigneur ; et ne vous attristez pas, car la joie du Seigneur est notre force."
+   },
+   "communion|communicanteschristipassionibusgaudeteutinrevelationegloriaeeiusgaudeatisexsultantesalleluia": {
+    "page": "tome II, vue 463",
+    "text": "Réjouissez-vous de participer aux souffrances de Jésus-Christ, afin que vous soyez aussi comblés de joie dans la manifestation de sa gloire."
+   },
+   "communion|confundantursuperbiquiainiusteiniquitatemfeceruntinmeegoauteminmandatistuisexerceborintuisiustificationibusutnonconfundar": {
+    "page": "tome II, vue 827",
+    "text": "Que mes ennemis superbes soient confondus puisqu’ils m’ont persécuté avec injustice ; quant à moi je m’exercerai à accomplir vos préceptes et vos ordonnances afin que je ne sois pas confondu au dernier jour."
+   },
+   "communion|cormeumetcaromeaexsultaveruntindeumvivum": {
+    "page": "tome II, vue 506",
+    "text": "Mon cœur et ma chair ont tressailli pour le Dieu vivant."
+   },
+   "communion|cormeumetcaromeaexsultaveruntindeumvivumalleluia": {
+    "page": "tome II, vue 506",
+    "text": "Mon cœur et ma chair ont tressailli pour le Dieu vivant."
+   },
+   "communion|cuminvocaremteexaudistimedeusiustitiaemeaeintribulationedilatastimemisereremihidomineetexaudiorationemmeam": {
+    "page": "tome I, vue 292",
+    "text": "Au milieu de ma prière, ô Dieu de ma justice, vous m’avez exaucé ; vous m’avez soulagé quand j’étais dans l’affliction ; ayez pitié de moi, Seigneur, et exaucez ma prière."
+   },
+   "communion|cumsanctistuisinaeternumquiapiuses": {
+    "page": "tome I, vue 1063",
+    "text": "Avec vos Saints dans tous les siècles, Seigneur, car vous êtes bon."
+   },
+   "communion|cumveneritparaclitusspiritusveritatisillearguetmundumdepeccatoetdeiustitiaetdeiudicioalleluiaalleluia": {
+    "page": "tome II, vue 165",
+    "text": "Lorsque le Paraclet, Esprit de vérité, sera venu, il convaincra le monde sur le péché, la justice et le jugement, alleluia, alleluia."
+   },
+   "communion|dataestmihiomnispotestasincoeloetinterraalleluiaeuntesdoceteomnesgentesbaptizanteseosinnominepatrisetfiliietspiritussanctialleluiaalleluia": {
+    "page": "tome II, vue 143",
+    "text": "Toute puissance m’a été donnée au ciel et sur la terre, alleluia ; allez et enseignez toutes les nations, les baptisant au nom du Père, et du Fils, et du Saint-Esprit, alleluia, alleluia."
+   },
+   "communion|dateetdabiturvobismensurambonametconfertametcoagitatametsupereffluentemdabuntinsinumvestrum": {
+    "page": "tome II, vue 793",
+    "text": "Donnez et on vous donnera ; on versera dans votre sein une bonne mesure pressée et remuée, et débordant de toutes parts."
+   },
+   "communion|defructuoperumtuorumdominesatiabiturterrauteducaspanemdeterraetvinumlaetificetcorhominisutexhilaretfacieminoleoetpaniscorhominisconfirmet": {
+    "page": "tome II, vue 310",
+    "text": "La terre sera rassasiée du fruit de vos ouvrages, Seigneur ; vous faites sortir le pain de la terre, et le vin qui réjouit le cœur de l’homme. Vous lui donnez l’huile qui répand la joie sur son visage, et le pain qui fortifie son cœur."
+   },
+   "communion|descenditiesuscumeisetvenitnazaretheteratsubditusillis": {
+    "page": "tome II, vue 1122",
+    "text": "Et il descendit avec eux et vint à Nazareth ; et il leur était soumis."
+   },
+   "communion|dicitdominusimpletehydriasaquaetfertearchitriclinocumgustassetarchitriclinusaquamvinumfactamdicitsponsoservastibonumvinumusqueadhuchocsignumfecitiesusprimumcoramdiscipulissuis": {
+    "page": "tome I, vue 220",
+    "text": "Le Seigneur dit : Emplissez d’eau ces vases, et portez-les au maître d’hôtel. Celui-ci ayant goûté de cette eau qui avait été changée en vin, dit à l’époux : Vous avez réservé jusqu’à cette heure le bon vin. Ce fut là le premier des miracles que fit Jésus en présence de ses disciples."
+   },
+   "communion|dicitepusillanimesconfortaminietnolitetimereeccedeusnostervenietetsalvabitnos": {
+    "page": "tome I, vue 128",
+    "text": "Dites à mon peuple : Vous qui avez le cœur abattu, prenez courage et ne craignez point : voici notre Dieu qui vient, et il nous sauvera."
+   },
+   "communion|dicovobisgaudiumestangelisdeisuperunopeccatorepoenitentiamagente": {
+    "page": "tome II, vue 275",
+    "text": "Je vous le dis : il y a de la joie chez les Anges de Dieu pour un pécheur faisant pénitence."
+   },
+   "communion|diffusaestgratiainlabiistuisproptereabenedixittedeusinaeternumetinsculumsculi": {
+    "page": "tome II, vue 944",
+    "text": "La grâce est répandue sur vos lèvres : c’est pourquoi Dieu vous a bénie pour l’éternité et pour tous les siècles."
+   },
+   "communion|dilexistiiustitiametodistiiniquitatemproptereaunxittedeusdeustuusoleolaetitiaepraeconsortibustuis": {
+    "page": "tome II, vue 928",
+    "text": "Vous avez aimé la justice et haï l’iniquité ; c’est pour cela que le Seigneur votre Dieu a répandu sur vous une onction de joie, de préférence à toutes vos égales."
+   },
+   "communion|dilexistiiustitiametodistiiniquitatemproptereaunxittedeusdeustuusoleolaetitiaepraeconsortibustuisalleluia": {
+    "page": "tome II, vue 944",
+    "text": "Vous avez aimé la justice et haï l’iniquité. A cause de cela, le Seigneur votre Dieu a répandu sur vous une onction de joie, de préférence à toutes vos égales."
+   },
+   "communion|dominedeusmeusintesperaviliberameabomnibuspersequentibusmeeteripeme": {
+    "page": "tome I, vue 319",
+    "text": "Seigneur mon Dieu, c’est en vous que j’ai mis mon espérance ; délivrez-moi de tous ceux qui me persécutent, et sauvez-moi."
+   },
+   "communion|dominedominusnosterquamadmirabileestnomentuuminuniversaterra": {
+    "page": "tome II, vue 254",
+    "text": "Seigneur notre Dieu, combien est admirable votre nom par toute la terre !"
+   },
+   "communion|dominememoraboriustitiaetuaesoliusdeusdocuistimeaiuventutemeaetusqueinsenectametseniumdeusnederelinquasme": {
+    "page": "tome II, vue 326",
+    "text": "Seigneur, je ne m’occuperai que des œuvres de votre justice ; c’est vous, ô Dieu, qui dès ma jeunesse, m’avez instruit. Jusque dans ma vieillesse, Seigneur, ne m’abandonnez pas."
+   },
+   "communion|dominequinquetalentatradidistimihieccealiaquinquesuperlucratussumeugeserveboneetfidelisquiainpaucafuistifidelissupramultateconstituamintraingaudiumdominitui": {
+    "page": "tome II, vue 630",
+    "text": "Seigneur, vous m’avez confié cinq talents, en voici cinq autres en plus, que j’ai gagnés. Fort bien, serviteur bon et fidèle ; parce que vous avez fidèlement administré des biens peu importants, je vous établirai sur beaucoup d’autres, entrez dans la joie de votre Seigneur."
+   },
+   "communion|dominequishabitabitintabernaculotuoautquisrequiescetinmontesanctotuoquiingreditursinemaculaetoperaturiustitiam": {
+    "page": "tome I, vue 371",
+    "text": "Seigneur, qui sera digne d’habiter dans votre tabernacle et de se reposer sur votre montagne sainte ? Celui qui marche dans l’innocence et qui pratique la justice."
+   },
+   "communion|dominusdabitbenignitatemetterranostradabitfructumsuum": {
+    "page": "tome I, vue 120",
+    "text": "Le Seigneur répandra sur nous son bienfait, et notre terre produira son fruit."
+   },
+   "communion|dominusfirmamentummeumetrefugiummeumetliberatormeusdeusmeusadiutormeus": {
+    "page": "tome II, vue 279",
+    "text": "Le Seigneur est mon appui, mon refuge, et mon libérateur, mon Dieu, et mon soutien."
+   },
+   "communion|dominusiesuspostquamcoenavitcumdiscipulissuislavitpedeseorumetaitillisscitisquidfecerimvobisegodominusetmagisterexemplumdedivobisutetvositafaciatis": {
+    "page": "tome I, vue 558",
+    "text": "Le Seigneur Jésus, quand il eut soupé avec ses disciples, leur lava les pieds, et leur dit : Savez-vous ce que je viens de vous faire, moi votre Seigneur et Maître ? Je vous ai donné l’exemple afin que vous fassiez de même."
+   },
+   "communion|dominusregitmeetnihilmihideeritinlocopascuaeibimecollocavitsuperaquamrefectioniseducavitme": {
+    "page": "tome I, vue 440",
+    "text": "Le Seigneur me conduit et rien ne me manquera, il m’a placé dans le lieu du pâturage ; il m’a élevé près d’une eau nourrissante."
+   },
+   "communion|dominusvirtutumipseestrexgloriae": {
+    "page": "tome I, vue 451",
+    "text": "Le Seigneur des armées est lui-même le Roi de gloire."
+   },
+   "communion|domusmeadomusorationisvocabiturdicitdominusineaomnisquipetitaccipitetquiquaeritinvenitetpulsantiaperietur": {
+    "page": "tome II, vue 950",
+    "text": "Ma maison sera appelée une maison de prière, dit le Seigneur. Quiconque y demande, reçoit ; et celui qui cherche, trouve ; et on ouvrira à celui qui frappe."
+   },
+   "communion|eccedominusvenietetomnessanctieiuscumeoeteritindieillaluxmagna": {
+    "page": "tome I, vue 136",
+    "text": "Voici que le Seigneur arrive, et tous ses saints avec lui ; et en ce jour-là une grande lumière brillera."
+   },
+   "communion|eccevirgoconcipietetparietfiliumetvocabiturnomeneiusemmanuel": {
+    "page": "tome II, vue 986",
+    "text": "Voici qu’une vierge concevra et enfantera un fils, dont le nom sera Emmanuel."
+   },
+   "communion|egoclamaviquoniamexaudistimedeusinclinaauremtuametexaudiverbamea": {
+    "page": "tome II, vue 372",
+    "text": "J’ai crié, mon Dieu, parce que vous m’avez exaucé ; inclinez votre oreille vers moi, et exaucez mes prières."
+   },
+   "communion|egodilectomeoetdilectusmeusmihiquipasciturinterlilia": {
+    "page": "tome II, vue 1118",
+    "text": "Je suis à mon bien-aimé, et mon bien-aimé est à moi, lui qui se nourrit parmi les lis."
+   },
+   "communion|egosumpastorbonusalleluiaetcognoscoovesmeasetcognoscuntmemeaealleluiaalleluia": {
+    "page": "tome II, vue 157",
+    "text": "Je suis le bon Pasteur, alleluia ; je connais mes brebis, et mes brebis me connaissent, alleluia, alleluia."
+   },
+   "communion|egosumpauperetdolenssalustuadeussuscepitmelaudabonomendeicumcanticoetmagnificaboeuminlaude": {
+    "page": "tome II, vue 743",
+    "text": "Je suis pauvre et affligé, mais votre main qui est le salut me relèvera. Je célèbrerai le nom du Seigneur par mes cantiques ; je le glorifierai par mes louanges."
+   },
+   "communion|egovoselegidemundouteatisetfructumafferatisetfructusvestermaneat": {
+    "page": "tome II, vue 525",
+    "text": "C’est moi qui vous ai choisis parmi le monde afin que vous marchiez, que vous rapportiez du fruit, et que votre fruit demeure."
+   },
+   "communion|erubescantetconturbenturomnesinimicimeiavertanturretrorsumeterubescantvaldevelociter": {
+    "page": "tome I, vue 308",
+    "text": "Que tous mes ennemis rougissent et soient saisis d’étonnement ; qu’ils retournent en arrière, et soient couverts de honte."
+   },
+   "communion|erubescantetrevereantursimulquigratulanturmalismeisinduanturpudoreetreverentiaquimalignaloquunturadversusme": {
+    "page": "tome I, vue 517",
+    "text": "Que ceux qui se réjouissent de mes maux soient couverts de confusion et saisis de crainte : que la honte et l’ignominie deviennent le partage de ceux qui parlent contre moi."
+   },
+   "communion|etsicoramhominibustormentapassisuntdeustentaviteostamquamauruminfornaceprobaviteosetquasiholocaustaaccepiteos": {
+    "page": "tome II, vue 870",
+    "text": "S’ils ont souffert des tourments devant les hommes, c’est que Dieu les a tentés : il les a éprouvés comme l’or dans la fournaise, et il les a reçus comme un holocauste."
+   },
+   "communion|exiitsermointerfratresquoddiscipulusillenonmorituretnondixitiesusnonmoritursedsiceumvolomaneredonecveniam": {
+    "page": "tome I, vue 175",
+    "text": "Il courut un bruit parmi les frères, que ce disciple ne mourrait point ; cependant Jésus n’avait pas dit : Il ne mourra point ; mais : Je veux qu’il demeure ainsi, jusqu’à ce que je vienne."
+   },
+   "communion|exsultafiliasionlaudafiliaierusalemeccerextuusvenitsanctusetsalvatormundi": {
+    "page": "tome I, vue 163",
+    "text": "Réjouis-toi, fille de Sion ; chante des cantiques, fille de Jérusalem ; voici ton Roi qui vient à toi, le Saint et le Sauveur du monde."
+   },
+   "communion|exsultavitutgigasadcurrendamviamasummocoeloegressioeiusetoccursuseiususqueadsummumeius": {
+    "page": "tome I, vue 147",
+    "text": "Il s’élance comme un géant pour parcourir sa carrière, partant de l’extrémité de l’orient, il court jusqu’à l’autre extrémité."
+   },
+   "communion|factusestrepentedecoelosonustamquamadvenientisspiritusvehementisubierantsedentesalleluiaetrepletisuntomnesspiritusanctoloquentesmagnaliadeialleluiaalleluia": {
+    "page": "tome II, vue 223",
+    "text": "Il se fit tout à coup un grand bruit, comme d’un vent impétueux qui venait du ciel, dans le lieu où ils étaient assis, alleluia. Ils furent tous remplis du Saint-Esprit, et publièrent les merveilles de Dieu, alleluia, alleluia."
+   },
+   "communion|feciiudiciumetiustitiamdominenoncalumnienturmihisuperbiadomniamandatatuadirigebaromnemviaminiquitatisodiohabui": {
+    "page": "tome II, vue 924",
+    "text": "J’ai pratiqué l’équité et la justice ; Seigneur que les superbes cessent de m’opprimer ; je me suis réglé en tout selon vos commandements et j’ai haï toute voie injuste."
+   },
+   "communion|felicessensusbeataemariaevirginisquisinemortemerueruntmartyriipalmamsubcrucedomini": {
+    "page": "tome I, vue 822",
+    "text": "Heureux les sens de la bienheureuse Vierge Marie, qui obtinrent sans la mort la palme du martyre, sous la croix du Seigneur."
+   },
+   "communion|fidelisservusetprudensquemconstituitdominussuperfamiliamsuamutdetillisintemporetriticimensuram": {
+    "page": "tome II, vue 551",
+    "text": "Voici le serviteur fidèle et prudent que Dieu a établi sur sa famille, pour distribuer à chacun en son temps, sa mesure de blé."
+   },
+   "communion|fidelisservusetprudensquemconstituitdominussuperfamiliamsuamutdetillisintemporetriticimensuramalleluia": {
+    "page": "tome II, vue 551",
+    "text": "Voici le serviteur fidèle et prudent que Dieu a établi sur sa famille, pour distribuer à chacun en son temps, sa mesure de blé."
+   },
+   "communion|filiquidfecistinobissicegoetpatertuusdolentesquaerebamusteetquidestquodmequaerebatisnesciebatisquiainhisquaepatrismeisuntoportetmeesse": {
+    "page": "tome I, vue 212",
+    "text": "Mon Fils, pourquoi avez-vous agi ainsi envers nous ? Voici votre père et moi qui vous cherchions, tout affligés. Et pourquoi me cherchiez-vous ? ne saviez-vous pas que je dois vaquer à ce qui regarde le service de mon Père ?"
+   },
+   "communion|floretefloresquasililiumetdateodoremetfrondeteingratiamcollaudatecanticumetbenedicitedominuminoperibussuis": {
+    "page": "tome II, vue 1149",
+    "text": "Portez des fleurs comme le lis, exhalez un parfum, poussez des branches gracieuses, chantez un cantique de louange, et bénissez le Seigneur dans ses œuvres."
+   },
+   "communion|frumentumchristisumdentibusbestiarummolarutpanismundusinveniar": {
+    "page": "tome I, vue 771",
+    "text": "Je suis le froment du Christ ; je serai moulu par les dents des bêtes, pour devenir un pain vraiment pur."
+   },
+   "communion|gaudeteiustiindominoalleluiarectosdecetcollaudatioalleluia": {
+    "page": "tome II, vue 863",
+    "text": "Justes, réjouissez-vous dans le Seigneur, alleluia : c’est aux bons qu’il appartient de chanter des louanges, alleluia."
+   },
+   "communion|gloriosadictasuntdetemariaquiafecittibimagnaquipotensest": {
+    "page": "tome I, vue 720",
+    "text": "On a dit de vous des choses glorieuses, ô Marie : car celui qui est puissant a fait de grandes choses en votre faveur."
+   },
+   "communion|gustateetvidetequoniamsuavisestdominusbeatusvirquisperatineo": {
+    "page": "tome II, vue 294",
+    "text": "Goûtez et voyez combien le Seigneur est doux : heureux l’homme qui espère en lui."
+   },
+   "communion|hoccorpusquodprovobistradeturhiccalixnovitestamentiestinmeosanguinedicitdominushocfacitequotiescumquesumitisinmeamcommemorationem": {
+    "page": "tome I, vue 446",
+    "text": "Ceci est mon corps, qui sera livré pour vous : ceci est le calice de la nouvelle alliance en mon sang, dit le Seigneur. Faites ceci en mémoire de moi, toutes les fois que vous recevrez ces choses."
+   },
+   "communion|honoradominumdetuasubstantiaetdeprimitiisfrugumtuarumetimplebunturhorreatuasaturitateetvinotorculariaredundabunt": {
+    "page": "tome II, vue 305",
+    "text": "Honorez le Seigneur en lui offrant de vos biens et des prémices de vos fruits ; et vos greniers seront remplis de blé, et vos celliers regorgeront de vin."
+   },
+   "communion|ierusalemquaeaedificaturutcivitascuiusparticipatioeiusinidipsumillucenimascenderunttribustribusdominiadconfitendumnominituodomine": {
+    "page": "tome I, vue 403",
+    "text": "Jérusalem est bâtie comme une ville, dont toutes les parties sont unies et liées ensemble. C’est là que montent les tribus, les tribus du Seigneur, pour célébrer votre nom, ô Seigneur !"
+   },
+   "communion|ierusalemsurgeetstainexcelsoetvideiucunditatemquaeveniettibiadeotuo": {
+    "page": "tome I, vue 125",
+    "text": "Lève-toi, Jérusalem, et monte sur un lieu élevé : et considère les délices que ton Dieu versera en toi."
+   },
+   "communion|ignemvenimittereinterrametquidvolonisiutaccendatur": {
+    "page": "tome II, vue 644",
+    "text": "Je suis venu apporter le feu sur la terre, et que désiré-je sinon qu’il s’allume ?"
+   },
+   "communion|illuminafaciemtuamsuperservumtuumetsalvummefacintuamisericordiadominenonconfundarquoniaminvocavite": {
+    "page": "tome II, vue 1014",
+    "text": "Répandez sur votre serviteur la lumière de votre visage, et sauvez-moi selon votre miséricorde. Seigneur, que je ne sois point confondu, parce que je vous ai invoqué."
+   },
+   "communion|imitatoresmeiestotefratresetobservateeosquiitaambulantsicuthabetisformamnostram": {
+    "page": "tome II, vue 374",
+    "text": "Mes frères, soyez mes imitateurs, et proposez-vous l’exemple de ceux qui se conduisent selon le modèle que vous avez en nous."
+   },
+   "communion|inclinaauremtuamaccelerauteripiasme": {
+    "page": "tome II, vue 290",
+    "text": "Inclinez vers moi votre oreille, hâtez-vous de me délivrer."
+   },
+   "communion|infirmusfuietvisitastismeamenamendicovobisquamdiufecistisuniexhisfratribusmeisminimismihifecistis": {
+    "page": "tome II, vue 612",
+    "text": "J’ai été malade, et vous m’avez visité ; en vérité, en vérité, je vous le dis, chaque fois que vous avez agi de la sorte pour le moindre des miens, c’est à moi que vous l’avez fait."
+   },
+   "communion|insalutarituoanimameaetinverbumtuumsperaviquandofaciesdepersequentibusmeiudiciuminiquipersecutisuntmeadiuvamedominedeusmeus": {
+    "page": "tome II, vue 369",
+    "text": "Mon âme est dans l’attente de votre salut, et j’ai mis toute mon espérance en votre parole : quand ferez-vous justice de mes persécuteurs ? Les hommes injustes me poursuivent ; aidez-moi, Seigneur mon Dieu."
+   },
+   "communion|insplendoribussanctorumexuteroanteluciferumgenuite": {
+    "page": "tome I, vue 160",
+    "text": "Le Seigneur a dit à celui qui est son Fils : Dans les splendeurs des Saints, je vous ai engendré de mon sein, avant le lever de l’étoile du matin."
+   },
+   "communion|intellegeclamoremmeumintendevociorationismeaerexmeusetdeusmeusquoniamadteorabodomine": {
+    "page": "tome I, vue 299",
+    "text": "Entendez mes cris, écoutez la voix de ma prière, ô mon Roi et mon Dieu ! Car c’est à vous que j’adresse mes vœux, Seigneur."
+   },
+   "communion|introiboadaltaredeiaddeumquilaetificatiuventutemmeam": {
+    "page": "tome I, vue 248",
+    "text": "Je m’approche de l’autel de Dieu, du Dieu qui réjouit ma jeunesse."
+   },
+   "communion|iosephfilidavidnolitimereacciperemariamconiugemtuamquodenimineanatumestdespiritusanctoest": {
+    "page": "tome II, vue 811",
+    "text": "Joseph fils de David, ne crains point de prendre avec toi Marie ton épouse ; car ce qui est né en elle vient du Saint-Esprit."
+   },
+   "communion|iosephfilidavidnolitimereacciperemariamconiugemtuamquodenimineanatumestdespiritusanctoestalleluia": {
+    "page": "tome II, vue 811",
+    "text": "Joseph fils de David, ne crains point de prendre avec toi Marie ton épouse ; car ce qui est né en elle vient du Saint-Esprit."
+   },
+   "communion|iustusdominusetiustitiamdilexitaequitatemviditvultuseius": {
+    "page": "tome I, vue 336",
+    "text": "Le Seigneur est juste, et comme il aime la justice, il regarde favorablement les justes."
+   },
+   "communion|laetabimurinsalutarituoetinnominedominideinostrimagnificabimur": {
+    "page": "tome I, vue 414",
+    "text": "Le salut conquis par vous sera notre joie : le nom de notre Dieu sera notre gloire."
+   },
+   "communion|laetabituriustusindominoetsperabitineoetlaudabunturomnesrecticordealleluiaalleluia": {
+    "page": "tome I, vue 857",
+    "text": "Le juste se réjouira dans le Seigneur, et il espérera en lui, et tous ceux qui ont le cœur droit seront loués, alleluia, alleluia."
+   },
+   "communion|lavabointerinnocentesmanusmeasetcircuiboaltaretuumdomineutaudiamvocemlaudistuaeetenarremuniversamirabiliatua": {
+    "page": "tome I, vue 462",
+    "text": "Je laverai mes mains parmi les innocents, et j’approcherai de votre autel, Seigneur ; pour entendre chanter vos louanges et raconter toutes vos merveilles."
+   },
+   "communion|lutumfecitexsputodominusetlinivitoculosmeosetabiietlavietvidietcredidideo": {
+    "page": "tome I, vue 423",
+    "text": "Le Seigneur a fait de la boue avec sa salive, et en a enduit mes yeux. Je m’en suis allé, je me suis lavé et j’ai vu, et j’ai cru en Dieu."
+   },
+   "communion|luxaeternaluceateisdomine": {
+    "page": "tome II, vue 1060",
+    "text": "Que la lumière éternelle les éclaire,"
+   },
+   "communion|magnaestgloriaeiusinsalutarituogloriametmagnumdecoremimponessupereumdomine": {
+    "page": "tome II, vue 555",
+    "text": "Grande est sa gloire par le salut que vous lui avez procuré ; vous l’avez couvert de gloire et de beauté, ô Seigneur."
+   },
+   "communion|magnaestgloriaeiusinsalutarituogloriametmagnumdeicoremimponessupereumdomine": {
+    "page": "tome II, vue 555",
+    "text": "Grande est sa gloire par le salut que vous lui avez procuré ; vous l’avez couvert de gloire et de beauté, ô Seigneur."
+   },
+   "communion|manducaveruntetsaturarisuntnimisetdesideriumeorumattuliteisdominusnonsuntfraudatiadesideriosuo": {
+    "page": "tome I, vue 253",
+    "text": "Ils mangèrent et ils furent pleinement rassasiés ; et le Seigneur leur donna ce qu’ils avaient souhaité ; et ils ne furent pas frustrés dans leurs désirs."
+   },
+   "communion|mementoverbituiservotuodomineinquomihispemdedistihaecmeconsolataestinhumilitatemea": {
+    "page": "tome II, vue 365",
+    "text": "Souvenez-vous, Seigneur, de votre parole, par laquelle vous avez donné l’espérance à votre serviteur ; c’est elle qui m’a consolé en mon humiliation."
+   },
+   "communion|menseseptimofestacelebrabitiscumintabernaculishabitarefecerimfiliosisraelcumeduceremeosdeterraaegyptiegodominusdeusvester": {
+    "page": "tome II, vue 354",
+    "text": "Au septième mois, vous célébrerez des fêtes, parce que j’ai fait demeurer sous des tentes les enfants d’Israël, lorsque je les retirai de l’Egypte, moi le Seigneur votre Dieu."
+   },
+   "communion|mirabanturomnesdehisquaeprocedebantdeoredei": {
+    "page": "tome I, vue 227",
+    "text": "Tous étaient ravis en admiration des choses qui sortaient de la bouche de Dieu."
+   },
+   "communion|mittemanumtuametcognoscelocaclavorumalleluiaetnoliesseincredulussedfidelisalleluiaalleluia": {
+    "page": "tome II, vue 152",
+    "text": "Porte ici ta main, et reconnais la place des clous, alleluia ; et ne sois plus incrédule, mais fidèle, alleluia, alleluia."
+   },
+   "communion|modicumetnonvidebitismealleluiaiterummodicumetvidebitismequiavadoadpatremalleluiaalleluia": {
+    "page": "tome II, vue 161",
+    "text": "Encore un peu de temps et vous ne me verrez plus, alleluia ; et encore un peu de temps et vous me verrez, parce que je vais à mon Père, alleluia, alleluia."
+   },
+   "communion|multitudolanguentiumetquivexabanturaspiritibusimmundisveniebantadeumquiavirtusdeilloexibatetsanabatomnes": {
+    "page": "tome I, vue 749",
+    "text": "Une multitude de malades et de gens qui étaient possédés par des esprits immondes venaient à lui, parce qu’il sortait de lui une vertu qui les guérissait tous."
+   },
+   "communion|narraboomniamirabiliatualaetaboretexsultabointepsallamnominituoaltissime": {
+    "page": "tome I, vue 332",
+    "text": "Je raconterai toutes vos merveilles ; je me réjouirai et je tressaillirai en vous : je chanterai à la gloire de votre nom, vous qui êtes le Très-Haut."
+   },
+   "communion|nemotecondemnavitmuliernemodominenecegotecondemnaboiamampliusnolipeccare": {
+    "page": "tome I, vue 398",
+    "text": "Femme, personne ne t’a-t-il condamnée ? Personne, Seigneur. Je ne te condamnerai pas non plus : ne pèche plus désormais."
+   },
+   "communion|netradiderismedomineinanimaspersequentiummequoniaminsurrexeruntinmetestesiniquietmentitaestiniquitassibi": {
+    "page": "tome I, vue 472",
+    "text": "Ne m’abandonnez pas, Seigneur, à la fureur de ceux qui me persécutent : car de faux témoins se sont élevés contre moi, et l’iniquité s’est menti à elle-même."
+   },
+   "communion|nonvosrelinquamorphanosveniamadvositerumalleluiaetgaudebitcorvestrumalleluia": {
+    "page": "tome II, vue 242",
+    "text": "Je ne vous laisserai point orphelins ; je viendrai à vous, alleluia, et votre cœur sera dans la joie, alleluia."
+   },
+   "communion|notasmihifecistiviasvitaeadimplebismelaetitiacumvultutuodomine": {
+    "page": "tome I, vue 376",
+    "text": "Vous m’avez découvert, Seigneur, les sentiers de la vie ; vous me comblerez de joie par votre présence."
+   },
+   "communion|omnesgentesquascumquefecistivenientetadorabuntcoramtedomineetglorificabuntnomentuumquoniammagnusestuetfaciensmirabiliatuesdeussolusalleluia": {
+    "page": "tome I, vue 731",
+    "text": "Toutes les nations que vous avez faites viendront et adoreront en votre présence, Seigneur. Elles glorifieront votre nom : car vous êtes grand, vous opérez les prodiges, vous êtes le seul Dieu, alleluia."
+   },
+   "communion|omnesquiinchristobaptizatiestischristuminduistisalleluia": {
+    "page": "tome II, vue 147",
+    "text": "Vous tous qui avez été baptisés dans le Christ, vous avez revêtu le Christ, alleluia."
+   },
+   "communion|oportettefiligauderequiafratertuusmortuusfueratetrevixitperieratetinventusest": {
+    "page": "tome I, vue 356",
+    "text": "Il faut te réjouir, mon fils, parce que ton frère était mort, et il est ressuscité ; il était perdu et il est retrouvé."
+   },
+   "communion|pacemrelinquovobisalleluiapacemmeamdovobisalleluiaalleluia": {
+    "page": "tome II, vue 235",
+    "text": "Je vous laisse ma paix, alleluia ; je vous donne ma paix, alleluia, alleluia."
+   },
+   "communion|panemcoelidediteispanemangelorummanducavithomo": {
+    "page": "tome II, vue 547",
+    "text": "Il leur a donné le pain du ciel ; l’homme a mangé le pain des Anges."
+   },
+   "communion|panemdecoelodedistinobisdominehabentemomnedelectamentumetomnemsaporemsuavitatis": {
+    "page": "tome II, vue 314",
+    "text": "Vous nous avez donné, Seigneur, un pain du ciel, qui renferme toutes les délices et la saveur la plus exquise."
+   },
+   "communion|panisquemegodederocaromeaestprosculivita": {
+    "page": "tome II, vue 322",
+    "text": "Le pain que je donnerai pour la vie du monde c’est ma chair."
+   },
+   "communion|paschanostrumimmolatusestchristusalleluiaitaqueepulemurinazymissinceritatisetveritatisalleluiaalleluiaalleluia": {
+    "page": "tome II, vue 118",
+    "text": "Le Christ, notre Pâque, a été immolé, alleluia : faisons donc festin avec les azymes de la sincérité et de la vérité, alleluia, alleluia, alleluia."
+   },
+   "communion|passerinvenitsibidomumetturturnidumubireponatpullossuosaltariatuadominevirtutumrexmeusetdeusmeusbeatiquihabitantindomotuainsculumsculilaudabuntte": {
+    "page": "tome I, vue 361",
+    "text": "Le passereau a trouvé sa retraite, la tourterelle le nid où déposer ses petits ; vos autels sont ma demeure, Seigneur des armées, mon Roi et mon Dieu ! Heureux ceux qui habitent dans votre maison ! ils vous loueront dans les siècles des siècles."
+   },
+   "communion|patercumessemcumeisegoservabameosquosdedistimihialleluianuncautemadteveniononrogouttollaseosdemundosedutserveseosamaloalleluiaalleluia": {
+    "page": "tome II, vue 187",
+    "text": "O Père, lorsque j’étais avec eux, je gardais ceux que vous m’avez donnés, alleluia ; maintenant je m’en vais à vous ; je ne vous demande pas de les retirer du monde, mais de les délivrer du mal, alleluia, alleluia."
+   },
+   "communion|patersinonpotesthiccalixtransirenisibibamillumfiatvoluntastua": {
+    "page": "tome I, vue 513",
+    "text": "Mon Père, si ce calice ne peut passer sans que je le boive, que votre volonté soit faite."
+   },
+   "communion|persignumcrucisdeinimicisnostrisliberanosdeusnoster": {
+    "page": "tome II, vue 732",
+    "text": "Par le signe de la croix, délivrez-nous de nos ennemis, ô notre Dieu."
+   },
+   "communion|populusacquisitionisannuntiatevirtuteseiusalleluiaquivosdetenebrisvocavitinadmirabilelumensuumalleluia": {
+    "page": "tome II, vue 139",
+    "text": "Peuple qu’il a conquis, publiez ses grandeurs, alleluia ; c’est lui qui vous a appelé du sein de vos ténèbres à son admirable lumière, alleluia."
+   },
+   "communion|posueruntmortaliaservorumtuorumdomineescasvolatilibuscoelicarnessanctorumtuorumbestiisterraesecundummagnitudinembrachiituipossidefiliosmortepunitorum": {
+    "page": "tome II, vue 532",
+    "text": "Ils ont abandonné, Seigneur, les corps morts de vos serviteurs en pâture aux oiseaux du ciel, et la chair de vos saints, aux bêtes de la terre ; par la force de votre bras possédez les enfants de ceux qui ont été mis à mort."
+   },
+   "communion|posuistidomineincapiteeiuscoronamdelapidepretioso": {
+    "page": "tome II, vue 844",
+    "text": "Vous avez mis sur sa tête, Seigneur, une couronne de pierres précieuses."
+   },
+   "communion|potummeumcumfletutemperabamquiaelevansallisistimeetegosicutfaenumaruituautemdomineinaeternumpermanestuexsurgensmisereberissionquiavenittempusmiserendieius": {
+    "page": "tome I, vue 551",
+    "text": "Je mêlais mes larmes à mon breuvage, parce que, après m’avoir élevé, vous m’avez brisé ; et j’ai séché comme l’herbe. Pour vous, Seigneur, vous demeurez à jamais ; mais vous vous lèverez enfin pour secourir Sion : car le temps est venu d’avoir pitié d’elle."
+   },
+   "communion|primumquriteregnumdeietomniaadiicienturvobisdicitdominus": {
+    "page": "tome II, vue 318",
+    "text": "Cherchez avant tout le royaume de Dieu, et toutes choses vous seront données par surcroît, dit le Seigneur."
+   },
+   "communion|principespersecutisuntmegratisetaverbistuisformidavitcormeumlaetaboregosupereloquiatuaquasiquiinvenitspoliamulta": {
+    "page": "tome II, vue 940",
+    "text": "Les princes m’ont persécuté injustement ; mais mon cœur n’a craint que votre parole. Je me réjouirai dans vos promesses, comme un homme qui a trouvé de riches dépouilles."
+   },
+   "communion|psallitedominoquiascenditsupercoeloscoelorumadorientemalleluia": {
+    "page": "tome II, vue 185",
+    "text": "Chantez des hymnes au Seigneur, qui est monté vers l’Orient jusqu’au plus haut des cieux, alleluia."
+   },
+   "communion|quaemihifueruntlucrahaecarbitratussumpropterchristumdetrimenta": {
+    "page": "tome II, vue 910",
+    "text": "ce que je considérais comme un gain, m’a paru depuis une perte, en regardant Jésus-Christ."
+   },
+   "communion|quibiberitaquamquamegodaboeidicitdominusfietineofonsaquaesalientisinvitamaeternam": {
+    "page": "tome I, vue 389",
+    "text": "Pour celui qui boira de l’eau que je lui donnerai, dit le Seigneur, cette eau deviendra en lui une fontaine d’eau jaillissante pour la vie éternelle."
+   },
+   "communion|quicumquefeceritvoluntatempatrismeiquiincoelisestipsemeusfrateretsororetmaterestdicitdominus": {
+    "page": "tome II, vue 805",
+    "text": "Quiconque aura fait la volonté de mon Père qui est dans les cieux, celui-là est mon frère, ma sœur et ma mère, dit le Seigneur."
+   },
+   "communion|quimanducatmeamcarnemetbibitmeumsanguineminmemanetetegoineodicitdominus": {
+    "page": "tome I, vue 341",
+    "text": "Celui qui mange ma chair et qui boit mon sang, demeure en moi, et je demeure en lui, dit le Seigneur."
+   },
+   "communion|quimedignatusestabomniplagacurareetmamillammeammeopectorirestituereipsuminvocodeumvivum": {
+    "page": "tome I, vue 785",
+    "text": "Celui que j’invoque, c’est le Dieu vivant qui a daigné me guérir de toutes mes plaies et rétablir ma mamelle sur ma poitrine."
+   },
+   "communion|quimeditabiturinlegedominidieacnoctedabitfructumsuumintemporesuo": {
+    "page": "tome I, vue 263",
+    "text": "Celui qui méditera jour et nuit la loi du Seigneur, portera son fruit en son temps."
+   },
+   "communion|quimihiministratmesequaturetubiegosumillicetministermeuserit": {
+    "page": "tome II, vue 673",
+    "text": "Si quelqu’un me sert, qu’il me suive, et là où je suis, là aussi sera mon serviteur."
+   },
+   "communion|quinqueprudentesvirginesacceperuntoleuminvasissuiscumlampadibusmediaautemnocteclamorfactusesteccesponsusvenitexiteobviamchristodomino": {
+    "page": "tome II, vue 931",
+    "text": "Les cinq vierges sages prirent de l’huile dans leurs vases avec leurs lampes. Mais au milieu de la nuit retentit le cri : Voici l’époux qui vient ; allez au-devant du Christ votre Seigneur."
+   },
+   "communion|quinqueprudentesvirginesacceperuntoleuminvasissuiscumlampadibusmediaautemnocteclamorfactusesteccesponsusvenitexiteobviamchristodominoalleluia": {
+    "page": "tome I, vue 750",
+    "text": "Les cinq vierges sages prirent de l’huile dans leurs vases avec leurs lampes. Mais au milieu de la nuit retentit le cri : Voici l’époux qui vient ; allez à la rencontre du Christ votre Seigneur. Alleluia."
+   },
+   "communion|quisdabitexsionsalutareisraelcumaverteritdominuscaptivitatemplebissuaeexsultabitiacobetlaetabiturisrael": {
+    "page": "tome I, vue 367",
+    "text": "Qui fera sortir de Sion, le salut d’Israël ? Quand le Seigneur aura fait finir la captivité de son peuple, Jacob sera transporté de joie, et Israël d’allégresse."
+   },
+   "communion|quivultvenirepostmeabnegetsemetipsumettollatcrucemsuametsequaturme": {
+    "page": "tome II, vue 848",
+    "text": "Si quelqu’un veut venir après moi, qu’il renonce à soi-même, qu’il porte sa croix et qu’il me suive."
+   },
+   "communion|quoddicovobisintenebrisdiciteinluminedicitdominusetquodinaureauditispraedicatesupertecta": {
+    "page": "tome II, vue 479",
+    "text": "Ce que je vous dis dans l’obscurité, dites-le dans la lumière, dit le Seigneur, et ce qu’on vous dit à l’oreille, prêchez-le sur les toits."
+   },
+   "communion|quoddicovobisintenebrisdiciteinluminedicitdominusetquodinaureauditispraedicatesupertectaalleluia": {
+    "page": "tome II, vue 479",
+    "text": "Ce que je vous dis dans l’obscurité, dites-le dans la lumière, dit le Seigneur, et ce qu’on vous dit à l’oreille, prêchez-le sur les toits, alleluia."
+   },
+   "communion|quotiescumquemanducabitispanemhuncetcalicembibetismortemdominiannuntiabitisdonecveniatitaquequicumquemanducaveritpanemvelbiberitcalicemdominiindignereuseritcorporisetsanguinisdominialleluia": {
+    "page": "tome II, vue 267",
+    "text": "Toutes les fois que vous mangerez ce pain et boirez ce calice, vous annoncerez la mort du Seigneur, jusqu’à ce qu’il vienne. Celui donc qui mangera le pain ou boira le calice du Seigneur indignement, sera coupable du corps et du sang du Seigneur, alleluia."
+   },
+   "communion|redimemedeusisraelexomnibusangustiismeis": {
+    "page": "tome I, vue 456",
+    "text": "Délivrez-moi, Dieu d’Israël, de tous les maux qui me pressent."
+   },
+   "communion|reginamundidignissimamariavirgoperpetuaintercedepronostrapaceetsalutequaegenuistichristumdominumsalvatoremomnium": {
+    "page": "tome II, vue 608",
+    "text": "O Marie, très-digne Reine du monde, et toujours Vierge, par votre intercession, obtenez-nous la paix et le salut, vous qui avez mis au monde Jésus-Christ le Seigneur et le Sauveur de tous."
+   },
+   "communion|religiomundaetimmaculataapuddeumetpatremhaecestvisitarepupillosetviduasintribulationeeorumetimmaculatumsecustodireabhocsculo": {
+    "page": "tome II, vue 619",
+    "text": "Une religion pure et sans tache aux yeux de Dieu notre Père, est de visiter les orphelins et les veuves dans leurs afflictions, et de se conserver purs de la corruption de ce monde."
+   },
+   "communion|responsumaccepitsimeonaspiritusanctononvisurumsemortemnisivideretchristumdomini": {
+    "page": "tome I, vue 782",
+    "text": "Il avait été révélé à Siméon par le Saint-Esprit, qu’il ne mourrait point avant d’avoir vu le Christ du Seigneur."
+   },
+   "communion|revelabiturgloriadominietvidebitomniscarosalutaredeinostri": {
+    "page": "tome I, vue 153",
+    "text": "La gloire du Seigneur va se révéler, et toute chair verra le Sauveur que notre Dieu envoie."
+   },
+   "communion|sacerdosmagnusquiinvitasuasuffulsitdomumetindiebussuiscorroboravittemplumquasiigniseffulgensetthusardensinigne": {
+    "page": "tome II, vue 651",
+    "text": "Ce grand Pontife, qui pendant sa vie a soutenu la maison du Seigneur et a employé ses jours à fortifier le temple, a paru comme une flamme étincelante et comme l’encens qui s’embrase au contact du feu."
+   },
+   "communion|scapulissuisobumbrabittibidominusetsubpenniseiussperabisscutocircumdabitteveritaseius": {
+    "page": "tome I, vue 283",
+    "text": "Le Seigneur te couvrira de son ombre ; tu seras dans l’espérance sous ses ailes ; sa vérité sera ton bouclier."
+   },
+   "communion|semeliuraviinsanctomeosemeneiusinaeternummanebitetsedeseiussicutsolinconspectumeoetsicutlunaperfectainaeternumettestisincoelofidelis": {
+    "page": "tome I, vue 708",
+    "text": "Je l’ai juré une fois par ma sainteté, sa race durera éternellement ; et son trône brillera devant moi comme le soleil et comme la lune, à jamais : et celui qui au ciel, rend témoignage est fidèle."
+   },
+   "communion|servitedominointimoreetexsultateeicumtremoreapprehenditedisciplinamnepereatisdeviaiusta": {
+    "page": "tome I, vue 274",
+    "text": "Servez le Seigneur dans la crainte, et réjouissez-vous en lui, mais avec tremblement. Embrassez sa loi, de peur que vous ne tombiez de la voie droite."
+   },
+   "communion|siconsurrexistiscumchristoquaesursumsuntquriteubichristusestindexteradeisedensalleluiaquaesursumsuntsapitealleluia": {
+    "page": "tome II, vue 128",
+    "text": "Si vous êtes ressuscités avec le Christ, recherchez ce qui est en haut, là où le Christ est assis à la droite de Dieu, alleluia : goûtez ce qui est en haut, alleluia."
+   },
+   "communion|signed:requiemaeternamdonaeisdomineetluxperpetualuceateis": {
+    "page": "tome II, vue 1057",
+    "text": "Donnez-leur, Seigneur, le repos éternel, et que la lumière éternelle les éclaire."
+   },
+   "communion|simonioannisdiligismeplushisdominetuomnianostituscisdominequiaamote": {
+    "page": "tome II, vue 568",
+    "text": "Simon, fils de Jean, m’aimes-tu plus que ceux-ci ? Seigneur, vous connaissez toutes choses ; vous savèz, Seigneur, que je vous aime."
+   },
+   "communion|siniteparvulosvenireadmeetneprohibueritiseostaliumestenimregnumdei": {
+    "page": "tome II, vue 704",
+    "text": "Laissez venir à moi les petits enfants, et ne les empêchez pas : c’est à eux qu’appartient le royaume de Dieu."
+   },
+   "communion|spiritusquiapatreproceditalleluiaillemeclarificabitalleluiaalleluia": {
+    "page": "tome II, vue 230",
+    "text": "L’Esprit qui procède du Père, alleluia, me glorifiera, alleluia, alleluia."
+   },
+   "communion|spiritussanctusdocebitvosalleluiaquaecumquedixerovobisalleluiaalleluia": {
+    "page": "tome II, vue 226",
+    "text": "L’Esprit-Saint vous enseignera, alleluia, tout ce que je vous aurai dit, alleluia, alleluia."
+   },
+   "communion|spiritusubivultspiratetvocemeiusaudisalleluiaalleluiasednescisundeveniatautquovadatalleluiaalleluiaalleluia": {
+    "page": "tome II, vue 253",
+    "text": "L’esprit souffle où il veut, et vous entendez sa voix, alleluia, alleluia : vous ne savez d’où il vient, ni où il va, alleluia, alleluia, alleluia."
+   },
+   "communion|surrexitdominusetapparuitpetroalleluia": {
+    "page": "tome II, vue 124",
+    "text": "Le Seigneur est ressuscité et il est apparu à Pierre, alleluia."
+   },
+   "communion|tantotemporevobiscumsumetnoncognovistismephilippequividetmevidetetpatremmeumalleluianoncredisquiaegoinpatreetpaterinmeestalleluiaalleluia": {
+    "page": "tome II, vue 474",
+    "text": "Il y a si longtemps que je suis avec vous, et vous ne me connaissez pas ? Philippe, celui qui me voit, voit aussi mon Père, alleluia ; ne croyez-vous pas que je suis en mon Père, et que mon Père est en moi ? alleluia, alleluia."
+   },
+   "communion|tollepuerumetmatremeiusetvadeinterramisraeldefunctisuntenimquiquaerebantanimampueri": {
+    "page": "tome I, vue 201",
+    "text": "Prends l’enfant et sa mère, et va dans la terre d’Israël : car ils sont morts, ceux qui poursuivaient la vie de l’enfant."
+   },
+   "communion|tollitehostiasetintroiteinatriaeiusadoratedominuminaulasanctaeius": {
+    "page": "tome I, vue 465",
+    "text": "Prenez vos offrandes, et entrez dans ses parvis, adorez le Seigneur dans son saint temple."
+   },
+   "communion|tudomineservabisnosetcustodiesnosagenerationehacinaeternum": {
+    "page": "tome I, vue 347",
+    "text": "C’est vous, Seigneur, qui nous garderez et qui nous mettrez éternellement à couvert de cette race."
+   },
+   "communion|tuespetrusetsuperhancpetramaedificaboecclesiammeam": {
+    "page": "tome II, vue 572",
+    "text": "Tu es Pierre, et sur cette pierre je bâtirai mon Eglise."
+   },
+   "communion|tuespetrusetsuperhancpetramaedificaboecclesiammeamalleluia": {
+    "page": "tome II, vue 571",
+    "text": "Tu es Pierre, et sur cette pierre je bâtirai mon Eglise. Alleluia."
+   },
+   "communion|tumandastimandatatuacustodirinimisutinamdiriganturviaemeaeadcustodiendasiustificationestuas": {
+    "page": "tome II, vue 361",
+    "text": "Vous avez ordonné de garder religieusement vos commandements : puissent mes pas s’affermir dans la voie de vos ordonnances."
+   },
+   "communion|tupuerprophetaaltissimivocaberispraeibisenimantefaciemdominiparareviaseius": {
+    "page": "tome II, vue 558",
+    "text": "Et toi, enfant, tu seras appelé prophète du Très-Haut, car tu marcheras devant la face du Seigneur, pour préparer ses voies."
+   },
+   "communion|ultimofestivitatisdiedicebatiesusquiinmecreditfluminadeventreeiusfluentaquaevivaehocautemdixitdespirituquemaccepturierantcredentesineumalleluiaalleluia": {
+    "page": "tome II, vue 215",
+    "text": "Le dernier jour de la fête, Jésus disait : Si quelqu’un croit en moi, il sortira de son cœur des fleuves d’eau vive. Ce qu’il entendait de l’Esprit que devaient recevoir ceux qui croiraient en lui, alleluia, alleluia."
+   },
+   "communion|unampetiiadominohancrequiramutinhabitemindomodominiomnibusdiebusvitaemeae": {
+    "page": "tome II, vue 282",
+    "text": "Je n’ai demandé qu’une chose au Seigneur ; je la lui demanderai sans cesse : c’est d’habiter dans sa maison tous les jours de ma vie."
+   },
+   "communion|unusmilitumlancealatuseiusaperuitetcontinuoexivitsanguisetaqua": {
+    "page": "tome I, vue 1136",
+    "text": "un des soldats lui ouvrit le côté avec une lance, et aussitôt il en sortit du sang et de l’eau."
+   },
+   "communion|venitepostmefaciamvosfieripiscatoreshominumatillicontinuorelictisretibussecutisuntdominum": {
+    "page": "tome I, vue 700",
+    "text": "Suivez-moi, et je vous ferai devenir pêcheurs d’hommes ; eux aussitôt laissant là leurs filets suivirent le Seigneur."
+   },
+   "communion|vidensdominusflentessororeslazariadmonumentumlacrimatusestcoramiudisetexclamavitlazareveniforasetprodiitligatismanibusetpedibusquifueratquatriduanusmortuus": {
+    "page": "tome I, vue 435",
+    "text": "Le Seigneur ayant vu les sœurs de Lazare qui pleuraient près du sépulcre, pleura lui-même en présence des Juifs et s’écria : Lazare, sors de là : et celui qui était mort depuis quatre jours parut ayant les mains et les pieds liés."
+   },
+   "communion|videocoelosapertosetiesumstantemadextrisvirtutisdeidomineiesuaccipespiritummeumetnestatuasillishocpeccatum": {
+    "page": "tome I, vue 172",
+    "text": "Je vois les cieux ouverts, et Jésus debout à la droite du Dieu tout-puissant. Seigneur Jésus ! recevez mon esprit, et ne leur imputez pas ce péché."
+   },
+   "communion|videruntomnesfinesterraesalutaredeinostri": {
+    "page": "tome I, vue 189",
+    "text": "Toutes les contrées de la terre ont vu le Sauveur que notre Dieu a envoyé."
+   },
+   "communion|vidimusstellameiusinorienteetvenimuscummuneribusadoraredominum": {
+    "page": "tome I, vue 208",
+    "text": "Nous avons vu son étoile en Orient, et nous sommes venus, avec des présents, adorer le Seigneur."
+   },
+   "communion|visionemquamvidistisneminidixeritisdonecamortuisresurgatfiliushominis": {
+    "page": "tome II, vue 661",
+    "text": "Ne parlez à personne de cette vision, jusqu’à ce que le Fils de l’homme soit ressuscité d’entre les morts."
+   },
+   "communion|vosquisecutiestismesedebitissupersedesiudicantesduodecimtribusisrael": {
+    "page": "tome II, vue 966",
+    "text": "Pour vous qui m’avez suivi, vous serez assis sur des trônes, pour juger les douze tribus d’Israël."
+   },
+   "communion|voveteetredditedominodeovestroomnesquiincircuitueiusaffertismuneraterribilieteiquiaufertspiritumprincipumterribiliapudomnesregesterrae": {
+    "page": "tome II, vue 330",
+    "text": "Faites des vœux au Seigneur votre Dieu et accomplissez-les, vous tous qui apportez votre offrande dans ses parvis. Faites des vœux à ce Dieu terrible qui ôte la vie aux princes, et qui se montre redoutable aux rois de la terre."
+   },
+   "communion|voxinramaauditaestploratusetululatusrachelploransfiliossuosetnoluitconsolariquianonsunt": {
+    "page": "tome I, vue 179",
+    "text": "Une voix s’est fait entendre dans Rama, des pleurs et des cris lamentables : C’est Rachel qui pleure ses enfants, et elle ne veut pas se consoler, parce qu’ils ne sont plus."
+   }
+  }
+ }
+}

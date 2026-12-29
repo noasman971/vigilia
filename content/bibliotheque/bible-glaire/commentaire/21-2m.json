@@ -1,0 +1,1457 @@
+{
+ "documents": {
+  "commentary/vigouroux/2m": {
+   "introduction": [
+    "Le second livre des Machabées n’est pas la suite du premier : c’est une œuvre complète en soi et indépendante, quoique racontant en partie les mêmes événements. Elle se divise en deux parties très distinctes, de nature diverse et d’inégale longueur, mais tendant l’une et l’autre au même but. La première, i-ii, 19, est un simple recueil de documents ; elle contient deux lettres adressées : 1o par les habitants de Jérusalem aux Juifs d’Égypte, pour les inviter à la fête des Tabernacles, i, 1-10a ; 2o par le sanhédrin à Aristobule, précepteur de Ptolémée VI, et aux Juifs d’Égypte pour leur annoncer la mort d’Antiochus III le Grand et quelques autres événements importants ; elle se termine par une invitation à participer à la fête des Tabernacles, i, 10b-ii, 19.",
+    "2o La seconde partie est l’histoire proprement dite. Après une préface, ii, 20-33, dans laquelle il indique qu’il va résumer les cinq livres de Jason de Cyrène, l’auteur raconte en deux sections, cf. ii, 23 : 1o les événements de l’histoire juive qui se sont accomplis sous le règne d’Antiochus Épiphane et en particulier ses persécutions, iii-x, 9 ; 2o les événements qui se rapportent au règne d’Antiochus Eupator, x, 10-xv. Chacune des deux sections se termine par la mention de l’institution d’une fête, x, 6 ; xv, 36-37. – Ce livre embrasse une période de quinze ans, de 175 à 161 avant J.-C., c’est-à-dire de la dernière année ou à peu près de Séleucus IV, mort en 175, à la mort de Nicanor en 161.",
+    "Il a été écrit en grec, comme l’atteste S. Jérôme. À part quelques hébraïsmes que l’on rencontre chez tous les écrivains juifs qui ont rédigé leurs ouvrages en grec, le style est pur et, pour le fond, semblable à celui des écrivains profanes du dernier siècle avant J.-C. La phrase est arrondie, coulante et riche en locutions véritablement grecques.",
+    "Des réflexions dont l’auteur parsème son récit, il résulte qu’il n’écrit pas seulement pour raconter, mais aussi pour instruire et édifier. Les deux lettres qu’il rapporte en commençant, dans sa première partie, n’ont pas uniquement pour but de donner une première vue d’ensemble sur les événements qu’il rapportera ensuite plus au long, mais aussi d’exciter les Juifs à la célébration des fêtes religieuses et à l’assistance aux sacrifices offerts en l’honneur de Dieu dans le temple. Faire ressortir la sainteté de la maison du Seigneur est une des choses qu’il a le plus à cœur et comme le but principal de son œuvre ; il exalte le temple par toute sorte d’épithètes ; il montre les étrangers lui rendant honneur ; il raconte tous les traits qui peuvent en rehausser la gloire et l’éclat ; les deux fêtes instituées par Judas Machabée, en mémoire de la purification du temple et de la victoire sur Nicanor qui avait insulté la maison de Dieu, sont comme le pivot de son récit, car chacune de ses deux parties se termine par la mention de ces jours commémoratifs ; il conclut même son ouvrage, après avoir parlé de la dernière, sans nous faire connaître la fin de Judas. À une époque où les Juifs étaient dispersés partout, il était d’une extrême importance, pour la conservation de leur religion, qu’ils n’oubliassent point la sainteté du temple, qu’ils n’en érigeassent point à l’étranger et qu’ils contractassent l’habitude du pèlerinage à Jérusalem.",
+    "L’auteur était un Juif helléniste, qui avait vécu ou vivait à Jérusalem, mais il est d’ailleurs complètement inconnu."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Lettre des Juifs de Judée à ceux d’Égypte, pour leur recommander de célébrer la fête de la nouvelle dédicace du temple. Autre lettre pour les exhorter à célébrer avec eux la fête de la nouvelle dédicace du temple et celle du recouvrement du feu sacré.",
+    "2": "Suite de la lettre précédente, où se trouvent diverses particularités arrivées au temps de la transmigration des Juifs à Babylone. Préface où l’auteur de ce livre expose son dessein.",
+    "3": "Bonheur des Juifs sous le pontificat d’Onias III Simon, préfet du temple, fait savoir à Séleucus, roi de Syrie, qu’il y a de grands trésors dans le temple. Héliodore est envoyé pour les enlever. Dieu le châtie par la main des anges.",
+    "4": "Calomnie de Simon. Jason obtient à prix d’argent la souveraine sacrificature. Il commet toute sortes d’impiétés. Antiochus est reçu à Jérusalem ; Ménélaüs supplante Jason. Il est accusé devant Antiochus et laisse à sa place Lysimaque. Onias reprend Ménélaüs, et est tué par Andronique. Antiochus venge la mort d’Onias. Lysimaque est tué par le peuple. Ménélaüs rachète sa vie par une somme d’argent.",
+    "5": "Antiochus se prépare à marcher contre l’Égypte. Prodiges effrayants qui paraissent dans l’air au-dessus de Jérusalem. Expédition de Jason contre Jérusalem ; violences qu’il y exerce. Il y envoie Apollonius, qui exerce de nouvelles cruautés. Judas Machabée se retire dans le désert.",
+    "6": "Antiochus force les Juifs d’abandonner les lois de Dieu pour embrasser le culte des idoles. Cruautés exercées contre les Juifs fidèles à la loi du Seigneur. Dessein de Dieu en permettant ces maux. Martyre du saint vieillard Éléazar.",
+    "7": "Martyre des sept frères Machabées et de leur mère.",
+    "8": "Judas Machabée fortifie son parti et attaque les ennemis. Nicanor et Gorgias sont envoyés contre lui. Il exhorte les siens à combattre avec courage. Il met en fuite l’armée ennemie. Il continue de rapporter de grands avantages. Nicanor s’enfuit à Antioche.",
+    "9": "Antiochus revient de Perse. Il apprend la défaite de ses généraux par les Juifs. Il jure la perte de ce peuple. Dieu le frappe et le force de confesser propre faiblesse. Vaine protestation d’Antiochus. Lettre qu’il écrit aux Juifs. Il meurt misérablement. Philippe transporte son coprs.",
+    "10": "Purification du temple par Judas Machabée. Lysias régent du royaume de Syrie sous Antiochus Eupator. Mort de Ptolémée Macron. Courses de Gorgias sur les Juifs. Victoires de Judas sur les Iduméens. Défaite de Timothée. Prise de Gazara.",
+    "11": "Lysias vient en Judée avec une armée nombreuse. Les Juifs invoquent le Seigneur et remportent la victoire. Lysias leur demande la paix ; Judas l’accorde. Lettre de Lysias aux Juifs. Lettre d’Antiochus Eupator à Lysias et aux Juifs. Lettre des Romains aux Juifs.",
+    "12": "Les Juifs sont persécutés par les gouverneurs des pays voisins de la Judée. Expédition de Judas contre les habitants de Joppé, et contre ceux de Jamnia. Il marche contre Timothée, au delà du Jourdain. Il défait l’armée de Timothée. Il reviens à Scythopolis. Il marche contre Gorgias, et le met en fuite. Oblation pour les Juifs qui avaient été tués dans ce combat.",
+    "13": "Antiochus Eupator marche contre les Juifs avec une puissante armée. Il fait mourir Ménélaüs. Judas jette le trouble dans le camp des ennemis. Siège de Bethsura. Paix entre Eupator et les Juifs.",
+    "14": "Démétrius, fils de Séleucus, vient se remettre en possession du royaume de Syrie. Alcime l’irrite contre Judas. Il envoie Nicanor contre les Juifs. Nicanor fait la paix avec Judas. Alcime la trouble. Démétrius ordonne à Nicanor de lui envoyer Judas lié et garrotté. Judas se retire. Nicanor blasphème contre le temple. On accuse auprès de lui Razias ; mort glorieuse de ce vieillard.",
+    "15": "Nicanor veut attaquer les Juifs. Il blasphème contre le Seigneur. Judas exhorte les siens ; il leur rapporte une vision qu’il a eue. Il défait l’armée de Nicanor. Nicanor est trouvé tué sur le champ de bataille ; sa tête et sa main sont suspendue à la vue de tous. Actions de grâces rendues et fête instituée en l’honneur de cette victoire."
+   }
+  },
+  "commentary/vigouroux/2m/1": {
+   "2": [
+    [
+     "",
+     "⟦De ses serviteurs fidèles⟧ étant au génitif (⟦servorum suorum fidelium⟧), représente nécessairement le complément du verbe ⟦qu’il se souvienne⟧ (⟦meminerit⟧) ; voilà pourquoi dans notre traduction nous avons répété ce verbe."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦L’année cent soixante-neuvième⟧ du règne des Grecs, la cent quarante-deuxième avant Jésus-Christ. Démétrius II Nicator. Voir 1 Machabées, 10, 67. ⟦Jason⟧. Voir plus loin, 2 Machabées, 4, 7."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Ils brûlèrent⟧, etc. Voir 1 Machabées, 1, 39 et suiv. ; 6, 49 et suiv. ⟦Nous offrîmes⟧, etc. Comparer à 1 Machabées, 4, 56 et suiv."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "II Macc. 1,9-10. * La date qui est donnée au commencement du verset 10, l’an 188 de l’ère des Séleucides, est celle de la lettre contenue dans les vers. 1-9 et non celle de la lettre, qui commence dans le vers. 10, aux mots : ⟦Le peuple⟧, etc. Cette seconde lettre ne porte pas de date."
+    ],
+    [
+     "",
+     "⟦La scénopégie⟧, voir 1 Machabées, 10, 21. Comparer à 2 Machabées, 10, 6 et suivants. ⟦Casleu⟧. Voir 1 Machabées, 1, 57."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦L’année cent quatre-vingt-huitième⟧ ; la cent vingt-troisième avant Jésus-Christ. – ⟦Judas⟧, eu égard au temps, ne saurait être Judas Machabée, mais ce pourrait être Judas l’Essénien, prophète célèbre dont parle Josèphe (Antiq., livre XIII, chapitre XIX). Salut (⟦salutem⟧), etc. Voir 1 Machabées, 10, 18. – * ⟦Aristobule, précepteur du roi Ptolémée⟧ VI Philométor (181-146), est le philosophe péripatéticien de ce nom qui dédia à Ptolémée VI son exposition allégorique du Pentateuque."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Contre un tel roi⟧ : Antiochus Sidètes, selon la plupart des interprètes, ou Antiochus Épiphane suivant quelques-uns. – * Ou plutôt Antiochus III le Grand (222-187) qui, d’après le récit des auteurs profanes, périt massacré par les habitants d’une ville de Perse dont il voulait piller le temple. Les Romains, après l’avoir complètement battu à Magnésie, lui avaient imposé un lourd tribut qu’il était hors d’état de payer. Voir 1 Machabées, 8, 6-7."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦De Perse⟧. Les Juifs, du temps de l’auteur de ce livre, comprenaient sous le nom de Perse, tout le pays situé au-delà de l’Euphrate. – * Le mot de ⟦Perse⟧ ne se lit pas dans le texte grec ; il se trouve seulement au vers. 13."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Nanée⟧, déesse des Perses, la Diane des Grecs."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Avec ses amis⟧. Voir 1 Machabées, 2, 18."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Devant donc⟧, etc. Voir le verset 9. – ⟦Le jour du feu⟧, etc., c’est-à-dire, la fête de la découverte du feu sacré au temps de Néhémie."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦En Perse⟧, c’est-à-dire, en Chaldée. Voir le vers. 12. – * D’après une tradition, le ⟦puits profond⟧ serait le puits appelé aujourd’hui Bir Eyoub, ou puits de Job, à l’endroit où la vallée d’Hinnom se joint avec la vallée du Cédron."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Il plut (placuit)⟧ est précédé de et ; mais cette particule est ici purement pléonastique ; elle ne sert qu’à marquer l’apodose. Bien qu’elle ne puisse s’exprimer en français, elle a le sens de ⟦alors, dans ce cas, ce cas supposé⟧. – * ⟦Néhémie fut envoyé par le roi de Perse⟧ Artaxerxès Longuemain. Voir l’Introduction au second livre d’Esdras."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Jonathas⟧ (Jonathan), grand prêtre du temps de Néhémie, voir 2 Esdras, 12, 11."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Votre portion⟧, votre héritage, votre peuple Israël."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Voir 2 Machabées, 2, 18. ⟦Comme a dit Moïse⟧. Voir Deutéronome, 30, 3 et suiv."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Il s’y alluma⟧, sur les pierres arrosées d’eau (voir verset 31)."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "* Au lieu ⟦de fit bâtir en ce même lieu un temple⟧, le grec porte : il rendit ce lieu saint, sacré, inviolable."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦Néphi⟧ est probablement une corruption de ⟦Nephthar⟧ ; le grec lit ⟦Nephtaeï⟧. Le mot ⟦Nephthar⟧ paraît être lui-même une corruption de Nechphar, dérivé du verbe hébreu câphar, dont on trouve (voir Deutéronome, 21, 8), la forme ⟦niccaphêr⟧, pour ⟦nithcaphêr⟧, qui signifie ⟦il a été expié⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/2": {
+   "1": [
+    [
+     "",
+     "⟦Dans les écrits⟧, etc. Ces écrits étaient encore entre les mains des Juifs, lorsqu’ils écrivirent cette lettre ; mais on ne les trouve plus depuis fort longtemps dans les écrits qui nous restent de Jérémie."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Sur laquelle Moïse⟧, etc. Voir Deutéronome, 34, 1."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Ce lieu⟧. Le mot ⟦quod⟧, qui précède dans la Vulgate, est un pur hébraïsme. Comparer à ⟦quoniam⟧ dans 1 Machabées, 14, 28."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Comme lorsque Salomon⟧, etc. Voir 3 Rois, 8, 11 ; 2 Paralipomènes, 6, 14. – ⟦Il les manifestait⟧, c’est-à-dire, le Seigneur manifestait ces choses (⟦hæc⟧), les choses mentionnées au commencement du verset."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦De la consommation du temple⟧. Le temple ne fut pour ainsi dire complètement achevé, que lorsqu’il fut dédié, parce qu’alors seulement Dieu put y être honoré selon tous les rites."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Moïse priait⟧, etc. Voir Lévitique, 9, 24. ⟦Salomon pria⟧, etc. Voir 2 Paralipomènes, 7, 1."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Moïse dit⟧, etc. Voir Lévitique, 10, 16-17."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦Dans les mémoires de Néhémie⟧, aujourd’hui perdus."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Pareillement⟧, comme l’avait fait Néhémie."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦La purification⟧ ; c’est la fête dont il est parlé à 2 Machabées, 1, 18."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Le lieu saint⟧ ; littér., ⟦la sanctification⟧. Comparer à 1 Machabées, 1, 23."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Deutéronome, 30, 3, 5 ; 2 Machabées, 1, 29."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Ici finit la lettre des Juifs."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Depuis ce verset jusqu’à la fin du chapitre, préface de l’auteur de ce livre. Ajoutons qu’ici commence une phrase qui ne se termine qu’au verset 24."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Le Noble⟧. Voir 1 Machabées, 10, 1. * Sur ⟦Antiochus IV⟧ Épiphane, voir 1 Machabées, 1, 11 et suiv. Sur Antiochus V Eupator, voir 1 Machabées, 3, 32."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Les apparitions⟧. C’est le vrai sens du mot ⟦illuminationibus⟧, expliqué par le correspondant du texte grec. Comparer d’ailleurs les chapitres suivants, 2 Machabées, 3, 25-26 ; 5, 2, 5."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Le temple, la cité⟧ de Jérusalem."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "* ⟦Jason le Cyrénéen⟧. Sa personne et sa vie nous sont inconnues. On peut seulement admettre avec vraisemblance qu’étant de Cyrène, ville d’Afrique où les Juifs étaient nombreux et parlaient grec, il avait lui-même écrit en grec. Sur Cyrène, voir Actes des Apôtres, 2, 10."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "L’auteur semble faire allusion à la coutume reçue chez les anciens, de choisir dans les festins quelqu’un d’entre eux pour avoir soin de préparer tout ce qui était nécessaire pour le festin et de faire ensuite que chacun des conviés fut content."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/3": {
+   "1": [
+    [
+     "",
+     "⟦Onias⟧ III. Voir 1 Machabées, 12, 7."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦D’Asie⟧. Voir la note sur 1 Machabées, 8, 6. ⟦Séleucus⟧ est Séleucus IV Philopator, fils et successeur d’Antiochus III le Grand (187-175). Sous les premiers Ptolémées, la Palestine avait appartenu à l’Égypte. Elle était tombée en la possession d’Antiochus III le Grand, quand ce prince eut remporté en 198 une grande victoire à Panéas. En mariant sa fille Cléopâtre au jeune Ptolémée V Épiphane, roi d’Égypte, il lui avait bien donné comme dot les provinces conquises de la Cœlésyrie, de la Phénicie et de la Palestine, mais en fait, il ne s’en était pas dessaisi, de sorte que son fils Séleucus IV hérita de la Palestine, comme de toute la Syrie. Le règne de Séleucus IV fut peu brillant. Accablé sous le poids des impôts que les Romains avaient imposés à son père (voir 1 Machabées, 8, 7), sa grande préoccupation fut de se procurer l’argent nécessaire pour satisfaire ses impitoyables vainqueurs. De là sa tentative pour faire piller le temple de Jérusalem par héliodore. Il périt assassiné par ce même Héliodore en 175."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Intendant du temple⟧ pour les affaires du dehors, ou purement temporelles, puisqu’appartenant à la tribu de Benjamin, il n’était ni prêtre ni lévite. – * Le désaccord qui s’éleva entre Simon et Onias devait provenir de difficultés concernant les achats pour le temple. Onias III alla plus tard se plaindre au roi de Syrie de la conduite de Simon, voir 2 Machabées, 4, 1-6 ; mais l’auteur sacré ne nous apprend pas quel fut le résultat de cette démarche. Le grand prêtre usurpateur Ménélaüs, dont il est parlé plus loin, voir 2 Machabées, 4, 23, était frère d’un Simon, sans doute le même que celui dont il est question ici."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Apollonius, fils de Tharsée…, gouverneur de la Cœlésyrie et de la Phénicie⟧, doit être différent du collecteur d’impôts mentionné plus loin, voir 2 Machabées, 5, 24 ; 1 Machabées, 1, 30). C’est probablement l’Apollonius dont parle Polybe comme d’un homme ayant une grande situation à la cour de Séleucus et dont le fils, qui portait le même nom, était gouverneur de la Cœlésyrie, celui dont parle 1 Machabées, 10, 69."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Chargé de ses affaires (super negotia ejus)⟧, c’est-à-dire, surintendant de ses finances. – * On a trouvé en 1877 et 1879 dans l’île de Délos deux inscriptions grecques qui se rapportent à Héliodore. Elles nous font connaître que son père s’appelait Eschyle et qu’il était originaire d’Antioche. L’une d’elles lui donne le même titre que le livre des Machabées, lequel correspond à trésorier du roi. Héliodore assassina peu après son maître Séleucus IV Philopator (175)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Talents⟧. Voir 1 Machabées, 11, 28. – * ⟦Hircan-Tobie⟧ ou fils de Tobie est, selon les uns, un fils de Tobie et d’une sœur du grand prêtre Onias III ; selon d’autres, c’est seulement un petit-fils de Tobie, dont le père s’appelait Joseph et le même que cet Hircan dont Josèphe raconte l’histoire et qui joua à cette époque un rôle politique important."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Sa face et sa couleur⟧ ; pour ⟦la couleur de sa face⟧ ; figure grammaticale dont la Bible fournit plusieurs exemples."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Cet⟧, pronom représenté par l’article déterminatif qui se lit dans le texte grec, et qui dans le style biblique se met pour le pronom démonstratif et possessif."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Les vierges⟧, etc. Dans l’orient, les filles ne paraissent presque jamais au dehors de la maison. C’est pour cela que les Hébreux et les Arabes les désignent par des termes qui signifient ⟦cachées, séparées⟧."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦De toute espérance et de guérison⟧ ; pour ⟦de toute espérance de guérison⟧. Comparer au vers. 16."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦À son dernier moment⟧ ; littér., ⟦à son suprême souffle⟧."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Cet⟧. Voir sur ce mot, le vers. 17."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "⟦Son⟧. Voir sur ce pronom possessif, le vers. 17."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/4": {
+   "3": [
+    [
+     "",
+     "⟦Simon⟧. Voir plus haut, 2 Machabées, 3, 4."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Apollonius. Voir plus haut, 2 Machabées, 3, 5."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Sa folie⟧, c’est-à-dire, ses folles entreprises."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Le Noble⟧. Voir 1 Machabées, 10, 1. – * ⟦Séleucus⟧ IV Philopator. Voir plus haut, 2 Machabées, 3, 3. – ⟦Antiochus⟧ IV ⟦le Noble⟧ ou Épiphane, frère et successeur de Séleucus IV (175-164). Voir 1 Machabées, 1, 11 et suiv. Jason est la forme grécisée du nom hébreu Josué ou Jésus. Ce fut lui-même, dit Josèphe, qui modifia ainsi son nom. Il voulait manifester ainsi son penchant pour les Grecs et leurs coutumes. Il acheta le souverain pontificat d’Antiochus Épiphane et en fit dépouiller son propre frère Onias III. Pendant trois ans, vers 174-171, il travailla à rendre Jérusalem païenne. Les intrigues de Ménélaüs, qui offrit une plus grosse somme d’argent au roi de Syrie, lui firent perdre sa dignité usurpée. Il essaya, mais sans succès, de la recouvrer, et après avoir erré en Arabie et en Égypte, il alla mourir à Lacédémone."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Talents⟧. Voir 1 Machabées, 11, 28."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Le gymnase⟧ dont nous avons déjà parlé (voir 1 Machabées, 1, 15) était pour les hommes faits, tandis que l’⟦éphébie⟧ était destiné aux exercices des adolescents, comme l’exprime le mot grec ⟦éphébie⟧ lui-même."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Et abolissant⟧, etc. Voir 1 Machabées, 8, 17. – * ⟦Jean, père d’Eupolème⟧. Voir 1 Machabées, 8, 17."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Non prêtre⟧ ; Jason est ainsi désigné parce qu’il avait usurpé le titre de grand prêtre."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Injuste⟧, parce que les prêtres ne pouvaient y participer sans crime. – * ⟦La palestre⟧, l’endroit consacré aux exercices grecs de la gymnastique et ces exercices eux-mêmes. – ⟦Palet⟧, petit disque en métal poli et lourd qu’on lançait au loin."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Les gloires des Grecs⟧, les titres et les dignités grecques, les luttes dans les jeux publics et les récompenses qui étaient décernées aux vainqueurs des jeux."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦La circonstance suivante⟧ ; la suite de cette histoire."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Les fêtes quinquennales⟧, probablement une sorte d’imitation des jeux olympiques de la Grèce."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "La ⟦didrachme⟧ ou double drachme valait environ quatre-vingts centimes. Hercule était la divinité titulaire de Tyr. – * La divinité phénicienne s’appelait proprement Melkart ou le roi de la cité, et c’était un dieu solaire. Les Grecs l’identifièrent avec leur Héraklès ou Hercule."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Navires trirèmes⟧, vaisseaux de guerre à trois rangs de rames."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Apollonius, fils de Mnesthée⟧, différent de celui dont il est parlé à 2 Machabées, 3, 5, 7, est peut-être celui qu’Antiochus IV Épiphane avait mis à la tête de l’ambassade qu’il envoya à Rome. Plusieurs croient que c’est aussi le général que ce même prince envoya contre Judas Machabées et qui périt dans la bataille racontée à 1 Machabées, 3, 10. Ptolémée VI Philométor (181-146). À cause des grands de la cour. Le mot grec correspondant est obscur. Plusieurs exégètes le traduisent aujourd’hui par premier règne ou inauguration du règne de Ptolémée VI, laquelle eut lieu lorsque ce prince atteignit sa quatorzième année, en 173. Depuis 181 jusqu’à cette date, il avait été sous la tutelle de sa mère Cléopâtre et puis, après la mort de la reine, sous celle d’Eulæus et de Lénæus. Ptolémée VI régna deux fois. Antiochus Épiphane attaqua plusieurs fois l’Égypte, de 171 à 168. Dans une de ces campagnes, en 171, Philométor tomba entre les mains du roi de Syrie et les Égyptiens placèrent son frère Ptolémée VII Physcon sur le trône. Les deux frères régnèrent simultanément pendant six ans, de 170 à 164. Au bout de ce temps, ne pouvant plus s’entendre, Philométor garda pour lui l’Égypte et Chypre, et Physcon eut la Cyrène et la Libye, grâce à l’intervention de Rome. Philométor régna ainsi de nouveau seul jusqu’à sa mort en 146. Voici le sens de la fin du verset 21. Ptolémée VI voulait recouvrer les provinces de Palestine et de Phénicie et de Cœlésyrie qui avaient été enlevées par les Séleucides à l’Égypte et qui avaient été promises comme dot à Cléopâtre sa mère, mais ne lui avaient pas été rendues, voir plus haut, 2 Machabées, 3, 3. Philométor fit donc des préparatifs pour reprendre ces provinces de vive force. Antiochus Épiphane envoya Apollonius en Égypte pour parer le coup, mais trouvant que son ambassadeur ne prenait pas à cœur les affaires de son royaume, se rendit à Jaffa pour mettre la ville en état de résister aux attaques des Égyptiens, et c’est de là qu’il se rendit à Jérusalem."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Dont il a été parlé⟧. Voir 1 Machabées, 3, 4. – * ⟦Ménélaüs, frère de Simon⟧, était par conséquent de la tribu de Benjamin et ne pouvait aspirer légitimement au sacerdoce, n’étant pas descendant d’Aaron. Il acheta néanmoins le souverain pontificat, en surenchérissant sur Jason, vers l’an 170. Il n’était pas moins partisan que Jason des idées et des coutumes grecques. Cependant, comme il ne payait pas à Antiochus Épiphane les sommes qu’il lui avait promises, il fut chassé du pontificat et son frère Lysimaque tint sa place. Il ne cessa point pour cela ses intrigues. Il déroba des vases d’or du temple et en offrit une partie à Andronique, officier d’Antiochus IV. Onias III ayant reproché ses crimes à Ménélaüs, celui-ci, pour se venger, le fit périr par la main d’Andronique. Les Juifs ayant accusé plus tard Ménélaüs auprès du roi lui-même des crimes qu’il ne cessait de commettre, ne purent obtenir justice et ses accusateurs furent condamnés à mort, grâce à sa perfidie. Il aida Antiochus Épiphane à piller le temple de Jérusalem, voir 2 Machabées, 5, 15. La suite de son histoire est inconnue. Nous savons seulement qu’il expia enfin ses crimes et périt étouffé dans la cendre, voir 2 Machabées, 13, 3-8."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Avait surpris⟧ ; littér, ⟦avait fait captif⟧ ; selon le grec, ⟦avait trompé, fraudé⟧. – ⟦Ammanites⟧ ; c’est-à-dire, Ammonites. La Vulgate porte ici ainsi que le grec ⟦Ammanites⟧ ; mais dans 3 Rois, 14, 21, où elle porte ⟦Ammanite⟧, l’hébreu et le grec lui-même lisent⟦ Ammonite⟧."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦La citadelle⟧ des Grecs à Jérusalem. Comparer à 1 Machabées, 1, 35. – * ⟦Sostrate⟧, en vertu de ses fonctions, avait certainement des soldats syriens sous ses ordres. Comme il était chargé du recouvrement des tributs, voir le vers. 28, c’est lui qui devait naturellement réclamer de Ménélaüs l’accomplissement de ses promesses."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Les Cypriotes⟧, les habitants de Cypre ou Chypre. – * ⟦Lysimaque, frère⟧ de Ménélaüs, tint la place de son frère éloigné de Jérusalem et ne se montra pas moins pervers que lui. Il expia ses crimes par sa mort, voir le vers. 41."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Tarse⟧, capitale de la Cilicie. – ⟦Mallo⟧, ou ⟦Mallus⟧, ville de la même province, sur le fleuve Pyramus. – * ⟦Antiochide⟧ avait reçu les revenus des deux villes de Tarse et de Mallo. Les rois d’Orient avaient coutume de donner aux reines pour leur entretien des villes ou même des provinces dont elles percevaient les revenus. Les habitants de Tarse et de Mallo se révoltent, soit parce qu’ils sont indignés d’être donnés à une femme illégitime, soit parce qu’ils craignent d’être trop pressurés par elle."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "* ⟦Andronique⟧ gouverne à Antioche, en l’absence d’Épiphane. Nous ne savons sur ce personnage que ce qui est raconté dans ce chapitre."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Ménélaüs⟧, etc. ; il n’était plus à Jérusalem ; mais il y avait Lysimaque son vice-gérant, qui par ses ordres enleva des vases d’or du temple (voir vers. 39)."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Antioche⟧, sur l’Oronte, capitale du royaume de Syrie. – ⟦Daphné⟧, ainsi appelée à cause de ses bois de lauriers, était pour les habitants d’Antioche un lieu de plaisance."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦Tyran⟧, nom propre selon plusieurs interprètes. Les Actes des Apôtres (voir Actes des Apôtres, 19, 9) parlent aussi d’un personnage de ce nom."
+    ]
+   ],
+   "45": [
+    [
+     "",
+     "⟦Ptolémée⟧. Voir 1 Machabées, 3, 38."
+    ]
+   ],
+   "47": [
+    [
+     "",
+     "Les Scythes étaient considérés par les anciens comme les plus barbares des hommes."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/5": {
+   "1": [
+    [
+     "",
+     "Dans le même temps, c’est-à-dire, lorsque le jeune roi Ptolémée Philométor était monté sur le trône d’Égypte. Voir 2 Machabées, 4, 21. Voir aussi, 1 Machabées, 1, 17."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Jason⟧. Voir plus haut, 2 Machabées, 4, 7."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Ammanites⟧. Voir 2 Machabées, 4, 26."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Arétas, tyran⟧ ou roi ⟦des Arabes⟧ Nabatéens, qui s’étaient emparés de l’Idumée et dont la capitale était Pétra. On connaît quatre Arétas, roi des Nabatéens. Celui-ci est Arétas Ier (169 avant Jésus-Christ). Celui que nomme saint Paul, voir 2 Corinthiens, 11, 32, est Arétas IV Ænéas Philodème."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦À cause de la parenté⟧ que les Lacédémoniens prétendaient avoir des Juifs, se croyant issus d’Abraham aussi bien qu’eux. Comparer à 1 Machabées, 12, 21."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Enchaînés (vincti)⟧ ; c’est-à-dire, faits captifs ou prisonniers. – ⟦Vendus⟧ comme esclaves."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Lieu⟧. Ce mot désigne le temple ici et aux versets 17, 19 et 20."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir 2 Machabées, 3, 25, 27. ⟦Lui aussi⟧, Antiochus. – ⟦Repoussé⟧, etc., empêché d’exécuter son entreprise audacieuse."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Talents⟧. Voir 1 Machabées, 11, 28."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "* ⟦Philippe, Phrygien⟧. Voir 1 Machabées, 6, 14."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦À Garizim⟧, montagne de la Samarie, vis-à-vis du mont Hébal. Sichem est bâtie dans la vallée qui sépare les deux montagnes. Les Samaritains, après la captivité, élevèrent sur le mont Garizim un temple qu’ils opposèrent à celui de Jérusalem. Voir la note sur Jean, 4, 20. – ⟦Andronique⟧, différent de celui dont l’histoire est racontée, voir 2 Machabées, 4, 31, et d’ailleurs inconnu."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "* ⟦Apollonius⟧. Voir plus haut, 2 Machabées, 3, 5 et 1 Machabées, 1, 30."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦Comme spectateurs⟧ des exercices militaires."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Lui dixième⟧, c’est-à-dire avec neuf autres personnes. L’auteur termine ici son récit par la mention de la retraite de ⟦Judas Machabée⟧ dans le désert de Juda, pour préparer le récit de ses exploits, qu’il commencera au chapitre 8."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/6": {
+   "1": [
+    [
+     "",
+     "⟦D’Antioche⟧ ; selon le grec, ⟦d’Athènes⟧. – * Si ce vieillard, dont le nom n’est pas donné, était Athénien d’origine, comme le suppose le texte grec, il est clair qu’il s’était mis au service d’Épiphane."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Hospitalier⟧, ou ⟦étranger⟧. – ⟦Comme étaient⟧, etc. Les Samaritains qui habitaient au pied du Garizim étaient des étrangers qu’on y avait transportés, pour remplacer les naturels du pays, emmenés en captivité. – * ⟦Le Jupiter Olympien⟧ était le Jupiter habitant le mont Olympe, le maître du ciel et le maître des dieux. Donner le ⟦nom⟧ de ce dieu au ⟦temple de Jérusalem⟧, c’était profaner le lieu saint en le consacrant au culte d’une fausse divinité. – ⟦Jupiter hospitalier⟧ était Jupiter considéré comme le défenseur des droits de l’hospitalité, le protecteur des hôtes et des étrangers. – ⟦Sur Garizim⟧, voir 2 Machabées, 5, 23."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦Le jour de la naissance du roi⟧ était fêté dans tout l’Orient. Le grec ajoute que cette fête se célébrait ⟦tous les mois⟧ et il est certain en effet que les rois d’alors ne se contentaient pas de faire célébrer leur anniversaire au mois de leur naissance, mais à chaque mois de l’année. – Le ⟦lierre⟧ était consacré à Bacchus et l’on célébrait sa fête en se ceignant de couronnes faites avec le feuillage de cette plante."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Qu’elles⟧ ; littér., ⟦qu’ils⟧, au masculin, parce que le mot cités est pris ici, non pour les lieux, mais pour les habitants de ces lieux. – * ⟦Des Ptolémées⟧. Quelques manuscrits grecs portent ⟦Ptolémée⟧, au singulier, et cette lecture est plus vraisemblable. Il s’agit de Ptolémée, fils de Dorymine, l’ennemi des Juifs, voir 2 Machabées, 4, 45 ; 1 Machabées, 3, 38. – ⟦Les cités des Gentils voisines⟧, où il y avait des Juifs, en Phénicie, etc."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Les cavernes⟧ sont nombreuses dans les environs de Jérusalem. – ⟦À Philippe⟧. Voir plus haut, 2 Machabées, 5, 22."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Nos péchés⟧, etc., c’est-à-dire, dès que nos péchés seront etc. Plusieurs donnent à ce verset un sens opposé, en se fondant sur le grec ; mais nous croyons que ce texte dit au fond la même chose que la Vulgate."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Éléazar⟧ avait 90 ans, voir le vers. 24 ; il était scribe savant dans la science de la loi mosaïque."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦L’enfer (infernum)⟧. Comme nous l’avons déjà remarqué plusieurs fois, les Hébreux entendaient par ce mot, non le ⟦sépulcre⟧, le ⟦tombeau⟧, mais le lieu souterrain où étaient réunies les âmes après la mort."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Des étrangers⟧, c’est-à-dire des païens."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Par cette feinte commise⟧, etc. ; c’est-à-dire, par cette feinte dont j’aurais usé pour conserver un petit reste de cette vie corruptible."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/7": {
+   "1": [
+    [
+     "",
+     "⟦Sept frères⟧ ; ils sont généralement appelés ⟦Machabées⟧ ; mais on ne s’accorde pas sur l’origine de cette dénomination. Quant à leur martyre, l’opinion commune est qu’ils le souffrirent à Antioche."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Qu’on fit chauffer⟧ ; littér., ⟦qu’on allumât au-dessous⟧."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Qu’il eut été mutilé⟧ ; littér., ⟦qu’il fut fait inutile⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Deutéronome, 32, 43. – ⟦Les paroles⟧ ; littér., ⟦la protestation, l’assurance⟧. – ⟦Dans ses serviteurs⟧, etc. Ce texte du Deutéronome (voir Deutéronome, 32, 36), est cité selon la version des Septante."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦La langue de sa patrie⟧ ; l’araméen, que l’on parlait alors en Palestine."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Son dernier moment⟧ ; littér., ⟦son dernier souffle⟧. Comparer à 2 Machabées, 3, 31."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Mortel⟧ ; littér., ⟦sujet à la corruption (corruptibilis)⟧."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Dédaignant⟧, etc. ; selon le grec : ⟦soupçonnant un langage insultant⟧. Il paraît qu’Antiochus ne comprenait pas la langue (comparer au vers. 8) que cette mère parlait à ses enfants ; mais les voyant si fermes, il se douta qu’elle les encourageait, et rendait ainsi inutiles, et ses menaces, et ses supplices. – * ⟦Pour ami⟧. Sur le sens de ce titre, voir 1 Machabées, 2, 18."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Dans cette miséricorde⟧, etc. Voir le vers. 23."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Qu’attendez-vous de moi ?⟧ littér., ⟦quel (quem) attendez-vous ?⟧ comment me croyez-vous disposé ?"
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦Dans l’alliance⟧, etc. ; c’est-à-dire, dans la jouissance de la vie éternelle promise par l’alliance que Dieu a faite avec leurs pères."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "⟦Les sacrifices profanes⟧. ⟦Les excessives cruautés⟧ d’Antiochus."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/8": {
+   "1": [
+    [
+     "",
+     "⟦Villages⟧. C’est le sens du mot ⟦castella⟧ de la Vulgate, expliqué par le texte grec."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Philippe⟧. Voir 1 Machabées, 6, 14. – ⟦Ptolémée⟧. Voir 1 Machabées, 3, 38."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Nicanor, Gorgias⟧, voir 1 Machabées, 3, 38. – ⟦Son ami⟧, voir 1 Machabées, 2, 18."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Antiochus le Grand, père d’Antiochus d’Épiphane, ayant été vaincu par les Romains, dut payer quinze mille talents pour les frais de la guerre ; les deux mille talents que devait alors Antiochus Épiphane, étaient le reste de cette somme. Or ce sont ces deux mille talents que Nicanor se flatta de fournir au roi, pour lui faire sa cour. – ⟦Talents⟧. Voir 1 Machabées, 11, 28."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "De les délivrer, sinon à cause, etc."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Sept mille⟧ ; selon le grec, ⟦six mille⟧, ce qui s’accorde avec le vers. 22."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir 4 Rois, 19, 35 ; Tobie, 1, 21 ; Ecclésiastique, 48, 24 ; Isaïe, 37, 36 ; 1 Machabées, 7, 41."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦De la bataille⟧. On ignore le temps et l’occasion de cette bataille. On sait seulement que sous le règne d’Antiochus le grand, les Galates étaient très puissants en Asie, et que les Juifs, depuis Alexandre le grand, servaient ordinairement dans les armées des rois de Syrie. – ⟦Les Macédoniens⟧, c’est-à-dire, les troupes grecques et syriennes auxquelles on avait confié la garde de la Babylonie, en y joignant un corps de Juifs. – ⟦Six mille⟧ ; selon le grec, ⟦quatre mille⟧. Voir le vers. 16."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦De l’un et de l’autre corps⟧. Le grec pas plus que la Vulgate n’est susceptible d’aucun autre sens. Ce qui suppose que l’armée était divisée en deux corps ou régiments divisés eux-mêmes en quatre compagnies, dont une était commandée par Judas (voir cependant le verset suivant), et les autres par ses frères. Or, chacune de ces compagnies se composant de quinze cents hommes, on a le nombre de six mille, marqué au vers. 16 du texte grec. – ⟦Joseph⟧ ne se trouvant pas ailleurs au nombre des frères de Judas, les uns croient que c’est ⟦Jean⟧ (voir 1 Machabées, 2, 2), les autres prétendent que ce Joseph était simplement parent ou beau-frère de Judas."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Le livre saint⟧, c’est-à-dire, un ou plusieurs passages ; peut-être Deutéronome, 20, 2 et suiv. Comparer à 1 Machabées, 3, 56. – ⟦Esdras⟧ ; le grec porte ⟦Éléazar⟧, mis à l’accusatif, comme quatrième complément du verbe ⟦il établit (constituit)⟧ du verset précédent, et il présente Judas en lui-même comme ayant lu dans le livre saint. – ⟦Le secours⟧, etc. ; leur ayant donné pour signal un mot d’ordre du guet : ⟦Le secours de Dieu⟧. Comparer à 2 Machabées, 13, 15. – * ⟦Esdras⟧ ou ⟦Éléazar⟧ était sans doute un prêtre attaché à l’armée."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Avant⟧, etc. ; la veille du sabbat, qui commençait au coucher du soleil."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Enfin (in finem)⟧ ; ou bien par hébraïsme, entièrement, pour toujours."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "* ⟦Timothée⟧. Voir 1 Machabées, 5, 6. ⟦Bacchide⟧ est considéré communément comme le même que celui dont il est parlé à 1 Machabées, 7, 8."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "* ⟦Philarque⟧, connu seulement par ce passage."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Callisthène⟧, partisan de Nicanor."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "* ⟦Par le milieu des terres⟧, par le chemin le plus direct et le plus court."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/9": {
+   "1": [
+    [
+     "",
+     "* ⟦De Perse⟧. Voir 1 Machabées, 3, 31."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Voir 1 Machabées, 6, 1. – * ⟦Persépolis⟧, une des capitales de la Perse, au nord de l’Araxe, dans une plaine fertile ; elle fut appelée Istakhar sous les Sassassides. Brûlée, mais non détruite par Alexandre le Grand, elle demeura longtemps encore une ville importante, mais finit par tomber tout à fait en ruines. On y voit encore de nombreux monuments des rois perses."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Ecbatane⟧, ville capitale de la Médie. – * Sur Ecbatane, voir Tobie, 3, 7."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Le tombeau⟧ ; littér., ⟦l’amas, le monceau⟧ de cadavres."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 16, 9."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Très justement⟧. C’est le vrai sens des mots satis juste, expliqués par le grec et même par l’hébreu. Comparer à 1 Machabées, 7, 21."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Les hauteurs des montagnes⟧ ; hébraïsme, pour, ⟦les montagnes très élevées⟧."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Son odeur infecte⟧ ; littér., ⟦son odeur et infection⟧ ; figure grammaticale, dont la Bible fournit un certain nombre d’exemples. – * ⟦Du corps de cet impie des vers sortaient⟧. Hérode Agrippa Ier mourut d’une maladie semblable, très probablement ⟦l’helminthiasis⟧, maladie qui produit des vers dans les entrailles, des abcès, des ulcères remplis de vers qui répandent une infection insupportable."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦La plaie divine⟧ ; la plaie dont Dieu l’avait frappé."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦De qui⟧, etc. ; parce que sa prière était l’effet de l’excès de son mal, mais nullement de la conversion de son cœur. – * ⟦Les rendre égaux⟧ ou semblables ⟦aux Athéniens⟧, leur accorder l’indépendance et l’autonomie."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦À Dieu⟧ est exprimé dans le grec."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Les hautes provinces⟧, les provinces d’au-delà de l’Euphrate. – * ⟦Mon père⟧, Antiochus III le Grand. Il avait péri en essayant de piller un temple en Élymaïde, comme venait de le faire Antiochus IV Épiphane à Persépolis. Voir plus haut, 2 Machabées, 1, 11. – ⟦Désigna celui qui devait recevoir la domination⟧, son fils aîné, Séleucus IV Philopator, frère d’Antiochus Épiphane. Séleucus succéda en effet à son père sans aucune contestation."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Les royaumes supérieurs⟧ sont les contrées d’au-delà de l’Euphrate (voir verset 23). Antiochus V Eupator. Voir 1 Machabées, 3, 32."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦Il sera⟧, etc. ; littér., ⟦il vous sera commun⟧."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Voir sur ce verset, 1 Machabées, 6, 14-17."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/10": {
+   "5": [
+    [
+     "",
+     "⟦Casleu⟧. Voir 1 Machabées, 1, 57."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Thyrses⟧ signifie proprement des bâtons couverts de branches de lierre ou de vigne, que portaient Bacchus et les bacchantes ; mais il se prend aussi quelquefois pour des simples rameaux de verdure. – ⟦Son lieu⟧, c’est-à-dire, son temple."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Le Noble⟧. Voir 1 Machabées, 10, 1. ⟦Ainsi⟧, etc. Voir 1 Machabées, 6, 1-16 et 2 Machabées, 1, 13-17."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* Antiochus V ⟦Eupator⟧. Voir 1 Machabées, 3, 32."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Lysias⟧. Voir 1 Machabées, 3, 32."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Maigre (macer)⟧ ; dans le grec, long, haut de taille. * ⟦Ptolémée⟧. Voir 1 Machabées, 3, 38."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Gorgias⟧. Voir plus haut, 1 Machabées, 3, 38."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Joseph⟧. Voir plus haut, 2 Machabées, 8, 22. – ⟦Zachée⟧ est tout à fait inconnu."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Didrachmes⟧. Voir 2 Machabées, 4, 19."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "* ⟦Timothée⟧, dont il a été parlé plus haut, voir 2 Machabées, 8, 30."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Au pied⟧ ou ⟦à la base de l’autel (ad altaris crepidinem)⟧ ; selon le grec : ⟦à la base de l’autel du parfum⟧ ; c’est-à-dire, entre l’autel des holocaustes et le vestibule du temple. C’est l’endroit où, selon le prophète Joël (voir Joël, 2, 17), les prêtres se prosternaient pour prier dans les calamités publiques. – ⟦Comme dit la loi⟧ (voir Exode, 23, 22-23)."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Éclatants⟧ ou ⟦brillants⟧, étant au nominatif (⟦decori⟧) dans la Vulgate, se rapporte aux ⟦cinq hommes⟧ (⟦viri quinque⟧) ; mais le grec le rapporte plus naturellement, ce semble, aux chevaux. Peut-être que le ⟦decori⟧ de la Vulgate est un simple faute de copiste, et qu’il faudrait lire ⟦decoris⟧."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Gazara⟧. Voir 1 Machabées, 14, 34. – ⟦Chéréas⟧, frère de Timothée (voir verset 37)."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "* ⟦Apollophanès⟧ est un personnage inconnu."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/11": {
+   "1": [
+    [
+     "",
+     "* ⟦Lysias⟧. Voir 1 Machabées, 3, 32."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Il en tirerait⟧, etc., soit en vendant les charges et les dignités de ce temple, soit en exigeant de l’argent de ceux qui y venaient offrir des victimes."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Étant entré⟧, etc. Cette guerre est différente de celle qui est mentionnée à 1 Machabées, 6, 28 et suiv. – ⟦Stades⟧, ou selon la version alexandrine ⟦Schènes⟧. Or le schène variait selon les lieux, mais le moindre valait trente stades ; ce qui s’accorde mieux avec Eusèbe et saint Jérôme qui mettent en effet la ville de Bethsura à vingt milles de Jérusalem."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Il persuaderait au roi de devenir leur ami⟧. Le roi Antiochus V Eupator n’étant qu’un enfant, Lysias pouvait lui faire faire tout ce qu’il voulait."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Salut (salutem)⟧. Voir 1 Machabées, 10, 18."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Écrits (scripta)⟧, c’est-à-dire, lettres."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Je m’efforcerai⟧ ; littér., ⟦et je⟧, etc. Voir sur ce et, Osée, 11, 1."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Ceux-ci⟧, ceux qui sont ici présents, vos envoyés."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦L’année cent quarante-huitième⟧ du règne des Grecs, la cent soixante-troisième avant Jésus-Christ. ⟦Dioscorus⟧ ou ⟦Dioscore⟧, mois inconnu parmi les Grecs ; le texte grec lit ⟦Dios corinthiou⟧, c’est-à-dire ⟦Jupiter de Corinthe⟧ qui n’est pas plus connu ; de là les diverses opinions des savants."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Son frère⟧ ; titre honorifique. Voir 1 Machabées, 10, 18. – * ⟦Le roi⟧ ⟦Antiochus⟧ V Eupator."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Notre père⟧ Antiochus IV Épiphane."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "* ⟦Voulant que cette nation soit aussi en paix⟧. Lysias, qui fait parler et agir le roi enfant, avait tout intérêt à faire la paix avec les Juifs, afin de pouvoir combattre Philippe qu’Antiochus Épiphane avait désigné en mourant comme tuteur de son fils, ce que Lysias ne voulait pas accepter, étant bien décidé à garder lui-même une tutelle qui le rendait maître du royaume de Syrie. Voir 1 Machabées, 3, 32 ; 6, 14."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Ménélaüs⟧ passait encore pour grand prêtre des Juifs, ayant été établi par Antiochus Épiphane (voir 2 Machabées, 4, 23 et suiv.), quoiqu’il ne fût pas reçu dans Jérusalem et qu’il n’exerçât point les fonctions du sacerdoce dans le temple. Pendant son absence, les Juifs avaient déféré la dignité de grand prêtre à Judas."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Xanthicus⟧ ou ⟦Xanthique⟧. Ce mois des Macédoniens répond au mois d’avril."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Quintius Memmius et Titus Manilius. Ces noms sont écrits très différemment dans les textes et les manuscrits et l’on ne sait pas au juste quels sont ces personnages."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/12": {
+   "2": [
+    [
+     "",
+     "⟦Timothée⟧, le même qui est nommé à 1 Machabées, 5, 11, et ci-après, verset 10, et dans la suite du chapitre. – ⟦Jérôme⟧ et ⟦Démophon⟧ sont inconnus d’ailleurs. – * ⟦Apollonius, fils de Gennéus⟧, est différent des deux autres personnages de ce nom qui étaient l’un, fils de Tharsée, voir 2 Machabées, 3, 5, 7, l’autre, fils de Mnesthée, voir 2 Machabées, 4, 21. Il est aussi probablement différent d’Apollonius, gouverneur de Cœlésyrie, sous Démétrius, voir 1 Machabées, 10, 69, parce qu’à l’époque dont il s’agit ici, cet Apollonius était à Rome avec Démétrius Ier. Apollonius, fils de Gennéus, était vraisemblablement le père du gouverneur de la Cœlésyrie. Voir 1 Machabées, 10, 69. – ⟦Nicanor, gouverneur de Chypre⟧, doit être différent de Nicanor, fils de Patrocle, voir 2 Machabées, 8, 9, préposé aux éléphants, voir 2 Machabées, 14, 12, et dont il est longuement question à 1 Machabées, 7, 26-47 et 2 Machabées, 14, 12-15, 1."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Eux-mêmes⟧, les Juifs. – ⟦Ayant acquiescé⟧ à ce décret qui ratifiait la proposition faite aux Juifs (voir vers. 3) de monter sur des barques."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Jamnia⟧. Voir 1 Machabées, 4, 15."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Deux cent quarante stades⟧ ; environ dix lieues."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Avec lui⟧, Judas (voir verset 5). – * ⟦Des Arabes⟧, Bédouins nomades, habitant entre l’Égypte et la Palestine et faisant souvent des incursions dans le pays des Philistins."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦De leur donner la main droite⟧. Voir 1 Machabées, 11, 50."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Casphin⟧, peut-être la même ville que Casbon (voir 1 Machabées, 5, 36). – * Casphin était ⟦environnée de ponts⟧, c’est-à-dire, d’après un des sens du mot grec, de larges murs en terre."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Jésu⟧, c’est-à-dire Josué. – * Voir Josué, 6, 1-20."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Tubianéens⟧ qui habitaient le pays de Tubin ou de Tob. Voir 1 Machabées, 5, 13. – * ⟦Characa⟧, d’après les uns, Kir, ville de Moab, sur l’ouadi Kérek, mais, d’après d’autres, comme Kir n’était pas dans le pays de Tob, simple camp retranché, situé entre l’Ammonitide et la Syrie."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Dosithée et Sosipater⟧, lieutenants sous les ordres de Judas Machabée."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Carnion⟧, la même ville que Carnaïm (voir 1 Machabées, 5, vv. 26, 43)."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Parce qu’il avait⟧, etc. Timothée veut dire qu’ayant fait prisonniers un grand nombre de pères et de frères des Juifs, ils seraient par sa mort trompés dans leur espérance de recouvrer la liberté."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Éphron⟧. Voir 1 Machabées, 5, 46."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "* ⟦La cité des Scythes⟧ ou Scythopolis, la même que Bethsan. Voir 1 Machabées, 5, 52."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Le jour solennel des semaines⟧, la Pentecôte, ainsi nommée, parce que, d’après les termes mêmes de la loi, elle se célébrait sept semaines complètes après Pâques (voir Lévitique, 23, 15-16)."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "* ⟦Gorgias⟧. Voir 1 Machabées, 3, 38."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "⟦Marésa⟧, ville de la tribu de Juda. – * ⟦Dosithée d’entre les Bacénores⟧, différent du Dosithée des vers. 19 et 24."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "⟦La langue de sa patrie⟧, l’araméen. Voir 2 Machabées, 7, 8."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "⟦Odollam⟧, dans la partie méridionale de Juda."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦Ils trouvèrent⟧, etc. Il est probable que ces choses trouvées avaient été enlevées lors de l’expédition contre Jamnia (voir vers. 8 et suiv.). – ⟦Que la loi⟧, etc. Voir Deutéronome, 7, 25-26."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "⟦La drachme⟧ valait environ quarante centimes. – ⟦Afin qu’un sacrifice⟧, etc. Cette fin du verset et les versets suivants prouvent incontestablement la résurrection des morts et l’existence du purgatoire. C’est pour cela que Luther a rangé les livres des Machabées parmi les apocryphes ; mais l’authenticité et la divinité de ces livres sont prouvées par des arguments aussi solides que l’autorité de tous les autres livres de la bible. Quant aux versets 43, 46 en particulier, nous croyons devoir dire, après D. Calmet : « On ne s’arrête point à réfuter l’imagination de Munster, qui a soupçonné ce passage d’avoir été ajouté en cet endroit ; tous les exemplaires grecs, latins et syriaques, tant imprimés, que manuscrits, le portent uniformément, comme la Vulgate, et les anciens Pères l’ont cité et connu, sans aucune variété, ni aucun doute. »"
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/13": {
+   "1": [
+    [
+     "",
+     "⟦L’année cent quarante-neuvième⟧ du règne des Grecs, la cent soixante-deuxième avant Jésus-Christ. – * Pour cette campagne, voir 1 Machabées, 6, 28-62."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Ménélaüs⟧. Voir 2 Machabées, 4, 23."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Dans le même lieu⟧, ou, selon le grec, ⟦comme c’est la coutume dans ce lieu-là⟧."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦De cendres⟧ chaudes. Les Perses, pour qui le feu était un élément sacré, auraient cru le profaner un y jetant les condamnés à la peine capitale ; c’est pourquoi ils les précipitaient dans la cendre chaude."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Ne fût pas⟧, etc., c’est-à-dire, qu’il fût privé des honneurs de la sépulture."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Car⟧, etc., est une réflexion que l’auteur fait à part et qui se détache du récit principal ; c’est pour cela que nous avons cru devoir la renfermer dans des parenthèses."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Modin⟧. Voir 1 Machabées, 2, 1."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦La victoire de Dieu⟧, etc. Voir 2 Machabées, 8, 23. – ⟦Le plus grand des éléphants⟧. Indication sommaire de l’exploit d’Éléazar raconte à 1 Machabées, 6, 43-46."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Bethsura⟧. Voir 1 Machabées, 4, 61."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Donna sa main droite⟧. Voir 1 Machabées, 11, 50."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Il engagea le combat⟧ ; auparavant. Comparer à 1 Machabées, 6, 43 et suiv. – ⟦Philippe, qui était resté à la tête des affaires⟧. Antiochus IV Épiphane lui avait confié le pouvoir en mourant. Voir 1 Machabées, 6, 55."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Les ⟦Gerréniens⟧ habitaient le pays où était l’ancienne Gérara (voir Genèse, 20, 1), le même que Gerrus, frontière d’Égypte. – * ⟦Ptolémaïde⟧. Voir 1 Machabées, 5, 15."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/14": {
+   "1": [
+    [
+     "",
+     "* ⟦Démétrius⟧ Ier, ⟦fils de Séleucus⟧ IV Philopator. Voir 1 Machabées, 7, 1-4. – ⟦Tripoli⟧, ville phénicienne et port de mer, au nord de Sidon, entre Byblos et Aradus au pied de la partie la plus haute de la chaîne du Liban, appelée Tripoli ou les trois villes, parce qu’elle se composait de trois colonies distinctes de Sidon, de Tyr et d’Aradus, place de commerce encore aujourd’hui assez importante. – ⟦Dans les lieux avantageux⟧, probablement Séleucie. Voir 1 Machabées, 11, 8. De là, il était facile de se rendre à Antioche, capitale de la Syrie."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Alcime⟧, etc. Voir le vers. 7 et 1 Machabées, 7, 5, 9, 14."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦La cent cinquantième année⟧ du règne des Grecs, la cent soixante et unième avant Jésus-Christ."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Assidéens⟧. Voir 1 Machabées, 2, 42."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Dans l’État⟧ ; littér., ⟦dans les affaires⟧."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Tous⟧ ; littér., ⟦et tous⟧. Voir sur ce ⟦et⟧, purement pléonastique, Osée, 11, 1."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Nicanor⟧, probablement le même que celui qui est mentionné à 2 Machabées, 8, 9 et suiv. et 1 Machabées, 3, 38 ; 7, 26."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Château⟧ ou ⟦village⟧, car le mot ⟦castellum⟧ a ces deux sens dans la Bible. – ⟦Dessau⟧ ; on en ignore la situation."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦De tenter⟧, etc. ; littér., ⟦de faire le jugement par du sang⟧. Nicanor, craignant que la retraite des Juifs ne fût un stratagème pour le faire tomber dans une embuscade, voulait surtout éviter une grande bataille."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Qu’ils donnassent⟧, etc. Voir 1 Machabées, 11, 50."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Ils⟧, les armées des deux chefs. – ⟦Des sièges⟧, etc. C’était un honneur réservé seulement aux personnes de la première distinction."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Convenues⟧ entre Machabée et lui."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Un petit nombre⟧ ; selon le grec et le syriaque, ⟦non un petit nombre⟧."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦L’homme⟧, Judas Machabée."
+    ]
+   ],
+   "44": [
+    [
+     "",
+     "⟦Qui⟧, etc. ; selon le grec : ⟦Qui s’étant promptement retirés, un espace ayant été fait⟧. La foule qui était au pied du mur, voyant Razias se précipiter, s’empressa tout naturellement de s’écarter, pour ne pas être écrasée par sa chute. – ⟦Il tomba sur le milieu de la tête (venit per mediam cervicem)⟧ ; le grec porte : ⟦Il tomba sur le milieu du ventre⟧, ou ⟦sur le milieu de l’espace vide⟧ ; car le terme grec ⟦kénéôn⟧ signifie également ⟦ventre, flanc⟧ et ⟦lieu vide d’édifices⟧. – * Razias se donna la mort sans raison suffisante et l’on ne peut excuser sa conduite que par la droiture de ses intentions ou par une inspiration divine particulière. Il n’agit point par désespoir, mais avec foi, demandant à Dieu de lui rendre un jour le corps qu’il abandonne. « Sa conduite fut plus admirable que sage, dit saint Augustin, et l’Écriture a raconté sa mort telle qu’elle eut lieu, sans la louer comme si elle eût été l’accomplissement d’un devoir. »"
+    ]
+   ]
+  },
+  "commentary/vigouroux/2m/15": {
+   "1": [
+    [
+     "",
+     "Voir 1 Machabées, 7, 26."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦De sanctification⟧, de consécration, de sainteté ; c’est-à-dire, saint, consacré."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Et de ceux⟧, etc. C’est le sens du grec, le mot ⟦commun (commune)⟧ de la Vulgate semble d’ailleurs le supposer. – * ⟦Élever un trophée⟧ signifie élever un monument de victoire composé de dépouilles de l’ennemi, ou simplement, par figure, remporter un triomphe sur les ennemis."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Onias⟧ III, si souvent loué dans l’Écriture. Comparer à 2 Machabées, 4, 34."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Prenant la parole⟧. Le verbe hébreu que les Septante et la Vulgate ont constamment traduit par ⟦répondre⟧, signifie souvent, comme ici, ⟦élever la voix, prendre la parole⟧. – * ⟦Jérémie⟧. Voir l’Introduction à ce prophète."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Jeunes hommes⟧, soldats appelés ainsi chez les Hébreux."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Les bêtes⟧, les éléphants, qui, comme on l’a déjà vu, sont quelquefois désignés par ce terme général dans les ⟦Machabées⟧."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir 2 Machabées, 8, 19."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦La langue de leur patrie⟧, l’araméen. Voir 2 Machabées, 7, 8."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Son lieu⟧, c’est-à-dire, son temple."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "⟦Adar⟧. Voir 1 Machabées, 7, 43. ⟦La veille⟧ de la fête des Sorts (⟦Phurim⟧), en laquelle on célébrait la délivrance procurée aux Juifs par Mardochée (voir Esther¸ chapitre 9)."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦Boire toujours⟧, etc. En Orient on boit aujourd’hui l’eau après le vin pour en tempérer la chaleur. Les anciens orientaux mêlaient toujours le vin avec l’eau. Le texte grec est conforme à cette coutume. – ⟦Uniforme⟧ ; on voit clairement que c’est le sens du latin ⟦exactus⟧, et qu’il s’agit uniquement du style."
+    ]
+   ]
+  }
+ }
+}

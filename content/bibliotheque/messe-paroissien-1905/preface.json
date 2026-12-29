@@ -1,0 +1,130 @@
+{
+ "parts": {
+  "mass/french": {
+   "preface|caption:communis": {
+    "page": "vue 210",
+    "text": "Préface commune"
+   },
+   "preface|caption:deapostolis": {
+    "page": "vue 250",
+    "text": "Des Apôtres"
+   },
+   "preface|caption:deascensionedomini": {
+    "page": "vue 243",
+    "text": "De l’Ascension"
+   },
+   "preface|caption:debeatamariavirgine": {
+    "page": "vue 248",
+    "text": "De la sainte Vierge"
+   },
+   "preface|caption:deepiphaniadomini": {
+    "page": "vue 238",
+    "text": "De l’Épiphanie"
+   },
+   "preface|caption:defunctorum": {
+    "page": "vue 251",
+    "text": "Des défunts"
+   },
+   "preface|caption:denativitatedomini": {
+    "page": "vue 236",
+    "text": "De la Nativité de Notre-Seigneur"
+   },
+   "preface|caption:dequadragesima": {
+    "page": "vue 239",
+    "text": "Du Carême"
+   },
+   "preface|caption:desanctacruce": {
+    "page": "vue 240",
+    "text": "De la Croix"
+   },
+   "preface|caption:desanctissimatrinitate": {
+    "page": "vue 246",
+    "text": "De la sainte Trinité"
+   },
+   "preface|caption:despiritusancto": {
+    "page": "vue 245",
+    "text": "De la Pentecôte"
+   },
+   "preface|caption:paschalis": {
+    "page": "vue 242",
+    "text": "De Pâques et du temps pascal"
+   },
+   "preface|sanctussanctussanctusdominusdeussabaothplenisuntcaelietterragloriatuahosannainexcelsisbenedictusquivenitinnominedominihosannainexcelsis": {
+    "page": "vue 211",
+    "text": "Saint, Saint, Saint est le Seigneur, le Dieu des armées. Les cieux et la terre sont remplis de votre gloire : Hosanna au plus haut des cieux. Béni soit celui qui vient au nom du Seigneur : Hosanna au plus haut des cieux."
+   },
+   "preface|signed:dignumetiustumest": {
+    "page": "vue 210",
+    "text": "Il est juste et raisonnable de le faire."
+   },
+   "preface|signed:dominusvobiscum": {
+    "page": "vue 209",
+    "text": "Le Seigneur soit avec vous."
+   },
+   "preface|signed:etcumspiritutuo": {
+    "page": "vue 209",
+    "text": "Et avec votre esprit."
+   },
+   "preface|signed:gratiasagamusdominodeonostro": {
+    "page": "vue 209",
+    "text": "Rendons grâces au Seigneur notre Dieu."
+   },
+   "preface|signed:habemusaddominum": {
+    "page": "vue 209",
+    "text": "Nous les tenons élevés vers le Seigneur."
+   },
+   "preface|signed:sursumcorda": {
+    "page": "vue 209",
+    "text": "Élevez vos cœurs."
+   },
+   "preface|veredignumetiustumestaequumetsalutarenostibisemperetubiquegratiasageredominesanctepateromnipotensaeternedeusperchristumdominumnostruminquonobisspesbeataeresurrectioniseffulsitutquoscontristatcertamoriendicondicioeosdemconsoleturfuturaeimmortalitatispromissiotuisenimfidelibusdominevitamutaturnontollituretdissolutaterrestrishuiusincolatusdomoaeternaincaelishabitatiocomparaturetideocumangelisetarchangeliscumthronisetdominationibuscumqueomnimilitiacoelestisexercitushymnumgloriaetuaecanimussinefinedicentes": {
+    "page": "vue 251",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous rendre grâces en tout temps et en tout lieu, Seigneur saint, Père tout-puissant, Dieu éternel, par le Christ Notre-Seigneur. En lui vous nous avez donné l’espérance de la bienheureuse résurrection, et ainsi, pendant que la certitude de mourir attriste la nature humaine, la foi se console dans la promesse de la future immortalité. En vos fidèles, Seigneur, la vie se transforme, mais ne finit pas, et après la dissolution de leur terrestre demeure une demeure éternelle leur est préparée aux cieux. Et c’est pourquoi nous nous unissons aux Anges et aux Archanges, aux Trônes, aux Dominations et à toute l’armée céleste, pour chanter un cantique à votre gloire, en disant sans cesse."
+   },
+   "preface|veredignumetiustumestaequumetsalutarenostibisemperetubiquegratiasageredominesanctepateromnipotensaeternedeusperchristumdominumnostrumperquemmaiestatemtuamlaudantangeliadorantdominationestremuntpotestatescaelicaelorumquevirtutesacbeataseraphimsociaexsultationeconcelebrantcumquibusetnostrasvocesutadmittiiubeasdeprecamursuppliciconfessionedicentes": {
+    "page": "vue 210",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous rendre grâces en tout temps et en tout lieu, Seigneur saint, Père tout-puissant, Dieu éternel, par le Christ Notre-Seigneur. C’est par lui que les Anges louent votre Majesté, que les Dominations l’adorent, que les Puissances la révèrent en tremblant ; que les Cieux, les Vertus des Cieux et les bienheureux Séraphins célèbrent ensemble votre gloire avec des transports de joie. Nous vous prions de permettre que nous unissions nos voix à celles de ces esprits bienheureux, pour chanter avec eux, humblement prosternés :"
+   },
+   "preface|veredignumetiustumestaequumetsalutarenostibisemperetubiquegratiasageredominesanctepateromnipotensaeternedeusperchristumdominumnostrumquiascendenssuperomnescaelossedensqueaddexteramtuampromissumspiritumsanctumhodiernadieinfiliosadoptioniseffuditquapropterprofusisgaudiistotusinorbeterrarummundusexsultatsedetsupernaevirtutesatqueangelicaepotestateshymnumgloriaetuaeconcinuntsinefinedicentes": {
+    "page": "vue 245",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous rendre grâces en tout temps et en tout lieu, Seigneur saint, Père tout-puissant, Dieu éternel, par Jésus-Christ Notre-Seigneur, qui, étant monté au plus haut des cieux et s’étant assis à votre droite, fit descendre en ce jour sur les enfants de l’adoption le Saint-Esprit qu’il avait promis. C’est pourquoi le monde entier, répandu sur la terre, est transporté d’une sainte joie : les Vertus des cieux et les Puissances angéliques chantent un cantique à votre gloire en disant sans cesse."
+   },
+   "preface|veredignumetiustumestaequumetsalutarenostibisemperetubiquegratiasageredominesanctepateromnipotensaeternedeusperchristumdominumnostrumquipostresurrectionemsuamomnibusdiscipulissuismanifestusapparuitetipsiscernentibusestelevatusincaelumutnosdivinitatissuaetribueretesseparticipesetideocumangelisetarchangeliscumthronisetdominationibuscumqueomnimilitiacoelestisexercitushymnumgloriaetuaecanimussinefinedicentes": {
+    "page": "vue 243",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous rendre grâces en tout temps et en tout lieu, Seigneur saint, Père tout-puissant, Dieu éternel, par Jésus-Christ Notre-Seigneur, qui, après sa résurrection, s’est montré à tous ses disciples, et, en leur présence, est monté au ciel pour nous rendre participants de sa divinité. C’est pourquoi nous nous unissons aux Anges et aux Archanges, aux Trônes, aux Dominations et à toute l’armée céleste, pour chanter un cantique à votre gloire, en disant sans cesse."
+   },
+   "preface|veredignumetiustumestaequumetsalutarenostibisemperetubiquegratiasageredominesanctepateromnipotensaeternedeusquiacumunigenitustuusinsubstantianostraemortalitatisapparuitnovanosimmortalitatissuaelucereparavitetideocumangelisetarchangeliscumthronisetdominationibuscumqueomnimilitiacoelestisexercitushymnumgloriaetuaecanimussinefinedicentes": {
+    "page": "vue 238",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous rendre grâces en tout temps et en tout lieu, Seigneur saint, Père tout-puissant, Dieu éternel, de ce que votre Fils unique, en paraissant à nos yeux revêtu de notre chair mortelle, nous a rétablis dans le droit de participer un jour à sa glorieuse immortalité. C’est pourquoi nous nous unissons aux Anges et aux Archanges, aux Trônes, aux Dominations et à toute l’armée céleste, pour chanter un cantique à votre gloire, en disant sans cesse."
+   },
+   "preface|veredignumetiustumestaequumetsalutarenostibisemperetubiquegratiasageredominesanctepateromnipotensaeternedeusquiaperincarnativerbimysteriumnovamentisnostraeoculisluxtuaeclaritatisinfulsitutdumvisibiliterdeumcognoscimusperhuncininvisibiliumamoremrapiamuretideocumangelisetarchangeliscumthronisetdominationibuscumqueomnimilitiacaelestisexercitushymnumgloriaetuaecanimussinefinedicentes": {
+    "page": "vue 236",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous rendre grâces en tout temps et en tout lieu, Seigneur saint, Père tout-puissant, Dieu éternel, de ce que vous avez, par le mystère de l’Incarnation du Verbe, fait briller aux yeux de notre âme une lumière nouvelle, afin qu’en reconnaissant notre Dieu sous une forme visible, nous soyons attirés par lui à l’amour des choses invisibles. C’est pourquoi nous nous unissons aux Anges et aux Archanges, aux Trônes, aux Dominations et à toute l’armée céleste pour chanter un cantique à votre gloire, en disant sans cesse."
+   },
+   "preface|veredignumetiustumestaequumetsalutarenostibisemperetubiquegratiasageredominesanctepateromnipotensaeternedeusquicorporaliieiuniovitiacomprimismentemelevasvirtutemlargirisetprmiaperchristumdominumnostrumperquemmaiestatemtuamlaudantangeliadorantdominationestremuntpotestatescaelicaelorumquevirtutesacbeataseraphimsociaexsultationeconcelebrantcumquibusetnostrasvocesutadmittiiubeasdeprecamursuppliciconfessionedicentes": {
+    "page": "vue 239",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous rendre grâces en tout temps et en tout lieu, Seigneur saint, Père tout-puissant, Dieu éternel, qui vous servez du jeûne corporel pour dompter nos passions, élever nos âmes vers vous, nous faire pratiquer la vertu et nous accorder ensuite les récompenses célestes, par Jésus-Christ Notre-Seigneur. C’est par lui que les Anges louent votre Majesté, que les Dominations l’adorent, que les Puissances la révèrent en tremblant, et que les Cieux, les Vertus des cieux et les bienheureux Séraphins célèbrent ensemble votre gloire avec des transports de joie. Nous vous prions de permettre que nous unissions nos voix à celles de ces esprits bienheureux, pour chanter avec eux, humblement prosternés."
+   },
+   "preface|veredignumetiustumestaequumetsalutarenostibisemperetubiquegratiasageredominesanctepateromnipotensaeternedeusquicumunigenitofiliotuoetspiritusanctounusesdeusunusesdominusnoninuniussingularitatepersonaesedinuniustrinitatesubstantiaequodenimdetuagloriarevelantetecredimushocdefiliotuohocdespiritusanctosinedifferentiadiscretionissentimusutinconfessioneveraesempiternquedeitatisetinpersonisproprietasetinessentiaunitasetinmaiestateadoreturaequalitasquamlaudantangeliatquearchangelicherubimquoqueacseraphimquinoncessantclamarecotidieunavocedicentes": {
+    "page": "vue 246",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous rendre grâces en tout temps et en tout lieu, Seigneur saint, Père tout-puissant Dieu éternel, qui, avec votre Fils unique et le Saint-Esprit, êtes un seul Dieu et un seul Seigneur, non en ne faisant qu’une seule personne, mais trois personnes en une même substance. Car ce que vous nous avez révélé et ce que nous croyons de votre gloire, nous le croyons aussi sans aucune différence de votre Fils et du Saint-Esprit ; en sorte que, confessant une véritable et éternelle divinité, nous adorons tout ensemble la propriété dans les personnes, l’unité dans l’essence, et l’égalité dans la majesté. C’est elle que louent les Anges et les Archanges, les Chérubins et les Séraphins, qui ne cessent de chanter d’une voix unanime."
+   },
+   "preface|veredignumetiustumestaequumetsalutarenostibisemperetubiquegratiasageredominesanctepateromnipotensaeternedeusquisalutemhumanigenerisinlignocrucisconstituistiutundemorsoriebaturindevitaresurgeretetquiinlignovincebatinlignoquoquevincereturperchristumdominumnostrumperquemmaiestatemtuamlaudantangeliadorantdominationestremuntpotestatescaelicaelorumquevirtutesacbeataseraphimsociaexsultationeconcelebrantcumquibusetnostrasvocesutadmittiiubeasdeprecamursuppliciconfessionedicentes": {
+    "page": "vue 240",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous rendre grâces en tout temps et en tout lieu, Seigneur saint, Père tout-puissant, Dieu éternel, qui avez attaché le salut du genre humain à l’arbre de la Croix, afin que ce qui avait causé la mort de l’homme devînt pour lui la source d’une nouvelle vie, et que le démon, qui avait vaincu l’homme par le bois, y trouvât aussi sa défaite, par Jésus-Christ Notre-Seigneur. C’est par lui que les Anges louent votre Majesté, que les Dominations l’adorent, que les Puissances la révèrent en tremblant, et que les Cieux, les Vertus des Cieux et les bienheureux Séraphins célèbrent ensemble votre gloire avec des transports de joie. Nous vous prions de permettre que nous unissions nos voix à celles de ces esprits bienheureux, pour chanter avec eux, humblement prosternés."
+   },
+   "preface|veredignumetiustumestaequumetsalutaretedominesuppliciterexorareutgregemtuumpastoraeternenondeserassedperbeatosapostolostuoscontinuaprotectionecustodiasutiisdemrectoribusguberneturquosoperistuivicarioseidemcontulistipraeessepastoresetideocumangelisetarchangeliscumthronisetdominationibuscumqueomnimilitiacoelestisexercitushymnumgloriaetuaecanimussinefinedicentes": {
+    "page": "vue 250",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous supplier humblement, Seigneur, Pasteur éternel, de ne point abandonner votre troupeau, mais de le conserver toujours sous votre protection, par l’intercession de vos bienheureux Apôtres, afin qu’il ne cesse d’être gouverné par les mêmes conducteurs que vous avez établis sur lui en qualité de pasteurs, et que vous avez chargés, comme vos vicaires, de perpétuer votre œuvre. C’est pourquoi nous nous unissons aux Anges et aux Archanges, aux Trônes, aux Dominations et à toute l’armée céleste, pour chanter un cantique à votre gloire, en disant sans cesse."
+   },
+   "preface|veredignumetiustumestaequumetsalutaretequidemdomineomnitemporesedinhacpotissimumdiegloriosiuspraedicarecumpaschanostrumimmolatusestchristusipseenimverusestagnusquiabstulitpeccatamundiquimortemnostrammoriendodestruxitetvitamresurgendoreparavitetideocumangelisetarchangeliscumthronisetdominationibuscumqueomnimilitiacoelestisexercitushymnumgloriaetuaecanimussinefinedicentes": {
+    "page": "vue 242",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous louer toujours, Seigneur, mais principalement et avec plus de pompe en ce saint jour où Jésus-Christ, notre Agneau pascal, s’est immolé pour nous ; car il est véritablement l’Agneau qui a effacé les péchés du monde, qui a détruit notre mort par la sienne, et qui nous a rendu la vie par sa résurrection. C’est pourquoi nous nous unissons aux Anges et aux Archanges, aux Trônes, aux Dominations et à toute l’armée céleste, pour chanter un cantique à votre gloire, en disant sans cesse."
+   },
+   "preface|veredignumetiustumestaequumetsalutaretequidemdomineomnitemporesedinhocpotissimumgloriosiuspraedicarecumpaschanostrumimmolatusestchristusipseenimverusestagnusquiabstulitpeccatamundiquimortemnostrammoriendodestruxitetvitamresurgendoreparavitetideocumangelisetarchangeliscumthronisetdominationibuscumqueomnimilitiacoelestisexercitushymnumgloriaetuaecanimussinefinedicentes": {
+    "page": "vue 242",
+    "text": "Il est véritablement juste et raisonnable, il est équitable et salutaire de vous louer toujours, Seigneur, mais principalement et avec plus de pompe en ce saint temps où Jésus-Christ, notre Agneau pascal, s’est immolé pour nous ; car il est véritablement l’Agneau qui a effacé les péchés du monde, qui a détruit notre mort par la sienne, et qui nous a rendu la vie par sa résurrection. C’est pourquoi nous nous unissons aux Anges et aux Archanges, aux Trônes, aux Dominations et à toute l’armée céleste, pour chanter un cantique à votre gloire, en disant sans cesse."
+   }
+  }
+ }
+}

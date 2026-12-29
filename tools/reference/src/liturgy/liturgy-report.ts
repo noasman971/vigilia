@@ -11,7 +11,14 @@
  */
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { KEY_FAMILIES, isTextFamily, type ComparableValue, type KeyFamily } from './comparable-day.ts';
+import {
+  KEY_FAMILIES,
+  isOrdinaryFamily,
+  isProperFamily,
+  isTextFamily,
+  type ComparableValue,
+  type KeyFamily,
+} from './comparable-day.ts';
 import type { UnitOutcome } from './compare-days.ts';
 import type { LiturgyComparisonResult, PassResult } from './liturgy-comparison.ts';
 import type { LiturgyVerdict } from './liturgy-check.ts';
@@ -156,10 +163,12 @@ function renderOutcomeLine(outcome: UnitOutcome, label: string): string[] {
     `- \`${outcome.unit}\` (${label}) : DO ${formatValue(outcome.family, outcome.referenceValue)}, ` +
       `Vigilia ${formatValue(outcome.family, outcome.vigiliaValue)}`,
   ];
-  if (
+  if (isOrdinaryFamily(outcome.family)) {
+    lines.push(`  - DO : « ${outcome.referenceValue} »`, `  - Vigilia : « ${outcome.vigiliaValue} »`);
+  } else if (
     typeof outcome.referenceValue === 'string' &&
     typeof outcome.vigiliaValue === 'string' &&
-    isTextFamily(outcome.family)
+    isProperFamily(outcome.family)
   ) {
     const location = locateFirstDifference(outcome.vigiliaValue, outcome.referenceValue);
     lines.push(`  - DO : « ${location.referenceExcerpt} »`, `  - Vigilia : « ${location.vigiliaExcerpt} »`);

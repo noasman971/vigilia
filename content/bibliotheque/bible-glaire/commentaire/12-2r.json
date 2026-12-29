@@ -1,0 +1,1493 @@
+{
+ "documents": {
+  "commentary/vigouroux/2r": {
+   "introduction": [],
+   "notes": [],
+   "titles": {
+    "1": "Moab secoue le joug d’Israël. Ochozias envoie consulter Béelzébub sur sa maladie. Élie lui prédit qu’il mourra. Ce prince envoie des gens pour se saisir d’Élie. Mort d’Ochozias. Joram lui succède.",
+    "2": "Enlèvement d’Élie. Ce prophète promet à Élisée de lui communiquer son esprit ; il lui laisse son manteau. Élie sépare les eaux du Jourdain, et rend saines celles de Jéricho. Quarante enfants sont dévorés pour s’être moqués de ce prophète.",
+    "3": "Le roi de Moab refuse de payer le tribut au roi d’Israël. Ce prince marche contre lui avec le roi de Juda et celui d’Édom. Élisée délivre leur armée près de mourir de soif. Les Moabites sont vaincus.",
+    "4": "Élisée augmente l’huile d’une pauvre femme. Il obtient de Dieu un enfant à une pauvre Sunamite : cet enfant meurt, et il ressuscite. Il adoucit l’amertume de quelques herbes, et rassasie cent personnes avec quelques pains.",
+    "5": "Naaman est guéri de la lèpre par le prophète Élisée. Giézi est frappé de cette maladie pour avoir reçu des présents de Naaman.",
+    "6": "Élisée fait revenir sur l’eau le fer d’une cognée. Il découvre au roi d’Israël les desseins du roi de Syrie contre lui. Le roi de Syrie envoie des soldats pour arrêter le prophète ; il assiège Samarie et y cause une grande famine.",
+    "7": "Élisée prédit une grande abondance de vivres dans Samarie. Les Syriens prennent la fuite et laissent toutes leurs provisions. Un officier du roi qui n’avait pas cru à la prédiction d’Élisée est étouffé à la porte de la ville.",
+    "8": "La Sunamite revient dans Israël après les sept années de famine. Élisée va à Damas et prédit la mort de Bénadad et le règne d’Hazaël. Joram, fils de Josaphat, règne sur Juda. Révolte des iduméens Mort de Joram. Ochozias lui succède.",
+    "9": "Jéhu est sacré roi d’Israël, et reçoit l’ordre d’exterminer la maison d’Achab. Il tue Joram. Ochozias est tué par ses gens, et Jézabel est précipitée par sa fenêtre.",
+    "10": "Jéhu fait mourir les fils d’Achab et les frères d’Ochozias. Il extermine les faux prophètes de Baal, détruit son temple, et brûle sa statue. Hazaël remporte de grands avantages sur Israël. Mort de Jéhu. Joachaz lui succède.",
+    "11": "Athalie fait mourir toute la race royale, et usurpe la couronne. Joas est sauvé de ce carnage, et établi ensuite sur le trône. Athalie est mise à mort.",
+    "12": "Joas fait réparer le temple. Hazaël vient assiéger Jérusalem. Mort de Joas. Amasias lui succède.",
+    "13": "Impiété de Joachaz, roi d’Israël. Il est battu par le roi de Syrie. Joas, son fils, lui succède. Mort d’Élisée et d’Hazaël.",
+    "14": "Amasias fait mourir les meurtriers de son père ; il bat les Iduméens, et il est vaincu par Joas, roi d’Israël. Mort de Joas. Jéroboam lui succède. Amasias est tué par les siens. Azarias règne après lui. Mort de Jéroboam. Zacharias règne en sa place.",
+    "15": "Azarias, roi de Juda, devient lépruex. Joatha gouverne en sa place. Zacharias, roi d’Israël, est tué par Sellum, qui s’empare du trône. Manahem succède à Sellum, et a pour successeur Phacéia, et après lui Phacée. Théglathphalasar transporte en Syrie une grande partie des Israélites. Osesuccède à Phacée, et Achaz à JOathan roi de Juda.",
+    "16": "Achaz se livre au culte des idoles. Il est assiégé dans Jérusalem par Rasin et par Phacée, il appelle à son secours Théglathphalasar. Il fait dresser dans le temple un autel conforme à celui de Damas. Il meurt et Ézéchias lui succède.",
+    "17": "Siège de Samarie par Salmanasar. La ville est prise, et les Israélites transportés dans l’Assyrie. Colonies envoyées dans Samarie à la place des Israélites.",
+    "18": "Ézéchias rétablit le culte du Seigneur dans sa pureté. Sennachérib s’avance contre Jérusalem. Discours impies et menaçants de Rabsacès, officier de Sennachérib.",
+    "19": "Ézéchias envoie vers Isaïe. Ce prophète console Ézéchias. Sennachérib marche contre l’Éthiopie et blasphème de nouveau contre le Seigneur. Ézéchias prie le Seigneur. Isaïe prédit la défaite de Sennachérib, et un ange du Seigneur extermine l’armée de ce prince.",
+    "20": "Maladie Ézéchias. Rétrogradation de l’ombre du soleil sur l’horloge d’Achaz. Message du roi de Babylone. Ézéchias est repris d’avoir montré ses trésors à ces étrangers. Mort d’Ézéchias. Manassé lui succède.",
+    "21": "Impiété de Manassé. Menaces du Seigneur contre Jérusalem. Mort de Manassé. Amon lui succède. Il est tué par ses serviteurs. Josias règne en sa place.",
+    "22": "Piété de Josias. On trouve dans le temple le livre de la loi. Josias, éffrayé en entendant la lecture de ce livre, consulte la prophétesse Holda.",
+    "23": "Josias ayant assemblé tout le peuple, renouvelle l’alliance avec le Seigneur. Il détruit le reste de l’idolâtrie, et ordonne la célébration de la Pâque. Il est tué dans un combat. Joachaz lui succède. Joachim est mis à la place de Joachaz.",
+    "24": "Joakim est assujetti au roi de Babylone. Il meurt ; Joachin lui succède. Nabuchodonosor assiège Jérusalem, dont les principaux habitants sont transportés à Babylone. Sédécias est mis à la place de Joachin.",
+    "25": "Dernier siège de Jérusalem par Nabuchodonosor. Sédécias est pris et emmené à Babylone. Nabuzardan met le feu à la ville, et en transporte les habitants. Godolias est établi gouverneur du pays. Le peuple s’enfuit en Égypte. Joachin est en faveur auprès d’Évilmérodach."
+   }
+  },
+  "commentary/vigouroux/2r/1": {
+   "2": [
+    [
+     "",
+     "* ⟦Béelzébub⟧, le Baal ou le dieu des mouches. Voir la note sur Juges, 6, 25. – Sur ⟦Samarie⟧, voir la note sur 3 Rois, 16, 24. – ⟦Accaron⟧, l’une des cinq grandes villes des Philistins, dans la plaine de la Séphéla."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Régna⟧ ; commença à régner. – ⟦La seconde année de Joram⟧. Pour concilier cette date avec celle qu’on lit à 4 Rois, 3, 1, il faut ou admettre une faute de copiste, ou supposer que, suivant un usage consacré non seulement parmi les Hébreux, mais parmi plusieurs autres peuples de l’Orient, Josaphat s’était associé son fils Joram, et qu’il l’avait fait la seizième année de son règne. Dans cette hypothèse, en effet, sa dix-huitième année était réellement la deuxième de son fils. Ajoutons qu’il paraît probable, par quelques circonstances rapportées ci-après, que cette association eut effectivement lieu."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/2": {
+   "1": [
+    [
+     "",
+     "⟦Le tourbillon⟧. C’est ainsi que porte l’hébreu et ici et au verset 11. Ce qui indique un tourbillon particulier qui n’était pas entièrement inconnu. – * ⟦De Galgala⟧, au sud-ouest de Silo."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Le Seigneur vit⟧, etc. Voir Juges, 8, 19. – ⟦Béthel⟧. Voir Genèse, 12, 8."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦À Jéricho⟧. Voir la note sur Josué, 6, 1."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Les fils des prophètes⟧ ; c’est-à-dire les disciples des prophètes."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir Ecclésiastique, 48, 13 ; 1 Machabées, 2, 58."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* La fontaine d’Élisée est très abondante et sort au pied de la montagne de la Quarantaine."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Il monta là de Béthel⟧. On se rend directement de Jéricho à Béthel par la montagne de la Quarantaine."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/3": {
+   "2": [
+    [
+     "",
+     "* ⟦Les statues de Baal⟧. Sur le dieu Baal, voir la note sur Juges, 6, 25. Dans les sanctuaires qui lui étaient consacrés, Baal était représenté par une pierre ou un morceau de bois conique, consacré au soleil, voir Ézéchiel, 16, 17 ; 4 Rois, 10, 26. On le voit figuré sous cette forme sur certaines monnaies romaines de l’époque impériale."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Mésa, roi de Moab⟧, a laissé une stèle retrouvée en 1 869 près de Dibon dans laquelle il raconte une partie de ses guerres avec les Israélites."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Par le désert d’Idumée⟧. On pouvait se rendre dans le pays de Moab par deux routes. La première passait au nord de la mer Morte ; on traversait le Jourdain à gué ; la seconde passait au sud de la mer Morte par l’Idumée. C’est cette dernière que prennent les rois alliés."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Si je ne respectais⟧, etc. ; littér. ⟦Si je ne rougissais du visage⟧, etc."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Qui étaient ceints⟧, etc. ; c’est-à-dire qui portaient les armes."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/4": {
+   "13": [
+    [
+     "",
+     "⟦J’habite au milieu de mon peuple⟧ ; je vis tranquille au milieu des miens ; je suis contente de ma situation ; par conséquent je n’ai besoin d’aucune recommandation auprès du roi."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦J’ai mal à la tête⟧. Il avait dû être frappé d’une insolation."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Des calendes⟧, de la nouvelle lune. Le jour de la nouvelle lune était sanctifié par les Israélites d’après les prescriptions de la loi."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "⟦Les fils des prophètes⟧ ; c’est-à-dire les disciples des prophètes. – * ⟦À Galgala⟧, au sud-ouest de Silo."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "* ⟦La coloquinte⟧ produit des fruits de la grosseur d’une orange. C’est un violent purgatif."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "* ⟦Baal-Salisa⟧, dans le district de Salisa, près de Galgala, aujourd’hui Djildjilia."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/5": {
+   "1": [
+    [
+     "",
+     "* ⟦Naaman, prince de la milice du roi de Syrie⟧, Bénadad. Il habitait Damas, et d’après l’historien Josèphe, c’était lui qui avait tué le roi Achab d’Israël par une flèche tirée au hasard, voir 3 Rois, 22, 34. Son souvenir est toujours vivant à Damas. « D’après la tradition, la maison même qu’il habitait est aujourd’hui un hôpital de lépreux. Nous avons visité, dit le Dr Guibout, cette antique maison de Naaman, devenue, pour consacrer le souvenir de sa guérison miraculeuse, une léproserie. Nous y avons vu une douzaine de malheureuses femmes, défigurées par cette horrible maladie : le visage monstrueusement difforme, le front, les paupières, le nez, les lèvres, les joues d’un développement énorme, d’une épaisseur hideuse, d’une teinte violacée et sanieuse repoussante. Telle est la lèpre tuberculeuse, hypertrophique et ulcéreuse, à marche lente, désorganisant l’économie, incurable et mortelle. Tel était, sans doute, l’état de Naaman, quand Élisée le guérit. » (⟦Jérusalem, Le Caire, Damas⟧, 1889, p. 293)."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Le talent d’argent⟧ valait à peu près 4414 francs 50 ; et le sicle d’or environ 10 francs 51. – ⟦Dix rechanges de vêtements⟧ ; ou ⟦dix vêtements de rechange⟧ ; c’est-à-dire dix tuniques et dix manteaux ; car les vêtements ordinaires étaient la tunique et le manteau. (Comparer à Juges, 14, 12). La coutume des Orientaux, de ne point porter des habits justes au corps, permettait d’en offrir même à des personnes qu’on ne connaissait pas."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "* ⟦Abana et Pharphar⟧. « Quelques-uns croient que l’Abana est l’Oronte ; d’autres que c’est le Chrysorrhoas des Grecs et le Barrada des Musulmans. Des savants non moins estimables pensent devoir appliquer la dernière de ces dénominations au Pharphar. Peut-être ne serait-il pas déraisonnable de conjecturer que le Pharphar et l’Abana ne sont que deux branches d’un même fleuve. Quoi qu’il en soit de ces opinions, c’est surtout au Barrada que Damas doit la beauté et la fertilité de sa plaine. Sa source est au mont Liban. Il se divise aujourd’hui en sept branches : ce sont autant de rivières qui arrosent les jardins du dehors, pénètrent par divers canaux dans ceux de l’intérieur, fournissent de l’eau aux bains qui sont en grand nombre, aux fontaines publiques, aux bassins, au château-fort, se réunissent ensuite à peu de distance de Damas, coulent en un seul fleuve pendant quelques lieues et vont se perdre dans un grand lac que les Arabes appellent Behairat-el-Mardi, la mer du Pré. » (De Geramb.)"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Le mot ⟦père⟧ était en Orient un titre d’honneur et une marque d’affection. Les Grecs et les Romains ont imité cet usage."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir Luc, 4, 27."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Si ce n’est dans Israël⟧ ; construction elliptique, pour : Si ce n’est celui qui est dans Israël. – ⟦Une bénédiction⟧, c’est-à-dire un présent. Voir Genèse, 33, 11."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Les interprètes anciens et nouveaux justifient généralement, quoique diversement, la demande de Naaman, et par là même la réponse d’Élisée. Selon le plus grand nombre, Naaman pouvait consciencieusement accompagner le roi dans le temple de Remmon, lui prêter son bras pour s’appuyer et se prosterner, en se prosternant lui-même ; attendu que c’était là un service purement civil qu’il rendait à son maître, sans nul égard, nulle considération pour l’idole. Et si, malgré cela, il croit devoir implorer l’indulgence du Seigneur, c’est qu’il craint que son action, quoique licite en elle-même, ne puisse faire une impression fâcheuse sur ceux qui ne l’apprécieraient pas à sa juste valeur. Nous devons ajouter que le texte hébreu peut parfaitement s’entendre d’un fait qui a déjà eu lieu. Or, dans ce cas, toute difficulté disparaît entièrement."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Dans le plus beau temps⟧ ; littér. : ⟦dans le temps choisi⟧ ; c’est-à-dire au printemps ; car c’est ainsi que la Vulgate a rendu la même expression hébraïque que dans Genèse, 35."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Un talent d’argent… deux vêtements⟧, etc. Voir le verset 5."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦L’homme⟧ ; Naaman. L’article, qui manque dans l’hébreu, est dans le grec."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/6": {
+   "10": [
+    [
+     "",
+     "⟦Non pas une fois, ni deux fois⟧ ; c’est-à-dire souvent."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦Dothan⟧, Dothaïn. Voir Genèse, 37, 17."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Pour que vous les fassiez périr⟧. Le droit rigoureux de la guerre permettait au vainqueur de faire mourir tous les ennemis vaincus qui tombaient entre ses mains, mais les lois naturelles de l’humanité lui commandaient de conserver la vie à ceux qui se rendaient et imploraient sa clémence."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Le sicle d’argent⟧ valait environ 1 franc 47 centimes, et le ⟦cab⟧ ou ⟦qab⟧ ou ⟦kab⟧, mesure pour les matières sèches contenait, à peu près 1 litres 581."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Que Dieu me fasse⟧, etc. Voir Ruth, 1, 17."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Joram était fils d’Achab, le meurtrier de Naboth."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/7": {
+   "1": [
+    [
+     "",
+     "⟦Statère⟧. C’est par ce mot que le ⟦sicle⟧ est rendu quelquefois dans la Vulgate. – * ⟦Le boisseau⟧, environ 13 litres."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Le même mot hébreu rendu ici dans la Vulgate par ⟦chef de l’armée (dux)⟧, est traduit quelquefois ailleurs par ⟦prince (princeps)⟧. Or ce terme hébreu qui dérive d’une racine signifiant trois, désigne peut-être un officier qui tenait le troisième rang dans le royaume, de même qu’un guerrier d’élite qui montait avec deux autres sur un char pour combattre."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Les rois des Héthéens et des Égyptiens⟧. Les Héthéens au nord, dans la Syrie jusqu’à l’Euphrate et au sud les Égyptiens, étaient à cette époque les peuples les plus puissants parmi les voisins d’Israël."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Leurs âmes⟧ ; c’est-à-dire ⟦leurs vies⟧, ou ⟦leurs personnes⟧ ; car le terme hébreu signifie l’un et l’autre."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦La multitude⟧ ; c’est-à-dire le peuple."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Jusqu’au Jourdain⟧. Les Syriens allaient passer le Jourdain par la route de Bethsan pour retourner à Damas."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦À la porte de la ville⟧. Il n’y avait à Samarie qu’une porte, située à l’ouest de la ville."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/8": {
+   "1": [
+    [
+     "",
+     "Voir 4 Rois, 4, 35."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Sa maison et ses champs⟧, confisqués pendant son absence."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦À Damas⟧. Voir 3 Rois, 11, 24."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Vous guérirez⟧ ; c’est-à-dire votre maladie n’est pas mortelle, vous ne mourrez pas de cette maladie. On voit en effet au verset 15 que Bénadad ne mourut que parce qu’Hazaël l’étouffa. Cette explication donnée par un certain nombre d’interprètes est loin de les satisfaire tous. On ferait entièrement disparaître la difficulté que représente cette réponse d’Élisée, si conformément au texte hébreu, mais contrairement aux anciennes versions, on traduisait : ⟦Non, vous ne guérirez pas⟧."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦La cinquième année⟧, etc., c’est-à-dire la cinquième année de Joram, roi d’Israël. Josaphat étant roi de Juda, Joram son fils commença à régner sur Juda conjointement avec son père. Comparer à 4 Rois, 1, 17. Ainsi ⟦la cinquième année⟧ regarde Joram, roi d’Israël, mais non point Josaphat, roi de Juda."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 21, 5."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir 2 Rois, 7, 16. – ⟦Qu’il lui donnerait⟧, etc. Voir 3 Rois, 11, 36 ; 15, 4."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 21, 8."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Séira⟧, inconnu."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Devant ⟦jusqu’à ce jour⟧, il faut suppléer : ⟦et il n’y a pas été⟧. C’est un genre d’ellipse très usité en hébreu. – * ⟦Lobna, Lebna⟧. Voir Josué, 10, 29."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Dans le Livre⟧, etc. Voir 3 Rois, 11, 41."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 22, 1."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Fille d’Amri⟧ ; c’est-à-dire ⟦petite-fille⟧ ; le terme hébreu usité signifie l’un et l’autre. Elle était fille d’Achab, fils d’Amri."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦Car il fut gendre⟧, etc. ; c’est-à-dire qu’il avait épousé une femme de la famille d’Achab."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "* ⟦À Ramoth-Galaad⟧. Voir Deutéronome, 4, 43."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "* ⟦Jezrahel⟧. Voir 3 Rois, 21, 1."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/9": {
+   "2": [
+    [
+     "",
+     "Voir 3 Rois, 19, 16."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Voir 3 Rois, 21, 21. – ⟦Celui qui urine⟧, etc. Voir 1 Rois, 25, 22. – ⟦Celui qui est renfermé⟧. Voir Deutéronome, 32, 36. – ⟦Le dernier⟧ des descendants d’Achab."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir 3 Rois, 14, 10 ; 16, 3."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir 4 Rois, 8, 28."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Prends… envoie⟧. Joram s’adresse ou à la sentinelle ou plus probablement à quelque serviteur qui se trouvait près de lui."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Tourna sa main⟧ ; c’est-à-dire tourna bride."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Chef de l’armée⟧. Voir 4 Rois, 7, 2. – ⟦Fardeau⟧. Dans le langage prophétique de la Bible, ce mot signifie la prédiction d’un malheur terrible et accablant."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Voir 3 Rois, 21, 22. – Dans les formules de serment, le mot jurer se sous-entend très souvent."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Gaver⟧ et ⟦Jéblaam⟧, d’après ce qui est dit ici, devaient être entre Jezrahel et Mageddo à l’entrée des montagnes."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Régna⟧ comme associé à la royauté ; il ne fut mis en possession du royaume que l’année suivante, douzième de Joram, roi d’Israël, comme il est dit à 4 Rois, 8, 25."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "* ⟦Avec du noir⟧, du henné, préparé avec les feuilles du cyperus."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Voir 3 Rois, 16, 10. – Zambri avait tué Éla, son roi et son maître, et il était mort en se brûlant dans son palais (voir 3 Rois, 16, vv. 9-10, 18). Jézabel donne donc le nom de Zambri à Jéhu pour lui reprocher son crime, et le menacer d’un sort semblable au sien."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Voir 3 Rois, 21, 23. – * ⟦Jezrahel⟧. Voir 3 Rois, 21, 1."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/10": {
+   "7": [
+    [
+     "",
+     "⟦Les corbeilles⟧ préparées pour cela."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦À l’entrée de la porte⟧. L’usage d’exposer à la porte des villes les têtes des ennemis tués existe encore en Orient."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir 3 Rois, 21, 29."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Réchab⟧. Sur les Réchabites, voir Jérémie, 35."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir 3 Rois, 16, 31. – * ⟦Baal⟧. Voir la note sur Juges, 6, 25."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Sanctifiez⟧ ; c’est-à-dire célébrez, observez comme saint."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦L’âme⟧, etc. L’âme ou la vie de celui qui laissera échapper un des hommes me répondra de la vie de l’homme qui se sera échappé."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦La statue de Baal⟧. Voir la note sur 4 Rois, 3, 2."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "* ⟦À Béthel et à Dan⟧. Voir 3 Rois, 12, 29."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "Voir 4 Rois, 15, 12."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Aroer⟧, sur l’⟦Arnon⟧, qui séparait Israël de Moab, appartint à Ruben. Sa position sur l’Arnon est indiquée, pour qu’on ne la confonde point avec Aroer de Gad et Aroer de Juda. – ⟦Basan⟧. Voir Nombres, 21, 33."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Dans le Livre⟧, etc. Voir 3 Rois, 11, 41."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/11": {
+   "1": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 22, 10."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 23, 1."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Les scutaires⟧ ; que nous appelons aujourd’hui ⟦gardes du corps⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Le témoignage⟧ ; c’est-à-dire la loi, le livre de la loi."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Le tribunal⟧ désigne ici une sorte d’estrade où le roi se plaçait par honneur."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Et le prêtre⟧ ; c’est-à-dire le pontife Joïada."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Les légions de Céreth et de Phéleth⟧. Voir 2 Rois, 8, 18."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/12": {
+   "1": [
+    [
+     "",
+     "* ⟦De Bersabée⟧. Voir la note sur Genèse, 21, 14."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Les hauts lieux⟧. Voir la note sur Nombres, 22, 41."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Rendez-le⟧ ; rendez celui que vous avez reçu."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦En le comptant et en le mesurant⟧ ; littér. : ⟦selon le nombre et la mesure⟧. Les anciens Hébreux n’avaient point d’argent monnayé pour leur commerce ; ils divisaient l’or et l’argent en lingots, plus ou moins forts."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Geth⟧, une des cinq principales villes des Philistins."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Dans le Livre⟧, etc. Voir 3 Rois, 11, 41."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Sa maison de Mello⟧, probablement la citadelle de Jérusalem. – ⟦Sella⟧, inconnu."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/13": {
+   "3": [
+    [
+     "",
+     "⟦Durant tous ses jours⟧ ; c’est-à-dire tant que Joachaz vécut. Voir le vers. 22."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Hier et avant-hier⟧ ; hébraïsme, pour : ⟦auparavant⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Le bois sacré⟧. Voir la note sur Exode, 34, 13."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Il ne se détourna pas de tous les péchés⟧ ; c’est-à-dire il ne se détourna d’aucun péché ; car en hébreu comme nous l’avons déjà remarqué, le mot ⟦tout⟧, suivi d’une négation, signifie ⟦aucun, pas un seul, nul⟧."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦À Aphec⟧. Voir la note sur 3 Rois, 20, 26."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir Ecclésiastique, 48, 14."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/14": {
+   "2": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 25, 1."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Deutéronome, 24, 16 ; Ézéchiel, 18, 20."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Édom⟧ ; c’est-à-dire les Iduméens, descendants d’Ésaü, appelé aussi Édom (voir Genèse, 25, 30). – ⟦Jectéhel⟧ ; c’est-à-dire ⟦obéissance à Dieu⟧, selon les uns, ou ⟦il sera soumis, assujetti par Dieu⟧, suivant d’autres ; ou bien, c’est le nom de celui qui le premier prit le rocher. – Devant ⟦jusqu’au présent jour⟧, il faut suppléer l’ellipse ⟦non qu’il a conservé⟧. – * ⟦Le rocher⟧ est la traduction de Pétra, capitale de l’Idumée, en hébreu Séla. C’est cette ville qui a donné son nom à l’Arabie Pétrée. – Sur ⟦la vallée des Salines⟧, voir 2 Rois, 8, 13."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Bethsamès⟧, aujourd’hui Aïn-Schems, au nord-ouest de Jérusalem."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Quatre cents coudées⟧, environ 200 mètres."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Dans le Livre⟧, etc. Voir 3 Rois, 11, 41."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Lachis⟧, à l’entrée de la plaine des Philistins, à l’est, au sud-ouest d’Éleuthéropolis."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 26, 1."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "* ⟦Élath⟧, à la pointe septentrionale du golfe Élanitique."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦De tous les péchés⟧ ; c’est-à-dire ⟦d’aucun péché⟧. Voir 4 Rois, 13, 11."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Voir Jonas, 1, 1. – * ⟦Émath⟧. Voir 2 Rois, 8, 9. – ⟦La mer du désert⟧, la mer Morte. – ⟦Jonas⟧, le petit prophète de ce nom. – ⟦Geth qui est en Opher⟧, au nord-est de Nazareth, sur une colline."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "* ⟦Damas⟧. Voir 3 Rois, 11, 24."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/15": {
+   "5": [
+    [
+     "",
+     "⟦La maison retirée⟧ ; littér. ⟦la maison libre⟧. Dans le passage parallèle, voir 2 Paralipomènes, 26, 21, on lit ⟦la maison séparée⟧. L’hébreu porte dans les deux endroits, ⟦la maison d’infirmité, de maladie⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Voir 4 Rois, 10, 30."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Thapsa⟧, probablement la Tafsah actuelle, au sud de Sichem."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Phul, roi des Assyriens⟧, est le même que Théglath-Phalasar du ℣ 29. Théglath-Phalasar III, roi d’Assyrie, régna dix-huit ans, de 745 à 728 avant Jésus-Christ, d’après les annales assyriennes, qui racontent ses campagnes contre Israël et énumèrent parmi les villes dont il s’empara quelques-unes de celles qui sont nommées dans le quatrième livre des Rois."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Cinquante sicles d’argent par tête⟧. Voir la note sur 2 Rois, 18, 11-12."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Chef de son armée⟧. Voir 4 Rois, 7, 2. – * D’après le texte hébreu, ⟦Argob⟧ et ⟦Arié⟧ sont des noms d’homme."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "* ⟦Aïon⟧ ou Ahion, ville de Nephthali de même que ⟦Abelmaison de Maacha⟧, en hébreu Abelbethmaacha, qui était probablement située sur une colline à l’est de l’ouadi Desdarah. – 'Janoé⟦ est identifié par quelques-uns avec Yanûn, au sud-est de Naplouse. – ⟧Cédès⟦ de Nephthali. Voir la note sur Juges, 4, 6. – ⟧Asor⟦, non loin de Cédès et du lac Mérom, dans la tribu de Nephthali, sur une éminence.⟧"
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 27, 1."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/16": {
+   "2": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 28, 1."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir Isaïe, 7, 1."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Aila⟧, Élath, à la pointe septentrionale, du golfe Élanitique."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦Téglath-Phalasar⟧. Voir 4 Rois, 15, 19."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Damas⟧. Voir la note sur 3 Rois, 11, 24. – ⟦Cyrène⟧. L’hébreu porte Kyr et non pas Cyrène, c’est-à-dire le pays arrosé par le fleuve Kyr qui prend sa source en Arménie, se réunit ensuite à l’Araxe et se jette dans la mer Caspienne."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Le Musach du sabbat⟧ ; c’est-à-dire qui servait le jour du sabbat. Le mot ⟦Musach⟧ signifie en hébreu ⟦qui est couvert⟧ ; la version grecque l’a rendu par ⟦le fondement du siège⟧, c’est-à-dire la base sur laquelle était porté le siège du roi. Ce siège, qui probablement était couvert de tapis, orné de draperies, et qui était placé dans le parvis du temple, fut transporté dans le parvis des prêtres. – ⟦À cause du roi des Assyriens⟧, qui aurait trouvé inconvenant que le roi priât au milieu du peuple."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/17": {
+   "3": [
+    [
+     "",
+     "Voir 4 Rois, 18, 9 ; Tobie, 1, 2. – * ⟦Salmanasar, roi des Assyriens⟧, successeur de Téglath-Phalasar et prédécesseur de Sargon, régna de 727 à 723 ou 722 avant Jésus-Christ. Dans les inscriptions assyriennes, Sargon s’attribue la prise de Samarie dont le siège avait été commencé par Salmanasar."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Sua⟧ ou Schabak, roi éthiopien qui était devenu maître de l’Égypte, en 725. Il appartient à la XXVe dynastie égyptienne. Il alla trop tard au secours des Israélites et fut battu par les Assyriens après la chute de Samarie."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir 4 Rois, 18, 10. – ⟦En Hala⟧, etc. Ce passage assez obscur, et que nous avons traduit littéralement de la Vulgate, paraît signifier d’après l’hébreu : ⟦En Hala, et sur le Habor, fleuve⟧ du pays ⟦de Gozan, et dans les villes des Mèdes⟧. L’endroit parallèle, voir 4 Rois, 18, 11, est absolument le même dans le texte original, mais non point dans la Vulgate. Quant à la différence qui se trouve dans 1 Paralipomènes, 5, 26, nous pensons qu’elle ne peut provenir que d’une faute de copiste. – * Samarie fut prise l’an 721 avant Jésus-Christ. – Les inscriptions cunéiformes ont fourni sur les pays mentionnés ici des lumières nouvelles. ⟦Hala⟧ est la Chalcitide entre Anthémuse et le pays de Gozan en Mésopotamie. – Le ⟦Habor⟧ est un affluent de l’Euphrate, appelé encore aujourd’hui Khabour. Sa principale source est à l’ouest de Mardin. Il se jette dans l’Euphrate à Kerkésiah. – ⟦Gozan⟧, limitrophe de la Chalcitide, était en Mésopotamie."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Depuis la Tour des gardes jusqu’à la Cité fortifiée⟧, depuis le plus petit village ou une maison isolée jusqu’aux grandes villes."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦Des statues⟧, des cippes de Baal et d’Astaroth. – ⟦Et des bois sacrés⟧. Voir la note sur Exode, 34, 13."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Les impuretés⟧ ; selon l’hébreu : ⟦les ordures⟧ ; c’est-à-dire les idoles."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Jérémie, 25, 5."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Les vanités⟧. C’est encore un nom que l’Écriture donne aux idoles."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Il les ôta⟧, etc. Il les éloigna de la terre qu’il leur avait donnée, ou du temple où il se rendait en quelque sorte présent à eux. – ⟦La tribu de Juda seulement⟧. Sous le nom de Juda, on comprenait Benjamin et Lévi, tribus qui, s’étant unies à celle de Juda, ne firent avec elle qu’un seul et même corps en s’établissant dans le royaume de Juda."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Toute la race d’Israël⟧ ; c’est-à-dire les dix tribus d’Israël qui abandonnèrent le culte du Seigneur."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir 3 Rois, 12, 19."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Voir Jérémie, 25, 9. – Devant ⟦jusqu’à ce jour⟧, il faut suppléer l’ellipse ⟦où il est resté⟧."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "* ⟦Le roi des Assyriens⟧, Sargon, successeur de Salmanasar. – ⟦Babylone⟧, la capitale de la Chaldée sur l’Euphrate. – ⟦Cutha⟧, aujourd’hui Tell Ibrahim, à 16 kilomètres au nord-est de Babylone. – ⟦Ava⟧, inconnue. – ⟦Émath⟧, sur l’Oronte, dans la Cœlésyrie. – ⟦Sépharvaïm⟧ ou les deux Sippara, aujourd’hui Tell Abou-Habba, au sud-ouest de Bagdad, un peu à l’est du lit actuel de l’Euphrate, autrefois sur l’Euphrate même. Les ruines couvrent une surface de plus de trois kilomètres de circonférence."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦Au roi des Assyriens⟧, Sargon."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "* ⟦Béthel⟧. Voir Genèse, 12, 8."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Chaque nation⟧ ; littér. et par hébraïsme : ⟦nation et nation⟧."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "* ⟦Sochoth-Bénoth⟧, probablement ⟦Zirbanit⟧, la déesse « qui donne une postérité », adorée à Babylone. – ⟦Nergel⟧ ou Nergal, le dieu-lion, est appelé dans les documents cunéiformes, « le dieu des hommes de Cutha ». – ⟦Asima⟧, représenté, selon les Talmudistes, sous la forme d’un bouc sans poils, est encore inconnu."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "* ⟦Nébahaz et Tharthac⟧ avaient, disent les Rabbins, le premier, la forme d’un chien, le second, celle d’un âne, mais leurs noms n’ont pas été retrouvés par les savants modernes. – ⟦Adramélech et Anamélech⟧ sont Adar-Mélek et Anu ou Oannès-mélek, dieux souvent nommés dans les inscriptions assyriennes. Adar est un dieu solaire. Anu était le démiurge. On le représentait moitié homme, moitié poisson."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Voir Genèse, 32, 28."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦Ne craignez que lui⟧, etc. C’est le vrai sens de l’hébreu et de la Vulgate, il est commandé par la construction."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/18": {
+   "1": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 28, 27 ; 29, 1."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Nombres, 21, 9. – ⟦Nohestan⟧. Ce mot en hébreu signifie ⟦fait d’airain⟧, ou, selon d’autres, ⟦serpent d’airain⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦De ses traces⟧ ; c’est-à-dire ⟦de ses voies⟧."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Jusqu’à Gaza⟧. Voir Josué, 10, 41."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir 4 Rois, 17, 6 ; Tobie, 1, 2."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Fleuves⟧. Ce pluriel paraît être une faute de copiste. Voir au reste pour la difficulté que présente ce passage, 4 Rois, 17, 6."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 32, 1 ; Ecclésiastique, 48, 20 ; Isaïe, 36, 1. – * ⟦Sennachérib, roi des Assyriens'⟧, fils et successeur de Sargon, occupa le trône de Ninive, de l’an 705 à l’an 681 avant Jésus-Christ. La campagne contre la Palestine eut lieu probablement en 701. Le nom de Sennachérib signifie : « le dieu Sin (la lune) a multiplié les frères. »"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Lachis⟧, aujourd’hui Oumm-Lakis, ville au sud-ouest de la tribu de Juda, à l’ouest d’Églon, sur la route de Jérusalem à Gaza. On a trouvé dans les ruines du palais de Sennachérib à Ninive un bas-relief représentant ce monarque recevant à Lachis les tributs de Juifs. – ⟦Trois cents talents d’argent⟧, environ 2 500 000 de francs, et trente talents d’or, ou à peu près 4 000 000 de francs."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Tharthan, Rabsaris⟧ et ⟦Rabsacès⟧ ne sont pas des noms propres, mais des titres de dignités assyriennes. Le ⟦tharthan⟧ est le général de l’armée ; ⟦Rabsaris⟧ est vraisemblablement le chef des eunuques ou des officiers de la maison du roi et ⟦Rabsacès⟧ est le grand échanson. – ⟦Sur la voie du champ de Foulon⟧, dans le voisinage sans doute de la porte actuelle de Jaffa, à l’ouest de Jérusalem."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Pharaon⟧. Le roi d’Égypte était Tharaca, qui ne donna en effet à Ézéchias aucun secours efficace."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦Leur répondit⟧, en s’adressant au principal d’entre eux."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Et qu’il ne vous donne⟧, etc. ; c’est-à-dire ne vous livrez pas à cette confiance qu’il veut vous donner. – ⟦Nous délivrera certainement⟧ ; littér. et par hébraïsme, ⟦délivrant, il nous délivrera⟧."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Dans l’endroit parallèle, Isaïe (voir Isaïe, 36, 19) ne parle ni d’⟦Ana⟧, ni d’⟦Ava⟧ ; mais il les nomme (voir Isaïe, 37, 13) dans la lettre de Sennachérib à Ézéchias. – * ⟦Émath⟧. Voir la note sur 2 Rois, 8, 9. – ⟦Arphad⟧, aujourd’hui Tell-Erfàd au nord d’Alep, ville souvent mentionnée dans les inscriptions assyriennes. – ⟦Sépharvaïm⟧. Voir 4 Rois, 17, 24. – ⟦Ana⟧ et ⟦Ava⟧, villes inconnues."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/19": {
+   "1": [
+    [
+     "",
+     "Voir Isaïe, 37, 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Des enfants⟧, etc. Belle figure, par laquelle Ézéchias compare sa situation et celle de son peuple à une femme en travail, dont les forces épuisées ne lui permettent pas de se délivrer, et qui, par conséquent, à moins d’un secours extraordinaire, n’a que la mort à attendre."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Peut-être que le Seigneur… entendra⟧ ; c’est-à-dire montrera qu’il a entendu. – ⟦Les restes⟧, du royaume de Juda."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "* ⟦Gozan⟧. Voir 4 Rois, 17, 6. – ⟦Haran⟧, ville de Mésopotamie. – ⟦Réseph⟧, ville de Mésopotamie, voisine de Nisibe et d’Amid. – ⟦Éden⟧, inconnu. – ⟦Thélassar⟧, ville de Babylonie."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Émath⟧. Voir 2 Rois, 8, 9. Pour les autres villes, voir 4 Rois, 18, 34."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Toutes leurs terres⟧ ; littér. ⟦les terres de toutes⟧."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Dieu reproche à Sennachérib d’attribuer à sa puissance la destruction des royaumes et des villes, que lui-même avait préparée depuis longtemps, et qu’il avait insensiblement amenée, en se servant de lui comme d’un instrument pour les punir de leurs péchés. – ⟦Des collines ruinées⟧ ; littér. ⟦une ruine de collines⟧."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "* Des bas-reliefs assyriens représentent des ennemis vaincus ayant réellement un mors aux lèvres."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Voir Tobie, 1, 21 ; Ecclésiastique, 48, 24 ; Isaïe, 37, 36 ; 1 Machabées, 7, 41 ; 2 Machabées, 8, 19."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "* ⟦Ninive⟧, capitale de l’Assyrie, sur le Tigre. – Sennachérib vécut encore dix-sept ou dix-huit ans après son retour en Assyrie."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "Voir Tobie, 1, 24. – * ⟦Asarhaddon⟧ succéda à son père en 681 et régna jusqu’en 668. Son nom signifie « le dieu Assur a donné un frère. »"
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/20": {
+   "1": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 32, 24 ; Isaïe, 38, 1."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Les Pères et après eux le plus grand nombre des interprètes enseignent que le soleil rétrograda ; mais d’autres, se fondant sur le texte même, soutiennent que c’est seulement l’ombre du soleil ; c’est-à-dire que les rayons solaires, par une inflexion miraculeuse, firent rejeter en arrière l’ombre formée par le style du cadran. À la vérité, l’auteur de l’Ecclésiastique (voir Ecclésiastique, 48, 26) a dit que c’est le soleil qui rétrograda ; mais ces derniers interprètes expliquent ce passage par le premier ; d’autant plus qu’Isaïe (voir Isaïe, 38, 8) semble justifier leur explication, puisqu’il dit dans le même verset : ⟦Je ferai revenir en arrière l’ombre des lignes, et : Le soleil revint en arrière de dix lignes⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Voir Isaïe, 39, 1. – * ⟦Bérodach Baladan⟧. Le véritable nom est Merodachbaladan, « le dieu Mérodach a donné un fils ». C’est un roi de la basse Chaldée qui était devenu roi de Babylone et qui était en guerre avec Sennachérib."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦La maison⟧ ; ou ⟦la chambre⟧, ou ⟦l’armoire⟧, ou tout autre lieu de cette nature ; car le terme hébreu ⟦maison⟧ est susceptible de ces divers sens. – ⟦La maison de ses armes⟧ ; son arsenal ; selon d’autres, ⟦ses vases⟧, ou ⟦ses meubles⟧."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Il fit la piscine et l’aqueduc⟧, probablement l’aqueduc souterrain taillé dans le roc qui conduit l’eau de la Fontaine de la Vierge, au sud-est de Jérusalem, dans la piscine de Siloé, au sud de la ville. Voir la note sur 2 Paralipomènes, 32, 30 et sur Jean, 9,7."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/21": {
+   "1": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 33, 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 33, 3. – ⟦Et il en revint à bâtir⟧ ; littér. ⟦Il retourna et bâtit⟧ ; hébraïsme, pour : ⟦il bâtit de nouveau, il rebâtit⟧. – * ⟦Baal⟧. Voir la note sur Juges, 6, 25. – ⟦Les hauts lieux⟧. Voir la note sur Nombres, 22, 41. – ⟦Des bois sacrés⟧. Voir la note sur Exode, 34, 13."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir 2 Rois, 7, 10."
+    ],
+    [
+     "",
+     "⟦Des pythoniens⟧, ou ⟦ayant un esprit de python⟧. Voir Lévitique, 20, 27."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir 2 Rois, 7, 26 ; 3 Rois, 8, 16 ; 9, 5. – * ⟦L’idole du bois sacré⟧. Cette idole est appelée dans le texte hébreu A⟦schéra⟧, dont le pluriel est ⟦Aschéroth⟧. Voir la note sur Juges, 3, 7. ⟦Aschéra⟧ signifie ⟦la bonne⟧ ou ⟦l’heureuse déesse⟧. Aschéra n’est sans doute qu’un nom d’Astarté. Du moins est-elle la compagne inséparable de Baal. Là où il y avait un autel de Baal, il y avait aussi une image d’Aschéra, un pieu symbolique qui la représentait, qui était l’objet d’un culte impur qu’on lui rendait dans le temple ou dans les bosquets sacrés qui l’entouraient. Ce sont ces bosquets sacrés que Dieu avait si souvent commandé à son peuple de détruire."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir Jérémie, 15, 4."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦D’effacer les tablettes⟧ ; c’est-à-dire ce qui est écrit sur les tablettes. – * ⟦Le cordeau⟧ pour mesurer. – ⟦Le poids⟧, le niveau, le fil à plomb."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Jusqu’à la bouche ; c’est-à-dire entièrement."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Dans le Livre⟧, etc. Voir 3 Rois, 11, 41."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Les impuretés⟧. Voir 4 Rois, 17, 12."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/22": {
+   "1": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 34, 1. – * ⟦Bésécath⟧, ville de la plaine de Juda."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Le livre de la loi⟧ ; probablement le Deutéronome, écrit de la main de Moïse."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Seconde⟧ ; nom qui se trouve encore dans le prophète Sophonie, 1, 10. On l’entend communément d’une seconde enceinte de la ville faite par Ézéchias ou Manassé."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/23": {
+   "1": [
+    [
+     "",
+     "Voir 1 Paralipomènes, 34, 28."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Ecclésiastique, 49, 3. – * ⟦Dans la vallée de Cédron⟧ qui entoure Jérusalem à l’est et au sud-est. – ⟦Béthel⟧ n’est pas à une très grande distance de Jérusalem. Voir Genèse, 12, 8."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Dans la maison⟧, etc. ; c’est-à-dire dans le parvis du temple. – ⟦Dans lesquelles⟧. Tel est le sens de l’hébreu et du grec. ⟦Comme des tentes⟧, etc. ; littér. ⟦comme des maisonnettes du bois sacré⟧."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Il profana⟧, etc. (voir de quelle manière aux versets 14, 16 et 20), afin qu’on ne pût plus y faire de prières. – ⟦À la gauche⟧ ; pour ceux qui entraient dans la ville, comme portent le chaldéen et le grec. – ⟦La porte de la ville⟧ ; probablement la porte principale ; car il n’y a pas d’autre moyen d’expliquer l’article déterminatif qui se trouve dans le texte original. – ⟦Gabaa, Djeba⟧, ville de la tribu de Benjamin, au nord de Jérusalem. Voir 1 Rois, 11, 4. – ⟦Bersabée⟧, à l’extrémité méridionale de la Palestine. Voir Genèse, 21, 14."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦À Moloch⟧. Voir la note sur Lévitique, 18, 21. – ⟦Dans la vallée du fils d’Ennom⟧, à l’ouest et au sud de Jérusalem."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦À Pharurim⟧, dans l’intérieur des portiques du Temple."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Le toit⟧, c’est-à-dire la terrasse."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦La montagne du Scandale⟧ ; dans l’hébreu, ⟦de la corruption, de la perdition⟧, c’est la montagne des Oliviers, ainsi appelée, à cause de l’idolâtrie qui s’y pratiquait. – ⟦À Astaroth⟧. Voir la note sur Juges, 3, 7. – ⟦À Chamos⟧. Voir la note sur 3 Rois, 11, 7. – ⟦À Melchom⟧, à Moloch."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir 3 Rois, 13, 32."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦L’homme de Dieu, qui⟧, etc. Voir 3 Rois, 13, 2."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir 3 Rois, 13, 2."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 35, 1."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Et pendant tous les jours⟧. Ces derniers mots sont au génitif, dans la Vulgate, probablement, comme complément de ⟦Pâque⟧ qui précède ; mais le sens revient au même."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "* ⟦Un esprit de python⟧. Voir Lévitique, 20, 27."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Les traducteurs qui n’ont pas reproduit ces pléonasmes de la Vulgate et de l’hébreu ont singulièrement diminué la force et l’énergie du sens."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Voir 3 Rois, 24, 2."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 35, 20. – ⟦Lorsqu’il l’eut vu⟧ ; c’est-à-dire lorsqu’il lui eut livré un combat. – * ⟦Néchao II⟧, pharaon de la XXVIe dynastie, régna depuis 611 jusqu’à 605 environ avant Jésus-Christ. – ⟦Mageddo⟧ barrait les voies du Liban et pouvait à volonté ouvrir ou fermer la route aux armées qui marchaient vers l’Euphrate. Aussi joua-t-elle dans toutes les guerres des Égyptiens en Asie un rôle prédominant. Elle avait été le point de ralliement des forces chananéennes et le poste avancé des peuples du nord contre les attaques venues du sud. Une bataille perdue sous ses murs livrait la Palestine entière aux mains du vainqueur et lui permettait de continuer sa marche vers la Cœlésyrie."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 36, 2."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Rébla⟧, sur l’Oronte, à environ douze heures au sud-ouest d’Émèse, dans une plaine très fertile. – ⟦Émath⟧. Voir 2 Rois, 8, 9. – ⟦Cent talents d’argent et un talent d’or⟧. Le talent d’argent valait 8500 francs et le talent d’or 131 850 francs."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "En hébreu, ⟦Éliacim⟧, ou plutôt ⟦Éliakim⟧, signifie ⟦Dieu établit⟧, et ⟦Joakim⟧, ou ⟦Jéhoakim, le Seigneur (Jéhova) établit⟧. Ce changement de nom marquait le domaine que le roi d’Égypte prétendait conserver sur le roi de Juda."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "* ⟦Ruma⟧, probablement el-Arma, voir Juges, 9, 41."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/24": {
+   "1": [
+    [
+     "",
+     "* ⟦Nabuchodonosor⟧ ou plus exactement Nabuchodorosor, dont le nom signifie : « Dieu Nébo, protège la couronne », fils de Nabopolassar, roi de Babylone, régna de 604 à 561 avant Jésus-Christ. Il fut un grand conquérant et un grand bâtisseur."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Voir 4 Rois, 23, 27."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Le torrent d’Égypte⟧, l’ouadi el-Arisch. – ⟦Euphrate⟧, le fleuve qui arrose Babylone."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Daniel, 1, 1."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Toute⟧, etc. ; c’est-à-dire la plupart des habitants. Comparer à 4 Rois, 25, 18-19. – ⟦Les lapidaires⟧. C’est ainsi que saint Jérôme explique le mot hébreu qui signifie à la lettre ⟦qui enferme, qui enclôt⟧, et que les uns traduisent par serrurier, d’autres par ⟦maçon⟧, d’autres par ⟦orfèvre⟧, etc."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir 2 Paralipomènes, 36, 10 ; Esther, 2, 6 ; 11, 4."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir Jérémie, 37, 1 ; 52, 1. – ⟦Matthanias⟧ ; c’est-à-dire ⟦don du Seigneur (Jéhova)⟧. – ⟦Sédécias⟧, c’est-à-dire ⟦justice du Seigneur⟧. Voir, sur ce changement de nom, 4 Rois, 23, 34."
+    ]
+   ]
+  },
+  "commentary/vigouroux/2r/25": {
+   "1": [
+    [
+     "",
+     "Voir Jérémie, 39, 1 ; 52, 4."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Le jardin du roi⟧, au sud de Jérusalem, dans la vallée de Ben-Hinnom."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Dans la plaine de Jéricho. Dans la plaine située entre la ville de Jéricho et le Jourdain."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Réblatha⟧, Rebla. Voir 4 Rois, 23, 33."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦Lui creva les yeux⟧. Les bas-reliefs assyriens représentent des rois crevant eux-mêmes les yeux avec une lance à leurs ennemis vaincus."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir Psaumes, 73, 7. – * Le temple fut brûlé en 588 avant Jésus-Christ."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Jérémie, 27, 19."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Ce qui était d’or, à part, et ce qui était d’argent, à part⟧ ; ou bien ⟦tant ce qui était d’or que ce qui était d’argent⟧ ; littér., ⟦ce qui était d’or, d’argent⟧, etc."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Il n’y avait pas de poids⟧ avec lequel on pût peser tous ces vases, à cause de leur énorme pesanteur."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir 3 Rois, 7, 15 ; 2 Paralipomènes, 3, 15 ; Jérémie, 52, 21. – * La coudée était d’environ un demi-mètre."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Sopher⟧ ; l’hébreu porte ⟦le sopher⟧, c’est-à-dire ⟦le scribe l’écrivain⟧."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Émath⟧. Voir 2 Rois, 8, 9."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Maspha⟧, ville au nord de Jérusalem."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Evil-Mérodach⟧, successeur de Nabuchodonosor, occupa deux ans le trône de Babylone, de 561 à 559 avant Jésus-Christ."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Mangea du pain⟧. Voir, sur cette expression, 1 Rois, 14, 24."
+    ]
+   ]
+  }
+ }
+}
