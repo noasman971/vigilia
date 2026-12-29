@@ -7,6 +7,8 @@ import { Screen } from '../../ui/screen';
 
 function openResumed(router: ReturnType<typeof useRouter>, resumed: LaunchResume): void {
   switch (resumed.kind) {
+    case 'reminder':
+      return router.navigate(resumed.address);
     case 'mass': {
       const { date, massNumber } = resumed;
       return router.navigate({ pathname: '/messe', params: { date, messe: String(massNumber) } });
@@ -19,7 +21,7 @@ function openResumed(router: ReturnType<typeof useRouter>, resumed: LaunchResume
 }
 
 /**
- * Aujourd'hui. Sur Android, la messe ou l'office à reprendre passe par ici, sans montrer Aujourd'hui, pour garder l'accueil
+ * Aujourd'hui. Sur Android, la messe ou l'office à reprendre, ou qu'un rappel ouvre, passe par ici, sans montrer Aujourd'hui, pour garder l'accueil
  * derrière lui (`+native-intent.ts`). Sinon, la reprise est déjà prise.
  */
 export default function TodayRoute() {

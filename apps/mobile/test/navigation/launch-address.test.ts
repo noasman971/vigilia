@@ -1,6 +1,6 @@
 // Adresse de lancement : la reprise ne prend la place que d'une ouverture par l'icône, jamais d'un lien.
 import { expect, test } from 'vitest';
-import { formatResumeAddress, isAppRoot } from '../../src/navigation/launch-address.ts';
+import { formatResumeAddress, isAppRoot, isTabResume } from '../../src/navigation/launch-address.ts';
 import { readRosaryRequest } from '../../src/screens/rosary/rosary-request.ts';
 
 test.each([
@@ -26,6 +26,15 @@ test('l’adresse d’une messe porte son jour et son numéro ; celles de l’of
   expect(formatResumeAddress(mass)).toBe('/messe?date=2026-12-25&messe=2');
   expect(formatResumeAddress({ kind: 'office' })).toBe('/office');
   expect(formatResumeAddress({ kind: 'rosary', rosary: 'rosaire' })).toBe('/chapelet');
+});
+
+test('un rappel touché garde l’adresse de son écran ; la messe et la liste des prières sont des onglets', () => {
+  const addresses = ['/angelus', '/chapelet', '/messe', '/prieres', '/neuvaine/n1', '/confession'] as const;
+  const resumes = addresses.map((address) => ({ kind: 'reminder', address }) as const);
+  expect(resumes.map(formatResumeAddress)).toEqual(addresses);
+  expect(resumes.filter(isTabResume).map(({ address }) => address)).toEqual(['/messe', '/prieres']);
+  expect(isTabResume({ kind: 'office' })).toBe(true);
+  expect(isTabResume({ kind: 'rosary', rosary: 'rosaire' })).toBe(false);
 });
 
 test('un autre chapelet a son adresse, que l’écran sait relire', () => {

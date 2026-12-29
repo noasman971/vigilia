@@ -5,7 +5,7 @@
  */
 import type { FileId } from '@vigilia/content-schema';
 import { addDays } from '../liturgy/day-view.ts';
-import type { DatedReminder, WallTime } from '../reminders/reminders.ts';
+import { NOVENA_PREFIX, type DatedReminder, type WallTime } from '../reminders/reminders.ts';
 import type { PrayerId } from './prayer-catalogue.ts';
 
 export const NOVENA_LENGTH = 9;
@@ -28,10 +28,7 @@ export type Novena = {
   readonly firstDay: string;
   /** Prières de chaque jour, dans l'ordre où elles ont été choisies. Vide : la personne prie avec son livre. */
   readonly prayers: readonly PrayerId[];
-  /**
-   * Heure du rappel de chaque jour, ou `null`. Aucun écran ne la règle encore : rien ne sonnerait (ADR 0012, lot D9).
-   * Une sauvegarde peut en porter une.
-   */
+  /** Heure du rappel de chaque jour ; `null`, au départ : aucun. */
   readonly reminder: WallTime | null;
 };
 
@@ -65,7 +62,7 @@ export function listNovenaReminders({ id, firstDay, reminder }: Novena): readonl
   if (reminder === null) return [];
   return Array.from({ length: NOVENA_LENGTH }, (_, index) => {
     const date = addDays(firstDay, index);
-    return { id: `novena:${id}:${date}`, target: { kind: 'novena', novena: id }, date, time: reminder };
+    return { id: `${NOVENA_PREFIX}${id}:${date}`, target: { kind: 'novena', novena: id }, date, time: reminder };
   });
 }
 
