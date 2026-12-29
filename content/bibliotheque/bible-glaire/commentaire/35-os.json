@@ -1,0 +1,806 @@
+{
+ "documents": {
+  "commentary/vigouroux/os": {
+   "introduction": [
+    "Osée (Jéhovah sauve), le premier des petits prophètes, nous apprend qu’il était fils de Bééri ; c’est la seule chose certaine que nous sachions de sa vie. La plupart des interprètes s’accordent à reconnaître qu’il était du nord du royaume d’Israël. Une ancienne tradition rapporte qu’il était originaire de la ville, d’ailleurs inconnue, de Bélémoth, dans la tribu d’Issachar, et que c’est là qu’il mourut. On place son tombeau en différents lieux.",
+    "Osée est le premier des petits prophètes dans la Vulgate. Cette place lui est donnée probablement à cause de l’étendue de sa prophétie, qui est plus considérable que celle des autres petits prophètes. Ce n’est certainement pas en raison de l’ordre chronologique : car, sans parler des petits prophètes plus anciens dont les écrits ne sont pas datés, Amos, qui n’occupe que le troisième rang, lui est antérieur, comme il résulte de l’inscription de son livre, dans laquelle nous apprenons qu’il florissait du temps d’Ozias.",
+    "Osée fut contemporain d’Isaïe. Il prophétisa, après la ruine de la maison d’Achab, sous Jéroboam II, qui fut le second successeur de Jéhu, contre Israël, quoiqu’il parle à l’occasion de Juda. Il a sans cesse présent devant les yeux le crime de la famille de Jéhu, qui, après avoir exterminé la maison d’Achab, en a perpétué l’idolâtrie et continue à faire adorer les veaux d’or. Le mot « encore un peu, » I, 4, indique, d’après presque tous les interprètes, qu’Osée écrivit dans les dernières années du règne de Jéroboam. Ce roi occupa le trône 41 ans, de 825 à 784 avant J.-C. Osée écrivait donc avant l’an 784. La détermination de cette date est importante pour constater le caractère surnaturel de ses prédictions : il annonce à l’avance la ruine de la maison de Jéhu, qui n’eut lieu qu’en 782, et celle du royaume d’Israël, qui ne s’accomplit qu’en 721. Du temps de Jéroboam II, le royaume d’Israël avait atteint son plus haut degré de gloire. C’est au moment où il jetait le plus d’éclat que Dieu en révéla la fin prochaine.",
+    "Profondément pénétré des iniquités de son peuple, Osée s’exprime par phrases coupées et brisées ; les propositions ne sont pas reliées entre elles, les images se précipitent et s’accumulent ; son langage ressemble à un torrent impétueux. Le prophète a cependant un cœur brûlant d’amour pour ses frères et plein de confiance en la bonté et la miséricorde de Dieu : ce contraste entre l’indignation que lui causent les péchés d’Israël, et l’espérance que lui donne l’affection paternelle de Dieu pour les enfants de Jacob, est la source des plus grandes beautés de son livre. Rien de plus tendre que la manière dont le Seigneur parle de son peuple, vi, 3-4 ; rien de plus énergique que sa réprobation du péché, v, 14 ; xiii, 8.",
+    "Les prophéties d’Osée ne forment qu’un seul tout ; elles ne renferment pas une série d’oracles écrits à des époques diverses, ou de discours prononcés et adressés au peuple en différents temps, comme les recueils des quatre grands prophètes ; c’est une composition d’un jet, faite en une seule fois, vers la fin de la vie du prophète, dans laquelle il résume lui-même et présente, dans leur ensemble, les prédictions qu’il avait promulguées pendant le cours de son ministère prophétique. Son livre se divise en deux parties : dans la première, i-iii, il expose, sous une forme symbolique, les infidélités d’Israël ; dans la seconde, iv-xiv, il interpelle directement le peuple, lui reproche ses crimes et lui annonce les maux qui en seront le châtiment, mais non sans lui promettre la fin de ses épreuves."
+   ],
+   "notes": [
+    "1 Osée emploie souvent les mots adultère, fornication, ou prostitution ; il faut remarquer qu’ils désignent généralement ⟦l’idolâtrie⟧, parce que la nation juive était considérée comme l’épouse de Dieu, par l’alliance qu’il avait contractée avec elle, en lui donnant sa loi."
+   ],
+   "titles": {
+    "1": "Infidélité de Samarie et de ses enfants. Sang de Jezrahel vengé sur la maison de Jéhu. Réprobation de la maison d’Israël. Protection de la maison de Juda. Multiplication des enfants d’Israël. Réunion des enfants d’Israël avec les enfants de Juda.",
+    "2": "Réunion d’Israël et de Juda. Réprobation de Samarie et de ses enfants. Rétablissement d’Israël.",
+    "3": "Infidélité des enfants d’Israël ; leur longue captivité ; leur retour au Seigneur.",
+    "4": "Infidélité reprochée à Israël. Vengeance dont il est menacé. Juda exhorté à ne pas imiter son infidélité.",
+    "5": "Vengeance que le Seigneur exercera contre Israël et contre Juda.",
+    "6": "Retour d’Israël et de Juda. Reproches du Seigneur contre Israël et contre Juda.",
+    "7": "Reproches et menaces du Seigneur contre Israël.",
+    "8": "Reproches et menaces du Seigneur contre Israël. Menaces contre Juda.",
+    "9": "Vengeances que le Seigneur exercera sur Israël. Infidélité de ce peuple.",
+    "10": "Vengeance du Seigneur sur Israël. Les deux maisons de Jacob, d’abord celle d’Israël, puis celle de Juda, porteront chacune la peine de leurs iniquités.",
+    "11": "Amour et soins paternels du Seigneur pour Israël. Ingratitude et infidélité de ce peuple. Vengeances qui tomberont sur lui. Tendresse du Seigneur à son égard. Promesse de son retour et de son rétablissement. Faux attachement d’Israël ; fidélité de Juda.",
+    "12": "Infidélité d’Éphraïm. Jugement du Seigneur contre Juda. Toute la maison de Jacob châtiée. Bienfaits du Seigneur envers ce patriarche. Ingratitude de ses descendants. Exhortations, promesses, reproches, menaces adressées à Éphraïm.",
+    "13": "reproches et menaces du Seigneur contre les enfants d’Israël. Promesse de leur délivrance.",
+    "14": "Ruine de Samarie. Israël est exhorté à se convertir au Seigneur. Biens dont le Seigneur comblera les enfants d’Israël au temps de leur retour."
+   }
+  },
+  "commentary/vigouroux/os/1": {
+   "1": [
+    [
+     "",
+     "Ire partie : Tableau symbolique de l’infidélité d’Israël, i-iii. – La première partie contient les prophéties qu’Osée avait faites sous le règne de Jéroboam II, i, 2. Elle dépeint, sous une forme symbolique, les infidélités du peuple envers Dieu, la vengeance divine et le pardon qui sera enfin accordé au coupable. – Premier symbole : – 1o i-ii, 1. Osée reçoit du Seigneur l’ordre d’épouser ⟦une femme de fornications⟧, figure d’Israël coupable ; il en a deux fils et une fille qui reçoivent des noms prophétiques ; l’aîné s’appelle Jezrahel, en souvenir de l’extermination de la maison d’Achab par Jéhu dans la plaine de Jezrahel, et pour annoncer la punition des descendants de Jéhu, parce qu’ils n’ont pas été plus fidèles qu’Achab et sa race ; la fille est nommée ⟦Lô-roukhâmâh, Sans miséricorde, pour signifier que la patience divine est à bout, et le second fils ⟧Lô-Ammi⟦, ⟧Non mon peuple⟦, pour marquer la séparation qui existe entre le Seigneur et son peuple. Cependant, si Israël se convertit, Dieu aura pitié de lui.⟧"
+    ],
+    [
+     "",
+     "⟦Jéroboam, fils de Joas⟧, est Jéroboam II, contemporain d’Ozias, mais mort avant ce prince."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Commencement⟧, etc. ; littéralement, ⟦le commencement de parler par le Seigneur dans Osée⟧. On ne saurait en effet expliquer autrement que par l’ablatif le ⟦Domino⟧ de la Vulgate, laquelle d’ailleurs est parfaitement conforme au texte hébreu portant à la lettre : ⟦commencement de a parlé Jéhova dans Osée⟧. Ainsi le sens est : Voici les premières paroles du Seigneur dans Osée. – ⟦Prends pour toi une femme⟧ ; expression qui en hébreu signifie se marier légitimement. – ⟦Une femme de fornications⟧ ; qui a été prostituée. ⟦Et des enfants de fornications⟧ ; les enfants qu’elle a eus dans son état de prostitution. Ces mots dans l’Hébreu et dans les Septante sont un second complément direct du verbe ⟦prends⟧. Quant à ceux (⟦et fac tibi filios fornicationum⟧) que saint Jérôme a ajoutés, ils signifient : et fais tiens, recueille, reçois ses enfants pour les élever, ou bien, aie des enfants de cette ancienne prostituée ; mais la première interprétation, conforme d’ailleurs au texte original, est plus simple et plus naturelle. Ainsi, par son mariage, Osée retire du crime une malheureuse, et sauve ses enfants du danger auquel autrement ils auraient été exposés. Et puis, est-il donc impossible qu’au milieu de ses désordres, cette femme n’ait point pratiqué quelque vertu, n’ait point fait quelque action louable, qui lui ait mérité sa conversion, et qu’en ordonnant au Prophète de l’épouser, le Seigneur ne lui ait pas révélé son mérite ? – ⟦Forniqué, forniquera⟧ ; hébraïsme, pour ⟦elle forniquera par toutes sortes de fornications⟧. – ⟦En se séparant⟧ ; est évidemment sous-entendu, la particule latine a suivie de l’ablatif, ne pouvant être le complément du verbe ⟦fornicabitur⟧. C’est un pur hébraïsme. Voir t. II, p. 342, 2a à la fin des Observations préliminaires des Psaumes. – Quant au mariage qui paraît si étrange et si singulier, c’est une figure et un symbole dans lequel la femme prostituée représente Samarie, qui s’était abandonnée à l’idolâtrie, et les enfants par leurs noms figuratifs, la colère du Seigneur poussée à bout, et sa vengeance toute prête à éclater contre son peuple. Les prophéties ont été souvent des signes de ce qui devait arriver à Israël. Voir Isaïe, 20 ; Jérémie, 27 ; Ézéchiel, 4, etc."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Jezrahel⟧ ; signifie en hébreu, ⟦Dieu sèmera, dispersera⟧ ; c’est ce dernier sens qui est applicable ici. – ⟦Je visiterai⟧, etc. ; c’est-à-dire, je vengerai sur la maison de Jéhu le sang qu’il a répandu dans la vallée de Jezrahel. Comparer à 4 Rois, 9, 21 et suiv. ; 10, 17, 31 et suiv."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Sans miséricorde⟧ ; à qui on ne fait pas miséricorde. – ⟦Je n’aurai plus de pitié⟧ ; littéralement, ⟦je n’ajouterai pas à avoir de pitié⟧. Voir sur cet hébraïsme t. II, p. 342, 2c à la fin des Observations préliminaires des Psaumes."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦J’aurai pitié⟧, etc. Voir pour l’accomplissement de cette prophétie, 4 Rois, 19, 35 ; Isaïe, 36-37."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Saint Paul (voir Romains, 9, 25-26), saint Pierre (voir 1 Pierre, 2, 10) appliquent ce passage aux Juifs et aux Gentils qui entreront dans l’Église."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦De la terre⟧ de la captivité, de la dispersion. Ceux qui revinrent de la captivité au temps de Cyrus, de quelque tribu qu’ils fussent, se réunirent tous sous Zorobabel, qui devint en cela la figure de Jésus-Christ. – ⟦Grand⟧, par les grands événements qui s’accompliront en ce jour. – ⟦Jezrahel⟧, qui signifie proprement Dieu dispersera en mauvaise part (Comparer au verset 4), veut dire aussi par extension, ⟦Dieu sèmera, plantera⟧, en bonne part, c’est le sens qu’il a dans ce passage."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/2": {
+   "2": [
+    [
+     "",
+     "* 2o 2, 2-24. Le Prophète s’adresse au peuple ; il le menace, le presse de se convertir et lui promet enfin la félicité, s’il est fidèle."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Des enfants de fornication⟧ ; voir Osée, 1, 2."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Qui ont fait Baal (quæ fecerunt Baal)⟧ ; c’est-à-dire, avec lesquels elle a fait des idoles de Baal ; c’est aussi le vrai sens de l’hébreu et du chaldéen, et celui que confirme un passage parallèle, voir Osée, 8, 4."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Je visiterai⟧, etc. ; c’est-à-dire je vengerai, etc. Voir Osée, 1, 4. – ⟦Les jours des Baalim⟧ ; les jours consacrés au culte des idoles. – ⟦Baalim⟧. Voir Jérémie, 2, 23. – ⟦Brûlait de l’encens⟧ en son honneur."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦La vallée d’Achor⟧, près de Jéricho, une des premières possessions du peuple hébreu dans la terre promise (voir Josué, 7, 24-26)."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Baali⟧ ; mot qui en hébreu signifie mon maître, mon mari ; mais comme on le donnait aussi aux idoles, le Seigneur veut que la nation juive le bannisse entièrement du langage pour y substituer Ischi, qui veut dire aussi ⟦mon mari⟧, littér. ⟦mon homme⟧."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Je contracterai alliance⟧, etc. Comparer à Ézéchiel, 34, 25. – ⟦En les exterminant⟧ est sous-entendu. Voir Osée, 1, 2. – ⟦Je les⟧ ; c’est-à-dire, les habitants de la terre."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Par la justice⟧, etc. ; c’est-à-dire, que la justice, etc., devait être la dot que le Seigneur lui donnerait. C’était l’époux qui donnait la dot."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Jezrahel⟧ ; vallée la plus fertile de la Palestine, est prise ici pour tout le pays, et même pour toute la nation des Hébreux."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Sans miséricorde, n’était pas mon peuple⟧. Voir Osée, 1, 6, 9-10."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Voir Romains, 9, 25 ; 1 Pierre, 2, 10."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/3": {
+   "1": [
+    [
+     "",
+     "* Second symbole, iii. Osée reçoit l’ordre d’épouser une femme adultère et de la faire attendre, pour indiquer que les Israélites seront sans rois et sans sacrifices, jusqu’à ce qu’ils se convertissent. Le dernier verset du chapitre 3 contient l’annonce que cette conversion aura lieu à l’époque de la venue du Messie."
+    ],
+    [
+     "",
+     "⟦Le Seigneur⟧, etc. Ce second commandement n’est pas plus répréhensible que le premier (voir Osée, 1, 2). Osée achète cette femme, la place dans une maison, où elle ne voit plus aucun homme, et par là il met fin à ses désordres. Cette action représente avec la plus grande fidélité l’état et la conduite du peuple juif. – * ⟦Le marc de raisins⟧. En hébreu, des gâteaux faits avec des raisins secs, qu’on préparait et qu’on mangeait en l’honneur d’Astarté, la reine du ciel, voir Jérémie, 7, 18."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦J’achetai⟧ ; littéralement ⟦je creusai (fodi)⟧. Le verbe hébreu qui signifie creuser, se prend aussi pour ⟦acheter⟧. Or, le mariage par achat a toujours été en usage chez les Orientaux. – ⟦Pièces d’argent⟧ ; c’étaient probablement des sicles. Voir, pour leur valeur, Jérémie, 32, 9. – Le ⟦cor⟧ ou ⟦kôr⟧ ; mesure pour les matières sèches, valait environ 29 pintes et demie de Paris, 284 litres 587."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Éphod⟧ ; vêtement de dessus que portait le grand-prêtre dans les cérémonies. Voir Exode, 28, verset 6 et suivants. – ⟦Théraphim⟧ ; mot hébreu qui signifie des idoles domestiques que l’on consultait."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Voir Ézéchiel, 34, 23. – Ce retour, cette conversion au Seigneur et à la maison de David, n’eut lieu que fort imparfaitement après la captivité : aussi ne sont-elles qu’une simple figure d’un retour d’une plus longue captivité et d’une conversion plus parfaite, lorsque les Juifs retourneront à Jésus-Christ, vrai fils et successeur de David (voir Romains, 9, 26). – ⟦En approchant⟧ est sous-entendu. Voir Osée, 1, 2. – ⟦Ses biens⟧ ; ses grâces, ses faveurs, selon le sentiment le plus reçu ; cependant le terme hébreu ⟦toub⟧, rendu dans la Vulgate par ⟦bonne chose, bien, bonum⟧, signifiant incontestablement dans plus d’un passage, beauté, éclat, majesté, nous pensons avec d’habiles interprètes qu’il a ce même sens ici, où il semble d’ailleurs déterminé par le verbe ⟦ils craindront⟧ (⟦pavebunt⟧)."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/4": {
+   "1": [
+    [
+     "",
+     "* IIe partie : Impiété d’Israël ; son châtiment ; son pardon, du chapitre 4 au chapitre 14. – La seconde partie contient les prophéties que fit Osée après la mort de Jéroboam, lorsque les prédictions qu’il avait déjà promulguées du temps de ce roi commençaient à s’accomplir. Elles sont énoncées en forme de discours et se partagent en trois sections, dont la fin est marquée par la promesse réitérée, voir Osée, 6, 1-3 ; 11, 9-11 et 14, 2-9. – 1o Dans la première, 4-6, 3, Osée décrit l’état déplorable de la religion et des mœurs dans Israël ; il annonce comment Dieu l’en châtiera et ensuite le sauvera."
+    ],
+    [
+     "",
+     "⟦Fils d’Israël' ; c’est-à-dire les Israélites des tribus, auxquels principalement sont adressés les reproches contenus dans ce chapitre.⟧"
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Que personne⟧, etc. ; il serait inutile de s’élever contre vous et de vous reprocher vos crimes ; vous ne sauriez vous corriger. – ⟦Ton peuple (populus tuus)⟧ ; est mis pour ⟦votre peuple⟧ ; puisque la parole est adressée aux fils d’Israël (voir vers. 1) ; mais comme ces derniers mots forment un seul tout, quoique collectif, on peut les considérer, comme un singulier pur et simple. – ⟦Comme ceux⟧, etc. La loi punissait de mort ceux qui n’obéissaient pas au prêtre, ministre du Seigneur (voir Deutéronome, 17, 12)."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Les pronoms singuliers ⟦tu, toi, ta⟧, sont mis pour ⟦vous, votre⟧. Voir au verset précédent la note sur ton peuple. – ⟦Le prophète⟧ ; peut s’entendre des faux prophètes, parce qu’ils étaient appelés ainsi dans leur pays, ou des vrais prophètes d’Israël, qui ne furent pas exempts des malheurs de leur patrie dans sa dernière disgrâce."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦La science⟧ ; la connaissance de la loi divine, la doctrine de vérité. – ⟦Tu as rejeté⟧, etc. Ceci est adressé aux prêtres, suivant l’opinion commune ; mais, selon saint Jérôme, suivi de plusieurs habiles interprètes, c’est la nation. Voilà pourquoi dans la Vulgate le verbe ⟦tu as oublié⟧ est au féminin (⟦oblita es⟧). Le texte hébreu ne s’oppose nullement à cette dernière interprétation, et la suite et la liaison des idées paraissent l’autoriser. Quant à nous, il nous semble que le Prophète reproche aux Israélites des dix tribus d’avoir rejeté et méprisé la science de la loi divine et la connaissance de leurs devoirs, en abandonnant le Seigneur, en établissant un culte nouveau et de leur choix, ainsi qu’un sacerdoce non approuvé du Seigneur, et qu’il les menace de les rejeter à son tour, et de ne pas laisser subsister son sacerdoce parmi eux (voir 3 Rois, 12, 28 et suiv). Mais il nous semble aussi que ces reproches et ces menaces s’adressent également aux prêtres de la race d’Aaron qui eurent l’impiété d’abandonner le Seigneur, comme nous l’apprend Ézéchiel (voir Ézéchiel, 44, 10 et suiv.), pour se joindre à Jéroboam, et se consacrer au service de ses hauts lieux."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Des péchés de mon peuple⟧ ; c’est-à-dire, des victimes offertes pour les péchés de mon peuple."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir Isaïe, 24, 2. – ⟦Je visiterai⟧. Voir Osée, 1, 4. – ⟦Sur lui⟧ ; sur le peuple."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Son bois⟧ ; ses idoles de bois. – ⟦Son bâton⟧, etc. Il y avait chez les anciens plusieurs manières de consulter les dieux par les verges ou baguettes – ⟦En se séparant⟧, mots sous-entendus. Comparer à Osée, 1, 2."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Puisque eux-mêmes⟧, etc. ; réflexion que le Seigneur fait à part ; de là le changement de personne dans les verbes."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Galgala⟧ ; frontière de la tribu d’Éphraïm, devint un des sièges principaux de l’idolâtrie. Comparer à Osée, 9, 15 ; 12, 11 ; Amos, 4, 4 ; 5, 5. – ⟦Bethaven⟧ ; est la même que ⟦Béthel⟧. Jéroboam y avait établi l’un des veaux d’or (voir 3 Rois, 12, 29) ; ce qui donna lieu de changer le nom de Béthel, qui signifie ⟦Maison de Dieu⟧, en celui de Bethaven, qui veut dire ⟦Maison de vanité⟧ ou ⟦d’idole⟧. – ⟦Le Seigneur vit⟧ ; formule de serment qui équivaut à : ⟦Je jure par le Seigneur⟧."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Les⟧ ; se rapporte à Israël, qui étant un nom collectif, est considéré, tantôt comme un singulier, et tantôt comme un pluriel."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Éphraïm⟧ ; est mis ici pour les dix tribus, dont elle était le centre."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Leur⟧ ; pronom pluriel qui se rapporte à Éphraïm, nom collectif. Comparer au verset 16. – ⟦Ils ont forniqué par la fornication⟧ ; hébraïsme, pour : ⟦Ils se sont entièrement livrés à la fornication⟧."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Leurs sacrifices⟧ ; les sacrifices qu’ils ont offert aux idoles."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/5": {
+   "1": [
+    [
+     "",
+     "⟦Prêtres⟧. Ce sont les faux prêtres que Jéroboam avait institués quoique n’étant ni descendant d’Aaron, ni de la tribu de Lévi. – ⟦Le jugement⟧ ; la correction, le châtiment. – ⟦Dans un lieu d’observation⟧ ou ⟦pour épier (speculationi)⟧ ; c’est aussi le sens des Septante. Le chaldéen porte ⟦une pierre d’achoppement⟧. Quant au terme hébreu correspondant, ⟦Mitsphâ⟧, il signifie proprement ⟦lieu d’observation⟧ ; mais comme dans le membre de phrase suivant, se trouve en parallèle Thabor, mont fameux pour la chasse, on l’entend assez communément aujourd’hui de ⟦Maspha⟧, contrée située au-delà du Jourdain dans les montagnes de Galaad, et qui pouvait porter en effet ce nom, comme étant propre à observer soit les ennemis, soit les bêtes sauvages."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Vous avez détourné (declinastis)⟧, etc. C’est probablement une allusion à une autre manière de chasser, fort connue dans l’Écriture, laquelle consiste à creuser des fosses et à les couvrir de branches d’arbres et de terre, afin que les bêtes passant par-dessus y enfoncent. – ⟦En les faisant tomber⟧ ; mots sous-entendus. Comparer à Osée, 1, 2. – ⟦Et moi je les⟧, etc. ; réflexion que le Seigneur faisait à part ; de là le pronom ⟦les⟧ au lieu de ⟦vous⟧. Comparer à Osée, 4, 14. Ainsi le sens de ce verset, est que les faux prêtres ont précipité dans l’abîme tous les Israélites qu’ils avaient séduits."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Lui répondra⟧, etc. ; témoignera ouvertement contre lui. Comparer à Isaïe, 3, 9."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Avec leurs troupeaux⟧ ; en offrant en sacrifice leurs troupeaux."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Des enfants⟧, etc. ; qu’ils ont eus en épousant des femmes étrangères contre la loi mosaïque (voir Deutéronome, 7, 2), ou par la prostitution. – ⟦Un mois⟧, etc. ; c’est-à-dire, dans un court espace de temps, les Assyriens détruiront tout ce qu’ils trouveront dans le pays d’Israël."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Gabaa⟧. Voir 1 Rois, 11, 4. – ⟦Rama⟧ ; aujourd’hui er-Ram, au nord de Jérusalem. – ⟦Bethaven⟧, voir Osée, 4, 15."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦L’oppression (calumniam)⟧. Voir Jérémie, 50, 33."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "* ⟦Comme la teigne⟧, qui ronge les vêtements."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦À vu⟧ ; hébraïsme pour ⟦a senti, éprouvé⟧. – ⟦Éphraïm est allé⟧, etc. Manahem, roi d’Israël, appela à son secours Phul, roi d’Assyrie ; Achaz, roi de Juda, appela Théglathphalasar, roi du même pays (voir 4 Rois, 15, 19 ; 16, 7)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦En mon lieu⟧ ; dans le ciel, qui est ma demeure."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/6": {
+   "1": [
+    [
+     "",
+     "⟦Ils se lèveront dès le matin⟧ ; hébraïsme pour ⟦Ils se hâteront⟧."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦C’est lui⟧, etc. ; allusion à la comparaison de la lionne et du jeune lion (voir Osée, 5, 14)."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Il nous rendra⟧, etc. Dom Calmet fait sur ce passage une juste et très importante remarque : « La prophétie, dit-il, prise dans son sens propre et littéral, ne s’est jamais exécutée dans la rigueur sur le peuple hébreu. Inutilement chercherait-on dans l’histoire ce nombre de deux jours où il devait recevoir la vie, et ce troisième jour auquel il devait ressusciter. Osée insinuait par là la résurrection des fidèles rachetés par le sang de Jésus-Christ. Il désignait de la manière la plus expresse la résurrection du Sauveur lui-même, ⟦qui nous a rendu la vie, lorsque nous étions morts par nos péchés, et qui nous a ressuscités, et nous a fait asseoir dans le ciel⟧ (voir Éphésiens, 2, 5-6). C’est à ce passage que l’Apôtre faisait allusion, lorsqu’il disait que le Sauveur était ressuscité des morts le troisième jour, suivant les Écritures (voir 1 Corinthiens, 15, 4). C’est ainsi que les Pères et presque tous les interprètes l’ont toujours entendu. » – ⟦Sa sortie (egressus ejus)⟧ de sa demeure, sa venue au milieu de nous. Ces paroles des captifs de Babylone s’appliquent très bien à Jésus-Christ venant du ciel en ce monde pour y répandre la lumière, ou sortant du tombeau tout brillant de gloire. – ⟦Comme la pluie⟧, etc. ; c’est-à-dire la pluie du printemps et la pluie de l’automne ; car dans la Judée il ne pleut ordinairement que dans ces deux saisons."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* 2o Dans la seconde section, 6, 4-11, 11, Osée s’indigne contre l’opiniâtreté des dix tribus qui, malgré toutes les exhortations et les avertissements, persistent dans l’idolâtrie et rendent ainsi leur punition inévitable et terrible ; la grande miséricorde de Dieu pourra seule les préserver d’une ruine complète."
+    ],
+    [
+     "",
+     "⟦Que ferai-je⟧, etc. Comparer à Isaïe, 5, 4. – ⟦Votre miséricorde⟧ ; le bien que vous faites. – * ⟦Comme la nuée⟧, etc. Voir une semblable locution, Osée, 13, 3. – Comme la nuée du matin que le soleil levant dissipe promptement et comme la rosée qui est abondante la nuit et le matin en Palestine, mais que sèche aussitôt la chaleur du jour."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Tes jugements⟧ ; ta condamnation, ton châtiment ; paroles qui s’adressent à Israël. Mais les Septante, le chaldéen et le syriaque lisent ⟦mes jugements⟧ ; qu’on explique par ⟦mes ordonnances⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir 1 Rois, 15, 22 ; Ecclésiaste, 4, 17 ; Matthieu, 9, 13 ; 12, 7."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Galaad⟧ ; province au-delà du Jourdain, appartenant au royaume d’Israël. – ⟦Renversée par le sang (supplantata sanguine)⟧ ; c’est-à-dire, renversée, détruite, à cause des meurtres sans nombres commis par ses habitants ; explication qui nous semble un peu forcée ; nous préférerions celle dont est susceptible le texte hébreu : ⟦Empreinte⟧ ou ⟦pleine de traces de sang⟧."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Sichem⟧. Voir Genèse, 12, 6."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Mais toi aussi, Juda⟧ ; tu t’es souillé comme Israël (voir verset 10). – ⟦Prépare-toi⟧ ; c’est-à-dire, tu te prépareras, l’impératif ici, comme en bien d’autres endroits, étant mis pour le futur. Ainsi le sens est : Tu étais en sécurité, ô Juda, tu croyais que tu pourrais semer et recueillir, dans ta terre, c’est-à-dire, vivre tranquillement, tu le feras, non dans peu, il est vrai, mais lorsque je t’aurai ramené de Babylone."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/7": {
+   "1": [
+    [
+     "",
+     "⟦Lorsque je voulais⟧, etc. ; semble se rapporter au temps du roi Jéhu, par lequel Dieu voulait guérir Israël de son idolâtrie. Comparer à 4 Rois, 9, 7. – ⟦Un voleur⟧, etc. ; c’est-à-dire que la maison d’Israël a été en butte aux vexations des princes, des juges du pays et des usurpateurs du royaume, et aux ravages des rois d’Assyrie, de Syrie, etc., qui sont venus la piller."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Inventions⟧ ; en hébreu, ⟦œuvres, actions⟧."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Un roi⟧ ; Jéhu, selon quelques-uns, mais plus probablement Jéroboam, fils de Nabat, qui, par son mauvais exemple, a entraîné dans sa prévarication tout Israël, et tous les rois ses successeurs."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Le jour d’un roi⟧ est le jour de sa naissance, ou celui de son avènement au trône. – ⟦Railleurs⟧ ; c’est-à-dire pervers, dépravés."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Qu’on ne retourne pas⟧. Si l’on ne retourne pas le pain cuit sous la cendre, il est brûlé d’un côté et n’est pas cuit de l’autre."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦N’ayant pas de cœur⟧ signifie n’ayant pas d’intelligence. – Au lieu de ⟦colombe séduite⟧, l’hébreu peut se traduire : ⟦colombe simple⟧, sans intelligence. – ⟦Ils invoquaient⟧ le secours de ⟦l’Égypte ; ils sont ensuite allés vers les Assyriens⟧, se soumettant à eux."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Selon⟧, etc. ; comme il leur a été annoncé dans leurs assemblées ; ce qui peut faire allusion à la lecture des passages de la loi mosaïque (voir Lévitique, 26, verset 14 et suivants ; Deutéronome, 27, 15 ; 28, 15), et aux avertissements des prophètes (voir 4 Rois, 17, 13)."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Un objet de dérision dans la terre d’Égypte⟧. Les Israélites du royaume du nord comptèrent sur le secours de l’Égypte pour résister aux Assyriens, mais ils furent déçus dans leur espoir et furent emmenés captifs en Assyrie."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/8": {
+   "1": [
+    [
+     "",
+     "⟦Ta bouche⟧ ; littér. et par synecdoche ⟦ton gosier⟧. – ⟦Soit une trompette comme l’aigle⟧ ; c’est-à-dire, un cri élevé et perçant comme celui de l’aigle. – ⟦Sur⟧ ou ⟦contre la maison du Seigneur⟧ ; contre la maison, la famille d’Israël, le peuple. Voir sur cette expression, Osée, 9, 8, 15 ; Nombres, 12, 7. C’est ainsi que saint Paul (voir Hébreux, 3, 6) appelle les chrétiens ⟦la maison du Christ⟧. Plusieurs, changeant la ponctuation du texte, traduisent : Comme l’aigle, ⟦l’ennemi vient de fondre⟧ sur la maison du Seigneur, entendant par cet ennemi, les uns Sennachérib, les autres Salmanasar, d’autres Nabuchodonosor, d’autres enfin ces trois princes, et par ⟦la maison du Seigneur⟧, le peuple d’Israël, ou le temple de Jérusalem."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Connus⟧ ; reconnus, approuvés. Comparer à Matthieu, 7, 23 ; 25, 12."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Ton veau⟧ ; le veau que tu adorais. – ⟦Contre eux⟧ ; contre les habitants de Samarie. Voir sur le changement de personne, Osée, 4, 14."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Assur⟧ ; les Assyriens. – ⟦Onagre⟧ ; est au nominatif dans la Vulgate, quoique se rapportant à ⟦Assur⟧, qui est lui-même à l’accusatif. La Bible offre plus d’un exemple de ce genre de construction, contraire à la concordance latine. Cependant beaucoup d’interprètes, moyennant un léger changement dans la ponctuation de la Vulgate, rapportent ce mot au suivant, ⟦Éphraïm⟧, qui signifie ici les Israélites des dix tribus, et qui, étant par là même un nom collectif, peut être le sujet du verbe pluriel ⟦ils ont fait⟧ (dederunt). Ajoutons que le chaldéen autorise cette dernière interprétation. – ⟦À ceux⟧, etc. ; c’est-à-dire aux Assyriens. Compar. IV ⟦Rois⟧, xv, 19, 20."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦J’écrirai pour lui (scribam ei)⟧ ; c’est-à-dire, de nouveau je lui intimerai. Les Septante et l’hébreu mettent le verbe au futur, comme la Vulgate, mais le chaldéen le met au prétérit. C’est une allusion aux châtiments terribles dont les transgresseurs de la loi sont menacés (voir Deutéronome, chapitres 27 et 28)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Il visitera⟧ ; c’est-à-dire, suivant le style de l’Écriture, il punira. – ⟦Ils retourneront en Égypte⟧. Voir Osée, 9, 3, 6."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦J’enverrai⟧, etc. Voir 4 Rois, 25, 9 ; Amos, 2, 5."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/9": {
+   "1": [
+    [
+     "",
+     "⟦Ne te réjouis pas⟧, etc. Sous Jéroboam II, le royaume d’Israël jouit d’une heureuse et longue paix ; mais après sa mort, il tomba dans la décadence, et ce ne fut plus qu’une suite de malheurs et de disgrâces. – ⟦En te séparant⟧, etc. Voir Osée, 1, 2."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Éphraïm est retourné⟧, etc. Après la prise de Samarie, une partie des Israélites se sauva en Égypte, où elle trouva la mort (voir verset 6)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Ils ne feront pas⟧, etc. Outre qu’il n’était pas permis d’offrir des sacrifices hors du temple de Jérusalem, les Israélites ne pouvaient faire des oblations de vin au Seigneur dans le lieu de leur exil, parce que le vin, l’huile et tous les aliments y étaient impurs, comme ⟦le pain⟧ (selon l’hébreu, ⟦la nourriture⟧ en général) ⟦de ceux qui sont en deuil⟧. Comparer à Nombres, 19, 11, 13-14, 16, 22. – ⟦Pour leur âme⟧ ; pour leur personne, pour eux-mêmes, c’est-à-dire pour leur propre besoin."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Memphis⟧ était la capitale de l’Égypte."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦La visite⟧ ; la punition, le châtiment."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Sentinelle ; se dit métaphoriquement des prophètes. Comparer à Ézéchiel, 3, 17. – ⟦Avec (cum)⟧ ; ou bien, ⟦auprès de⟧, selon des significations du terme hébreu correspondant. Le sens de ce passage est, qu’Éphraïm feint de rendre un culte au vrai Dieu, tandis qu’il le rend aux idoles, et que c’est ainsi qu’il est devenu un véritable piège pour le peuple de Dieu, etc."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir Juges, 19, 25. – ⟦Gabaa⟧ ; ville de la tribu de Benjamin, célèbre par un crime énorme qui s’y commit au temps des Juges d’Israël. Voir Juges, 19, 12 et suiv. ; 20, 4 et suiv. – ⟦Il visitera⟧ ; voir le vers. 7."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Comme⟧ ; c’est-à-dire, avec le même plaisir que. – ⟦Béelphégor⟧ ; lieu qui tire son nom d’une divinité des Moabites."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Éphraïm⟧ ; c’est-à-dire le pays et le royaume d’Israël (voir versets 8, 11 et 16). – ⟦Tyr⟧. Voir la peinture magnifique qui est faite de cette ville dans Ézéchiel, 27 et 28."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir 1 Rois, 8, 5. – ⟦Galgal⟧ ; ville royale des Chananéens, où les Israélites érigèrent de autels aux idoles. Comparer à Osée, 12, 11. – ⟦Inventions⟧. Voir Osée, 7, 2. – ⟦Je ne les aimerai plus⟧ ; littér. et par hébraïsme, ⟦je n’ajouterai pas pour que je les aime⟧. Comparer à Osée, 1, 6."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/10": {
+   "2": [
+    [
+     "",
+     "⟦S’est partagé⟧ entre le culte de Baal et celui du Seigneur."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Vaches⟧ ; pour ⟦veaux⟧. Chez les Hébreux aussi bien que chez les Grecs et les Romains, le féminin se mettait quelquefois au lieu du masculin, par mépris et par dérision. – ⟦Bethaven⟧. Voir Osée, 4, 15. – ⟦Le peuple⟧, etc. Pour que cette fin de verset puisse avoir un sens, il faut nécessairement, comme l’ont fait plusieurs interprètes, changer l’ordre des mots aussi bien dans l’hébreu que dans la Vulgate. Pour nous, voici l’explication de ce passage qui nous a paru la mieux fondée, parce qu’elle exige moins de suppositions plus ou moins forcées : – ⟦Son peuple⟧ ; le peuple de Bethaven ; – ⟦À pleuré sur lui⟧ ; sur Bethaven ; – ⟦Et les gardiens de son temple⟧ ; qui autrefois se sont réjouis de sa gloire, de ce qui faisait sa gloire, de ses veaux d’or, ont aussi pleuré sur lui ⟦(super eum)⟧ ; – ⟦Parce qu’elle⟧, sa gloire ; – ⟦S’est éloigné de lui (migravit ab eo)⟧ ; a été transportée hors de son pays."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Lui-même (ipse)⟧ ; Bethaven, qui, par une figure très commune dans le style biblique, est mis ici pour son contenu. – ⟦Un roi vengeur⟧. Comparer à Osée, 5, 13."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Voir Isaïe, 2, 19. – ⟦Diront aux montagnes⟧, etc. Jésus-Christ a employé les mêmes paroles, en annonçant aux Juifs le châtiment que Dieu devait exercer sur eux par les armes des Romains (voir Luc, 23, 30), et saint Jean, pour marquer la frayeur des méchants au jugement dernier (voir Apocalypse, 6, 16)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir Juges, 19, 25. – ⟦Depuis les jours (ex diebus)⟧ ; ou ⟦bien plus que dans les jours⟧ ; l’hébreu est susceptible des deux sens. – ⟦De Gabaa⟧. Voir Osée, 9, 9. – ⟦Là ils se sont arrêtés (ibi steterunt)⟧ ; c’est-à-dire, selon l’hébreu, ils sont restés debout, ils n’ont pas entièrement péri. Les Benjamites, en effet, ne périrent pas tous dans l’affaire de Gabaa ; il s’en trouva 600, qui servirent à rétablir leur tribu dans son premier état. Cette interprétation nous semble la meilleure, comme se liant très bien à ce qui suit. – ⟦Ce ne sera pas⟧, etc. La guerre contre les Israélites, annoncée ici, sera beaucoup plus terrible que celle qui eut lieu à Gabaa, puisque Samarie elle-même doit être détruite de fond en comble par les Assyriens."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Leur double iniquité⟧ ; c’est-à-dire, le mépris qu’ils ont fait de Dieu, et le culte qu’ils ont rendu aux idoles ; ou bien les deux veaux d’or qu’ils ont adorés, l’un à Dan, et l’autre à Béthel."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦J’ai passé⟧ ; j’ai fait passer le joug. – ⟦Son beau cou⟧ ; littér. et par hébraïsme, ⟦la beauté de son cou⟧. – ⟦Je monterai sur Éphraïm⟧ ; je le dompterai."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Voir Jérémie, 4, 3. – ⟦Et vous moissonnerez⟧ ; littér. et par hébraïsme, ⟦et moissonnerez⟧. – En proportion de ; est le vrai sens de l’expression hébraïque, rendue exactement d’ailleurs dans la Vulgate par ⟦in ore⟧. – ⟦Votre miséricorde⟧ ; le bien que vous faites. Comparer à Osée, 14, 3. – ⟦Celui qui⟧, etc. Les Pères et après eux le commun des interprètes appliquent ce passage à Jésus-Christ, maître par excellence de la justice."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Un fruit de mensonge⟧ ; un fruit trompeur, qui ne saurait nourrir."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir Juges, 8, 12. – ⟦Salmana⟧ ; un des princes madianites, qui furent défaits par Gédéon (voir Juges, du chapitre 6 au chapitre 8). – ⟦Celui qui jugea Baal (qui judicavit Baal)⟧, Gédéon, qui détruisit l’autel de Baal et le bois qui était autour (voir Juges, 6, 25). – * Le nom de ⟦Salmana⟧, dans ce passage d’Osée, n’est pas écrit en hébreu comme celui dont il est question dans le livre des Juges. Le texte hébreu porte : ⟦Comme Schalman a dévasté Beth-Arbel au jour de la guerre⟧. Saint Jérôme ne connaissant aucun fait biblique auquel ce passage put faire allusion, si ce n’est la victoire de Gédéon sur Salmana, supposa, comme il le dit lui-même, qu’Arbel était le même mot que Jérobaal, surnom de Gédéon. De là sa traduction de ce passage. Osée faisait allusion à un fait connu de ses contemporains, mais oublié depuis. Nous en avons peut-être l’explication dans un passage des annales de Théglathphalasar, roi d’Assyrie, qui mentionne un roi de Moab, appelé Schalamanu. Il est possible que ce roi ait pris et saccagé Beth-Arbel. Il existait deux villes de ce nom, l’une en Galilée, entre Sepphoris et Tibériade ; l’autre à l’est du Jourdain, dans les environs de Pella."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/11": {
+   "1": [
+    [
+     "",
+     "Ce verset est une continuation du précédent, auquel le texte hébreu le rattache. – ⟦Le roi d’Israël⟧ ; probablement Osée, qui fut le dernier, et qui ne régna pas longtemps (voir 4 Rois, 17). – ⟦Parce que (quia)⟧ ; ou bien selon un des sens de la particule hébraïque correspondante, ⟦lorsque, dans le temps que⟧. – ⟦Je l’ai⟧ ; littér. ⟦et je l’ai⟧ ; mais la particule et, qui se trouve aussi dans l’hébreu et les Septante, est ici purement pléonastique, ou ne sert qu’à marquer l’apodose, c’est-à-dire, une proposition qui est subordonnée à la précédente. Bien qu’elle ne puisse s’exprimer ici en français, elle signifie ⟦alors, dans ce cas, cela supposé⟧. – ⟦J’ai rappelé⟧, etc. Saint (Matthieu, 2, 15) applique ces paroles à Jésus-Christ, ramené d’Égypte après la mort d’Hérode."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Baalim⟧. Voir, sur ce mot, Jérémie, 2, 23."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Adam⟧ ; est mis ici pour les hommes en général, le genre humain ; voilà pourquoi les pronoms suivants qui représentent ce mot sont mis également au pluriel et au singulier. – ⟦Je me suis tourné⟧, etc. C’est probablement une allusion à la manne dont Dieu nourrit autrefois son peuple dans le désert."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Voir Genèse, 19, 24. – * ⟦Adama⟧ et ⟦Séboïm⟧, villes de la Pentapole qui furent détruites en même temps que Sodome et Gomorrhe. Voir Deutéronome, 29, 23."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Saint au milieu de toi⟧. Comparer à Isaïe, 12, 6. – ⟦Dans une cité⟧ ; pour la détruire, comme fait d’ordinaire un cruel vainqueur."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Les fils⟧ ; littér. ⟦et les fils⟧. Voir sur ce et qui forme l’apodose, le vers. 1. – ⟦Les fils de la mer⟧ ; les peuples des contrées maritimes, ou les Israélites mêmes qui s’étaient sauvés dans les îles et dans les pays éloignés."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "3o Dans la troisième section, xi, 12-xiv, l’indignation d’Osée croît encore : le coupable est mûr pour le châtiment ; la longanimité et les bienfaits de son maître n’ont servi qu’à l’endurcir, mais l’heure de l’expiation est proche ; il compte sur l’Assyrie et sur l’Égypte, il se repaît de vent ; que Samarie périsse, parce qu’elle a abreuvé son Dieu d’amertume ! Néanmoins la bonté de Dieu est telle que si l’infidèle se convertit, il lui accordera son pardon."
+    ],
+    [
+     "",
+     "⟦S’est conduit avec⟧ ; littér., ⟦est descendu avec (descendit cum)⟧, expression qui, selon l’explication de ce passage donnée par saint Jérôme lui-même, équivaut ⟦à aller, marcher avec⟧. Or cette dernière expression s’applique fréquemment en hébreu à la manière d’agir, de se conduire. – ⟦Les saints⟧ du Seigneur, soit ses prophètes, soit ses prêtres. – ⟦Témoin fidèle⟧ de la divinité du Seigneur qu’il a toujours reconnue et confessée."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/12": {
+   "2": [
+    [
+     "",
+     "⟦Sa visite⟧ ; sa vengeance, son châtiment. – ⟦Inventions⟧ ; en hébreu, ⟦œuvres, actions⟧."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Genèse, 25, 25 ; 32, 24."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Nous⟧. Osée parle au nom du peuple, de la nation."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Le jugement⟧, ou bien la justice ; l’hébreu signifie l’un et l’autre."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Chanaan⟧ ; c’est-à-dire, Israël corrompu comme lui. Souvent les prophètes donnent aux choses et aux personnes des noms figurés, qui marquent leurs bonnes ou mauvaises qualités (voir Ézéchiel, 16, 3). Le nom de ⟦Chanaan⟧ se prenait aussi pour ⟦marchand⟧ ; c’est ce qui explique la métaphore qui suit immédiatement. – ⟦L’oppression (calumniam)⟧. Voir Jérémie, 50, 33."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Aucun de mes travaux⟧ ; rien de ce que j’ai acquis par mon travail, c’est le vrai sens de l’hébreu. – ⟦Ne trouvera⟧, etc., ne montrera que je l’ai acquis en péchant, par iniquité."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Je te ferai⟧, etc. Pendant sept jours que durait la fête des tabernacles, les Juifs habitaient dans des tabernacles (d’où vient le nom de cette solennité) ou tentes faites de branches d’arbre, en mémoire de ce que leurs pères avaient ainsi campé dans le désert."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Saint Jérôme explique lui-même ainsi ce verset dans son commentaire : « Car c’est moi qui, par tous les prophètes et les différents genres de visions, ait été assimilé aux hommes (⟦assimilatus sum hominibus⟧), et t’ai provoqué à la pénitence. » Puis, pour justifier son explication, le savant Père cite plusieurs passages tirés des prophètes, entre autres, celui où Jonas est représenté passant trois jours et trois nuits au fond de la mer, afin de signifier le Seigneur ressuscitant des enfers le troisième jour (⟦ut Dominum significet die tertia ab inferis resurgentem⟧). Dans le texte hébreu, le verbe rendu dans la Vulgate par le passif (⟦assimilatus sum⟧), est à l’actif et paraît signifier : ⟦Je proposerai, ou je propose des paraboles⟧."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Galaad⟧, qu’on a déjà vu plus haut (voir Osée, 6, 8), est mis ici pour son contenu. – ⟦Bethaven⟧. Comparer à Osée, 10, 5-6. – ⟦Galgal⟧. Voir Osée, 9, 15."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Voir Genèse, 28, 5. – ⟦Dans la contrée de Syrie⟧ ; dans la Mésopotamie. – ⟦Israël est⟧ le même que Jacob (voir Genèse, 32, 28). – ⟦À servi⟧, etc. ; a gardé longtemps les troupeaux de Laban, pour avoir en mariage ses deux filles, Rachel et Lia (voir Genèse, chapitre 29)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Exode, 14, 21-22. – ⟦Par un prophète⟧ ; par Moïse."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Son sang⟧, etc. ; il sera lui-même la cause de sa mort."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/13": {
+   "1": [
+    [
+     "",
+     "⟦Éphraïm⟧ ; tribu du royaume d’Israël, avait pris tant d’ascendant sur les autres, que quand elle parlait, celles-ci étaient saisies de crainte et de respect. Mais plusieurs, d’après saint Jérôme, entendent ici par ⟦Éphraïm⟧, Jéroboam, qui était de cette tribu, et qui avait proposé à son peuple d’adorer ses veaux d’or ; Israël, par crainte, se rendit à ses désirs (voir 3 Rois, 12, 28 et suiv)."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Ils ont encore péché⟧ ; littér. et par hébraïsme, ⟦ils ont ajouté à pécher (addiderunt ad peccandum)⟧. – ⟦À ceux-ci⟧ ; à ces Israélites idolâtres, dont il est question dans ce verset même. – ⟦Eux-mêmes⟧ ; c’est-à-dire, les faux prophètes, selon le chaldéen, ou les prêtres et les princes, suivant saint Jérôme ; ou bien enfin, selon d’autres, les prophètes du Seigneur et les Juifs demeurés fidèles, qui reprochent aux Israélites des dix tribus d’offrir à Moloch des victimes humaines, pendant qu’ils adorent les veaux d’or."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦D’une cheminée (de fumario)⟧ ; c’est-à-dire, du trou pratiqué dans le mur pour le passage de la fumée ; car les Israélites n’avaient pas de cheminées comme les nôtres. – ⟦Comme un nuage du matin⟧, etc. Voir plus haut, Osée, 6, 4. – ⟦Comme la poussière emportée de l’aire par un tourbillon⟧. L’aire étant aplanie et unie, le vent en emporte plus facilement la poussière."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Isaïe, 43, 11."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Je t’ai connu dans le désert⟧ du Sinaï, à l’époque de la sortie d’Égypte."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir 1 Rois, 8, 5. – * ⟦Juges⟧ a ici le sens de chefs militaires qui sauvent des ennemis."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Le sens de ce verset est que les iniquités et les péchés d’Israël n’ont été ni oubliés, ni punis, ni pardonnés ; mais seulement comme liés et serrés dans un sac ou une bourse, pour en être retirés au temps voulu par le Seigneur, et recevoir de lui leur juste châtiment. Comparer à Job, 14, 17."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Dans le carnage⟧, etc. ; lorsque ses fils seront brisés et massacrés par les ennemis."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir 1 Corinthiens, 15, 54 ; Hébreux, 2, 14. – ⟦Ta morsure (morsus tuus)⟧ ; selon les Septante ⟦aiguillon⟧, mot que saint Paul a employé, en citant ce passage (voir 1 Corinthiens, 15, 55)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir Ézéchiel, 19, 12. – ⟦Un vent brûlant⟧, etc. ; c’est-à-dire, l’armée des Assyriens."
+    ]
+   ]
+  },
+  "commentary/vigouroux/os/14": {
+   "1": [
+    [
+     "",
+     "⟦Qu’ils périssent⟧ ; c’est-à-dire, les habitants de Samarie. – ⟦Ses (ejus)⟧ ; ce pronom, qui est aussi au singulier dans l’hébreu, se rapporte également à Samarie."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦De pénitence⟧. Cette expression ou toute autre semblable qui ne se lit dans l’hébreu ni dans les Septante, mais que réclame évidemment le contexte, se trouve dans la version chaldaïque sous le nom de confession, louange, et dans le commentaire de saint Jérôme sous celui de ⟦prière, confession de fautes⟧. – ⟦Le sacrifice de nos lèvres⟧ ; nos louanges, nos actions de grâces ; littér., ⟦les veaux de nos lèvres⟧ ; allusion aux sacrifices dans lesquels on offrait des veaux au Seigneur."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Le vin du Liban⟧ a été de tout temps très estimé."
+    ]
+   ]
+  }
+ }
+}

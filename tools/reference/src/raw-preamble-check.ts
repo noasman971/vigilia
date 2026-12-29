@@ -8,6 +8,10 @@
  * conditionnelles reste à établir (phase 3 pour l'ordinaire de la messe, phase 5 pour les psaumes). La
  * comparaison principale, elle, prend le préambule rendu par `setupstring` (ADR 0007, section 6.3). Ce
  * contrôle compare donc aussi notre texte au fichier tel que `do_read` le lit.
+ *
+ * Les gabarits des heures (`horas/Ordinarium/`) sont lus aussi par `do_read`, mais Divinum Officium
+ * leur applique `process_conditional_lines` (`web/cgi-bin/horas/horas.pl`, l. 587-610,
+ * `getordinarium`). La comparaison principale les prend déjà bruts : ce contrôle les redit.
  */
 import type { TextDomain } from '@vigilia/content-schema';
 import type { FidelityEntry, FidelityScope } from './fidelity-comparison.ts';
@@ -39,7 +43,8 @@ export type RawPreambleResult = {
 /**
  * Compare chaque `__preamble` de Vigilia (une seule variante) au fichier brut.
  * @param entries Entrées de la comparaison.
- * @param readRawFile Lit `web/www/<domaine>/Latin/<fichier>.txt` ; `null` si absent.
+ * @param readRawFile Lit `web/www/<domaine>/Latin/<fichier>.txt` (sans « Latin/ » pour un dossier hors
+ * langue) ; `null` si absent.
  */
 export function checkPreamblesAgainstRawFiles(
   entries: readonly FidelityEntry[],

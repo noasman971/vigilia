@@ -19,12 +19,24 @@
  * ses règles (transferts T1-T17 au lot P09, messe au lot P12, `MASS_RULES`…), écrites d'abord dans
  * `docs/calendrier.md` ou `docs/messe.md`.
  *
+ * Office divin (phase 5) : un fichier par domaine (`rule-catalogue-office-….ts`), pour que des lots
+ * parallèles ne se croisent pas ; vides au lot L1. Règles écrites d'abord dans `docs/office.md`.
+ *
  * `decisionIds` : décisions du registre que la règle consulte par `applyDecision`. Une étape ne porte
  * une décision que si sa règle la déclare ici (`recordStep` le vérifie). Vide tant que le lot de la
  * règle n'a pas écrit ses points de décision.
  */
 import type { RubricDecisionId } from '../rubric-decisions/decision-register.ts';
 import type { DoSourceCitation, RubricCitation } from './citations.ts';
+import { CONCURRENCE_RULES } from './rule-catalogue-office-concurrence.ts';
+import { LAUDS_AND_VESPERS_RULES } from './rule-catalogue-office-lauds-vespers.ts';
+import { MATINS_RULES } from './rule-catalogue-office-matins.ts';
+import { MINOR_HOUR_RULES } from './rule-catalogue-office-minor-hours.ts';
+import { OFFICE_ORATION_RULES } from './rule-catalogue-office-orations.ts';
+import { PRIME_RULES } from './rule-catalogue-office-prime.ts';
+import { PSALMODY_RULES } from './rule-catalogue-office-psalmody.ts';
+import { SPECIAL_DAY_RULES } from './rule-catalogue-office-special-days.ts';
+import { HOUR_STRUCTURE_RULES } from './rule-catalogue-office-structure.ts';
 
 /** Une règle du catalogue. */
 export type RuleCatalogueEntry = {
@@ -300,6 +312,71 @@ const COMMEMORATION_RULES = {
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
+/**
+ * Temps liturgique (phase 4 ; `docs/calendrier.md`, « Temps liturgiques : bornes ») : une étape par jour,
+ * celle de la partie du temps où tombent ses Laudes. DO ne nomme que des semaines, par `getweek` : ces
+ * lignes sont citées comme ce que la règle remplace.
+ */
+const seasonRule = (summary: string, ...numbers: readonly string[]): RuleCatalogueEntry => ({
+  summary: `Temps liturgique : ${summary}.`,
+  citations: cr(...numbers),
+  doSource: [{ file: 'Date', lines: 'l. 18-78' }],
+  isDoOnly: false,
+  decisionIds: [],
+});
+
+const SEASON_RULES = {
+  'season.advent': seasonRule('Avent, du Ier dimanche de l’Avent à la vigile de Noël', '71'),
+  'season.christmas': seasonRule('temps de Noël proprement dit, de Noël au 5 janvier', '72', '72a'),
+  'season.epiphany': seasonRule(
+    'temps de l’Épiphanie, du 6 au 13 janvier, dans le temps de Noël',
+    '72',
+    '72b',
+  ),
+  'season.after-epiphany': seasonRule(
+    'temps « per annum », du 14 janvier au samedi avant la Septuagésime',
+    '77',
+  ),
+  'season.septuagesima': seasonRule(
+    'Septuagésime, du dimanche de la Septuagésime au mardi de la Quinquagésime',
+    '73',
+  ),
+  'season.lent': seasonRule(
+    'Carême proprement dit, du mercredi des Cendres au samedi avant le Ier dimanche de la Passion',
+    '74',
+    '74a',
+  ),
+  'season.passion': seasonRule(
+    'première semaine du temps de la Passion, du Ier dimanche de la Passion au samedi avant les Rameaux, dans le Carême',
+    '74',
+    '74b',
+  ),
+  'season.holy-week': seasonRule(
+    'Semaine sainte, des Rameaux au Samedi saint, dans le temps de la Passion',
+    '74b',
+    '75',
+  ),
+  'season.easter': seasonRule(
+    'temps de Pâques, de Pâques à la vigile de l’Ascension, dans le temps pascal',
+    '76',
+    '76a',
+  ),
+  'season.ascension': seasonRule(
+    'temps de l’Ascension, de l’Ascension à la vigile de la Pentecôte, dans le temps pascal',
+    '76',
+    '76b',
+  ),
+  'season.pentecost-octave': seasonRule(
+    'octave de la Pentecôte, de la Pentecôte au samedi suivant, dans le temps pascal',
+    '76',
+    '76c',
+  ),
+  'season.after-pentecost': seasonRule(
+    'temps « per annum », de la Trinité au samedi avant le Ier dimanche de l’Avent',
+    '77',
+  ),
+} satisfies Readonly<Record<string, RuleCatalogueEntry>>;
+
 /** Temporal, sanctoral et `officestring` (lot P09 ; `docs/calendrier.md`, « Temporal » et « Sanctoral »). */
 const CALENDAR_RULES = {
   'calendar.leap-year-sanctoral-key': {
@@ -470,6 +547,84 @@ const MASS_RULES = {
     doSource: [pr('l. 236-255, 311-324')],
     isDoOnly: false,
     decisionIds: ['coronationOnMissionSunday'],
+  },
+  // Ordinaire au fil (phase 3 ; `docs/messe.md`, « Ordinaire de la messe »).
+  'mass.ordinary-foot-of-the-altar': {
+    summary: "Messe {mass} : prières au bas de l'autel omises ({reason}).",
+    citations: cr('424'),
+    doSource: [pr('l. 89-94')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'mass.ordinary-incensation': {
+    summary: "Messe {mass} : prières au bas de l'autel omises ; {outcome} avant l'introït.",
+    citations: cr('426'),
+    doSource: [pr('l. 89-94')],
+    isDoOnly: false,
+    decisionIds: ['lowMassIncensation'],
+  },
+  'mass.ordinary-psalm-42': {
+    summary: 'Messe {mass} : psaume Iudica me omis ({reason}).',
+    citations: cr('425'),
+    doSource: [pr('l. 917-920, 1336-1346')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'mass.ordinary-introit-gloria-patri': {
+    summary: "Messe {mass} : Gloria Patri de l'introït omis ({reason}).",
+    citations: cr('428'),
+    doSource: [pr('l. 836-855, 1336-1346')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'mass.ordinary-gloria-patri': {
+    summary: 'Messe {mass} : Gloria Patri du psaume du Lavabo omis ({reason}).',
+    citations: [],
+    doSource: [pr('l. 64-83, 836-855')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'mass.ordinary-dominus-vobiscum': {
+    summary: 'Messe {mass} : Dominus vobiscum d’avant la collecte omis ({reason}).',
+    citations: [],
+    doSource: [pr('l. 1229-1235')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'mass.ordinary-gospel-dialogue': {
+    summary: "Messe {mass} : Dominus vobiscum, Sequentia et Gloria tibi d'avant l'Évangile omis ({reason}).",
+    citations: cr('472'),
+    doSource: [pr('l. 95-101')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'mass.ordinary-prayer-for-peace': {
+    summary: 'Messe {mass} : prière pour la paix, avant la communion, omise ({reason}).',
+    citations: [{ source: 'OM', place: 'préparation à la communion, messes des défunts' }],
+    doSource: [pr('l. 64-83, 1207'), { file: 'web/www/missa/Latin/Ordo/Ordo.txt', lines: 'l. 319-320' }],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'mass.ordinary-prayer-for-peace-by-rule': {
+    summary: 'Messe {mass} : prière pour la paix, avant la communion, omise ({reason}).',
+    citations: [],
+    doSource: [pr('l. 64-83, 1207')],
+    isDoOnly: true,
+    decisionIds: [],
+  },
+  'mass.ordinary-blessing': {
+    summary: 'Messe {mass} : bénédiction de la fin omise ({reason}).',
+    citations: cr('508'),
+    doSource: [pr('l. 1207-1209')],
+    isDoOnly: false,
+    decisionIds: [],
+  },
+  'mass.ordinary-solemn-form': {
+    summary: 'Messe {mass} : Jeudi saint, forme de la messe solennelle, comme chez Divinum Officium.',
+    citations: [],
+    doSource: [{ file: 'ordo', lines: 'l. 18-19' }],
+    isDoOnly: true,
+    decisionIds: [],
   },
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
@@ -834,10 +989,20 @@ export const RULE_CATALOGUE = {
     decisionIds: [],
   },
   ...TRANSFER_RULES,
+  ...SEASON_RULES,
   ...CALENDAR_RULES,
   ...MASS_RULES,
   ...TEXT_RULES,
   ...COLOR_RULES,
+  ...CONCURRENCE_RULES,
+  ...HOUR_STRUCTURE_RULES,
+  ...PSALMODY_RULES,
+  ...MINOR_HOUR_RULES,
+  ...PRIME_RULES,
+  ...LAUDS_AND_VESPERS_RULES,
+  ...OFFICE_ORATION_RULES,
+  ...MATINS_RULES,
+  ...SPECIAL_DAY_RULES,
 } satisfies Readonly<Record<string, RuleCatalogueEntry>>;
 
 /** Identifiant d'une règle du catalogue. */

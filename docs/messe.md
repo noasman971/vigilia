@@ -7,8 +7,10 @@ liturgique »). **Propres composés (lot P13, 11 décembre 2026)** : dix section
 assemblés comme DO (section « Composition des propres »), et parties que la règle ajoute avant et
 après la messe (23 décembre 2026 ; section « Parties ajoutées avant et après la messe »). **Phase 2 finie (lot P17, 23 décembre
 2026)** : options et dossier du propriétaire (lot P15), commande `mass` (lot P16), durées
-([calendrier.md](calendrier.md), « Performance »). Hors de la phase : le canon et l'ordinaire à
-l'écran (phase 3), la messe solennelle. Conception :
+([calendrier.md](calendrier.md), « Performance »). **Ordinaire au fil (phase 3,
+23 décembre 2026)** : la messe entière, du bas de l'autel aux prières de la fin (section « Ordinaire de la
+messe »). L'app la montre (`apps/mobile/src/screens/mass/`). Restent la messe solennelle, et les réponses du
+propriétaire aux questions de l'ordinaire. Conception :
 [ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md), sections
 3.5, 6.2 et 6.3. Calendrier, occurrence et mémoires : [calendrier.md](calendrier.md).
 
@@ -221,7 +223,7 @@ Le Te igitur de la Vigile pascale (`Quad6-6r [Prelude]`) porte aussi « N.p » e
 l. 49-50), sur l'Ordo, avant que `ordo` ne mette `[Prelude]` à sa place, et par l'oraison du
 couronnement (l. 253) : **vérifié** dans le code, et sur le texte de l'oracle (« N.p » et « N.b » y
 restent). Vigilia les garde aussi ; y mettre les noms des réglages (`popeName.ablative` et
-`bishopName.ablative`) est une affaire d'affichage, avec le canon (phase 3).
+`bishopName.ablative`) revient à l'ordinaire au fil, avec le canon (« Ordinaire de la messe »).
 
 Jour du renvoi : **question ouverte** (relecture de P12, 11 décembre 2026 ; registre, notes de
 l'entrée). N. 449 renvoie à n. 363 ; n. 450 renvoie l'oraison empêchée au premier jour suivant « non
@@ -274,7 +276,7 @@ point de décision `coronationOnMissionSunday` (« Composition des propres », r
 
 Décision technique (relecture de P13 ; réglages à part depuis le second tour). Deux réglages du moteur,
 sans date, car le canon nomme le pape et l'évêque à chaque messe (« N.p » et « N.b » d'`Ordo/Ordo.txt`
-l. 216 et de `Quad6-6r`, composés en phase 3 ; réglages « Pope » et « Bishop » de `missa.dialog`) :
+l. 216 et de `Quad6-6r`, composés par l'ordinaire au fil ; réglages « Pope » et « Bishop » de `missa.dialog`) :
 
 - `popeName` : nom du pape régnant. Accusatif pour « N.p » de l'oraison du couronnement
   (`Commune/Coronatio` : « Leonem »), ablatif pour « N.p » du canon (« Leone ») ;
@@ -290,6 +292,9 @@ seule est refusée, comme la forme du premier tour (nom dans `papalCoronation`, 
 jour). Sans réglage : « N. », comme l'oracle (DO, sur son site, rend le nom de `missa.setup`). À
 signaler au propriétaire, qui saisira les deux formes de chaque nom.
 
+Seules les marques « N.p » et « N.b » reçoivent le nom. L'Exsultet de la Vigile pascale et l'oraison pour le
+pape du Vendredi saint ont « N. » sans marque dans la base : ils le gardent, nom réglé ou non.
+
 ## Mémoires
 
 Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémoraisons (lot P11) » ; ADR
@@ -300,7 +305,9 @@ Mémoires de la messe n : lot P11 ([calendrier.md](calendrier.md), « Commémora
 `composeMass(plan, massNumber, data, texts, settings)` (`src/mass/compose-mass.ts`, lot P13) rend un
 `ComposedMass` : dix sections dans l'ordre de l'Ordo (`Introitus`, `Oratio`, `Lectio`, `Graduale`,
 `Evangelium`, `Offertorium`, `Secreta`, `Prefatio`, `Communio`, `Postcommunio`), chacune avec son
-texte et ses sources (domaine, fichier, section, condition de la variante), et son explication. Elle
+texte et ses sources (domaine, fichier, section, condition de la variante), et son explication. Les sources ne citent
+que les textes rendus : `[Graduale]` n'y paraît plus quand `[GradualeP]` ou `[Tractus]` le remplace ; la `[Rule]`, lue
+sans être montrée, n'est pas citée. Elle
 prend `data` (l'instantané du plan) en plus de la signature prévue par l'ADR 0008 : les mémoires
 relisent les en-têtes par `officestring`. Messe « Full text » (vendredi et samedi saints) : aucune des
 dix sections, comme l'Ordo de DO (`ordo` l. 35-39). À part des dix sections : `prelude` et
@@ -384,7 +391,7 @@ Règles, dans l'ordre où elles s'appliquent :
 8. **Préface** : section `<préface du plan>` de `Ordo/Prefationes` ; « \*…\* » remplacé par le texte de
    `Prefatio=X=texte;` (règle, ou ligne ajoutée par une mémoire), sinon les « \* » ôtés ; rubriques
    simples ôtées (`norubr`).
-9. **Jetons** gardés pour l'affichage (phase 3) : `$Oremus`, `$Per Dominum`, `$Qui tecum`,
+9. **Jetons** gardés (l'ordinaire au fil les développe) : `$Oremus`, `$Per Dominum`, `$Qui tecum`,
    `$Deo gratias`, `$Gloria tibi`, `$Laus tibi`, `$Papa`, `&Gloria`, `<<…>>`, « _ », « ! », « !! ».
    `Flectamus` et `Dominus vobiscum` sont lus dans `Ordo/Prayers` (comme DO).
 
@@ -447,14 +454,253 @@ La règle du formulaire peut ajouter à l'Ordo deux sections du formulaire (`ord
   fois (script jetable). Dans le budget ([calendrier.md](calendrier.md), « Performance »).
 - Ligne de commande : `mass` les montre à leur place, avec leurs sources
   (`packages/liturgy-cli/README.md`).
-- Hors de la phase, à faire à l'affichage (phase 3) : leur mise en page (rubriques, chants, parties du
-  prêtre) ; les noms du pape et de l'évêque dans le Te igitur de la Vigile (« N.p » :
-  `popeName.ablative` ; « N.b » : `bishopName.ablative`) ; ôter `wait<n>` et l'accent grave ; lire les
-  entités HTML comme des lettres ; l'orthographe (section suivante).
+- L'ordinaire au fil (section suivante) les coupe en paragraphes et y met les noms du pape et de l'évêque
+  (Te igitur de la Vigile). À l'affichage : ôter `wait<n>` et l'accent grave, lire les entités HTML comme
+  des lettres (`@vigilia/text-markup`) ; l'orthographe (section « Orthographe »).
+
+## Ordinaire de la messe
+
+Phase 3, 23 décembre 2026. `composeOrdinary(plan, massNumber, data, texts, settings)`
+(`src/mass/ordinary/`) rend la messe entière dans l'ordre où elle se dit : parties, paragraphes,
+morceaux. C'est le port de l'étage du texte de DO (`specials`, `pr` l. 21-113 ; `resolve_refs` et
+`expand` pour les appels), sans son affichage (`setcell` : orthographe, balises). L'Ordo est
+`Ordo/Ordo`, section `__preamble`, telle que la base la donne. Aucun texte n'est écrit dans le code.
+
+### Ce que rend le moteur
+
+| Type | Contenu |
+|---|---|
+| `ComposedOrdinary` | Date, numéro de la messe, formulaire, `isFullText`, `parts`, explication (celle des propres, puis celle de l'ordinaire) |
+| `MassPart` | `key` (22 clés, `MASS_PART_KEYS`), titre latin de l'Ordo ou `null`, nature (`ordinary`, `proper`, `mixed`), `blocks`, `omission` |
+| `MassBlock` | Paragraphe : ce qui est entre deux lignes vides. `title` : « Incensatio », au milieu de l'offertoire ; sinon `null` |
+| `MassTextPiece` | Texte brut de la base, jeton qui l'a donné (`&introitus`, `$Per Dominum`) ou `null`, textes lus (`sources`), `parentheses`, `isJoined` |
+| `MassOmission` | Ce qui est omis, à sa place, avec sa raison et les numéros du Code (à vérifier) |
+
+- **Parties** : `prelude`, `foot-of-the-altar`, `incensation`, `introit`, `kyrie`, `gloria`, `collect`,
+  `epistle`, `gradual`, `gospel`, `creed`, `offertory`, `secret`, `preface`, `canon`,
+  `communion-preparation`, `communion`, `postcommunion`, `conclusion`, `last-gospel`,
+  `leonine-prayers`, `post-missam`. Elles commencent à des ancres lues dans le texte de l'Ordo
+  (`PART_ANCHORS` : un titre, « # » ou « !! » ; pour le dernier Évangile, qui n'en a pas, son crochet
+  `!*&CheckUltimaEv`), jamais à un numéro de ligne. Un titre de l'Ordo que le moteur ne connaît pas fait
+  échouer un test avec la base.
+- Une partie omise ce jour-là (Gloria, Credo) est rendue vide, avec son `omission`. Une partie que la
+  **forme** de la messe saute suit l'un de deux cas : l'encensement d'avant l'introït, à une messe basse, n'est
+  pas rendu du tout ; les prières de Léon XIII, à la forme solennelle (Jeudi saint, 62 messes), sont rendues
+  vides, avec l'omission `solemn-mass`.
+- **Texte** : jamais réécrit. Les marques restent (« ! », « v. », « r. », « + », « _ », `wait5`) :
+  `@vigilia/text-markup` les lit. Seuls « N.p » et « N.b » sont remplacés par `popeName.ablative` et
+  `bishopName.ablative`, « N. » sans réglage, y compris dans le Te igitur de la Vigile pascale, que DO
+  laisse tel quel. Un « N. » sans marque reste « N. », même avec les noms réglés : dans l'Exsultet de la
+  même Vigile et dans l'oraison pour le pape du Vendredi saint, rien ne dit au moteur quel nom mettre. La partie
+  `prelude` de la Vigile montre donc « N. » à un endroit et le nom à l'autre (**vérifié**, 2026).
+- **`parentheses`** : `rubric` pour l'Ordo, les prières et les parties ajoutées, où « (…) » est une
+  rubrique ; `said` pour les dix propres, où `composeMass` a déjà mis les rubriques entre `<<…>>`.
+- **`isJoined`** : la phrase du morceau précédent continue. Communicantes et Hanc igitur : la ligne
+  suivante de l'Ordo finit la phrase ; l'insert du Hanc igitur continue celle qui le précède. Un insert
+  peut commencer par une rubrique (« ! »), au milieu de la phrase. DO joint ces lignes aussi (`ordo`
+  l. 123-141), sauf la fin du Hanc igitur un jour sans insert : l'appel vide sort avant (l. 115), et un retour à
+  la ligne reste au milieu de la phrase. Vigilia joint ce jour-là aussi : aucun mot ne change, et la comparaison
+  ne voit pas l'écart, car elle réduit les blancs (**vérifié**, `test-oracle/ordinary-text.test.ts`).
+- **`sources`** : textes lus, avec leurs lignes pour l'Ordo et le renvoi. Pour un morceau de propre, ce sont
+  ceux de toute la section composée : nom du saint (`[Name]`) et oraisons des mémoires compris. La collecte du
+  7 octobre cite ainsi `Commune/C4`, le commun de la mémoire de S. Marc, qui est un autre morceau (**vérifié**).
+  Ne pas les montrer comme l'origine d'un morceau.
+- **`ember-lessons`** (raison d'une omission) : des leçons précèdent la collecte (règle « LectioL »).
+  Quatre-Temps, mais aussi mercredi de la 4e semaine de Carême et mercredi saint (CR n. 467).
+- **Texte absent** : `⟦manquant …⟧`, sans source, jamais remplacé. Aucun en 2020-2050 sous les
+  réglages par défaut (**mesuré**). Sous l'option `proper-without-procession` de
+  `palmSundayLastGospel`, le dernier Évangile propre des Rameaux est dit absent : le formulaire n'a pas
+  cette section.
+
+### Règles (port de `specials`)
+
+`assembleOrdinaryScript` rend les lignes gardées et les omissions, avant tout développement :
+
+1. **Crochets « !\*&Nom »** (`ORDINARY_HOOK_NAMES`) : s'il rend « sauter », la suite est sautée jusqu'à la
+   ligne vide.
+
+   | Crochet | Sauté si | Lignes |
+   |---|---|---|
+   | `Introibo` (psaume 42) | défunts, ou messe du temps de la Passion | `pr` l. 917-920, 1336-1346 |
+   | `GloriaM`, `Credo` | le plan ne les dit pas | `pr` l. 977-986 |
+   | `CheckQuiDixisti` | défunts, ou règle « no Qui Dixisti » | `pr` l. 1207 |
+   | `CheckPax` | messe basse, défunts, ou règle « no Pax » | `pr` l. 1208 |
+   | `CheckBlessing` | défunts, ou règle « no Benedictio » | `pr` l. 1209 |
+   | `CheckUltimaEv` | le plan n'a pas de dernier Évangile | `pr` l. 1212 |
+   | `placeattibi` | jamais | `pr` l. 1264 |
+
+2. **Formes « !\*S », « !\*R », « !\*D », « !\*nD »** : messe solennelle, messe basse, défunts, hors des
+   défunts. La forme solennelle ne vaut que pour les deux messes du Jeudi saint, comme DO (`ordo`
+   l. 18-19) : question ouverte `holyThursdaySolemnMass`.
+3. **Titres « # »** : la règle « omit … » du formulaire saute jusqu'au titre suivant, crochets
+   compris. Seul cas réel : « omit Incipit », le 2 février, aux Cendres et aux Rameaux. DO avale alors
+   le « !\*S » qui précède l'encensement, qui paraît dans une messe basse : décision
+   `lowMassIncensation` (`do` : montré ; `solemn-mass-only` : non montré).
+4. **« Graduale »** s'intitule « Allelúja. » de Pasc1 à Pasc5 (texte de
+   `horas/Psalterium/Common/Translate`).
+5. **Règle « Passio »** (Rameaux, mardi et mercredi saints) : rien de l'Ordo avant la Passion. Le propre a son
+   Munda cor. Le dialogue (Dominus vobiscum, Sequentia, Gloria tibi) n'est pas remplacé : il ne se dit pas
+   (CR n. 472). C'est l'omission `gospel-dialogue`.
+6. **Règle « Communicantes »** (Jeudi saint au soir) : la section du formulaire remplace tout jusqu'à la
+   consécration.
+7. **« ter miserere »** (Jeudi saint au soir) : la troisième ligne de l'Agnus Dei est la deuxième.
+
+Appels (`ORDINARY_CALL_NAMES`) : les dix propres (`composeMass`) ; `&Gloria` (« Réquiem » aux défunts, omis
+au temps de la Passion) ; `&DominusVobiscum` (omis avant la collecte sous la règle « LectioL ») ;
+`&communicantes`, `&hancigitur`, `&itemissaest`, `&Ultimaev` (clés du plan) ; `&Vidiaquam` (vide à la messe
+basse) ; `&Communio_Populi` (un lien chez DO : une omission `linked-text`, question
+`communionOfTheFaithful`). « $Nom » : section de `Ordo/Prayers`. Un appel lu dans un propre se développe
+aussi, à sa place.
+
+**Piège** : l'Ordo ne passe jamais par `processConditionalLines`. Quatre lignes du canon, entières entre
+parenthèses, y seraient prises pour des conditions, et le Hanc igitur disparaîtrait. DO ne les traite pas
+non plus (`do_read`).
+
+### Rubriques des propres
+
+`composeMass` ôte, comme DO sans rubriques, celles du Mandatum et de la préface : c'est ce que la
+comparaison lit, et rien n'y change. L'ordinaire les garde (`composeMass(…, { showsRubrics: true })`). Seul
+texte changé en 2026 : l'Évangile du Jeudi saint au soir (**mesuré**, `ordinary.test.ts`).
+
+### Mesures (2020-2050, 11 592 messes)
+
+Politique de fidélité ; sous les réglages courants, deux nombres diffèrent : Gloria 3 695, Credo 8 213.
+
+| Omis | Messes |
+|---|---|
+| Prières au bas de l'autel, par la règle | 93 |
+| Psaume 42 : temps de la Passion ; défunts | 361 ; 93 |
+| Gloria ; Credo | 3 694 ; 8 136 |
+| Dominus vobiscum d'avant la collecte | 405 |
+| Dialogue de l'Évangile (Passion) | 93 |
+| Gloria Patri du Lavabo : temps de la Passion ; défunts | 392 ; 93 |
+| Prière pour la paix : défunts ; règle | 93 ; 31 |
+| Baiser de paix : messe basse ; défunts ; règle | 11 375 ; 93 ; 31 |
+| Bénédiction : défunts ; règle | 93 ; 31 |
+| Dernier Évangile | 93 |
+| Prières de Léon XIII (Jeudi saint) | 62 |
+
+- **Fidélité** : script des lignes, appels et texte composé identiques à l'oracle sur les 11 592 messes de
+  2020-2050 (**vérifié**, 23 décembre 2026 : clés `missa.ordinary.*` de `liturgie:comparer`, 0 écart ; limites :
+  [fidelite.md](fidelite.md), « Ordinaire de la messe »).
+- **Durée** : environ 3 à 4 ms par messe sous Node, sur un poste chargé (ordre de grandeur). Hermes :
+  non testé.
+- **Explication** : règles `mass.ordinary-*` du catalogue, pour ce que le plan n'explique pas déjà
+  (prières au bas de l'autel, encensement, psaume 42, Gloria Patri du Lavabo, Dominus vobiscum, dialogue de
+  l'Évangile, prière pour la paix, bénédiction, forme solennelle). Le Gloria Patri de l'introït, omis au temps de
+  la Passion (CR n. 428), n'a pas d'étape : l'introït de la base ne l'a déjà plus, rien n'est à omettre. La
+  prière pour la paix a deux règles : aux défunts, une rubrique de l'Ordo le dit (OM) ; le Jeudi saint au
+  soir, la règle « no Qui Dixisti » du formulaire de DO seule.
+
+### Questions au propriétaire
+
+DO est suivi en attendant ([registre](decisions-rubriques.md), « Affichage (phase 3) » ;
+[dossier](validation-des-rubriques.md), partie 4) :
+
+| Entrée | Question |
+|---|---|
+| `footOfTheAltarAfterProcession` | 2 février, Cendres, Rameaux, messe des Rogations : prières au bas de l'autel ? La messe suit-elle la bénédiction ou la procession ? |
+| `lowMassIncensation` | Ces jours-là, encensement montré dans une messe basse ? (deux options codées) |
+| `holyThursdaySolemnMass` | Jeudi saint : parties de la messe solennelle ? |
+| `communionOfTheFaithful` | Communion des fidèles : quels textes ? |
+| `leoninePrayers` | Prières de Léon XIII : quels jours ? |
+| `kissOfPeaceInLowMass` | Baiser de paix à la messe basse ? |
+| `lavaboGloriaPatriInPassiontide` | Temps de la Passion : Gloria Patri du Lavabo ? |
+| `requiemLastGospelBeforeAbsolution` | Messe des défunts suivie de l'absoute : dernier Évangile ? |
+| `requiemPrayerAfterGospel` | Messe des défunts : prière du prêtre après l'Évangile, que l'Ordo joint au baiser du livre ? |
+
+Laquelle des messes d'un même jour montrer d'abord : `massNumbersShown`, déjà au registre.
+
+### Limites
+
+- Messe solennelle, messe chantée et aspersion du dimanche : non rendues. Autres versions que 1960 et
+  messes votives : hors du calcul.
+- Communion des fidèles : son texte est dans la base (`Ordo/Communio`), mais il n'est pas composé avant la
+  réponse du propriétaire.
+- « omit Graduale », « omit Conclusio », forme solennelle hors du Jeudi saint : portés comme DO, testés sans
+  base seulement ; aucun jour réel.
+- DO ôte « allelúia » de tout texte affiché à partir de la Septuagésime (`setcell`) : non porté.
+
+## À l'écran
+
+L'app change l'affichage, jamais un texte ni une règle. Le choix du propriétaire, écran par écran :
+[ADR 0016](decisions/0016-le-melange-des-deux-versions.md).
+
+### La messe
+
+- **En tête** : le feuillet (gravure, titre latin, date, couleur, classe, Gloria et Credo), puis les mémoires, la préface et
+  « Changer de date », qui ouvre le calendrier. Les messes du jour viennent dessous, s'il y en a plusieurs.
+- **À minuit**, la messe ouverte sous les yeux ne change pas, celle du jour comme celle d'un jour choisi à l'accueil. Le nouveau
+  jour arrive quand on revient à l'écran ou à l'app ; le choix de la veille ne vaut plus (`mass-request.ts`).
+- **Rubriques** : le réglage « Rubriques » montre ou masque toutes les rubriques, latines et françaises. Une rubrique latine
+  ne laisse sa place qu'à une rubrique française de la bibliothèque, posée au même endroit pour cette forme de messe (basse ou
+  chantée). Sinon elle reste. En « Latin », aucune rubrique française ne se montre (`accompany.ts`).
+- **Le français d'une oraison** se pose après sa conclusion, si le bloc suivant est bien cette conclusion. Sinon (deux oraisons sous
+  une seule conclusion, une rubrique entre les deux), il se pose juste sous son latin. Une oraison sans français garde sa conclusion en
+  latin, même si le livre la traduit : une seule phrase, une seule langue.
+- **La feuille des parties** ne liste que les parties de la page. À la messe chantée, avec les notes, les prières après la messe
+  basse n'y sont pas. Une partie omise y reste, avec « pas aujourd'hui » ou « pas à cette messe ».
+- **Là où le français manque** : le latin entier, avec ses rubriques. Rien ne dit un manque.
+- **Le français public** vient de deux livres du domaine public : l'ordinaire du *Paroissien romain très complet* (Mame, 1905, 182 textes) et
+  le propre du *Missel des fidèles* de Dom van Caloen (1882, 3110 textes). Un texte par bloc latin, posé dessous
+  (`readPrintedFrench`, `mass-words.ts`). Mots et orthographe du livre gardés.
+- **Il manque** presque tout le canon : les deux livres y mettent une prière pour les fidèles, et non une traduction. Et les fêtes
+  d'après 1882 : Christ-Roi, Sainte Famille, saint Joseph artisan, messe de l'Assomption de 1950, rites de 1955.
+- **Part des textes dits qui ont leur français**, messes de 2020 à 2050, chaque texte compté une fois par messe :
+
+  | Partie | Toutes les messes | Le dimanche |
+  |---|---|---|
+  | Introït | 97,3 % | 98,2 % |
+  | Collecte | 96,6 % | 98,9 % |
+  | Épître | 93,8 % | 92,3 % |
+  | Graduel, trait, Alléluia, séquence | 98,2 % | 98,5 % |
+  | Évangile | 99,3 % | 99 % |
+  | Offertoire | 99,6 % | 99,6 % |
+  | Secrète | 95,4 % | 97,9 % |
+  | Préface | 98,9 % | 99,5 % |
+  | Canon | 21 % | 21 % |
+  | Communion | 97,2 % | 97,4 % |
+  | Postcommunion | 98 % | 99,2 % |
+- **Une seule traduction à la fois** : dans l'app d'essai, le français du missel du Barroux (`mass/words`) prend toute la place. Les vieux
+  livres n'y comblent rien : le français d'un bloc y est parfois dit dans le bloc voisin, et la même phrase se lirait deux fois.
+- **Les explications publiques** sont de Dom Guéranger (*L'Année liturgique*, *Le Temps après la Pentecôte*, tome I, 1911, pages 38 à
+  73) : 73 passages, dans la graphie du livre (« Eglise », « Epître »). Quatre ne se montrent qu'à la messe chantée : l'encens, deux
+  fois, le diacre, le baiser de paix. « Notes explicatives » les cache. Fichier : `content/bibliotheque/messe-gueranger/messe.json`.
+- **Leur place** se dit par la clé latine du bloc qu'elles précèdent (`companion-keys.ts`). Relevée sur chaque messe de 2020 à 2050 : aucune
+  deux fois à la même messe. Une messe sans Gloria, sans Credo ou sans Alléluia n'a pas l'explication correspondante. L'Alléluia finit
+  souvent le verset du graduel : le verset se coupe là, sans perdre un mot, et son français au même endroit (`cutBeforeAlleluia`). Après 2050, un verset jamais vu n'aurait que cette explication en moins.
+- **Accrochée au titre d'une partie**, une note a deux places : le premier morceau se lit devant le titre (elle parle de ce qui précède, comme
+  dans les notes du propriétaire), le second dessous (elle ouvre la partie, comme chez Dom Guéranger). La gravure de la partie reste sous le titre.
+- **Des explications sans gestes ni consignes** : ces deux réglages ne se montrent pas, et l'app pose elle-même ses gravures
+  (`hasNotesOfKind`). Dans l'app d'essai, les notes du propriétaire prennent la place de celles-ci, jamais les deux ensemble (`standsInFor`).
+
+### L'évangile du jour
+
+- **De haut en bas** : la gravure de l'évangéliste, les messes du jour s'il y en a plusieurs, la date, le nom latin de la fête, le
+  choix de la langue, puis l'évangile comme à la messe : son annonce (« Sequéntia… »), sa référence, sa grande lettrine.
+- **L'évangile finit au premier titre** : le Jeudi saint au soir, le lavement des pieds le suit dans la même partie.
+- **Le français** est celui du missel, si la bibliothèque l'a en entier. Sinon, l'app prend les versets dans une Bible
+  française, d'après la référence latine montrée, et la nomme : « Saint Luc 2, 33-40 (Bible Fillion) ». Ce n'est jamais dit
+  être le texte du missel.
+- **Quelle Bible** : celle que la personne lit, si elle est française ; sinon la première de la bibliothèque. Une Bible ne sert que
+  si elle a tous les versets demandés. Cinq chapitres n'ont pas partout les mêmes numéros (Mt 17, Mc 4, Mc 9, Jn 6, Jn 11) : là,
+  elle doit avoir autant de versets que la Vulgate, sinon l'app prend la suivante (`bible-gospel.ts`).
+- **Versets entiers** : quand le latin de la messe s'arrête au milieu d'un verset (1er novembre, Matthieu 5, 1-12 ; 20 janvier,
+  Luc 6, 17-23 ; lundi de la Passion, Jean 7, 32-39 ; vigile de l'Ascension, Jean 17, 1-11 ; 9e dimanche après la Pentecôte,
+  Luc 19, 41-47), le français de la Bible va plus loin que lui. Rien n'est coupé.
+- **Sans français**, l'évangile est en latin, quel que soit le réglage, sous sa référence française (« Saint Luc 3, 1-6 »). Le choix
+  de la langue ne se montre pas.
+- **Sans évangile à part** (Vendredi et Samedi saints) : la page dit où il se lit.
+- **Mesuré** le 28 décembre 2026, sur les 195 références des messes de 2026 à 2028 : 194 ont leur français avec la Bible Fillion ou
+  celle de Tours. La dernière est une coquille de la base, « Joannes 21:15-10 » : elle reste en latin, et rien n'est corrigé.
+- **Supposé** : hors de ces cinq chapitres, les Bibles françaises ont les numéros de la Vulgate. Seul le nombre de versets de chaque
+  chapitre a été comparé.
+- **À minuit**, l'évangile ouvert sans date ne change pas sous les yeux. Le nouveau jour arrive quand on revient à l'écran ou à
+  l'app, comme à la messe (`useWatchedDays`).
 
 ## Orthographe : la base, pas la page de DO
 
-Vaut pour **tout** texte latin rendu : propres et parties ajoutées ; en phase 3, l'ordinaire.
+Vaut pour **tout** texte latin rendu : propres, parties ajoutées et ordinaire.
 
 - **DO** change l'orthographe à l'affichage seulement. `setcell` (`horas/webdia.pl`, l. 688) passe tout
   texte latin par `spell_var` (`horas/horascommon.pl`, l. 2300-2316). Pour la version 1960 : « j »
@@ -473,7 +719,7 @@ Vaut pour **tout** texte latin rendu : propres et parties ajoutées ; en phase 3
 - Autre règle de `setcell` (l. 684-685) : à partir de la Septuagésime (semaines
   `Quadp|Quad[1-5]|Quad6-[0-5]`), DO ôte « allelúia » de tout texte affiché. Sans effet sur nos textes :
   de la Septuagésime au Vendredi saint, aucun n'en contient en 2020-2050 (**mesuré** dans l'oracle,
-  jetons non développés). Pour l'ordinaire : à voir en phase 3.
+  jetons non développés). Pour l'ordinaire : non porté, effet non mesuré.
 
 ## Mesures (2020-2050)
 
@@ -569,6 +815,11 @@ lot P17 (23 décembre 2026) : **vérifié**.
   retenu) : 11 592 messes, 0 différence. Sept textes gardés par leur empreinte
   (`liturgy-cli/test-content/added-parts.test.ts`) ; chaque branche testée sans base
   (`liturgy-engine/test/mass/added-parts.test.ts`).
+- **Vérifié (ordinaire au fil, 23 décembre 2026)** : 2020-2050 identique à l'oracle (script, appels,
+  texte ; 11 592 messes, clés `missa.ordinary.*`) ; ordre des parties, omissions, aucun texte absent, aucun
+  appel oublié (`liturgy-cli/test-content/ordinary.test.ts`) ; chaque branche sans base, avec un Ordo
+  factice, y compris celles sans cas réel (`liturgy-engine/test/mass/ordinary-*.test.ts`,
+  `test/rubric-decisions/lowMassIncensation.test.ts`).
 - **Supposé** : identification des fêtes listées du Credo ; correspondance des numéros de n. 449 ;
   jour du renvoi du couronnement (question ouverte, lecture a codée) ; tous les numéros du Code (à
   vérifier, Q-E1) ; ligne vide après chaque section (règle 3 de la composition) ; forme de l'option

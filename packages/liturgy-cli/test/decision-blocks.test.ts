@@ -8,11 +8,15 @@ import {
   formatDoSourceCitation,
   formatRubricCitation,
   getRubricDecision,
+  parseEngineSettings,
+  type AppliedDecision,
   type RubricDecisionStatus,
 } from '@vigilia/liturgy-engine';
 import { collectOpenDecisions, EXIT_CODES, runCommandLine } from '../src/index.ts';
 import { CODE_NUMBERS_NOTE } from '../src/render-common.ts';
+import { renderHour } from '../src/render-hour.ts';
 import { createMemoryEnvironment } from './support/memory-content.ts';
+import { computeMemoryCompline, createMemoryHourData } from './support/memory-hours.ts';
 
 const forcedStates = vi.hoisted(() => new Map<string, RubricDecisionStatus>());
 vi.mock('@vigilia/liturgy-engine', async (importOriginal) => {
@@ -169,5 +173,66 @@ describe('décisions de la messe', () => {
     expect(block.filter((line) => line.startsWith('  Option prise'))).toHaveLength(1);
     expect(block.filter((line) => line.startsWith('  Autre issue : do ('))).toHaveLength(1);
     expect(lines.filter((line) => line.startsWith('Décision en attente : massNumbersShown'))).toHaveLength(1);
+  });
+});
+
+describe('décisions d’une heure', () => {
+  const settings = parseEngineSettings({ policy: 'written-rubrics' });
+  const apply = (decisionId: string, option: string, outcomes: Record<string, string>): AppliedDecision => ({
+    decisionId,
+    option,
+    isDoOption: false,
+    isOverride: false,
+    outcomes,
+    optionsDisagree: true,
+  });
+  const ofOffice = apply('roseVestments', 'violet-or-rose', { do: 'rose', 'violet-or-rose': 'violet' });
+  const ofTexts = apply('easterOctaveNuncDimittis', 'no-antiphon', {
+    do: 'antienne',
+    'no-antiphon': 'aucune',
+  });
+
+  /** Lignes d'une heure dont le choix de l'office et les textes appliquent chacun une décision. */
+  function renderWithDecisions(): string[] {
+    const computed = computeMemoryCompline(settings);
+    const explanation = { steps: [], decisions: [ofOffice] };
+    const hour = {
+      ...computed,
+      office: { ...computed.office, explanation },
+      explanation: { steps: [], decisions: [ofTexts, ofOffice] },
+    };
+    const { data } = createMemoryHourData();
+    return renderHour({ hour, data, settings, isPriest: false, explain: false, structure: true });
+  }
+
+  test('l’office puis les textes, un bloc par décision, selon son état', () => {
+    forcedStates.set('roseVestments', VIOLET_OR_ROSE);
+    forcedStates.set('easterOctaveNuncDimittis', { state: 'pending' });
+    const lines = renderWithDecisions();
+    const titles = lines.filter((line) => line.startsWith('Décision '));
+    expect(titles).toEqual([
+      PROVISIONAL_TITLE,
+      'Décision en attente : easterOctaveNuncDimittis (question ouverte au propriétaire)',
+    ]);
+    const block = readBlock(lines, 'easterOctaveNuncDimittis').join('\n');
+    expect(block).toMatch(
+      /\n {2}Option prise \(politique written-rubrics\) : no-antiphon .* ; issue : aucune\.\n/u,
+    );
+    expect(block).toMatch(/\n {2}Autre issue : do .* ; issue : antienne\.\n/u);
+    expect(lines.slice(-2)).toEqual(['', CODE_NUMBERS_NOTE]);
+  });
+
+  test('décidée : aucun bloc', () => {
+    forcedStates.set('roseVestments', DECIDED);
+    forcedStates.set('easterOctaveNuncDimittis', { ...DECIDED, option: 'do' });
+    expect(renderWithDecisions().join('\n')).not.toMatch(/Décision/u);
+  });
+
+  test('un seul bloc : une ligne vide le sépare des parties', () => {
+    forcedStates.set('roseVestments', VIOLET_OR_ROSE);
+    forcedStates.set('easterOctaveNuncDimittis', { ...DECIDED, option: 'do' });
+    const lines = renderWithDecisions();
+    expect(lines.filter((line) => line.startsWith('Décision '))).toEqual([PROVISIONAL_TITLE]);
+    expect(lines[lines.indexOf(PROVISIONAL_TITLE) - 1]).toBe('');
   });
 });

@@ -1,0 +1,13 @@
+{
+  "id": "meditations-chapelet",
+  "name": "Méditations des vingt mystères du chapelet",
+  "authors": ["noasman971"],
+  "edition": "Vingt méditations, cinq par série de mystères : joyeux, douloureux, glorieux et lumineux. Pour chacune, le titre du mystère, la phrase d'offrande et la méditation.",
+  "url": "https://github.com/noasman971/vigilia/tree/main/content/bibliotheque/meditations-chapelet",
+  "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.fr)",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Déclaration du propriétaire du projet, noasman971, le 28 décembre 2026 : il est l'auteur de ces méditations et les donne sous CC BY-SA 4.0. Les documents d'origine ne nomment pas d'auteur.",
+  "digitalFile": "Tirées de quatre documents du propriétaire (fiche chapelet-documents). Textes : content/bibliotheque/meditations-chapelet/.",
+  "toProve": "Relecture par un prêtre.",
+  "note": "Texte gardé mot pour mot, fautes comprises ; seule la typographie change. Huit méditations contiennent 11 citations : 9 sont des versets, pris dans la Bible Glaire (fiche bible-glaire) à la demande du propriétaire, le 28 décembre 2026, à la place d'une traduction non nommée ; 2 ne sont pas des versets, leur auteur n'est pas nommé, et « […] » marque leur place. Le reste des documents (passages de l'Écriture, prières, litanies) garde sa fiche, chapelet-documents."
+}

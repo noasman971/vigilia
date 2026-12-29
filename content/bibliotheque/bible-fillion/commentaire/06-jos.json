@@ -1,0 +1,1800 @@
+{
+ "documents": {
+  "commentary/fillion/jos": {
+   "introduction": [
+    "# Josué",
+    "1° ⟦Le titre et le sujet du livre.⟧ – Dans la Vulgate, ⟦Liber Josue⟧ ; dans l’hébreu, simplement ⟦Y’hošua'⟧ ; dans les Septante, ⟦Ἰησοῦς Ναυή⟧⸨1⸩, ou ⟦Ἰησοῦς υἱὸς Ναυή⟧ : tels sont les divers titres du livre dans le texte original et dans les principales versions.",
+    "Ces dénominations ont été extraites du sujet, qu’elles résument très exactement. Non que l’écrit renferme, à proprement parler, une biographie du vaillant guerrier qui eut l’honneur de succéder à Moïse en tant que chef du peuple hébreu, et d’introduire complètement les Israélites dans la Terre promise ; mais Josué est en réalité le héros, et le livre s’ouvre au moment même de l’entrée en fonction du fils de Nun, pour se terminer aussitôt après sa mort. Préparatifs de la conquête du pays de Chanaan, la conquête même au milieu d’éclatants prodiges, le partage de la Terre sainte entre les tribus d’Israël, puis les dernières paroles et le dernier soupir de Josué : voilà, en abrégé, le contenu de ce sixième livre de la Bible. « Lève-toi, et franchis ce Jourdain, toi et tout le peuple avec toi, pour entrer dans le pays que je donnerai aux enfants d’Israël⸨2⸩. Fortifie-toi et sois courageux ; car c’est toi qui partageras au sort à ce peuple le pays que j’ai promis avec serment à leurs pères de leur donner⸨3⸩. » Ces premières lignes de l’ouvrage en donnent un résumé à peu près complet.",
+    "Les rares dates indiquées (Jos. IV, 19 ; V, 6 ; XI, 18 ; XIV, 7-10 ; XXIII, 1, 31) semblent exiger, pour les événements racontés, une période d’environ cinquante ans.",
+    "2° ⟦Division.⟧ – Deux parties, suivies d’un appendice. La première partie est complètement historique ; la seconde, quoique historique aussi pour la forme, est géographique et tant soit peu législative pour le fond.",
+    "Première partie : la conquête de la Terre promise, I, 1-XII, 24. – Deux sections : 1° préparatifs de la guerre sainte, I, 1-V, 12 ; 2° triomphes successifs et rapides des Hébreux, qui les rendent maîtres de tout le pays, V, 13-XII, 24.",
+    "Deuxième partie : le partage de la Terre sainte après la conquête, XIII, 1-XXII, 34. – Deux sections aussi : 1° mention succincte du partage opéré précédemment par Moïse à l’est du Jourdain, XIII, 1-33 ; 2° partage des districts cisjordaniens, récemment conquis, XIV, 1-XXII, 34.",
+    "Appendice : les dernières paroles et les derniers actes de Josué, XXIII, 1-XXIV, 33⸨4⸩.",
+    "3° ⟦L’auteur.⟧ – Les anciens écrivains juifs et les Pères attribuent à Josué lui-même la composition du livre qui porte son nom, et cette tradition s’appuie sur deux passages bibliques qui ont l’un et l’autre une grande autorité. Jos. xxiv, 26 : Josué écrivit aussi toutes ces choses dans le livre de la loi du Seigneur⸨5⸩ ; Eccli. xvi, 1 : Jésus, fils de Navé, successeur de Moïse parmi les prophètes⸨6⸩.",
+    "Plusieurs raisons intrinsèques corroborent ce dire de la tradition : l’emploi de la première personne du pluriel en trois endroits du texte hébreu (iv, 23 et v, 1 : ⟦obrénu⟧, littéralement, « le passer de nous, » au lieu du ⟦transiretis⟧ ou ⟦transirent⟧ de la Vulg. ; v, 6 : « à nous, » au lieu de ⟦eis⟧) ; l’exemple de Moïse, qui devait exciter Josué, son disciple et son successeur, à raconter à son tour les faits importants de l’histoire théocratique auxquels il avait été mêlé ; les passages multiples du livre qui révèlent le témoin oculaire (notes de topographie, relations intimes de Josué avec Dieu, etc.).",
+    "On a allégué, il est vrai, quelques épisodes qui sembleraient plus récents que Josué, entre autres, la prise d’Hébron par Caleb (Jos. xv, 13-20), la cohabitation des Jébuséens à Jérusalem avec les membres de la tribu de Juda (Jos. xv, 63), et la conquête de Lésem par les Danites (Jos. xix, 47) : épisodes que l’on recule jusqu’à l’époque des Juges, d’après Jud. 1, 10-15 ; 1, 8 ; xviii, 7. Mais il n’est pas du tout certain que ces incidents ne datent point de l’époque de Josué. Ou bien ils auront été ajoutés, comme le récit de sa mort (Jos. xxiv, 29-33), par l’un des « anciens » qui lui survécurent (comp. xxiv, 31), sans que l’authenticité ou l’intégrité du livre puissent être attaquées pour cela.",
+    "La fameuse théorie de l’⟦Hexateuque⟧, qui rattache les pages du livre de Josué au Pentateuque comme un « sixième tome », et qui en explique également l’origine par des documents surajoutés et remaniés à différentes époques, ne repose sur aucune base sérieuse. L’unité de cet écrit et son indépendance se montrent à tout instant. Évidemment il n’est pas sans quelque ressemblance avec le Pentateuque, vu qu’il date à peu près du même temps ; mais il manifeste une véritable originalité pour le fond et pour la forme⸨7⸩.",
+    "4° ⟦Le but du livre de Josué⟧ consiste, sous le rapport extérieur, à poursuivre le récit de l’histoire d’Israël ; mais davantage encore à manifester, par ce récit, l’admirable fidélité du Seigneur à l’égard de son peuple. Jéhovah a tenu admirablement toutes ses promesses, et il a introduit miraculeusement les Hébreux dans la contrée qu’il avait depuis si longtemps donnée à leurs pères comme un héritage anticipé : tout ce qui tend à démontrer cette thèse est mis en relief ; le reste est passé sous silence. Comme conséquence pratique pour le peuple, nécessité d’une parfaite obéissance à tous les préceptes de Jéhovah.",
+    "Mais le livre de Josué a encore un autre but, de beaucoup supérieur au précédent, quoique moins direct : c’est de nous présenter dans son héros un type remarquable de Notre-Seigneur Jésus-Christ. Le nom de Josué, ⟦Y’hošua'⟧, « salut de Jéhovah, » est à peu près identique à celui de Jésus, ⟦Yešua'⟧. Cf. Num. xiii, 16 ; xiv, 6, 30. Aussi les Septante et divers passages de la Vulgate n’établissent-ils aucune différence dans la reproduction qu’ils en donnent (⟦Ἰησοῦς Ναυή⟧, Eccli. xvi, 1 ; cf. Act. vii, 45 ; Hebr. iv, 8, etc.). L’œuvre de",
+    "Josué, c’est-à-dire la conquête et le partage de la Terre promise, symbolise celle de Jésus-Christ, vainqueur du monde et du démon, et notre introducteur dans la Palestine mystique de l’Église et du ciel.",
+    "5° ⟦Ouvrages à consulter.⟧ – Dans l’antiquité, les ⟦Questiones in Josuam⟧ de Théodoret ; aux temps modernes, A. Masius, ⟦Josue imperatoris historia illustrata⟧, Anvers, 1574 ; N. Serarius, ⟦Commentarius in Josue⟧, Mayence, 1609-1610 ; J. Bonfrère, ⟦Comment. in Josue, Judices et Ruth⟧, Paris, 1631 ; les notes de Cornelius a Lapide et de Calmet. Pour les questions d’introduction, voyez le ⟦Manuel biblique⟧, t. I, nn. 413-444, et Cornely, ⟦Introductio specialis in historicos Veteris Tesiamenti libros⟧, Paris, 1887, pp. 170-205."
+   ],
+   "notes": [
+    "Au lieu de Nun.",
+    "Jos. I, 2.",
+    "Jos. I, 6.",
+    "Pour une analyse plus détaillée, voyez le commentaire et notre ⟦Biblia sacra⟧.",
+    "Voyez le commentaire.",
+    "Le grec porte : ἐν προφητείας, « dans les prophéties, » ou mieux encore : « dans les livres prophétiques, » comme il ressort du prologue de l’Ecclésiastique.",
+    "« L’auteur (du livre de Josué) suppose clos le livre de la Loi, Jos. viii, 31 ; xxiii, 6 ; il reproduit la division du pays à l’est du Jourdain, xiii, et l’énumération des villes de refuge, xx, qui se lisaient déjà Num. xxxii, Deut. iv ; il est exempt d’un certain nombre d’archaismes qu’on observe dans les écrits de Moïse ; il a pour plusieurs mots une prononciation particulière etc. » ⟦Man. bibl.⟧, t. II, n. 7. Ces derniers détails témoignent de sa complète indépendance."
+   ],
+   "titles": {}
+  },
+  "commentary/fillion/jos/1": {
+   "1": [
+    [
+     "",
+     "PREMIÈRE PARTIE Conquête de la Terre promise."
+    ],
+    [
+     "",
+     "I, 1 – XII, 24."
+    ],
+    [
+     "",
+     "SECTION I. – PRÉPARATIFS DE LA GUERRE SAINTE."
+    ],
+    [
+     "",
+     "I, 1 – V, 12."
+    ],
+    [
+     "",
+     "§ I. – ⟦Les encouragements divins ; Josué donne des ordres en vue du passage du Jourdain.⟧ I, 1-18."
+    ],
+    [
+     "",
+     "1° Le Seigneur encourage Josué. I, 1-9."
+    ],
+    [
+     "",
+     "CHAP. I. – 1. Introduction. – ⟦Et factum est (vayy’hi).⟧ Cette conjonction ⟦et⟧, placée au début du livre, montre qu’il se rattache à d’autres écrits plus anciens, connus de tous, c.-à-d. au Deutéronome. Cf. Jud. I, 1 ; Ruth, I, 1 ; I Reg. I, 1, d’après l’hébreu. – ⟦Post mortem Moysi⟧ : probablement à la fin du deuil de trente jours mentionné au Deutéronome, xxxiv, 8. – ⟦Josué, filium…⟧, ⟦ministrum⟧. Sur ce nom et ces titres, voyez Ex. xvii, 9 ; xxiv, 13 ; Num. xiii, 16 ; xxvii, 15 et ss. – ⟦Et diceret…⟧ : par une révélation directe."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Encouragements et promesses. – ⟦Moyses servus meus⟧. Dénomination glorieuse, que Jéhovah décerne à son tour à Moïse (cf. Deut. xxxiv, 5). Actuellement, Josué n’est encore que le « ministre de Moïse » ; un peu plus tard (xxiv, 29), il sera appelé, lui aussi, serviteur de Jéhovah. – ⟦Surge et transi, … tu⟧. Moïse n’est plus, mais les promesses divines subsistent quand même ; de là cet ordre pressant et les encouragements qui le suivent (vers. 3-6). – ⟦Jordanem istum⟧. Trait pittoresque ; le Jourdain coulait, gonflé et rapide (cf. III, 15 et ss.), à l’extrémité de la plaine où les Hébreux étaient campés. – ⟦Locum, quem calcaverit…⟧ Autre expression énergique et vivante. – A deserto… Sur ces limites de la Terre sainte, voyez le commentaire de Deut. XI, 24. – Terra Hethæorum. Ces Héthéens, qui descendaient de Heth, le second fils de Cham (cf. Gen. X, 15 ; XXIII, 3-5, et l’explication), représentent vraisemblablement ici toutes les races chananéennes ; il est possible cependant qu’il soit question d’eux dans un sens strict et exclusif, et alors la locution « toute la terre des Héthéens » désignerait leur puissant royaume du nord, situé entre la Palestine et l’Euphrate. Cf. III Reg. X, 29 ; IV Reg. VII, 6, etc. – Confortare… Dieu réitère sans cesse à Josué cette parole de réconfort en des termes synonymes. Cf. vers. 7, 9 ; VIII, 1 ; X, 8 ; XI, 6 ; Deut. XXXI, 23, etc. La force et la confiance étaient, en effet, les qualités les plus nécessaires au fils de Nun pour mener à bonne fin l’entreprise difficile dont Dieu l’avait chargé."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Encouragements et recommandations. – Dieu aidera son lieutenant ; mais celui-ci devra pratiquer fidèlement la loi théocratique : facias omnem (avec insistance sur ce mot) legem. – Ut intelligas… Hébr. : afin de réussir dans tout ce que tu feras. De même au vers. 8. – Pour mettre lui-même à exécution les divins préceptes, et pour les prêcher aux autres (non recedat… ab ore tuo), il faudra que Josué les lise et les médite sans cesse : meditaberis… diebus… ; recommandation que le psaume I, 2, a empruntée à ce passage, pour la généraliser."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "2° Josué donne des ordres pour préparer le passage du Jourdain. I, 10-18."
+    ],
+    [
+     "",
+     "Avis transmis à tout le peuple par l’intermédiaire de ses magistrats. – Principibus : les Soirim mentionnés çà et là dans le Pentateuque (Ex. V, 6 ; Num. XI, 16 ; XXXI, 14, 48 ; Deut. I, 15 ; XVI, 18 ; XX, 5, 8, 9, etc.) ; leur rôle semble avoir été en même temps civil et militaire. – Præparate cibaria. Les récentes victoires des Hébreux avaient mis toute sorte de provisions entre leurs mains. Quoique la manne n’eût pas encore cessé de tomber (cf. V, 12), Josué prend les précautions que lui suggérait la prudence la plus élémentaire avant d’envahir un pays ennemi. – Post diem tertium. C.-à-d. le surlendemain, d’après la manière de parler des Hébreux. D’après II, 22, et III, 1, il semblerait que le retard qu’éprouvèrent, pour rentrer dans le camp, les espions envoyés à Jéricho, força Josué de différer le passage du Jourdain ; mais on peut admettre que l’ordre de préparer des vivres fut seulement intimé après le départ des espions, ou bien qu’il y a ici une transposition, et que ces trois jours ne doivent être comptés qu’à partir du retour des envoyés."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Josué rappelle aux tribus installées à l’est du Jourdain les conditions auxquelles ce riche territoire leur avait été accordé par Moïse. Cf. Num. xxxii. – Transite armati. D’après IV, 13, elles ne fournirent que 40 000 hommes d’élite pour la conquête de la Palestine cisjordanienne, tandis que le dernier dénombrement (Num. xxvi, 7, 18, 34) leur assigne environ 100 000 guerriers ; mais naturellement il dut en rester un grand nombre pour garder le pays, les femmes et les enfants, les troupeaux, etc."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Prompte et vaillante obéissance des tribus interpellées. – Tu tantum confortare. Bel echo des encouragements divins. Cf. vers. 6, 7, 9."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/2": {
+   "1": [
+    [
+     "",
+     "§ II. – Les espions israelites à Jéricho. II, 1-24."
+    ],
+    [
+     "",
+     "1° Les espions accueillis et sauvés par Rahab. II, 1-7."
+    ],
+    [
+     "",
+     "CHAP. II. – 1. Josué envoie deux espions à Jéricho. – Misit… de Setim : d’Abel-Sittim, où le peuple était campé depuis quelque temps. Cf. Num. xxv, 1 ; xxxiii, 49, et l’Atl. géogr., pl. VII. – Duos… exploratores : de jeunes hommes, d’après VI, 23 ; il importait, en effet, qu’ils fussent résolus et robustes. – In abscondito. La nature même de leur mission exigeait le plus grand secret, et Josué, dans une circonstance mémorable (Num. XIII), avait vu de ses propres yeux les inconvénients d’un espionnage pratiqué au su de tout le peuple. – Jericho (hébr. : 1ᵉʳ ⟦ribo⟧) ; la ville chananéenne la plus rapprochée du camp des Hébreux (cf. Num. XXII, 1) ; celle par conséquent qu’ils devaient attaquer en premier lieu après avoir passé le Jourdain, d’autant plus qu’elle était vraiment, dans cette direction, la clef de tout le pays, car elle commandait les routes qui conduisaient soit à Jérusalem et au sud de la Palestine, soit au plateau central et en Galilée. Elle renfermait des richesses considérables (VII, 21). – Qui pergentes. En droite ligne, la distance à franchir était d’environ six heures (trois du camp au Jourdain, trois de ce fleuve à la ville). – Domum… meretricis. Non que cette femme tint une sorte d’hôtellerie, comme le supposent les interprètes juifs ; mais les espions, en entrant chez elle, espéraient masquer plus facilement leur dessein."
+    ],
+    [
+     "",
+     "Le récit est circonstancié, pittoresque ; on y remarque des répétitions solennelles, destinées à relever le caractère miraculeux de l’épisode ; ; ar suite, quelques transpositions."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Ils sont reconnus et dénoncés, mais cachés par Rahab. – Nuntiatum… regi. « La terre de Chanaan était (alors) morcelée en plusieurs petits royaumes, dont les rois n’étaient guère que les maîtres indépendants d’une ville et de ses alentours, ayant par conséquent un pouvoir fort circonscrit, comme celui des chefs de tribus arabes qui campent aujourd’hui encore dans les déserts avoisinants. » Vigouroux, Bible et découvertes, t. II, pp. 193-194. Cf. Gen. XV, 20 ; Ex. III, 8, 17 ; XXIII, 23 ; Deut. VII, 1 ; XX, 17 ; Jos. III, 10 ; IX, 1, etc. – Ecce… ut explorarent. Le voisinage des Hébreux et l’effroi qu’ils inspiraient expliquent la promptitude de ces soupçons. – Educ… Les messagers royaux ne pénètrent pas eux-mêmes chez Rahab ; les appartements des femmes sont chose sacrée en Orient. – Abscondit : dans le sens du plus-que-parfait ; elle les avait cachés en apprenant la visite des officiers. – Fateor, venerunt… Sa petite histoire est parfaitement bâtie, et débitée avec un air de franchise qui ne contribua pas peu à en faire admettre la vérité. Le mensonge, et surtout un mensonge qui devait sauver la vie à plusieurs personnes, n’était rien pour une femme de cette catégorie. – Porta, la porte de la ville. – Clauderetur in tenebris : les cités orientales ne sont pas éclairées la nuit. – In solarium : sur le toit plat de sa maison. – Stipula lini. Voy. l’Atl. d’hist. nat., pl. XXXIX, fig. 2. En Palestine, la tige du lin atteint plus de trois pieds de haut. La Pâque était proche (V, 10), et la récolte du lin était déjà faite dans le district tropical de Jéricho (cf. Ex. IX, 31) ; Rahab avait placé sa provision sur le toit pour la faire sécher. – Per viam quæ… Naturellement on supposait que les espions s’étaient dirigés du côté de leur camp. Les palestinologues placent d’ordinaire le vadum Jordanis en face de l’ouverture de l’ouadi Chaïb (Atl. géogr., pl. XII)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "2° La foi de Rahab, son traité avec les espions hébreux. II, 8-21."
+    ],
+    [
+     "",
+     "Proposition de Rahab à ses hôtes. – ⟦Necdum obdormierant… :⟧ détail très précis, qui est, comme tant d’autres traits, une garantie d’authenticité. – ⟦Et ait.⟧ Ce discours est plein de foi, et il explique pourquoi Rahab voulait sauver si courageusement les espions. – ⟦Novi quod Dominus (Y’hovah)…⟧ Les miracles accomplis par le Seigneur en faveur d’Israël depuis la sortie d’Égypte avaient répandu son nom dans toute la région. Cf. vers. 10. – ⟦Irruit in nos…⟧ Accomplissement de la prophétie de Moïse, Ex. xv, 15-16, signalé d’une manière inconsciente par cette païenne. – ⟦Pertimuimus, elanguit⟧ (hébr. : s’est fondu)… Description énergique de l’effroi répandu partout. – Comme conclusion des faits allégués : ⟦ipse est Deus…⟧, l’unique vrai Dieu. Ce n’est pas en vain que saint Paul (Hebr. xi, 31) et saint Jacques (II, 25) louent la foi de Rahab, et que les Pères voient dans cette femme le type des nations païennes qui se convertirent plus tard au christianisme. Mais la foi de Rahab lui mérita une récompense supérieure à celle-là, le titre d’allele de David et de Notre-Seigneur Jésus-Christ. Cf. Matth. 1, 5. – ⟦Nunc ergo⟧ (vers. 12)… Conclusion d’un autre genre : Rahab sauvera la vie des deux espions, à condition qu’ils sauveront la sienne et celles de ses proches (⟦jurate… per Dominum⟧, au nom de Jéhovah ; le plus solennel des serments pour un Israélite)."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Les espions acceptent la proposition de Rahab. – ⟦Anima nostra… in mortem.⟧ Imprénation par laquelle ils appellent sur eux les châtiments divins les plus graves, s’ils ne tenaient pas leur promesse."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Rahab exécute sa part du contrat. – Per funem de fenestra. Saint Paul s’échappa de Damas de la même manière. Cf. II Cor. xi, 33. – Domus… hærebat muro. Il est probable que le rempart se confondait avec le mur extérieur de la maison, comme cela se voit encore dans quelques villes de l’Orient. – Ad montana : la chaîne de montagnes qui s’élève entre Jéricho et Jérusalem. Si les espions s’étaient immédiatement dirigés vers le camp hébreu, ils auraient pu tomber entre les mains des hommes lancés de ce côté à leur poursuite (vers. 7). – Latitate tribus diebus… Rahab conjecturait que les recherches ne dureraient pas davantage."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Les espions renouvellent leur promesse, et ils expliquent à quelles conditions elle sera exécutée : 1° un signe extérieur, très visible (funiculus… coccineus), pour marquer la maison ; 2° la réunion de toute la famille chez Rahab ; 3° le secret le plus rigoureux."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "3° Retour des espions auprès de Josué. II, 22-24."
+    ],
+    [
+     "",
+     "Manserunt ibi : peut-être dans quelqu’une des grottes dont ce district abonde. – Transmisso Jordane : à la nage sans doute, car le fleuve était alors très gros (III, 15). – Dizerunt… Message joyeux et confiant."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/3": {
+   "1": [
+    [
+     "",
+     "§ III. – Passage du Jourdain. III, 1 – V, 12."
+    ],
+    [
+     "",
+     "1° Instructions préliminaires de Josué au peuple. III, 1-13."
+    ],
+    [
+     "",
+     "Les Hébreux se mettent en marche, et vont de Sétim au bord du Jourdain. – ⟦Egridentes… venerunt.⟧ C’était leur première étape sous les ordres de Josué. – ⟦Morati… tres dies.⟧ L’hébreu ne fixe pas de date ; il dit simplement : et ils y demeurèrent avant de passer."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Proclamation des magistrats au nom de Josué. – ⟦Præcones⟧ : les ⟦Sotrim⟧ (magistrats), dit le texte. – ⟦Quando videritis…⟧ : c’est un avertissement donné au peuple sur le moment exact du départ. L’arche, qui représentait Jéhovah, allait diriger les mouvements de la nation théocratique dans cette circonstance mémorable, et lui ouvrir le chemin de la Terre sainte. – ⟦Cubitorum duorum millium⟧ : c.-à-d. deux fois 525 mètres."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Deux injonctions directes de Josué. – La première au peuple (vers. 5) : sanctificamini, par des ablutions extérieures et des sentiments intérieurs de piété, comme autrefois au Sinaï (Ex. XIX, 10 et ss.), pour être dignes d’assister à la manifestation prochaine de la gloire de Dieu (eras enim…). La deuxième aux prêtres (vers. 6), pour leur spécifier leur rôle (qui jussa… est un détail anticipé)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Ordre du Seigneur à Josué. – Exaltare te… Jéhovah lui révèle d’abord qu’il va l’exalter, comme Moïse, devant tout Israël, et fortifier son autorité par un prodige éclatant. Cf. IV, 14. – Præcipe… C’est l’ordre proprement dit."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Josué annonce au peuple le miracle qui va s’accomplir. – Détails préparatoires, vers. 9-10. In hoc, avec emphase. Chananæum… : les sept races chananéennes contre lesquelles on allait lutter avec l’aide de Dieu (cf. Deut. VII, 1). – Description prophétique du miracle, vers. 11-13. Le trait parate duodecim viros sera développé plus loin, IV, 1 et ss."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "2° Les débuts du passage du Jourdain. III, 14-17."
+    ],
+    [
+     "",
+     "Les Hébreux, précédés de l’arche, s’avancent jusqu’au bord du fleuve."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le miracle, analogue à celui de la mer Rouge. – Pedibus eorum… Ce fut le signal du prodige. – Jordanis autem… Détail destiné à relever la grandeur du miracle. C’était le temps de la moisson (voyez la note de II, 6 ; v, 11), et, ainsi qu’il arrive chaque année à cette même époque, le fleuve, grossi par la fonte des neiges de l’Hermion, coulait à pleins bords, boueux et rapide. Cf. I Par. XII, 15 ; Eccl. XXIV, 26. – In loco uno : en un seul monceau, dit l’hébreu. – Procul. Mieux : tout à fait loin (LXX : μακρὰν σφοδρᾶ σφοδρῶς). Les mots ad instar montis et apparebant sont une paraphrase de la Vulgate. – Ab urbe…, Adam usque… D’après l’hébreu : Près de la ville d’Adam, qui est à côté de Sarthan. C.-à-d. que les eaux, ne pouvant descendre, refluèrent jusque-là. Malheureusement on ignore l’emplacement exact de ces localités. Quelques interprètes identifient la première à Damieh, la seconde au Qournéin-Sartabé, sur la rive droite du Ghôr, en face de l’embouchure de l’ouadi Zerka. Voy. l’Atl. géogr., pl. XII. Adam n’apparaît qu’en ce passage ; Sarthan est encore mentionnée III Reg. IV, 12 ; VII, 46."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/4": {
+   "1": [
+    [
+     "",
+     "3° Les Hébreux achèvent de passer le Jourdain. IV, 1-18."
+    ],
+    [
+     "",
+     "CHAP. IV. – 1-8. Le monument de pierres à ériger sur la rive droite du fleuve. – 1° Instruction du Seigneur au sujet de ce monument, vers. 1-3 Quibus transgressis, dixit… : Elige… ; transposition évidente, puisque ces hommes avaient été choisis dès la veille (cf. vers. 4, et III, 12). Ici, nous apprenons le rôle spécial auxquels ils étaient destinés : ut tollant… – 2° Josué transmet l’ordre de Jéhovah aux douze élus. ⟦Singulos de singulis tribubus⟧ est un trait nouveau ; chaque tribu devait être représentée par une pierre dans le monument à construire (⟦juxta numerum…⟧). But du monument : ⟦ut sit signum…⟧, un mémorial du grand prodige accompli par Jéhovah. ⟦Quando interrogaverint…⟧ : souvent les saints Livres supposent que les Hébreux raconteront à leurs enfants, pour les exciter à l’obéissance et à l’amour, toutes les merveilles de l’histoire juive (cf. Ex. XII, 26 ; XIII, 8, 14 ; Deut. IV, 5, etc.). ⟦Cras⟧ : c.-à-d. plus tard, dans la suite des temps. – 3° L’exécution de l’ordre, vers. 8."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Monument semblable érigé par Josué au milieu du Jourdain. – ⟦Alios⟧ n’est pas dans le texte, mais ce mot exprime bien le sens. Cette fois, Josué semble avoir agi de son propre mouvement."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les prêtres, avec l’arche, franchissent le fleuve à leur tour. – ⟦Sacerdotes… qui portabant…⟧ Il est question d’eux à chaque instant dans ce récit, pour montrer que le miracle était dû à la présence de l’arche, c.-à-d. de Jéhovah. Cf. vers. 3, 9, 11, 16, 18 ; III, 3, 6, 8, 13, 14, 17."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Les tribus déjà installées à l’est du Jourdain sont mentionnées à part comme ayant, elles aussi, traversé le fleuve selon qu’elles l’avaient promis. Cf. I, 12-18. – ⟦Præcedebant⟧ : tel avait été l’ordre formel de Moïse, Num. XXXII, 20. – ⟦Per plana et campestria…⟧ L’hébreu n’a qu’un seul mot, ⟦'arbôt⟧, les plaines ; il désigne la vaste terrasse, plus élevée que le lit du Jourdain, qu’ont formée les terres déposées peu à peu par le fleuve. Autrefois très fertile, elle est maintenant aride et solitaire."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Résultat pour Josué de cet éclatant prodige. – Magnificarit…, selon la promesse faite la veille, vii, 7."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le Jourdain recommence à couler. – Præcipe sacerdotibus… Le miracle prit fin de la même manière qu’il avait commencé. Cf. iii, 8, 14."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "4° Le monument de pierres dressé à Galgala. IV, 19-25."
+    ],
+    [
+     "",
+     "Arrivée des Israélites à Galgala. – Decimo die… Date mémorable. C’était le 10 abib (mensis primi) de la quarante et unième année depuis la sortie d’Égypte. En ce même jour, quarante ans auparavant, les Hébreux avaient reçu l’ordre de choisir l’agneau pascal qu’ils devaient immoler le 14. Cf. Ex. x, 5. – In Galgalis. Sur ce nom, voyez la note de v, 9. On a retrouvé naguère l’emplacement exact de Galgala (hébr. : Gilgal) au Tell-el-Djeldjodl, monticule situé à mi-chemin entre le Jourdain et Jéricho (environ une heure et demie de marche des deux côtés), au sud-est de Jéricho, au nord de Aïn-Hadjlah (Atl. géogr., pl. vii et xii). Il n’y existait pas encore de ville ; ce fut d’abord un simple camp retranché. Mais Galgala ne tarda pas à devenir une cité célèbre, que nous rencontrerons souvent dans la suite des saints Livres. Cf. ix, 6 ; x, 6 ; I Reg. vii, 16 ; x, 8 ; xi, 4 ; II Reg. xix, 15 ; IV Reg. ii, 15, etc. – Posuit, dans le sens d’ériger en monument. – Ut discant omnes… populi, ut et vos… : le double but final de cette construction."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/5": {
+   "1": [
+    [
+     "",
+     "5° Effroi des Chananéens. V, 1."
+    ],
+    [
+     "",
+     "CHAP. V. – 1. Effroi produit sur les peuples de Chanaan par la nouvelle de ce prodige. – Reges Amorrhæorum : la race principale obtient, comme ailleurs, une mention à part. – Magni maris, la Méditerranée. – Dissolutum est (littéral : se fondit ; cf. II, 11)…, non remansit… Expressions solennelles, énergiques."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "6° La circoncision des Hébreux à Galgala. V, 2-9."
+    ],
+    [
+     "",
+     "Le fait. – Cultros lapideos. Quelques interprètes traduisent surim par « tranchants acérés » ; mais les LXX et la plupart des anciennes versions confirment l’interprétation de la Vulgate. Les couteaux de silex servaient souvent, chez les peuples anciens, à des opérations religieuses. C’est avec un instrument de ce genre que Séphora, femme de Moïse, avait autrefois circoncis ses deux fils. lxx. IV, 25. On a précisément trouvé des couteaux de pierre aux environs de Galgala. Voyez aussi la note de XXIV, 30. – Circumcidite secundo. C.-à-d. : faites que mon peuple, autrefois circoncis et qui a cessé de l’être, le redevienne. Il ne s’agit nullement, en effet, de pratiquer une seconde fois la circoncision sur des individus qui l’avaient déjà suble. – In colle Præputiorum : ce nom fut donné après coup au lieu qui servit de théâtre à l’opération."
+    ],
+    [
+     "",
+     "4-7 L’explication du fait. – Hæc est… causa… Le narrateur croit devoir ajouter quelques lignes pour expliquer l’omission d’un rite si important."
+    ],
+    [
+     "",
+     "Il établit une distinction entre les Israélites témoins de la sortie d’Égypte et ceux qui étaient nés au désert : les premiers, dit-il, avaient été régulièrement circoncis ; quant aux autres (populus autem…, vers. 5b), on ne les avait pas soumis à cette cérémonie : soit, comme le pensent divers interprètes, à cause des « convénients qu’elle aurait, présentés durant les marche à travers le désert (nec eos in via…), soit plutôt parce que les Hébreux, à partir de la révolte de Cadès, se trouvaient dans l’état d’un peuple excommunié ; l’alliance étant rompue, son signe était devenu inutile. Cf. Num. xiv, 28 et ss. Actuellement, Dieu veut renouer toutes ses anciennes relations avec Israël ; de plus, la célébration de la Pâque est imminente (vers. 10), et les incirconcis ne pouvaient y participer. Cf. Ex. xii, 48."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "La station de Galgala. – ⟦Donec sanarentur⟧ : ce qui demandait trois jours entiers (Gen. xxxiv, 35). – ⟦Hodie abstuli⟧. Hébr. : ⟦galiōji⟧ ; littéral. : j’ai roulé. De là, avec un jeu de mots à l’orientale, le nom de ⟦Gilgal⟧ (action de rouler). – L’expression opprobrium Ægypti a été prise en divers sens : le reproche que l’on adressait aux Hébreux d’avoir été esclaves des Égyptiens ; les sarcasmes de l’Égypte, provenant de ce que Jéhovah avait mis si longtemps pour conduire son peuple dans la Terre promise, etc. Mieux, d’après le contexte : J’ai ôté de dessus vous ce qui vous assimilait aux Égyptiens, peuple incirconcis et profane. Comp. Gen. xxxiv, 14, où les fils de Jacob appellent « opprobre » le mariage de leur sœur avec un incirconcis."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "7° La première Pâque fêtée sur le sol de la Terre sainte. V, 10-12."
+    ],
+    [
+     "",
+     "Célébration de la Pâque. – ⟦Phase⟧ : la seconde solennité pascale mentionnée depuis la sortie d’Égypte ; l’autre avait eu lieu au pied du Sinaï. Cf. Num. ix, 1-5. – ⟦Comederunt de frugibus⟧ : du blé nouveau, que l’on pouvait déjà moissonner dans ce district tropical. – ⟦Die altero⟧ : en réalité, le 16 nisan, d’après Lev. xxiii, 7, 11, 14. – ⟦Polentam⟧. Hébr. : du grain rôti. Voy. la note de Lev. ii, 14. – ⟦Defecitque manna⟧. Les Israélites avaient joui de ce mets céleste depuis le seizième jour du second mois qui suivit la sortie d’Égypte, c.-à-d. pendant trente-neuf ans et onze mois."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "SECTION II. – TRIOMPHES RAPIDES DES HÉRREUX, QUI LES RENDENT MAITRES DE TOUT LE PAYS. V, 13 – XII, 24."
+    ],
+    [
+     "",
+     "§ I. – ⟦Prise de Jéricho⟧. V, 13 – VI, 27."
+    ],
+    [
+     "",
+     "1° L’ange du Seigneur apparaît à Josué. V, 13-16."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/6": {
+   "1": [
+    [
+     "",
+     "Cette scène pleine de vie est pour Josué ce qu’avait été celle de l’Horeb pour Moïse."
+    ],
+    [
+     "",
+     "2° Le Seigneur prescrit lui-même les détails du siège de Jéricho. VI, 1-5."
+    ],
+    [
+     "",
+     "CHAP. VI. – 1. Effroi des habitants de Jéricho. – ⟦Clausa atque munita⟧. Dans l’hébreu, avec une répétition énergique : ⟦sôgèret um’suggèret⟧, fermant et fermée. L’emploi du participe marque la durée. – Motif de ces précautions extraordinaires : ⟦timore… Israel⟧."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les divines instructions sur la manière de donner l’assaut à Jéricho. – ⟦Dominus (Y’hovah)⟧. L’ange, appelé du nom de celui qu’il représentait, reprend la parole après l’interruption de Josué (v, 15-16), pour prédire la ruine de la ville (vers. 2) et communiquer un plan d’attaque (vers. 3-5). Plusieurs anciens Pères, s’appuyant sur ce nom de Jéhovah donné à l’interlocuteur de Josué, ont pensé que l’apparition était celle du Verbe lui-même. – ⟦Circuite urbem…⟧ Conduite à tenir durant les six premiers jours (3) et au septième jour du siège (4-5). Les ordres célestes sont très condensés ; leur exécution (vers. 6 et ss.) en fournira un exposé plus complet. – ⟦Septimo die, septem…, septies.⟧ Le chiffre mystique domine tout ce passage. – ⟦Buccinas⟧ : non pas les trompettes d’argent, ⟦baṣōṣrōṭ⟧ (cf. Num. x, 1 et ss.), mais celles du jubilé, ⟦šōfarōṭ⟧ (⟦quarum usus…⟧), qui consistaient en cornes de bélier (cf. Lev. xxiii, 24 ; xxv, 9) ; de là l’expression ⟦qérèn hayyōbet⟧ au vers. 5 (littéral. : corne du jubilé ; Vulg. : ⟦vox tubæ longior atque concisior⟧)."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "3° Siège de Jéricho, d’après les règles indiquées par le Seigneur. VI, 6-19."
+    ],
+    [
+     "",
+     "Ce passage aussi abonde en répétitions majestueuses."
+    ],
+    [
+     "",
+     "Josué communique aux prêtres et au peuple les instructions qu’il avait reçues de Dieu. – ⟦Tollite orēzm…, buccinas.⟧ Dès les premiers jours, l’arche devait précéder la procession, et les trompettes retentir. – ⟦Ite et circuite…⟧ Voici quel était l’ordre du cortège : en avant, une partie des guerriers (⟦armati, præcedentes…⟧ ; au vers. 7, l’hébr. dit encore « armati », au lieu de ⟦omnis armatus exercitus⟧), peut-être les quarante mille hommes fournis par les tribus transjordaniennes ; sept prêtres sonnant de la trompette ; l’arche, portée par d’autres prêtres ; le ⟦reliquum vulgus⟧, ou l’arrière-garde, d’après l’hébreu (⟦ham’assef⟧ ; comp. Num. x, 25 et la note). – ⟦Non clamabitis, nec audietur…⟧ (vers. 10) : Josué réitère trois fois de suite cette injonction importante."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Les six premiers jours du siège. – ⟦Reversa in castra⟧. Chaque soir on rentrait à Galgala pour y passer la nuit."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Cum… in agro urbis⟧. L’hébreu dit : dans Jéricho : pour désigner le voisinage immédiat de la ville. Josué inspectait la place avant de l’attaquer. – ⟦Vidit virum⟧ : un ange revêtu de la forme humaine. Cf. Gen. XII, 7 ; XVIII, 2, etc. – ⟦Evaginatum tenentem…⟧ Attitude digne du général de l’armée céleste (vers. 14). Mais Josué n’en est pas effrayé ; il va droit à lui et lui demande vivement : ⟦Noster es…⟧ – ⟦Princeps exercitus Domini⟧. C.-à-d. des troupes angéliques. Cf. III Reg. XXII, 19. – ⟦Nunc venio⟧ : pour aider Israël à conquérir la terre promise. Réponse brève et ferme, comme il convenait à un prince. – ⟦Ceciditque Josue⟧. Sa conduite est tout autre maintenant et pleine du plus profond respect. – ⟦Solve…⟧ ⟦calceamentum⟧ : comme Moïse auprès du bulsson ardent, Ex. III, 5 (voyez l’explication). – ⟦Locus… sanctus⟧ : à cause de la présence du divin envoyé."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Recommandations spéciales de Josué, le matin du septième jour. – ⟦Diluculo consurgentes⟧. Dans l’hébreu, l’expression n’est pas la même qu’au vers. 12 ; ici : ils se levèrent de grand matin, au lever de l’aurore. On avait, ce jour-là, à faire sept fois le tour de la ville, ce qui demandait un temps considérable. – ⟦Vociferamini⟧ : par opposition au silence absolu des autres jours (vers. 10). – ⟦Civitas… anathema (hērem)⟧ : donc tout devait périr, excepté Rahab et sa famille. Cf. Lev. xxvii, 28 et ss. D’ordinaire, dans les villes chananéennes, le ⟦hērem⟧ s’atteindra que les personnes ; mais, Jéricho étant la première de ces cités qui tombait au pouvoir des Hébreux, Dieu s’y réserve tout absolument, même le butin, en guise de prémices (vers. 18-19). – ⟦Prævaricationis rei, et omnia…⟧ Josué relève en termes énergiques la grandeur du crime que l’on commettait en violant cette loi."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "L’assaut. – ⟦Muri illico…⟧ : par un grand et unique prodige. Toute interprétation naturelle est fausse et arbitraire. « Fide, » dit l’épître aux Hébreux, xi, 30 ; les Israélites n’eurent qu’à produire un acte de foi, et Dieu se chargea de leur ouvrir une brèche immense. Don gracieux qu’il fit à son peuple au seuil de Chanaan."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Rahab est préservée avec les siens. – ⟦Duobus autem…⟧ Il était naturel qu’ils fussent chargés de ce soin, connaissant Rahab et sa maison. – ⟦Ingressi.⟧ Vraisemblablement, à cet endroit, le rempart était resté debout. – ⟦Extra castra… manere…⟧, en tant que païens et légalement impurs. Cf. Lev. xxiv, 14 ; Num. xxxi, 19. Mais ce ne fut qu’une mesure temporaire ; car, après quelques jours (sept, probablement, comme en d’autres cas analogues), ils furent admis au sein d’Israël."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Imprécation de Josué contre Jéricho. – ⟦Maledictus.⟧ Cette malédiction est rythmée à la façon des vers. – ⟦Qui suscitaverit et ædificaverit.⟧ D’après l’hébreu : qui se lèvera et bâtira (c.-à-d. qui se lèvera pour bâtir ; locution pittoresque). Et pourtant Jéricho sera bientôt habitée et assez florissante (cf. xviii, 21 ; Jud. iii, 13, etc.) ; mais bâtir est pris, ici et ailleurs (III Rég. xv, 17 ; II Par. xi, 6 ; xiv, 5, etc.), dans un sens restreint, pour désigner la reconstruction des remparts de la ville en tant que forteresse. – ⟦In primogenito…⟧, in novissimo… C.-à-d. : qu’il perde tous ses enfants l’un après l’autre. Suivant quelques exégètes mais moins bien : que son premier-né meure quand il mettra la main à l’œuvre, son plus jeune enfant lorsqu’il l’achèvera. La malédiction de Josué eut, sous Achab, un accomplissement terrible. Cf. III Reg. xvi, 34."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Conclusion. – ⟦Fuit ergo Deus…⟧ selon qu’il l’avait promis, 1, 5."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/7": {
+   "1": [
+    [
+     "",
+     "§ II. – La prise d’Haï. VII, 1 – VIII, 35."
+    ],
+    [
+     "",
+     "1° Échec des Hébreux à une première attaque. VII. 1-5."
+    ],
+    [
+     "",
+     "CHAP. VII. – 1. Le crime d’Achan. – Prævaricati sunt… et usurpaverunt… L’hébreu dit simplement : im’alu ma’al, « deliquerunt delictum. » – De anathemate : les dépouilles de Jéricho, qui avaient été frappées d’anathème. Bien qu’un seul individu (Achan… tulit) eût commis directement le crime, toute la nation en allait porter la peine, ainsi que Josué les en avait prévenus, VI, 18."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Josué fait une reconnaissance aux environs d’Haï. – Cumque mitteret… Il a de nouveau recours à la méthode qui lui avait si bien réussi à Jéricho. – Contra Haï. Ville située, d’après le contexte et Gen. XII, 8, à l’orient de Béthel, et, d’après Is. X, 28, au nord de Michunas. Le village d’Ayyân, ou mieux encore Et-Tell (appelé aussi Tell-Hadjar), au sud-est de Béitin, non loin de Dér Dionân, remplit assez bien les conditions voulues (Atl. géogr., pl. XVI). Josué, on le voit, veut envahir le cœur même de Chanaan. Haï, placée sur le plateau central de la Palestine, commandait les routes du nord et du sud. – Juxta Bethaven. Localité dont l’emplacement n’a pas été découvert ; elle était également bâtie entre Béthel et Michunas (cf. III Reg. XIII, 5 ; XIV, 23). – Bethel : la Béitin moderne, à quatre heures de Jérusalem, sur un rocher escarpé qui domine deux ravins aboutissant à l’ouadi Es-Souéinit. – Ascendite : la différence d’altitude entre Jéricho et Haï est de plus de 1000-mètres. – Duo vel tria millia… Aï ne comptait que 12 000 habitants (cf. VIII, 25), dont un quart environ capable de porter les armes ; les espions supposaient qu’un nombre égal d’Israélites suffiraient largement pour en triompher."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "L’échec. – Statim terga… : ils se découragèrent aussitôt, en face d’une résistance à laquelle ils ne s’attendaient pas. – Corruerunt… triginta sex. Perte minime en soi, mais constituant, dans la circonstance actuelle, un grave insuccès pour les Hébreux. – Usque ad Sabarim. Nom qui signifie crevasses, ravins ; sans doute les ravins signalés plus haut (note du vers. 2). – Per prona : la pente rapide qui conduit d’Haï à la vallée du Jourdain (Atl. géogr., pl. VII, XVI). – Pertimuitque (hébr. : se fondit) cor… Démoralisation complète du peuple, si joyeux de sa victoire récente. Le premier combat proprement dit, livré dans la Terre promise, avait été une défaite humiliante."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° La cause de cet insuccès est peu à peu découverte. VII, 6-23."
+    ],
+    [
+     "",
+     "Josué épanche sa tristesse devant Dieu. – Ses actes (vers. 6) révèlent une profonde douleur : scidit… (cf. Gen. xxxvii, 29, 34 ; Lev. x, 6, etc.) ; pronus cecidit, comme Moïse dans ses grands chagrins (Ex. xxxii, 11-12 ; Num. xiv, 13 et ss., etc.) ; miserunt pulverem…, autre signe de deuil (cf. I Reg. iv, 12 ; II Reg. i, 2, etc. ; l’Atl. archéol., pl. xxvi, fig. 8). – Ses paroles ne sont pas moins pleines de désolation (une plainte, vers. 7 ; une prière tacite vers. 8-9) ; langage simple, familier, mais dénotant une foi profonde. – Utinam, ut cœpimus… Hébr. : Oh ! si nous avions su rester au delà du Jourdain ! – Quid dicam, videns… Le vaillant capitaine est inconsolable de la défaite d’Israël. – Audient Chananæi… Josué décrit les effets désastreux qui, si un prompt remède n’est apporté, seront produits soit pour la nation théocratique (circumdabunt…, delebunt), soit pour Jéhovah, dont l’honneur était rattaché à celui de son peuple (quid facies…)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Dieu reproche aux Hébreux la grave désobéissance qui a été commise. – Surge, cur jaces ? L’hébreu ajoute un 'attah (« tol ») énergique. Dieu veut que Josué déploie toute son activité pour trouver et châtier les coupables. – Absconderunt inter vasa. C.-à-d. dans leur mobilier, parmi leurs ustensiles (k’lêhem). – Nec poterit Israël…, non ero ultra… Terribles menaces, qui équivalaient à une rupture momentanée de l’alliance."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Le Seigneur ordonne de recherche l’auteur du crime. – Sanctifica…, dans le sens de purifier. Cf. III, 5. – Accedetis… singuli. Manière dont se fera l’enquête. Elle devait avoir pour base la division du peuple en tribus, en familles (cognationes), en maisons. Au lieu de sors, l’hébreu porte Y’hovah ; ce qui semble indiquer que l’on ne recourut pas au sort proprement dit, mais au jugement de l’urim et du tummim (cf. Num. XXVII, 21 ; I Reg. x, 20-21). – Châtiment du coupable : comburetur igni, après avoir été lapidé (vers. 25)."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Résultat de l’enquête. – Applicuit. Il fit approcher du tabernacle. – Israel per tribus… C-a-d. les chefs des douze tribus, puis les chefs des familles de Juda, etc."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Interrogatoire d’Achan. – Fili mi. Appellation grave et bienveillante tout ensemble, qui ne messied pas à un juge, même envers un criminel. – Da gloriam Deo. Cette formule d’adjuration équivaut à : dis la vérité. Cf. Joan. IX, 24. La confession est prompte et entière : sic et sic feci. – Pallium coccineum. Dans l’hébreu : une robe de Sin’ar ou de Babylonie. Cf. Gen. XII 2, 9, et l’Atl. géogr., pl. II et VIII. L’Assyrie et la Babylonie étaient célèbres dans l’antiquité par leurs belles étoffes, richement brodées. Le substantif 'addère' désigne la longue tunique dont se revêtaient les rois et les prophètes. Cf. III Reg. XIX, 13 ; IV Reg. II, 13-14 ; Jou. III, 6 ; Zach XIII, 4, etc., et l’Atl. archéol., pl. II, fig. 13, 15 ; pl. LXXX, fig. 6-8 ; pl. LXXXI, fig. 7-9 ; pl. LXXXII, fig. 3, etc. – Ducentos siclos… : 283 francs. – Regulam auream. D’après l’hébreu : une langue d’or ; sans doute un objet en forme de langue, comme une cuiller. – Quinquaginta sictorum. Le sicle d’or valait 43 fr. 50."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "On découvre les objets dérobés par Achan. – Qui currentes. Trait pittoresque. Ils craignaient qu’on ne fît disparaître le corps du délit. – Projecerunt ante Dominum : à terre, devant le tabernacle, en attendant que le tout fût jeté au feu."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "3° L’expiation du crime. VII, 24-26."
+    ],
+    [
+     "",
+     "Le châtiment fut rigoureux, exemplaire : tollens… Achan…, argentum… (longue et triste énumération.) – Filios… et filias ejus. On a dit qu’ils avaient été complices du crime, mais nous n’en avons aucune preuve. D’autre part, on a eu tort d’objecter le passage Deut. XXIV, 16, où il est interdit de faire souffrir les enfants pour les fautes de leur père ; car cette interdiction ne concerne que les tribunaux humains, et nullement à justice divine, qu’aucune règle ne saurait libérer. La sévérité de ce châtiment était nécessaire, dans les commencements, pour tenir les peuples dans la crainte, dans le respect et dans une parfaite soumission aux ordres de Dieu. » Calmet, h. l. Achan avait commis un énorme sacrilège, dont tout le peuple avait souffert, quoique innocent. – Ad vallem Achor (hébr. : 'Akor) : nom cité par anticipation. Cf. vers. 26. On ignore le site précis de cette vallée ; d’après xv, 7, elle servit plus tard de limite septentrionale à la tribu de Juda. Elle était dans le voisinage de Jéricho et de Galgala. – Quia turbasti nos ('akarfánu) exturbet te (ya’korka) : le jeu de mots accoutumé. I Par. II, 7, Achan ('Akán) est appelé 'Akar, avec un léger changement. On le nomme ici 'Akor, pour rendre la paronomase plus frappante. – Acervum… lapidum, comme un mémorial du crime et de son expiation."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/8": {
+   "1": [
+    [
+     "",
+     "4° Seconde attaque dirigée contre Haï, avec succès. VIII, 1-23."
+    ],
+    [
+     "",
+     "CHAP. VIII. – 1-2. Le Seigneur encourage Josué. – Ne timeas. Le crime a été expié, et Jéhovah se montre de nouveau favorable à son peuple. – ⟦Tolle… omnem multitudinem⟧ : au lieu d’un petit détachement. De la sorte, l’ennemi serait plus facilement écrasé, et les Hébreux eux-mêmes agiraient avec plus de confiance. – ⟦Faciesque urbi…⟧ Dieu, pour mieux garantir la certitude de la victoire, dispose d’avance des habitants et du butin d’Haï. La population sera exterminée, d’après la règle générale donnée autrefois, Deut. xx, 16-18 ; les vainqueurs partageront entre eux les dépouilles. – ⟦Pone insidias…⟧ Le divin général donne en outre un plan d’attaque. ⟦Post eam⟧ ; c.-à-d. à l’ouest, d’après la façon de parler des Hébreux. Entre Béthel et Michmas (⟦Atl. géogr.⟧, pl. xvi), le terrain est très accidenté et se prêtait fort bien à un projet de ce genre."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Josué prend ses mesures pour attaquer Haï. – ⟦Electa⟧ (hébr. : ⟦gibboré haḥdil⟧, des guerriers vaillants) ⟦triginta millia…⟧ Le vers. 12 parle seulement de 5000 hommes ; d’où il faut conclure, ou bien qu’il y eut deux corps placés en embuscade, l’un de 25000 hommes, l’autre de 5000 ; ou, plus simplement, que sur les 30000 hommes il n’y en eut que 5000 qui furent utilisés. – ⟦Misit nocte⟧ : afin qu’ils pussent s’établir à leur poste sans attirer l’attention de l’ennemi. De Galgala, cinq ou six heures de marche leur suffisaient pour atteindre Haï (⟦Atl. géogr.⟧, pl. xii). – ⟦Præcepitque…⟧ Josué explique son plan de bataille au corps d’armée qui devait jouer un rôle si important (vers. 4-8). – ⟦Sicut ante… fugiemus.⟧ D’après l’hébreu : Lorsqu’ils sortiront à notre rencontre comme la première fois, nous fuirons. Nuance importante."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Toute l’armée israélite se range devant la ville en ordre de bataille. – ⟦Recensuit scion.⟧ Hébr. : il passa le peuple en revue. – ⟦Ascendit⟧ : le lendemain matin, de manière à arriver dans l’après-midi en face d’Hai. – ⟦Ex adverso⟧ : de front, par conséquent à l’est de la ville (⟦Atl. géogr.⟧, pl. XVI). – ⟦Ad septentrionalem⟧… L’immense armée se déploya tout à la fois à l’est et au nord, et un peu vers l’ouest, donnant ainsi la main à l’embuscade. – ⟦Vallis media⟧. Entre Et-Tell et Beïtin, au nord de la première localité, il existe une vallée assez profonde. – ⟦Abit⟧… ⟦nocte illa⟧ : la deuxième nuit depuis la révélation divine (⟦cf.⟧ vers. 3)."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Prise d’Hai. – ⟦Quod cum vidisset⟧… Le lendemain matin. Josué ne s’était sans doute montré dans la vallée qu’avec un détachement peu considérable. – ⟦Egressus est⟧… Ce stratagème réussit à merveille et entraîna hors de la ville tous ses défenseurs. – ⟦Aciem contra desertum⟧. Hébr. : ⟦ha’arabah⟧ ; c.-à-d. le Ghôr, ou vallée du Jourdain. – ⟦Josue vero⟧… La scène est parfaitement décrite et placée sous nos yeux, vers. 15-19. – ⟦In urbe⟧… ⟦Bethel⟧. Les habitants de cette ville étaient donc accourus au secours d’Hai. – ⟦Leva clypeum⟧. L’hébreu ⟦kidôn⟧ désigne une lance légère, au sommet de laquelle on avait probablement fixé un drapeau. Ce devait être le signal convenu."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Issue du combat, et triomphe complet des Hébreux."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "5° Le sac de la ville. VIII, 24-29."
+    ],
+    [
+     "",
+     "Quelques détails rétrospectifs sur la bataille. – ⟦Duodecim millia⟧ : c’était le nombre total des habitants (⟦a viro… ad mulierem⟧)."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Partage des dépouilles, supplée du roi. – ⟦Tumulum⟧. En béb eu : ⟦fel⟧ ; or nous avons vu que l’emplacement vraisemblable d’Haï porte en arabe le nom moderne d’Et-Tell, le monceau (par antonomase). – ⟦Suspendit⟧ : après l’avoir mis à mort. Cf. Num. xxv, 4. Sur les mots ⟦usque ad vesperam⟧, voyez Deut. xx, 22-23 et le commentaire."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "6° La consécration de la Palestine à Jéhovah, et la rénovation de l’alliance théocratique sur le mont Ébal. VIII, 30-35."
+    ],
+    [
+     "",
+     "Résumé rapide, qui suppose la connaissance des prescriptions contenues au chapitre xxvii du Deutéronome."
+    ],
+    [
+     "",
+     "Première partie de la cérémonie : érection d’un autel au sommet de l’Ébal. – ⟦Tunc⟧."
+    ],
+    [
+     "",
+     "Aussitôt après la prise d’Haï. Le district qui sépare cette ville des monts Ébal et Garizim (onze heures de marche environ) n’était pas encore conquis, il est vrai ; mais les Hébreux, en s’avançant en masse, n’avaient rien à craindre pour le moment des populations chananéennes, qui étaient sous la première impression de l’effroi. Quatre jours suffisaient pour l’aller et le retour."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Seconde partie de la cérémonie : érection d’une stèle, sur laquelle fut gravée la loi théocratique (Deuteronomium legis ; voyez la note de Deut. XVII, 18)."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Troisième partie de la cérémonie : les malédictions et les bénédictions. – Les détails, ex utraque parte arcæ, in conspectu sacerdotum…, sont nouveaux, malgré la brièveté du récit. – Media pars… : les tribus de Siméon, Lévi, Juda, Issachar, Joseph et Benjamin. – Media… juxta… Hebal : celles de Ruben, Gad, Aser, Zabulon, Dan. Nephthali. – Legit… Les voyageurs ont remarqué que les propriétés acoustiques de la vallée de Sichem sont étonnantes. Cf. Jud. IX, 7."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Conclusion, qui insiste sur l’accomplissement intégral des ordres de Moïse."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/9": {
+   "1": [
+    [
+     "",
+     "§ III. – Stratagème des Gabaonites pour être épargnés par les Hébreux. IX, 1-27."
+    ],
+    [
+     "",
+     "1° Les ambassadeurs gabaonites au camp de Galgala. IX, 1-15."
+    ],
+    [
+     "",
+     "CHAP. IX. – 1-2. Introduction : ligue des rois chananéens contre Israël. – Quibus auditis. Les terribles nouvelles eurent bientôt fait le tour du pays, dont le narrateur mentionne : 1° les principaux districts (in-montanis, les montagnes de Juda et d’Éphraïm ; campestribus, la Sfilah, ou plaine du sud-ouest ; in… littore, tout le rivage de la Méditerranée ; juxta Libanum, le nord de Chanaan ; voyez l’Atl. géogr., pl. VII) ; 2° les principaux habitants (Hethæus…). – Congregati pariter… Ils s’unissent contre l’ennemi commun. – Uno animo. L’hébreu dit simplement : « uno ore. »"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Ruse des Gabaonites, en vue d’obtenir la paix sans combat. – Gabaon (hébr. : Gib’on)."
+    ],
+    [
+     "",
+     "L’El-Djib moderne, bâtie sur une colline, comme l’indique son nom ; au nord-ouest et à deux bonnes heures de Jérusalem, et au sud-ouest de Béthel et d’Hai (Atl. géogr., pl. XVI). Cette ville, importante par sa situation et sa population, semble n’avoir pas été gouvernée par un roi ; car, plus loin (x, 2), elle est comparée aux cités royales, et, ici même, les habitants et leurs notables (cf. vers. 11) sont seuls en cause. D’après le vers. 17, elle faisait partie d’une confédération établie entre elle et trois autres places voisines. – Audientes quæ…, et comprenant qu’un sort identique leur était réservé s’ils recouraient à la force ouverte. – Tulerunt sibi… Intéressants détails sur la ruse employée ; les délégués prennent les apparences d’hommes qui viennent de faire à pied un très long voyage. – Saccos : pour y mettre leurs bagages et leurs provisions. – Utres : les outres de peau dans lesquelles les Orientaux mettent leur vin et leur eau pour la route. Cf. Gen. XXI, 14 ; Marc. II, 22 ; l’Atl. archéol., pl. XX, fig. 10, 13, 14, etc. – Scissos atque consutos : grossièrement réparés le long du chemin. – Perrexerunt… Galgalæ : à une petite journée de chemin de Gabaon."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "La négociation. – Ne forte… Légitime objection des Hébreux, basée sur les ordres exprès de Jéhovah. – Non possimus fœdus… est une litote délicate, puisqu’il y avait obligation d’extirper les Chananeens. Cf. Ex. XXIII, 32, etc. – Servi tui… Dans leur réponse, les ambassadeurs font preuve d’une grande finesse : éloge de Jéhovah (Domini), au nom duquel ils prétendent être venus, et dont ils connaissent les merveilles antérieures ; silence complet sur les récentes conquêtes de Jéricho et d’Hai, dont la connaissance eût contredit leurs autres allégations (de terra longinqua) ; récit de leur voyage, plein d’exagération (vers. 12-13)."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le traité de paix. – Susceperunt… de cibariis. C-à-d. que quelques chefs hébreux (cf. vers. 18) goûtèrent alors le pain des Gabaonites pour s’assurer qu’il était réellement vieux. Selon d’autres, il s’agirait d’un repas pris en commun pour confirmer l’alliance, selon la mode orientale. Cf. Gen. xxxi, 46, etc. – Os Domini non… : ce qu’ils auraient pu faire au moyen de l’urim et du tummim. Cf. Num. xxvii, 21."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "2° Les Gabaonites sont réduits à une perpétuelle servitude. IX, 16-27."
+    ],
+    [
+     "",
+     "Les Israélites viennent à Gabaon, dont ils épargnent les habitants. – Venerunt in civitates : pour les occuper, et pour décider sur les lieux mêmes la conduite qu’ils devraient tenir envers elles. – Caphira ; aujourd’hui Kefir, village en ruines situé à l’ouest et à trois heures de Gabaon. Cf. Esdr. II, 25 ; Neh. VII, 29, et l’At. géogr., pl. xvi. – Beroth, ou El Bireh, entre Gabaon et Béthel. – Cariathiarim (« la ville des bois ») : probablement sur le site actuel de Qariet el Énab, ou Abou-Gosch, à l’est de Kolonich, sur la route de Jaffa à Jérusalem. – Non percusserunt…, eo quod… Quoique appuyé sur une fausse supposition, leur serment leur parut sacré, inviolable."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Les Gabaonites et leurs alliés deviennent à tout jamais les serviteurs des Hébreux. – L’affaire est traitée d’abord devant le peuple mécontent (18°-21), puis devant les Gabaonites eux-mêmes (22-23). Ligna cædant, aquasque…"
+    ]
+   ]
+  },
+  "commentary/fillion/jos/10": {
+   "1": [
+    [
+     "",
+     "Travaux pénibles, réservés aux classes les plus humbles (cf. Deut. xxix, 10) ; mais les Gabaonites acceptèrent volontiers ce sort, bien doux en comparaison de celui qu’ils avaient redouté."
+    ],
+    [
+     "",
+     "§ IV. – Conquête de la Palestine méridionale. X, 1-43."
+    ],
+    [
+     "",
+     "1° Les rois amorrhéens assiègent Gabaon. X, 1-5."
+    ],
+    [
+     "",
+     "CHAP. X. – 1-4. Message d’Adonisedec à quatre rois voisins. – Adonisedec (« maître de justice ») : nom analogue à Melchisédech (« roi de justice ») ; peut-être était-ce le titre officiel de tous les rois de Jérusalem. – Jerusalem (en hébr. : ⟦Y’rušalem⟧ ; plus tard, ⟦Y’rušalaïm⟧ au duel) nous apparaît ici pour la première fois sous cette dénomination complète, qui signifie, selon toute probabilité, « fondement de paix. » Gen. XIV, 18, elle a été appelée simplement Salem. Déjà elle est une ville capitale et centrale ; c’est son roi qui prend contre Israël l’initiative d’une entreprise armée. – Timuit valde. On cite un motif spécial de cette crainte : ⟦urbs enim…⟧ ; Gabaon était passée à l’ennemi avec toutes ses ressources. – Hebron : à sept lieues au sud de Jérusalem. Cf. Gen. XIII, 18 ; XXIII, 2. – Jerimoth. En hébreu : Yarmut, maintenant Yarmouk, à environ 22 kilomètres au sud-est de Jérusalem, sur une haute colline (Atl. géogr., pl. VII et XII). – Lachis : peut-être Oumm-el-Lakis, à mi-chemin entre Éleuthéropolis et Gaza, sur un monticule arrondi. – Églon : la masse de ruines nommée Khirbet Adjiān, à environ trois quarts d’heure à l’est d’Oumm-el-Lakis. – Erpugnemus… Adonisédec se proposait tout ensemble de châtier la cité, coupable à ses yeux de trahison, et de l’enlever aux Hébreux, qui possédaient, grâce à elle, une très forte position dans la contrée."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Siège de Gabaon. – Ascenderunt : rapidement, de manière à tomber à l’improviste sur la ville."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° Grande victoire des Hébreux à Gabaon et à Béthoron. X, 6-11."
+    ],
+    [
+     "",
+     "« L’une des batailles les plus importantes de l’histoire du monde. »"
+    ],
+    [
+     "",
+     "Josué vient au secours des Gabaonites. – Miserunt ad Josue… Leur langage est pressant, inquiet : Ne retrahas…, ascende…, libera… – Ascenditque… : à marche forcée et en une seule nuit (vers. 9). – Ne timeas. Dieu réitère aimablement ses promesses à cette heure solennelle."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "La bataille. – Irruit… repente…, comme autrefois Abraham, Gen. XIX, 14-15, et avec le même succès. Les armées orientales se tiennent d’ordinaire très peu sur leurs gardes. – Conturbavit… Dominus. Avant, pendant et après le combat (cf. vers. 11 et 14), le narrateur attribue tout le succès des Hébreux à Jéhovah. – Contrivitque… Bientôt la déroute des armées alliées est complète à Gabaon ; les Hébreux, arrivant de l’est, les refoulent à l’ouest per viam ascensus Bethoron. Gabaon est dans une plaine, et il faut monter pour atteindre le plateau supérieur qui s’étend à l’ouest, ce plateau franchi, on traverse des montagnes arides et rocheuses avant d’arriver, après environ deux heures, à Beït-Our el-Fôka, ou Béthoron supérieur, ainsi nommé par opposition au Beït-Our el-Tahta, ou Béthoron inférieur. Cf. XVI, 3, 5, et l’Atl. géogr., pl. VII XVI. – Usque Azeca et Maceda. On ne connaît pas la situation exacte de ces deux villes ; d’après XV, 33 et 41, elles étaient bâties « à l’endroit où les dernières pentes des montagnes se confondent avec la plaine ». – In descensu Bethoron. Un défilé assez étroit, où court un chemin en zigzag dont quelques passages sont taillés dans le roc, sépare les deux villages de Béthoron. La pente est longue, souvent rapide et glissante. Aux difficultés ordinaires s’ajouta en cet endroit pour les fuyards la miraculeuse pluie de grêlons (lapides magnos, lapides grandinis), qui en écrasa un grand nombre. Cf. Ex. IX, 24 ; Eccl. XLVI, 6."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "3° Josué arrête le soleil pour rendre la victoire plus décisive. X, 12-14."
+    ],
+    [
+     "",
+     "La prière de Josué. – Coram eis : de manière à rendre Israël témoin de son ardente supplication. – Sol, contra Gabaon. Hébr. : arrête-toi dans Gabaon, c.-à-d. au-dessus de Gabaon. – Luna contra… Mieux : et toi, lune, au-dessus de la vallée d’Aialon. Belle et verdoyante vallée, qui se dirige du côté de la Méditerranée, et dont on aperçoit presque tout le cours lorsqu’on est au Béthoron supérieur : elle se nomme aujourd’hui Merdj ibn-Oméir ; sur son flanc méridional existe le village de Yalo, l’antique Aialon (Atl. géogr., pl. VII et XII). – Steteruntque… donec… Tel était, en effet, le but de Josué en faisant cette prière : avoir assez de temps pour écraser les forces ennemies, et donner un caractère décisif au triomphe de l’armée théocratique."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Réflexions du narrateur à propos de cette prière. – Nonne… in libro Justorum ? Hébr. : séfer hayyâsar ; βιόλιαν τοῦ εὐθοῦ, traduisent les LXX : le livre du Juste, c.-à-d. d’Israël, nommé Y’surân, ou le Juste par excellence (voyez la note de Deut. XXXII, 15 ; le syriaque a lu šir au lieu de yâsar, de là sa traduction : livre des cantiques). Autre livre perdu, comme celui des Guerres du Seigneur (Num. XXI, 14) ; il sera de nouveau cité II Reg. I, 18, où l’on ajoutera qu’il contenait l’élégie de David sur la mort de Saül. La prière de Josué étant aussi en vers, avec rythme et parallélisme des membres, il est vraisemblable que ce livre formait un recueil de poèmes sur les héros israélites et leurs faits d’armes. Commencé sous Moïse ou sous Josué, il alla se complétant peu à peu. – In medio cæli. Ces mots, pris à la lettre, indiqueraient qu’il était environ midi lorsque Josué arrêta le soleil. Beaucoup d’exégètes les prennent dans le sens large, et supposent que le miracle eut lieu seulement le soir. – Spatio unius diei : douze heures, probablement ; selon d’autres, vingt-quatre heures. – Non fuit antea… Réflexion solennelle, qui relève la grandeur du miracle. En réalité, prodige étonnant, sans pareil dans l’histoire du monde (cf. Eccl. XLVI, 5 et ss.). L’écrivain sacré ne s’arrête point à en marquer la nature (miracle astronomique, suivant la plupart des anciens commentateurs, ou arrêt proprement dit de la terre dans sa révolution autour du soleil ; simple miracle d’optique, d’après quelques modernes, ou déviation des rayons solaires) ; il expose simplement le fait tel qu’il apparut aux spectateurs, et en employant le langage populaire de son temps, ou plutôt de tous les temps (stetit… sol). Voy. le Han. bibl., t. II, nn. 428-429."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "4° Fin du combat et supplice des rois ennemis. X, 15-27."
+    ],
+    [
+     "",
+     "Les cinq rois sont bloqués dans une caverne, où ils s’étaient réfugiés. – Reversus… Galgalæ. Détail anticipé, qui sert ici de transition. Cf. vers. 21 et 43. – In spelunca. Hébr. : dans la caverne. Il en existe un certain nombre dans ce district ; l’article désigne celle qui fut illustrée par le présent épisode. – Nuntiatumque… Tout en prenant ses mesures pour ne pas perdre cet avantage considérable (volvite saxa…, ponite viros), Josué refuse de se laisser détourner du but principal, qui était d’anéantir l’ennemi, de sorte qu’il lui fût impossible de se reformer (nec dimittatis… intrare)."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Le supplice des rois confédérés. – Ubi tunc… castra. Aux vers. 15 et 43 ce mot désigne le quartier général, où se trouvaient les femmes les enfants, les bagages, avec un dépôt suffisant d’hommes armés ; il s’agit ici du camp temporaire des troupes venues au secours de Gabaon. – Sani et integri… : grand prodige encore. – Nullusque… mutire. Expression pittoresque, pour décrire l’effroi de tout le pays. Cf. Ex. xi, 7, et le commentaire. – Pedes super colla (vers. 24)… : emblème d’une complète sujétion. Cf. vers. 25 ; Ps. cix, 2, etc. Les Égyptiens et les Assyriens traitaient de la même manière les rois qu’ils avaient vaincus (Atl. arch., pl. xcix, fig. 3, 6, 8)."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Conclusion du récit."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "5° Les Hébreux s’emparent de plusieurs places fortes au sud de Chanaan. X, 28-39."
+    ],
+    [
+     "",
+     "Succession rapide de conquêtes, glorieux bulletin de perpétuels triomphes (voy. l’Atl. géogr., pl. VII et XII)."
+    ],
+    [
+     "",
+     "Prise de Macéda. – ⟦Non… saltem parvas… le hérem⟧ ou anathème ne permettait aucun quartier."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Prise de Lebna. – ⟦Lebna⟧ (la Blanche) : probablement Blanche-Garde des croises, aujourd’hui Tell es-Safiyeh (colline de la Blancheur), entre Jérusalem et Gaza, vers le milieu et légèrement au nord de la route qui unit ces deux villes. Cf. xv, 42."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Prise de Lachis. – ⟦Lachis⟧ trouva un défenseur : ⟦Horam, rex Gazer⟧. On a récemment retrouvé le site de sa petite capitale au Tell Djézer, à l’est de Latroün, non loin de la route de Jérusalem à Ramleh. D’après xvi, 3, elle devint une des villes-frontières de la tribu d’Éphraïm."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Prise d’Hébron. – Ascendit… de Églon. De la plaine des Philistins, qui commençait vers Églon, au plateau central où se trouve Hébron, la différence d’altitude est d’environ 800 mètres. – Regem quoque… : le successeur de celui qui avait péri à Macéda (vers. 3, 17, 26). – Omnia oppida regionis… : les places de second rang, qui dépendaient d’Hébron."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "Prise de Dabir. – Inde… Dabir, ou Cariath-Sépher (xv, 15). Les ruines de Dilbeh, à deux heures et au sud-ouest d’Hébron, représentent peut-être cette ville."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "6° Sommaire de la campagne et de ses résultats. X, 40-43."
+    ],
+    [
+     "",
+     "Récapitulation générale. – Omnem terram désigne tout le pays conquis, que le narrateur divise ensuite en quatre régions, d’après ses caractères physiques : montanam (hébr. : la montagne), la partie centrale, dont l’altitude moyenne est d’environ mille mètres ; meridianam, le Négeb, au sud des montagnes de Juda ; campestrem, la l’filah à l’ouest ; enfin Asedoth, qui n’est point un nom propre, mais un nom commun signifiant « déclivités, pentes », et qui dénote les collines situées entre la montagne et la plaine. – Omne quod spirare… : c-à-d., ici, tous les hommes. – Cadesbarne, au sud du Négeb (note de Num. xiii, 27, et l’Atl. géogr., pl. vii), fut la limite extrême des conquêtes de Josué dans la direction du sud ; Gaza, la célèbre cité philistine, la limite extrême du côté de l’ouest. La terre de Gosen n’a pas été identifiée avec certitude. – Usque Gabaon : limite extrême du côté du nord. – Uno impetu : en une seule campagne."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "Conclusion."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/11": {
+   "1": [
+    [
+     "",
+     "§ V. – Conquête des provinces septentrionales de Chanaan. XI, 1-23."
+    ],
+    [
+     "",
+     "1° Ligue des Chananéens du nord contre les Hébreux. XI, 1-5."
+    ],
+    [
+     "",
+     "CHAP. XI. – 1-3. Les confédérés. – Jabin. Probablement encore un titre héréditaire (« le sage »). Cf. Jud. IV, 2, 23. Ce prince prend l’initiative, comme naguère Adonisédech (X, 1) ; nous verrons plus bas, 10°, qu’il exerçait une sorte de juridiction sur les royaumes voisins. – Asor (hébr. : Hâsor), la capitale de Jabin, est identifiée par les uns à Tell Khoraïbeh, monticule couvert de ruines importantes, qui domine le lac Mérom sur la rive droite ; par d’autres, aux ruines d’Hazireh, situées à environ 20 kilomètres plus à l’ouest ; par d’autres encore, à Tell-Hazor, au sud de Safed (Atl. géogr., pl. XI). Rien de certain. – Ad Jobab : le seul roi du nord qui soit mentionné nommément avec Jabin. – Les villes de Madon et d’Achsaph sont inconnues ; Semeron (Simron) a été confondue tantôt avec Samounieh, village bâti à l’ouest de Nazareth (Atl. géogr., pl. XI), tantôt et plus vraisemblablement avec Es-Sémiriyeh, à une petite heure de Saint-Jean-d’Acre. – In montanis : les montagnes de Nephthali, comme on les appela plus tard (cf. XX, 7) ; le district le plus élevé de la Galilée. – In planitie : l’arabah, ou la vallée du Jourdain au-dessous du lac de Ceneroth, c.-à-d. de Génésareth (note de Num. XXXIV, 11). – In campestribus : la S’félah du nord, ou les rives de la Méditerranée entre Saint-Jean-d’Acre et Sidon (Atl. géogr., pl. VII). – In regionibus Dor (hébr. : les hauteurs de Dor) : peut-être la Tantourah ou Tortoura actuelle, aux ruines nombreuses, entre le Carmel et Césarée. – Sur l’Hermon, voyez la note de Deut. III, 8-9. – In terra Maspha. Hébr. : Mispah, c.-à-d. perspective ; aussi plusieurs localités portaient-elles ce nom en Palestine (cf. XIII, 26 ; XV, 38 ; I Reg. XXIII, 3, etc.). La Maspha dont il est ici question ne différait pas, d’après divers palestinologues, du village moderne de Moutelleh, perché sur une éminence, au nord-ouest de Banias, de l’autre côté du Jourdain, et vraiment au pied de l’Hermon."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Les forces alliées s’avancent contre Israël. – Populus multus nimis : et non moins vaillant que nombreux. Notez l’hyperbole orientale : sicut arena… – Equi quoque et currus : ces corps de cavaliers et de chars étaient particulièrement terribles, et Josué n’avait que des fantassins à leur opposer. – Ad aquas Merom : aujourd’hui le Bahr el-Houleh, le plus septentrional et le plus petit des trois lacs que le Jourdain rencontre dans son cours ; il n’est pas mentionné ailleurs dans la Bible. Il est entouré d’une plaine basse et marécageuse, appelée Ard el-Houleh."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "7° Grande victoire des Hébreux. XI, 6-15."
+    ],
+    [
+     "",
+     "Dieu rassure Josué, et lui annonce un nouveau triomphe. Cf. x, 8. – Vulnerandos. Hébr. : frappée ; l’action est considérée d’avance comme accomplie, tant le succès est certain. – Equos subnervabis : en leur coupant les nerfs des jarrets de derrière, ce qui les mettait hors de service pour la guerre. Dieu avait interdit à son peuple d’avoir de nombreux chevaux à la façon des païens (cf. Deut. xvii, 16), et il ne voulait pas qu’on gardât ce butin."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "La bataille et son issue. – Venit… subito. Tactique déjà employée contre les Chananéens du sud (x, 9). – Persecuti sunt… L’ennemi, battu, fuit dans toutes les directions à la fois : au nord-ouest, usque ad Sidonem, capitale de la Phénicie ; à l’ouest et au sud-ouest, jusqu’à Mišr’of-Maïm (aquas…), peut-être Sarepta, entre Tyr et Sidon, ou l’Ain-el-Mouchéirifeh, entre Tyr et Saint-Jean-d’Acre, non loin du Ras en-Naqoura ; au nord, dans la plaine de Masphe (Mispah, comme au vers. 1), c.-à-d. la Cœlésyrie, l’El-Béqâa moderne (campum, en hébr. : biq’ah)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Prise d’Asor (vers. 10-11) et des autres villes confédérées (vers. 12-13). – Absque urbibus quæ… Les villes chananéennes étaient presque toujours bâties sur des hauteurs ; il est possible que les Hébreux ne les aient pas détruites parce qu’ils voulaient eux-mêmes s’y installer. Ils se contentèrent de brûler Asor, la capitale de la confédération."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Conclusion : obéissance parfaite de Josue aux Instructions du Seigneur. – Sicut… Dominus Moysi. Allusion aux ordres que Dieu avait donnés autrefois à Moïse touchant la conquête de Chanaan. Cf. Ex. xxxiv, 11-16 ; Num. xxxiii, 51-54 ; Deut. xx, 16. – Ita… Moyses Josue. Cf. Num. xxvii, 18-23 ; Deut. iii, 21. Le rôle prépondérant donné à Moïse dans ce verset est à remarquer. – Sur l’extirpation des Chananéens vaincus, voyez le Man. bibl., t. II, n."
+    ],
+    [
+     "",
+     "La conduite des Israélites se justifie sans peine. 1° Dieu leur avait depuis longtemps et formellement ordonné de détruire les anciens habitants de la Terre promise, en appuyant cet ordre soit sur les crimes dont ces races s’étaient souillées, soit sur le danger qu’aurait couru la nation théocratique de se corrompre bientôt à un pareil contact. 2° Les Hébreux avaient reçu en don, du ciel même, tout le pays de Chanaan, et, en détruisant les populations qui l’occupaient à leur arrivée, ils n’avaient fait que se conformer aux coutumes qui régnaient partout alors. D’ailleurs, l’exemple des Gabaonites (ch. IX) nous a montré la modération relative dont Israël savait faire preuve à l’occasion."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Récapitulation des pays conquis. – Cepit… omnem terram… Voyez X, 40-42, et le commentaire. Planitiem : la Féfèlah de l’ouest. Occidentalem plagam : d’après l’hébreu, l’arabah, ou vallée du Jourdain. Montem Israël : c.-à-d. les montagnes d’Éphraïm, avec la plaine de Jesréel ou d’Esdrelon, qui les termine au nord (campestria ejus). Voyez l’Atl. géogr., pl. VII. – À la suite de cette énumération, le vers. 17 donne, du sud au nord, les limites des pays conquis : partemque… Plus exactement, d’après l’hébreu : depuis la montagne chauve qui s’élève vers Séir, jusqu’à Baalgad, dans la vallée du Liban… Cette « montagne chauve » consiste probablement dans les rochers blanchâtres qui ferment au sud le bassin de la mer Morte, et le séparent de l’Arabah proprement dite (voy. Num. XXXIV, 3-5, et le commentaire). Baalgad, ou Baal-Hermon (Jud. III, 3 ; I Par. VI, 23), n’a rien de commun avec la ville de Balbek, qui n’est pas située « au pied de l’Hermon » (Atl. géogr., pl. XIII) : sa vraie place est à Panéas ou Césarée de Philippe, aujourd’hui Banias."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Difficultés naturelles que présentèrent ces conquêtes. – Multo tempore pugnavit… Environ sept ans, d’après XIV, 10 (voyez l’explication). – Motif de ce délai : ⟦non fuit civitas…⟧ ; il fallut attaquer une à une les villes chananéennes, qui offrirent une vive résistance. Mais cela même était providentiel (⟦Domini… sententia⟧), Dieu permettant qu’il en fût ainsi pour faire exécuter son décret d’extirpation."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "La ruine des Énacim. – ⟦In illo tempore⟧. C.-A.-d. dans l’intervalle des « jours nombreux » signalés au vers. 18. – ⟦Énacim⟧ : race géante, fixée dans la partie méridionale de Chanaan. Cf. Num. XIII, 22, 33 ; Deut. IX, 2. – ⟦Hebron, Dabir, Anab⟧. Sur Hébron et Dabir, voyez x, 3, et le commentaire. Il existe au sud-ouest d’Hébron, légèrement à l’ouest de l’emplacement de Dabir, une localité nommée Anab el-Kébir, identique sans doute à la troisième des villes mentionnées ci-dessus. – ⟦Absque… Gaza, Geth, Azoto⟧. Trois cités importantes des Philistins : la première existe encore à l’angle sud-ouest de la Palestine, à une lieue de la Méditerranée, sous le nom de Ghazzeh (environ 15 000 habitants) ; on n’a pas encore retrouvé les ruines de la seconde ; la troisième (hébr. : ⟦'Ašdod⟧) ne diffère pas du village d’Esdoud, sur la route de Gaza à Jaffa. – ⟦In quibus… relicti…⟧ Goliath et d’autres géants de Geth étaient assurément des restes des Énacim. Cf. I Reg. XVII, 23 ; II Reg. XXI, 20 et ss."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Conclusion, qui relève la fidélité de Dieu à ses anciennes promesses. – ⟦Quievit terra…⟧ Cette paix ne fut cependant pas absolue : quoique le pays fût conquis dans son ensemble, chaque tribu avait à s’emparer de telle ou telle partie de son territoire, demeurée aux mains des Chananéens. Cf. XIV, 6-15 ; XV, 13 et ss., 63 ; XVI, 10 ; XVII, 12-18, etc."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/12": {
+   "1": [
+    [
+     "",
+     "§ VI. – ⟦Liste des rois battus par les Hébreux sous le commandement de Moïse et de Josué⟧. XII, 1-24."
+    ],
+    [
+     "",
+     "Sorte de « sommaire officiel », comme on a dit."
+    ],
+    [
+     "",
+     "1° Les rois battus par Moïse, à l’est du Jourdain. XII, 1-6."
+    ],
+    [
+     "",
+     "CHAP. XII. – 1. Titre de cet alinéa. – Limites des pays conquis dans la Palestine transjordanienne : ⟦a torrente Arnon⟧ (l’ouadi Modjib, affluent de la mer Morte ; note de Num. XXI, 13)… ⟦ad montem Hermon⟧ (cf. Deut. III, 8-9). – Indépendamment du plateau représenté par ces limites, les Hébreux avaient aussi occupé, sous la direction de Moïse, « toute l’arabah à l’orient, » c.-à-d. la vallée orientale du Jourdain."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Défaite de Séhon, roi des Amorrhéens du sud. Cf. Num. XXI, 21-26 ; Deut. II, 26-37 ; III, 6, etc., et les commentaires (⟦Atlas géogr.⟧, pl. VII). – ⟦Asedoth⟧ : voyez la note de X, 40. – ⟦Bethsimoth⟧ : localité des steppes de Moab. Cf. Num. XXXIII, 48-49."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Défaite du roi Og et des Amorrhéens du nord. Cf. Num. XXI, 32 et ss. ; Deut. III, 1-11, et l’explication. – ⟦Astaroth⟧ (Deut. I, 4) était la résidence royale."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les provinces conquises à l’est du Jourdain sont données en partage à deux tribus et demie. Cf. Num. XXXII."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "2° Les rois battus par Josué dans la Palestine cisjordanienne. XII, 7-24."
+    ],
+    [
+     "",
+     "Titre de ce second alinéa. C’est au fond une répétition de X, 40-42 ; XI, 16-17, avec quelques nuances. – ⟦Hi sunt reges⟧. Le narrateur en cite trente et un (cf. vers. 24b), d’après l’ordre des triomphes remportés sur eux par Israël."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Les rois de Jéricho et d’Hai. Cf. VI-VIII."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les rois de la confédération du sud. Cf. x, 1 et ss. – Nous ne trouvons ici que trois noms nouveaux : Gader (13b) : la Djédour moderne, à l’ouest de la route qui conduit d’Hébron à Bethléem, à peu près à égale distance de ces deux villes. Taphua et Opher (vers. 17) sont inconnues. – Herma (14), pour « Horma » ; cf. Num. XIV, 45, et la note. – Hered, pour « Arad » ; cf. Num. XXI, 1. – Sur Odullam (15), voyez le commentaire de Gen. XXXVIII, 1."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "3° Coup d’œil rétrospectif sur les conquêtes de Josué. XII, 16-23."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Les rois de la confédération du nord. Cf. XI, 1 et ss. – Aphec : ville cédée à la tribu d’Aser (cf. XV, 53) ; aujourd’hui Afka, près de sa source du Nahr-Ibrâhim, au sommet du Liban, au nord-est de Beyrout (Atlas géogr., pl. XIII). – Saron, en hébr. Laššarōn, n’a pas été identifiée. – Thenac : aujourd’hui Taannouq, petit village bâti sur un monticule dans la plaine d’Esdrelon (Atl. géogr., pl. VII et XII), au nord-ouest de Djénin. – Mageddo, plus tard si célèbre (cf. IV Reg. XXIII, 29), la « Legio » des Romains, actuellement El-Ledjdjoûn, au nord-ouest de Taannouq, au pied de la chaîne du Carmel. – Cades, non plus Cadèsbarné, mais une cité donnée plus tard à la tribu de Nephthali (XIX, 37) ; elle existe toujours sous son ancien nom (Kédès), au nord-ouest du lac Mérom. – Jachanan (hébr. : Yoqn’am) Carmeli : peut-être le Tell el-Qâmoûn, que l’on atteint d’El-Ledjdjoûn, en continuant de longer le Carmel dans la direction du nord-est. – Rex Gentium Galgal. Hébr. : le roi de Goyim de Gilgal. Ce second nom, qui détermine le premier, ne désigne pas l’ancien camp des Hébreux en face de Jéricho (IV, 19 ; v, 9-10), mais le village actuel de Djeldjoulich, au nord-est de Joppé, au sud de Kefr-Sâba (Antipatris). – Thersa, aujourd’hui Talloûzah, sur une colline rocheuse, au nord-est de Naplouse, dans une très belle situation (cf. Cant. VI, 4)."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/13": {
+   "1": [
+    [
+     "",
+     "DEUXIÈME PARTIE Le partage de la Terre sainte après la conquête. XIII, 1 – XXII, 34."
+    ],
+    [
+     "",
+     "SECTION I. – MENTION SUCCINCTE DU PARTAGE OPERE PRÉCÉDEMMENT PAR MOÏSE À L’EST DU JOURDAIN. XIII, 1-33."
+    ],
+    [
+     "",
+     "1° Dieu ordonne à Josué de partager les provinces de Chanaan entre les tribus qui n’avaient pas encore été dotées. XIII, 1-14."
+    ],
+    [
+     "",
+     "CHAP. XIII. – 1-7. Limites du pays à distribuér. – Josue senex… D’après XXIV, 9, il mourut âgé de cent dix ans ; il devait en avoir alors au moins quatre-vingt-dix. – Terra latissima… quæ necdum… Quoique Josué eût constamment battu l’ennemi en rase campagne et détruit un grand nombre de ses villes, les Chananéens occupaient encore un certain nombre de positions très fortes : circonstance qu’il fallait attribuer en partie au ralentissement de l’ardeur guerrière d’Israël. Cf. XVIII, 31. Vu son grand âge, le fils de Nun ne pouvait plus espérer qu’il achèverait personnellement la conquête ; néanmoins le Seigneur veut que le partage comprenne même les territoires non conquis. – Les vers. 2-6 contiennent la nomenclature de ces territoires. Omnis… Galilæa Philisthiim ; dans l’hébr. : Tous les cercles (ou districts, g’tilôt) des Philistins ; les substantifs « Galilæa » et « Philisthiim » ne devraient donc pas être séparés par une virgule. – Gessuri ne désigne pas ici la même contrée qu’au vers. 11, mais une province située entre les Philistins et l’Égypte (cf. I Reg. XXVII, 8), comme il ressort des mots suivants : a fluvio turbido (hébr. : Sifor). D’après la Vulgate (qui irrigat…), ce fleuve ne serait autre que le Nil, dont les eaux sont troubles durant une partie de l’année ; mais le texte dit simplement : « qui coule devant l’Égypte ; » c.-à-d. à l’est de ce royaume : il s’agit donc du torrent d’Égypte, ou Rhinoculture, l’El-Arisch d’aujourd’hui. Cf. XV, 4, et Num. XXXIV, 5 (Atl. géogr., pl. v). – Usque ad… Accaron (hébr. : 'Égrôn), la plus septentrionale des villes des Philistins, la moderne Akir, à l’est de Yebna, au sud-est de Jaffa. – Terra Chanaan. Hébr. : ce sera tenu pour chananéen ; c.-à-d. que la susdite région était comprise dans les limites du pays de Chanaan, par conséquent de la Terre promise. – In quinque regulos. Le mot hébreu sérèn est un titre réservé dans la Bible aux chefs des Philistins (cf. Jud. III, 3 ; XVI, 5, etc.) ; la Vulgate le traduit quelquefois par « satrape ». Des cinq principautés gouvernées par ces chefs, les trois premières et la cinquième ont été déjà mentionnées (cf. XI, 22) ; Ascalon (en hébreu, 'Ešytân ; en arabe, Askallân) s’élevait en amphithéâtre, comme ses ruines actuelles, sur le bord de la Méditerranée, à quatre heures au nord de Gaza. – Ad meridiem… Hevæi. Dans l’hébreu, le vers. 3 se termine ainsi : « et les Hévéens, » de manière à rattacher ce peuple au district qui vient d’être décrit (comp. Deut. II, 23, où le territoire des Hévéens est, en effet, placé dans la même région que celui des Philistins, au sud de Chanaan). Nous lisons ensuite au vers. 4 : « À partir du sud, toute la terre des Chananéens… » le narrateur va donc signaler un autre groupe de contrées qui n’avaient pas encore été conquises par les Hébreux. Il prend pour point de départ leur frontière méridionale, nous transportant ainsi en pleine Phénicie. – Maara (hébr. : M’ârah, grotte) Sidoniorum, localité qui n’est citée qu’en ce passage. On a cru la retrouver à l’ouest de Sidon, dans la moderne Djezzin, qui possède d’assez nombreuses grottes (en arabe, maghâra). – Usque Apheca, aujourd’hui Afka, à environ 40 kilomètres au nord-est de Beyrout. Cf. XII, 18, et la note. – Ejusque confinia. Dans l’hébr. : et la terre des Guibliens. Le traducteur latin a confondu g’bul, limite, et Gébal, nom d’une des cités les plus célèbres de la Phénicie, la Byblos des Grecs, la Djébail moderne, à environ 8 heures au nord de Beyrout. – Sur Baalgad, voyez la note de XI, 17. – Donec… Émath. Hébr. : jusqu’à l’entrée d’Émath. Cf. Num. XIII, 22, et le commentaire. – Ad aquas Maserephoth : lieu nommé récemment, XI, 8. – Conclusion de l’ordre divin : Ego sum qui delebo… (6a) ; et nunc divide… (7)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Limites des provinces conquises par Moïse à l’est du Jourdain. C’est une répétition tant soit peu développée de XII, 1-6. – Cum qua… De la demi-tribu de Manassé, qui devait occuper un territoire dans la Palestine cisjordanienne (vers. 7), nous passons brusquement à celle qui avait déjà reçu sa part en Basan. – Campestria Medaba… Dibon : aujourd’hui Médaba, Dibán, dans l’ancienne Moabitide. Voyez Num. XXI, 30, et l’Atl. géogr., pl. VII."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Héritage spécial de la tribu de Lévi. – Levi non dedit… À part quelques villes, les Lévites ne reçurent aucune possession matérielle dans la Terre promise ; leur portion fut toute spirituelle : sacrificia et victimæ… Ce trait est solennellement répété au vers. 33, et XIV, 3-4."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "2° Partage des provinces transjordaniennes. XIII, 15-33."
+    ],
+    [
+     "",
+     "Part de la tribu de Ruben. Cf. Num. XXXII, 37-38. – Possessionem tribui… Ruben. Des deux tribus et demie situées au delà du Jourdain, les Rubénites reçurent la portion la plus méridionale et aussi la plus petite. L’Arnon formait leur limite au sud ; leur territoire équivalait à peu près à celui de l’El-Belqâa moderne, encore si fertile (Atl. géogr., pl. VII et XII). – Ab Aroer. La description va du sud au nord (Hesebon, aujourd’hui Hèsbán), en traversant la partie centrale (⟦Medaba⟧). Les autres villes sont citées sans beaucoup d’ordre ; nous les avons déjà rencontrées pour la plupart, soit au chap. XII, 2-3 ; soit aux livres des Nombres, XXI, XXXII, et du Deutéronome, II, III. ⟦Jassa⟧ ne diffère pas de la Jahaz de Num. XXI, 23. Sur ⟦Cédimoth⟧, voyez Deut. II, 26. ⟦Mephaath⟧ est inconnue : elle était à l’est du territoire ; car, d’après saint Jérôme, ⟦Onomasticon⟧, les Romains y établirent un poste militaire pour réprimer les incursions des tribus du désert. ⟦Sarathasar⟧ n’a pas été non plus identifiée ; la vallée où elle était située (⟦in monte convallis⟧) ne différait probablement pas de celle du Jourdain. ⟦Asedoth⟧ devrait être réuni à ⟦Phasga⟧, ces deux noms n’en formant qu’un seul dans l’hébreu (cf. Deut. III, 17). ⟦Bethjesimoth⟧ est appelée « Bethsimoth » au chap. XII, vers. 3. – En résumé, les Rubénites possédaient ⟦universa regna Sehon⟧ (vers. 31), c.-à-d. toute la partie méridionale du royaume de ce prince, la partie nord étant réservée à Gad, vers. 25 et ss., et à Manassé, vers. 30 et ss. – ⟦Cum principibus…⟧ Cf. Num. XXXI, 8. Au lieu de ⟦Hevæum⟧, lisez ⟦Évi⟧, nom propre de personne. – ⟦Balaam… ariolum⟧. Sur ce titre de ⟦qôsen⟧, pris en mauvaise part, voyez la note de Num. XXII, 5-6. – ⟦Jordanis⟧ ⟦fluvius⟧ : limite occidentale des Rubénites, avec la mer Morte."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Part de la tribu de Gad. Cf. Num. XXXII, 34-36. – ⟦Gad… possessionem⟧. Elle correspondait à peu près au Djébel-Adjloûn (⟦Atl. géogr.⟧, pl. XII), et était située immédiatement au nord du territoire rubénite. Ses autres frontières étaient le Jourdain à l’ouest, à l’est les Ammonites, au nord la demi-tribu de Manassé. – ⟦Jazer⟧, à l’ouest de Rabbath-Ammon, actuellement Szir ou Séir. – ⟦Galaad⟧ : ou plutôt la moitié de cette riche province ; l’autre moitié, au nord du Jaboc, appartient à Manassé. Cf. vers. 31, et Deut. III, 12-13. – ⟦Dimidiam partem… Ammon⟧ : c.-à-d. la partie du territoire ammonite qui avait été antérieurement conquise par les Amorrhéens ; mais Dieu ne permit point aux Hébreux d’attaquer ce qui restait. Cf. Deut. II, 19 ; III, 16. – ⟦L’Aroer⟧ du vers. 25 n’est évidemment pas la même que celle du vers. 16, laquelle s’élevait « sur la rive de l’Arnon », bien au sud de ⟦Rabba⟧, ou Rabbath-Ammon, la capitale des Ammonites. Num. XXXII, 34, elle est appelée Aroer-Gad ; son emplacement est inconnu. – ⟦Ramoth, Masphe⟧ ; un seul nom dans l’hébreu : ⟦Rámaj-hammispeh⟧. C’est la Ramoth-Galaad de XX, 8, au nord-ouest de RabbathAmmon ; l’Es-Salt moderne. – Bethonim ne diffère peut-être pas des ruines de Batné, situées au sud-est d’Es-Salt, non loin du Ghôr. – Manaïm : ailleurs « Mahanaïm », le lieu où Jacob vit les « camps » des anges. Cf. Gen. XXXII, 2-3. – Dabir est inconnue ; il ne faut pas confondre cette ville avec son homonyme de XII, 13. – Betharan, au nord de la mer Morte, a conservé identiquement son nom ; Bethnemra, plus au nord, s’appelle Nimrin. Sur Socoth, voyez Gen. XXXIII, 17 ; cette localité n’a pas été identifiée, non plus que Saphon. – Maris Cenereth : le lac de Tibériade."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Part de la demi-tribu de Manassé. Cf. Num. XXXII, 39-42. – Manasse… possessionem : au nord de la tribu de Gad ; le territoire entier du roi Og, et une parcelle de celui de Séhon. Cf. Deut. III, 13 et ss. – À Manaïm : le Jaboc formait donc la frontière méridionale de Manassé. – Universam Basan : province riche et fertile, qui s’étendait à l’est des lacs Mérom et de Galilée. – Vicos Jair : ils étaient situés dans l’Argob. Cf. Deut. III, 4, et le commentaire. – Dimidiam… Galaad : la partie septentrionale, d’après le vers. 25."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Conclusion. – Le partage eut lieu in campestribus Moab, c.-à-d. dans les steppes de Moab, à l’est de l’embouchure du Jourdain."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/14": {
+   "1": [
+    [
+     "",
+     "SECTION II. – PARTAGE DES DISTRICTS CISJORDANIENS. XIV, 1 – XXII, 34."
+    ],
+    [
+     "",
+     "Passage extrêmement précieux pour la géographie de Chanaan à cette époque antique. Les détails abondent, et se font remarquer par une grande précision. Quoique beaucoup de villes n’aient pas encore été identifiées, on en connaît du moins un nombre suffisant pour fixer d’une manière assez exacte la situation des différentes tribus. Il existe souvent des variantes dans l’hébreu, les LXX, la Vulgate et les autres versions anciennes, pour l’orthographe des noms. – Ouvrages à consulter : le Manuel biblique, t. II, nn. 431-444 ; l’Atl. géogr., pl. VII, XI, XII, XIII, XIV, XVI ; V. Guérin, Description de la Palestine : Judée, Samarie, Galilée ; E. Arnaud, la Palestine ancienne et moderne, ou Géographie physique et historique de la Terre sainte, Paris, 1868 ; L.-G. Gratz, Théâtre des événements racontés dans les divines Écritures, Paris, 1869-1870 ; A. Chauvet et E. Isambert, Syrie, Palestine, Paris, 1882."
+    ],
+    [
+     "",
+     "§ I. – La part de Caleb et de la tribu de Juda. XIV, 1 – XV, 63."
+    ],
+    [
+     "",
+     "1° Introduction générale au partage des provinces cisjordaniennes. XIV, 1-5."
+    ],
+    [
+     "",
+     "CHAP. XIV. – 1-2. Sommaire de toute cette seconde section. – Éléazar… et Josue. Éléazar est nommé le premier, en sa qualité de pontife suprême. – Principes familiarum : ils avaient été désignés nommément par Dieu lui-même, un par tribu. Voyez Num. xxxiv, 16-29. – Sorte dividentes. Autre détail réglé depuis longtemps par le Seigneur. Cf. Num. xxvi, 52-56 ; xxxiv, 13. Ce mode de partage était excellent pour empêcher les mécontentements et les jalousies ; de la sorte, chacun tenait son lot de la Providence. Les rabbins disent que l’on employa deux urnes, dont la première contenait les noms des neuf tribus et demie, l’autre l’indication des dix parts : on tirait simultanément un bulletin de chaque urne, et le lot extrait était assigné à la tribu dont le nom était sorti en même temps."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Motif pour lequel les provinces situées en deçà du Jourdain ne furent divisées qu’entre neuf tribus et demie. – 1° Duabus enim… Deux tribus et demie avaient déjà reçu leur héritage à l’est du fleuve. Cf. xiii, 15-32. – 2° D’autre part, les lévites nihil terræ acceperunt… – 3° En défalquant la tribu de Lévi, il ne restait que huit tribus et demie à doter ; mais les descendants de Joseph formaient deux tribus distinctes (in duas divisi), celles de Manassé et d’Éphraïm : par conséquent, neuf tribus et demie attendaient encore leur héritage. Voyez Gen. xviii, 5, où il est raconté de quelle manière Jacob adopta comme siens les deux fils de Joseph. – Levitæ… urbes… Cf. xxi, 1-40 ; Num. xxxv, 1-8. – Ita fecerunt… et diviserunt… Non toutefois en un seul et même jour. Juda obtint sa part à Galgala (vers. 6 ; xv, 1), de même Éphraïm et Manassé (xvi, 1 et ss.) ; les autres tribus ne reçurent la leur qu’un peu plus tard, à Silo (xvii, 1 et ss.)"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° Caleb obtient une portion privilégiée. XIV, 6-15."
+    ],
+    [
+     "",
+     "La requête de Caleb. – Accesserunt… filii Juda. C.-à-d. un certain nombre d’entre eux ; ils viennent appuyer la demande de Caleb, leur proche. – Caleb… Cenezæus. Cette épithète n’indique nullement une communauté d’origine avec la race chananéenne des Cénézéens, Gen. xv, 19 ; elle équivaut le « fils de Cènez ». Comp. xv, 17, où Othoniel, frère de Caleb, est ainsi désigné. D’après II Par. II, 5, 18, ce Cènez descendait d’Hesron, fils de Pharès. – Nosti quid… Aux vers. 6b-11, les considérants de la requête ; au vers. 12, la demande proprement dite. – De me et te in Cadesbarne. Cf. Num. XIV, 24, 30. – Nuntiani… quod mihi verum… Hébr. ; selon ce qui était dans mon cœur ; c.-à-d. d’après mes convictions réelles. – Fratres mei… : les autres espions, à part Josué. – Dissolverunt cor… Littéralement : ils firent fondre le cœur du peuple. Cf. Num. XIV, 1, 4 ; Deut. I, 28. – Juravique Moyses. Ce trait a été omis aux passages parallèles des Nombres (XIV, 20 et ss.) et du Deutéronome (I, 34-36) ; il est raconté en cet endroit pour la première fois. – Quadraginta et quinque anni… Lorsque Caleb reçut cette divine promesse, l’on n’était qu’à la deuxième année depuis l’Exode ; ensuite il y avait en les trente-huit ans de pérégrinations à travers le désert : en retranchant 38 de 45, on voit que sept autres années s’étaient écoulées depuis le passage du Jourdain. Cf. XI, 18, et l’explication. – Hodie octoginta quinque : les quarante ans du vers. 7, et les quarante-cinq du vers. 10. – Sic valens (vers. 11)… Caleb insiste sur la merveilleuse préservation de ses forces et de ses facultés. – Tam ad bellandum quam… Dans l’hébreu : Tant pour sortir que pour entrer ; locution proverbiale, expliquée précédemment (cf. Num. XXVII, 17 ; Deut. XXXI, 2). – Da… montem istum. Hébron (vers. 13) est, en effet, bâtie sur la partie la plus élevée des montagnes de Juda (Atl. géog., pl. XVIII). – In quo Énacim… urbes magnæ… Caleb, Josué et les autres espions connaissaient ces détails par leur expérience personnelle. Cf. Num. XIII, 28, 33. – Si forte (hébr. : 'ulai) n’exprime pas un doute ; c’est une formule délicate et modeste pour marquer une pleine confiance dans le secours de Dieu. – Et potuero delere… D’après XI, 21 et ss., Josué avait déjà chassé les Énacim du district d’Hébron ; mais ils y étaient ensuite rentrés. Il était réservé à Caleb de les expulser à tout jamais."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Josué accède au désir de Caleb. – Benedixit : en faisant des souhaits pour la réussite de cette difficile entreprise. – Quia secutus est (vers. 14)… Comme Caleb lui-même, vers. 8 et 9, le narrateur insiste sur le motif qui lui avait mérité une aussi belle récompense. – Fuit Hebron Caleb : non seulement la ville, mais tout le district qui en dépendait. Cf. XV, 15 : I Par. II, 42, 44, etc. – Ante… Cariath-Arbe. C.-à-d. la ville d’Arbé. Cf. XV, 13, et Gen. XXIII, 2. Le nom primitif était Hebron ; Caleb le rétablit, à la place de celui que les Énacim avaient imposé à la cité en l’honneur de leur ancêtre. – Adam maximus… Étrange traduction. Il faudrait : (lequel Arbé) était un homme très grand parmi les Énacim. 'Adam est ici un nom commun. – Terra cessavit… Cf. XI, 13, où nous avons déjà trouvé cette formule. Le partage put donc se faire pacifiquement."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/15": {
+   "1": [
+    [
+     "",
+     "3° Limites du territoire de Juda. XV, 1-12."
+    ],
+    [
+     "",
+     "CHAP. XV. – 1. Désignation générale de la frontière sud de Juda. – A termino Édom… Le territoire de la tribu de Juda rejoignait au sud-est celui de l’Idumée ; il touchait, au sud et au sud-ouest, le désert de Sin, c.-à-d. la partie septentrionale du désert de Pharan (cf. Num. XIII, 12, et le commentaire), et il embrassait usque ad extremam…, jusqu’à l’extrême sud de la Palestine (Atl. géogr., pl. V et VII)."
+    ],
+    [
+     "",
+     "Avant d’énumérer les villes principales de la tribu de Juda, l’écrivain sacré raconte comment Caleb prit possession de celles qui formaient sa part personnelle. Nous retrouverons cet épisode au livre des Juges, I, 10-20, avec quelques variantes."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Détails de la frontière sud. C’est, avec quelques nuances, le tracé qui a été déjà donné au livre des Nombres, xxxiv, 3-5 (voy. l’explication). – Initium ejus… La limite est marquée de l’est à l’ouest, depuis la pointe méridionale de la mer Morte (a summitate), appelée métaphoriquement une « langue » (et a lingua…), parce qu’elle va se rétrécissant de plus en plus. – Contra ascensum Scorpionis : vraisemblablement la passe d’Es-Safa (Atl. géogr., pl. XII). – Pertransit in Sina : on lit « Sennaa » au passage parallèle des Nombres ; localité inconnue. – In Cadesbarne : la plus célèbre des stations du désert, après celle du Sinaï ; aujourd’hui Aïn-Kudes ou Aïn-Kadis. Voyez la note de Num. XIII, 27. – ⟦Esron, Adar, Carcaa, Asemona⟧ n’ont pas été identifiées ; ces localités étaient à l’ouest de Cadèsbarné. – ⟦Ad torrentem Ægypti⟧ : l’ouadi El-Arisch (comp. XIII, 3, et l’explication), jusqu’au lieu où il se jette dans la Méditerranée."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Frontière orientale. – ⟦Mare…⟧ : c.-à-d. la mer Morte dans toute son étendue, du sud au nord, usque ad extrema (l’embouchure) ⟦Jordanis⟧."
+    ],
+    [
+     "",
+     "Frontière septentrionale (⟦ea quæ… ad aquilonem⟧), de l’est à l’ouest. – ⟦A lingua…⟧ : cette fois, la pointe nord. – ⟦Beth-Hagla⟧ : aujourd’hui Aïn-Hadjla, entre Jéricho et le Jourdain, au sud de Galgala. – ⟦Ab aquilone in Beth-Araba⟧. Plutôt : (elle passe) au nord de Bétharaba ; localité située, d’après ce passage et le vers. 61, dans le désert de Juda, entre Beth-Hagla et les montagnes qui se dressent à l’ouest. – ⟦Ad lapidem Boen⟧. Ce ⟦Bohân⟧ (hébr.) était un Rubénite (⟦filii Ruben⟧), qui avait sans doute accompli en cet endroit quelque action d’éclat ; de là l’érection d’une pierre en son honneur. Le lieu ainsi désigné occupait une situation plus élevée que Bétharaba, comme l’indique le verbe ⟦ascendens⟧. – ⟦Ad terminos Debera⟧. Dans l’hébreu : la limite monte à Debir. Il ne faut pas confondre ce village avec Dabir du vers. 15, ni avec la cité royale conquise par Josué, x, 29. Il existe un ouadi de ce nom dans la montagne, entre Jéricho et Jérusalem. – ⟦De valle Achor⟧. Voyez VII, 26, et le commentaire. – ⟦Ascensionis Adommin⟧ : le Talat ed-Doumm, au nord-est de Jérusalem (⟦Atlas géogr.⟧, pl. XVI), sur la route de cette ville à Jéricho ; endroit sauvage où Notre-Seigneur Jésus-Christ localise la parabole du bon Samaritain (Luc. x, 30) : on l’appelait encore, au temps de saint Jérôme, ⟦Maledomim⟧, abréviation évidente des mots hébreux ⟦ma’aleh⟧ ⟦Adommin⟧, que nous lisons ici même, et qui signifient « la montée des Rouges ». Ce nom provenait soit de quelques roches rougeâtres, soit du sang « qui in illo loco a latronibus funditur », comme le présume saint Jérôme. « La route s’élève rapidement, par un contrefort escarpé et coupé à pic, sur l’ouadi El-Qelt, qui s’enfonce de plus en plus profondément entre deux murailles presque verticales de rochers gigantesques : » ces lignes expliquent les mots ⟦ab australi parte torrentis⟧. – ⟦Fons Solis⟧ : d’après la plupart des interprètes, la fontaine des Apôtres, ou Aïn el-Haoudh, à environ trois quarts d’heure de Jérusalem, sur la route de Jéricho. – ⟦Ad fontem Rogel⟧ (⟦Aïn Rogel⟧, fontaine du Foulon) : le Bir-Eyoub actuel, ou puits de Job, à l’angle sud-est de Jérusalem, un peu au-dessous de l’endroit où la vallée d’Hinnom rejoint celle du Cédron (⟦Atl. géogr.⟧, pl. XV). – ⟦Per convallem filii Ennom⟧ (hébr. : ⟦gé ben Hinnom⟧). Aillenrs, nous lisons : vallée des fils d’Ennom (cf. IV Reg. XXIII, 10 ; Jer. XIX, 2, etc.) ; puis, par abréviation : vallée d’Ennom (voir deux lignes plus bas, et Neh. XI, 30). Cet Ennom était peut-être un héros, dont le nom avait été donné au ravin escarpé qui commence à l’est de la porte de Jaffa, et qui contourne au sud la colline de Sion. De la forme ⟦Geennom⟧, dérive, par l’intermédiaire du grec ⟦γένα⟧, le mot géhenne, qui servit plus tard à désigner l’enfer, à cause des abominations qui se passèrent dans cette vallée. Cf. III Reg. XI, 7 ; IV Reg. XVI, 3 ; Matth. V, 22, etc. – ⟦Jebusei…⟧, ⟦hac est Jerusalem⟧. La future capitale juive porta, en effet, le nom de Jébus. Cf. Jud. XIX, 11 ; I Par. XI, 4. La limite passant ⟦ad meridiem⟧, la ville était laissée en dehors du territoire de Juda, et appartenait à la tribu de Benjamin. – ⟦Inde… ad verticem montis⟧ : c.-à-d. au sommet de la colline qui domine Jérusalem à l’ouest. – ⟦In summitate vallis Raphaim⟧. Cette plaine des Géants (voyez la note de Gen. XIV, 5), ainsi nommée en souvenir de la race gigantesque qui l’avait autrefois habitée, commence à peu près au même point que la vallée d’Ennom ; elle se dirige vers le sud, du côté de Bethléem ; elle est longue d’une lieue environ et assez fertile (⟦Atl. géogr.⟧, pl. XVI). – ⟦Fontem Nephtoa⟧ : aujourd’hui Lifta, au nord-ouest et à une heure de Jérusalem ; on y trouve une belle fontaine. – ⟦Montis Éphron⟧ : cette montagne n’est pas mentionnée ailleurs, et elle n’a pas été identifiée. – ⟦Baala, quæ… Cariathiarim⟧. Probablement Qariet-el-Énab, à trois lieues au nord-ouest de Jérusalem (voir la note de IX, 17). Baala devait être son nom chananéen primitif. – ⟦Ad montem Seir⟧ : non pas les montagnes iduméennes, évidemment ; peut-être la montagne escarpée, rocheuse, qui s’élève au nord-ouest de Qariet-el-Énab, près de Saris. – ⟦Montis Jarim⟧, ou la montagne « bolsée ». – ⟦Cheslon⟧ ne diffère pas de la Késla moderne, gracieusement bâtie sur une hauteur, à l’ouest de Jérusalem en ligne droite. – ⟦Bethsames⟧ : actuellement Aïn-Schems, au sud-ouest de Késla. – ⟦Thamna⟧ : Tibneh, non loin d’Aïn-Schems, toujours dans la direction du sud-ouest. Il existait d’autres villes du même nom dans les montagnes soit de Juda (vers. 57), soit d’Éphraïm (XIX, 50). – ⟦Contra aquilonem… Accaron⟧ : la plus septentrionale des grandes cités des Philistins. Voyez XIII, 3, et l’explication. – ⟦Sechrona⟧ est inconnue. Le mont ⟦Baala⟧ représente la ligne de collines peu élevées qui longent la côte de la Méditerranée. – ⟦Jebneel⟧ : maintenant Yebna, à quatre heures au sud de Jaffa, à une demi-heure du rivage."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Limite occidentale (⟦magni maris… finc⟧) et conclusion."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "4° Caleb occupe le district qui lui avait été donné par Josué. XV, 13-20."
+    ],
+    [
+     "",
+     "Prise d’Hébron. – ⟦Caleb vero dedit…⟧ Le sujet est facile à suppléer, d’après XIV, 13. – ⟦Cariath-Arbe patris…⟧ C.-à-d. : la ville d’Arbé, lequel était père d’Énac (note de XIV, 15). – ⟦Tres filios Énac…⟧ : ils ont été mentionnés Num. XIII, 22. Il est possible que leurs noms représentent leurs descendants, formant trois familles puissantes."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Prise de Dabir. – ⟦Venit… ad Dabir⟧. Sur cette ville, voyez XI, 28, et le commentaire. – Prius… Cariath-Sepher ; littéralement : la ville du livre. – Dixitque Caleb… Promesse encourageante, semblable à celle que fit plus tard Saül au sujet de Gollath, I Reg. XVII, 25. – Othoniel deviendra bientôt le premier des juges d’Israël, Jud. III, 7 et ss. – Dedit ei Axam… La loi mosaïque n’interdisait pas le mariage entre cousins."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "La part d’Othoniel. – Cum pergerent. Hébr. : Tandis qu’elle venait ; c.-à-d. lorsque Axa allait d’Hébron à Dabir, pour habiter avec Othoniel. – Suasa est a viro… Le texte dit, au contraire : Elle le persuada de demander… Au passage parallèle, Jud. I, 14, nous lisons : le champ, avec l’article ; le champ rendu célèbre par cet incident. – Suspiravitque ut sedebat… Plutôt : et elle sauta à bas de l’âne. Acte de déférence et de respect ; comp. Gen. XXIV, 64, et la note. – Da mihi… Elle formule elle-même la demande qu’Othoniel d’avait sans doute pas osé adresser à Caleb. – Benedictionem : une bénédiction matérielle, un présent. Cf. Gen. XXXIII, 11 ; IV Reg. V, 15, etc. – Terram australem et arentem. Bonne traduction du mot négeb, qui n’est pas ici un nom propre désignant le sud de la Palestine (cf. vers. 4, 21). – Irriguam. Hébr. : des sources d’eaux. – Irriguum superius… inferius. Le champ en question devait être sur le flanc d’une colline, et posséder deux sources d’eaux vives, l’une au sommet, l’autre en bas."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "5° Liste des villes de la tribu de Juda. XV, 20-63."
+    ],
+    [
+     "",
+     "Transition."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Les cités du Négeb (Vulg. : meridie). Ce district consiste en une plaine ondulée, couverte de maigres pâturages ; il tient le milieu entre le désert et la région montagneuse (vers. 48, 61). – Ab extremis partibus. L’énumération commence par les villes situées à l’extrémité sud-est du territoire de Juda, non loin de l’Idumée. – Premier groupe, comprenant neuf cités (vers. 21-23 : Cabseel…, Jethnam), dont aucune n’a été retrouvée. Cadès n’a rien de commun avec Cadès-barné. – Second groupe, vers 24-25 : cinq villes (Ziph…, Asor), également inconnues ; on a cependant proposé d’identifier Carioth au village de Karyétén, bâti au sud-est d’Hébron, sur le chemin de l’ouadi Mouça. – Troisième groupe, vers. 26-28 : neuf villes (Amam…, Baziothia), dont la plupart sont demeurées inconnues. Molada est représentée par le Tell Milh (ou Mólab), au sud d’Arad, sur la route d’Hébron à Alla. Bersabée a à peine changé de nom et s’appelle aujourd’hui Bir-es-Sébâ (à l’ouest de Molada). Voyez la note de Gen. XXI, 28-32a. – Quatrième groupe, vers. 29-32 : treize villes (Baala…, Remmon). Harma est l’« Herma » de XII, 14, l’« Horma » de Num. XIV, 45 ; Sicéleg, donnée plus tard à David par le roi philistin Achis (I Reg. XXVII, 6), est probablement identique aux ruines de Zaheilika, récemment découvertes à l’est de Gaza ; Medemena ne diffère peut-être pas de Maân Djoûnés, à quatre lieues au sud de Gaza. Remmon : aujourd’hui Oumm-er-Roummânim, à trois heures au nord de Bersabée. Les autres villes sont inconnues. – Récapitulation des villes du Négeb, vers. 32b : viginti novem. Et pourtant, nous comptons en réalité trente-six noms. Mais il est possible qu’une erreur se soit glissée dans les lettres qui marquaient les chiffres ; possible aussi que quelques-uns de ces noms doivent être réunis deux à deux, de façon à ne désigner qu’une seule et même ville. Nous retrouverons plus loin cette même difficulté."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Villes de la S’félah (Vulg. : in campestribus), c.-à-d. de la riche plaine qui s’étale au bord de la Méditerranée, au nord de Gaza. – Premier groupe, vers. 33-36 : quatorze villes, situées au nord-est de la S’félah. Estaol : aujourd’hui Aschouâ, village de 300 habitants, à quelques kilomètres au sud de Latroûn. Sarea : Sára, non loin d’Aschouâ, au sud ; c’est là que naquit Samson, Jud. XIII, 2. Zanoe : les ruines de Zanoûa, à l’est de Sára, marquent son emplacement. Enaim (« les deux sources ») était, d’après le texte hébreu de Gen. XXXVIII, 14 (voyez la note), entre Adullam et Thamna. Jerimoth : Yarmouk, à 15 kilomètres au nord de Beit-Djibrin. Adullam : voyez le commentaire de XII, 15. Socho : Chouêikeh, un peu au sud de Yarmouk. Azéca a été mentionnée plus haut, x, 10. Gedera : probablement Khatra, au sud d’Akîr ou Accaron. Nous ne citons pas les autres villes, qui sont inconnues. Quatuordecim : il y en a quinze ; les LXX suppriment la dernière, Gederothaim. – Second groupe, vers. 37-41 : seize villes, au centre de la S’félah. Magdalgad : d’après plusieurs palestinologues, El-Medjdel, à l’est d’Ascalon. Sur Lachis et Églon, voyez le commentaire de x, 3. Chebbon : peut-être Kebêbé, au sud-ouest de Beit-Djibrin. Bethdagon, c.-à-d. la maison de Dagon, l’idole célèbre des Philistins. Maceda a été nommée antérieurement, x, 16. – Troisième groupe, vers. 42-44 : neuf villes, dans la partie méridionale de la S’félah. Labana est la même que Lebna de x, 29. Nesib : les ruines de Beit-Nasib, à l’est de Beit-Djibrin. Ceila : le village de Kîla, au nord de Nésib. Achzib : Kesâba, à cinq lieues au sud-ouest de Beit-Djibrîn ; cf. Gen. xxxviii, 5. Maresa : Khirbet Meraseh, au sud de Beit-Djibrîn. – Quatrième groupe, vers. 45-47 : trois cités philistines, bâties non loin de la mer : Accaron, Azotus, Gaza. Cf. x, 41 ; xi, 21 ; xiii, 3, et les commentaires."
+    ]
+   ],
+   "48": [
+    [
+     "",
+     "Les villes de la montagne, ou du massif central qui formait la plus grande partie du territoire de Juda. Ce massif commence un peu au-dessous d’Hébron ; il consiste en un plateau calcaire ondulé, dont l’altitude moyenne est de 700 mètres : un village ou des ruines apparaissent presque sur chaque sommet. À l’ouest, il descend peu à peu dans la šᵉfêlah ; à l’est, il tombe rapidement dans la vallée de la mer Morte (Atlas géogr., pl. vii et les profils de la pl. xviii). – Premier groupe, vers. 48-51 : onze villes, au sud-ouest de la montagne de Juda. Samir : Soumra, à cinq heures au sud-ouest d’Hébron. Jether (hébr. : Yaṭṭir) : Attir, au sud de la même ville. Socoth : Souéïkeh, légèrement au nord d’Attîr. Cariathsenna, hæc est Dabir : voyez la note du vers. 15, et x, 38. Anab : autre cité des Énacim (xi, 21), qui existe encore sous le même nom, à l’est de Dabir. Istemo : aujourd’hui Semoûa, au sud d’Hébron, non loin de Souéïkeh. Anim : probablement El-Ghouéïr, encore un peu plus au sud. – Deuxième groupe, vers. 52-54 : neuf villes, situées au nord du groupe précédent, aux alentours d’Hébron. Ruma (hébr. : Dumah) : Ed-Daoumeh, près d’Hébron, au sud-est. Beththaphua : Et-Tiffouh, au nord-ouest. Sur Cariath-Arbe…, Hebron, voyez le vers. 13, et xiv, 15. – Troisième groupe, vers. 55-57 : dix villes, plus rapprochées du désert et à l’est des deux premiers groupes."
+    ],
+    [
+     "",
+     "Maon : la Maïn actuelle, à l’est d’Istémo. Carmel : Kourmoul, au nord de Maon. Ziph (qu’il ne faut pas confondre avec son homonyme du vers. 24) : Tell Zif, au nord de Carmel. Jota : Yutta, à l’est de Carmel. Thamna : non plus Tibneh, comme au vers. 10, mais la localité mentionnée Gen. xxxviii, 12-14. – Quatrième groupe, vers. 58-59 : six villes, au nord d’Hébron. Halhul : la localité de même nom située à environ 5 kilomètres d’Hébron, sur la route de Jérusalem. Bessur : Beit-Sour, à l’ouest d’Halhul. Gédor : Djédour, un peu plus au nord. Bethanoth : peut-être Beit-Ainodm, dans les mêmes parages, à une heure et demie au nord d’Hébron. – Cinquième groupe, vers. 60 : deux villes à l’ouest de Jérusalem. Cariath-Baal, autre nom de Cariathiarim ; voyez le vers. 9. Arebba est inconnue. – Entre les vers. 59 et 60, la traduction des LXX insère un autre groupe, composé de villes situées dans le voisinage immédiat de Jérusalem : Θεκὼ, καὶ Ἔρραθά, αὕτη ἐστιν Βαιθλέεμ, καὶ Φαγὼρ, καὶ Αἰτὰν, καὶ Κουλὸν, καὶ Τατὰμ, καὶ Θωβὴς, καὶ Καρὲμ, καὶ Γαλὲμ, καὶ Θεθὴρ, καὶ Μανοχώ. On a souvent regardé ce passage comme une interpolation ; néanmoins, de graves auteurs croient à son authenticité primitive, ne pouvant supposer que les villes d’un district des plus intéressants aient été complètement passées sous silence ; ils supposent donc une omission, provenant d’une erreur de copiste. Parmi ces localités, plusieurs subsistent encore sous les noms de Téqoua, de Bethléem, de Kolonieh, de Saris, d’Aïn-Kärim et de Bittîr (Atlas géogr., pl. xii et xvii)."
+    ]
+   ],
+   "61": [
+    [
+     "",
+     "Villes du désert de Juda. Ce désert est situé entre le plateau central et la mer Morte : c’est, pendant la plus grande partie de l’année, une solitude sauvage, aride et brûlée. – Un seul groupe, de six villes. ⟦Betharaba⟧ a été déjà citée au vers. 6. ⟦La civitas Salis⟧ (hébr. : ⟦'Ir hammélah⟧) était sans doute vers l’extrémité sud-ouest de la mer Morte, dans la vallée dite du Sel (cf. II Reg. VIII, 13 ; IV Reg. XIV, 7, etc.). ⟦Engaddi⟧ : aujourd’hui Aïn-Djedy, sur la rive occidentale de la mer Morte. Cf. Gen. XIV, 7."
+    ]
+   ],
+   "63": [
+    [
+     "",
+     "Conclusion. – L’historien termine cette nomenclature en ajoutant que Juda ne réussit point à chasser de la citadelle de Sion la race puissante des Jébuséens (cf. x, 1 ; xi, 13). Cette gloire était réservée à David, I Par. II, 3-9. En attendant, les fils de Juda et ceux de Benjamin (cf. Jud. I, 8, 21) se contentèrent d’occuper la ville basse (⟦Atl. géogr.⟧, pl. XIV)."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/16": {
+   "1": [
+    [
+     "",
+     "§ II. – ⟦La part des fils de Joseph.⟧ XVI, 1 – XVII, 18."
+    ],
+    [
+     "",
+     "Les tribus issues de Joseph reçurent providentiellement leur portion de territoire aussitôt après la tribu de Juda, avec laquelle elles partageaient la prééminence. Cf. Gen. XLIX ; I Par. V, 2."
+    ],
+    [
+     "",
+     "1° Délimitation générale de leur domaine, du côté du sud. XVI, 1-4."
+    ],
+    [
+     "",
+     "CHAP. XVI. – 1-4. ⟦Cecidit⟧. Dans l’hébr. : sortit (de l’urne). Cf. XIX, 1, 10, etc. – ⟦Filiorum Joseph⟧."
+    ],
+    [
+     "",
+     "C.-à-d. Éphraïm et Manassé ; on associe d’abord ces tribus-sœurs, avant de décrire isolément chacun de leurs domaines. – Point de départ du tracé : ab Jordane contra Jericho. Les mots ⟦aquas ejus⟧ désignent la fontaine d’Élisée, ou Aïn-es-Soultân, qui coule abondante auprès de Jéricho. Cf. IV Reg. II, 19. – ⟦Solitudo⟧ est une apposition à « sors » ; il s’agit du désert de Bethaven (ainsi qu’il est appelé plus loin, XVIII, 12), situé au nord de celui de Juda. – ⟦De Jericho ad montem Bethel⟧. De la basse plaine de Jéricho, nous sommes conduits tout d’un coup au sommet du plateau central. La limite devait suivre un des ravins profonds qui sillonnent ce district, par exemple l’ouadi Souéinit, ou l’ouadi Harith (⟦Atl. géogr.⟧, pl. XVI). – ⟦De Bethel Luza⟧ : deux villes très rapprochées l’une de l’autre. Voyez Gen. XXVIII, 19, et le commentaire. – ⟦Terminum Archi⟧. Hébr. : de l’Archite ; race chananéenne inconnue. Cf. II Reg. XV, 32 ; XVI, 16, où Chusaï, l’ami de David, est surnommé Archite. – ⟦Ataroth⟧ : le nom complet était ⟦Ataroth-Addar⟧, vers. 5, et XVIII, 13 ; aujourd’hui Attourah, petit village à 40 minutes au sud-est d’El-Bireh. – ⟦Descendit⟧, après avoir traversé le plateau. – ⟦Japhleti⟧ : autre nom dont l’origine est perdue. Cf. I Par. VII, 32-33, où il est encore reproduit. – ⟦Bethoron inferioris⟧, aujourd’hui Bét-Our el-Tahta ; voyez la note de x, 10. – ⟦Gazer⟧ : aujourd’hui Tell-Djézer (cf. x, 33). – ⟦Mari magno⟧ : limite extrême du côté de l’ouest. des fils de Manassé. – Premier fait, vers. 1 : les fils de Machir, installés dans les provinces de Galaad et de Basan. Cecidit autem… ; mieux : Il y eut aussi une part… « Aussi, » c.-à-d. : bien que cette tribu eût déjà reçu un vaste territoire de l’autre côté du fleuve. Cf. XIII, 29-32. – Second fait, vers. 2 : autres descendants mâles de Manassé. Ceux-ci, divisés en six familles (filiis Abiezer, … Helec…), reçurent leur part à l’ouest du fleuve. On ajoute : isti… mares ; car on va parler de filles héritières. – Troisième fait, vers. 3-4 : les filles de Salphaad et la décision prise à leur égard. Sur cet épisode, voy. Num. XXVII, 1 et ss – Conclusion et récapitulation, vers. 5-6. Funiculi… decem. C.-à-d. dix lots dans la Palestine cisjordanienne ; dont cinq pour les branches où il existait des descendants mâles (cf. vers. 2), et un sixième, le lot d’Hépher, subdivisé en cinq autres portions, pour chacune des petites-filles de ce personnage (filiæ enim…)."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "2° La part spéciale d’Éphraïm. XVI, 5-10."
+    ],
+    [
+     "",
+     "Le territoire des fils de Joseph est maintenant divisé en deux parts : l’une au sud, pour Éphraïm ; l’autre au nord, pour Manassé, Éphraïm a la préséance sur Manassé, comme Jacob l’avait prédit, Gen. XLVIII, 20 et ss."
+    ],
+    [
+     "",
+     "Frontière méridionale du territoire d’Éphraïm. Résumé rapide des vers. 1-3 ; car c’est tout à fait la même limite. – ⟦Bethoron superiorem⟧, ou ⟦Beït-Our el-Foqâ⟧ (note de x, 10). Le vers. 3 parlait du Béthoron inférieur, ce qui s’explique par le voisinage des deux localités."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Quelques villes du territoire de Manassé cédées à Éphraïm. – ⟦Urbesque⟧… Elles ne sont pas nommées ici, mais la liste en existe I Par. VII, 29. – ⟦Et non interfecerunt⟧… Même remarque qu’au sujet de Juda, XV, 63."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/17": {
+   "1": [
+    [
+     "",
+     "3° Le territoire de la demi-tribu de Manassé à l’ouest du Jourdain. XVII, 1-13."
+    ],
+    [
+     "",
+     "Introduction, qui rappelle quelques faits antérieurs relativement à l’héritage"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Limites de la demi-tribu de Manassé à l’ouest du Jourdain. – 1° La frontière du sud (7-10°) était naturellement identique à la frontière septentrionale d’Éphraïm ; aussi rencontrons-nous plusieurs des noms signalés plus haut, XVI, 6-8. Elle est décrite de l’est à l’ouest. On a cru reconnaître Aser dans le village de Téyâsir, à six heures au nord de Sichem, sur la route qui va de cette ville à Bethsân. In sorte Manasse (vers. 8)… : c.-à-d. que le territoire de Taphua appartenait à Manassé, la cité même à Éphraïm. Cf. XVI, 8. Ab austro, ab aquilone : au sud du torrent s’étendait le territoire d’Éphraïm ; au nord, celui de Manassé. – 2° Frontière occidentale, 10° : la Méditerranée formait, de ce côté, la limite des deux tribus (utramque). – 3° Frontières du nord et de l’est, 10° : au nord, le territoire d’Aser ; à l’est et au nord-est, celui d’Issachar."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Quelques villes cédées à Manassé dans les districts d’Issachar et d’Aser. – Bethsan : dans la vallée du Jourdain, sur la rive droite ; on l’appela plus tard Scythopolis (Judith, III, 10 ; II Mach. XII, 29). Son nom actuel est Beisán. – Jeblaam, non loin de Mageddo, d’après IV Reg. IX, 27 ; la Βελαμών du livre de Judith, IV, 4 ; VII, 3, etc. ; peut-être Bélamah, à une demi-heure de Djénin. – Dor : Tantourah (cf. XI, 2 ; XII, 28). – Endor : l’Endour actuelle, entre le Thabor et le petit Hermon ; localité fameuse dans l’histoire de Saïli, I Reg. XXVIII, 7. – Sur Thenac et Mageddo, voyez la note de XII, 21. – Tertia pars urbis Nopheth. L’hébreu exprime un tout autre sens : « trois districts, » ou « trois hauteurs » ; c.-à-d. les trois villes nommées en dernier lieu. – Nec potuerunt (vers. 12-13)… Comme Juda, XV, 63, et comme Éphraïm, XVI, 10."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "4° Les fils de Joseph réclament un territoire plus considérable. XVII, 14-18."
+    ],
+    [
+     "",
+     "La plainte, arrogante et injustifiable. – Locutique… : après avoir reçu leur territoire. – Possessionem sortis… unius. On les avait comptés d’abord comme une seule tribu (XVI, 1 et ss.), et la part qui leur était échue avait été divisée ensuite en deux lots (XVI, 5 et ss. ; XVII, 1 et ss.). – Cum tantæ multitudinis. Exagération étrange. Au second recensement, Éphraïm ne comptait que 32 500 guerriers ; Manassé en avait 52 700 ; mais du total (85 200) il faut retrancher une moitié de la tribu de Manassé, ce qui le réduit à environ 50 000 ; or les tribus de Dan, d’Issachar et de Juda, étaient plus considérables. Cf. Num. XXVI, 22, 25, 43."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Première réponse de Josué. – Ad quos… ait : non sans une certaine ironie (si populus…). – Ascende in silvam. La « montagne d’Éphraïm », ainsi qu’elle est appelée en cet endroit par anticipation, était couverte de forêts, dont il reste encore quelques traces. Cf. I Reg. XIV, 25 ; II Reg. XVIII, 6, etc. – Succide tibi spatia : en défrichant tout ce qu’ils pourraient enlever de ces bois aux races qui les occupaient alors."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Objection des fils de Joseph. – Non poterimus… Dans l’hébreu : La montagne ne nous suffira pas. Ils reviennent donc à leur premier dire ; leur objection porte sur les plaines de leur territoire, et ils prétendent qu’ils ne pourront s’en emparer, à cause des chars de fer (c.-à-d. bardés de fer) dont leurs adversaires étaient munis. Cf. XI, 6-9. – In terra campestri : le Ghôr, où s’élevait Bethsan, et surtout la vaste plaine de Jezrael, encerclée par le Carmel, les monts Gelboé et les collines de Galilée (mediam… vallem). La ville qui a donné son nom à cette plaine occupait une situation magnifique ; Zéraïn, qui lui a succédé, est un bourg assez misérable."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Seconde réponse de Josué. – Populus multus… Prenant cette fois un ton grave et pressant, il engage les suppliants à marcher sans crainte à l’ennemi. – Poteris ultra…, cum… Dans l’hébreu : Et ses issues (de la forêt) seront à toi, et tu chasseras le Chananéen, bien qu’il ait des chars de fer et qu’il soit vaillant. C.-à-d. que, de leurs montagnes en partie déboisées, les fils de Joseph pourront s’élancer sur les Chananeens de la plaine et les refouler."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/18": {
+   "1": [
+    [
+     "",
+     "§ III. – Part de la tribu de Benjamin. XVIII, 1-28."
+    ],
+    [
+     "",
+     "D’après les vers. 1 et ss., le partage fut interrompu pendant quelque temps et repris à Silo."
+    ],
+    [
+     "",
+     "1° Les districts qui restaient encore à distribuer sont étudiés et divisés en sept parts. XVIII, 1-10."
+    ],
+    [
+     "",
+     "CHAP. XVIII. – 1. Le tabernacle est transféré à Silo. – In Silo : aujourd’hui Séiloun, masse de ruines que l’on voit un peu à l’est de la route qui va de Jérusalem à Naplouse, à cinq heures de cette dernière ville. Silo était sur le territoire d’Éphraïm. – Ibique fixerunt… La plus grande partie du pays de Chanaan ayant été conquise, il convenait de ne pas laisser le tabernacle à Galgala, dans un coin éloigné, mais de le dresser au centre de la Terre sainte, pour qu’il fût accessible à toutes les tribus. Il y resta jusque vers la fin de la judicature d’Héli. Cf. I Reg. IV, 3-4. 2-10. Josué fait étudier et diviser en sept lots les districts qui n’avaient pas encore été distribués. – Remanserant autem… Les sept tribus étaient celles de Benjamin, de Siméon, de Zabulon, d’Issachar, d’Aser, de Nephthali et de Dan. – Marcetis ignavia. Après l’enthousiasme des premiers triomphes, les Hébreux s’étaient promptement lassés de la guerre ; en outre, habitués à la vie nomade, il leur en coûtait peut-être d’avoir désormais des établissements fixes. – Eligite… ternos viros : une commission de vingt et un membres, dont le rôle est bien défini par les mots circumeant, describant. Ils n’avaient pas à faire un mesurage en règle, mais à examiner sur place le caractère, les ressources, les villes de chaque région, et à diviser le tout en sept portions (dividite…, vers. 5). – Judas…, domus Joseph… Josué rappelle toutefois que rien ne devra être changé aux lots précédemment distribués ; il rappelle en outre que les Lévites n’auront pas de part spéciale, et que les autres tribus ont déjà reçu leur domaine au delà du Jourdain. – Misit sortes coram Domino : devant le tabernacle."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "2° La part de Benjamin. XVIII, 11-28."
+    ],
+    [
+     "",
+     "Situation générale du lot de cette tribu : inter… Juda et filios Joseph ; d’une manière plus précise : entre Juda et Ephraim (Atlas géogr. pl. VII)"
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Limites du territoire de Benjamin. – 1° Frontière du nord, vers. 12-14. Naturellement elle coïncidait avec la limite méridionale de la tribu d’Éphraïm, xvi, 1 et ss. (voyez le commentaire). Nous ne trouvons ici qu’un nom nouveau : ⟦Bethaven⟧, localité voisine de Béthel (cf. vii, 2). – 2° Frontière du sud (vers. 15-19), qui, de son côté, se confondait avec la limite septentrionale de Juda. Cf. xv, 5-9, et le commentaire. Seulement, ici le tracé va de l’ouest à l’est."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/19": {
+   "1": [
+    [
+     "",
+     "§ IV. – ⟦Territoire des six autres tribus.⟧ XIX, 1-53."
+    ],
+    [
+     "",
+     "Le narrateur glisse plus rapidement sur ces derniers lots."
+    ],
+    [
+     "",
+     "1° La part de Siméon. XIX, 1-9."
+    ],
+    [
+     "",
+     "CHAP. XIX. – 1-2°. La situation du territoire de Siméon. – ⟦Sors secunda⟧ : dans le partage qui eut lieu à Silo, le premier lot était échu à Benjamin. Cf. xviii, 1, 10, 11. – ⟦In medio possessionis… Juda⟧. Juda avait trouvé son domaine trop large (vers. 9), et par suite trop exposé aux incursions hostiles des peuplades du sud et de l’ouest ; il fut donc dédoublé, et Siméon en obtint la partie la plus méridionale."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Liste des principales villes de Siméon. D’après la note qui précède, nous en retrouverons plusieurs qui avaient été d’abord (ch. xv) attribuées à Juda. Elles sont classées en deux groupes. – Premier groupe, vers. 2°-6 : treize villes du Négeb, inconnues pour la plupart. Sur ⟦Bersabee⟧, ⟦Molada⟧, ⟦Bala⟧, ⟦Eltholad⟧, ⟦Harma⟧, ⟦Siceleg⟧, voyez les notes de xv, 28-31. ⟦Sarohen⟧ : peut-être Tell ech-Cheriah, au nord-ouest de Bersabée. ⟦Civitates tredecim⟧ : quatorze ont été nommées. Voyez xv, 32, et le commentaire. – Second groupe, vers. 7-8 : quatre villes, dont deux dans le Négeb (⟦Ain⟧ et ⟦Remmon⟧, note de xv, 32), et deux dans la ⟦Éfelah⟧ (⟦Athar⟧, ⟦Asan⟧, xv, 42)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "La part personnelle de Josué. XIX, 49-51."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Conclusion. – ⟦Omnes viculi⟧… La tribu de Siméon ne reçut pas seulement ces dix-sept villes, mais toutes les localités secondaires qui dépendaient d’elles. – ⟦In possessione⟧… ⟦Juda⟧. Le chap. I des Juges nous montrera les tribus de Juda et de Siméon s’entr’aidant fraternellement pour achever la conquête de leur territoire respectif."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "2° La part de Zabulon. XIX, 10-16."
+    ],
+    [
+     "",
+     "Frontières du territoire de cette tribu. – ⟦I’ague Sarid⟧. Localité dont la non-identification est très regrettable, puisqu’elle va servir de point de départ au tracé de la limite. – 1° De Sarid, dans la direction de l’ouest, vers. 11. ⟦De mari⟧ ; d’après l’hébreu : du côté de la mer ; c.-à-d. à l’ouest. ⟦Ad torrentem⟧… ⟦contra Jeconam⟧ : la « Jachanan » de xii, 22 ; par conséquent Tell Kaimón, sur le versant oriental du Carmel ; le « torrent » est donc le Cison. Cf. Jud. iv, 7, 13 ; v. 21. – 2° De Sarid (la Vulgate écrit cette fois ⟦Sared⟧), dans la direction de l’est, vers. 12-14 (⟦Atlas géogr.⟧, pl. xi). ⟦Ceseleth-Thabor⟧ : actuellement Iksál, ou Qsál, au sud-est de Nazareth, à l’ouest du Thabor. ⟦Dabereth⟧ : Dabourieh, immédiatement au nord du Thabor. ⟦Japhie⟧ : Yáfa, à 3 kilomètres au sud-ouest de Nazareth. De là, la limite tournait au nord-est et passait à ⟦Geth-Hepher⟧, la patrie de Jonas (IV Reg. xiv, 25), la moderne El-Méched, à 5 kilomètres au nord de Nazareth. ⟦Remmon⟧ ne doit pas différer de Roummañeh, située à 6 kilomètres au nord d’El-Méched, sur le bord de la plaine de Zabulon (El-Battaouf). ⟦Hanathon⟧ serait, d’après quelques palestinologues, la même que Kana-el-Djelil, au nord de Roummañeh, de l’autre côté de la plaine. ⟦Jephtahel⟧ : plus tard Jotapata, aujourd’hui Tell Djéfat, au nord-ouest de Kana-el-Djelil."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Les villes principales de la tribu de Zabulon. – La récapitulation en indique douze (⟦civitates duodecim⟧), et pourtant cinq seulement sont nommées ; il est probable que le texte a souffert, et qu’une ligne entière a disparu entre les vers. 14 et 15. ⟦Semeron⟧ : peut-être Samounieh, à l’ouest de Nazareth. ⟦Jedala⟧ : Djéda, un peu plus loin que Samounieh, toujours dans la direction de l’ouest. ⟦Bethlehem⟧ : la Bethléem de Zabulon, à quelques kilomètres au nord de Djéda."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Conclusion. – ⟦Hæc hereditas⟧… Magnifique district, que bornaient la Méditerranée, le Carmel et la pointe sud du lac de Tibériade. Les tribus limitrophes étaient : Issachar au sud, Aser au nord-ouest, Nephthali au nord-est."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "3° La part d’Issachar. XIX, 17-23."
+    ],
+    [
+     "",
+     "Les villes principales. – ⟦Jezrael⟧ : la Zeraïn actuelle, comme il a été dit plus haut (note de XVII, 16). ⟦Casaloth⟧ : la même assurément que « Ceseleth-Thabor » (vers. 12). ⟦Sunem⟧ : aujourd’hui Solâm, dans le voisinage de Naïm et d’Endor, à une heure au nord de Zeraïn. ⟦Engannim⟧ (« fontaine des Jardins ») : Djénin vérifie bien ce nom, car elle est entourée de vignes fertiles et possède une fontaine abondante. ⟦Thabor⟧ : la ville bâtie autrefois sur la montagne du même nom (cf. I Par. VI, 77). ⟦Bethsames⟧ diffère des cités homonymes situées dans les tribus de Juda (XV, 10) et de Nephthali (vers. 38)."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Les principales villes de la tribu de Benjamin, divisées en deux groupes. – Premier groupe, vers. 21-24 : douze villes, situées dans la région orientale du territoire. Sur ⟦Beth-Hagla⟧ et ⟦Beth-Araba⟧, voyez la note de xv, 6. ⟦Vallis Casis⟧ : l’ouadi El-Keziz, entre Jérusalem et Jéricho, près de la fontaine des Apôtres (note de xv, 7). ⟦Samaraïm⟧ : d’après quelques interprètes, Es-Soumrah, dans la même direction. ⟦Bethél⟧ : Béth, au nord de Jérusalem. ⟦Aphara⟧ : il existe à trois heures de Jérusalem, au nord-est, une localité du nom de Fara. ⟦Gabee⟧ : probablement le village de Djéba, au nord de Jérusalem, au sud-ouest de Michmas (⟦Atlas géogr.⟧, pl. xvi). – Second groupe, vers. 25-28 : quatorze villes, situées dans le district occidental. ⟦Gabaon⟧ : El-Djib, comme il a été dit plus haut (note de ix, 3). ⟦Rama⟧ : le petit village d’Er-Râm, à 2 kilomètres à l’ouest de Djéba. ⟦Béroth⟧ : El-Bireh, à environ 6 kilomètres au nord de Rama (cf. ix, 17). ⟦Mesphé⟧ : le lieu où Saïl fut élu roi (I Reg. VII, 5-15 ; x, 17, etc.) ; on l’identifie communément à Nchi-Samouil, colline remarquable, qui se dresse au nord-ouest de Jérusalem, à deux heures de marche. ⟦Caphara⟧ : Kefir (note de ix, 17). ⟦Éleph⟧ : d’après quelques auteurs, Béth-Djala, au nord-ouest de Bethléem. ⟦Jébus⟧, que… ⟦Jérusalem⟧ : voyez x, 1 ; xv, 8. ⟦Gabaath⟧ : selon toute vraisemblance, Tell el-Foul, à une heure au nord de Jérusalem."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Conclusion. – ⟦Hæc est possessio…⟧ : entre le Jourdain à l’est, Zabulon au nord, le Carmel et Manassé à l’ouest et au sud."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "4° La part d’Aser. XIX, 24-31."
+    ],
+    [
+     "",
+     "Les villes principales et les limites. – ⟦Halcath⟧ : peut-être Yerka, au nord-est de Saint-Jean-d’Acre. Le nom d’⟦Elmélech⟧ a été conservé dans celui de l’ouadi Mélik, affluent du Cison. ⟦Messal⟧ : Misalli, à la pointe nord de la plaine de Saron. – ⟦Usque ad Carmelum maris⟧. Hébr. : jusqu’au Carmel, du côté de la mer ; c.-à-d. à l’ouest. – ⟦Sihor et Labanath⟧ : ces noms n’en forment qu’un seul dans l’hébreu, pour désigner, croit-on, le Nahr Zerka, torrent dont l’embouchure est au sud du Carmel. – ⟦Inde… contra orientem⟧ : limite d’Aser à partir de l’ouadi Zerka, dans la direction de l’est. Le seul point de repère connu est la vallée de Jephthael (note du vers. 14). – ⟦Egreditur ad lævam⟧ : c.-à-d. au nord. – ⟦Cabul⟧ : la localité de même nom, située au sud-est de Saint-Jean-d’Acre, à quatre heures de marche. ⟦Cana⟧ subsiste pareillement sous son nom ancien, à deux heures au sud-est de Tyr ; de même Rámah (Vulg. : Horma), encore plus au sud-est. Achziba : maintenant Ez-Zib, à deux heures au nord de Saint-Jean-d’Acre. Sur Aphec, voyez XIII, 4, et l’explication. – Viginti duæ : de nouveau, le chiffre ne correspond pas au nombre des villes citées."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Conclusion. – Hæc… possessio… Ascr. Tribus limitrophes : Nephthali à l’est, Zabulon au sud. Le territoire allait du Nahr Zerka à Sidon, et n’était borné à l’ouest que par la Méditerranée ; mais en réalité les Phéniciens continuèrent d’occuper une bande importante le long du rivage."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "5° La part de Nephthali. XIX, 32-39."
+    ],
+    [
+     "",
+     "Indication des limites. Au vers. 33, tracé des frontières de l’ouest, du nord et de l’est ; au vers. 34, tracé de la frontière méridionale. – Heleph : peut-être Beit-Lif, au sud-est du Ras el-Abyad, au-dessous de Tyr. Élon in Saananim ; d’après l’hébreu : le térébinthe de Saananim ; au nord-ouest du lac Mérom. Cf. Jud. IV, 11. – Par Juda, au vers. 34, il faut entendre le district d’« Havoth-Jair », sur la rive gauche du Jourdain ; Jair, de qui ce pays tenait son nom, n’appartenait pas moins à la race de Juda qu’à celle de Manassé. Cf. Num. XXXII, 39-41 ; I Par. II, 21 et 38."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Quelques villes fortes de la tribu de Nephthali. – Civitates munitissimæ : pour défendre la frontière septentrionale de la Terre sainte, de même que les places fortes de Juda protégeaient la frontière du sud. – Émath n’a rien de commun avec Épiphanie, au Hamah, sur l’Oronte ; le nom hébreu Hammat, qui signifie « chaud », nous permet de penser à l’Emmaüs de Josèphe, sur les bords du lac de Génésareth, et au sud de Tibériade ; il y existe encore des sources thermales. Reccath : Tibériade, d’après les rabbins. Sur Cenereth, Asor, Cedes, voyez XII, 1-2, 6-10, 22. – Magdalel est peut-être identique à Magdala de l’Évangile (Matth. XV, 39), aujourd’hui El-Medjel, pauvre village des bords du lac, sur la rive droite. – Decem et novem : le compte est inexact, comme en plusieurs autres endroits."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "Conclusion. – Possessio… Nephthali. Ce territoire était limité à l’ouest par celui d’Aser ; au sud, par celui de Zabulon ; à l’est, par le lac de Tibériade et le Jourdain, jusque vers la source de ce fleuve."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "6° Part de la tribu de Dan. XIX, 40-48."
+    ],
+    [
+     "",
+     "Villes principales de cette tribu, au sud de la Terre sainte. – Sars septima : le dernier lot, et aussi le plus petit de tous. – Fuit terminus… Pas de tracé proprement dit, attendu que les limites de Dan étaient, au sud celles de Juda, au nord et à l’est celles d’Éphraïm et de Benjamin. – Plusieurs des villes mentionnées ici avaient d’abord été données à Juda (Hir-Semes, la même que « Bethsames », xv, 10 ; Themna, xv, 10 ; Sara, Esthaol, xv, 33 ; Aïalon, x, 12). Jud (hébr. : Y’hud) : probablement le village d’El-Yehoudiyeh, au sud-est de Jaffa. Joppen : la Jaffa moderne, qui a été de tout temps le port de Jérusalem."
+    ]
+   ],
+   "47": [
+    [
+     "",
+     "Les Danites s’emparent de Lésem, au nord de Chanaan. Épisode qui sera raconté en détail au livre des Juges, xviii, 1 et ss., et dont nous n’avons ici qu’un rapide sommaire. – Ascenderunt… Génés sur leur territoire et pressés par les Philistins, qu’ils ne pouvaient expulser, les Danites firent une expédition victorieuse jusqu’au nord de la Palestine. Lesem, ou Laïs (Jud. xviii, 7), était située dans la vallée du Jourdain, en face de Banias, au pied de l’Antiliban ; elle se nomme aujourd’hui Tell-el-Khâdi."
+    ]
+   ],
+   "48": [
+    [
+     "",
+     "Conclusion. – Hæc… possessio… Dan. La part de la tribu de Dan se composait donc de deux territoires distincts : l’un au sud, qui lui échut par le sort ; l’autre à l’extrême nord, qu’elle conquit à la pointe de l’épée."
+    ]
+   ],
+   "49": [
+    [
+     "",
+     "Les Hébreux donnent à Josué la ville de Tammath-Saraa. – Cumque complesset… : sans songer à lui-même ; mais, par un sentiment qui leur fait honneur, et obéissant à un ordre spécial de Jéhovah (juxta præceptum…), les Israélites compensèrent cet oubli. – Thamnath-Saraa : la Tibneh moderne, à 10 kilomètres au nord-ouest de Djifneh, dans une situation sauvage qui fit plus tard l’étonnement de sainte Paule : « Satis mirata quod distributor possessionum sibi aspera et montana delegisset » (S. Jérôme, Epist. cviii). – In monte Éphraïm : par conséquent dans sa propre tribu. – Ædificavit a ici le sens de « fortifier », comme en d’autres passages (note de vi, 26)."
+    ]
+   ],
+   "51": [
+    [
+     "",
+     "Conclusion générale du partage de la Terre promise."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/20": {
+   "1": [
+    [
+     "",
+     "§ V. – Les villes de refuge. XX, 1-9."
+    ],
+    [
+     "",
+     "1° Le précepte du Seigneur et son but. XX, 1-6."
+    ],
+    [
+     "",
+     "CHAP. XX. – 1-2. Jéhovah renouvelle à Josué l’ordre qu’il avait autrefois donné à Moïse au sujet de ces villes. – Locutus est : quand l’opération du partage eut été complètement achevée. – De quibus… per manum Moysi. Cf. Ex. XXI, 13, et surtout Num. XXXIX, 9 et ss."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "But et conditions de cette institution. Pour plus de détails, voyez Num. XXXV, 15-24, et Deut. XIX, 4-13, passages que celui-ci abrège. – Quicumque… percusserit nescius. C.-à-d. quiconque aura commis involontairement un meurtre. – Ultor sanguinis. Dans l’hébr. : go’el haddâm, le plus proche parent de la victime (note de Num. XXXV, 12). – Loquetur senioribus … On faisait donc une enquête rapide, pour s’assurer que le fugitif n’était pas coupable ; la cause n’était jugée à fond qu’un peu plus tard (vers. 6 : donec stet ante judicium…), en présence du go’el. – Et moriatur sacerdos… Alors l’amnistie était complète, et le fugitif pouvait rentrer chez lui ; mais, s’il quittait auparavant son asile, c’était à ses risques et périls."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "2° Choix des villes de refuge. XX, 7-9."
+    ],
+    [
+     "",
+     "Trois asiles à l’ouest du Jourdain. – 1° Cedes au nord, dans le district montagneux de Nephthali. Cf. XII, 22, et le commentaire. Galilæa : cercle, district ; ce nom devint plus tard celui de toute la partie septentrionale de la Palestine. – 2° Sichem, au centre du pays. Cf. Gen. XII, 6. – 3° Hebron au sud (Atlas géogr., pl. VII)."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/21": {
+   "1": [
+    [
+     "",
+     "§ VI. – Les villes des prêtres et des lévites. XXI, 1-43."
+    ],
+    [
+     "",
+     "1° Quelques détails généraux et préliminaires. XXI, 1-8."
+    ],
+    [
+     "",
+     "CHAP. XXI. – 1-2. La tribu de Lévi demande, par l’intermédiaire de ses chefs, à être mise en possession des villes qui lui avaient été promises. – Dominus præcepit… Voyez, Num. XXXV, 6 et ss., les particularités de cet ordre. – Urbes : au nombre de quarante-huit, y compris les villes de refuge. – Suburbana : c.-à-d. des pâturages dans la banlieue de chaque cité."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Les autres tribus accèdent à cette juste requête. – Dederuntque… C.-à-d. que les princes du peuple choisirent les villes destinées en bloc à la tribu de Lévi, et fixèrent le nombre des cités nécessaires à chacune des familles lévitiques ; le sort régla ensuite (vers. 4 et ss.) les détails du partage : à quelle famille appartiendrait telle ou telle série de villes, etc. – ⟦In familiam Caath…⟧ Sur ces différentes branches, voy. Num. III, 1 et ss. – 1° Part des prêtres (vers. 4, ⟦filiorum Aaron⟧) : treize villes, au sud de la Palestine cisjordanienne (⟦de… Juda, Simeon, Benjamin⟧). 2° Part des lévites issus de Caath (vers. 5 ; ⟦reliquis…⟧, les autres rameaux de cette famille, abstraction faite de celui d’Aaron) : dix villes, au centre de la Palestine cisjordanienne (⟦de… Ephraim, Dan, … Manasse⟧). 3° Part des lévites issus de Gerson (vers. 6) : treize villes, prises au nord des districts soit cisjordanien (⟦Issachar, Aser, Nephthali⟧), soit transjordanien (⟦Manasse in Basan⟧). 4° Part des Méralites (vers. 7) : douze villes, choisies, les unes au sud et au centre de la Palestine transjordanienne (⟦de… Ruben et Gad⟧), les autres vers le nord de la Palestine cisjordanienne (⟦Zabulon⟧). Voyez-l’Atlas géogr., pl. VII."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "2° Nomenclature des villes données aux prêtres et aux lévites. XXI, 9-43."
+    ],
+    [
+     "",
+     "Cette liste se retrouve I Par. VI, 54-81, mais avec d’assez nombreuses variantes dans l’orthographe."
+    ],
+    [
+     "",
+     "Les treize villes des prêtres, divisées en deux groupes. – Premier groupe, vers. 9-16 : neuf villes, cédées par les tribus de Juda et de Siméon. ⟦Hebron⟧, xv, 13 ; ⟦Lobnam⟧, xv, 42 ; ⟦Jether⟧, xv, 48 ; ⟦Esthemo⟧, xv, 50 ; ⟦Holon⟧, xv, 51 ; ⟦Dabir⟧, xv, 15, 49 ; ⟦Ain⟧ (« Asan, » d’après I Par. VI, 59), xv, 42 ; ⟦Jeta⟧, xv, 55 ; ⟦Bethsames⟧, xv, 10. – Second groupe, vers. 17-18 : quatre villes des Benjaminites. ⟦Gabaon⟧, xviii, 25 ; ⟦Gabae⟧, xviii, 24. ⟦Anathoth⟧ et ⟦Almon⟧ n’ont pas encore été signalées : elles étaient l’une et l’autre au nord-est de Jérusalem, à environ cinq quarts d’heure de marche ; la première se nomme aujourd’hui Anata, la seconde Almit (Atl. géogr., pl. XVI)."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Les dix villes des lévites issus de Caath, distribuées en trois groupes. – Premier groupe, vers. 21-22 : quatre villes d’Éphraïm, Sichem, XVII, 7 ; Gazer, X, 33 ; Cibsaïm est un nom nouveau, non identifié, à la place duquel, I Par. VI, 68, nous lisons un autre nom inconnu, « Jeemaan ; » Bethoron, X, 10 (peut-être les deux Béthoron). – Second groupe, vers. 23-24 : quatre villes des Danites, Eltheco et Gabathon, XIX, 44 ; Aïalon, X, 12 ; Gethremmon, XIX, 45. – Troisième groupe, vers. 25 : deux villes de la demi-tribu de Manasse à l’ouest du Jourdain, Thanach, XII, 21 ; Gethremmon a été répété par erreur, au lieu de « Jeblaam », XVII, 11 (« Balaam » de I Par. VI, 70)."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Les treize villes des Gersonites, en quatre groupes. – Premier groupe, vers. 27b : deux villes dans la demi-tribu de Manasse à l’est du Jourdain, Gaulon, XX, 8. Bosram : dans l’hébreu, B’ésfrah : au passage parallèle des Paralipomènes, « Astaroth » (VI, 71) ; probablement la capitale du roi Og, XII, 4, et non la Bosra située à l’est de l’Hermon. – Second groupe, vers. 28-29 : quatre villes d’Issachar, Cesion, XIX, 20 ; Dabereth, XIX, 12 ; Jaramoth, XIX, 21 (« Rameth ») ; Engannim, XIX, 21. – Troisième groupe, vers. 30-31 : quatre villes d’Aser, Masal, XIX, 26 ; Abdon, XIX, 28 (« Hamon ») ; Helcath, XIX, 25 ; Rohob, XIX, 28. – Quatrième groupe, vers. 32 : trois villes de Nephthali : Cedes in Galilæa, XIX, 37, et XX, 7 ; Hammoth-Dor, XIX, 35 (« Émath ») ; Carthan, peut-être « Reccath » de XIX, 35."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Les douze villes des Mérarites, partagées en trois groupes. Au lieu de ⟦levitis inferioris gradus⟧, l’hébreu porte : le reste des lévites, c.-à-d. la troisième et dernière famille. – Premier groupe : quatre villes de Zabulon, vers. 34-35. Jecnam, XIX, 11 ; Cartha et Damna sont inconnues et n’ont pas été signalées antérieurement ; Naalol, XIX, 15. – Second groupe, vers. 36 : quatre villes de Ruben. Bosor, XX, 8 ; Misor manque dans l’hébreu et a dû être ajouté par erreur ; Jaser, XIII, 18 (« Jassa »). Au lieu de Jethson, l’hébreu et les Paralipomènes (VI, 79) lisent « Cademoth » (cf. XIII, 18) ; Mephaath, XIII, 18. – Quatrième groupe, vers. 37 : quatre villes des Gadites. Ramoth in Galaad, XX, 8 ; Manaïm, XIII, 26 ; Hesebon, XIII, 17 ; Jaser, XIII, 25."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "Récapitulation des villes sacerdotales et lévitiques. – En tout, ⟦quadraginta octo⟧, semées à travers toute la Terre sainte, pour que les lévites fussent un trait d’union universel sous le rapport religieux et social. Il est à remarquer que les villes des prêtres, vers. 9-19, étaient toutes situées au sud de la région cisjordanienne, à peu de distance de Jérusalem, le futur emplacement définitif du sanctuaire."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Conclusion du partage ; la paix est accordée à Israël. Passage solennel, qui insiste sur l’admirable accomplissement des divines promesses. – Omnem terram, quam… patribus… Voyez, pour Abraham, Gen. XII, 7, et XV, 18 ; pour Isaac, Gen. XXVI, 3 ; pour Jacob, Gen. XXVIII, 13, et XXXV, 12. – Possederunt…, habitaverunt : comme les vrais propriétaires du pays. – Dataque… pax : également d’après d’autres promesses, celles-ci plus récentes. Cf. Ex. XXXIII, 14 ; Deut. III, 20 ; XXV, 19, etc. – Nullusque resistere… Détail qui met en relief l’étendue et la sécurité de cette paix aux premières années qui suivirent la conquête, aussi longtemps qu’Israël fut fidèle à son Dieu. Quoique assez nombreux encore, les Chananéens survivants n’osaient pas faire la moindre résistance. – Belle emphase dans les dernières paroles : ne unum quidem verbum…"
+    ]
+   ]
+  },
+  "commentary/fillion/jos/22": {
+   "1": [
+    [
+     "",
+     "§ VII. – Les guerriers de Ruben, de Gad et de la demi-tribu de Manassé repassent le Jourdain. XXII, 1-34."
+    ],
+    [
+     "",
+     "Les premières pages de ce livre avaient signalé à plusieurs reprises (cf. I, 12 et ss. ; IV, 12-13) la participation des tribus transjordaniennes à la conquête de Chanaan ; on raconte, avant de conclure, le rapatriement de leurs vaillants guerriers."
+    ],
+    [
+     "",
+     "1° Josué les licencie avec honneur. XXII, 1-8."
+    ],
+    [
+     "",
+     "CHAP. XXII. – 1-6. Paroles de félicitation et d’exhortation. – Eodem tempore (hébr. : alors) : aussitôt après le partage des provinces et des villes chanaéennes. – Omnia quæ… Moysen. Voyez, pour les détails, Num. XXXII, 20-22 ; Deut. III, 18-20. – Ita duntaxat… Recommandation expressive et touchante. Ces guerriers s’en allaient de l’autre côté du Jourdain, assez loin du centre religieux, et il était utile, avant la séparation, de leur rappeler paternellement leurs principaux devoirs."
+    ],
+    [
+     "",
+     "Num. XXXI, 25 et ss., où nous avons vu les combattants partager avec le reste du peuple les dépouilles enlevées aux Madianites."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Injonction relative au butin conquis dans les récentes campagnes. – Dimidiæ… tribui… Le narrateur explique encore une fois comment il se faisait que la tribu de Manassé occupait deux territoires, séparés par le Jourdain. Cette répétition introduit un nouvel adieu (cumque dimitteret…) et une nouvelle recommandation de Josué : in multa substantia… ; dividite… Comp."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "2° L’autel érigé sur le bord du Jourdain. XXII, 9-10."
+    ],
+    [
+     "",
+     "Ut intrarent Galaad. Ce nom est employé ici dans le sens large, pour désigner toutes les provinces transjordaniennes. – Ad tumulos Jordanis. Hébr. : les cercles, c.-à-d. les districts. – In… Chanaan. Il suit de cette expression que l’autel fut érigé sur la rive droite du fleuve, dans la partie occidentale de la vallée. – Infinitæ magnitudinis. Hébr. : grand à la vue ; de dimensions tellement considérables, qu’on pût l’apercevoir au loin."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "3° Surexcitation causée par ce fait dans les tribus cisjordaniennes. XXII, 11-20."
+    ],
+    [
+     "",
+     "Réunion tumultueuse à Silo. – Convenerunt… ut dimicarent. L’érection du monument fut donc interprétée comme un acte de rébellion contre la loi divine, comme une véritable apostasie. Cf. vers. 16 ; Lev. XVII, 8-9 ; Deut. XII 5-7. En pareil cas, il avait été formellement prescrit aux Israélites de n’avoir aucune pitié, même pour leurs plus proches parents (Deut. XIII, 12-18)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "L’ambassade. – ⟦Interim miserunt…⟧ Démarche prudente et fraternelle ; avant de passer aux voies de fait, on ira demander une explication. ⟦Phinees⟧, célèbre par son zèle religieux (Num. XXV, 6-15), convenait entre tous pour une mission de ce genre. – ⟦Decem principes⟧ (hébr. : « dix chefs de maisons ») : un par tribu, y compris celle de Lévi."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Protestation des délégués. – Ils reprochent à leurs frères : 1° un grave attentat contre Dieu et le culte sacré, vers. 16 (⟦altare sacrilegum…⟧ cf. vers. 23, 26) ; 2° un grave attentat contre le reste du peuple, qui risquait d’expler cruellement leur crime, vers. 17-18. L’allusion au triste épisode de ⟦Beelphegor⟧ (cf. Num. XXV, 1 et ss.) était très naturelle pour mettre ce point en saillie. Dans l’application, vers. 18, les mots ⟦et vos hodie⟧, ⟦cras in universum Israel⟧ sont très expressifs. – L’allocution se termine par une offre fraternelle et une grave exhortation, vers. 19-20. ⟦Si putatis immundam…⟧ : impure, parce qu’elle était éloignée du tabernacle sanctificateur. ⟦Transite…⟧, ⟦habitate…⟧ : ils partageront avec eux leur territoire. Le récent et terrible exemple d’⟦Achan⟧ (cf. VII, 1 et ss.) est aussi fort bien anégué, pour montrer la solidarité du châtiment qu’Israël avait à redouter. Remarquez les mots : ⟦et ille unus homo⟧ ; or, dans le cas présent, ceux que l’on croyaient coupables se comptaient par milliers."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "4° Apologie des tribus transjordaniennes. XXII, 21-29."
+    ],
+    [
+     "",
+     "Protestation énergique. – Fortissimus Deus Dominus… Dans l’hébreu : 'El 'Élohim Y’hovah, 'El 'Élohim Y’hovah ! Cette répétition dénote une vive émotion. – Non custodiat…, sed puniat. Ils se dévouent spontanément aux châtiments divins s’ils sont coupables du crime qu’on leur reproche."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Explication de leur conduite. Bien loin de vouloir se séparer de Jéhovah et de leurs frères, ils n’ont au contraire songé, par l’érection de ce monument, qu’à revendiquer leur union étroite avec Dieu et avec le reste d’Israël. – Cogitatione atque tractatu. Dans l’hébreu : Et si ce n’est point par anxiété, pour une raison, que nous avons fait cela. – Altare non in holocausta… : ce qui eût été un autel sacrilège (vers. 16) et un grave manquement à la loi qui prescrivait l’unité de sanctuaire et de culte. – O filii Ruben… et Gad. Ici, comme aux vers. 33 et 34, la demi-tribu de Manassé n’est pas nommée, sans doute par abréviation. Elle reparait au vers. 30. – Sed in testimonium… : à la façon du monument de Jacob et de son beau-père, Gen. xxxi, 48."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Nouvelle protestation indignée : Absit hoc scelus… !"
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "L’incident est réglé pacifiquement. XXII, 30-34."
+    ],
+    [
+     "",
+     "Bonne impression produite sur les délégués par ces franches explications. Phinées, chef de l’ambassade, prend la parole au nom de tous pour manifester leur satisfaction commune. – Liberastis nos de manu… : c.-à-d. du fléau dont ils se croyaient menacés. Cf. vers. 17-18, 20."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Les ambassadeurs rendent compte au peuple du succès de leur mission. – Le nuage qui avait failli troubler si gravement la paix dont Israël commençait à jouir fut ainsi heureusement dissipé."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Conclusion de l’épisode. – Testimonium nostrum, quod… Dans l’hébreu : Témoin entre nous que Jéhovah est Dieu. On regarde aujourd’hui Qouréin-Sartabeh, au nord de Jéricho, à la hauteur de Jaffa (Atl. géogr., pl. XII), comme le théâtre de cette scène intéressante. Voyez la note de IV, 16."
+    ]
+   ]
+  },
+  "commentary/fillion/jos/23": {
+   "1": [
+    [
+     "",
+     "APPENDICE Les dernières paroles et les derniers actes de Josué. XXIII, 1 – XXIV, 33."
+    ],
+    [
+     "",
+     "La double tâche du fils de Nun est achevée : il a conquis la Terre sainte, 1, 8, et il en a opéré le partage, 1, 6. Sur le point de mourir, semblable à un père inquiet de l’avenir de ses enfants, il recommande de toutes manières aux Israélites la fidélité perpétuelle envers leur Dieu. Pour le fond et pour la forme, ses exhortations ont beaucoup d’analogie avec celles de Moïse contenues au Deutéronome."
+    ],
+    [
+     "",
+     "§ I. – Josué presse les Hébreux d’observer fidèlement les commandements de Dieu. XXIII, 1-16."
+    ],
+    [
+     "",
+     "On a dit avec justesse que ce premier discours envisage surtout le côté extérieur et politique d’Israël. Le second (chap. XXIV) aura quelque chose de plus intime."
+    ],
+    [
+     "",
+     "1° Occasion de ce discours. XXIII, 1-2°."
+    ],
+    [
+     "",
+     "CHAP. XXIII. – 1-2°. Evoluto… multo tempore. On ne saurait dire le temps exact que représente cette expression : une vingtaine d’années peut-être, si Josué était du même âge que son ami Caleb (celui-ci avait 85 ans vers la fin de la conquête de Chanaan, XIV, 10, et Josué mourra bientôt, à 110 ans, XXIV, 29). – Postquam pacem… : la paix complète signalée aux passages XXI, 42-43 ; XXII, 4. – Vocavit… omnem Israelem. Pour cette assemblée, le peuple semble n’avoir pas été directement convoqué ; ses chefs le représentèrent (majoresque…, cette conjonction manque dans le texte hébreu, et les mots majores natu, principes, etc., sont une apposition à « Israelem » ; tout Israël, savoir : les anciens, etc.). L’équivalent hébreu de duces est softim, les juges ; celui de magistros, sotrim, les officiers."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "2° Promesses de bonheur, si le peuple est fidèle à Jéhovah. XXIII, 2°-11."
+    ],
+    [
+     "",
+     "Ce que Dieu a déjà accompli et ce qu’il se propose d’accomplir encore pour son peuple. – Vos cernitis : appel à leur propre expérience. Dans le passé, victoires remportées sur les Chanaïens, prise de possession de la Terre sainte ; dans l’avenir, extirpation graduelle de ceux de leurs ennemis qui survivent : le tout, grâce à la protection divine."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Obéir aux préceptes de la loi mosaïque sans exception (vers. 6) ; éviter tout commerce avec les nations païennes, et surtout la moindre participation à leur culte infâme (vers. 7) ; adhérer étroitement à Jéhovah (vers. 8)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Israël méritera ainsi (⟦et tunc⟧) d’être totalement délivré de la présence gênante des Chananéens survivants. Sur la promesse ⟦unus e vobis… mille⟧, voyez Deut. XXVIII, 7."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "3° Menaces à l’adresse des prévaricateurs. XXIII, 12-16."
+    ],
+    [
+     "",
+     "Il y aurait grand péril à s’immiscer à la vie des païens d’alentour. – ⟦Quod si volueritis…⟧ Si, malgré tout, le peuple théocratique s’obstine à se mêler aux Chananéens, il sera puni par où il aura péché, et Dieu se servira de ces nations mêmes pour le châtier : ⟦in foveam, laqueum, offendiculum⟧ ; accumulation de synonymes, pour exprimer plus fortement cette pensée terrible. Au lieu de ⟦sudes in oculis⟧, l’hébreu dit : des épines dans les yeux. Cf. Num. XXXIII, 55."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le Seigneur exécutera ses menaces antiques, de même qu’il a été fidèle à ses promesses. – ⟦En ego hodie…⟧ Réflexion pathétique. Josué s’attend à mourir bientôt ; ceux qui lui survivront assisteront à l’accomplissement intégral des paroles de Jéhovah. – ⟦Viam universæ terræ⟧ : belle image, pour désigner la mort, vers laquelle tout homme s’avance depuis son berceau. – ⟦Quidquid… comminatus est fait allusion aux menaces si souvent réitérées par Moïse au nom de Dieu.⟧"
+    ]
+   ]
+  },
+  "commentary/fillion/jos/24": {
+   "1": [
+    [
+     "",
+     "II. – Rénovation de l’alliance théocratique à Sichem ; mort de Josué. XXIV, 1-33."
+    ],
+    [
+     "",
+     "1° Pour exciter les Hébreux à renouveler l’alliance, Josué leur rappelle les principaux bienfaits du Seigneur. XXIV, 1-15."
+    ],
+    [
+     "",
+     "Second discours, plus simple que le premier pour les pensées, et en même temps plus solennel dans la forme."
+    ],
+    [
+     "",
+     "CHAP. XXIV. – 1-2°. Introduction historique. – Congregavit… omnes tribus : cette fois, comme le spécifie l’expression même, le peuple entier était avec ses chefs (voyez la note de XXIII, 2). – In Sichem (les LXX ont « Silo », par erreur). La ville de Sichem convenait mieux que tout autre lieu pour cette rénovation de l’alliance, à cause des souvenirs soit anciens (Gen. XIV, 6 ; XXXIII, 20 ; XXXV, 2, 4), soit récents (III, 30-35), qu’elle rappelait au peuple de Jéhovah. – Ad populum… locutus est. C’est directement à la foule des Israélites que Josué adresse la parole (XXIII, 2 : « ad eos, » seulement aux notables). Il va d’abord leur rappeler les principales faveurs répandues par Jéhovah sur la nation théocratique (vers. 2b-13)."
+    ],
+    [
+     "",
+     "Passage vraiment dramatique ; dialogue très mouvementé entre Josué et Israël."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les premiers ancêtres du peuple hébreu, objets des bénédictions célestes. – Trans fluvium : au delà de l’Euphrate. Cf. Gen. XI, 28, 31. – Servieruntque diis. D’après la tradition juive, Tharé aurait même été fabricant d’idoles. Laban avait encore ses dieux pénates, ou l’râfim, que Rachel lui déroba en le quittant (cf. Gen. XXXI, 19 et ss.). – Esau… montem Seir. Dieu éliminait ainsi Ésaü de la famille sacrée et l’éloignait de la Terre promise."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Les Hébreux délivrés du joug des Égyptiens. – Cet autre bienfait de Jéhovah est résumé en quatre traits particuliers : le rôle confié à Moïse et à Aaron, les plaies d’Égypte, la destruction des Égyptiens dans la mer Rouge, la conquête des royaumes de Schon et d’Og (in terram Amorrhæi, la Palestine transjordanienne)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Troisième faveur du ciel : la manière dont le Seigneur s’était servi de Balaam pour bénir les Israélites. Cf. Num. XXII-XXIV."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Quatrième marque de la bienveillance de Jéhovah pour son peuple : la conquête de la Palestine proprement dite, ou du pays de Chanaan. Ce dernier fait résume tout le livre de Josué (passage du Jourdain, prise de Jéricho, extirpation et assujettissement des Chananéens : les mots duos reges Amorrhæorum vers. 12, nous ramènent aux provinces de l’est). – Misi… crabrones. Voyez Ex. XXIII, 28, et la note ; Deut. VII, 20. – Non in gladio tuo… : c.-à-d. que, dans ces triomphes, Dieu avait été l’agent principal, sans lequel tout eût infailliblement échoué. – Terram in qua non laborastis… : promesse d’autrefois, Deut. VI, 10, réalisée à la lettre."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "2° Israël est invité à faire son choix entre Jéhovah et les faux dieux. XXIV, 14-15."
+    ],
+    [
+     "",
+     "Nunc ergo… Conclusion naturelle de l’argument historique qui précède : voilà ce que votre Dieu a fait pour vous ; que ferez-vous maintenant pour lui ? – Optio vobis datur ; eligite… Ce beau mouvement oratoire va amener le peuple à se prononcer franchement, publiquement, sur sa conduite future. – Ego autem et domus mea… Quoi qu’il en soit du choix d’Israël, Josué a fait depuis longtemps le sien."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "3° Les Hébreux proclament leur perpétuelle fidélité à Jéhovah. XXIV, 16-24."
+    ],
+    [
+     "",
+     "Le choix du peuple, prompt, unanime, généreux, basé sur les motifs que Josué venait de développer, c.-à-d. sur les divins bienfaits (vers. 17-18)."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Objection de Josué : les difficultés et les dangers de l’alliance. – Non poteritis… : peut-être seront-ils impuissants à tenir leurs promesses, et, s’ils sont infidèles, le Deus sanctus, æmulator, ne manquera pas de se venger. Autre manière de les exciter à se donner tout à fait au Seigneur."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Nouvelles protestations énergiques du peuple. L’ordre de Josué, auferte deos alienos…, suppose qu’à cette heure même il y avait dans les rangs du peuple quelques idolâtres secrets. Cl. Gen. xxxv, 3."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "4° Double mémorial de cette rénovation de l’alliance. XXIV, 25-28."
+    ],
+    [
+     "",
+     "Percussit ergo… : dans le sens de « ratifia, renouvela ». Cf. Deut. xxix, 1. Telle est aussi la signification des mots : proposuit… præcepta… – Le premier mémorial, vers. 26° : scripsit… in volumine legis. À l’exemplaire authentique de la loi (cf. Deut. xxxi, 24-26), Josué ajouta de sa propre main le récit que nous venons de lire. Il composa donc au moins cette partie du livre qui porte son nom ; et vraisemblablement tout le reste, comme nous l’apprend la tradition. – Le second mémorial, vers. 26°-27 : lapidem pergrandem… subter quercum ; l’hébreu emploie l’article : « le térébinthe, » l’arbre mentionné Gen. xii, 6 ; xxxv, 4. In sanctuario : non pas le tabernacle, qui était à Silo (xviii, 1), ni aucun autre édifice analogue, mais simplement ce lieu sanctifié par les sacrifices d’Abraham et de Jacob. – Dimisitque… Conclusion de cette imposante cérémonie, par laquelle s’acheva dignement la vie publique de Josué."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "5° Mort de Josué et d’Éléazar ; sépulture des restes de Joseph. XXIV, 29-33."
+    ],
+    [
+     "",
+     "Mort de Josué. – Servus Domini : glorieux titre, qu’il avait noblement gagné. Voyez 1, 1-2, et le commentaire. – Sepelieruntque eum…"
+    ],
+    [
+     "",
+     "M. Victor Guérin, le célèbre palestinologue français, retrouvait naguère à Tibneh, l’ancienne Thamnath-Sare (note de xxx, 50), ce tombeau du fils de Nun. On peut lire le récit de son intéressante découverte dans sa Description de la Palestine : Samarie, t. II, pp. 89 et ss., ou dans Vigouroux, Bible et découvertes modernes, t. III, pp. 191 et ss. On a trouvé aussi, mêlés à la terre, dans les casiers ou les couloirs de la chambre funéraire, un grand nombre de couteaux en silex, dont la présence est un commentaire vivant de ces lignes, ajoutées par les LXX à la suite du vers. 30 : « Lorsqu’on l’eut déposé là, dans son sépulcre, on y plaça près de lui les couteaux de pierre avec lesquels il avait circoncis les fils d’Israël à Galgala, comme l’avait prescrit le Seigneur, lorsqu’il les eut ramenés d’Égypte ; et les couteaux y sont encore de nos jours. » Comp. xxi, 40, dans la même version. – Montis Gaas : probablement la petite chaîne qui s’étend de Tibneh à Aboud (Atl. géogr., pl. xii). – Servivitque Israel… Pendant quelque temps du moins. Cf. Jud. ii, 7. Ce fut un heureux résultat de la sainte direction que Josué avait imprimée à Israël."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Les ossements de Joseph. – Ossa quoque Joseph… Note rétrospective, assurément ; car l’on avait dû ensevelir ce précieux dépôt aussitôt après la conquête de Sichem. La Genèse, L, 24, et l’Exode, XIII, 19, ont raconté les premiers traits de ce touchant épisode. – ⟦In parte agri… Jacob⟧. Cf. Gen. XXXIII, 19, et l’explication (⟦Atl. géogr.⟧, cartouche de la pl. x). Ici encore, au lieu de ⟦centum novellis ovibus⟧, l’hébreu a : cent ⟦q’sitah⟧ ; expression qui désigne des lingots d’une valeur inconnue."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Mort et sépulture d’Éléazar. – ⟦Eleazar quoque…⟧ Unl à Josué pour une œuvre commune, il lui survécut peu de temps ; Moïse et Aaron, semblablement associés par Jéhovah, étaient morts à des dates très rapprochées. – ⟦Gabaath Phinees⟧. Localité ainsi nommée parce qu’elle appartenait à Phinées, fils d’Éléazar. On l’identifie à Khirbet-Djibéa, village situé au sud-est de Tibneh, à 5 kilomètres environ"
+    ]
+   ]
+  }
+ }
+}

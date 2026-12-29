@@ -1,0 +1,66 @@
+/** Contenu de l'écran de la messe, prêt à afficher, ou ce qui a empêché de le préparer. Pur. */
+import type { TextLookup } from '@vigilia/content-reader';
+import type { CalendarData } from '@vigilia/content-schema';
+import { describeTaskFailure } from '../../content/failure-detail.ts';
+import { describeDay } from '../../liturgy/day-view.ts';
+import type { AppEngine } from '../../liturgy/engine.ts';
+import { readPrefaceTitle } from '../../liturgy/preface-title.ts';
+import { describeChants, describeMassHeading, type MassHeading } from './mass-heading.ts';
+import { buildMassPage, type MassPage, type MassPageSettings } from './mass-page.ts';
+import { selectMass, type FollowedMass } from './mass-request.ts';
+
+export type ReadyMass = {
+  readonly status: 'ready';
+  readonly heading: MassHeading;
+  readonly page: MassPage;
+  /** La même page avec ses rubriques : les gestes et les notes s'y accrochent. */
+  readonly companionAnchors: MassPage['blocks'];
+};
+
+export type FailedMass = {
+  readonly status: 'failed';
+  /** Tête de la page, si le jour se calcule : on peut encore choisir une autre messe. */
+  readonly heading: MassHeading | null;
+  /** Texte technique de « Voir le détail ». */
+  readonly detail: string;
+};
+
+export type MassContent = ReadyMass | FailedMass;
+
+/** De quoi préparer une messe : le moteur et ce qu'il lit. */
+export type MassSources = {
+  readonly engine: AppEngine;
+  readonly data: CalendarData;
+  readonly texts: TextLookup;
+};
+
+function readHeading({ engine, data }: MassSources, { date, massNumber }: FollowedMass): MassHeading {
+  const day = describeDay(engine, data, date);
+  const mass = selectMass(day, massNumber);
+  if (mass === null) throw new Error('Le moteur ne donne aucune messe pour ce jour.');
+  return describeMassHeading(day, mass, readPrefaceTitle(engine.mass(date, mass.massNumber)));
+}
+
+/** Prépare la messe suivie. Ne lève pas d'erreur : l'écran dit la panne, le reste de l'app reste à portée. */
+export function readMassContent(
+  sources: MassSources,
+  followed: FollowedMass,
+  settings: MassPageSettings,
+): MassContent {
+  let heading: MassHeading | null = null;
+  try {
+    heading = readHeading(sources, followed);
+    const mass = sources.engine.ordinary(heading.date, heading.massNumber);
+    const buildPage = (showRubrics: boolean) =>
+      buildMassPage(mass, sources.texts, { ...settings, showRubrics }, followed.isToday);
+    return {
+      status: 'ready',
+      heading: { ...heading, chants: describeChants(mass) },
+      page: buildPage(settings.showRubrics),
+      companionAnchors: buildPage(true).blocks,
+    };
+  } catch (error) {
+    console.warn('Messe non préparée.', error);
+    return { status: 'failed', heading, detail: describeTaskFailure('Préparation de la messe', error) };
+  }
+}

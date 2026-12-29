@@ -73,8 +73,7 @@ français, et ce que rien ne remplace n'est pas montré.
 
 ## Les pages de texte
 
-- **Confidentialité** : brouillon tiré de `docs/vie-privee.md`. Les deux changent ensemble. Un écart connu : la
-  page dit que le serveur de la carte des messes connaît la zone affichée ; le document est à préciser.
+- **Confidentialité** : brouillon tiré de `docs/vie-privee.md` (relu le 29 décembre 2026). Les deux changent ensemble.
 - **Crédits et licences** : le lien, la licence et le commit de Divinum Officium sont lus dans
   `content/sources/do-latin.json` et `packages/content-builder/divinum-officium.json`. Un test compare
   l'avis de licence à `docs/sources-et-droits.md`. Ce que la page dit des polices, des gravures et des
@@ -84,9 +83,10 @@ français, et ce que rien ne remplace n'est pas montré.
   `grep -rnE "ToProvide( />|\()" apps/website/src`.
 - « Brouillon à relire par un juriste » vient de `isLegalDraft`, à ôter page par page après la relecture.
 
-**Avant toute mise en ligne** : plus aucune marque « À fournir », les deux brouillons relus, les droits des
-numérisations clarifiés (ADR 0006), et les phrases de maquette revues : la dernière ligne du pied de page, le
+**Avant toute mise en ligne** : plus aucune marque « À fournir », les deux brouillons relus, et les
+phrases de maquette revues : la dernière ligne du pied de page, le
 titre de l'onglet de l'accueil, et ce que le site dit au présent d'une application encore en construction.
+Droits des numérisations du latin : décidés par le propriétaire le 28 décembre 2026 (ADR 0006).
 
 ## Changer l'apparence
 

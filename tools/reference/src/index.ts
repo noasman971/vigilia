@@ -3,7 +3,8 @@
  *
  * Les scripts sont dans package.json : « contenu:comparer » (src/compare-with-divinum-officium.ts),
  * « contenu:non-regression » (src/check-non-regression.ts) et « liturgie:oracle »
- * (src/run-liturgy-oracle.ts). Ce point d'entrée expose leurs briques.
+ * (src/run-liturgy-oracle.ts ; heures de l'office : src/run-hours-oracle.ts). Ce point d'entrée expose leurs
+ * briques.
  */
 export {
   CLASSIFIED_STATUSES,
@@ -117,6 +118,32 @@ export type { PerlDiagnostics, ReferenceSection } from './reference-dump.ts';
 export { computeFileSha256, readVigiliaDatabase, readVigiliaDatabaseFile } from './vigilia-database.ts';
 export type { VigiliaDatabase } from './vigilia-database.ts';
 export {
+  ORACLE_HOURS_SCHEMA_VERSION,
+  ORACLE_HOUR_NAMES,
+  createHoursLineReader,
+  oracleHourLineSchema,
+  oracleHoursDefinitionSchema,
+} from './liturgy/hours-line.ts';
+export type {
+  HoursLineReader,
+  OracleHour,
+  OracleHourContent,
+  OracleHourName,
+  OracleHourState,
+} from './liturgy/hours-line.ts';
+export { hoursManifestSchema, readHoursManifest } from './liturgy/hours-manifest.ts';
+export type { HoursCacheKey, HoursManifest, HoursManifestOutput } from './liturgy/hours-manifest.ts';
+export { HOURS_VOTIVES, LITTLE_OFFICE_YEARS, findHoursPass } from './liturgy/hours-pass.ts';
+export type { HoursPass, HoursVotive } from './liturgy/hours-pass.ts';
+export {
+  DEFAULT_HOURS_OUTPUT_DIRECTORY,
+  DEFAULT_LITTLE_OFFICE_OUTPUT_DIRECTORY,
+  HOURS_MANIFEST_FILE_NAME,
+  HOURS_ORACLE_SCRIPT_PATH,
+  LITTLE_OFFICE_ORACLE_SCRIPT_PATH,
+  describeHoursFileName,
+} from './liturgy/hours-paths.ts';
+export {
   LINE_FINGERPRINTS_SCHEMA_VERSION,
   buildLineFingerprints,
   compareLineFingerprints,
@@ -146,6 +173,7 @@ export type { FingerprintsVerdict, OracleCommandOptions } from './liturgy/oracle
 export {
   ORACLE_DISMISSALS,
   ORACLE_LINE_SCHEMA_VERSION,
+  ORACLE_ORDINARY_SCHEMA_VERSION,
   ORACLE_ORDO_BRANCHES,
   ORACLE_OUTPUT_KINDS,
   ORACLE_PROPER_SECTIONS,
@@ -153,6 +181,9 @@ export {
   describeOracleUnit,
   massDayLineSchema,
   officeDayLineSchema,
+  ordinaryDefinitionLineSchema,
+  ordinaryMassLineSchema,
+  ordinaryPrayersLineSchema,
   parseOracleLine,
   parseTransferTables,
   properLineSchema,
@@ -163,6 +194,8 @@ export type {
   OfficeDayLine,
   OracleLine,
   OracleOutputKind,
+  OrdinaryMassLine,
+  OrdinaryOutputLine,
   ProperLine,
   TransferTablesFile,
 } from './liturgy/oracle-line.ts';
@@ -195,8 +228,11 @@ export {
   TRANSFER_TABLES_SCRIPT_PATH,
   describeOracleOutputFileName,
 } from './liturgy/oracle-paths.ts';
+export { computeShortFingerprint, createOrdinaryLineReader } from './liturgy/ordinary-output.ts';
+export type { CallTexts, OrdinaryLineReader, OrdinaryMassTexts } from './liturgy/ordinary-output.ts';
 export {
   EXPECTED_TRANSFER_TABLE_COUNT,
+  ORDINARY_ZERO_DIAGNOSTICS,
   TRANSFER_TABLES_ZERO_DIAGNOSTICS,
   ZERO_DIAGNOSTICS,
   buildOracleJobArguments,
@@ -217,6 +253,7 @@ export {
 } from './liturgy/run-oracle.ts';
 export type {
   OracleDiagnostics,
+  OracleExtraOutputs,
   OracleJob,
   OracleJobOutcome,
   OracleJobsResult,

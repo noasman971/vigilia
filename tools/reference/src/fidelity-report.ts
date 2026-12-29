@@ -485,6 +485,7 @@ function renderRawPreambleCheck(summary: FidelitySummary): string[] {
     '## Fichiers sans en-tête face au fichier brut',
     '',
     'Divinum Officium lit les psaumes (`horasscripts.pl`, `sub psalm`) et l’ordinaire de la messe (`missa/ordo.pl`, `sub getordinarium`) par `do_read`, pas par `setupstring`. Le traitement de leurs lignes conditionnelles à l’affichage reste à établir (phase 3 pour l’ordinaire de la messe, phase 5 pour les psaumes).',
+    'Il lit de même les gabarits des heures (`horas/horas.pl`, `sub getordinarium`), puis juge leurs conditions selon le jour (`process_conditional_lines`).',
     `${formatCount(raw.identicalCount)} préambules sur ${formatCount(raw.checkedCount)} sont, aux espaces près, le fichier brut. ${formatCount(raw.dayDependentInVigiliaCount)} portent \`is_day_dependent\` chez nous.`,
     '',
     ...summary.rawPreambleDifferences.map(

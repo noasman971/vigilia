@@ -30,7 +30,12 @@ import {
   type FixturePaths,
   type FixtureYear,
 } from './liturgy-fixtures.ts';
-import { createMassLine, createOfficeLine, createProperLine } from './oracle-fixtures.ts';
+import {
+  createMassLine,
+  createOfficeLine,
+  createOrdinaryLines,
+  createProperLine,
+} from './oracle-fixtures.ts';
 import {
   CERTA_DECISIO,
   CONFIRMATIO,
@@ -125,6 +130,10 @@ function createFakeSide(
       })),
     composeMass: (date, massNumber) => ({
       texts: { Oratio: date === '2030-01-01' && massNumber === 1 ? '$Oremus\nTextus.\n$Qui tecum' : null },
+      appliedDecisions: [],
+    }),
+    composeOrdinary: () => ({
+      texts: { script: 'Textus.\n&introitus', calls: new Map(), text: 'Textus.' },
       appliedDecisions: [],
     }),
   };
@@ -229,6 +238,45 @@ describe('sans clé active (livrable du lot P02)', () => {
       /`2030-01-01\|missa:1\|propers\.Oratio` \(fidélité, unclassified\) : DO sha256:[0-9a-f]{64}/u,
     );
     expect(readFileSync(join(setup.paths.output, 'summary.json'), 'utf8')).not.toContain('Alter.');
+  });
+
+  it('ordinaire : exigé et comparé si une de ses clés est active ; écart par empreinte et extrait', () => {
+    const comparedKeys = ['missa.ordinary.script', 'missa.ordinary.text'];
+    const setup = setUp({ comparedKeys, side: createFakeSide(DO_WINNERS) });
+    expect(() => run(setup, 'check')).toThrow(/ordinary-2030\.jsonl : absente/u);
+    // Le côté factice rend « Textus. » puis « &introitus », dont la valeur est « Textus. » d'un seul côté.
+    const massUnits: ReadonlyArray<readonly [string, number]> = [
+      ['2030-01-01', 1],
+      ['2030-01-02', 1],
+      ['2030-01-03', 1],
+      ['2030-01-03', 2],
+    ];
+    const year = createFixtureYear();
+    year.propers = massUnits.map(([date, massNumber]) =>
+      createProperLine(date, { massNumber, text: massNumber === 2 ? 'Additum.' : null }),
+    );
+    year.ordinary = createOrdinaryLines(
+      {},
+      massUnits.map(([date, massNumber]) => ({
+        date,
+        massNumber,
+        script: 'Textus.\n\n&introitus',
+        calls: {},
+      })),
+    );
+    writeFixtureOracle(setup.paths.oracle, [year]);
+    const check = updateThenCheck(setup);
+    expect(check.verdict?.problems).toEqual([
+      'écart non classé (passe de fidélité) : 2030-01-03|missa:2|ordinary.text',
+    ]);
+    const written = readJson(setup.paths.expectedCounts) as LiturgyExpectedCounts;
+    expect(written.keys['missa.ordinary.script']).toMatchObject({ identical: 4, different: 0 });
+    expect(written.keys['missa.ordinary.text']).toMatchObject({ identical: 3, different: 1 });
+    expect(Object.keys(written.oracleFingerprints.outputs)).toContain('ordinary-2030.jsonl');
+    expect(readFileSync(join(setup.paths.output, 'report.md'), 'utf8')).toMatch(
+      /DO : « [0-9a-f]{16} …Textus\. Additum\.… »/u,
+    );
+    expect(readFileSync(join(setup.paths.output, 'summary.json'), 'utf8')).not.toContain('Additum');
   });
 
   it('un nombre attendu modifié à la main fait échouer --check (code 1)', () => {

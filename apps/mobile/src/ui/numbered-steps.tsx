@@ -1,0 +1,36 @@
+import { StyleSheet, View } from 'react-native';
+import { SPACE } from '../theme/tokens';
+import { FONT } from '../theme/typography';
+import { AppText } from './app-text';
+
+type NumberedStepsProps = {
+  readonly steps: readonly { readonly title: string; readonly text: string }[];
+};
+
+/** Étapes : un grand chiffre rouge, un titre et une phrase. */
+export function NumberedSteps({ steps }: NumberedStepsProps) {
+  return (
+    <View style={styles.steps}>
+      {steps.map(({ title, text }, index) => (
+        <View key={title} style={styles.step}>
+          <AppText type="day" family={FONT.display} tone="rubric" numerals="oldstyle" style={styles.number}>
+            {String(index + 1)}
+          </AppText>
+          <View style={styles.words}>
+            <AppText type="label">{title}</AppText>
+            <AppText type="ui" family={FONT.text}>
+              {text}
+            </AppText>
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  steps: { paddingHorizontal: SPACE[5] },
+  step: { flexDirection: 'row', paddingVertical: SPACE[3] },
+  number: { width: 40 },
+  words: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+});

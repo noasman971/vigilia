@@ -1,39 +1,44 @@
 ---
-// Texte tiré de docs/vie-privee.md. Les deux changent ensemble. Un écart, signalé au propriétaire : le
-// serveur de la carte connaît la zone affichée, ce que le document ne dit pas encore.
+// Texte tiré de docs/vie-privee.md. Les deux changent ensemble.
 import ToProvide from '../components/ToProvide.astro';
 import TextPage from '../layouts/TextPage.astro';
 
-const plannedData = [
+const keptData = [
+  ['Réglages', 'Thème, taille du texte, langue d’affichage, noms du pape et de l’évêque.'],
   [
-    'Préférences (thème, taille du texte)',
-    'Sur le téléphone. Rien de sensible.',
-    'Effacement : dans les réglages, ou en désinstallant l’application.',
+    'Place de lecture',
+    'La dernière seulement, dans la messe, dans l’office et dans le chapelet, pour reprendre pendant trois heures. Ni compte ni historique.',
   ],
   [
-    'Position de lecture, neuvaines, notes, surlignages',
-    'Sur le téléphone, dans le stockage privé de l’application, hors des sauvegardes Android. Sur iPhone, ce point reste à étudier.',
-    'Effacement : dans les réglages, ou en désinstallant l’application.',
-  ],
-  ['Rappels', 'Notifications locales du téléphone, sans serveur.', 'Effacement : dans les réglages.'],
-  [
-    'Carnet de confession',
-    'Sur le téléphone, dans une base chiffrée à part. Verrou biométrique facultatif, contenu masqué dans l’aperçu des applications, exclu des sauvegardes en ligne.',
-    'Effacement : total, en un geste.',
+    'Page « Moi »',
+    'Prénom, image choisie, favoris, intentions écrites, et les jours où une prière a été ouverte, sans dire laquelle.',
   ],
   [
-    'Localisation (carte des messes)',
-    'Facultative, demandée au moment utile. Jamais gardée. Pour afficher la carte, l’application demandera à un serveur les images de la zone affichée : ce serveur connaîtra donc cette zone.',
+    'Bible et lectio divina',
+    'Version choisie, dernier chapitre ouvert, surlignages, signets et notes ; avancée et notes de la lectio.',
+  ],
+  ['Neuvaines et rappel de confession', 'Fête, premier jour, prières choisies ; rythme, heure et libellé du rappel.'],
+  [
+    'Examen de conscience, cahier et date de la dernière confession',
+    'Sur iPhone, chiffrés dans une base à part. Sur Android, encore en clair dans le stockage privé de l’application : ce point est à régler. Pas de verrou : qui ouvre le téléphone peut les lire.',
+  ],
+  [
+    'Lieu d’où l’on cherche une église',
+    'Une ville choisie, ou la position du téléphone, à une centaine de mètres près, si la personne le permet. La recherche se fait sur le téléphone : la position ne le quitte pas.',
   ],
   [
     'Sauvegarde',
-    'Un fichier que l’utilisateur exporte lui-même, sans le carnet de confession par défaut.',
-    'Effacement : l’utilisateur supprime le fichier.',
+    'Un fichier que la personne crée elle-même. Il n’est pas chiffré. L’examen et le cahier n’y sont que si elle le demande.',
   ],
+];
+
+const plannedData = [
+  ['Examen et cahier', 'Chiffrement sur Android, verrou facultatif, contenu masqué dans l’aperçu des applications.'],
+  ['Rappels des prières', 'Notifications locales du téléphone, sans serveur.'],
+  ['Notes sur la messe et l’office', 'Sur le téléphone, dans le stockage privé de l’application.'],
   [
     'Journal d’erreurs',
-    'Sur le téléphone, sans donnée de prière ni de confession. Partagé seulement si l’utilisateur le décide.',
-    'Effacement : dans les réglages.',
+    'Sur le téléphone, sans donnée de prière ni de confession. Partagé seulement si la personne le décide.',
   ],
 ];
 ---
@@ -46,7 +51,7 @@ const plannedData = [
 >
   <p>La pratique religieuse est une donnée sensible (RGPD, article 9). D’où les principes de Vigilia :</p>
   <ul>
-    <li>aucun compte, aucun serveur, aucune statistique d’usage, aucun traceur ;</li>
+    <li>aucun compte, aucun serveur du projet, aucune statistique d’usage, aucun traceur ;</li>
     <li>tout ce qui sert à prier marche hors ligne ;</li>
     <li>aucune donnée personnelle ne quitte le téléphone, sauf si l’utilisateur l’exporte lui-même.</li>
   </ul>
@@ -58,25 +63,49 @@ const plannedData = [
   <dl>
     <div><dt>Hébergeur, et ce qu’il enregistre à chaque visite</dt><dd><ToProvide /></dd></div>
   </dl>
-  <h2>L’application aujourd’hui</h2>
-  <p>L’application est en construction. Elle ne garde rien et n’envoie rien.</p>
-  <h2>Ce que l’application gardera</h2>
-  <p>Rien de cette liste n’existe encore. Chaque point sera vérifié sur un vrai téléphone.</p>
+  <h2>Ce que l’application garde</h2>
+  <p>L’application est en construction. Tout ce qu’elle garde reste sur le téléphone.</p>
   <dl>
     {
-      plannedData.map(([name, ...details]) => (
+      keptData.map(([name, detail]) => (
         <div>
           <dt>{name}</dt>
-          {details.map((detail) => <dd>{detail}</dd>)}
+          <dd>{detail}</dd>
         </div>
       ))
     }
   </dl>
+  <p>
+    « Effacer mes données », dans les réglages, ôte tout cela d’un coup. Désinstaller l’application aussi. Une
+    sauvegarde déjà gardée ailleurs reste où la personne l’a mise.
+  </p>
+  <p>
+    Sur Android, ces données ne partent pas dans la sauvegarde en ligne du téléphone. Sur iPhone, la sauvegarde iCloud
+    les copierait : ce point est à régler avant de diffuser l’application.
+  </p>
   <h2>Réseau</h2>
   <p>
-    Le réseau ne servira qu’au fond de carte, aux audios à la demande, aux liens externes et aux mises à jour. Les
-    dons passeront par un lien HelloAsso, ouvert dans le navigateur.
+    L’application n’appelle qu’un serveur, celui de Confessio (confessio.fr), pour les horaires de confession : une
+    fois par jour au plus, et seulement si la personne ouvre « Où se confesser ». La demande ne porte que la date des
+    derniers horaires connus : ni position, ni ville, ni église, ni identifiant. Comme tout site, Confessio voit
+    l’adresse IP.
   </p>
+  <p>
+    Les liens s’ouvrent dans le navigateur. Plus tard, le réseau servira aussi aux audios à la demande et aux mises à
+    jour. Les dons passeront par un lien HelloAsso, ouvert dans le navigateur.
+  </p>
+  <h2>Ce qui est prévu</h2>
+  <p>Rien de cette liste ne sert encore. Chaque point sera vérifié sur un vrai téléphone.</p>
+  <dl>
+    {
+      plannedData.map(([name, detail]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))
+    }
+  </dl>
   <h2>Contact et droits</h2>
   <dl>
     <div><dt>Responsable des données</dt><dd><ToProvide /></dd></div>

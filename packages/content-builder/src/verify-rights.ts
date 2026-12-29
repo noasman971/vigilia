@@ -10,13 +10,17 @@ function describeSummary(report: RightsVerificationReport): string {
     report.publicTextCount === null
       ? 'base publique non construite'
       : `base publique : ${report.publicTextCount} textes contrôlés, dont ${report.languageCheckedTextCount ?? 0} par le contrôle de langue, ${report.languageCheckedTitleCount ?? 0} titres du calendrier et ${report.temporalSubstitutionCount ?? 0} remplacements du temporal`;
+  const library =
+    report.publicLibrary === null
+      ? 'bibliothèque publique non construite'
+      : `bibliothèque publique : ${report.publicLibrary.verseCount} versets et ${report.publicLibrary.documentCount} document(s) contrôlés`;
   const dependencies =
     report.dependencyCount === null
       ? 'pas de package-lock.json'
       : `${report.dependencyCount} licence(s) de dépendances npm contrôlée(s)`;
   return (
     `${report.sourceCount} fiche(s) de source, ${report.declaredAssetCount} actif(s) déclaré(s), ` +
-    `${report.checkedFileCount} fichier(s) contrôlé(s), ${publicDatabase}, ${dependencies}.`
+    `${report.checkedFileCount} fichier(s) contrôlé(s), ${publicDatabase}, ${library}, ${dependencies}.`
   );
 }
 

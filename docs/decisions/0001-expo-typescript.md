@@ -37,6 +37,8 @@ Expo, Expo Router, TypeScript `strict`. Versions retenues en phase 0 :
 | `expo-router` | ~58.0.34 | Navigation par fichiers |
 | `typescript` | ~6.0.3 | Version du modèle Expo SDK 58. `typescript-eslint` 8.74 exige `<6.1.0` : TypeScript 7 est exclu |
 
+Versions installées aujourd'hui : `THIRD_PARTY_LICENSES.md`.
+
 L'app a été créée par `create-expo-app@5.0.0 --template default@sdk-58 --no-install --no-agents-md`,
 puis réduite à un écran.
 
@@ -58,12 +60,14 @@ puis réduite à un écran.
   part : `platforms` vaut `["ios", "android"]` dans `app.json`, et `react-native-web` n'est pas installé.
   (B) Garder le web d'Expo (`react-dom`, `react-native-web`). Une ADR dédiée suivra la décision.
 - **Tests de l'app.** La spécification prévoit Vitest et React Native Testing Library ; Expo SDK 58
-  fournit `jest-expo` ~58.0.16. Choix en phase 3, avec accord du propriétaire avant tout écart.
+  fournit `jest-expo`. **Décidé en phase 3**, par délégation : Vitest pour la logique pure, Jest
+  (`jest-expo`) et React Native Testing Library pour les écrans ([ADR 0009](0009-architecture-de-l-app.md), « Tests
+  des écrans »).
 
 ## Dépendances déclarées pour Expo, hors du bundle
 
 `react-dom` 19.3.0, `react-native-gesture-handler` ~3.3.0, `react-native-reanimated` 4.7.1 et
-`react-native-worklets` 0.13.0 sont déclarés dans `apps/mobile/package.json`, aux versions du SDK 58.
+`react-native-worklets` 0.13.3 sont déclarés dans `apps/mobile/package.json`, aux versions du SDK 58.
 Ce sont des dépendances attendues (« peer dependencies ») d'`expo-router` et de ses modules. Non
 déclarées, npm en installe d'autres versions, dont un second React : `npx expo-doctor` le signale.
 `react-dom` n'entre pas dans le bundle Android : le web est coupé par `platforms`.
@@ -79,7 +83,8 @@ déclarées, npm en installe d'autres versions, dont un second React : `npx expo
 - Ouverture réelle sur Android (AVD Pixel_9, Android 16) dans Expo Go 58.0.6, thèmes clair et sombre,
   sans erreur JavaScript (3 décembre 2026).
 
-## À vérifier
+## Vérifié en phase 3
 
-- Résolution par Metro des imports `.ts` et du champ `exports` des paquets `@vigilia/*` (supposée, pas
-  testée : l'app n'importe encore aucun paquet).
+- Metro résout les imports `.ts` et le champ `exports` des paquets `@vigilia/*` : l'app en importe quatre
+  (`liturgy-engine`, `content-reader`, `content-schema`, `text-markup`), sans `metro.config.js`, et Metro produit
+  son bundle Android (23 décembre 2026).

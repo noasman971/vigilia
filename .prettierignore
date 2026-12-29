@@ -4,6 +4,8 @@
 # Copies, bases et sorties générées.
 .cache
 content/build
+# Textes repris octet pour octet : jamais remis en forme.
+content/bibliotheque
 content/private
 node_modules
 package-lock.json
