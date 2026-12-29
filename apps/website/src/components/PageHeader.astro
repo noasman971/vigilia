@@ -4,7 +4,7 @@ import MainMenu from './MainMenu.astro';
 import { buildPageUrl, type PagePath } from '../build/links.ts';
 
 interface Props {
-  current: PagePath;
+  current: PagePath | null;
 }
 ---
 

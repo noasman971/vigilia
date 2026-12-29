@@ -31,6 +31,11 @@
 * {
   box-sizing: border-box;
 }
+html {
+  /* iPhone couché : Safari grossit sinon une partie du texte, et pas le reste */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -371,10 +376,8 @@ html:not(.js) .needs-js,
   border: 0;
   cursor: pointer;
   padding: 0 var(--space-2);
-}
-.steps button:hover,
-.month-nav button:hover {
-  background: var(--wash);
+  /* Deux appuis rapides avancent de deux jours, sans agrandir la page. Le zoom à deux doigts reste. */
+  touch-action: manipulation;
 }
 .steps .today {
   border-block: 1px solid var(--ink);
@@ -477,9 +480,6 @@ html:not(.js) .month-block {
   text-decoration: none;
   line-height: 1.22;
 }
-.month a:hover {
-  background: var(--wash);
-}
 .month a:focus-visible {
   outline-offset: -4px;
 }
@@ -547,6 +547,15 @@ html:not(.js) .month-block {
   font-size: 3.5em;
   line-height: 0.8;
   padding: 0.09em 0.1em 0 0;
+}
+
+/* Avec une souris seulement : sur un écran tactile, le fond du survol reste après l'appui */
+@media (hover: hover) {
+  .steps button:hover,
+  .month-nav button:hover,
+  .month a:hover {
+    background: var(--wash);
+  }
 }
 
 /* Pages de texte */

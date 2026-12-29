@@ -4,7 +4,8 @@ import { buildPageUrl, type PagePath } from '../build/links.ts';
 
 interface Props {
   pages: readonly { readonly path: PagePath; readonly label: string }[];
-  current: PagePath;
+  /** `null` : la page n'est dans aucun menu. */
+  current: PagePath | null;
 }
 const { pages, current } = Astro.props;
 ---

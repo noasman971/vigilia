@@ -8,7 +8,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
-  current: PagePath;
+  current: PagePath | null;
 }
 const { title, description, current } = Astro.props;
 ---

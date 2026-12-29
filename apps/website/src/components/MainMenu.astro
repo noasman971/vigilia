@@ -3,7 +3,7 @@ import PageLinks from './PageLinks.astro';
 import { MAIN_PAGES, type PagePath } from '../build/links.ts';
 
 interface Props {
-  current: PagePath;
+  current: PagePath | null;
 }
 ---
 
