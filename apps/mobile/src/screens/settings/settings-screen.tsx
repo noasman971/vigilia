@@ -16,6 +16,7 @@ import { KeyboardRoom } from '../../ui/keyboard-room';
 import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
 import { Row, RowGroup } from '../../ui/rows';
 import { useReminderWords } from '../confession/use-reminder-words';
+import { RemindersLink } from '../reminders/reminders-link';
 import { AboutGroup } from './about-group';
 import { CanonNamesRow } from './canon-names-row';
 import { DioceseRow } from './diocese-row';
@@ -25,7 +26,8 @@ import { FIRST_GROUPS, OTHER_GROUPS, type SettingTexts } from './setting-groups'
 
 /** Écran Réglages : la lumière et la lecture d'abord, puis la messe, le chapelet, le confort, et ce que l'app garde. */
 export function SettingsScreen() {
-  // Effacer ou restaurer remonte la ligne des noms : ses champs repartent des réglages, pas de ce qui était tapé.
+  // Effacer ou restaurer remonte la ligne des noms, dont les champs repartent des réglages et non de ce qui était tapé, et le
+  // groupe « Moi », dont la ligne des rappels relit les neuvaines.
   const [replacedCount, setReplacedCount] = useState(0);
   const texts = useSettingTexts();
   const hasDioceses = readDioceses(useLibrary()).length > 0;
@@ -48,7 +50,7 @@ export function SettingsScreen() {
             {group.id === 'reading' && <ReadingSample />}
           </Fragment>
         ))}
-        <ProfileGroup />
+        <ProfileGroup key={`me-${replacedCount}`} />
         {OTHER_GROUPS.map((group) => (
           <SettingGroupView key={group.id} group={group} texts={texts} />
         ))}
@@ -109,6 +111,7 @@ function ProfileGroup() {
           text={firstName === '' ? 'Prénom et image' : firstName}
           onPress={() => router.navigate('/profil')}
         />
+        <RemindersLink />
         <Row title="Rappel de confession" text={reminderWords} onPress={() => router.navigate('/rappel')} />
         <Row title="Mes versets" onPress={() => router.navigate('/bible/versets')} />
       </RowGroup>

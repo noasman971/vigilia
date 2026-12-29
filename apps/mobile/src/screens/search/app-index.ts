@@ -49,6 +49,7 @@ const PLACES: readonly AppEntry[] = [
   { title: 'Grandes fêtes', kind: 'Calendrier', href: '/fetes', words: 'année' },
   { title: 'Mes intentions', kind: 'Moi', href: '/moi', isTab: true, words: 'prier pour' },
   { title: 'Mes versets', kind: 'Moi', href: '/bible/versets', words: 'signets notes' },
+  { title: 'Rappels de prière', kind: 'Moi', href: '/rappels', words: 'neuvaine heure cloche' },
   { title: 'Réglages', kind: 'Moi', href: '/reglages', words: 'lumière taille langue' },
 ];
 

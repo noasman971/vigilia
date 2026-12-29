@@ -62,7 +62,12 @@ export function listNovenaReminders({ id, firstDay, reminder }: Novena): readonl
   if (reminder === null) return [];
   return Array.from({ length: NOVENA_LENGTH }, (_, index) => {
     const date = addDays(firstDay, index);
-    return { id: `${NOVENA_PREFIX}${id}:${date}`, target: { kind: 'novena', novena: id }, date, time: reminder };
+    return {
+      id: `${NOVENA_PREFIX}${id}:${date}`,
+      target: { kind: 'novena', novena: id },
+      date,
+      time: reminder,
+    };
   });
 }
 

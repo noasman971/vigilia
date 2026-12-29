@@ -2,8 +2,9 @@
 // texte public, latin compris ; sans texte public, son élément se masque, sans laisser de trou.
 import { userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
+import { reloadReminders } from '../src/reminders/use-reminders';
 import { deliverLibrary } from './support/library';
-import { openApp, takeReadyPhone } from './support/phone';
+import { openApp, preferences, takeReadyPhone } from './support/phone';
 
 deliverLibrary({
   ...{ bibles: [], books: [], readChapter: () => [], readDocument: () => null, rosary: null },
@@ -20,7 +21,7 @@ const listTexts = () =>
 const ADDRESSES = [
   ...['/', '/decouvrir', '/saison', '/fetes', '/evangile', '/prieres', '/moment/matin', '/moment/soir'],
   ...['/oraison/pater', '/angelus', '/chapelets', '/chapelet', '/confession', '/examen/guide', '/cahier'],
-  ...['/rappel', '/reglages', '/diocese', '/recherche', '/messe', '/office', '/moi'],
+  ...['/rappel', '/rappels', '/reglages', '/diocese', '/recherche', '/messe', '/office', '/moi'],
 ];
 
 it.each(ADDRESSES)(
@@ -76,6 +77,29 @@ it('Confession : le rappel, le cahier et la dernière confession restent ; l’e
     expect(screen.getByRole('button', { name })).toBeOnTheScreen();
   }
   expect(screen.queryByRole('button', { name: /^Examen/ })).toBeNull();
+});
+
+it('le rappel de l’Angélus ne se propose pas sans son texte ; ceux des neuvaines restent', async () => {
+  await openApp('/angelus');
+  expect(screen.queryByRole('button', { name: 'Rappels de prière' })).toBeNull();
+  await screen.unmount();
+  await openApp('/rappels');
+  expect(screen.queryByRole('button', { name: /Angélus/ })).toBeNull();
+  expect(screen.queryByRole('header', { name: 'Chaque jour' })).toBeNull();
+  expect(screen.getByText('Aucun rappel. L’heure d’une neuvaine se choisit sur sa page.')).toBeOnTheScreen();
+});
+
+it('un rappel de l’Angélus venu d’une sauvegarde reste dans la liste : il sonne, et doit pouvoir s’éteindre', async () => {
+  const reminder = {
+    id: 'reminder-1',
+    target: { kind: 'angelus' },
+    time: { hour: 12, minute: 0 },
+    isOn: true,
+  };
+  preferences.set('reminders.v1', JSON.stringify({ reminders: [reminder], wording: 'discreet' }));
+  reloadReminders();
+  await openApp('/rappels');
+  expect(screen.getByRole('switch', { name: /^Rappel de 12.h/ })).toBeChecked();
 });
 
 it('une fête ouvre l’accueil à son jour', async () => {

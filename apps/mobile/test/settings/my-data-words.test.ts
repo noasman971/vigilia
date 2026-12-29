@@ -1,4 +1,4 @@
-// Phrases de « Mes données » : tout ce qui part est nommé, et les rappels seulement s'il y en a.
+// Phrases de « Mes données » : tout ce qui part est nommé, rappels compris.
 import { describe, expect, test } from 'vitest';
 import {
   DATA_TEXTS,
@@ -30,34 +30,33 @@ const DIARY = [
 const SECRETS = ['votre examen', 'la date de votre dernière confession', 'votre cahier'];
 const WHOLE = { hasPersonal: true, hasBibleNotes: true, hasDiary: true, hasSecrets: true };
 
-const BY_REMINDERS = [describeBackup, describeReplacement, describeErasure, describeErased];
+const EVERY_LIST = [() => describeBackup(), () => describeReplacement(), describeErasure, describeErased];
 
 describe('phrases de « Mes données »', () => {
-  test('sans rappel de prière gardé, aucune phrase n’en parle : aucun écran n’en propose', () => {
-    for (const describeWith of BY_REMINDERS) {
-      expect(describeWith(false)).not.toMatch(/vos rappels/);
-      expect(describeWith(true)).toMatch(/vos rappels/);
-      expect(describeWith(false)).toMatch(/réglages/);
-      expect(describeWith(false)).toMatch(/vos neuvaines/);
+  test('les réglages, les rappels de prière et les neuvaines sont nommés partout', () => {
+    for (const describeList of EVERY_LIST) {
+      for (const words of ['réglages', 'vos rappels de prière', 'vos neuvaines']) {
+        expect(describeList(), words).toContain(words);
+      }
     }
   });
 
   test('avant la création, l’app dit ce que contient le fichier, et que rien ne le protège', () => {
-    expect(describeBackup(false)).toMatch(
-      /Il contient vos réglages, votre diocèse, les noms saisis au canon, vos neuvaines, .*\. .*pas protégé par un mot de passe/,
+    expect(describeBackup()).toMatch(
+      /Il contient vos réglages, votre diocèse, les noms saisis au canon, vos rappels de prière, vos neuvaines, .*\. .*pas protégé par un mot de passe/,
     );
   });
 
   test('« Moi », la Bible et la lectio sont nommés partout où ils partent, reviennent ou s’effacent', () => {
-    for (const describeWith of BY_REMINDERS) {
+    for (const describeList of EVERY_LIST) {
       for (const words of [...PERSONAL, ...BIBLE, ...DIARY]) {
-        expect(describeWith(false).toLowerCase(), words).toContain(words);
+        expect(describeList().toLowerCase(), words).toContain(words);
       }
     }
   });
 
   test('l’examen et le cahier : dits dehors, ou dedans si la personne les y met', () => {
-    const [left = '', kept = ''] = [describeBackup(false), describeBackup(false, true)];
+    const [left = '', kept = ''] = [describeBackup(), describeBackup(true)];
     expect(left).toContain(
       'Votre examen, la date de votre dernière confession et votre cahier n’y sont pas. Ce fichier',
     );
@@ -66,8 +65,8 @@ describe('phrases de « Mes données »', () => {
     for (const words of SECRETS) {
       expect(content, words).toContain(words);
       expect(left.split('Votre examen')[0], words).not.toContain(words);
-      expect(describeReplacement(false), words).not.toContain(words);
-      expect(describeReplacement(false, WHOLE), words).toContain(words);
+      expect(describeReplacement(), words).not.toContain(words);
+      expect(describeReplacement(WHOLE), words).toContain(words);
       expect(DATA_TEXTS.secretsWarning, words).toContain(words);
     }
     expect(DATA_TEXTS.secretsWarning).toMatch(/Aucun mot de passe/);
@@ -78,18 +77,18 @@ describe('phrases de « Mes données »', () => {
   test('un fichier plus ancien dit ce qu’il n’a pas, et n’annonce pas le remplacer', () => {
     const older = { hasPersonal: false, hasBibleNotes: false, hasDiary: false, hasSecrets: false };
     for (const words of [...PERSONAL, ...BIBLE, ...DIARY]) {
-      expect(describeReplacement(false, older)).not.toContain(words);
+      expect(describeReplacement(older)).not.toContain(words);
       expect(describeUntouched(older)).toContain(words);
     }
-    expect(describeReplacement(false, older)).toMatch(/vos réglages, .* et vos neuvaines\./);
+    expect(describeReplacement(older)).toMatch(/vos réglages, .* et vos neuvaines\./);
     expect(describeUntouched({ ...WHOLE, hasSecrets: false })).toBeNull();
     // Un fichier d'hier, qui a « Moi » et la Bible, mais pas encore la lectio.
     expect(describeUntouched({ ...WHOLE, hasDiary: false })).toMatch(/plus ancien : votre lectio divina, /);
   });
 
   test('l’effacement nomme les quatre places, les noms du canon, l’examen et le cahier', () => {
-    for (const describeWith of [describeErasure, describeErased]) {
-      const sentence = describeWith(false).toLowerCase();
+    for (const describeList of [describeErasure, describeErased]) {
+      const sentence = describeList().toLowerCase();
       expect(sentence).toMatch(/votre place dans la messe, dans la bible, dans l’office et dans le chapelet/);
       for (const words of [...SECRETS, 'votre diocèse', 'les noms saisis au canon'])
         expect(sentence, words).toContain(words);

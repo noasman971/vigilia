@@ -29,7 +29,7 @@ personne (« Horaires des églises »). Une exception, à régler avant tout bui
 | Horaires des églises | Derniers horaires reçus de Confessio, sous `churches-update.v1` : des églises et des heures, rien de la personne. Dans la base des préférences, hors de la sauvegarde ; « Effacer mes données » les ôte |
 | Presse-papiers | L'app y écrit le verset que la personne copie, et ne le lit jamais |
 | Services externes | L'API publique de Confessio (`confessio.fr`), une fois par jour, et seulement si la personne ouvre « Où se confesser » ; interrompue, la demande reprend à l'ouverture suivante. Elle ne porte que la date des derniers horaires connus : ni position, ni ville, ni église, ni identifiant, ni cookie. Confessio voit l'adresse IP, comme tout site. Rien d'autre : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
-| Permissions Android | `ACCESS_COARSE_LOCATION` et `ACCESS_FINE_LOCATION` pour trouver le diocèse et l'église la plus proche, `POST_NOTIFICATIONS` pour le rappel de confession : la question ne vient qu'à ce moment-là. `RECEIVE_BOOT_COMPLETED` repose les rappels après un redémarrage. `app.json` bloque celles de Firebase et des pastilles (ADR 0012, section 8). `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
+| Permissions Android | `ACCESS_COARSE_LOCATION` et `ACCESS_FINE_LOCATION` pour trouver le diocèse et l'église la plus proche, `POST_NOTIFICATIONS` pour les rappels : la question ne vient qu'au premier rappel allumé, ou après une restauration qui en ramène. `RECEIVE_BOOT_COMPLETED` repose les rappels après un redémarrage. `app.json` bloque celles de Firebase et des pastilles (ADR 0012, section 8). `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
 | Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive |
 | Transfert direct entre téléphones Android | Sous Android 12 et suivants, `allowBackup` ne l'empêche pas (lu dans le code d'Android 14 ; sa documentation dit « certains fabricants »). L'app pose donc ses propres règles, qui excluent toutes ses données, en ligne et vers un autre téléphone (`apps/mobile/plugins/with-no-data-transfer.ts`). **Codé, pas essayé sur un téléphone** ([ADR 0013](decisions/0013-carnet-de-confession.md), lot T, essai E9) |
 | Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms, places de lecture, intentions, jours de prière, notes de la Bible, lectio, lieu choisi et réglage du rappel de confession partiraient donc dans iCloud. Le coffre de l'examen et du cahier est au même endroit : il partirait chiffré, sans sa clé, qui reste sur cet iPhone (voir la limite notée plus bas pour un iPhone sans code). **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
@@ -40,10 +40,9 @@ Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à
 
 ## Phase 6 : décidé, codé en partie
 
-Codé : les neuvaines, sans rappel (lot D7 ; sans neuvaine, rien n'est écrit), la place dans le chapelet (lot D4), la
-sauvegarde (lot D10), et le rappel de confession (ADR 0015). Pas codé : les rappels des
-prières et des neuvaines (lot D9). Aucun écran n'en propose ; ceux d'une sauvegarde restaurée seraient
-gardés sans sonner, et l'app le dit. La place du chapelet s'efface à la fin, quand « Reprendre là où j'étais » passe à « Non », ou
+Codé : les neuvaines (lot D7 ; sans neuvaine, rien n'est écrit), la place dans le chapelet (lot D4), la
+sauvegarde (lot D10), le rappel de confession (ADR 0015), et les rappels de l'Angélus et des neuvaines (lot D9, 29 décembre
+2026 ; sans rappel, rien n'est écrit ni demandé). La place du chapelet s'efface à la fin, quand « Reprendre là où j'étais » passe à « Non », ou
 après trois heures : à l'ouverture de l'app, ou en rouvrant le chapelet. La place dans la messe s'efface maintenant aux
 mêmes moments (lot D5). Le journal technique ne dit jamais quelle donnée n'a pas pu être lue ou gardée : sa clé nommerait une
 prière.
@@ -54,11 +53,18 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). À vérifier su
 |---|---|---|---|
 | Chapelet | Chapelet choisi, série, rang du pas et nombre de pas, grain, heure : une seule place | Nombre de chapelets, mystères déjà dits. Le jour, lui, est noté pour « Votre cierge », comme pour toute prière, sans dire laquelle | À la fin, à « Recommencer », ou à l'ouverture de l'app après trois heures |
 | Neuvaines | Fête, premier jour, prières choisies, heure du rappel | Jours priés, jours manqués | À l'ouverture qui suit le neuvième jour, ou à la main |
-| Rappels | Prière, heure, heures silencieuses, libellé | Si le rappel a été touché | À la main |
+| Rappels | Prière, heure, allumé ou éteint, libellé | Si le rappel a sonné, a été touché ou a été écarté | À la main |
 
 Tout cela est dans la base des préférences, avec les réglages : même protection, même effacement. « Effacer mes données »
 la vide, avec la copie temporaire d'une sauvegarde et l'image d'un verset envoyée. Désinstaller l'app l'ôte aussi.
-Au lot D9, « Effacer mes données » ôtera aussi les rappels confiés au téléphone.
+« Effacer mes données » ôte aussi les rappels confiés au téléphone. S'il refuse, l'app le dit, et recommence à chaque retour.
+
+**Rappels de l'Angélus et des neuvaines.** La personne les règle elle-même, une heure à la fois.
+- Ils sont **locaux** : l'app les confie au téléphone, qui les montre seul. Aucun serveur, aucun compte, aucune notification à distance.
+- Le téléphone garde avec chacun son heure, ses mots et ce qu'il ouvre : « l'Angélus », ou le numéro de la neuvaine. Jamais une
+  prière, une intention ni le nom d'une fête.
+- **Discret** au départ : « Le moment que vous avez choisi ». **Précis**, si la personne le choisit : « Angélus ou Regina cæli », ou
+  « Neuvaine ». Ce choix vaut pour tous les rappels de prière, et l'écran montre ce qui se lira.
 
 **Rappel de confession.** La personne l'allume elle-même, et lit sur le même écran ce qu'il montrera.
 - **Discret** au départ, et pour tout rappel réglé avant que ce choix n'existe : « Le moment que vous avez choisi », sous le nom
@@ -98,7 +104,7 @@ app ; sur iOS, il part par la feuille de partage.
   laisse à l'app le droit de relire ce fichier-là, et de le modifier si le téléphone l'accorde ; elle ne se sert d'aucun des
   deux (vérifié dans le code ; droit gardé, vu sur l'émulateur).
 
-**Permissions Android de plus**, avec les rappels : `POST_NOTIFICATIONS` (demandée au premier rappel, jamais avant),
+**Permissions Android de plus**, avec les rappels : `POST_NOTIFICATIONS` (demandée au premier rappel, jamais au lancement),
 `RECEIVE_BOOT_COMPLETED` (reposer les rappels après un redémarrage). Aucune alarme exacte. Celles que Firebase et ses voisins
 ajoutent seront bloquées ; le manifeste final est à relire.
 
@@ -123,13 +129,11 @@ modèle), avant que la variable soit posée. Cela concerne la machine de dévelo
 
 ## Prévu
 
-Rien de ce tableau ne sert encore, sauf une part des rappels : ceux d'une sauvegarde restaurée sont déjà gardés dans la base
-des préférences, sans sonner. Le coffre du carnet de confession sert à l'examen et au cahier (plus haut) ; le verrou et l'écran caché dans l'aperçu des apps restent à faire. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
+Rien de ce tableau ne sert encore. Le coffre du carnet de confession sert à l'examen et au cahier (plus haut) ; le verrou et l'écran caché dans l'aperçu des apps restent à faire. Chaque ligne sera vérifiée sur un vrai téléphone dans sa phase.
 
 | Donnée | Où | Protection | Effacement | Phase |
 |---|---|---|---|---|
 | Notes sur la messe et l'office | Seconde base SQLite, jamais mêlée au contenu | Stockage privé de l'app, hors des sauvegardes Android (`allowBackup` à `false`) ; iOS à régler | Réglages, ou désinstallation | 8 |
-| Rappels | Base des préférences, et notifications locales du système | Aucun serveur ; libellé discret | Réglages | 6 |
 | Carnet de confession, verrou et aperçu caché ([ADR 0013](decisions/0013-carnet-de-confession.md), proposé) | Base séparée, chiffrée par le téléphone (AES-256-GCM), clé gardée par le système du téléphone. Qui lit les fichiers du téléphone voit que le carnet a servi, le jour et l'heure de la dernière écriture, et environ combien il y en a eu ; pas ce qu'il dit | Verrou du téléphone, facultatif ; contenu masqué dans l'aperçu des apps ; exclu des sauvegardes du téléphone. Sur iPhone, cette exclusion est une demande au système, pas une garantie : une copie ne s'ouvrirait que sur ce même iPhone | Effacement total, après une confirmation. **Limite** : sur un iPhone sans code, ou qui n'en avait pas à la première note, restaurer une sauvegarde de cet iPhone peut rendre des notes effacées | 8 |
 | Journal d'erreurs | Local | Sans donnée de prière ni de confession ; partagé seulement si l'utilisateur le décide | Réglages | 3 et suivantes |
 

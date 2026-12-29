@@ -67,8 +67,17 @@ export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
   wording: 'discreet',
 };
 
+/** Même prière, à la même heure. */
+export const isTwin = (first: Reminder, second: Pick<Reminder, 'target' | 'time'>): boolean =>
+  first.time.hour === second.time.hour &&
+  first.time.minute === second.time.minute &&
+  first.target.kind === second.target.kind &&
+  (first.target.kind !== 'prayer' ||
+    second.target.kind !== 'prayer' ||
+    first.target.prayer === second.target.prayer);
+
 /**
- * Ajoute un rappel de chaque jour, allumé, avec une clé libre.
+ * Ajoute un rappel de chaque jour, allumé, avec une clé libre. La même prière à la même heure se rallume, sans se doubler.
  * @returns `null` s'il y en a déjà 24.
  */
 export function addReminder(
@@ -77,6 +86,8 @@ export function addReminder(
   time: WallTime,
 ): ReminderSettings | null {
   const { reminders } = settings;
+  const twin = reminders.find((reminder) => isTwin(reminder, { target, time }));
+  if (twin !== undefined) return editReminder(settings, twin.id, { isOn: true });
   if (reminders.length >= MAX_DAILY_REMINDERS) return null;
   const taken = new Set(reminders.map(({ id }) => id));
   let number = 1;
@@ -91,7 +102,9 @@ export const editReminder = (
   change: Partial<Pick<Reminder, 'time' | 'isOn'>>,
 ): ReminderSettings => ({
   ...settings,
-  reminders: settings.reminders.map((reminder) => (reminder.id === id ? { ...reminder, ...change } : reminder)),
+  reminders: settings.reminders.map((reminder) =>
+    reminder.id === id ? { ...reminder, ...change } : reminder,
+  ),
 });
 
 /** Ôte un rappel de chaque jour. */

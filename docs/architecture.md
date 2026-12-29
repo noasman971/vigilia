@@ -1,8 +1,8 @@
 # Architecture
 
 État au 28 décembre 2026 : contenu, calendrier, messe et huit heures calculés ; l'app les montre en latin, avec les
-prières, le chapelet, la Bible, la lectio, la confession et les églises. Rappels des prières, verrou du carnet et français de la
-messe : pas faits. Ce qui est prévu est marqué **À venir**.
+prières, le chapelet, la Bible, la lectio, la confession et les églises. Verrou du carnet et français de
+l'office : pas faits. Ce qui est prévu est marqué **À venir**.
 
 ## Vue d'ensemble
 
@@ -56,7 +56,7 @@ vigilia/
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` | Lecture synchrone pour le moteur (lot P05) : `readCalendarData`, `createTextLookup` sur un `SqlRows` minimal, versions en mémoire pour les tests ; adaptateur `node:sqlite` dans le sous-chemin `./node` (`openContentDatabase`, lecture seule, version contrôlée, `ContentDatabaseError` ; une transaction de lecture gardée jusqu'à la fermeture, lot P17). Depuis la phase 3 : contrôle du schéma commun aux deux adaptateurs (`checkContentSchema`) ; celui d'`expo-sqlite` est dans l'app. Interface asynchrone `ContentReader` toujours sans implémentation : l'app lit de façon synchrone |
 | `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | `liturgy-engine`, `content-reader` (lot P09) | `day` et `mass` (lot P16 : syntaxe de l'ADR 0008, section 9 ; `runCommandLine` pure, base ouverte par l'hôte Node de `cli.ts`) ; `hour`, une heure de l'office et ce qui lui manque (phase 5, lot L17). Tests du moteur avec la base (`test:contenu`, lot P09 ; invariant n. 91 et tableau d'occurrence, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres, lot P13 ; jours des décisions de la couleur, lot P14 ; exemples des décisions de rubriques, une fois par option, lot P15 ; cas limites et ligne de commande, lot P16), car le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-reader` (instantané `CalendarData`, lot P09 ; lecture des textes `createTextLookup`, lot P13), `content-schema`, `liturgy-engine` (dates, lot P07 ; registre des décisions, lot P08 ; calendrier, lot P09 ; occurrence et classe, lot P10 ; commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres `composeMass`, lot P13 ; couleur, lot P14), `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) ; rapports d'impact de chaque option (`--decision`, un fichier par option) et méta-tests du dossier de validation `docs/validation-des-rubriques.md` (lot P15) ; `liturgie:mesurer`, durée du calcul d'un jour (lot P17), et de ses huit heures (`--hours`, phase 5, lot L17) |
-| `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58, `liturgy-engine`, `content-reader`, `text-markup`, `content-schema` | Phase 3 : accueil, messe en latin, calendrier, recherche, réglages. Phase 6 commencée : prières, chapelet, neuvaines, rappel de confession ; rappels des prières à venir. Phase 5 : les huit heures de l'office, en latin. Par la bibliothèque : Bibles, chapelet complet, lectio, examen, livres, saints, églises (28 décembre 2026). Français de la messe : trois vieux livres (29 décembre 2026) ; celui de l'office en phase 7. Section « L'app » |
+| `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58, `liturgy-engine`, `content-reader`, `text-markup`, `content-schema` | Phase 3 : accueil, messe en latin, calendrier, recherche, réglages. Phase 6 commencée : prières, chapelet, neuvaines, rappels de l'Angélus, des neuvaines et de la confession. Phase 5 : les huit heures de l'office, en latin. Par la bibliothèque : Bibles, chapelet complet, lectio, examen, livres, saints, églises (28 décembre 2026). Français de la messe : trois vieux livres (29 décembre 2026) ; celui de l'office en phase 7. Section « L'app » |
 | `@vigilia/website` | `apps/website` | — | rien | `package.json` minimal, sans script |
 
 Les dépendances entre paquets sont déclarées en version exacte `"0.0.0"`. npm les relie par un lien
@@ -214,7 +214,7 @@ reading/  prayer-text/  light/  navigation/  ui/        dessin commun : page de 
 companion/                                              textes que les écrans montrent, examen, cahier, lectio
 liturgy/  devotions/  search/  content/  preferences/   données : jour et messe, prières, recherche, base, réglages
 library/  personal/  churches/  confession/             données : bibliothèque, écran « Moi », églises, coffre chiffré
-reminders/  backup/                                     données : rappels (celui de confession seul sonne), fichier de sauvegarde
+reminders/  backup/                                     données : rappels confiés au téléphone, fichier de sauvegarde
 liturgy-engine  content-reader  text-markup             paquets @vigilia/*, partagés avec la CLI et le site
 ```
 
@@ -265,11 +265,12 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 |---|---|---|
 | Textes, et bibliothèque | Documents de l'app, dossier `contenu` | Quand une nouvelle version est ouverte, chacune la sienne |
 | Index de recherche | Cache de l'app, dossier `recherche` | À tout moment : il se refait |
-| Réglages, neuvaines, dernière place dans la messe, dans l'office et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
+| Réglages, neuvaines, rappels de prière, dernière place dans la messe, dans l'office et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
 | Surlignages, signets et notes de la Bible (`bible-notes.v2`), écran « Moi » (`personal.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 26 décembre 2026 |
 | Lectio, commentaire choisi, rappel de confession, lieu d'où l'on cherche une église (`diary.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 28 décembre 2026 |
 | Examen, cahier, date de la dernière confession | Coffre chiffré, `vault/vault.db` dans les documents de l'app ; sa clé est dans le trousseau. Un build Android n'en a pas encore : tout reste dans `diary.v1`, en clair | La clé d'abord, puis les fichiers. Dans une sauvegarde seulement si la personne le demande |
 | Derniers horaires reçus de Confessio (`churches-update.v1`) | Même base `preferences` | Avec les réglages. Hors de la sauvegarde |
+| Rappels en attente, soixante au plus | Le téléphone, qui les montre seul | Éteints ou supprimés, à la fin de la neuvaine, et par « Effacer mes données » |
 | Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | Au retour dans l'app, après « Je me suis confessé », à l'ouverture suivante, à l'envoi suivant, et par « Effacer mes données » ; aussitôt si l'envoi échoue |
 | Image d'un verset envoyée | Cache de l'app, dossier `images` | À l'envoi suivant, à l'ouverture suivante, et par « Effacer mes données » |
 
@@ -406,5 +407,5 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 - `content/original/` : textes de l'association, relus (phase 7).
 - Durée d'un jour et d'une messe sur un vrai téléphone : pas encore mesurée. `createLiturgicalEngine` (ADR 0008,
   section 3.5) n'est pas écrit : l'app garde elle-même ses derniers résultats (`liturgy/engine.ts`).
-- Rappels des prières (phase 6), français de l'office (phase 7), verrou du carnet et coffre d'Android (phase 8).
+- Français de l'office (phase 7), verrou du carnet et coffre d'Android (phase 8).
 - Site Astro dans `apps/website` (phase 11).

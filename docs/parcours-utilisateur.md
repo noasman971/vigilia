@@ -382,9 +382,8 @@ messe ; Moi ; les heures ; le chapelet ; le confort ; mes données ; à propos.
 ## Dévotions et rappels (phase 6, en cours)
 
 Codé : la liste des prières, la page d'une prière, le chapelet, l'écran de l'Angélus et du *Regina cæli*,
-les neuvaines sans rappel, la sauvegarde. Les rappels sont décidés, pas encore codés : aucun écran n'en
-propose ; Réglages ne les nomme que s'ils viennent d'une sauvegarde. Le rappel de confession est à part, et il
-sonne (« Confession », plus haut).
+les neuvaines, la sauvegarde, et les rappels de l'Angélus et des neuvaines (29 décembre 2026). Le rappel de confession est à
+part (« Confession », plus haut).
 
 Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes, et prières de chaque pas du chapelet :
 [devotions.md](devotions.md). Les phrases entre guillemets sont à valider.
@@ -402,7 +401,9 @@ Conception : [ADR 0012](decisions/0012-devotions-et-rappels.md). Textes, et pri�
 | Ouvrir la prière d'un rappel | Toucher le rappel | 1 |
 | Commencer une neuvaine | Découvrir, « Prières », « Nouvelle neuvaine », la fête, « Commencer » ; ou, dans le calendrier, un jour puis « Neuvaine avant ce jour » | 5 |
 | Dire la prière de la neuvaine en cours | Découvrir, « Prières », première ligne des dévotions | 3 |
-| Ajouter un rappel | Réglages, « Rappels », la prière, l'heure | 4 |
+| Ajouter un rappel de l'Angélus, si l'app a son texte | Moi, ou Réglages, « Rappels de prière », « Ajouter un rappel de l'Angélus », l'heure, « Ajouter » | 4, et l'heure |
+| Même chose, depuis la prière | La cloche de la page de l'Angélus, si l'app a son texte, puis de même | 3, et l'heure |
+| Recevoir un rappel par jour de sa neuvaine | Sur sa page, l'interrupteur « Rappel de chaque jour », l'heure, « Terminé » | 2, et l'heure |
 | Garder ses réglages, ses intentions et ses notes dans un fichier | Réglages, « Créer une sauvegarde » | 2, puis le choix d'un dossier (Android) ou la feuille de partage (iOS) |
 | Y mettre aussi son examen et son cahier | Réglages, « Y mettre aussi mon examen et mon cahier », à chaque fois | 1 de plus |
 | Reprendre ses réglages sur un autre téléphone | Réglages, « Restaurer une sauvegarde », le fichier, « Oui, restaurer » | 4 |
@@ -448,11 +449,23 @@ l'app n'a pas l'examen, « Prières » est une tuile de l'accueil : un geste de 
 - « Le neuvième jour est la veille de la fête » ne se lit que si c'est vrai : le premier jour se change à la main.
 
 **Rappels**
-- Rien au premier lancement. Le téléphone demande son autorisation quand on allume un premier rappel.
+- **Sans le texte de l'Angélus** (l'app publique, aujourd'hui), son rappel ne se propose pas : ni ajout, ni cloche sur la page. Il mènerait au
+  *Regina cæli* hors du temps pascal. Les rappels des neuvaines, eux, sont là (ADR 0012, 4.5).
+- L'écran « Rappels de prière » s'ouvre depuis Moi, Réglages et la page de l'Angélus. En tête, le prochain rappel : « Prochain :
+  Angélus ou Regina cæli, demain, 12 h. »
+- Rien au premier lancement. Le téléphone demande son autorisation quand on allume un premier rappel ; ouvrir la feuille de
+  l'heure, puis la refermer, ne demande et ne garde rien.
+- Un rappel de l'Angélus par heure voulue, vingt-quatre au plus. L'app propose 12 h, puis 18 h, puis 6 h, puis la première heure libre : un point de
+  départ, à changer. Chaque ligne a son heure, qui s'ouvre, et son interrupteur. « Supprimer ce rappel » est dans la feuille de l'heure.
+- Deux rappels à la même heure n'en font sonner qu'un. L'heure se règle de cinq en cinq minutes.
+- Le toucher ouvre l'Angélus, ou le *Regina cæli* au temps pascal : la page choisit le jour même.
+- Une neuvaine a sa propre heure, sur sa page : l'interrupteur l'allume à 20 h et ouvre la feuille ; toucher la ligne éteinte montre la feuille
+  sans rien allumer, jusqu'à « Ajouter ». Un rappel par jour, jusqu'au neuvième, puis plus aucun. Arrêter la neuvaine, ou changer
+  son jour, déplace ou ôte ses rappels. Le toucher ouvre la neuvaine, à son jour du moment.
+- Un rappel touché passe avant la reprise d'une messe, de l'office ou du chapelet, même app fermée.
 - Le rappel est discret au départ : il ne nomme pas la prière. Il ne contient jamais le texte d'une prière.
-- L'écran dit « vers 7 h » : le téléphone peut retarder un rappel.
-- Un rappel dans les heures silencieuses ne sonne pas. L'écran le dit à côté de lui.
 - Un rappel oublié ne revient pas. Aucune pastille, aucun compte.
+- Pas d'heures silencieuses : le plan sait les suivre (ADR 0012, 6.1), aucun écran ne les règle.
 
 | État | Ce que la personne voit |
 |---|---|
@@ -464,7 +477,14 @@ l'app n'a pas l'examen, « Prières » est une tuile de l'accueil : un geste de 
 | Intention que le téléphone refuse de garder | « L'intention n'a pas pu être gardée. » La feuille reste ouverte, avec les mots tapés |
 | Liste d'intentions pleine | « Votre liste est pleine : 200 intentions. Supprimez-en une pour en confier une autre. » Les mots tapés restent |
 | Rappels refusés par le téléphone | « Votre téléphone n'autorise pas les rappels de l'app. », avec un bouton vers ses réglages |
-| Toujours, en bas de l'écran « Rappels » | Le téléphone peut retarder un rappel, et en taire si l'app reste longtemps fermée : l'ouvrir de temps en temps |
+| Rappels allumés, mais refusés | « Bloqué par votre téléphone », dans Moi et Réglages. Aucun prochain rappel n'est annoncé |
+| Aucun rappel | « Aucun rappel. Ajoutez-en un, à l'heure que vous voulez. » Sans le texte de l'Angélus : « Aucun rappel. L'heure d'une neuvaine se choisit sur sa page. » |
+| Des rappels, tous éteints ou passés | « Aucun rappel à venir. » |
+| Neuvième jour, heure passée | Sur la page de la neuvaine : « Plus aucun rappel à venir : c'est le neuvième jour. » |
+| Heure d'ajout déjà prise | Dans la feuille : « Un rappel sonne déjà à cette heure. » |
+| Vingt-quatre rappels | « Vingt-quatre rappels sont gardés. Pour en ajouter un, supprimez-en un. », à la place du bouton |
+| Rappel que le téléphone n'a pas pu garder | L'app le dit, dans la feuille de l'heure si elle est ouverte, et rien ne change |
+| Toujours, en bas de l'écran « Rappels de prière » | « Votre téléphone peut retarder un rappel, et en taire si l'app reste longtemps fermée. » |
 | File des rappels pleine (pas avant les rappels de l'office) | « Rappels posés jusqu'au [date]. Ouvrez l'app avant ce jour pour poser les suivants. » |
 | Avant de créer une sauvegarde | Ce que le fichier contient, ce qui n'y est pas, puis « Ce fichier n'est pas protégé par un mot de passe : gardez-le où vous seul pouvez le lire. » |
 | Examen et cahier ajoutés à la sauvegarde | « Qui ouvrira ce fichier pourra lire votre examen, votre cahier et la date de votre dernière confession. Aucun mot de passe ne les protège. » |
@@ -477,7 +497,8 @@ l'app n'a pas l'examen, « Prières » est une tuile de l'accueil : un geste de 
 | Sauvegarde d'une version plus récente | « Cette sauvegarde vient d'une version plus récente de l'app. Rien n'a changé. » |
 | Fichier que le téléphone n'ouvre pas (dans un nuage, hors ligne) | « Votre téléphone n'a pas pu ouvrir ce fichier. Rien n'a changé. » |
 | Restauration interrompue | « La restauration n'a pas abouti : rien n'a changé. Libérez un peu de place, puis réessayez. » |
-| Sauvegarde avec des rappels | « Ce fichier contient des rappels. Cette version de l'app ne les fait pas sonner : elle les garde seulement. » |
+| Avant de restaurer une sauvegarde dont un rappel sonnera | « Ce fichier contient des rappels : ils sonneront sur ce téléphone. » Une fois restaurée, le téléphone demande son autorisation s'il ne l'a pas |
+| Données effacées, rappels que le téléphone garde | « Vos données sont effacées, sauf des rappels que votre téléphone garde encore. L'app les ôtera à sa prochaine ouverture. » |
 
 ## Ce que l'app ne fait pas
 

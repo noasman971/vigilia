@@ -4,6 +4,7 @@ import { eraseDiary } from '../../companion/use-diary';
 import { backupPort } from '../../backup/backup-port';
 import { removeSharedImages } from '../../device/share-image';
 import { useSettings } from '../../preferences/settings-context';
+import { withdrawReminders } from '../../reminders/phone-reminders';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 import { BottomSheet } from '../../ui/bottom-sheet';
@@ -13,13 +14,12 @@ import { DATA_TEXTS, describeErased, describeErasure } from './my-data-words';
 import { Outcome, useOutcome } from './outcome';
 
 type EraseDataProps = {
-  readonly hasReminders: boolean;
   /** Appelé quand les données sont parties. */
   readonly onErased: () => void;
 };
 
 /** « Effacer mes données », après confirmation. Rien n'est dit effacé tant que ce n'est pas fait. */
-export function EraseData({ hasReminders, onErased }: EraseDataProps) {
+export function EraseData({ onErased }: EraseDataProps) {
   const { clearAll } = useSettings();
   const { sentence, forget, hold, showHeld } = useOutcome();
   const [isAsking, setAsking] = useState(false);
@@ -36,10 +36,12 @@ export function EraseData({ hasReminders, onErased }: EraseDataProps) {
       return;
     }
     onErased();
+    const isSilent = await withdrawReminders();
     try {
       backupPort.removeCopies();
       removeSharedImages();
-      hold(answer === 'erased' ? describeErased(hasReminders) : DATA_TEXTS.erasureUnfinished);
+      if (answer !== 'erased') hold(DATA_TEXTS.erasureUnfinished);
+      else hold(isSilent ? describeErased() : DATA_TEXTS.remindersLeft);
     } catch (error) {
       console.warn('Copie temporaire non ôtée.', error);
       hold(DATA_TEXTS.copyLeft);
@@ -57,7 +59,7 @@ export function EraseData({ hasReminders, onErased }: EraseDataProps) {
         onClosed={showHeld}
       >
         <View style={styles.line}>
-          <AppText type="ui">{describeErasure(hasReminders)}</AppText>
+          <AppText type="ui">{describeErasure()}</AppText>
           <PillButton
             label={DATA_TEXTS.eraseAnswer}
             isMain

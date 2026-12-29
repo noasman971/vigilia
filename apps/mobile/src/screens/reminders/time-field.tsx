@@ -1,6 +1,7 @@
 /** Heure d'un rappel : les heures, et les minutes de cinq en cinq. */
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { SpokenStatus } from '../../accessibility/spoken-status';
 import { writeWallTime } from '../../reminders/reminder-words';
 import type { WallTime } from '../../reminders/reminders';
 import { useAppTheme } from '../../theme/app-theme';
@@ -11,6 +12,7 @@ import { BottomSheet } from '../../ui/bottom-sheet';
 import { PillButton } from '../../ui/pills';
 import { Stepper } from '../../ui/stepper';
 import { Touchable } from '../../ui/touchable';
+import { NOT_KEPT } from './refusal';
 
 const MINUTE_STEP = 5;
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
@@ -48,28 +50,45 @@ export function TimeSteps({ value, onChange }: TimeProps) {
   );
 }
 
-type TimeSheetProps = TimeProps & {
+type SavedTimeProps = {
+  readonly value: WallTime;
+  /** @returns Faux si le téléphone n'a pas gardé cette heure. */
+  readonly onChange: (time: WallTime) => boolean;
+};
+
+type TimeSheetProps = SavedTimeProps & {
   readonly visible: boolean;
   readonly title: string;
   readonly onClose: () => void;
-  /** Sous l'heure, avant « Terminé ». */
+  /** Bouton du bas, et ce qu'il fait ; sans eux, « Terminé » ferme la feuille. */
+  readonly done?: { readonly label: string; readonly onPress: () => void };
+  /** Sous l'heure, avant le bouton du bas. */
   readonly children?: ReactNode;
 };
 
-/** Feuille d'une heure, qui change à chaque touche. */
-export function TimeSheet({ visible, title, value, onChange, onClose, children }: TimeSheetProps) {
+/** Feuille d'une heure, qui change à chaque touche. Une heure non gardée se dit ici : la page est sous la feuille. */
+export function TimeSheet(props: TimeSheetProps) {
+  const { visible, title, value, onChange, onClose, done, children } = props;
+  const [isKept, setKept] = useState(true);
+  const close = () => {
+    setKept(true);
+    onClose();
+  };
   return (
-    <BottomSheet visible={visible} title={title} variant="half" onClose={onClose}>
+    <BottomSheet visible={visible} title={title} variant="half" onClose={close}>
       <View style={styles.steps}>
-        <TimeSteps value={value} onChange={onChange} />
+        <TimeSteps value={value} onChange={(time) => setKept(onChange(time))} />
+        <SpokenStatus sentence={isKept ? null : NOT_KEPT} isNews>
+          {!isKept && <AppText type="ui">{NOT_KEPT}</AppText>}
+        </SpokenStatus>
         {children}
-        <PillButton isMain label="Terminé" onPress={onClose} />
+        <PillButton isMain label={done?.label ?? 'Terminé'} onPress={done?.onPress ?? close} />
       </View>
     </BottomSheet>
   );
 }
 
-type TimeFieldProps = TimeProps & {
+type TimeFieldProps = SavedTimeProps & {
   /** Dit avant l'heure, et en tête de la feuille. */
   readonly label?: string;
 };

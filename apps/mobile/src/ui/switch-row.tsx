@@ -19,14 +19,23 @@ export type SwitchRowProps = {
   readonly offText?: string;
 };
 
-/** Réglage à deux états. La ligne entière se touche ; la place du bouton dit l'état, comme sa couleur. */
-export function SwitchRow({ label, value, onChange, onText = 'Oui', offText = 'Non' }: SwitchRowProps) {
+/** Glissière seule : à poser dans une touche, qui dit l'état au lecteur d'écran. */
+export function SwitchTrack({ value }: { readonly value: boolean }) {
   const { colors, duration } = useAppTheme();
-  const stateText = value ? onText : offText;
   const timing = describeTiming(duration.medium);
   const knobMove = useAnimatedStyle(() => ({
     transform: [{ translateX: withTiming(value ? KNOB.travel : 0, timing) }],
   }));
+  return (
+    <View style={[styles.track, { backgroundColor: value ? colors.rubric : colors.contour }]}>
+      <Animated.View style={[styles.knob, { backgroundColor: colors.background }, knobMove]} />
+    </View>
+  );
+}
+
+/** Réglage à deux états. La ligne entière se touche ; la place du bouton dit l'état, comme sa couleur. */
+export function SwitchRow({ label, value, onChange, onText = 'Oui', offText = 'Non' }: SwitchRowProps) {
+  const stateText = value ? onText : offText;
   return (
     <Touchable
       accessibilityRole="switch"
@@ -39,9 +48,7 @@ export function SwitchRow({ label, value, onChange, onText = 'Oui', offText = 'N
       <AppText type="label" style={styles.label}>
         {label}
       </AppText>
-      <View style={[styles.track, { backgroundColor: value ? colors.rubric : colors.contour }]}>
-        <Animated.View style={[styles.knob, { backgroundColor: colors.background }, knobMove]} />
-      </View>
+      <SwitchTrack value={value} />
     </Touchable>
   );
 }

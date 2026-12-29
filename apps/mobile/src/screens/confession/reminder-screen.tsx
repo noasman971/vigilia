@@ -37,8 +37,9 @@ const WEEKDAYS = [
   { value: 0, label: 'Dimanche' },
 ] as const;
 
-const change = (edit: (reminder: ConfessionReminder) => ConfessionReminder): void =>
-  sayNotKept(changeDiary((diary) => ({ ...diary, reminder: edit(diary.reminder) })));
+const keep = (edit: (reminder: ConfessionReminder) => ConfessionReminder): boolean =>
+  changeDiary((diary) => ({ ...diary, reminder: edit(diary.reminder) }));
+const change = (edit: (reminder: ConfessionReminder) => ConfessionReminder): void => sayNotKept(keep(edit));
 
 /** « Rappel de confession » : un rythme, un jour, une heure, et ce que le prochain dira. */
 export function ReminderScreen() {
@@ -103,7 +104,7 @@ function Choices({ reminder, today }: ChoicesProps) {
         </>
       )}
       <SectionTitle>À quelle heure</SectionTitle>
-      <TimeField value={reminder.time} onChange={(time) => change((current) => ({ ...current, time }))} />
+      <TimeField value={reminder.time} onChange={(time) => keep((current) => ({ ...current, time }))} />
     </>
   );
 }

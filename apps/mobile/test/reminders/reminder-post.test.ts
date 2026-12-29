@@ -24,7 +24,11 @@ const remind = (date: string, body = 'Une église, à 1 km.'): PostedReminder =>
   date,
   ...{ time: { hour: 10, minute: 0 }, title: 'Titre', body, target: null },
 });
-const remindDaily = (id: string, hour = 12, target: ReminderTarget = { kind: 'angelus' }): PostedReminder => ({
+const remindDaily = (
+  id: string,
+  hour = 12,
+  target: ReminderTarget = { kind: 'angelus' },
+): PostedReminder => ({
   ...{ id: `daily:${id}`, date: null, time: { hour, minute: 0 }, ...WORDS, target },
 });
 const remindNovena = (id: string, date: string): PostedReminder => ({
@@ -160,14 +164,17 @@ describe('la nuit où l’on recule', () => {
       ...(['Australia/Lord_Howe', '2027-04-04', { hour: 1, minute: 45 }] as const),
       ...(['2027-04-03T14:44:00Z', '2027-04-03T15:05:00Z'] as const),
     ],
-  ] as const)('%s : passé une première fois, il ne se confie plus', async (zone, date, time, before, between) => {
-    expect(await isPosted(zone, date, time, before)).toBe(true);
-    phone.system.clear();
-    // À la montre, revenue en arrière, l'heure est encore à venir.
-    const wall = inTimeZone(zone, () => new Date(between).getHours() * 60 + new Date(between).getMinutes());
-    expect(wall).toBeLessThan(time.hour * 60 + time.minute);
-    expect(await isPosted(zone, date, time, between)).toBe(false);
-  });
+  ] as const)(
+    '%s : passé une première fois, il ne se confie plus',
+    async (zone, date, time, before, between) => {
+      expect(await isPosted(zone, date, time, before)).toBe(true);
+      phone.system.clear();
+      // À la montre, revenue en arrière, l'heure est encore à venir.
+      const wall = inTimeZone(zone, () => new Date(between).getHours() * 60 + new Date(between).getMinutes());
+      expect(wall).toBeLessThan(time.hour * 60 + time.minute);
+      expect(await isPosted(zone, date, time, between)).toBe(false);
+    },
+  );
 
   it('dans un fuseau fixe, rien de tel', async () => {
     const time = { hour: 2, minute: 30 };

@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'vitest';
 import type { Novena } from '../../src/devotions/novena.ts';
 import { PRAYERS } from '../../src/devotions/prayer-catalogue.ts';
-import { listPrayerReminders } from '../../src/reminders/prayer-reminders.ts';
+import { listPrayerReminders, willRing } from '../../src/reminders/prayer-reminders.ts';
 import { findReminderAddress, parseReminderTarget } from '../../src/reminders/reminder-target.ts';
 import { DISCREET_TITLE, nameTarget, writeReminderTitle } from '../../src/reminders/reminder-words.ts';
 import {
@@ -46,6 +46,17 @@ describe('listPrayerReminders', () => {
     );
   });
 
+  test('une heure changée pour celle d’un autre rappel : le téléphone ne sonne qu’une fois', () => {
+    const settings = [NOON, { hour: 18, minute: 0 }].reduce<ReminderSettings>(
+      (kept, time) => addReminder(kept, { kind: 'angelus' }, time) ?? kept,
+      DEFAULT_REMINDER_SETTINGS,
+    );
+    const twins = editReminder(settings, 'reminder-2', { time: NOON });
+    expect(listPrayerReminders(twins, [], NOW).map(({ id }) => id)).toEqual(['daily:reminder-1']);
+    const firstOff = editReminder(twins, 'reminder-1', { isOn: false });
+    expect(listPrayerReminders(firstOff, [], NOW).map(({ id }) => id)).toEqual(['daily:reminder-2']);
+  });
+
   test('discret au départ : aucun ne nomme ce qu’il ouvre, et le téléphone garde pourtant sa destination', () => {
     const reminders = listPrayerReminders(withReminders(), [NOVENA], NOW);
     expect(new Set(reminders.map(({ title, body }) => title + body))).toEqual(new Set([DISCREET_TITLE]));
@@ -67,10 +78,20 @@ describe('listPrayerReminders', () => {
     expect(listPrayerReminders(off, [], NOW)).toHaveLength(3);
     const quietHours = { from: { hour: 11, minute: 0 }, to: { hour: 13, minute: 0 } };
     const late = editReminder({ ...settings, quietHours }, 'reminder-3', { time: { hour: 13, minute: 0 } });
-    expect(listPrayerReminders(late, [NOVENA], NOW).map(({ id }) => id).slice(0, 2)).toEqual([
-      ...['daily:reminder-3', 'novena:n1:2026-12-29'],
-    ]);
+    expect(
+      listPrayerReminders(late, [NOVENA], NOW)
+        .map(({ id }) => id)
+        .slice(0, 2),
+    ).toEqual([...['daily:reminder-3', 'novena:n1:2026-12-29']]);
   });
+});
+
+test('willRing : jusqu’à l’heure du neuvième jour, puis plus jamais ; sans heure, jamais', () => {
+  const novena: Novena = { ...NOVENA, firstDay: '2026-12-21', reminder: NOON };
+  expect(willRing(novena, new Date(2026, 11, 29, 11, 59))).toBe(true);
+  expect(willRing(novena, new Date(2026, 11, 29, 12, 1))).toBe(false);
+  expect(willRing(novena, new Date(2026, 11, 30, 9))).toBe(false);
+  expect(willRing({ ...novena, reminder: null }, NOW)).toBe(false);
 });
 
 describe('les mots d’un rappel', () => {

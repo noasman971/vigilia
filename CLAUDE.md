@@ -34,8 +34,10 @@ C4, puis C5. Attendent sa réponse : C0 (outils de compilation à télécharger)
 (section 9.5) et points du propriétaire (section 11) : ADR 0012. Textes : `docs/devotions.md`.
 - Codé : 42 prières (D1, D2), chapelet, sa vibration et sa reprise (D3 à D5), Angélus et *Regina cæli* (D6), neuvaines (D7), logique des
   rappels (D8), sauvegarde, restauration, « Effacer mes données » (D10). Tout est relu et corrigé.
-- Reste : D9, rappels confiés au téléphone, **bloqué** par le point 12 (`expo-notifications` embarque Firebase, de Google). D'ici là, aucun écran ne
-  règle ni n'annonce un rappel : il ne sonnerait pas. D11, prières longues, après la phase 5. D12, bilan sur de vrais téléphones, une semaine.
+- D9, rappels de l'Angélus et des neuvaines (29 décembre 2026, `feature/rappels-angelus`) : codé, relu, corrigé, essayé sur un iPhone simulé seulement
+  (`docs/devotions.md`, section 12). Sans le texte de l'Angélus (app publique), son rappel ne se propose pas (ADR 0012, 4.5). Avant diffusion : capture du
+  réseau d'un build Android, car `expo-notifications` embarque Firebase, de Google (point 12).
+- Reste : D11, prières longues, après la phase 5. D12, bilan sur de vrais téléphones, une semaine.
 - Essayé sur l'émulateur Android (Expo Go) : garder une sauvegarde dans un dossier, effacer, restaurer. Jamais : vrai téléphone, force des vibrations,
   iOS.
 - Le plus utile au propriétaire : désigner un livre (Angélus, noms et jours des mystères, début et fin du chapelet, litanies).
@@ -371,7 +373,7 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 | `@vigilia/liturgy-cli` | Commandes `day`, `mass` et `hour` ; tests du moteur avec la base | `day` et `mass` (lot P16) ; `hour` (phase 5, lot L17) ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition, lot P13 ; couleur, lot P14 ; exemples des décisions de rubriques, lot P15 ; cas limites et ligne de commande, lot P16) : le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle de P07 à P11 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` ; depuis P11 : `horas.laudesCommemorations`, `missa.commemorations` ; depuis P12 : `planMass`, clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` ; depuis sa relecture : `massChoice`, `rankLine`, `rule`, `commune` ; depuis P13 : les dix sections des propres, `missa.propers.*`, et les décisions de la composition ; depuis P14 : `horas.color`, `missa.color` ; depuis P15 : rapports d'impact par option, avec les jours, et méta-tests du dossier de validation ; depuis le 23 décembre 2026 : `missa.propers.Prelude`, `missa.propers.PostMissam`, `rank` et `title` de l'office et de la messe, 39 clés, toutes bloquantes). Mesure de performance (`liturgie:mesurer`, P17) |
 | `@vigilia/text-markup` | D'un texte de la base aux blocs à afficher (rubrique, verset, croix, titre), sans perdre un caractère ; pur, sans dépendance | Fait pour la messe (phase 3) et pour l'office (`showOfficeSigns`, phase 5) |
-| `@vigilia/mobile` | Expo SDK 58, Expo Router. Logique pure dans des `.ts` testés par Vitest ; écrans testés par Jest (`test-ui/`) | Phase 3 : Aujourd'hui, messe entière en latin, calendrier, recherche, réglages (`apps/mobile/README.md`, ADR 0009). Phase 6 commencée : prières, chapelet, neuvaines ; rappels à venir. Phase 5 : les huit heures de l'office, en latin ; leur français en phase 7 |
+| `@vigilia/mobile` | Expo SDK 58, Expo Router. Logique pure dans des `.ts` testés par Vitest ; écrans testés par Jest (`test-ui/`) | Phase 3 : Aujourd'hui, messe entière en latin, calendrier, recherche, réglages (`apps/mobile/README.md`, ADR 0009). Phase 6 commencée : prières, chapelet, neuvaines, rappels. Phase 5 : les huit heures de l'office, en latin ; leur français en phase 7 |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
 Chaque paquet exporte `./src/index.ts`, sans compilation (`content-reader` aussi `./node`, jamais
@@ -791,7 +793,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **`writeStoredJson` rend faux si le téléphone refuse** : un écran dont le travail se perdrait doit le dire. `setAll` lève une erreur, et n'écrit rien.
 - **Adresse d'une prière** : la changer aux deux endroits, `prayer-catalogue.ts` et les tableaux de `docs/devotions.md` ; un test les compare. Sa clé,
   elle, ne change plus : elle est dans les neuvaines et les sauvegardes.
-- **Fuseau changé, app ouverte** : Hermes garde l'ancien décalage (**supposé** ; à prouver au lot D9, ADR 0012, 6.3).
+- **Fuseau changé, app ouverte** : Hermes garde l'ancien décalage (**supposé**, ADR 0012, 6.3). Chaque rappel posé porte son fuseau et son instant : il se repose
+  au démarrage suivant.
 - **Port d'un module natif** : le remplacer dans `test-ui/support/setup.ts` par un faux. Le vrai s'essaie à part, sur un module simulé
   (`test-ui/backup-port.test.ts`, `haptics.test.ts`).
 - **Fichier choisi par la personne** (`File.pickFileAsync`) : iOS donne une copie, Android le fichier lui-même. Ne jamais l'effacer sur Android.

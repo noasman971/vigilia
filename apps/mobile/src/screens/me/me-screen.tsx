@@ -11,6 +11,7 @@ import { RoundButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { Touchable } from '../../ui/touchable';
 import { useReminderWords } from '../confession/use-reminder-words';
+import { RemindersLink } from '../reminders/reminders-link';
 import { CandleCard } from './candle-card';
 import { Favourites } from './favourites';
 import { Intentions } from './intentions';
@@ -36,6 +37,7 @@ export function MeScreen() {
           text="Surlignés, signets et notes"
           onPress={() => router.navigate('/bible/versets')}
         />
+        <RemindersLink />
         <Row title="Rappel de confession" text={reminderWords} onPress={() => router.navigate('/rappel')} />
       </RowGroup>
     </ScrollPage>

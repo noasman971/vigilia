@@ -22,9 +22,9 @@ Android et iOS avec le même code, plus un petit site web. « Vigilia » est un 
 (tag `phase-2`) ; phase 3, l'app (tag `phase-3`). En cours : phases 4, 5 et 6.
 
 - **L'app** (Android, dans Expo Go ; iOS pas testé) : la messe et les huit heures de l'office en latin, le calendrier, la
-  recherche, les prières, le chapelet, les neuvaines, la Bible, un cahier et un rappel de confession, les réglages et une
-  sauvegarde. Hors ligne : les textes sont livrés avec elle. Cinq onglets : Accueil, Bible, Découvrir, Messe, Moi. Pas encore :
-  les rappels des prières (phase 6), le français de l'office (phase 7), le verrou du carnet (phase 8). Voir
+  recherche, les prières, le chapelet, les neuvaines, la Bible, un cahier de confession, les rappels de l'Angélus, des
+  neuvaines et de la confession, les réglages et une sauvegarde. Hors ligne : les textes sont livrés avec elle. Cinq onglets : Accueil, Bible, Découvrir, Messe, Moi. Pas encore :
+  le français de l'office (phase 7), le verrou du carnet (phase 8). Voir
   [apps/mobile](apps/mobile/README.md) et l'[ADR 0016](docs/decisions/0016-le-melange-des-deux-versions.md).
 - **Les Bibles et les textes français** viennent d'une seconde base, la bibliothèque : chapelet, lectio divina, examen de
   conscience, vies de saints, livres, églises. **Dix sources sont dans ce dépôt**, `content/bibliotheque` : les Bibles

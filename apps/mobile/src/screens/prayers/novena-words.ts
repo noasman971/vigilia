@@ -20,6 +20,8 @@ export const NOVENA_TEXTS = {
   choosePrayers: 'Choisir les prières',
   noPrayer: 'Aucune prière choisie. Priez avec votre livre, ou choisissez-en ici.',
   change: 'Changer de jour ou de prières',
+  reminder: 'Rappel de chaque jour',
+  reminderOver: 'Plus aucun rappel à venir : c’est le neuvième jour.',
   day: 'Aujourd’hui',
   beginToday: 'Commencer aujourd’hui',
   stop: 'Arrêter cette neuvaine',
@@ -60,6 +62,10 @@ export function describeNovenaProgress(progress: NovenaProgress, firstDay: strin
   if (progress.kind === 'day') return nameNovenaDay(progress.day);
   return progress.kind === 'notBegun' ? `Commence le ${writeNovenaDate(firstDay, today)}` : 'Neuvaine finie';
 }
+
+/** « Un rappel par jour, jusqu'au mercredi 30 décembre. » */
+export const describeNovenaReminder = (lastDay: string, today: string): string =>
+  `Un rappel par jour, jusqu’au ${writeNovenaDate(lastDay, today)}.`;
 
 /** Fête à moins de neuf jours : la neuvaine s'ouvre à son jour du moment, et l'écran le dit. */
 export const describeNearFeast = (day: number): string =>

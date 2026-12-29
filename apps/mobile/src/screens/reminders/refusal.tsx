@@ -6,7 +6,7 @@ import { PageText } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 
 const REFUSAL = 'Votre téléphone n’autorise pas les rappels de l’app.';
-const NOT_KEPT = 'Votre téléphone n’a pas pu garder ce choix. Refaites-le plus tard.';
+export const NOT_KEPT = 'Votre téléphone n’a pas pu garder ce choix. Refaites-le plus tard.';
 const NOTICE_MS = 6000;
 
 /** Dit un choix que le téléphone n'a pas gardé : le rappel reviendrait à l'ancien au lancement suivant. */

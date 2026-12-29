@@ -13,7 +13,7 @@
 
 Marques : **vérifié**, lu pour cette note dans le code, la base ou une documentation officielle ; **lu**, repris d'une étude
 sans nouvelle lecture ; **mesuré** ; **supposé** ; **pas testé**.
-Rien n'a été essayé sur un téléphone. État du code : section 9.5. Note relue et corrigée le même jour : adresses relues dans
+Rien n'a été essayé sur un vrai téléphone ; les rappels l'ont été sur un iPhone simulé (6.8). État du code : section 9.5. Note relue et corrigée le même jour : adresses relues dans
 la base, faits techniques relus à leur source, lots redécoupés.
 
 ## 1. Contexte
@@ -240,7 +240,10 @@ type ReminderSettings = {
 - 24 rappels de chaque jour au plus. Il reste au moins 36 places pour les rappels datés ; trois neuvaines en demandent 27.
   **La file ne peut donc pas être pleine avec ces bornes** (51 au plus, sur 60). Le cas reste codé et testé avec une limite
   plus basse : les heures de l'office s'y ajouteront.
-- Le rappel de l'Angélus n'est pas proposé tant que son texte manque : un rappel ne doit pas ouvrir une page vide.
+- Le rappel de l'Angélus n'est pas proposé tant que son texte manque : un rappel ne doit pas ouvrir une page vide. Depuis l'ADR 0016, la
+  page n'est plus vide sans lui : elle montre le *Regina cæli*, toute l'année. La règle tient quand même (lot D9) : ce rappel mènerait
+  au *Regina cæli* en plein Avent. L'ajout et la cloche se masquent donc ; un rappel déjà là, venu d'une sauvegarde, reste dans la
+  liste, pour qu'il puisse s'éteindre. Au propriétaire : point 1.
 
 ### 4.6 Sauvegarde
 
@@ -272,7 +275,7 @@ Détail et contrôle : section 7.
 | `reminders.v1` | Rappels, heures silencieuses, libellé | oui | idem |
 | `personal.v1` | « Moi » : prénom, image, favoris, intentions, jours de prière | oui, depuis le 26 décembre 2026 | idem |
 | `bible-notes.v2` | Bible : version, dernier chapitre, surlignages, signets, notes | oui, depuis le 26 décembre 2026 | idem |
-| `reminders-posted.v1` | Fuseau et empreinte du dernier plan confié au système | non | idem |
+| `reminders-posted.v1` | **N'existe pas** (lot D9) : le téléphone garde la signature de chaque rappel (6.5) | — | — |
 
 ## 5. Où va le code
 
@@ -308,7 +311,7 @@ Règles qui valent pour tous les lots :
 **de la montre** : le plan ne connaît ni fuseau, ni instant, ni neuvaine.
 
 1. Ôter les rappels éteints, puis ceux des heures silencieuses. Un rappel dans cette plage **ne sonne pas** ; il n'est
-   pas déplacé. L'écran le dit à côté de lui.
+   pas déplacé. **Aucun écran ne règle ces heures** (lot D9) : la demande n'en parle pas, et le plan sait déjà les suivre.
 2. Un rappel de chaque jour prend une place, pour toujours.
 3. Les rappels datés à venir se rangent du plus proche au plus lointain, jusqu'à **60** places en tout.
 4. Rendre les rappels à poser, ceux qui sont ôtés et pourquoi, et le dernier jour couvert si la file est pleine.
@@ -342,14 +345,16 @@ collaborateur sur iOS 27.3 : il garde les **derniers ajoutés**, pas les plus pr
 La bibliothèque n'écoute pas le changement de fuseau (vérifié dans son manifeste). Sur Android, le premier rappel après
 un vol peut sonner à l'ancienne heure, puis se corrige.
 
-`reminders-posted.v1` garde le fuseau du dernier plan. S'il a changé à l'ouverture ou au retour au premier plan, tout est
+Chaque rappel posé porte le fuseau de son plan, dans sa signature (6.5). S'il a changé à l'ouverture ou au retour au premier plan, tout est
 reposé. Pas de récepteur natif : il demanderait de quitter Expo Go.
 
-**À prouver au lot D9.** Hermes garde le décalage du fuseau en mémoire et ne voit pas seul qu'il a changé : l'app doit
+**Reste supposé.** Hermes garde le décalage du fuseau en mémoire et ne voit pas seul qu'il a changé : l'app doit
 appeler `resetTimezoneCache()` (vérifié, `hermes-interfaces.h`). Rien dans les sources de React Native 0.88.2 ne l'appelle
 (vérifié par recherche). Une app restée ouverte pendant un vol poserait donc les rappels datés d'une neuvaine à l'ancienne
 heure, et `useToday` pourrait garder l'ancien jour, jusqu'au prochain démarrage (**supposé**, pas testé). Les rappels de
-chaque jour n'y sont pas exposés : le système calcule leur instant.
+chaque jour n'y sont pas exposés : le système calcule leur instant. La signature porte aussi l'instant calculé : au démarrage
+suivant, il diffère, et le rappel se repose (test « le décalage lu était périmé »). `resetTimezoneCache()` n'est appelé nulle part :
+rien ne l'offre à l'app sans module natif. Sur iPhone, l'heure d'un rappel daté est celle de la montre : seul l'ancien jour resterait à craindre.
 
 ### 6.4 Temps pascal
 
@@ -362,8 +367,12 @@ Le texte d'un rappel répété est fixe : « Angélus » serait faux à Pâques 
 
 ### 6.5 Confier le plan au système
 
-`syncReminders()` : lire l'heure, le fuseau et l'autorisation ; calculer le plan ; le comparer à `reminders-posted.v1`
-et à la liste du système ; si tout concorde, ne rien faire ; sinon ôter ce qui n'est plus voulu, puis poser le reste.
+`syncPrayerReminders()` (`reminders/phone-reminders.ts`) : lire l'heure, le fuseau et l'autorisation ; calculer le plan ; le comparer
+à la liste du système ; si tout concorde, ne rien faire ; sinon ôter ce qui n'est plus voulu, puis poser le reste. Le rappel de confession
+passe par le même guichet (`reminder-post.ts`) : les deux familles se partagent les 60 places, et chacune n'ôte que les siens.
+
+**Pas de `reminders-posted.v1`** (lot D9) : chaque rappel posé porte sa signature (jour, heure, fuseau, instant, mots, destination), que le
+téléphone rend avec sa liste. Elle dit seule s'il faut le refaire, même quand le téléphone en a perdu un.
 
 - Identifiants stables : `daily:<id>`, `novena:<id>:<date>`. L'app n'ôte que les siens.
 - Un appel à la fois ; une demande pendant le calcul en lance un seul autre après.
@@ -375,8 +384,9 @@ et à la liste du système ; si tout concorde, ne rien faire ; sinon ôter ce qu
 
 La destination passe **avant** la reprise de la messe ou du chapelet : la dernière réponse (`getLastNotificationResponse`,
 synchrone, vérifié dans le SDK 58) se lit aux deux entrées du lancement, puis s'efface (`clearLastNotificationResponse` ; les
-formes en `…Async` sont dépréciées). Lire cette réponse dans `+native-intent.ts` est **pas testé** : à prouver en premier au
-lot D9, sinon par `(tabs)/index.tsx` seul.
+formes en `…Async` sont dépréciées). Lire cette réponse dans `+native-intent.ts` marche : un rappel touché app fermée a ouvert sa page,
+pas la messe quittée (iPhone simulé, Expo Go, 29 décembre 2026 ; tests : `launch.test.tsx`, `prayer-reminders.test.tsx`). Dans une app
+installée : **pas testé**.
 
 ### 6.7 Ce que l'app dit
 
@@ -389,6 +399,11 @@ lot D9, sinon par `(tabs)/index.tsx` seul.
 - File pleine (impossible avec les bornes de 4.5, texte prêt pour l'office) : jusqu'à quel jour les rappels sont posés, et
   qu'il faut rouvrir l'app avant.
 - Jamais : « vous avez manqué », un compte, un encouragement à continuer.
+
+### 6.8 Essais du 29 décembre 2026
+
+Sur un iPhone 17e **simulé** (iOS 27.3, Expo Go 58.0.9) seulement. Détail : [devotions.md](../devotions.md), section 12. Pas de vrai téléphone,
+pas d'Android, pas d'autre fuseau, pas de mode silencieux, pas de VoiceOver.
 
 ## 7. Sauvegarde locale
 
@@ -632,10 +647,10 @@ signale à la phase 5.
 | D4 | Codé, relu et corrigé le 25 décembre 2026 | Vu ensuite sur l'émulateur Android (Expo Go), le même jour ; pas sur un vrai téléphone. Texte montré ou masqué : un réglage gardé (`showRosaryText`), réglé dans la feuille « Mystères » seulement. Anneau du grain : 40 % de couleur au lieu de 55 %, sinon 2,1:1 un jour blanc. Barre sur deux rangées dès qu'un de ses mots serait coupé (largeurs mesurées dans la police), et non à un seuil fixe. Marges de la page touchées aussi, par une vue à côté du défilement. La touche n'a pas de durée limite. Troisième action du lecteur d'écran : « Lire la prière ». Couper « Reprendre » efface déjà la place du chapelet (prévu au lot D5). Le journal ne dit plus aucune clé (`stored-json.ts`). Seuil de deux touches trop proches : 350 ms, à essayer ; il vaut pour la page et pour la barre, pas pour les actions du lecteur d'écran |
 | D5 | Codé, relu et corrigé le 25 décembre 2026 | Rien n'est essayé en main : force et netteté des coups restent à juger (D12). iOS : *Ave*, choc moyen ; *Pater*, « succès » ; *Glória Patri*, « erreur » ; choix **supposé**, d'après la description d'Apple. Le réglage est à deux endroits, comme dans la maquette : « En main » et la feuille « Mystères ». Sa note vaut pour tout téléphone qui économise sa batterie ; la dictée et l'appareil photo d'iOS n'y sont pas. Un chapelet encore au premier grain ne se rouvre pas au lancement, comme une messe ouverte sans être lue : rien n'a été dit. La place de la messe de demain, ouverte avant minuit, ne s'efface pas. Une prière d'avant ou d'après les dizaines, quand une édition les donnera, vibre comme un *Ave*. Module pur : `navigation/latest-place.ts` |
 | D6 | Codé, relu et corrigé le 25 décembre 2026 | Vu ensuite sur l'émulateur Android (Expo Go), le même jour ; pas sur un vrai téléphone. Une seule ligne dans la liste, « Angélus et Regina cæli », vraie toute l'année. Un choix à deux cases montre lequel des deux est à l'écran. Le test des bornes compte depuis Pâques, sans `computeLiturgicalSeason` : il la contrôle aussi. Phrases à valider |
-| D7 | Codé, relu et corrigé le 25 décembre 2026 | Le champ `reminder` et `listNovenaReminders` sont ajoutés à la fusion de D8 ; un `reminder` absent ou faux se lit `null`, et la neuvaine reste. **Aucun écran ne règle cette heure** avant le lot D9 : rien ne sonnerait. `listNovenaReminders` rend les neuf jours, passés compris ; le plan ôte ce qui est passé. Vu ensuite sur l'émulateur Android (Expo Go), le même jour ; pas sur un vrai téléphone. Une neuvaine peut commencer sans prière choisie : la base n'a aucun texte de neuvaine. Fêtes proposées : 1ʳᵉ et 2ᵉ classe, filtrées par leur titre (`isProposedFeast`) ; les autres jours, par le calendrier (`day-detail.tsx`, un lien de plus). Verset et oraison de la fête : point 7, rien de codé. Une neuvaine finie s'efface à l'ouverture de l'app (lot D10) ou au retour sur un écran de prières, jamais à minuit sous les yeux de qui prie. Si le téléphone refuse d'écrire, l'écran le dit et rien ne change. |
+| D7 | Codé, relu et corrigé le 25 décembre 2026 | Le champ `reminder` et `listNovenaReminders` sont ajoutés à la fusion de D8 ; un `reminder` absent ou faux se lit `null`, et la neuvaine reste. Son heure se règle sur sa page depuis le lot D9. `listNovenaReminders` rend les neuf jours, passés compris ; le plan ôte ce qui est passé. Vu ensuite sur l'émulateur Android (Expo Go), le même jour ; pas sur un vrai téléphone. Une neuvaine peut commencer sans prière choisie : la base n'a aucun texte de neuvaine. Fêtes proposées : 1ʳᵉ et 2ᵉ classe, filtrées par leur titre (`isProposedFeast`) ; les autres jours, par le calendrier (`day-detail.tsx`, un lien de plus). Verset et oraison de la fête : point 7, rien de codé. Une neuvaine finie s'efface à l'ouverture de l'app (lot D10) ou au retour sur un écran de prières, jamais à minuit sous les yeux de qui prie. Si le téléphone refuse d'écrire, l'écran le dit et rien ne change. |
 | D8 | Codé, relu et corrigé le 25 décembre 2026, sans écran | Le temps pascal n'y tient qu'en une règle : la destination `angelus` ne dit pas quelle prière est du jour, et le plan est le même avant, pendant et après (tests avec Pâques le 22 mars 2285, le 25 mars 2035, le 28 mars 2027 et le 25 avril 2038). Les mots d'un rappel restent au lot D9 |
-| D9 | **Pas commencé**, à dessein | `expo-notifications` embarque Firebase : le propriétaire répond d'abord (point 12). D'ici là, aucun écran ne règle ni n'annonce un rappel : il ne sonnerait pas. À brancher ce jour-là : `listNovenaReminders` dans le plan, l'heure dans l'écran d'une neuvaine, `syncReminders()` après une restauration, l'annulation dans « Effacer mes données » (`erase-data.tsx`) |
-| D10 | Codé, relu et corrigé le 25 décembre 2026 | Essayé sur l'émulateur Android (Expo Go) : garder dans un dossier, effacer, restaurer, un réglage changé revient. Jamais sur un vrai téléphone ni sous iOS. Réglages, « Mes données » : trois gestes, dans `create-backup.tsx`, `restore-backup.tsx` et `erase-data.tsx` ; phrases dans `my-data-words.ts`, à valider. Les rappels ne se nomment que si le téléphone en garde, venus d'une sauvegarde ; l'app dit alors qu'elle ne les fait pas sonner. Une phrase de plus que le contrat : « Votre téléphone n'a pas pu ouvrir ce fichier » (hors ligne, par exemple), car le fichier est peut-être bon. Un stockage qui ne répond pas arrête la création : un fichier incomplet passerait pour entier. « Effacer » : si la copie du cache résiste, l'app le dit et réessaie à l'ouverture suivante. Ménage à l'ouverture (`clean-up-at-launch.ts`) : copie du cache, neuvaines finies. iOS copie le fichier choisi pour l'app : la copie s'efface après lecture. Android donne le fichier lui-même, que l'app n'efface jamais ; il laisse à l'app le droit de relire ce fichier-là, et de le modifier si le téléphone l'accorde ; elle ne se sert d'aucun des deux (vérifié dans le code d'`expo-file-system`, pas essayé sur un téléphone). Une création qui échoue ne laisse pas de copie dans le cache (corrigé le même jour, après relecture) |
+| D9 | Codé, relu et corrigé le 29 décembre 2026 | Essayé sur un iPhone simulé seulement (6.8). Écran `/rappels`, ouvert depuis Moi, Réglages et la page de l'Angélus ; seul l'Angélus s'y ajoute, l'heure d'une neuvaine est sur sa page. Un rappel de la messe, du chapelet ou d'une prière, venu d'une sauvegarde, sonne et se supprime, sans pouvoir s'ajouter. Heures proposées : 12, 18, 6, puis la première libre ; 20 h pour une neuvaine : des points de départ, sans règle. Pas de `reminders-posted.v1` (6.5), pas d'écran des heures silencieuses (6.1), pas de `resetTimezoneCache` (6.3). Deux rappels de la même prière à la même heure n'en font sonner qu'un. Une neuvaine à son neuvième jour, heure passée, le dit et ne demande rien. Une heure que le téléphone ne garde pas se dit dans la feuille. Réglages relit les neuvaines après une restauration ou un effacement. Le greffon qui empêche Firebase de démarrer seul était déjà là (`plugins/with-firebase-off.js`). Reste, avant toute diffusion : l'icône de notification d'Android, et la capture du réseau |
+| D10 | Codé, relu et corrigé le 25 décembre 2026 | Essayé sur l'émulateur Android (Expo Go) : garder dans un dossier, effacer, restaurer, un réglage changé revient. Jamais sur un vrai téléphone ni sous iOS. Réglages, « Mes données » : trois gestes, dans `create-backup.tsx`, `restore-backup.tsx` et `erase-data.tsx` ; phrases dans `my-data-words.ts`, à valider. Depuis le lot D9, les rappels se nomment toujours ; une sauvegarde qui en fait sonner le dit avant, et « Effacer mes données » les ôte du téléphone. Une phrase de plus que le contrat : « Votre téléphone n'a pas pu ouvrir ce fichier » (hors ligne, par exemple), car le fichier est peut-être bon. Un stockage qui ne répond pas arrête la création : un fichier incomplet passerait pour entier. « Effacer » : si la copie du cache résiste, l'app le dit et réessaie à l'ouverture suivante. Ménage à l'ouverture (`clean-up-at-launch.ts`) : copie du cache, neuvaines finies. iOS copie le fichier choisi pour l'app : la copie s'efface après lecture. Android donne le fichier lui-même, que l'app n'efface jamais ; il laisse à l'app le droit de relire ce fichier-là, et de le modifier si le téléphone l'accorde ; elle ne se sert d'aucun des deux (vérifié dans le code d'`expo-file-system`, pas essayé sur un téléphone). Une création qui échoue ne laisse pas de copie dans le cache (corrigé le même jour, après relecture) |
 
 ## 10. Hors de la phase
 
@@ -680,6 +695,11 @@ plus dit absent ; sa page montre le *Regina cæli*. Point 15 : le rappel de conf
 départ, il dit « Le moment que vous avez choisi » ; précis, « Le moment de se confesser », et l'église proche si un lieu est choisi. Les
 deux points restent ouverts.
 
+**Note du 29 décembre 2026, points 1, 12 et 15** (lot D9). Point 1 : dans l'app publique, aucun rappel de l'Angélus ne se propose tant que son
+texte manque (4.5) ; ceux des neuvaines, si. Point 12 : `expo-notifications` est accepté par la demande du lot ; la capture du
+réseau reste à faire **avant toute diffusion**, et la licence de `play-services-cloud-messaging` à trancher. Point 15 : les rappels de prière
+suivent (a), avec le même mot discret ; précis, ils disent « Angélus ou Regina cæli » ou « Neuvaine ». Mots à valider.
+
 **Point nouveau, 22.** Documents du chapelet : qui a écrit les méditations, d'où viennent les traductions ? (a) Trouver l'auteur et
 demander les accords ; (b) remplacer ces textes par une édition libre. Recommandation : (a) d'abord, et (b) pour les passages
 de l'Écriture, qu'une Bible libre de la bibliothèque pourrait donner. D'ici là : rien n'est publié.
@@ -696,7 +716,8 @@ sans votre accord.
 - Force et netteté des trois vibrations ; vibration en mode silencieux, ou quand le retour tactile est coupé.
 - Une seule annonce par touche avec TalkBack et VoiceOver.
 - Manifeste final, silence de Firebase, vibration d'un rappel.
-- Réponse d'un rappel lue avant le premier écran.
+- Réponse d'un rappel lue avant le premier écran : dans une app installée, et sur Android (faite sur l'iPhone simulé, dans Expo Go).
+- Rappels sur un vrai téléphone, sur Android, après un voyage, en mode silencieux.
 - Sauvegarde, effacement et restauration sur un vrai Android et sous iOS (faits sur l'émulateur Android, dans Expo Go).
 - iOS : tout, sauf les mesures du simulateur citées en 6.1.
 
@@ -706,4 +727,4 @@ sans votre accord.
 - « Tout reste sur ce téléphone. » reste vrai, l'envoi de la sauvegarde présenté à part. Sur iOS, la dette d'iCloud demeure.
 - Une clé de prière publiée ne change plus : elle est dans les sauvegardes et les rappels.
 - L'app gagne trois paquets, tous sous MIT et présents dans Expo Go : `expo-haptics` et `expo-sharing`, installés le
-  25 décembre 2026 ; `expo-notifications`, qui attend le point 12.
+  25 décembre 2026 ; `expo-notifications`, le 28 (ADR 0015, rappel de confession) ; il attend encore le point 12 pour toute diffusion.

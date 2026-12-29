@@ -7,6 +7,7 @@ import { useToday } from '../../liturgy/use-today';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 import { PillButton } from '../../ui/pills';
+import { NovenaReminder } from './novena-reminder';
 import { NovenaSheet } from './novena-sheet';
 import { describeNovenaProgress, NOVENA_TEXTS, writeNovenaDates } from './novena-words';
 import { PrayerBody } from './prayer-body';
@@ -37,6 +38,7 @@ function NovenaDay({ novena, onChange, onStop }: NovenaDayProps) {
   const { feast, firstDay } = novena;
   const title = useFeastTitles()(feast);
   const prayers = novena.prayers.map(getPrayer);
+  const progress = findNovenaDay(novena, today);
   const gravure = (title === null ? null : findFeastGravure(title)) ?? 'cierge';
   return (
     <PrayerFrame title={NOVENA_TEXTS.title} picture={{ gravure, section: 'gold' }} prayers={prayers}>
@@ -47,13 +49,14 @@ function NovenaDay({ novena, onChange, onStop }: NovenaDayProps) {
           </AppText>
         )}
         <AppText type="lead" heading>
-          {describeNovenaProgress(findNovenaDay(novena, today), firstDay, today)}
+          {describeNovenaProgress(progress, firstDay, today)}
         </AppText>
         <AppText type="ui" tone="inkSoft">
           {writeNovenaDates(firstDay, findLastDay(firstDay), today)}
         </AppText>
         <PillButton label={NOVENA_TEXTS.change} onPress={() => setSheetOpen(true)} style={styles.change} />
       </View>
+      {progress.kind !== 'finished' && <NovenaReminder novena={novena} today={today} onChange={onChange} />}
       {prayers.length === 0 ? (
         <AppText type="ui">{NOVENA_TEXTS.noPrayer}</AppText>
       ) : (

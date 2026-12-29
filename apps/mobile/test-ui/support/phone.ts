@@ -61,7 +61,7 @@ export const contentSession: ContentSession = {
 };
 
 /**
- * Relit ce que l'app garde en mémoire tant qu'elle vit : prénom, favoris, intentions, marques de la Bible. Sans cela, un
+ * Relit ce que l'app garde en mémoire tant qu'elle vit : prénom, favoris, intentions, marques de la Bible, rappels. Sans cela, un
  * test verrait ceux du test d'avant.
  */
 function forgetSessions(): void {
@@ -77,6 +77,9 @@ function forgetSessions(): void {
   jest
     .requireActual<typeof import('../../src/companion/use-diary')>('../../src/companion/use-diary')
     .reloadDiary();
+  jest
+    .requireActual<typeof import('../../src/reminders/use-reminders')>('../../src/reminders/use-reminders')
+    .reloadReminders();
 }
 
 /** Prend un téléphone neuf : il est midi, aucun réglage n'est gardé, et la base n'est pas installée. */

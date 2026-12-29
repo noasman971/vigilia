@@ -10,7 +10,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Bible (onglet) | Les Bibles que l'app contient, une ou deux à la fois : chapitres, recherche, surlignage, notes, signets. Sans elles, le psautier latin de l'office |
 | Découvrir (onglet) | La recherche, le temps liturgique, puis une tuile par partie : lectio divina, prières, chapelets, confession, heures, livres, saints, grandes fêtes. Une partie sans texte dans l'app n'a pas de tuile |
 | Messe (onglet) | La messe entière, au fil, en latin, avec ses gravures : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte (garder le doigt sur son titre), changer sa taille, reprendre à la même ligne |
-| Moi (onglet) | Un prénom et une image, les favoris, les intentions, le cahier, les versets gardés, le rappel de confession, « Votre cierge ». Tout reste sur le téléphone |
+| Moi (onglet) | Un prénom et une image, les favoris, les intentions, le cahier, les versets gardés, les rappels de prière et de confession, « Votre cierge ». Tout reste sur le téléphone |
 | Office | Les huit heures, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. L'écran s'ouvre à l'heure du moment. La reprise à la même ligne, même passé minuit. Au-dessus des heures, le choix entre l'office du jour et le Petit Office de la Sainte Vierge |
 | Évangile du jour | Son texte, en latin et en français si l'app l'a, le même passage dans la Bible, et la messe à une touche |
 | Prière du matin, prière du soir | Les prières de la bibliothèque, ou celles de la base, en latin |
@@ -19,7 +19,8 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Prières | Celles de la bibliothèque, par occasion, puis celles que la base possède, par groupe : le texte entier, sa source, sa taille. Une prière sans texte n'est pas dans la liste |
 | Chapelets | Une prière par page : toucher la page avance, glisser recule. Chaque dizaine s'ouvre par la page de son mystère. En latin ; avec la bibliothèque, aussi en français, avec d'autres chapelets. La place reprise pendant trois heures |
 | Angélus et *Regina cæli* | Une seule page : celui du jour, l'autre à une touche. Le texte de l'Angélus manque à la base : sans la bibliothèque, le *Regina cæli* seul, sans choix |
-| Neuvaines | Une fête à venir, transfert compris, ou aucune ; les prières de chaque jour. L'écran dit le jour, d'après la date. Trois au plus ; finie, une neuvaine s'efface |
+| Neuvaines | Une fête à venir, transfert compris, ou aucune ; les prières de chaque jour. L'écran dit le jour, d'après la date. Une heure de rappel, si on la veut. Trois au plus ; finie, une neuvaine s'efface |
+| Rappels de prière | Un ou plusieurs rappels de l'Angélus chaque jour, à l'heure choisie, si l'app a son texte ; et l'heure de chaque neuvaine. Sur l'écran verrouillé, un mot discret, ou le nom de la prière. Confiés au téléphone, sans serveur ([ADR 0012](../../docs/decisions/0012-devotions-et-rappels.md), section 6) |
 | Lectio divina | La Bible en 260 jours, en quatre temps : lire, méditer, prier, contempler. Le plan de la bibliothèque, sinon celui que l'app calcule. Demande une Bible en français |
 | Confession | L'examen de conscience (avec la bibliothèque), « Se confesser pas à pas », le cahier, le rappel. L'examen, le cahier et la date de la dernière confession sont chiffrés ([vie-privee.md](../../docs/vie-privee.md)) |
 | Où se confesser | Les églises proches et leurs horaires, un filtre pour la messe traditionnelle ([eglises.md](../../docs/eglises.md)). Avec la bibliothèque ; sans fond de carte aujourd'hui, donc la liste seule |
@@ -36,7 +37,6 @@ Le design : [design-system.md](../../docs/design-system.md), [ADR 0015](../../do
 
 | Quoi | Phase | Ce que l'app dit d'ici là |
 |---|---|---|
-| Rappels des prières et des neuvaines | 6 | Rien ne les propose. Ceux d'une sauvegarde restaurée sont gardés ; l'app dit qu'ils ne sonnent pas. Le rappel de confession, lui, existe |
 | Texte de l'Angélus, en latin | 6 | Rien : sans la bibliothèque, sa page montre le *Regina cæli* ; avec elle, l'Angélus en français seulement |
 | Gestes de la messe, consignes du servant | 7 | Rien : ces réglages ne se montrent que si la bibliothèque a le missel. Son accord est à demander |
 | Français des heures | 7 | Rien |
@@ -135,7 +135,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
 | `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations (`haptics.ts`), presse-papiers, position, image à partager |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
-| `reminders/` | Rappels : formes, plan, heure de la montre, lecture. Seul celui de confession est confié au téléphone (`notification-port.ts`, `reminder-post.ts`) ; ceux des prières n'ont pas d'écran |
+| `reminders/` | Rappels : formes, plan, prochain, heure de la montre, mots, lecture. `phone-reminders.ts` les remet d'accord avec le téléphone (`reminder-post.ts`), à chaque choix, ouverture et retour ; `notification-port.ts` : seul à toucher `expo-notifications` |
 | `backup/` | Sauvegarde : prendre les données, écrire le fichier, le contrôler, le restaurer ; ménage de l'ouverture. `backup-port.ts` : seul à toucher les fichiers, le dossier choisi et la feuille de partage |
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
 | `reading/` | Page de lecture : largeur de la colonne, défilement, repères, sauts, barres qui s'effacent, écran gardé allumé |
@@ -297,7 +297,7 @@ gravure : [ASSETS.md](ASSETS.md).
 - **Permissions Android** : `blockedPermissions` retire `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`,
   et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut, et celles de Firebase et des pastilles d'icône. Restent
   `VIBRATE`, pour le chapelet ; la position (`expo-location`), pour « Où se confesser » et pour trouver le diocèse à l'ouverture d'une messe ; les notifications (`expo-notifications`), pour
-  le rappel de confession ; `INTERNET`, pour les horaires de Confessio, et pour Metro en développement.
+  les rappels ; `INTERNET`, pour les horaires de Confessio, et pour Metro en développement.
 - **Sauvegarde Android coupée** : `android.allowBackup` vaut `false`. Sans ce réglage, Expo le met à `true`, et
   Android peut copier les données de l'app vers Google Drive ([vie-privee.md](../../docs/vie-privee.md)).
 - **Sauvegarde iOS pas coupée** : à régler avant tout build iOS ([vie-privee.md](../../docs/vie-privee.md)).
