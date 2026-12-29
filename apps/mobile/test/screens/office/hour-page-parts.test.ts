@@ -167,3 +167,20 @@ describe('à Matines, où commence une leçon', () => {
     expect(readStarts(bridge)).toContain('Leçon 1 Verset Versus');
   });
 });
+
+test('les heures que le Petit Office écrit en entier retrouvent leurs parties, et leurs noms français', () => {
+  const special = (title: string | null) => hourPart('special', [piece('Lorem.')], { title });
+  const sext = [null, 'Hymnus', 'Psalmi', 'Capitulum', 'Oratio', 'Conclusio'].map(special);
+  expect(listPageParts(sext, 'sext').map(({ id, names }) => [id, names.title, names.latinTitle])).toEqual([
+    ['opening', 'Début', null],
+    ['hymn', 'Hymne', 'Hymnus'],
+    ['psalmody', 'Psaumes', 'Psalmi'],
+    ['chapter', 'Capitule', 'Capitulum'],
+    ['special', 'Oraison', 'Oratio'],
+    ['conclusion', 'Conclusion', 'Conclusio'],
+  ]);
+  const compline = ['Canticum: Nunc dimittis', 'Antiphona finalis B.M.V.'].map(special);
+  expect(listPageParts(compline, 'compline').map(({ names }) => names.title)).toEqual([
+    ...['Cantique de Siméon', 'Antienne à la Vierge'],
+  ]);
+});

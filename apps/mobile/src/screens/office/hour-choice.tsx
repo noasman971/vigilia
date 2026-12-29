@@ -1,4 +1,4 @@
-/** Choix d'une autre heure, ou d'un autre jour, depuis la page : la grille des heures, la ligne sous la date. */
+/** Choix d'une autre heure, d'un autre jour ou de l'autre livre, depuis la tête de la page. */
 import { createContext, useContext, type ReactNode } from 'react';
 import { useNoteChosenPage } from '../../accessibility/chosen-page';
 import { preferences } from '../../preferences/store';

@@ -1,0 +1,14 @@
+{
+ "parts": {
+  "mass/french": {
+   "epistle|lectiolibrisapientiae": {
+    "page": "vue 416",
+    "text": "Lecture du livre de la Sagesse."
+   },
+   "epistle|signed:deogratias": {
+    "page": "vue 231",
+    "text": "Rendons grâces à Dieu."
+   }
+  }
+ }
+}

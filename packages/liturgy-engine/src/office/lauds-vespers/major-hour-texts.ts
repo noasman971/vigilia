@@ -7,7 +7,7 @@
  * (lot L8).
  *
  * - **Capitule** : `[Capitulum Laudes]` de l'office ou de son commun, « vide » compris, aux deux heures ; aux premières
- *   Vêpres de Noël, `[Capitulum Vespera 1]`. Sinon celui du temps.
+ *   Vêpres de Noël, `[Capitulum Vespera 1]` ; aux Vêpres du Petit Office, `[Capitulum Vespera]`. Sinon celui du temps.
  * - **Hymne** : de l'office ou de son commun ; aux secondes Vêpres, `[Hymnus Vespera 3]` d'abord. Sinon celle du temps ;
  *   le dimanche à Laudes, elle a une forme d'hiver.
  * - **Verset** : `findAntiphonOrVersicle` (lot L4).
@@ -15,10 +15,11 @@
  * Pas portés, sans effet en 1960 : les hymnes déplacées (`hymnshift`, `hymnshiftmerge`), qui ne valent que pour
  * d'anciens calendriers et des diocèses.
  */
+import { noteRuleOnce } from '../../explanation/note-rule-once.ts';
 import { completeChapter, markHymnStanzas } from '../minor-hours/line-initials.ts';
 import type { HourAbsence } from '../office-types.ts';
 import { findAntiphonOrVersicle, MAJOR_SPECIAL_FILE } from '../texts/antiphon-and-versicle.ts';
-import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
+import { DIVINUM_OFFICIUM_HOURS, isLittleOffice } from '../texts/office-day.ts';
 import { readFileText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
 import {
   describeProperPlace,
@@ -62,8 +63,12 @@ export function noteTextSource(
   else noteSharedRule(context, hour, `proper-${part}`, { source: describeProperPlace(place) });
 }
 
-/** Section du capitule. Vêpres disent celui de Laudes ; Noël en a un pour ses premières Vêpres. */
-function nameChapter({ office }: MajorHourContext): string {
+/** Section du capitule. Vêpres disent celui de Laudes ; Noël a le sien aux premières, le Petit Office à toutes les siennes. */
+function nameChapter({ office, texts }: MajorHourContext, hour: MajorHour): string {
+  if (hour === 'vespers' && isLittleOffice(texts.day)) {
+    noteRuleOnce(texts.reader.decisions.recorder, 'littleoffice.vespers-chapter');
+    return 'Capitulum Vespera';
+  }
   return office.file.includes('12-25') && office.side === 1 ? 'Capitulum Vespera 1' : 'Capitulum Laudes';
 }
 
@@ -74,7 +79,7 @@ function nameChapter({ office }: MajorHourContext): string {
  */
 export function readMajorHourChapter(context: MajorHourContext, hour: MajorHour): OfficeText | HourAbsence {
   const { texts } = context;
-  const own = findProperText(texts, nameChapter(context), { followsVide: true });
+  const own = findProperText(texts, nameChapter(context, hour), { followsVide: true });
   if (own === null) noteSharedRule(context, hour, 'season-chapter');
   else noteSharedRule(context, hour, 'proper-chapter', { source: describeProperPlace(own) });
   const season = `${selectSeasonName('major-chapter', texts.day)} ${DIVINUM_OFFICIUM_HOURS[hour]}`;

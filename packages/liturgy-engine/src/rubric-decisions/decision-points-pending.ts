@@ -69,12 +69,17 @@ export const DECISION_POINTS_OF_THE_HOURS: readonly RubricDecisionId[] = [
 ];
 
 /**
- * Décisions de l'office (phase 5) dont le point est écrit, mais dont l'impact n'est pas mesuré : aucune depuis la réunion
- * des huit heures. La comparaison des heures (`--hours`) n'essaie pas une option (`--decision`) : un lot qui écrit un point
- * le met ici. L'entrée passe dans `DECISION_POINTS_OF_THE_HOURS` avec sa ligne d'impact et ses jours de désaccord au
+ * Décisions de l'office (phase 5) dont le point est écrit, mais dont l'impact n'est pas mesuré : les deux du Petit Office
+ * (lot L16), qui n'ont qu'une option au registre, donc rien à mesurer. La comparaison des heures (`--hours`) n'essaie pas une
+ * option (`--decision`) : un lot qui écrit un point le met ici. L'entrée passe dans `DECISION_POINTS_OF_THE_HOURS` avec sa ligne d'impact et ses jours de désaccord au
  * registre, jamais avant : les méta-tests du registre et du dossier les exigent.
  */
-export const DECISION_POINTS_NOT_MEASURED: readonly RubricDecisionId[] = [];
+export const DECISION_POINTS_NOT_MEASURED: readonly RubricDecisionId[] = [
+  // Te Deum rendu par l'office du jour : `office/little-office/little-office.ts`.
+  'littleOfficeTeDeum',
+  // Oraison des Vêpres au temps de Noël : `office/orations/day-collect.ts`.
+  'littleOfficeChristmasVespersPrayer',
+];
 
 const PENDING = new Set<string>(DECISION_POINTS_PENDING);
 

@@ -5,7 +5,8 @@ import { usePhoneHour, useToday } from '../../liturgy/use-today';
 import { preferences } from '../../preferences/store';
 import { findResumableHour } from '../office/hour-place';
 import { findTodayHour } from '../office/hour-request';
-import { formatHourAddress, nameHour } from '../office/hours';
+import { nameHour } from '../office/hours';
+import { writeHourAddress } from './day-moment';
 
 const readKeptHour = () => findResumableHour(preferences, new Date());
 
@@ -15,7 +16,6 @@ export function useHourLink() {
   const [kept, setKept] = useState(readKeptHour);
   // Relue au retour de l'office.
   useFocusEffect(useCallback(() => setKept(readKeptHour()), []));
-  const { date, hour, isNow } = findTodayHour(moment, kept);
-  const params = { date, heure: formatHourAddress(hour) };
-  return { name: nameHour(hour), isNow, address: { pathname: '/office', params } } as const;
+  const { date, hour, book, isNow } = findTodayHour(moment, kept);
+  return { name: nameHour(hour), isNow, address: writeHourAddress(date, hour, book) } as const;
 }

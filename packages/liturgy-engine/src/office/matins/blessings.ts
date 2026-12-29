@@ -19,7 +19,9 @@
  * - lundi des Rogations (`Tempora/Pasc5-1r`) : « Evangélica léctio » avant l'Écriture du jour.
  */
 import type { FileId } from '@vigilia/content-schema';
+import { noteRuleOnce } from '../../explanation/note-rule-once.ts';
 import type { HourAbsence } from '../office-types.ts';
+import { isLittleOffice } from '../texts/office-day.ts';
 import { readFileText, readOfficeText, type OfficeText } from '../texts/office-texts.ts';
 import { noteMatinsRule, type MatinsContext, type NocturnNumber } from './matins-context.ts';
 import { selectWeekdayNocturn } from './matins-type.ts';
@@ -37,6 +39,9 @@ const ABSOLUTIONS = 'Absolutiones';
 /** Commun de la Vierge, le samedi : son absolution, puis ses trois bénédictions. */
 const OUR_LADY_FILE: FileId = 'Commune/C10';
 const OUR_LADY_SECTION = 'Benedictio';
+
+/** Petit Office : l'absolution et les bénédictions du formulaire ordinaire servent aux quatre (« $1.txt », l. 568). */
+const LITTLE_OFFICE_FILE: FileId = 'Commune/C12';
 
 /** Lundi des Rogations en 1960 : l'homélie sur l'Évangile a cédé la place à l'Écriture du jour. */
 const ROGATION_MONDAY_FILE: FileId = 'Tempora/Pasc5-1r';
@@ -137,13 +142,24 @@ function selectSingleNocturnLines(context: MatinsContext): readonly BlessingLine
   return listSeries(`Nocturn ${selectWeekdayNocturn(office.dayOfWeek)}`);
 }
 
-/** Samedi de la Vierge : absolution et bénédictions de son commun, quel que soit le temps. */
-function readOurLadyBlessings(context: MatinsContext): NocturnBlessings {
-  noteMatinsRule(context, 'matins.blessings-of-our-lady');
-  const found = readFileText(context.texts, OUR_LADY_FILE, OUR_LADY_SECTION);
+/** Absolution, puis trois bénédictions, d'une section qui les écrit toutes (l. 567-574), quel que soit le temps. */
+function readOwnBlessings({ texts }: MatinsContext, file: FileId): NocturnBlessings {
+  const found = readFileText(texts, file, OUR_LADY_SECTION);
   const lines = found === null ? [] : splitLines(found);
-  const missing: HourAbsence = { kind: 'absence', file: OUR_LADY_FILE, section: OUR_LADY_SECTION };
+  const missing: HourAbsence = { kind: 'absence', file, section: OUR_LADY_SECTION };
   return { absolution: lines[0] ?? missing, blessings: [1, 2, 3].map((index) => lines[index] ?? missing) };
+}
+
+/** Samedi de la Vierge, Petit Office : leurs bénédictions sont écrites. `null` : un autre office. */
+function findOurLadyBlessings(context: MatinsContext): NocturnBlessings | null {
+  if (isLittleOffice(context.texts.day)) {
+    const { recorder } = context.texts.reader.decisions;
+    noteRuleOnce(recorder, 'littleoffice.blessings', { file: LITTLE_OFFICE_FILE });
+    return readOwnBlessings(context, LITTLE_OFFICE_FILE);
+  }
+  if (!context.office.file.includes('C10')) return null;
+  noteMatinsRule(context, 'matins.blessings-of-our-lady');
+  return readOwnBlessings(context, OUR_LADY_FILE);
 }
 
 /**
@@ -161,7 +177,8 @@ export function selectNocturnBlessings(
     noteMatinsRule(context, 'matins.without-blessings');
     return null;
   }
-  if (nocturn === null && office.file.includes('C10')) return readOurLadyBlessings(context);
+  const ourLady = nocturn === null ? findOurLadyBlessings(context) : null;
+  if (ourLady !== null) return ourLady;
   const lines = nocturn === null ? selectSingleNocturnLines(context) : selectSeriesLines(context, nocturn);
   const absolution = nocturn ?? selectWeekdayNocturn(office.dayOfWeek);
   return {

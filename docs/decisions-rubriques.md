@@ -166,7 +166,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
   réglage n'a pas d'effet ; si son `disagreesOn` n'est pas nul, la comparaison la dit « non mesurée »
   (27 des 43 au lot P08 ; les 16 autres, confirmations et entrées à une option, n'apparaissent pas au
   rapport). Le même fichier nomme les points écrits hors de la phase 2 : l'ordinaire de la messe
-  (`DECISION_POINTS_OUTSIDE_PHASE_2`) et les heures de l'office (`DECISION_POINTS_OF_THE_HOURS`, vingt entrées).
+  (`DECISION_POINTS_OUTSIDE_PHASE_2`), les heures de l'office (`DECISION_POINTS_OF_THE_HOURS`, vingt entrées), et les deux
+  du Petit Office, à une seule option, donc sans impact à mesurer (`DECISION_POINTS_NOT_MEASURED`).
 - Méta-tests : `packages/liturgy-engine/test/rubric-decisions/decision-register.test.ts` (règles de
   forme, nombres de la section « Politique ») et
   `tools/reference/test/liturgy/decision-register-files.test.ts` (ce document et
@@ -178,7 +179,8 @@ la lit (ADR 0008, section 7.4) : ne pas changer cette forme sans changer le test
 - Exemples sur de vraies dates, une fois par option, valeur de `do` lue dans l'oracle :
   `packages/liturgy-cli/test-content/rubric-decisions.test.ts` (lot P15).
 - Décisions des heures : jours de `appliesOn` et de `disagreesOn`, et exemples, vérifiés par
-  `packages/liturgy-cli/test-content/hour-decision-days.test.ts` (lot L7).
+  `packages/liturgy-cli/test-content/hour-decision-days.test.ts` (lot L7) ; ceux du Petit Office, par
+  `little-office.test.ts`, à côté (lot L16).
 - Comparaison : `tools/reference/src/liturgy/decision-checks.ts` (attribution, catégorie,
   `decisionDisagreements`, jours de `disagreesOn`).
 
@@ -2091,9 +2093,9 @@ consultées aucun jour. Les autres entrées ne sont pas mesurées sur les heures
 - Sorte : `disagreement`
 - Phase : `5`
 - Groupe : `office-phase-5`
-- Question : Petit Office de la Sainte Vierge, de la Septuagésime à Pâques : le Te Deum se dit-il les jours d'une fête de la Vierge ?
+- Question : Petit Office de la Sainte Vierge, quand son formulaire omet le Te Deum (Avent, de la Septuagésime à Pâques, Annonciation) : se dit-il si l'office du jour est une fête de la Vierge ?
 - Règles citées : —
-- Comportement de DO : Omis à ce temps et en Avent, sauf si l'office du jour prend le commun de la Vierge (11 février, 25 mars).
+- Comportement de DO : Omis sous les formulaires du Carême et de l'Avent (celui-ci sert aussi à l'Annonciation), et sous celui de Noël dès la Septuagésime. Dit pourtant si l'office du jour prend le commun de la Vierge : 2 février après la Septuagésime, 11 février, Annonciation (même transférée après Pâques), 8 décembre.
 - Lignes de DO : `hc` l. 1922
 - Lecture des rubriques : Aucune règle écrite lue sur le Petit Office. Le choix de DO dépend de l'office du jour, que le Petit Office ne célèbre pas.
 - `readingIsExplicit` : `false`
@@ -2102,10 +2104,10 @@ consultées aucun jour. Les autres entrées ne sont pas mesurées sur les heures
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `examples` (2)
-  - Dates : 2026-02-11, 2026-03-25
+- `appliesOn` : `measured` (90)
+  - Note : 2 février après la Septuagésime 13, 11 février 15, Annonciation 31 (dont 8 transférées après Pâques), 8 décembre 31.
 - `disagreesOn` : `null`
-- Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Sorte `disagreement` provisoire : aucune règle écrite n'a été trouvée dans les copies du Code ni des *Variationes*. Une seule option est admise d'ici là (conventions, « Sortes ») ; la seconde dépend du livre que le propriétaire désigne. Recommandation : `do`, ou la règle du livre que le propriétaire désigne.
+- Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Sorte `disagreement` provisoire : aucune règle écrite n'a été trouvée dans les copies du Code ni des *Variationes*. Une seule option est admise d'ici là (conventions, « Sortes ») ; la seconde dépend du livre que le propriétaire désigne. Point de décision écrit au lot L16 (28 décembre 2026). Question, comportement de DO et jours refaits à sa relecture (29 décembre 2026) : la question ne nommait que la Septuagésime à Pâques, et 39 des 90 jours n'y sont pas (8 décembre, Annonciations après Pâques). Recommandation : `do`, ou la règle du livre que le propriétaire désigne.
 
 ### littleOfficeChristmasVespersPrayer
 
@@ -2115,7 +2117,7 @@ consultées aucun jour. Les autres entrées ne sont pas mesurées sur les heures
 - Question : Petit Office de la Sainte Vierge, Vêpres au temps de Noël : quelle oraison ?
 - Règles citées : —
 - Comportement de DO : Deux oraisons, selon que l'office du jour en est à ses Ires ou à ses IIes Vêpres : le formulaire de Noël n'a que les deux premières des trois sections.
-- Lignes de DO : `hc` l. 1879-1935 ; `or` l. 74-77
+- Lignes de DO : `hc` l. 1879-1935 ; `or` l. 34, 74-86
 - Lecture des rubriques : Aucune règle écrite lue sur le Petit Office. Un même formulaire change donc d'oraison selon la fête du jour, ce qui paraît une suite du code plus qu'une règle.
 - `readingIsExplicit` : `false`
 - Options :
@@ -2123,17 +2125,17 @@ consultées aucun jour. Les autres entrées ne sont pas mesurées sur les heures
 - `writtenRubricsOption` : `null`
 - Réglage courant : `do`
 - État : `pending` (question ouverte au propriétaire)
-- `appliesOn` : `examples` (2)
-  - Dates : 2026-12-24, 2026-12-25
+- `appliesOn` : `measured` (1271)
+  - Note : Soirs du 24 décembre au 2 février : premières Vêpres de l'office du jour 227, secondes 1 044.
 - `disagreesOn` : `null`
-- Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Sorte `disagreement` provisoire : aucune règle écrite n'a été trouvée dans les copies du Code ni des *Variationes*. Une seule option est admise d'ici là (conventions, « Sortes ») ; la seconde dépend du livre que le propriétaire désigne. Recommandation : `do`, ou l'oraison du livre que le propriétaire désigne.
+- Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Sorte `disagreement` provisoire : aucune règle écrite n'a été trouvée dans les copies du Code ni des *Variationes*. Une seule option est admise d'ici là (conventions, « Sortes ») ; la seconde dépend du livre que le propriétaire désigne. Point de décision écrit au lot L16 (28 décembre 2026) ; jours mesurés et lignes de DO complétées à sa relecture (29 décembre 2026). Recommandation : `do`, ou l'oraison du livre que le propriétaire désigne.
 
 ### aprilRogationLitanies
 
 - Sorte : `disagreement`
 - Phase : `5`
 - Groupe : `office-phase-5`
-- Question : Lundi des Rogations tombant en avril : les litanies des saints à la fin de Laudes ?
+- Question : Rogations tombant en avril : les litanies des saints à la fin de Laudes ?
 - Règles citées : CR n. 88 ; CR n. 90 ; VAR n. 27
 - Comportement de DO : Litanies à la fin de Laudes quand les Rogations tombent en avril ; rien en mai. Le code de 1960 ne regarde que le mois, prévu pour S. Marc.
 - Lignes de DO : `web/cgi-bin/horas/specials.pl` l. 351, 361-365
@@ -2150,7 +2152,7 @@ consultées aucun jour. Les autres entrées ne sont pas mesurées sur les heures
   - Dates : 2035-04-30, 2046-04-30
 - `disagreesOn` : `dates` (2)
   - Dates : 2035-04-30, 2046-04-30
-- Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Pâques le 25 mars. Le 25 avril (litanies majeures) est un autre cas : le Code les demande à qui est tenu à l'office (n. 84). VAR n. 27, ajoutée à la relecture du lot L1, dit la même chose dans la rubrique même du bréviaire. Recommandation : `none-in-office`.
+- Notes : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Pâques le 25 mars. Le 25 avril (litanies majeures) est un autre cas : le Code les demande à qui est tenu à l'office (n. 84). VAR n. 27, ajoutée à la relecture du lot L1, dit la même chose dans la rubrique même du bréviaire. Hors de 2020-2050, d'autres jours que le lundi : le mardi aussi si Pâques tombe du 22 au 24 mars, et le mercredi, à l'office du jour seul, si elle tombe le 22 ou le 23 (DO relu en avril 1818, 1940 et 2008 ; la question ne nommait que le lundi jusqu'au 29 décembre 2026). Depuis le lot L16, le Petit Office consulte la même décision, aux Laudes des deux mêmes jours de 2020-2050 : le tableau d'impact ne compte que l'office du jour. Recommandation : `none-in-office`.
 
 ## Affichage (phase 3)
 

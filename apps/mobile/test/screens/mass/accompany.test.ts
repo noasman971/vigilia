@@ -66,6 +66,37 @@ describe('accompany', () => {
     expect(standIns.has('a')).toBe(true);
   });
 
+  it('des explications sans français ni gestes : elles se posent, et tout le latin reste', () => {
+    const aids = { [`${KEY}|1`]: [[99, [[0, '']]]] } as const;
+    const words: MassWords = { french: {}, aids, notes: [{ kind: 'n', text: 'Explication inventée.' }] };
+    for (const language of ['latin', 'both', 'french'] as const) {
+      expect(run({ language }, words).blocks.map(({ kind }) => kind)).toEqual([
+        'explanation',
+        'text',
+        'text',
+      ]);
+    }
+    expect(run({ showExplanations: false }, words).blocks).toEqual(BLOCKS);
+  });
+
+  it('sous un titre : le premier morceau devant lui, le second dessous', () => {
+    const place = { partId: 'lorem', isPartTitle: true, kind: 'partTitle', spaceBefore: 1 } as const;
+    const words = { title: 'Lorem', latin: null, nature: 'ordinaire', spoken: 'Lorem' };
+    const title = { id: 'titre', ...place, ...words } as unknown as MassPageBlock;
+    const blocks = [title, ...BLOCKS];
+    const notes = ['Avant.', 'Dessous.'].map((note) => ({ kind: 'n', text: note }) as const);
+    const pieces = [
+      [5, [[0, '']]],
+      [0, [[1, '']]],
+    ] as const;
+    const aids = { [`lorem|${keyOf(title)}|1`]: pieces };
+    const shown = accompany(blocks, blocks, { french: {}, aids, notes }, SETTINGS, 'white').blocks;
+    expect(shown.map((block) => ('text' in block ? block.text : block.kind))).toEqual([
+      ...['Avant.', 'partTitle', 'Dessous.', 'text', 'text'],
+    ]);
+    expect(new Set(shown.map(({ id }) => id)).size).toBe(5);
+  });
+
   it('sans texte dans la bibliothèque, le latin reste tel quel', () => {
     const { blocks } = run({}, { french: {}, aids: {}, notes: [] });
     expect(blocks).toEqual(BLOCKS);
@@ -178,12 +209,77 @@ describe('le français d’une oraison, qui attend sa conclusion', () => {
     expect(pray([first, conclusion], {}, own)).toEqual(['first', 'Première.', 'end', 'Conclusion.']);
   });
 
+  it('une oraison restée en latin garde sa conclusion en latin', () => {
+    const own: MassWords['french'] = { [`lorem|${keyOf(conclusion)}`]: [[0, ['Conclusion.']]] };
+    const untranslated = text('other', 'Adipiscing elit.');
+    for (const page of [
+      [untranslated, conclusion],
+      [untranslated, rubric, conclusion],
+    ]) {
+      expect(pray(page, {}, own)).toEqual(['other', 'end']);
+      expect(pray(page, { language: 'french' }, own)).toEqual(['other', 'end']);
+    }
+    expect(pray([first, rubric, conclusion], {}, own)).toContain('Conclusion.');
+  });
+
   it('devant une rubrique, montrée ou cachée, et à la fin de la page, rien ne se perd', () => {
     expect(pray([first, rubric, amen])).toEqual(['first', 'Première.', 'amen']);
     expect(pray([first, rubric, amen], { showRubrics: true })).toEqual([
       ...['first', 'Première.', 'rubric', 'amen'],
     ]);
     expect(pray([amen, first])).toEqual(['amen', 'first', 'Première.']);
+  });
+});
+
+describe('un français d’un trait, sous un latin qu’une note coupe', () => {
+  const read = (
+    words: string,
+    translation: string,
+    letters: string,
+    language: 'both' | 'french' = 'both',
+  ) => {
+    const block = text('v', words);
+    const key = `lorem|${keyOf(block)}`;
+    const aids: MassWords['aids'][string] = [
+      [normalize(letters).length, []],
+      [99, [[0, '']]],
+    ];
+    const note = { kind: 'n', text: 'Note inventée.' } as const;
+    const all: MassWords = {
+      french: { [key]: [[0, [translation]]] },
+      aids: { [`${key}|1`]: aids },
+      notes: [note],
+    };
+    const { blocks } = accompany([block], [block], all, { ...SETTINGS, language }, 'white');
+    return blocks.map((shown) =>
+      shown.kind === 'french'
+        ? shown.paragraphs.join(' ')
+        : shown.kind === 'text'
+          ? shown.spoken
+          : shown.kind,
+    );
+  };
+
+  it('devant l’Alléluia, il se coupe comme lui', () => {
+    const verse = ['Lorem ipsum. Allelúja, allelúja.', 'Verset inventé. Alleluia, alleluia.', 'Lorem ipsum.'];
+    const [words, translation, letters] = verse as [string, string, string];
+    expect(read(words, translation, letters)).toEqual([
+      ...['Lorem ipsum. Allelúja, allelúja.', 'Verset inventé.', 'explanation'],
+      ...['Allelúja, allelúja.', 'Alleluia, alleluia.'],
+    ]);
+    expect(read(words, translation, letters, 'french')).toEqual([
+      ...['Verset inventé.', 'explanation', 'Alleluia, alleluia.'],
+    ]);
+  });
+
+  it('ailleurs, le latin reste entier avec son français, et la note vient après', () => {
+    expect(read('Lorem ipsum. Dolor sit.', 'Texte inventé.', 'Lorem ipsum.')).toEqual([
+      ...['Lorem ipsum. Dolor sit.', 'Texte inventé.', 'explanation'],
+    ]);
+    // Le livre n'a pas l'Alléluia de ce latin : rien ne s'invente.
+    expect(read('Lorem ipsum. Allelúja.', 'Texte inventé.', 'Lorem ipsum.', 'french')).toEqual([
+      ...['Texte inventé.', 'explanation'],
+    ]);
   });
 });
 

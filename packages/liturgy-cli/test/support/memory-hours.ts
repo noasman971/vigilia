@@ -28,6 +28,17 @@ export const MEMORY_HOUR_TEXTS: readonly MemoryText[] = [
   office('Sancti/10-07', 'Special Completorium', '#Oratio\nTextus sextus.\n$Oremus'),
 ];
 
+/** Petit Office fictif : son formulaire ordinaire, dont les Complies sont écrites en entier. */
+export const MEMORY_LITTLE_OFFICE_TEXTS: readonly MemoryText[] = [
+  office('Commune/C12', 'Rank', 'Parvum fictum;;Simplex;;1;;ex C11'),
+  office('Commune/C12', 'Special Completorium', '#Oratio\nTextus parvus.\n&Dominus_vobiscum'),
+  office(
+    'Psalterium/Common/Prayers',
+    'Dominus',
+    'Sacerdos.\nRespondet.\nLaicus.\nRespondet laico.\nPost preces.',
+  ),
+];
+
 /** Données du moteur avec ces heures. */
 export const createMemoryHourData = () => createMemoryEngineData(MEMORY_HOUR_TEXTS);
 

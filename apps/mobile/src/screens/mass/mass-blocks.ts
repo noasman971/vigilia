@@ -1,7 +1,7 @@
 /**
  * Page de lecture de la messe, à plat : la tête, les encarts, le texte et ses gravures. Tout est un enfant direct du défilement : la place de lecture et le fil comptent ces blocs-là. Pur.
  */
-import { hasMassNotes, type MassWords } from '../../companion/mass-words.ts';
+import { hasNotesOfKind, type MassWords } from '../../companion/mass-words.ts';
 import type { ReadingBlock, ReadingMark } from '../../reading/reading-types.ts';
 import { accompany, type AccompanySettings, type CompanionBlock } from './accompany.ts';
 import { insertEngravings, type EngravingBlock } from './mass-engravings.ts';
@@ -62,7 +62,7 @@ export type MassCompanion = {
 
 type TextBlock = MassPageBlock | EngravingBlock | CompanionBlock;
 
-/** Les gravures viennent avec les notes. Sans elles, l'app les pose elle-même. */
+/** Les gravures peuvent venir avec les notes. Sinon, l'app les pose elle-même. */
 function addEngravings(blocks: readonly TextBlock[], { page, heading }: MassBlocksOptions) {
   const texts = blocks.filter((block) => block.kind !== 'engraving');
   return [...new Set(texts.map(({ partId }) => partId))].flatMap((partId) => {
@@ -89,7 +89,8 @@ export function buildMassBlocks(options: MassBlocksOptions): MassBlocks {
   const { blocks: accompanied, standIns } = accompany(
     ...([anchors, page.blocks, words, { ...settings, showEngravings }, heading.lampColor] as const),
   );
-  const blocks = showEngravings && !hasMassNotes(words) ? addEngravings(accompanied, options) : accompanied;
+  const blocks =
+    showEngravings && !hasNotesOfKind(words, 'i') ? addEngravings(accompanied, options) : accompanied;
   const shownIds = new Set(blocks.flatMap(({ id, partId }) => [id, partId]));
   const marks = page.marks
     .map((mark) => (mark.parentId === null ? mark : { ...mark, id: standIns.get(mark.id) ?? mark.id }))

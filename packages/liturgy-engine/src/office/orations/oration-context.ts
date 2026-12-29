@@ -11,8 +11,8 @@ import { readFileText, readOfficeText, type OfficeText, type OfficeTexts } from 
 /** Mots courts de l'office : « Orémus », « Commemorátio ». */
 const OFFICE_WORDS_FILE: FileId = 'Psalterium/Common/Translate';
 
-/** Règle de ce lot. */
-type OrationRuleId = keyof typeof OFFICE_ORATION_RULES;
+/** Règle de l'oraison et des mémoires. */
+export type OrationRuleId = keyof typeof OFFICE_ORATION_RULES;
 
 /**
  * Note une règle, une fois par heure pour les mêmes paramètres.

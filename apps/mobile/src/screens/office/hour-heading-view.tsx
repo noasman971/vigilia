@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusIfChosen } from '../../accessibility/chosen-page';
+import { LITTLE_OFFICE_TITLE, type OfficeBook } from '../../liturgy/office-book';
 import { usePhoneHour, useToday } from '../../liturgy/use-today';
 import { useReadingColumn, useTitleFit } from '../../reading/use-reading-column';
 import { useAppTheme } from '../../theme/app-theme';
@@ -10,6 +11,7 @@ import { AppText } from '../../ui/app-text';
 import { LinkButton } from '../../ui/button';
 import { formatLongDate } from '../../ui/liturgical-words';
 import { PAGE_MARGIN } from '../../ui/page';
+import { Segments } from '../../ui/segments';
 import { resolvePageTitle } from '../../ui/title-size';
 import { YearNotice } from '../../ui/year-notice';
 import { useHourChoice } from './hour-choice';
@@ -20,6 +22,11 @@ import { formatHourKey, type HourAddress } from './hour-place';
 import { findOtherDay } from './hour-request';
 import { nameHour, nameHourInLatin } from './hours';
 import { TitleDot } from './title-dot';
+
+const BOOKS = [
+  { value: 'day', label: 'Office du jour' },
+  { value: 'little-office', label: 'Petit Office' },
+] as const;
 
 /** « vendredi 25 décembre ». */
 const formatDay = (date: string): string => formatLongDate(date, false).toLowerCase();
@@ -34,13 +41,14 @@ function describeEvening({ nextDay, vespers }: SaidOffice): string | null {
   return `${vespers === 'first' ? 'Premières Vêpres' : 'Office'} du ${formatDay(nextDay)}`;
 }
 
-/** Haut de la page d'une heure : la gravure et la date, les huit heures, puis le titre de l'heure et son office. */
+/** Haut de la page d'une heure : la gravure et la date, le livre, les huit heures, puis le titre de l'heure et son office. */
 export function HourHeadingView({ heading }: { readonly heading: HourHeading }) {
-  const { office } = heading;
+  const { book, office } = heading;
   return (
     <View>
       <FullWidthHead heading={heading} />
       <HourTitle shown={heading} />
+      {book === 'little-office' && <LittleOfficeLine />}
       {office !== null && <OfficeLines office={office} />}
       <YearNotice isVerified={heading.isVerifiedYear} />
     </View>
@@ -56,13 +64,31 @@ function FullWidthHead({ heading }: { readonly heading: HourHeading }) {
   const sides = shape.isWide
     ? { paddingLeft: paddingLeft + left, paddingRight: paddingRight + right }
     : { paddingLeft: PAGE_MARGIN + left, paddingRight: PAGE_MARGIN + right };
+  const width = shape.isWide ? columnWidth : shape.width - 2 * PAGE_MARGIN;
   return (
     <View style={[styles.head, bleed, { backgroundColor: colors.background }]}>
       <HourCover date={heading.date} color={heading.office?.colorLine?.color ?? null} />
       <View style={[styles.hours, sides]}>
-        <HourGrid shown={heading} width={shape.isWide ? columnWidth : shape.width - 2 * PAGE_MARGIN} />
+        <BookChoice shown={heading} width={width} />
+        <HourGrid shown={heading} width={width} />
         <OtherDayLink shown={heading} />
       </View>
+    </View>
+  );
+}
+
+/** L'office du jour, ou le Petit Office : la même heure, le même jour, dans l'autre livre. */
+function BookChoice({ shown, width }: { readonly shown: HourAddress; readonly width: number }) {
+  const { choose } = useHourChoice();
+  const { date, hour, book } = shown;
+  return (
+    <View style={{ width }}>
+      <Segments<OfficeBook>
+        label="Livre"
+        value={book}
+        choices={BOOKS}
+        onChange={(chosen) => choose({ date, hour, book: chosen })}
+      />
     </View>
   );
 }
@@ -77,7 +103,7 @@ function OtherDayLink({ shown }: { readonly shown: HourAddress }) {
   return (
     <LinkButton
       label={`${other.label}, ${formatDay(other.date)}`}
-      onPress={() => choose({ date: other.date, hour: other.hour })}
+      onPress={() => choose({ date: other.date, hour: other.hour, book: other.book })}
       isCentered
     />
   );
@@ -104,6 +130,12 @@ function HourTitle({ shown }: { readonly shown: HourAddress }) {
     </View>
   );
 }
+
+const LittleOfficeLine = () => (
+  <AppText type="ui" family={FONT.text} tone="inkSoft">
+    {LITTLE_OFFICE_TITLE}
+  </AppText>
+);
 
 function OfficeLines({ office }: { readonly office: SaidOffice }) {
   const { title } = office;

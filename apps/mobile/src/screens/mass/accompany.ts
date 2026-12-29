@@ -94,6 +94,29 @@ const CONCLUSION =
 const isConclusion = (block: MassPageBlock): boolean =>
   block.kind === 'text' && CONCLUSION.test(keyOf(block));
 
+/** Alléluias qui finissent un texte français. */
+const LAST_ALLELUIAS = /(?:\s*alleluia\s*[,.;:!]*)+$/iu;
+const isAlleluiasOnly = (block: MassPageBlock): boolean => /^(?:alleluia)+$/u.test(keyOf(block));
+
+/**
+ * Un vieux livre donne son français d'un trait. Quand une note coupe le latin devant l'Alléluia, le français se coupe au même
+ * endroit ; `null` : il ne le peut pas.
+ */
+function cutBeforeAlleluia(
+  [piece]: readonly FrenchPiece[],
+  latin: readonly MassPageBlock[],
+): readonly FrenchPiece[] | null {
+  const last = latin.at(-1);
+  const text = piece?.[1]?.join('\n');
+  if (text === undefined || latin.length !== 2 || last === undefined || !isAlleluiasOnly(last)) return null;
+  const alleluias = LAST_ALLELUIAS.exec(text);
+  if (alleluias === null || alleluias.index === 0) return null;
+  return [
+    [0, text.slice(0, alleluias.index).split('\n')],
+    [0, [alleluias[0].trim()]],
+  ];
+}
+
 type Accompaniment = {
   readonly blocks: readonly Shown[];
   /** Bloc qui tient la place d'un bloc caché : les repères y vont. */
@@ -196,6 +219,14 @@ export function accompany(
     if (held !== null) addFrench(held.id, held.block, held.paragraphs);
   };
 
+  /** Vrai : l'oraison que cette conclusion achève a un français. Une rubrique peut les séparer. */
+  const hasFrenchBefore = (place: number): boolean => {
+    let before = place - 1;
+    while (before >= 0 && isLatinRubric(anchors[before] as MassPageBlock)) before -= 1;
+    const pieces = words.french[keys[before] ?? ''];
+    return pieces?.some(([, paragraphs]) => paragraphs !== null) === true;
+  };
+
   for (const [place, anchor] of anchors.entries()) {
     const { id, partId } = anchor;
     if (massForm === 'sung' && partId === 'leonine-prayers') continue;
@@ -207,11 +238,20 @@ export function accompany(
     const french = words.french[key] ?? findDatedFrench(words, key, anchor, anchors[place + 1]);
     const shown = shownById.get(id);
     const isHidden = shown === undefined || (isLatinRubric(anchor) && hasFrenchRubric(aids));
-    const pieces = isHidden ? [undefined] : cutBlock(hasNotes ? nameCommunion(shown) : shown, aids);
+    const whole = isHidden ? undefined : hasNotes ? nameCommunion(shown) : shown;
+    const cut = whole === undefined ? [undefined] : cutBlock(whole, aids);
+    const isOneBreath = cut.length > 1 && french?.length === 1;
+    const matched = isOneBreath
+      ? cutBeforeAlleluia(french, cut as readonly MassPageBlock[])
+      : (french ?? null);
+    // Un français d'un trait qui ne peut suivre la coupe : le latin reste entier, et les aides suivantes se posent après.
+    const pieces = isOneBreath && matched === null ? [whole] : cut;
     const isCut = pieces.length > 1;
     const joined = joinFrench(french);
     // Le français d'une oraison attend la fin de sa conclusion : les deux ne font qu'une phrase.
     const endsOration = !isHidden && !isCut && (joined?.[1] ?? null) === null && isConclusion(anchor);
+    // Une oraison restée en latin garde sa conclusion en latin : une seule phrase, une seule langue.
+    const isLeftInLatin = isConclusion(anchor) && !hasFrenchBefore(place);
     const held = endsOration ? conclusion.awaited : null;
     if (!endsOration) release(conclusion.awaited);
     conclusion.awaited = null;
@@ -220,7 +260,8 @@ export function accompany(
       const pieceId = index === 0 ? id : `${id}-${index}`;
       addAids(pieceId, partId, aids[index]?.[1] ?? []);
       if (piece === undefined) return;
-      const [, own = null, isAfter] = (isCut ? french?.[index] : joined) ?? [];
+      const [, found = null, isAfter] = (isCut ? matched?.[index] : joined) ?? [];
+      const own = isLeftInLatin ? null : found;
       const { block, paragraphs } = held ?? { block: piece, paragraphs: own };
       const isTranslated = paragraphs !== null && language === 'french';
       if (!isTranslated) add({ ...piece, id: pieceId });
@@ -229,6 +270,10 @@ export function accompany(
       if (waits) conclusion.awaited = { id: pieceId, block, paragraphs };
       else addFrench(pieceId, block, paragraphs);
     });
+    for (let index = pieces.length; index < cut.length; index += 1)
+      addAids(`${id}-${index}`, partId, aids[index]?.[1] ?? []);
+    // Un titre ne se coupe pas : son second morceau est ce qui se lit dessous.
+    if (anchor.isPartTitle) addAids(`${id}-under`, partId, aids[1]?.[1] ?? []);
   }
   release(conclusion.awaited);
   return { blocks, standIns };

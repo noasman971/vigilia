@@ -68,6 +68,7 @@ describe('parseCommandLine', () => {
       json: false,
       structure: false,
       isPriest: false,
+      isLittleOffice: false,
       databasePath: null,
       settings: { policy: 'current', overrides: {} },
     });
@@ -85,6 +86,25 @@ describe('parseCommandLine', () => {
     const command = parse('hour', '--structure', '2026-10-07', '--priest', 'lauds', ...options);
     expect(command).toMatchObject({ ...read, name: 'hour', hour: 'lauds', structure: true, isPriest: true });
     for (const name of ['day', 'mass']) expect(parse(name, '2026-10-07', ...options)).toMatchObject(read);
+  });
+
+  test('hour : --little-office, seule ou avec chaque autre option de hour', () => {
+    expect(parse('hour', '2026-10-07', 'sext', '--little-office')).toMatchObject({
+      name: 'hour',
+      hour: 'sext',
+      isLittleOffice: true,
+      isPriest: false,
+      structure: false,
+    });
+    const options = ['--priest', '--structure', '--explain', '--json', '--rubric', 'littleOfficeTeDeum=do'];
+    expect(parse('hour', '--little-office', '2026-10-07', 'matins', ...options)).toMatchObject({
+      isLittleOffice: true,
+      isPriest: true,
+      structure: true,
+      explain: true,
+      json: true,
+      settings: { overrides: { littleOfficeTeDeum: 'do' } },
+    });
   });
 
   test('hour : chaque nom du moteur, et lui seul', () => {

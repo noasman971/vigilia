@@ -7,12 +7,14 @@
  * - Litanies majeures : le 25 avril ; le mardi suivant si c'est le dimanche ou le lundi de Pâques (CR n. 80, 84).
  * - Rogations : DO les dit aussi quand elles tombent en avril (« Laudes Litania » dans une [Rule]), jamais en mai. Le Code
  *   ne met rien dans l'office (n. 88, 90) : question ouverte `aprilRogationLitanies`.
+ * - Petit Office : jamais aux litanies majeures (l. 346) ; aux Rogations d'avril, comme DO, par la règle de l'Écriture
+ *   du jour (l. 364). Même question.
  */
 import { decideWithTrace } from '../calendar/calendar-decisions.ts';
 import { noteRuleOnce } from '../explanation/note-rule-once.ts';
-import type { HourContext, HourOffice } from './office-types.ts';
+import type { HourContext, HourOffice, HourOfficeBase } from './office-types.ts';
 
-/** Litanies majeures (`$flag`, l. 342-348) : 25 avril, ou mardi de Pâques. */
+/** Litanies majeures (`$flag`, l. 344-350) : 25 avril, ou mardi de Pâques. */
 function isGreaterLitaniesDay({ date, dayOfWeek, week }: HourOffice): boolean {
   if (date.month !== 4) return false;
   const isInEasterWeek = /Pasc0/.test(week);
@@ -21,7 +23,7 @@ function isGreaterLitaniesDay({ date, dayOfWeek, week }: HourOffice): boolean {
 }
 
 /** « Laudes Litania » dans la règle de l'office, de la mémoire ou de l'Écriture (l. 351, 360-364). */
-function hasLitanyRule({ rules }: HourContext, office: HourOffice): boolean {
+function hasLitanyRule({ rules }: HourContext, office: HourOfficeBase): boolean {
   if (office.date.month !== 4) return false;
   const isForgotten = /Sancti/.test(office.file) && office.date.day !== 25;
   if (rules.office.hasLitanyAtLauds && !isForgotten) return true;
@@ -35,8 +37,8 @@ function hasLitanyRule({ rules }: HourContext, office: HourOffice): boolean {
 export function isLitanySaid(context: HourContext): boolean {
   const { office } = context;
   const { decisions } = context.reader;
-  if (office.kind !== 'day' || office.hour !== 'lauds') return false;
-  if (isGreaterLitaniesDay(office)) {
+  if (office.hour !== 'lauds') return false;
+  if (office.kind === 'day' && isGreaterLitaniesDay(office)) {
     noteRuleOnce(decisions.recorder, 'hour.greater-litanies');
     return true;
   }

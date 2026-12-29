@@ -26,7 +26,7 @@ const LAST_PSALM = 150;
 const OMISSION_REASONS: Readonly<Record<HourOmissionReason, string>> = {
   rule: "règle de l'office ([Rule])",
   season: 'temps liturgique',
-  office: "nature de l'office (triduum, défunts, samedi de la Vierge)",
+  office: "nature de l'office (triduum, défunts, samedi de la Vierge, Petit Office)",
   class: 'classe du jour',
   replaced: 'une autre partie en tient lieu',
   follows: "dite par l'heure ou la prière qui suit",

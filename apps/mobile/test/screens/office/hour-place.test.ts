@@ -21,7 +21,7 @@ const KEY = 'hour-place.v1';
 /** 0 h 30, dans la nuit du 23 au 24 décembre 2026. */
 const NIGHT = new Date(2026, 11, 24, 0, 30);
 const minutesBefore = (minutes: number, now = NIGHT) => now.getTime() - minutes * 60_000;
-const LAST_NIGHT = { date: '2026-12-23', hour: 'compline' } as const;
+const LAST_NIGHT = { date: '2026-12-23', hour: 'compline', book: 'day' } as const;
 
 const place = (patch: Partial<HourPosition> = {}): HourPosition => ({
   ...{ ...LAST_NIGHT, blockId: 'psalmody-3', part: 0.25, savedAt: minutesBefore(40) },
@@ -45,6 +45,7 @@ describe('place gardée', () => {
       { date: 3 },
       { blockId: null },
       { part: '0' },
+      { book: 'vierge' },
       { savedAt: null },
     ];
     for (const patch of wrong) {
@@ -52,6 +53,11 @@ describe('place gardée', () => {
         parseHourPosition(typeof patch === 'object' && patch !== null ? { ...place(), ...patch } : patch),
       ).toBeNull();
     }
+  });
+
+  test('gardée avant le Petit Office, sans livre, elle est de l’office du jour', () => {
+    const { book: _, ...former } = place();
+    expect(findResumableHour(keep(former).store, NIGHT)).toEqual(place());
   });
 
   test('passé minuit, celle de la veille se reprend ; celle de l’avant-veille, non', () => {
@@ -92,6 +98,21 @@ describe('place gardée', () => {
 });
 
 describe('page d’une heure', () => {
+  test('la place d’un livre ne se reprend, ne s’oublie ni ne se prolonge dans l’autre', () => {
+    const little = { ...LAST_NIGHT, book: 'little-office' } as const;
+    for (const [kept, other] of [
+      [LAST_NIGHT, little],
+      [little, LAST_NIGHT],
+    ] as const) {
+      const { store } = keep(place(kept));
+      expect(findPlaceInHour(store, kept, NIGHT)).toEqual(place(kept));
+      expect(findPlaceInHour(store, other, NIGHT)).toBeNull();
+      forgetPlaceInHour(store, other, NIGHT);
+      noteDeparture(store, other, NIGHT);
+      expect(findResumableHour(store, NIGHT)).toEqual(place(kept));
+    }
+  });
+
   test('la place ne vaut que pour son jour', () => {
     const { store } = keep(place());
     expect(findPlaceInHour(store, LAST_NIGHT, NIGHT)).toEqual(place());
@@ -100,7 +121,7 @@ describe('page d’une heure', () => {
 
   test('seules les heures d’aujourd’hui et de la veille gardent une place', () => {
     const days = ['2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25'];
-    const kept = days.filter((date) => isWorthKeeping({ date, hour: 'compline' }, NIGHT));
+    const kept = days.filter((date) => isWorthKeeping({ ...LAST_NIGHT, date }, NIGHT));
     expect(kept).toEqual(['2026-12-23', '2026-12-24']);
   });
 

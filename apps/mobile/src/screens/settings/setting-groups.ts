@@ -36,8 +36,12 @@ const YES_NO: SwitchWords = { onText: 'Oui', offText: 'Non' };
 export type SettingTexts = {
   /** Une prière, ou la messe, a son français. */
   readonly hasFrench: boolean;
-  /** La messe a ses gestes et ses notes. */
+  /** La messe a des notes explicatives. */
   readonly hasMassNotes: boolean;
+  /** Elle a ses gestes. */
+  readonly hasMassGestures: boolean;
+  /** Elle a les consignes du servant. */
+  readonly hasServerCues: boolean;
   /** La bibliothèque a le document « rosary » : il a une forme simple et une complète. */
   readonly hasRosaryForms: boolean;
 };
@@ -46,9 +50,9 @@ export type SettingTexts = {
 const NEEDED_TEXTS: Partial<Readonly<Record<SettingField['key'], keyof SettingTexts>>> = {
   language: 'hasFrench',
   massForm: 'hasMassNotes',
-  showGestures: 'hasMassNotes',
+  showGestures: 'hasMassGestures',
   showExplanations: 'hasMassNotes',
-  showServerCues: 'hasMassNotes',
+  showServerCues: 'hasServerCues',
   rosaryForm: 'hasRosaryForms',
 };
 

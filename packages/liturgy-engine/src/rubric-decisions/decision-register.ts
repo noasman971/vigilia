@@ -2700,7 +2700,7 @@ export const RUBRIC_DECISIONS = [
     phase: 5,
     group: 'office-phase-5',
     question:
-      "Petit Office de la Sainte Vierge, de la Septuagésime à Pâques : le Te Deum se dit-il les jours d'une fête de la Vierge ?",
+      "Petit Office de la Sainte Vierge, quand son formulaire omet le Te Deum (Avent, de la Septuagésime à Pâques, Annonciation) : se dit-il si l'office du jour est une fête de la Vierge ?",
     rules: [],
     options: {
       do: { label: "Dit si l'office du jour prend le commun de la Vierge", rules: [] },
@@ -2711,7 +2711,11 @@ export const RUBRIC_DECISIONS = [
     readingIsExplicit: false,
     writtenRubricsOption: null,
     doSource: [{ file: 'hc', lines: 'l. 1922' }],
-    appliesOn: { kind: 'examples', dates: ['2026-02-11', '2026-03-25'] },
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 90,
+      note: '2 février après la Septuagésime 13, 11 février 15, Annonciation 31 (dont 8 transférées après Pâques), 8 décembre 31.',
+    },
     disagreesOn: null,
     examples: [],
     status: { state: 'pending' },
@@ -2733,9 +2737,13 @@ export const RUBRIC_DECISIONS = [
     writtenRubricsOption: null,
     doSource: [
       { file: 'hc', lines: 'l. 1879-1935' },
-      { file: 'or', lines: 'l. 74-77' },
+      { file: 'or', lines: 'l. 34, 74-86' },
     ],
-    appliesOn: { kind: 'examples', dates: ['2026-12-24', '2026-12-25'] },
+    appliesOn: {
+      kind: 'measured',
+      expectedCount: 1271,
+      note: "Soirs du 24 décembre au 2 février : premières Vêpres de l'office du jour 227, secondes 1 044.",
+    },
     disagreesOn: null,
     examples: [],
     status: { state: 'pending' },
@@ -2745,7 +2753,7 @@ export const RUBRIC_DECISIONS = [
     kind: 'disagreement',
     phase: 5,
     group: 'office-phase-5',
-    question: 'Lundi des Rogations tombant en avril : les litanies des saints à la fin de Laudes ?',
+    question: 'Rogations tombant en avril : les litanies des saints à la fin de Laudes ?',
     rules: [
       { source: 'CR', number: '88' },
       { source: 'CR', number: '90' },

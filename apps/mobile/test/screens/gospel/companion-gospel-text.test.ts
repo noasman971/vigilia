@@ -35,3 +35,11 @@ it('un morceau sans français, ou l’annonce seule : pas d’évangile françai
   expect(readMissalGospel(BLOCKS, NO_MASS_WORDS)).toBeNull();
   expect(readMissalGospel([], NO_MASS_WORDS)).toBeNull();
 });
+
+it('l’évangile finit au premier titre : le rite qui le suit n’en fait pas partie', () => {
+  const heading: DisplayBlock = { ...FIRST, id: 'h', kind: 'heading', language: 'la', text: 'De ritu ficto' };
+  const page = [ANNOUNCEMENT, FIRST, heading, SECOND];
+  expect(readMissalGospel(page, translate(FIRST, SECOND))?.paragraphs).toEqual(['Traduction de b.']);
+  // La suite sans français n'ôte plus celui de l'évangile.
+  expect(readMissalGospel(page, translate(FIRST))?.paragraphs).toEqual(['Traduction de b.']);
+});

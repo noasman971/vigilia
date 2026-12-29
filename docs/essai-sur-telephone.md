@@ -147,8 +147,8 @@ Pour un **texte** qui semble faux, ajouter ce que dit votre livre, et lequel. Ri
 
 ## 5. Ce qui n'y est pas encore
 
-- **Le français de la messe et de l'office.** Celui de la messe demande un accord.
+- **Le français de l'office, et celui du canon de la messe.** Le reste de la messe a le français de deux vieux livres ; quelques fêtes
+  récentes restent en latin.
 - **Les rappels des prières.** Seul celui de confession sonne.
 - **Le verrou du cahier de confession.**
-- **Le Petit Office de la Sainte Vierge.**
 - **Le texte de l'Angélus, en latin.** Sans la bibliothèque, sa page montre le *Regina cæli*.

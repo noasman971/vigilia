@@ -25,7 +25,7 @@ export type HourContent = ReadyHour | FailedHour;
 
 /** De quoi préparer une heure : le moteur et ce qu'il lit. */
 export type HourSources = {
-  readonly engine: Pick<AppEngine, 'day' | 'hour' | 'hourOffice'>;
+  readonly engine: Pick<AppEngine, 'day' | 'hour' | 'littleOfficeHour' | 'hourOffice'>;
   readonly data: CalendarData;
   readonly texts: TextLookup;
 };
@@ -37,11 +37,12 @@ export function readHourContent(
   settings: DisplaySettings,
 ): HourContent {
   try {
-    const composed = engine.hour(address.date, address.hour);
+    const { date, hour, book } = address;
+    const composed = book === 'little-office' ? engine.littleOfficeHour(date, hour) : engine.hour(date, hour);
     return {
       status: 'ready',
       heading: describeHourHeading({ engine, data }, address, composed),
-      page: buildHourPage(composed, address.hour, texts, settings),
+      page: buildHourPage(composed, hour, texts, settings),
     };
   } catch (error) {
     console.warn('Heure non préparée.', error);

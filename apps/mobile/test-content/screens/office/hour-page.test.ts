@@ -52,7 +52,7 @@ function requireReady(hour: HourContent): ReadyHour {
 
 /** Heure telle que l'écran la prépare. */
 const read = (date: string, hour: OfficeHour = 'compline', settings = DEFAULT_SETTINGS): ReadyHour =>
-  requireReady(readHourContent({ engine, ...content }, { date, hour }, settings));
+  requireReady(readHourContent({ engine, ...content }, { date, hour, book: 'day' }, settings));
 
 const DATES = Array.from({ length: 365 }, (_, index) =>
   formatCivilDate(convertDayOfYearToDate(2026, index + 1)),
@@ -366,7 +366,7 @@ describe('titre de l’office dans la tête', () => {
     const office = computeHourOffice(parseCivilDate(date), 'compline', content.data, DEFAULT_ENGINE_SETTINGS);
     const heading = describeHourHeading(
       { engine, data: content.data },
-      { date, hour: 'compline' },
+      { date, hour: 'compline', book: 'day' },
       { office },
     );
     return { office, title: heading.office?.title };

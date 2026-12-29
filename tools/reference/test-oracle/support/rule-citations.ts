@@ -21,6 +21,8 @@ const FILES: Readonly<Record<string, string>> = {
   sp: `${HOURS_DIRECTORY}/specials.pl`,
   ho: `${HOURS_DIRECTORY}/horas.pl`,
   sm: `${HOURS_DIRECTORY}/specmatins.pl`,
+  hc: `${HOURS_DIRECTORY}/horascommon.pl`,
+  or: `${HOURS_DIRECTORY}/specials/orationes.pl`,
 };
 
 /** Extraits de la première et de la dernière ligne d'une plage ; un seul pour une ligne citée seule. */

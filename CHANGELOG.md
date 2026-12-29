@@ -22,6 +22,12 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905 et le propre du *Missel des fidèles*
+  de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3292 textes. Restent en
+  latin le canon, sauf quelques prières, et les fêtes créées après 1882 (ADR 0016 ; `docs/messe.md`).
+- **Des explications de la messe dans l'app publique** (29 décembre 2026) : 73 passages de Dom Guéranger, *L'Année liturgique*, 1911, domaine
+  public, chacun à sa place dans la messe, basse ou chantée. « Notes explicatives » les cache. L'app d'essai garde celles du
+  propriétaire (ADR 0016).
 - **Les Bibles Fillion et Crampon (1894) dans le dépôt public et dans l'app publique**, avec leurs commentaires et leurs introductions, par
   décision du propriétaire (29 décembre 2026). Les mentions légales de Scriptura disent cette reprise bienvenue si on le cite avec
   l'édition : c'est fait dans « Sources et licences », sur chaque verset partagé et dans chaque dossier (ADR 0016).
@@ -305,6 +311,9 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 
 ### Phase 5 : office divin (en cours)
 
+- **Le Petit Office de la Sainte Vierge**, aux huit heures, en latin : un second livre, à choisir au-dessus des heures de l'office. Son
+  formulaire suit le temps (Avent, Noël, Carême, reste de l'année). Textes de la base, comparés à Divinum Officium. Deux questions de
+  rubriques de plus à l'œuvre dans le moteur, réglées comme lui en attendant.
 - **App : les huit heures dans l'onglet Office**, au fil, en latin, comme la messe : parties, source de chaque texte, taille du
   texte, reprise pendant trois heures. Complies essayées sur l'émulateur Android ; les sept autres, pas encore vues à l'écran.
 - App : l'onglet s'ouvre à l'heure du moment, d'après l'horloge du téléphone ; Aujourd'hui la nomme aussi. Au bout d'une heure,

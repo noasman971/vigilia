@@ -1,5 +1,7 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type TextStyle } from 'react-native';
 import { DropCapParagraph } from '../../prayer-text/drop-cap-paragraph';
+import { FACES } from '../../prayer-text/font-metrics.generated';
+import { measureRuns } from '../../prayer-text/line-breaker';
 import { PrayerBlock } from '../../prayer-text/prayer-block';
 import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
 import { RunText } from '../../prayer-text/run-text';
@@ -150,9 +152,15 @@ function PosturePill({ text }: { readonly text: string }) {
   const base: RunStyle = { face: 'medium', tone: 'inkSoft', sizeRatio: POSTURE.sizeRatio };
   const room = size * POSTURE.sizeRatio;
   const place = { paddingHorizontal: room * 0.8, paddingVertical: room * 0.25, borderColor: colors.hairline };
+  const runs = [{ ...base, text }];
+  // Android arrondit la largeur d'un texte court et coupait « À genoux » en deux lignes : lui en donner un peu plus.
+  const oneLine: TextStyle = {
+    textAlign: 'center',
+    minWidth: Math.ceil(measureRuns(runs, FACES) * size) + 4,
+  };
   return (
     <View style={[styles.posture, place]}>
-      <RunText runs={[{ ...base, text }]} base={base} leading={POSTURE.leading} style={styles.oneLine} />
+      <RunText runs={runs} base={base} leading={POSTURE.leading} style={oneLine} />
     </View>
   );
 }
@@ -166,6 +174,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 13,
   },
   posture: { alignSelf: 'flex-start', borderWidth: STROKE.hair, borderRadius: RADIUS.round },
-  oneLine: { textAlign: 'center' },
   centered: { textAlign: 'center' },
 });

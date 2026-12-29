@@ -107,8 +107,50 @@ Décision du propriétaire. Elle remplace la condition d'un accord écrit de Scr
 - **Restent dehors** : Tours, dont l'édition numérique est de La Porte Latine, et le plan de lectio.
 - **Effet** : la bibliothèque publique a trois Bibles, Fillion proposée d'abord, comme dans l'app d'essai.
 
+### Note du 29 décembre 2026 : les explications de la messe, par Dom Guéranger
+
+Demande du propriétaire, le même jour : garder les explications de sa maquette dans l'app d'essai, et prendre celles de *L'Année liturgique*
+pour l'app publique.
+
+| Source | Droits | Taille |
+|---|---|---|
+| `messe-gueranger` : 73 explications de l'ordinaire de la messe | Domaine public : livre de 1911, auteurs morts en 1875 et en 1916 | 0,1 Mo |
+
+- **Pourquoi pas celles de la maquette** : leurs mots viennent d'un missel édité, dont l'abbaye demande un accord écrit. Elles restent dans
+  `content/private/`, et l'app d'essai les montre à la place de celles-ci (`standsInFor: 'messe-barroux'`).
+- **Ce que le livre ne donne pas** : une traduction de l'ordinaire. Dom Guéranger propose des prières dans le même esprit, sans traduire.
+  L'app ne les prend pas : à côté du latin, on les lirait comme sa traduction. Le français de la messe manque donc toujours.
+- **Écartés** : le *Liber Sacramentorum* de Schuster (traducteur français non trouvé, droits non prouvés) ; le missel de Dom Lefebvre (libre
+  en 2037).
+
+### Note du 29 décembre 2026 : le français de la messe, de deux vieux livres
+
+Demande du propriétaire : prendre les anciens missels et paroissiens du domaine public, l'ordinaire et le propre en même temps.
+
+| Source | Droits | Taille |
+|---|---|---|
+| `messe-paroissien-1905` : 182 textes de l'ordinaire et des préfaces | Domaine public : livre anonyme, approuvé en 1905 | 0,1 Mo |
+| `messe-caloen-1882` : 3110 textes, le propre surtout | Domaine public : livre de 1882, traductions reprises comprises ; auteur mort en 1932 | 1,7 Mo |
+
+- **Document `mass/french`**, fait à deux sources (`parts`) : une clé par bloc latin, un texte, sa page. Il n'a ni geste ni consigne.
+- **Un texte entre s'il rend tout le latin de l'app, et lui seul.** Copie d'après l'image, puis contrôle par un autre lecteur. Quand le latin
+  du livre diffère par des mots, deux juges séparés ; un seul refus suffit. Une phrase que le livre saute fait refuser le texte.
+- **Refusées : les prières libres.** En face du canon, les deux livres donnent aux fidèles une prière à dire, pas la traduction. À côté du
+  latin, on la lirait comme telle. Le canon reste donc en latin, sauf la mémoire des morts et sa fin
+  (« et c'est par lui, avec lui et en lui… », seconde moitié d'une phrase dont le livre abrège la première).
+- **Ce qui manque encore** et les nombres : [messe.md](../messe.md).
+- **Écartées** : une traduction de Claude pour combler les manques (aucun texte liturgique inventé) ; la correction des fautes d'impression.
+
 ## À décider par le propriétaire
 
+- **Le canon en français** : un paroissien de 1913, déjà repéré, le traduit mot à mot. À télécharger (12,7 Mo) avec son accord.
+- **Fautes d'impression des deux livres**, gardées : « nons », « vons », « Seigueur », « assitez-nous », « hymmes », « étoie », « et tendant des embûches » ; à l'introït des
+  Rameaux, « pourquoi n'avez-vous délaissé ». Les corriger, avec une liste, ou les laisser ?
+- **Petits membres de phrase que le livre ne rend pas** dans une longue lecture (« Ter virgis cæsus sum », « et inventus est justus »,
+  « claritas Dei ») : gardés, le reste étant entier. Ôter ces lectures, ou les laisser ?
+- **« N. » au lieu du nom du saint** : les livres l'impriment dans les messes communes, l'app a le nom en latin. 79 textes montrés en un an.
+  Garder « N. », ou ne pas montrer ces textes ?
+- **Relecture du français de la messe** par une personne, livre en main.
 - Bible de Tours : l'accord de La Porte Latine, avant toute diffusion, dépôt public compris.
 - Méditations du chapelet : l'auteur des deux citations ôtées, à la Transfiguration et à l'institution de l'Eucharistie.
 - Textes à faire relire : examen de conscience, vies de saints et prières écrits par une IA dans la version de Nadleycode.

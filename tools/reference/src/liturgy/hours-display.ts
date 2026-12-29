@@ -72,12 +72,16 @@ const LABEL_COMMENT = /<<\{[^{}]*\}>>/gu;
 
 /**
  * Heure de l'oracle, telle que DO l'affiche, sans mise en page. Les étiquettes du gabarit sont ôtées : elles se comparent
- * à part (clé `script`).
+ * à part (clé `script`). Dans une heure que l'office écrit en entier, elles sont ses propres titres (Petit Office) : elles
+ * restent, comme dans `displayHour`.
  * @param hour Heure de l'oracle.
  */
-export function displayOracleHour({ sections }: Pick<OracleHour, 'sections'>): string {
+export function displayOracleHour({
+  sections,
+  isSpecial,
+}: Pick<OracleHour, 'sections' | 'isSpecial'>): string {
   const displays = sections.map(({ label, display }) =>
-    label === '' ? (display ?? '') : (display ?? '').replace(/^.*\n?/u, ''),
+    isSpecial || label === '' ? (display ?? '') : (display ?? '').replace(/^.*\n?/u, ''),
   );
   return removeLayout(displays.join('\n').replace(LABEL_COMMENT, ''));
 }

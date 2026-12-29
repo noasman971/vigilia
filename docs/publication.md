@@ -36,7 +36,8 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
       bibliothèque ». Accords écrits à demander :
   - La Porte Latine, pour la Bible de Tours. Pour Fillion et Crampon 1894, relire les mentions légales de Scriptura juste avant la
     diffusion : elles demandent de le citer avec l'édition ;
-  - l'abbaye du Barroux et son éditeur, pour le français de la messe.
+  - l'abbaye du Barroux et son éditeur, pour leur français de la messe. Sans eux, l'app garde celui de 1882 et de 1905.
+- [ ] **Français de la messe** (1882 et 1905) relu par une personne, livre en main : copie de Claude, fautes d'impression gardées.
 - [ ] **Origine inconnue**, à établir : les passages et méditations des mystères, la Vulgate, l'annuaire d'Ember, les villes de France.
 - [ ] **Textes écrits ou traduits par Claude** relus par un prêtre : prières, saints, jours, chapelets, examen.
 - [ ] **Chaîne d'or** de saint Matthieu, saint Luc et saint Jean : reprise d'une lecture automatique du livre de 1868, à relire ;

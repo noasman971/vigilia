@@ -62,6 +62,15 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'examen', brings: 'l’examen de conscience' },
   { id: 'lectio', brings: 'le plan de lectio divina' },
   { id: 'messe-barroux', brings: 'le français, les gestes et les notes de la messe' },
+  {
+    id: 'messe-gueranger',
+    brings: 'les explications de la messe',
+    standsInFor: 'messe-barroux',
+    isVersioned: true,
+  },
+  // Leur français remplit les places que « mass/words » laisse vides (`mass-words.ts` de l'app).
+  { id: 'messe-paroissien-1905', brings: 'le français de l’ordinaire de la messe', isVersioned: true },
+  { id: 'messe-caloen-1882', brings: 'le français du propre de la messe', isVersioned: true },
   { id: 'eglises-openstreetmap', brings: 'les églises de la messe traditionnelle' },
   { id: 'eglises-montreal', brings: 'quatre églises de Montréal' },
   { id: 'eglises-confessio', brings: 'les églises de Confessio' },

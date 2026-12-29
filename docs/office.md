@@ -5,13 +5,13 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L15, L17 et L18) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
+État au 29 décembre 2026 (lots L0 à L18) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
 (section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5), office
 de chaque heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et ses décisions (3.2, 3.6, lot L7),
 assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10),
 oraison, mémoires et litanies (8, lot L11), Matines (5.1 à 5.6, lots L12 et L13), Prime (9, lot L14), jours à part (10,
-lot L15), commande `hour` et mesure des heures (14.1, lot L17), écran d'une heure dans l'app (4.6, lot L18). **Les huit
-heures se composent en entier**, de la date à l'heure (`computeHour`),
+lot L15), Petit Office de la Sainte Vierge (12, lot L16), commande `hour` et mesure des heures (14.1, lot L17), écran
+d'une heure dans l'app (4.6, lot L18). **Les huit heures se composent en entier**, de la date à l'heure (`computeHour`),
 égales à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages courants, 25 heures ont un
 autre texte, chacune par une décision du registre. Chaque lot relit sa section dans le Perl avant d'écrire, la corrige
 s'il y a lieu, et note ce qu'il a vérifié.
@@ -670,7 +670,7 @@ neuf psaumes 9 373.
   `singleNocturnSundayVersicle`. Consultée chaque dimanche au psautier, hors du temps pascal et du 24 décembre : 1 167
   jours en 2020-2050 ; l'option `first-nocturn` change le verset 865 fois.
 - Non porté, faute d'office en 1960 [relevé dans la base] : les versets du temps à trois nocturnes sans antiennes propres
-  (`sm` l. 342-360). Le Petit Office (« votive nocturn ») est au lot L16.
+  (`sm` l. 342-360). Le Petit Office (« votive nocturn ») : section 12.
 - Une antienne que la base n'a pas est une absence à sa place : ses psaumes se disent, et l'heure ne dit pas « aucune
   antienne ». Cas possibles : le mot « Allelúja », l'antienne des dimanches du temps pascal.
 - Les deux écarts avec le Code n'ont pas d'entrée au registre : questions au propriétaire (ADR 0010, section 10, points 26
@@ -1055,8 +1055,8 @@ moments de l'année : égale, sauf des cibles que DO dit aussi « missing », ho
 - Litanies des saints à la fin de Laudes : 25 avril ; le mardi si le 25 est le dimanche ou le lundi de Pâques
   (n. 80, 84 ; `sp` l. 343-377). Elles remplacent l'antienne finale, et la conclusion est plus courte : « Dómine,
   exáudi », « Benedicámus Dómino », puis les litanies. DO écrit « $Domine exaudi » même pour un prêtre (`sp` l. 370),
-  qui dirait « Dóminus vobíscum » (n. 247) : gardé, question au propriétaire (ADR 0010, section 10, point 31). Rogations : question
-  `aprilRogationLitanies`, consultée par l'assemblage (`litany-days.ts`, lot L8). Texte : `[Litania]` de
+  qui dirait « Dóminus vobíscum » (n. 247) : gardé, question au propriétaire (ADR 0010, section 10, point 31). Rogations d'avril :
+  question `aprilRogationLitanies`, consultée par l'assemblage (`litany-days.ts`, lot L8) ; jours : section 12. Texte : `[Litania]` de
   `Psalterium/Special/Preces`, en trois paragraphes, sans son titre « #Litaniæ », que l'assemblage écrit déjà.
 
 ### 8.4 Code et preuve (lot L11)
@@ -1463,17 +1463,66 @@ les huit heures entières, office du moteur, 2020-2050 : 8.4) :
 ## 12. Petit Office de la Sainte Vierge
 
 Aucune rubrique du Petit Office dans les copies du Code ni des *Variationes* : tout ce qui suit est « comme DO »
-(`hc` l. 1879-1960).
+(`hc` l. 1879-1987). Ses règles d'explication (`littleoffice.`) sont donc toutes propres à DO. Ce que ses heures font comme
+celles de l'office du jour garde les règles des autres sections.
 
-- Formulaire, premier cas qui convient : Noël (`C12N`) des Vêpres du 24 décembre au 2 février ; Avent (`C12A`) en
-  Avent, et le jour de l'Annonciation ; Carême (`C12Q`) de la Septuagésime au Samedi saint ; le reste (`C12`).
-- Mémoires, rang et commun du jour : jamais lus. DO garde `$commemoratio` à la valeur de l'Écriture courante : ne pas
-  la lire.
-- Matines : un nocturne de trois psaumes selon la férie : 8, 18, 23 (dimanche, lundi, jeudi) ; 44, 45, 86 (mardi,
-  vendredi) ; 95, 96, 97 (mercredi, samedi).
-- Laudes : 92, 99, 62, 210, 148. Prime : 53, 84, 116. Tierce : 119 à 121. Sexte : 122 à 124. None : 125 à 127.
-  Vêpres : 109, 112, 121, 126, 147. Complies : 128 à 130, sans antienne.
-- Ni preces ni mémoire. Questions : `littleOfficeTeDeum`, `littleOfficeChristmasVespersPrayer` ; bornes et usage.
+**Un livre à part**, en plus de l'office du jour, qui ne change pas (ADR 0010, section 10, point 14, option a) :
+`computeHour` rend l'un, `computeLittleOfficeHour` l'autre. Code : `src/office/little-office/` ; les heures passent par
+les mêmes fournisseurs.
+
+- **Formulaire**, premier cas qui convient (l. 1885-1895) : Noël (`C12N`) des Vêpres du 24 décembre au 2 février, Complies
+  comprises ; Avent (`C12A`) en Avent, et à l'Annonciation, où qu'elle tombe ; Carême (`C12Q`) de la Septuagésime au Samedi
+  saint ; le reste (`C12`). Noël suit la date civile ; les autres, l'office de l'heure : aux premières Vêpres, le formulaire
+  est déjà celui du lendemain (samedi avant l'Avent ou la Septuagésime, 24 mars). Si les Vêpres restent au jour, non : le 1er
+  avril 2035, dimanche in albis, veille de l'Annonciation transférée.
+- **Du jour**, il lit la date, la férie, le côté, la semaine, le fichier (Annonciation), le commun (*Te Deum*) et la [Rule] de
+  l'Écriture courante (litanies). Ni rang, ni mémoire, ni aucun texte. Ce que le formulaire n'écrit pas vient du commun de la Vierge (`C11`, l. 1930-1932), même si son
+  [Rank] ne le nomme pas.
+- **Matines** : un nocturne de trois psaumes selon la férie (`sm` l. 451-458) : 8, 18, 23 (dimanche, lundi, jeudi) ; 44, 45,
+  86 (mardi, vendredi) ; 95, 96, 97 (mercredi, samedi). Le verset est celui du nocturne unique (5.3), le dernier des
+  trois du formulaire ; aux octaves de Pâques et de la Pentecôte, le premier (`sm` l. 445-449) ; le 24 décembre, celui
+  de la vigile de Noël, que DO met à tout office (`sm` l. 439-443). Les trois versets du formulaire ont le même texte : la
+  comparaison avec DO ne voit pas lequel est pris. Absolution et bénédictions : `C12 [Benedictio]`, pour
+  les quatre formulaires (`sm` l. 567-574). La question du 12 janvier ne s'y pose pas.
+- **Laudes** : 92, 99, 62, 210, 148. **Prime** : 53, 84, 116. **Tierce** : 119 à 121. **Sexte** : 122 à 124. **None** : 125 à
+  127. **Vêpres** : 109, 112, 121, 126, 147. **Complies** : 128 à 130, sans antienne. De Prime à None, et à Complies, l'heure
+  est écrite en entier (11.7).
+- **Vêpres** : leur capitule, `[Capitulum Vespera]`, n'est pas celui de Laudes (`ca` l. 13).
+- **Ni preces** (`pc` l. 15-16) **ni mémoire**. Les preces y sont omises par l'office même, sans numéro du Code, et non par
+  le temps (n. 260), même un jour qui les demande.
+- **Temps pascal** : aucun « allelúja » ajouté aux antiennes ni aux versets (`ho` l. 739-743 ; `sm` l. 293-295, 376-384). Les
+  textes sont ceux du reste de l'année, sauf l'antienne du cantique, que la base écrit pour ce temps, et l'antienne finale de
+  la Vierge. Le « Benedicámus Dómino » de l'octave de Pâques a les siens, comme à l'office du jour (`hs` l. 160-179). Les
+  antiennes de `C12A` portent « (Allelúja.) » : il se dit à l'Annonciation transférée après Pâques, jamais avant.
+- **Le temps, comme à l'office du jour** : aucun « Allelúja » de la Septuagésime au Samedi saint, et « Laus tibi » au début de
+  chaque heure (4.3), des Complies de la veille aux Complies du Samedi saint ; aucun *Glória Patri* aux psaumes du triduum ; à Complies, l'antienne finale
+  du temps.
+- **Litanies des saints** à Laudes : jamais aux litanies majeures (25 avril, ou mardi de Pâques), que DO ne demande que sans
+  office votif (`sp` l. 346-352). Les lundi et mardi des Rogations, s'ils tombent en avril : DO les dit ici
+  aussi, car il garde l'Écriture du jour à la place de la mémoire (`$commemoratio`, `hc` l. 1896-1897) et lit sa règle (`sp`
+  l. 360-364). Le lundi, si Pâques tombe du 22 au 25 mars (en 2020-2050, les 30 avril 2035 et 2046 seulement) ; le mardi
+  aussi, du 22 au 24 mars (aucun cas en 2020-2050) ; jamais le mercredi, que l'office du jour a pourtant si Pâques tombe le 22
+  ou le 23. Le moteur le suit, sous la question `aprilRogationLitanies`, celle de l'office du jour [exécuté, 29 décembre
+  2026 : avril 1818, 1940 et 2008, les deux livres égaux à DO].
+- ***Te Deum*** : les règles de `C12A` et de `C12Q` l'ôtent, celle de `C12N` aussi après la Septuagésime (en janvier, et
+  jusqu'au 2 février). DO le rend si l'office du jour a le commun de la Vierge (`hc` l. 1922) : question
+  `littleOfficeTeDeum`. Jours de 2020-2050 : 90, soit les 2 février après la Septuagésime (13), les 11 février (15),
+  l'Annonciation (31) et les 8 décembre (31).
+- **Oraison des Vêpres au temps de Noël** : `[Oratio 1]` du formulaire si l'office du jour est à ses premières Vêpres, celle du
+  commun de la Vierge sinon (`or` l. 34, 74-86) : question `littleOfficeChristmasVespersPrayer`. Soirs de 2020-2050 : 227 et
+  1 044.
+
+**Preuves.** Par la commande du dépôt, `npm run liturgie:heures -- --votive C12` : office choisi, étiquettes, lignes et texte
+affiché de chaque heure de 2024 et 2028 (bissextiles), 2026, 2035 (Pâques le 25 mars) et 2038 (Pâques le 25 avril), politique de
+fidélité. Résultat [exécuté, 29 décembre 2026] : 14 616 heures égales sur 14 616, litanies du 30 avril 2035 comprises.
+
+Jours des deux questions, 2020-2050 : 90, et 227 et 1 044 soirs, écrits au registre et gardés par le test avec la base ; les
+mêmes sous la politique de fidélité et sous les réglages courants [exécuté, 29 décembre 2026, script jetable].
+
+Tests avec la base : `little-office.test.ts` (`liturgy-cli`) : chaque formulaire et ses bornes, chaque heure de chaque jour de
+2026 sans texte absent ni texte de l'office du jour, jours des deux questions. Sans base : `test/office/little-office/`
+(moteur). Avec Perl ou la copie de DO : `little-office.test.ts`, `little-office-whole-hours.test.ts` et
+`little-office-rule-citations.test.ts` (`npm run test:oracle`).
 
 ## 13. Questions ouvertes
 
@@ -1500,11 +1549,12 @@ divergent, sous la politique de fidélité :
 | `singleNocturnSundayVersicle` | verset du nocturne unique du dimanche | 1 167 ; 865 | `matins/nocturns.ts` |
 | `fridayBeforePentecostMagnificat` | antienne des vendredis entre l'Ascension et la Pentecôte | 22 ; 22 | `gospel-canticle.ts` |
 | `easterOctaveNuncDimittis` | antienne de Complies dans l'octave de Pâques | 186 ; 186 | `compline-texts.ts` |
-| `aprilRogationLitanies` | litanies des Rogations en avril | 2 ; 2 (30 avril 2035 et 2046) | `litany-days.ts` |
-| `littleOfficeTeDeum` | *Te Deum* du Petit Office en Carême | — | lot L16 |
-| `littleOfficeChristmasVespersPrayer` | oraison des Vêpres du Petit Office à Noël | — | lot L16 |
+| `aprilRogationLitanies` | litanies des Rogations en avril | 2 ; 2 (30 avril 2035 et 2046), au Petit Office aussi | `litany-days.ts` |
+| `littleOfficeTeDeum` | *Te Deum* du Petit Office en Carême, en Avent et à l'Annonciation | 90 ; une seule option | `little-office/little-office.ts` |
+| `littleOfficeChristmasVespersPrayer` | oraison des Vêpres du Petit Office à Noël | 1 271 ; une seule option | `orations/day-collect.ts` |
 
-Jours et exemples gardés par `liturgy-cli/test-content/hour-decision-days.test.ts`. Impact de chaque option, clé par clé : au
+Jours et exemples gardés par `liturgy-cli/test-content/hour-decision-days.test.ts` ; ceux du Petit Office, par
+`little-office.test.ts`, à côté. Impact de chaque option, clé par clé : au
 registre, tableau d'impact, lignes `hours.…`, mesurées par un script jetable, car la comparaison des heures n'essaie pas une
 option.
 
@@ -1533,6 +1583,8 @@ l'invitatoire (6.1).
 - Les parties hors du gabarit : relevées par l'oracle sur 2026 et les dates d'essai ; litanies, sur toutes les
   Laudes de 2020-2050 (lot L0). Une partie ajoutée une autre année serait comptée par l'oracle (`uncovered-lines`).
 - Propres locaux, votifs autres que le Petit Office : aucune heure essayée.
+- Petit Office : comparé à DO seulement ; aucun livre désigné, aucune rubrique lue. Années face à DO : 2024, 2026, 2028, 2035
+  et 2038 (section 12). Sous les réglages courants, aucune comparaison.
 - Les nombres de soirs de la section 3 viennent du moteur (scripts jetables des lots L6 et L7 ; jours des décisions :
   test avec la base). Les autres nombres de jours viennent des études, non remesurés par une commande du dépôt.
 - Les lignes de DO citées viennent des études ; relues au lot L1 : `hc` l. 958-1083, 1213-1316, 1340-1411, 1636-1650,
@@ -1548,7 +1600,7 @@ l'invitatoire (6.1).
 semaine, couleur, mémoires, puis chaque partie avec ses sources et ses textes ; règles suivies avec `--explain`, blocs des
 décisions encore ouvertes. **Elle ne sait pas quelles heures sont entières : elle le lit.** Une partie pas encore composée
 (`HourPart.isAssembled`) ou un texte absent de la base donnent « HEURE INCOMPLÈTE » en tête, et une ligne à leur place.
-Options et preuves : `packages/liturgy-cli/README.md`.
+Options et preuves : `packages/liturgy-cli/README.md`. `--little-office` donne la même heure du Petit Office (section 12).
 
 Le soir, l'office concurrent est dit « en mémoire à Vêpres » ou « sans mémoire à Vêpres », selon ce que disent vraiment les
 Vêpres (24 juin 2038 : sans, 3.5). La semaine du mois du soir est celle du réglage de `eveningMonthWeek` : par défaut, celle
