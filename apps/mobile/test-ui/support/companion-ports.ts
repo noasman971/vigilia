@@ -1,11 +1,12 @@
 // Rappels, position et presse-papiers d'un téléphone simulé.
 import type { PositionAnswer } from '../../src/device/position-port';
 import type { NotificationPort, PostedReminder } from '../../src/reminders/reminder-post';
+import type { TouchedReminder } from '../../src/reminders/reminder-target';
 
 const posted = new Map<string, PostedReminder & { readonly signature: string }>();
-let onOpening: ((id: string) => void) | null = null;
+let onOpening: ((touched: TouchedReminder) => void) | null = null;
 /** Rappel touché avant que l'app soit là : il l'ouvre. */
-let waitingId: string | null = null;
+let opening: TouchedReminder | null = null;
 
 export const phoneAnswers = {
   isAllowed: true,
@@ -25,19 +26,28 @@ export const notificationPort: NotificationPort = {
     posted.delete(id);
     return Promise.resolve();
   },
+  takeOpening: () => {
+    const touched = opening;
+    opening = null;
+    return touched;
+  },
   listenToOpening: (onOpen) => {
     onOpening = onOpen;
-    if (waitingId !== null) onOpen(waitingId);
-    waitingId = null;
     return () => void (onOpening = null);
   },
 };
 
 export const listPosted = (): readonly PostedReminder[] => [...posted.values()];
 /** La personne touche un rappel sur l'écran verrouillé, app ouverte ou fermée. */
-export function touchReminder(id: string): void {
-  if (onOpening === null) waitingId = id;
-  else onOpening(id);
+export function touchReminder(id: string, target: unknown = posted.get(id)?.target): void {
+  if (onOpening === null) opening = { id, target };
+  else onOpening({ id, target });
+}
+/** Téléphone sans aucun rappel, qui les autorise. */
+export function resetReminders(): void {
+  posted.clear();
+  opening = null;
+  phoneAnswers.isAllowed = true;
 }
 
 export function copyText(text: string): Promise<boolean> {

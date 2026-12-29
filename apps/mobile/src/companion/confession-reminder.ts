@@ -4,7 +4,7 @@
  * Un rappel est à une heure de la montre (ADR 0012, section 6.2). L'app ne confie au téléphone que des rappels datés :
  * elle les refait à chaque ouverture. Discret au départ : rien n'y dit de quoi il s'agit.
  */
-import { addDays, readWeekday, writeMinute } from '../churches/church-times.ts';
+import { addDays, readWeekday } from '../churches/church-times.ts';
 import { isRecord } from '../preferences/stored-json.ts';
 import type { ReminderSettings, WallTime } from '../reminders/reminders.ts';
 import { compareWallMoments, parseWallTime, type WallMoment } from '../reminders/wall-time.ts';
@@ -95,9 +95,6 @@ export function listReminderDays(
   }
   return days;
 }
-
-/** « 10 h 30 ». */
-export const writeWallTime = ({ hour, minute }: WallTime): string => writeMinute(hour * 60 + minute);
 
 /** « samedi 2 janvier ». */
 export const writeReminderDay = (date: string): string => formatLongDate(date, false).toLowerCase();
