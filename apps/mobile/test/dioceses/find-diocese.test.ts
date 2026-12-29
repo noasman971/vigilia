@@ -53,6 +53,16 @@ describe('findDiocese', () => {
     expect(find(49.0006, 2.001)).toBe('est');
     expect(find(49.0012, 2.0017)).toBeNull();
   });
+
+  it('rattache un îlot que la simplification a réduit à un point', () => {
+    const islet: DioceseLimits = {
+      date: '2026-12-29',
+      dioceses: [{ id: 'ilot', lines: [0] }],
+      lines: [[485_000, -45_000]],
+    };
+    expect(findDiocese(islet, { lat: 48.501, lon: -4.5 })).toBe('ilot');
+    expect(findDiocese(islet, { lat: 48.502, lon: -4.5 })).toBeNull();
+  });
 });
 
 const diocese = (id: string, name: string, bishop: StoredDiocese['bishop'] = null): StoredDiocese => ({

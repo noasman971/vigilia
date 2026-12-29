@@ -704,7 +704,7 @@ français de la messe). D'un clone, sans les églises : 10 sources, 4 332 docume
 | Sources, documents | 15, 4 414 | 20, 5 866 |
 | Bibles, dans l'ordre du choix | Fillion, Crampon (1894), Glaire | Fillion, Vulgate, Tours, Crampon (1894), Glaire, Néo-Crampon |
 | Versets | 35 808, 35 730, 35 815 | 35 808, 35 809, 35 806, 35 730, 35 815, 35 530 |
-| Taille | 73 682 944 octets | 101 941 248 octets |
+| Taille | 73 691 136 octets | 101 941 248 octets |
 
 ### Fichiers de la bibliothèque
 

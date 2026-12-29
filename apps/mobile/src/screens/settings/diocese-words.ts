@@ -17,5 +17,5 @@ export const describeDiocese = (diocese: StoredDiocese | null, today: string): s
 export const DIOCESE_NOT_FOUND: Readonly<Record<Exclude<DioceseAnswer['status'], 'found'>, string>> = {
   refused: 'La position n’est pas permise ici. Choisissez votre diocèse dans la liste.',
   unavailable: 'La position n’est pas disponible. Choisissez votre diocèse dans la liste.',
-  outside: 'Vous n’êtes dans aucun diocèse que l’app connaît.',
+  outside: 'L’app ne sait pas de quel diocèse est ce lieu.',
 };

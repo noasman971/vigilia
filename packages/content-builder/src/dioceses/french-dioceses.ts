@@ -12,6 +12,8 @@ export type DioceseEntry = {
   readonly limits: readonly number[];
   /** Vrai : on ne garde que le cadre des limites. Des îles en pleine mer n'ont pas de voisin, et leurs côtes pèsent lourd. */
   readonly isFrame?: true;
+  /** Écart toléré quand la limite est simplifiée, en mètres ; cent d'ordinaire. */
+  readonly tolerance?: number;
 };
 
 export const FRENCH_DIOCESES: readonly DioceseEntry[] = [
@@ -85,7 +87,8 @@ export const FRENCH_DIOCESES: readonly DioceseEntry[] = [
   { id: 'nanterre', name: 'Diocèse de Nanterre', wikidata: 'Q872904', limits: [19135235] },
   { id: 'nantes', name: 'Diocèse de Nantes', wikidata: 'Q142755', limits: [10485338] },
   { id: 'nevers', name: 'Diocèse de Nevers', wikidata: 'Q873021', limits: [19471520] },
-  { id: 'nice', name: 'Diocèse de Nice', wikidata: 'Q873120', limits: [20413984] },
+  // Plus fin qu'ailleurs : Monaco, qui n'est pas de ce diocèse, est large de quelques centaines de mètres.
+  { id: 'nice', name: 'Diocèse de Nice', wikidata: 'Q873120', limits: [20413984], tolerance: 25 },
   { id: 'nimes', name: 'Diocèse de Nîmes', wikidata: 'Q1585686', limits: [20321822] },
   { id: 'orleans', name: 'Diocèse d’Orléans', wikidata: 'Q1885764', limits: [19447014] },
   {

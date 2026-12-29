@@ -8,5 +8,5 @@
   "rightsStatus": "licence_ouverte",
   "proof": "https://www.openstreetmap.org/copyright : données sous ODbL 1.0, à condition de nommer OpenStreetMap et ses contributeurs. Mention dans l'app : « © les contributeurs d'OpenStreetMap », avec cette adresse, dans « Sources et licences ».",
   "digitalFile": "Une réponse de l'API Overpass, allégée par « npm run contenu:dioceses » (docs/dioceses.md). Texte : content/private/bibliotheque/dioceses-openstreetmap/, hors du dépôt. Ce dossier est la base dérivée, sous ODbL 1.0.",
-  "note": "Changé : les morceaux d'une même frontière sont réunis, puis simplifiés à cent mètres près ; les îlots de moins de cent mètres sont ôtés. Évreux est dessiné par le département de l'Eure, La Rochelle comprend Saint-Pierre-et-Miquelon, et Taiohae est réduit à un cadre autour des îles Marquises. Le Vicariat apostolique des Comores (Mayotte) n'y est pas."
+  "note": "Changé : les morceaux d'une même frontière sont réunis, puis simplifiés à cent mètres près ; treize petites zones, dans deux diocèses ou dans aucun, sont corrigées ; les îlots de moins de cent mètres sont ôtés. Évreux est dessiné par le département de l'Eure, La Rochelle comprend Saint-Pierre-et-Miquelon, et Taiohae est réduit à un cadre autour des îles Marquises. Le Vicariat apostolique des Comores (Mayotte) n'y est pas."
 }

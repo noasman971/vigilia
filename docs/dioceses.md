@@ -31,7 +31,7 @@ Sans les deux documents (un clone, la CI), l'app est comme avant : « N. », et 
 
 **Recherche** (`find-diocese.ts`) : un point est dans un diocèse si une demi-droite coupe ses limites un nombre impair de fois. Un quai ou
 un petit port tombe parfois juste dehors, car le trait est simplifié : à moins de 150 m d'une limite, le point va au diocèse le plus proche.
-Monaco touche Nice de partout, et ne lui est jamais rattaché.
+Monaco touche Nice de partout et ne lui est jamais rattaché : là, la limite de Nice est simplifiée à 25 m près, et non cent.
 
 ## Refaire les données : `npm run contenu:dioceses`
 
@@ -45,12 +45,19 @@ La commande écrit deux documents dans `content/private/bibliotheque/` (hors de 
 | `dioceses/bishops` | `eveques` | `bishops.json`, tenu à la main | CC0 1.0 |
 
 - Le relevé des limites reste dans `.cache/dioceses/limites.json` (79 Mo). L'effacer pour en demander un neuf.
-- Mesuré le 29 décembre 2026 : 101 diocèses, 455 Ko de limites, 12 Ko d'évêques. La bibliothèque publique y gagne 467 Ko.
+- Mesuré le 29 décembre 2026 : 101 diocèses, 463 Ko de limites, 12 Ko d'évêques.
 - Évreux et l'outre-mer n'ont pas de relation de diocèse : l'app prend le territoire civil.
 - Une ligne partagée par deux diocèses n'est écrite qu'une fois : la simplification ne fait ni trou ni chevauchement.
-- **Connu, pas encore corrigé** : dans OpenStreetMap, huit petites zones (109 km² en tout) sont dans deux diocèses à la fois, et deux ne sont
-  dans aucun (Origny-le-Roux et Suré, dans l'Orne ; Tournon-Saint-Pierre, en Indre-et-Loire). L'app y nomme le premier des deux par ordre
-  alphabétique, ou personne.
+- **Zones corrigées** (`limit-corrections.ts`) : OpenStreetMap met dix petites zones dans deux diocèses à la fois, et trois dans aucun. La table
+  dit leur vrai diocèse, avec sa source. La commande s'arrête sur une zone nouvelle, et sur une correction qui ne sert plus.
+- **Le territoire compte, non le prêtre.** Une paroisse sert parfois une commune du diocèse voisin : Soissons sert Marolles, qui est à Beauvais.
+  MessesInfo et les sites de paroisses disent qui sert ; seuls un décret, un bulletin ou la liste des communes d'un diocèse disent le territoire.
+- **Sans preuve, personne** : Arçonnay et Saint-Paterne - Le Chevain (Le Mans ou Séez), Orain (Dijon ou Besançon). L'app y dit « N. ». Une
+  question à l'un des deux diocèses suffirait.
+- **Connu, pas corrigé** : OpenStreetMap donne un seul diocèse, mais le mauvais, à quelques communes. Lu dans les sources des diocèses : Ugine est à
+  Annecy (dit Chambéry), Moncy à Séez (dit Bayeux), Lisores et Val-de-Vie à Bayeux (dit Séez). Rumilly et cinq communes voisines sont sans doute à
+  Chambéry (dit Annecy). À contrôler aussi : Aÿ, Nonancourt, Bort-les-Orgues, Courtry, Vérin, et 130 autres communes qu'une paroisse voisine sert
+  peut-être seulement. Il faudrait les limites de ces communes, à télécharger. En attendant, on choisit son diocèse dans la liste.
 - Deux relations qui se recouvrent s'annulent, point par point. Saint-Pierre-et-Miquelon n'a donc pas la sienne : la relation de La Rochelle
   a déjà ses îles.
 
@@ -93,8 +100,6 @@ Quatre formes à regarder de près :
    Lequel nommer ? En attendant, « N. ».
 2. **Siège vacant.** Le *Ritus servandus* dit d'omettre ces mots si l'évêque est mort. Et après une démission ou un départ ? En attendant, « N. ».
 3. **Administrateur apostolique, vicaire apostolique** (Mayotte) : se nomment-ils au canon ? En attendant, « N. ». Mayotte n'est pas dans la liste.
-
-Non réglé : Ugine est dans le diocèse de Chambéry selon OpenStreetMap, dans celui d'Annecy selon Wikipédia. L'app suit OpenStreetMap.
 
 **Pas dans la liste** : diocèse aux Armées, Mission de France, éparchies et ordinariat orientaux, qui ne suivent pas le lieu.
 **Pas essayé** : un vrai téléphone, la durée de la recherche sous Hermes (0,5 ms sous Node, 5 ms sans compilation, `--jitless`).

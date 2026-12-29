@@ -223,7 +223,7 @@ describe('« Diocèse »', () => {
     answerPosition.mockResolvedValue(OUTSIDE);
     await open('/diocese');
     await press(/^Selon ma position/);
-    expect(screen.getByText('Vous n’êtes dans aucun diocèse que l’app connaît.')).toBeOnTheScreen();
+    expect(screen.getByText('L’app ne sait pas de quel diocèse est ce lieu.')).toBeOnTheScreen();
     expect(readKept()).toEqual({ dioceseId, followsPosition });
   });
 

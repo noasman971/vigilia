@@ -50,7 +50,9 @@ function measureLine(line: readonly number[], { lat, lon }: Point): number {
     x += line[rank + 1] ?? 0;
     const toY = y / SCALE - lat;
     const toX = (x / SCALE - lon) * width;
-    if (rank > 0 && !isBeyond(lastY, toY) && !isBeyond(lastX, toX))
+    // Un îlot peut n'avoir qu'un point : il compte aussi.
+    if (rank === 0) [lastY, lastX] = [toY, toX];
+    if (!isBeyond(lastY, toY) && !isBeyond(lastX, toX))
       nearest = Math.min(nearest, measureToOrigin([lastX, lastY], [toX, toY]));
     lastY = toY;
     lastX = toX;

@@ -129,6 +129,27 @@ describe('outlineDioceses', () => {
     ]);
     expect(dioceses[1]?.lines).toHaveLength(1);
   });
+
+  it('un diocèse peut demander un trait plus fin, que ses voisins partagent', () => {
+    // Le milieu de la frontière commune s'écarte de 56 mètres : ôté à cent mètres près, gardé à vingt-cinq.
+    const bent = way(3, [
+      [1, 0],
+      [1.0005, 0.5],
+    ]);
+    const bentToo = way(4, [
+      [1.0005, 0.5],
+      [1, 1],
+    ]);
+    const squares = answer({ 10: [WEST, bent, bentToo], 20: [EAST, bent, bentToo] });
+    const countPoints = (more: Partial<DioceseEntry>) => {
+      const { dioceses, lines } = read([entry('ouest', [10], more), entry('est', [20])], squares);
+      const [one, other] = dioceses.map((diocese) => diocese.lines);
+      const shared = one?.find((rank) => other?.includes(rank));
+      return (lines[shared ?? -1]?.length ?? 0) / 2;
+    };
+    expect(countPoints({})).toBe(2);
+    expect(countPoints({ tolerance: 25 })).toBe(3);
+  });
 });
 
 it('joinLines s’arrête à un carrefour', () => {

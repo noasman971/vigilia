@@ -46,11 +46,39 @@ const TOWNS: readonly Town[] = [
   ['Honfleur', 49.4197, 0.2331, 'bayeux'],
 ];
 
+/** Communes qu'OpenStreetMap met dans deux diocèses ou dans aucun (`limit-corrections.ts`), et leurs voisines. */
+const CORRECTED: readonly Town[] = [
+  ['Suré', 48.3685, 0.3975, 'seez'],
+  ['Origny-le-Roux', 48.3446, 0.4196, 'seez'],
+  ['Saint-Fulgent-des-Ormes', 48.319, 0.4475, 'seez'],
+  ['Mamers', 48.349, 0.369, 'le-mans'],
+  ['Arçonnay', 48.3968, 0.089, null],
+  ['Saint-Paterne', 48.4163, 0.1119, null],
+  ['Alençon', 48.4306, 0.0914, 'seez'],
+  ['Les Aulneaux', 48.4364, 0.3339, 'le-mans'],
+  ['Blèves', 48.4559, 0.3467, 'le-mans'],
+  ['Pont-Farcy', 48.9368, -1.0368, 'coutances'],
+  ['Pleines-Œuvres', 48.9411, -1.0052, 'coutances'],
+  ['Ménil-Vin', 48.8497, -0.3189, 'seez'],
+  ['Armentières-sur-Avre', 48.6836, 0.8069, 'evreux'],
+  ['Chennebrun', 48.6798, 0.7833, 'evreux'],
+  ['Saint-Christophe-sur-Avre', 48.7001, 0.8163, 'evreux'],
+  ['Marolles', 49.1703, 3.1046, 'beauvais'],
+  ['Courtieux', 49.385, 3.085, 'beauvais'],
+  ['Ameuvelle', 47.949, 5.9521, 'besancon'],
+  ['Solemont', 47.3461, 6.7048, 'belfort'],
+  ['Tournon-Saint-Pierre', 46.744, 0.944, 'tours'],
+  ['Tournon-Saint-Martin', 46.7322, 0.9544, 'bourges'],
+  ['Orain', 47.6089, 5.4294, null],
+  ['Barges, au bord de Voisey', 47.855, 5.8236, 'besancon'],
+];
+
 /** Un quai, une île, une cale : le trait simplifié ne doit pas les laisser en mer. */
 const SHORES: readonly Town[] = [
   ['Vieux-Port de Marseille', 43.2951, 5.3735, 'marseille'],
   ['Saint-Malo, dans les murs', 48.6493, -2.0257, 'rennes'],
   ['Mont-Saint-Michel', 48.6361, -1.5115, 'coutances'],
+  ['Mont-Saint-Michel, à la mairie', 48.635, -1.5107, 'coutances'],
   ['Bréhat', 48.846, -2.998, 'saint-brieuc'],
   ['Île de Sein', 48.037, -4.853, 'quimper'],
   ['Ouessant', 48.457, -5.096, 'quimper'],
@@ -89,6 +117,7 @@ const NOWHERE: readonly Town[] = [
   ['Monaco, cathédrale', 43.7303, 7.4226, null],
   ['Monaco, Saint-Charles', 43.7407, 7.4258, null],
   ['Monaco, Fontvieille', 43.7287, 7.4163, null],
+  ['Monaco, au bord de Cap-d’Ail', 43.7308, 7.4112, null],
   ['Mamoudzou', -12.7806, 45.2278, null],
   ['Golfe de Gascogne', 45.5, -4, null],
 ];
@@ -96,6 +125,7 @@ const NOWHERE: readonly Town[] = [
 describe.skipIf(limits === null)('villes témoins', () => {
   test.each([
     ['villes', TOWNS],
+    ['communes corrigées', CORRECTED],
     ['bords de mer', SHORES],
     ['outre-mer', OVERSEAS],
     ['ailleurs', NOWHERE],
@@ -107,6 +137,9 @@ describe.skipIf(limits === null)('villes témoins', () => {
 
   test('à Beausoleil et à Cap-d’Ail, contre Monaco, c’est encore Nice', () => {
     if (limits === null) return;
+    // À une cinquantaine de mètres de la frontière.
+    expect(findDiocese(limits, { lat: 43.7402, lon: 7.4205 })).toBe('nice');
+    expect(findDiocese(limits, { lat: 43.7416, lon: 7.4241 })).toBe('nice');
     expect(findDiocese(limits, { lat: 43.7427, lon: 7.4234 })).toBe('nice');
     expect(findDiocese(limits, { lat: 43.7205, lon: 7.4043 })).toBe('nice');
   });

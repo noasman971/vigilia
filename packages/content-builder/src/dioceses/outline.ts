@@ -4,6 +4,8 @@
  */
 import type { DioceseLimits, DioceseOutline } from '@vigilia/content-schema';
 import type { DioceseEntry } from './french-dioceses.ts';
+import { correctOwners, findUnsettled, toggleOwner } from './limit-corrections.ts';
+import type { LimitCorrection, OwnedLine } from './limit-corrections.ts';
 import type { LimitsDownload, MapLine, Point } from './limits-download.ts';
 
 /** Écart toléré, en mètres : bien moins que ce que la position approchée d'un téléphone laisse déjà d'incertain. */
@@ -133,8 +135,6 @@ function writeLine(line: Outline): number[] {
   return numbers;
 }
 
-type OwnedLine = { readonly points: Outline; readonly owners: string[] };
-
 /** Chaque ligne d'OpenStreetMap une fois, avec les diocèses qu'elle borne, et le cadre des territoires réduits à lui. */
 function readOwners(entries: readonly DioceseEntry[], { relations }: LimitsDownload) {
   const outlines = new Map<number, OwnedLine>();
@@ -147,14 +147,11 @@ function readOwners(entries: readonly DioceseEntry[], { relations }: LimitsDownl
     }
     for (const { id: line, points } of lines) {
       const known = outlines.get(line) ?? { points, owners: [] };
-      // Une ligne présente deux fois dans un même diocèse ne le borne pas.
-      const twice = known.owners.indexOf(id);
-      if (twice === -1) known.owners.push(id);
-      else known.owners.splice(twice, 1);
+      toggleOwner(known.owners, id);
       outlines.set(line, known);
     }
   }
-  return { outlines: [...outlines.values()].filter(({ owners }) => owners.length > 0), frames };
+  return { outlines: [...outlines.values()], frames };
 }
 
 type Border = { readonly owners: readonly string[]; readonly lines: Outline[] };
@@ -171,13 +168,29 @@ function gatherBorders(outlines: readonly OwnedLine[]): Border[] {
   return [...borders.values()];
 }
 
-/** Limites de chaque diocèse, prêtes pour l'app. */
-export function outlineDioceses(entries: readonly DioceseEntry[], download: LimitsDownload): DioceseLimits {
-  const { outlines, frames } = readOwners(entries, download);
+/**
+ * Limites de chaque diocèse, prêtes pour l'app.
+ * @throws Si une zone est dans deux diocèses, ou dans aucun, sans correction écrite.
+ */
+export function outlineDioceses(
+  entries: readonly DioceseEntry[],
+  download: LimitsDownload,
+  corrections: readonly LimitCorrection[] = [],
+): DioceseLimits {
+  const { outlines: found, frames } = readOwners(entries, download);
+  correctOwners(found, corrections);
+  const unsettled = findUnsettled(found, corrections);
+  if (unsettled.length > 0) {
+    throw new Error(
+      `Limites : zones de deux diocèses ou d'aucun, à écrire dans limit-corrections.ts :\n- ${unsettled.join('\n- ')}`,
+    );
+  }
+  const outlines = found.filter(({ owners }) => owners.length > 0);
   // Une frontière va d'un carrefour à l'autre : là où changent les diocèses qu'elle sépare.
   const borders = gatherBorders(outlines);
   const crossings = findCrossings(borders.map((border) => border.lines));
 
+  const tolerances = new Map(entries.map(({ id, tolerance }) => [id, tolerance]));
   const lines: number[][] = [];
   const ranks = new Map<string, number[]>(entries.map(({ id }) => [id, []]));
   const keep = (line: Outline, owners: readonly string[]) => {
@@ -187,7 +200,8 @@ export function outlineDioceses(entries: readonly DioceseEntry[], download: Limi
   for (const { owners, lines: pieces } of borders) {
     for (const border of joinLines(pieces, (point) => crossings.has(keyOf(point)))) {
       if (isRing(border) && measureSpan(border) < SMALLEST_RING_M) continue;
-      keep(simplifyLine(border), owners);
+      const tolerance = Math.min(...owners.map((owner) => tolerances.get(owner) ?? TOLERANCE_M));
+      keep(simplifyLine(border, tolerance), owners);
     }
   }
   for (const [id, frame] of frames) keep(frame, [id]);

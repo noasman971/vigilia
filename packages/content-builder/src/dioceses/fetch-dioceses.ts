@@ -12,6 +12,7 @@ import { describeError } from '../errors.ts';
 import { DEFAULT_CONTENT_PATHS, describeRepositoryPath, REPOSITORY_ROOT } from '../paths.ts';
 import { readBishopTable, writeBishops } from './bishop-table.ts';
 import { FRENCH_DIOCESES } from './french-dioceses.ts';
+import { LIMIT_CORRECTIONS } from './limit-corrections.ts';
 import { downloadLimits } from './limits-download.ts';
 import { outlineDioceses } from './outline.ts';
 import { compareWithWikidata } from './wikidata-check.ts';
@@ -59,6 +60,7 @@ async function fetchDioceses(): Promise<void> {
   const limits = outlineDioceses(
     FRENCH_DIOCESES,
     await downloadLimits({ directory: CACHE, client, report }, asked),
+    LIMIT_CORRECTIONS,
   );
   writeSource(LIMITS_SOURCE, 'limites', 'dioceses/limits', limits);
   writeEdition(
