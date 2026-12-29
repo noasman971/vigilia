@@ -81,7 +81,7 @@ describe('ce qu’il dit', () => {
     expect(reminders).toHaveLength(26);
     expect(reminders[0]).toEqual({
       ...{ id: 'confession:2027-01-02', date: '2027-01-02', time: { hour: 10, minute: 0 } },
-      ...{ title: 'Le moment que vous avez choisi', body: '' },
+      ...{ title: 'Le moment que vous avez choisi', body: '', target: null },
     });
     const words = reminders.map(({ title, body }) => title + body).join(' ');
     expect(words).not.toMatch(/confess|église|péché|prêtre/iu);

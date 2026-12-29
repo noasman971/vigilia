@@ -5,8 +5,7 @@ import { isDiaryClosed } from '../../companion/diary-store';
 import { reloadDiary, useDiary, useDiaryTrouble } from '../../companion/use-diary';
 import { forgetDioceseSearch } from '../../dioceses/use-followed-diocese';
 import { reloadPersonal } from '../../personal/use-personal';
-import { preferences } from '../../preferences/store';
-import { loadReminders } from '../../reminders/stored-reminders';
+import { reloadReminders } from '../../reminders/use-reminders';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
@@ -26,20 +25,17 @@ function useSecrets() {
   return isDiaryClosed(useDiaryTrouble()) ? null : findSecrets(diary);
 }
 
-const hasKeptReminders = () => loadReminders(preferences).settings.reminders.length > 0;
-
 /**
  * « Mes données » : tout reste ici ; se garde dans un fichier, en revient, et s'efface d'ici.
  * @param onReplaced Appelé quand une restauration ou un effacement a changé les réglages d'un coup.
  */
 export function MyDataGroup({ onReplaced }: { readonly onReplaced: () => void }) {
-  const [hasReminders, setHasReminders] = useState(hasKeptReminders);
   // Jamais gardé, et « Non » à chaque ouverture : mettre l'examen dans un fichier se choisit chaque fois.
   const [isAddingSecrets, setAddingSecrets] = useState(false);
   const secrets = useSecrets();
   const addedSecrets = isAddingSecrets ? secrets : null;
   const refresh = () => {
-    setHasReminders(hasKeptReminders());
+    reloadReminders();
     forgetDioceseSearch();
     setAddingSecrets(false);
     reloadPersonal();
@@ -56,7 +52,7 @@ export function MyDataGroup({ onReplaced }: { readonly onReplaced: () => void })
             {DATA_TEXTS.local}
           </AppText>
           <AppText type="small" family={FONT.text} tone="inkSoft">
-            {describeBackup(hasReminders, addedSecrets !== null)}
+            {describeBackup(addedSecrets !== null)}
           </AppText>
         </View>
         {/* Une seule ligne de la carte : le choix qui apparaît décalerait les suivantes, et elles oublieraient leur résultat. */}
@@ -69,8 +65,8 @@ export function MyDataGroup({ onReplaced }: { readonly onReplaced: () => void })
           )}
           <CreateBackup secrets={addedSecrets} />
         </View>
-        <RestoreBackup hasReminders={hasReminders} onRestored={refresh} />
-        <EraseData hasReminders={hasReminders} onErased={refresh} />
+        <RestoreBackup onRestored={refresh} />
+        <EraseData onErased={refresh} />
       </RowGroup>
     </>
   );

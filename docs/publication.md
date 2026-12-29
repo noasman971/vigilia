@@ -59,7 +59,7 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
       écran « Licences ».
 - [ ] Contenu de la base publique trié : ni anglais, ni ordinaire de 1970 (voir l'ADR 0006).
 - [ ] Permissions Android relues : `VIBRATE` pour le chapelet (rétablie en phase 6), position pour « Où se confesser » et
-      pour trouver le diocèse à l'ouverture d'une messe, notifications pour le rappel de confession, `allowBackup` à `false`.
+      pour trouver le diocèse à l'ouverture d'une messe, notifications pour les rappels, `allowBackup` à `false`.
 - [ ] Accord pour l'app et accord pour le dépôt public notés séparément, quand il y a un accord.
 
 ### Vie privée et dons

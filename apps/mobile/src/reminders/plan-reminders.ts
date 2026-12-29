@@ -5,13 +5,14 @@
  * chaque ouverture, il donne le même résultat tant que rien n'a changé.
  */
 import { addDays } from '../liturgy/day-view.ts';
-import type {
-  DailyTarget,
-  DatedReminder,
-  Reminder,
-  ReminderSettings,
-  ReminderTarget,
-  WallTime,
+import {
+  DAILY_PREFIX,
+  type DailyTarget,
+  type DatedReminder,
+  type Reminder,
+  type ReminderSettings,
+  type ReminderTarget,
+  type WallTime,
 } from './reminders.ts';
 import { compareWallMoments, isInQuietHours, type WallMoment } from './wall-time.ts';
 
@@ -105,7 +106,7 @@ export function planReminders({ now, settings, dated, limit }: PlanInput): Remin
     toPost: [
       ...daily.kept.map(({ id, target, time }) => ({
         kind: 'daily' as const,
-        systemId: `daily:${id}`,
+        systemId: `${DAILY_PREFIX}${id}`,
         target,
         time,
       })),

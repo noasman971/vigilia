@@ -29,6 +29,11 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **L'évêque du lieu est nommé au canon** (29 décembre 2026) : l'app trouve le diocèse de France où l'on est, sur le téléphone, sans rien envoyer.
   Le français dit son prénom ; le latin garde « N. » tant qu'une personne n'a pas relu son prénom latin. Le diocèse se choisit aussi dans une
   liste, et un nom saisi l'emporte. `npm run contenu:dioceses` refait les données (`docs/dioceses.md`).
+- **Des rappels pour l'Angélus et les neuvaines** (29 décembre 2026) : l'écran « Rappels de prière », ouvert depuis Moi, Réglages et la page de
+  l'Angélus, règle un ou plusieurs rappels de chaque jour ; chaque neuvaine a son heure, sur sa page, jusqu'au neuvième jour. Le téléphone les
+  montre seul, sans serveur ni compte, avec un mot discret ou le nom de la prière. Il ne demande son autorisation qu'au premier rappel. Une
+  sauvegarde restaurée les fait sonner de nouveau ; « Effacer mes données » les ôte du téléphone (ADR 0012, lot D9). Dans l'app publique,
+  qui n'a pas encore le texte de l'Angélus, seuls les rappels des neuvaines se proposent.
 - **Léon XIV est nommé d'office au canon** (29 décembre 2026), en latin et en français. Un autre nom se saisit toujours dans Réglages.
 - **Un passage de l'Écriture à chaque mystère du chapelet**, d'après la Bible Glaire, et « Méditer ce mystère » sous chaque prière de la
   dizaine (29 décembre 2026 ; `docs/devotions.md`).
@@ -304,7 +309,6 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 - **Sauvegarde** : garder ses réglages et ses neuvaines dans un fichier, et les restaurer sur un autre téléphone. Le fichier n'est pas protégé par un
   mot de passe : l'app le dit avant. Sur Android, il va dans un dossier choisi ; l'envoyer à une autre app vient en second.
 - **« Effacer mes données »** : tout part d'un coup, après confirmation.
-- **Pas de rappel pour l'instant** : l'app n'en propose aucun, car aucun ne sonnerait encore.
 - Android : la permission de vibrer est rétablie, pour le chapelet. Deux paquets de plus, `expo-haptics` et `expo-sharing` (licence MIT).
 
 ### Phase 4 : premier vrai usage (en cours)

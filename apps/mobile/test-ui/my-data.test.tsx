@@ -2,6 +2,7 @@
 import { act, userEvent } from '@testing-library/react-native';
 import { Directory, Paths } from 'expo-file-system';
 import { screen } from 'expo-router/testing-library';
+import { AppState } from 'react-native';
 import { formatBackup, readBackup, type BackupContent } from '../src/backup/backup-file';
 import type { Novena } from '../src/devotions/novena';
 import { readNovenas } from '../src/devotions/stored-novenas';
@@ -12,14 +13,17 @@ import { reloadPersonal } from '../src/personal/use-personal';
 import { DIARY_CONTENT } from '../src/companion/diary-secrets';
 import { DIARY_KEY } from '../src/companion/diary';
 import { reloadDiary } from '../src/companion/use-diary';
+import { BLOCKED_REMINDER } from '../src/reminders/reminder-words';
 import { DEFAULT_REMINDER_SETTINGS } from '../src/reminders/reminders';
 import { loadReminders } from '../src/reminders/stored-reminders';
+import { reloadReminders } from '../src/reminders/use-reminders';
 import { BIBLE_NOTES_KEY } from '../src/screens/bible/bible-notes';
 import { FORMER_NOTES_KEY } from '../src/screens/bible/former-notes';
 import { PSALMS } from '../src/screens/bible/shelf';
 import { reloadBibleNotes } from '../src/screens/bible/use-bible-notes';
 import { COLORS } from '../src/theme/tokens';
 import { CONFESSION, CONTENT } from '../test/backup/backup-content';
+import { listPosted, notificationPort, phoneAnswers, resetReminders } from './support/companion-ports';
 import { backupPort, openApp, preferences, takeReadyPhone } from './support/phone';
 import { diaryVault } from './support/fake-diary-vault';
 
@@ -71,7 +75,10 @@ const getProfile = () => screen.getByRole('button', { name: /^Mon profil/ });
 const getNames = () => screen.getByRole('button', { name: /^Noms au canon/ });
 const silenceWarnings = () => jest.spyOn(console, 'warn').mockImplementation(() => undefined);
 
-beforeEach(() => void takeReadyPhone());
+beforeEach(() => {
+  takeReadyPhone();
+  resetReminders();
+});
 afterEach(() => jest.restoreAllMocks());
 
 describe('« Créer une sauvegarde »', () => {
@@ -228,7 +235,7 @@ describe('« Restaurer une sauvegarde »', () => {
       ),
     ).toBeOnTheScreen();
     expect(screen.getByText(/^Votre examen, .* ne sont pas dans ce fichier, et restent/)).toBeOnTheScreen();
-    expect(screen.queryByText(/vos rappels|Illisible|plus ancien/)).toBeNull();
+    expect(screen.queryByText(/Illisible|plus ancien/)).toBeNull();
     // Rien n'a encore changé.
     expect(JSON.parse(preferences.get('novenas.v1') ?? '[]')).toMatchObject([{ id: 'old' }]);
 
@@ -278,7 +285,9 @@ describe('« Restaurer une sauvegarde »', () => {
       formatBackup({ ...BACKUP, novenas: [], personal: null, bibleNotes: null, diary: null }, '2026-12-20'),
     );
     expect(
-      screen.getByText(/^Elle remplacera vos réglages, votre diocèse, les noms .* et vos neuvaines\./),
+      screen.getByText(
+        /^Elle remplacera vos réglages, votre diocèse, les noms .*, vos rappels de prière et vos neuvaines\./,
+      ),
     ).toBeOnTheScreen();
     expect(
       screen.getByText(/^Ce fichier est plus ancien : votre prénom, .* n’y sont pas, et restent/),
@@ -373,20 +382,76 @@ describe('« Restaurer une sauvegarde »', () => {
     expect(screen.getByRole('header', { name: 'Réglages' })).toHaveStyle({ color: COLORS.light.ink });
   });
 
-  it('des rappels dans le fichier : gardés, et l’app dit qu’ils ne sonnent pas ; ce qui est illisible se compte', async () => {
-    const reminders = { ...DEFAULT_REMINDER_SETTINGS, reminders: [REMINDER] };
-    const file = JSON.parse(formatBackup({ ...BACKUP, reminders }, '2026-12-20'));
+  it('ce qui est illisible se compte', async () => {
+    const file = JSON.parse(formatBackup(BACKUP, '2026-12-20'));
     file.data.novenas.push({ id: 'n2' });
     await openApp('/reglages');
     await chooseFile(JSON.stringify(file));
-    expect(
-      screen.getByText(/^Ce fichier contient des rappels\. .* ne les fait pas sonner/),
-    ).toBeOnTheScreen();
     expect(screen.getByText('Illisible dans ce fichier, et laissé de côté : 1 neuvaine.')).toBeOnTheScreen();
-    await press('Oui, restaurer');
-    expect(loadReminders(preferences).settings.reminders).toEqual([REMINDER]);
-    // Gardés, ils entrent dans la sauvegarde suivante, et l'écran les nomme.
-    expect(await screen.findByText(/Il contient .*vos rappels, vos neuvaines/)).toBeOnTheScreen();
+  });
+
+  describe('les rappels du fichier', () => {
+    const RINGS = 'Ce fichier contient des rappels : ils sonneront sur ce téléphone.';
+    const reminders = { ...DEFAULT_REMINDER_SETTINGS, reminders: [REMINDER] };
+    const novenas = [{ ...NOVENA, reminder: { hour: 20, minute: 0 } }];
+    const restore = async (content: Partial<BackupContent<Novena>>) => {
+      await openApp('/reglages');
+      await chooseFile(formatBackup({ ...BACKUP, ...content }, '2026-12-20'));
+      const isAnnounced = screen.queryByText(RINGS) !== null;
+      await press('Oui, restaurer');
+      await screen.findByText('Votre sauvegarde est restaurée.');
+      await act(async () => void (await jest.advanceTimersByTimeAsync(100)));
+      return isAnnounced;
+    };
+
+    it('sonnent de nouveau, neuvaine et confession comprises : l’app le dit avant, et demande l’autorisation', async () => {
+      const ask = jest.spyOn(notificationPort, 'askPermission');
+      expect(await restore({ reminders, novenas })).toBe(true);
+      expect(ask).toHaveBeenCalledTimes(1);
+      expect(loadReminders(preferences).settings.reminders).toEqual([REMINDER]);
+      const ids = listPosted().map(({ id }) => id);
+      expect(ids.filter((id) => id.startsWith('confession:'))).not.toEqual([]);
+      expect(ids.filter((id) => !id.startsWith('confession:'))).toEqual(
+        ['daily:reminder-1'].concat(
+          ['23', '24', '25', '26', '27', '28'].map((day) => `novena:n1:2026-12-${day}`),
+        ),
+      );
+    });
+
+    it('une neuvaine finie ne sonnera plus : rien ne se dit ni ne se demande', async () => {
+      const ask = jest.spyOn(notificationPort, 'askPermission');
+      const isOver = novenas.map((novena) => ({ ...novena, firstDay: '2026-12-01' }));
+      expect(await restore({ novenas: isOver, diary: null })).toBe(false);
+      expect(ask).not.toHaveBeenCalled();
+      expect(listPosted()).toEqual([]);
+    });
+
+    it('la ligne des réglages suit : l’heure de la neuvaine revenue, ou son refus par le téléphone', async () => {
+      await restore({ novenas, diary: null });
+      expect(screen.getByText(/^Prochain : aujourd’hui, 20.h$/)).toBeOnTheScreen();
+      await screen.unmount();
+      preferences.clear();
+      phoneAnswers.isAllowed = false;
+      await restore({ novenas, diary: null });
+      expect(screen.getByText(BLOCKED_REMINDER)).toBeOnTheScreen();
+    });
+
+    it('aucun ne sonne : rien ne se dit ni ne se demande, et ceux d’avant s’ôtent du téléphone', async () => {
+      const ask = jest.spyOn(notificationPort, 'askPermission');
+      keep({ 'reminders.v1': JSON.stringify(reminders) });
+      reloadReminders();
+      const isOff = { ...reminders, reminders: [{ ...REMINDER, isOn: false }] };
+      expect(await restore({ reminders: isOff, diary: null })).toBe(false);
+      expect(ask).not.toHaveBeenCalled();
+      expect(listPosted()).toEqual([]);
+    });
+
+    it('refusés par le téléphone : la sauvegarde est restaurée quand même', async () => {
+      phoneAnswers.isAllowed = false;
+      await restore({ reminders });
+      expect(loadReminders(preferences).settings.reminders).toEqual([REMINDER]);
+      expect(listPosted()).toEqual([]);
+    });
   });
 });
 
@@ -395,7 +460,7 @@ describe('« Effacer mes données »', () => {
     'Vos réglages, votre prénom, votre image, vos favoris, vos intentions, vos jours de prière, vos versets, ' +
     'leurs notes, votre lectio divina, le commentaire choisi, votre rappel de confession, le lieu d’où vous ' +
     'cherchez une église, votre examen, la date de votre dernière confession, votre cahier, votre diocèse, les ' +
-    'noms saisis au canon, vos neuvaines, les horaires de confession mis à jour et votre place dans la messe, ' +
+    'noms saisis au canon, vos rappels de prière, vos neuvaines, les horaires de confession mis à jour et votre place dans la messe, ' +
     'dans la Bible, dans l’office et dans le chapelet sont effacés.';
 
   it('nomme avant tout ce qui part, puis vide tout, copie de sauvegarde comprise', async () => {
@@ -489,5 +554,54 @@ describe('« Effacer mes données »', () => {
     await press('Effacer mes données');
     await press('Oui, tout effacer');
     expect(await screen.findByText(/^L’effacement n’est pas fini/)).toBeOnTheScreen();
+  });
+
+  describe('les rappels confiés au téléphone', () => {
+    const REMINDERS = { ...DEFAULT_REMINDER_SETTINGS, reminders: [REMINDER] };
+    const openWithReminders = async () => {
+      keep({ 'reminders.v1': JSON.stringify(REMINDERS) });
+      reloadReminders();
+      await openApp('/reglages');
+      await act(async () => void (await jest.advanceTimersByTimeAsync(100)));
+      expect(listPosted()).toHaveLength(1);
+    };
+
+    it('partent aussi', async () => {
+      await openWithReminders();
+      await press('Effacer mes données');
+      await press('Oui, tout effacer');
+      expect(await screen.findByText(DONE)).toBeOnTheScreen();
+      expect(listPosted()).toEqual([]);
+    });
+
+    it('ceux d’une neuvaine aussi, et la ligne des réglages n’en annonce plus', async () => {
+      keep({ 'novenas.v1': JSON.stringify([{ ...NOVENA, reminder: { hour: 20, minute: 0 } }]) });
+      await openApp('/reglages');
+      await act(async () => void (await jest.advanceTimersByTimeAsync(100)));
+      expect(listPosted()).not.toEqual([]);
+      expect(screen.getByText(/^Prochain : aujourd’hui, 20.h$/)).toBeOnTheScreen();
+      await press('Effacer mes données');
+      await press('Oui, tout effacer');
+      expect(await screen.findByText(DONE)).toBeOnTheScreen();
+      expect(listPosted()).toEqual([]);
+      expect(screen.queryByText(/^Prochain/)).toBeNull();
+      expect(screen.getByText('Choisir une heure')).toBeOnTheScreen();
+    });
+
+    it('le téléphone refuse de les ôter : l’app le dit, et recommence à son retour', async () => {
+      silenceWarnings();
+      const listen = jest.spyOn(AppState, 'addEventListener');
+      await openWithReminders();
+      const cancel = jest.spyOn(notificationPort, 'cancel').mockRejectedValue(new Error('panne'));
+      await press('Effacer mes données');
+      await press('Oui, tout effacer');
+      expect(await screen.findByText(/^Vos données sont effacées, sauf des rappels/)).toBeOnTheScreen();
+      cancel.mockRestore();
+      await act(async () => {
+        for (const [, tell] of listen.mock.calls) tell('active');
+        await jest.advanceTimersByTimeAsync(100);
+      });
+      expect(listPosted()).toEqual([]);
+    });
   });
 });

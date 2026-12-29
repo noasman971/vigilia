@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { formatBackup } from '../../src/backup/backup-file.ts';
 import { collectBackup } from '../../src/backup/collect-backup.ts';
 import { DEFAULT_SETTINGS } from '../../src/preferences/settings.ts';
+import { NOVENA_TEXTS } from '../../src/screens/prayers/novena-words.ts';
+import { REMINDER_TEXTS } from '../../src/screens/reminders/reminder-list.ts';
 import { describeErased } from '../../src/screens/settings/my-data-words.ts';
 import { createMemoryStore } from '../preferences/memory-store.ts';
 
@@ -72,22 +74,18 @@ describe('docs/vie-privee.md', () => {
     expect(listRowNames(today)).toEqual(expect.arrayContaining([...new Set(Object.values(KEPT_DATA))]));
   });
 
-  it('« Prévu » n’annonce pas ce qui existe déjà, et dit la part des rappels qui existe', () => {
+  it('« Prévu » n’annonce pas ce qui existe déjà, rappels compris', () => {
     const names = listRowNames(planned);
     expect(names).toContain("Notes sur la messe et l'office");
     const coded =
-      /réglages|position de lecture|chapelet|neuvaine|sauvegarde|bible|surlignage|intention|favori/iu;
+      /réglages|position de lecture|chapelet|neuvaine|rappel|sauvegarde|bible|surlignage|intention|favori/iu;
     expect(names.filter((name) => coded.test(name))).toEqual([]);
-    expect(names).toContain('Rappels');
-    const exception =
-      "sauf une part des rappels : ceux d'une sauvegarde restaurée sont déjà gardés dans la base des préférences";
-    expect(joinWords(planned).includes(exception), exception).toBe(true);
   });
 });
 
 it('« Effacer mes données » nomme chaque donnée que le code garde', () => {
   expect(Object.keys(ERASED_WORDS).sort()).toEqual(listStorageKeys());
-  const sentence = describeErased(true);
+  const sentence = describeErased();
   for (const words of Object.values(ERASED_WORDS).flat()) expect(sentence, words).toContain(words);
 });
 
@@ -127,10 +125,10 @@ describe('le fichier choisi sur Android', () => {
 });
 
 describe('docs/parcours-utilisateur.md', () => {
-  it('dit que Réglages nomme les rappels venus d’une sauvegarde', () => {
-    // Le code : describeBackup, describeReplacement et describeErasure, dans my-data-words.test.ts.
-    const sentence = "aucun écran n'en propose ; Réglages ne les nomme que s'ils viennent d'une sauvegarde";
-    expect(says('parcours-utilisateur.md', "aucun écran n'en parle")).toBe(false);
-    expect(says('parcours-utilisateur.md', sentence), sentence).toBe(true);
+  it('dit les mots des rappels tels que l’écran les écrit', () => {
+    const { none, onlyNovenas, noneComing, taken, full, late } = REMINDER_TEXTS;
+    const sentences = [none, onlyNovenas, noneComing, taken, full, late, NOVENA_TEXTS.reminderOver];
+    const missing = sentences.filter((words) => !says('parcours-utilisateur.md', words.replaceAll('’', "'")));
+    expect(missing).toEqual([]);
   });
 });

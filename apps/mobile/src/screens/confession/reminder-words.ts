@@ -6,17 +6,13 @@ import type { Place } from '../../churches/church-types.ts';
 import { findNextConfession } from '../../churches/next-confession.ts';
 import { listReminderDays, type ConfessionReminder } from '../../companion/confession-reminder.ts';
 import type { PostedReminder } from '../../reminders/reminder-post.ts';
+import { DISCREET_TITLE } from '../../reminders/reminder-words.ts';
+import { CONFESSION_PREFIX } from '../../reminders/reminders.ts';
 import { readWallMoment, toInstant } from '../../reminders/wall-time.ts';
 
-export const REMINDER_PREFIX = 'confession:';
-/** Seuls mots d'un rappel discret : un écran verrouillé se lit par-dessus l'épaule. */
-export const DISCREET_TITLE = 'Le moment que vous avez choisi';
 export const NAMED_TITLE = 'Le moment de se confesser';
 
-/**
- * Rappels confiés d'avance : six mois à un par semaine. iOS n'en garde que 64 pour toute l'app, et les neuvaines ont
- * besoin des leurs.
- */
+/** Rappels confiés d'avance : six mois à un par semaine. Ceux des prières passent avant eux s'il manque de la place. */
 const POSTED_COUNT = 26;
 
 /** Où chercher une église. */
@@ -63,7 +59,7 @@ export async function planConfessionReminders(
   for (const date of listReminderDays(reminder, readWallMoment(now), POSTED_COUNT)) {
     if (wording === 'named') await pause();
     const words = writeReminder(reminder, choice, toInstant(date, time));
-    planned.push({ id: `${REMINDER_PREFIX}${date}`, date, time, ...words });
+    planned.push({ id: `${CONFESSION_PREFIX}${date}`, date, time, ...words, target: null });
   }
   return planned;
 }

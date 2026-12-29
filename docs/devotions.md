@@ -8,7 +8,8 @@ le code. Conception, lots et rappels : [ADR 0012](decisions/0012-devotions-et-ra
 (`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et la liste des prières les montre (lot D2). Le chapelet se dit
 en entier, sous deux formes, avec ses méditations, et celui de la Miséricorde aussi : ces textes français viennent de
 documents du propriétaire, dont **les droits ne sont pas réglés** (section 2). Sans le texte de l'Angélus, sa page est celle du
-*Regina cæli*, et le choix entre les deux se masque (lot D6). Les neuvaines suivent la section 8, sans rappel (lot D7).
+*Regina cæli*, et le choix entre les deux se masque (lot D6). Les neuvaines suivent la section 8 (lot D7) ; leur heure de rappel, comme celle
+de l'Angélus, est venue le 29 décembre 2026 (lot D9, section 12).
 
 État au 28 décembre 2026, après le choix du propriétaire entre les deux versions de l'app
 ([ADR 0016](decisions/0016-le-melange-des-deux-versions.md)) :
@@ -410,3 +411,28 @@ Options et recommandations : [ADR 0012](decisions/0012-devotions-et-rappels.md),
 19\. « Dóminus vobíscum » écrit en toutes lettres, pour qui prie seul.
 
 20\. Une dévotion suit-elle le jour (*Glória Patri* des jours saints, *Asperges me* ou *Vidi aquam*) ?
+
+## 12. Essais des rappels
+
+Lot D9 ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 6), le 29 décembre 2026. Un iPhone 17e **simulé**, iOS 27.3, dans Expo Go
+58.0.9, avec la bibliothèque d'essai.
+
+| Essai | Résultat |
+|---|---|
+| Ouvrir l'écran, puis la feuille de l'heure | Rien n'est demandé |
+| Premier rappel ajouté | iOS demande son autorisation, à ce moment-là |
+| Autorisation refusée | L'app le dit, n'annonce aucun rappel, et mène aux réglages du téléphone. Autorisée là-bas, l'app annonce le prochain au retour |
+| App fermée, téléphone verrouillé | Le rappel de 13 h 10 a sonné à l'heure : « Le moment que vous avez choisi » |
+| Rappel touché, app fermée | Expo Go ouvre d'abord son propre accueil. Une fois l'app ouverte, la page de l'Angélus vient en premier |
+| App ouverte sur la messe | Le rappel d'une neuvaine s'est montré en haut de l'écran, seize secondes après l'heure. L'iPhone simulé l'a retenu dix secondes (son journal) |
+| « Précis » | L'écran verrouillé dit « Neuvaine » |
+| Rappel touché, app ouverte sur la messe | La page de la neuvaine, à son deuxième jour |
+| Clair, sombre, texte très grand | Rien ne déborde sur l'écran des rappels, dans la feuille de l'heure ni sur la page d'une neuvaine |
+| Heure déjà prise | La feuille le dit, au-dessus de « Ajouter » |
+| Heure d'une neuvaine ouverte, puis refermée | Rien ne s'allume |
+| iPhone simulé éteint et rallumé, app jamais rouverte | Le rappel de 13 h 35 a sonné à l'heure |
+| « Effacer mes données », dix rappels en attente | Plus aucun dans le téléphone |
+
+**Pas essayé** : un vrai iPhone ; Android, émulateur compris ; un autre fuseau et un changement d'heure (tests seulement, quatre
+fuseaux) ; le mode silencieux ; VoiceOver et TalkBack (les noms dits ont été lus dans l'arbre d'accessibilité) ; l'app installée,
+hors d'Expo Go ; une semaine d'usage (lot D12).

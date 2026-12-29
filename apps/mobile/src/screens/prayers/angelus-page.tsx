@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { LanguageChips } from '../../companion/language-chips';
@@ -10,7 +11,9 @@ import { useToday } from '../../liturgy/use-today';
 import { ANGELUS_FAVOURITE } from '../../personal/personal';
 import { SPACE } from '../../theme/tokens';
 import { PAGE_MARGIN, PageText } from '../../ui/page';
+import { RoundButton } from '../../ui/pills';
 import { Segments } from '../../ui/segments';
+import { REMINDER_TEXTS } from '../reminders/reminder-list';
 import { PrayerBody } from './prayer-body';
 import { PrayerFrame } from './prayer-frame';
 
@@ -22,10 +25,11 @@ const CHOICES = [
 
 /**
  * Angélus et *Regina cæli* : celui du jour, l'autre à une touche, toute l'année. Seule la bibliothèque a le texte de
- * l'Angélus : sans lui, la page est celle du *Regina cæli*, et le choix se masque.
+ * l'Angélus : sans lui, la page est celle du *Regina cæli*, et le choix se masque, comme la cloche de ses rappels.
  * @param first Prière demandée ; sans elle, celle du jour.
  */
 export function AngelusPage({ first }: { readonly first?: AngelusChoice }) {
+  const router = useRouter();
   const angelus = findPrayer(useDevotions(), ANGELUS_ID);
   const today = useToday();
   const [asked, setAsked] = useState(first);
@@ -37,6 +41,11 @@ export function AngelusPage({ first }: { readonly first?: AngelusChoice }) {
       picture={{ gravure: 'cloche', section: 'gold' }}
       prayers={shown === null ? [REGINA_CAELI] : []}
       favourite={ANGELUS_FAVOURITE}
+      action={
+        angelus !== null && (
+          <RoundButton icon="bell" label={REMINDER_TEXTS.title} onPress={() => router.navigate('/rappels')} />
+        )
+      }
       choice={
         angelus !== null && (
           <>

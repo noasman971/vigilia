@@ -25,6 +25,8 @@ type PrayerFrameProps = {
   readonly prayers: readonly Prayer[];
   /** Ce que le cœur garde ; sans lui, pas de cœur. */
   readonly favourite?: Favourite;
+  /** Bouton rond de plus, en haut. */
+  readonly action?: ReactNode;
   /** Sous la gravure, sur toute la largeur : un choix entre deux textes. */
   readonly choice?: ReactNode;
   readonly children: ReactNode;
@@ -32,7 +34,7 @@ type PrayerFrameProps = {
 
 /** Page d'une prière : les réglages et le cœur en haut, une gravure, puis la colonne de lecture de la messe. */
 export function PrayerFrame(props: PrayerFrameProps) {
-  const { title, picture, prayers, favourite, choice, children } = props;
+  const { title, picture, prayers, favourite, action, choice, children } = props;
   const { settings } = useSettings();
   const { paddingLeft, paddingRight, columnWidth, marginIn } = useReadingColumn();
   const { ink } = useSectionGround(picture.section);
@@ -43,6 +45,7 @@ export function PrayerFrame(props: PrayerFrameProps) {
   const header = (
     <PageHeader title={title}>
       <RoundButton icon="settings" label="Réglages de lecture" onPress={() => setSheet('text')} />
+      {action}
       {favourite !== undefined && <HeartButton favourite={favourite} />}
     </PageHeader>
   );

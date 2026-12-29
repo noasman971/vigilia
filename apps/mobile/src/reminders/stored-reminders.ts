@@ -15,11 +15,11 @@ import {
 import {
   DEFAULT_REMINDER_SETTINGS,
   MAX_DAILY_REMINDERS,
-  type DailyTarget,
   type QuietHours,
   type Reminder,
   type ReminderSettings,
 } from './reminders.ts';
+import { parseDailyTarget } from './reminder-target.ts';
 import { parseWallTime } from './wall-time.ts';
 
 /** Clé des rappels dans la base des préférences. */
@@ -27,13 +27,6 @@ export const REMINDERS_KEY = 'reminders.v1';
 
 /** Rappels relus, et combien ont été laissés de côté. */
 export type StoredReminders = { readonly settings: ReminderSettings; readonly leftAside: number };
-
-function parseDailyTarget(stored: unknown): DailyTarget | null {
-  if (!isRecord(stored)) return null;
-  const { kind, prayer } = stored;
-  if (kind === 'rosary' || kind === 'angelus' || kind === 'mass') return { kind };
-  return kind === 'prayer' && isStoredId(prayer) ? { kind, prayer } : null;
-}
 
 function parseReminder(stored: unknown): Reminder | null {
   if (!isRecord(stored)) return null;
@@ -70,7 +63,9 @@ export function loadReminders(store: PreferencesStore): StoredReminders {
   return parseReminderSettings(readStoredJson(store, REMINDERS_KEY));
 }
 
-/** Garde les rappels, tout de suite. */
-export function saveReminders(store: PreferencesStore, settings: ReminderSettings): void {
+/**
+ * Garde les rappels, tout de suite.
+ * @returns Faux si le téléphone a refusé : ce qui était gardé n'a pas changé.
+ */
+export const saveReminders = (store: PreferencesStore, settings: ReminderSettings): boolean =>
   writeStoredJson(store, REMINDERS_KEY, settings);
-}

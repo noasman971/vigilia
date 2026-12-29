@@ -11,11 +11,14 @@ import type { Novena } from '../../devotions/novena';
 import { readNovenas } from '../../devotions/stored-novenas';
 import { useSettings } from '../../preferences/settings-context';
 import { preferences } from '../../preferences/store';
+import { resumeReminders } from '../../reminders/phone-reminders';
+import { listPrayerReminders } from '../../reminders/prayer-reminders';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 import { BottomSheet } from '../../ui/bottom-sheet';
 import { PillButton } from '../../ui/pills';
 import { Row } from '../../ui/rows';
+import { useMinute } from '../churches/use-churches';
 import {
   DATA_TEXTS,
   describeBackupDay,
@@ -36,14 +39,17 @@ type ReadyBackup = Extract<BackupReading<Novena>, { readonly kind: 'ready' }>;
  */
 const restoreSecrets = (secrets: DiarySecrets): boolean => changeDiary((diary) => ({ ...diary, ...secrets }));
 
+/** Vrai si un rappel du fichier sonnera : prière ou confession allumée, neuvaine qui n'est pas finie. */
+const bringsReminders = ({ reminders, novenas, diary }: ReadyBackup['content'], now: Date): boolean =>
+  listPrayerReminders(reminders, novenas, now).length > 0 || diary?.reminder.isOn === true;
+
 type RestoreBackupProps = {
-  readonly hasReminders: boolean;
   /** Appelé après une restauration réussie : réglages, rappels et neuvaines ne sont plus les mêmes. */
   readonly onRestored: () => void;
 };
 
 /** « Restaurer une sauvegarde » : choisir un fichier, lire ce qu'il remplace, confirmer. Refusé, il ne change rien. */
-export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) {
+export function RestoreBackup({ onRestored }: RestoreBackupProps) {
   const { reloadSettings } = useSettings();
   const takeFormerNotes = useTakeFormerNotes();
   const isClosed = isDiaryClosed(useDiaryTrouble());
@@ -78,7 +84,8 @@ export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) 
     }
     reloadSettings();
     onRestored();
-    const { confession } = content;
+    const { confession, diary } = content;
+    void resumeReminders(diary?.reminder.isOn === true);
     const isWhole = confession === null || (!isClosed && restoreSecrets(confession));
     hold(isWhole ? DATA_TEXTS.restored : DATA_TEXTS.restoredWithoutSecrets);
   };
@@ -95,7 +102,7 @@ export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) 
       >
         {backup !== null && (
           <View style={styles.line}>
-            <BackupSummary backup={backup} hasReminders={hasReminders} />
+            <BackupSummary backup={backup} />
             <PillButton
               label={DATA_TEXTS.restoreAnswer}
               isMain
@@ -109,12 +116,10 @@ export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) 
   );
 }
 
-type BackupSummaryProps = { readonly backup: ReadyBackup; readonly hasReminders: boolean };
-
 /** Ce qu'il faut savoir avant de confirmer : le jour du fichier, ce qui se perd, ce qui n'a pas pu se lire. */
-function BackupSummary({ backup, hasReminders }: BackupSummaryProps) {
+function BackupSummary({ backup }: { readonly backup: ReadyBackup }) {
   const { createdOn, content, leftAside } = backup;
-  const bringsReminders = content.reminders.reminders.length > 0;
+  const now = useMinute();
   const parts = {
     hasPersonal: content.personal !== null,
     hasBibleNotes: content.bibleNotes !== null,
@@ -123,10 +128,10 @@ function BackupSummary({ backup, hasReminders }: BackupSummaryProps) {
   };
   const sentences = [
     createdOn === null ? null : describeBackupDay(createdOn),
-    describeReplacement(hasReminders, parts),
+    describeReplacement(parts),
     describeUntouched(parts),
     describeSecretsLeft(parts),
-    bringsReminders ? DATA_TEXTS.silentReminders : null,
+    bringsReminders(content, now) ? DATA_TEXTS.bringsReminders : null,
     describeLeftAside(leftAside),
   ];
   return sentences.map(

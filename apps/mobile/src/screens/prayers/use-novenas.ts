@@ -6,6 +6,7 @@ import { useContentState } from '../../content/content-context';
 import { todayInPhoneTimeZone } from '../../liturgy/day-view';
 import { useEngine } from '../../liturgy/engine-context';
 import { preferences } from '../../preferences/store';
+import { syncPrayerReminders } from '../../reminders/phone-reminders';
 import { readFeastTitle } from './novena-feasts';
 
 const readCurrentNovenas = () => takeCurrentNovenas(preferences, todayInPhoneTimeZone(new Date()));
@@ -20,13 +21,15 @@ export function useNovenas() {
   return {
     novenas,
     /**
-     * Garde ces neuvaines.
+     * Garde ces neuvaines, puis refait leurs rappels sur le téléphone.
      * @returns Faux si le téléphone a refusé : rien ne change à l'écran non plus, et `SaveFailure` doit le dire.
      */
     save(next: readonly Novena[]): boolean {
       const isSaved = saveNovenas(preferences, next);
-      if (isSaved) setNovenas(next);
-      return isSaved;
+      if (!isSaved) return false;
+      setNovenas(next);
+      void syncPrayerReminders();
+      return true;
     },
   };
 }

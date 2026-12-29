@@ -29,6 +29,7 @@ import { scheduleNotificationAsync } from 'expo-notifications/build/scheduleNoti
 import { setNotificationChannelAsync } from 'expo-notifications/build/setNotificationChannelAsync';
 import { Platform } from 'react-native';
 import type { NotificationPort, PostedReminder } from './reminder-post';
+import type { TouchedReminder } from './reminder-target';
 import { toInstant } from './wall-time';
 
 const CHANNEL_ID = 'reminders';
@@ -44,8 +45,14 @@ const prepareChannel = () =>
       })
     : Promise.resolve(null);
 
-/** Android veut un instant ; iOS, l'heure de la montre, qui reste juste après un voyage. */
+/**
+ * Chaque jour : le système répète lui-même, à l'heure de la montre. Un seul jour : Android veut un instant ; iOS, l'heure
+ * de la montre, qui reste juste après un voyage.
+ */
 function describeTrigger({ date, time }: PostedReminder): SchedulableNotificationTriggerInput {
+  if (date === null) {
+    return { type: SchedulableTriggerInputTypes.DAILY, ...time, channelId: CHANNEL_ID };
+  }
   if (Platform.OS === 'android') {
     return {
       type: SchedulableTriggerInputTypes.DATE,
@@ -57,7 +64,12 @@ function describeTrigger({ date, time }: PostedReminder): SchedulableNotificatio
   return { type: SchedulableTriggerInputTypes.CALENDAR, year, month, day, ...time, repeats: false };
 }
 
-const readId = ({ notification }: NotificationResponse): string => notification.request.identifier;
+/** Rappel touché, oublié aussitôt : sinon, l'ouverture suivante de l'app y reviendrait. */
+function take({ notification }: NotificationResponse): TouchedReminder {
+  clearLastNotificationResponse();
+  const { identifier, content } = notification.request;
+  return { id: identifier, target: content.data?.target };
+}
 
 export const notificationPort: NotificationPort = {
   isAllowed: async () => (await getPermissionsAsync()).granted,
@@ -77,14 +89,18 @@ export const notificationPort: NotificationPort = {
   },
   async post(reminder, signature) {
     await prepareChannel();
-    const { id, title, body } = reminder;
+    const { id, title, body, target } = reminder;
     await scheduleNotificationAsync({
       identifier: id,
-      content: { title, body, data: { signature }, sound: 'default' },
+      content: { title, body, data: { signature, target }, sound: 'default' },
       trigger: describeTrigger(reminder),
     });
   },
   cancel: (id) => cancelScheduledNotificationAsync(id),
+  takeOpening() {
+    const last = getLastNotificationResponse();
+    return last === null ? null : take(last);
+  },
   listenToOpening(onOpen) {
     // App ouverte : le rappel se montre aussi, sans pastille.
     setNotificationHandler({
@@ -96,14 +112,7 @@ export const notificationPort: NotificationPort = {
           shouldSetBadge: false,
         }),
     });
-    const open = (response: NotificationResponse) => {
-      // Oubliée aussitôt : sinon, l'ouverture suivante de l'app y reviendrait.
-      clearLastNotificationResponse();
-      onOpen(readId(response));
-    };
-    const last = getLastNotificationResponse();
-    if (last !== null) open(last);
-    const subscription = addNotificationResponseReceivedListener(open);
+    const subscription = addNotificationResponseReceivedListener((response) => onOpen(take(response)));
     return () => subscription.remove();
   },
 };

@@ -4,6 +4,7 @@ import { screen } from 'expo-router/testing-library';
 import { Platform } from 'react-native';
 import { ROSARY_STEPS } from '../src/devotions/rosary-steps';
 import { SAMPLE_ROSARY } from '../test/devotions/rosary-sample';
+import { notificationPort, resetReminders, touchReminder } from './support/companion-ports';
 import { deliverLibrary } from './support/library';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
@@ -63,6 +64,7 @@ describe('l’adresse donnée au routeur', () => {
     let launched: Launch = { redirect: () => null, takeAtHome: () => null };
     jest.isolateModules(() => {
       jest.doMock('../src/preferences/store', () => ({ preferences }));
+      jest.doMock('../src/reminders/notification-port', () => ({ notificationPort }));
       launched = {
         redirect: jest.requireActual('../src/app/+native-intent').redirectSystemPath,
         takeAtHome: jest.requireActual('../src/navigation/launch-resume').takeLaunchResume,
@@ -108,6 +110,19 @@ describe('l’adresse donnée au routeur', () => {
     const office = launchOn('android', { rosary: 5, mass: 60 });
     expect(office.redirect({ path: 'vigilia:///', initial: true })).toBe('vigilia:///');
     expect(office.takeAtHome()).toEqual({ kind: 'office' });
+  });
+
+  it('un rappel touché passe avant le chapelet quitté, une seule fois', () => {
+    resetReminders();
+    touchReminder('novena:n1:2026-12-23', { kind: 'novena', novena: 'n1' });
+    const { redirect } = launchOn('ios', { rosary: 5, mass: 60 });
+    expect(redirect({ path: 'vigilia:///', initial: true })).toBe('/neuvaine/n1');
+    expect(redirect({ path: 'vigilia:///', initial: true })).toBe('vigilia:///');
+    // Quelle que soit l'adresse par laquelle le téléphone ouvre l'app.
+    touchReminder('daily:reminder-1', { kind: 'angelus' });
+    const onAndroid = launchOn('android', { rosary: 5, mass: 60 });
+    expect(onAndroid.redirect({ path: 'vigilia://autre', initial: true })).toBe('/angelus');
+    expect(onAndroid.takeAtHome()).toBeNull();
   });
 
   it('sur Android, un lien garde son écran : rien ne se reprend ensuite à l’accueil', () => {

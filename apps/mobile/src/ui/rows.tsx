@@ -1,5 +1,5 @@
 /** Listes de la maquette : une carte, et des lignes séparées par un filet. */
-import { Children, Fragment, type ReactNode } from 'react';
+import { Children, Fragment, isValidElement, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../theme/tokens';
@@ -8,13 +8,13 @@ import { AppText } from './app-text';
 import { Icon } from './icon';
 import { Touchable } from './touchable';
 
-/** Carte qui groupe des lignes. Un enfant vide ne laisse pas de filet. */
+/** Carte qui groupe des lignes. Un enfant vide ne laisse pas de filet. Une ligne qui change de rang reste la même. */
 export function RowGroup({ children }: { readonly children: ReactNode }) {
   const { colors } = useAppTheme();
   return (
     <View style={[styles.group, { backgroundColor: colors.block }]}>
       {Children.toArray(children).map((child, index) => (
-        <Fragment key={index}>
+        <Fragment key={isValidElement(child) ? child.key : index}>
           {index > 0 && <View style={{ height: STROKE.hair, backgroundColor: colors.hairline }} />}
           {child}
         </Fragment>

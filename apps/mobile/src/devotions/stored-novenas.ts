@@ -79,9 +79,13 @@ export function saveNovenas(store: PreferencesStore, novenas: readonly Novena[])
   }
 }
 
+/** Neuvaines gardées, finies comprises, sans rien effacer. */
+export const loadNovenas = (store: PreferencesStore): readonly Novena[] =>
+  readNovenas(readStoredJson(store, NOVENAS_KEY)).kept;
+
 /** Neuvaines en cours ou à venir. Une neuvaine finie s'efface au passage. */
 export function takeCurrentNovenas(store: PreferencesStore, today: string): readonly Novena[] {
-  const { kept } = readNovenas(readStoredJson(store, NOVENAS_KEY));
+  const kept = loadNovenas(store);
   const current = kept.filter((novena) => findNovenaDay(novena, today).kind !== 'finished');
   if (current.length < kept.length) saveNovenas(store, current);
   return current;

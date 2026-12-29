@@ -17,6 +17,7 @@ const SENTENCES: Readonly<Record<keyof typeof words, readonly string[]>> = {
     words.describeNovenaProgress({ kind: 'notBegun' }, '2026-12-28', TODAY),
     words.describeNovenaProgress({ kind: 'finished' }, '2026-12-01', TODAY),
   ],
+  describeNovenaReminder: [words.describeNovenaReminder('2027-01-05', TODAY)],
   describeNearFeast: DAYS.slice(1).map(words.describeNearFeast),
 };
 
