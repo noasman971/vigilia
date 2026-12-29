@@ -19,14 +19,17 @@ body {
     serif;
   overflow-x: clip;
 }
-[lang='la'] {
-  font-feature-settings: 'locl' 0;
+[lang='la'],
+[lang='la'] *,
+[lang='la']::first-letter,
+[lang='la'] *::first-letter {
+  font-feature-settings: 'locl' 0 !important;
   font-language-override: 'FRA';
 }
 h1,
 h2,
 h3 {
-  font-family: Cormorant, 'EB Garamond', serif;
+  font-family: 'EB Garamond', serif;
   font-weight: 600;
   line-height: 1.05;
   margin: 0;
@@ -141,7 +144,7 @@ footer {
 }
 .nom {
   font:
-    600 31px/1 Cormorant,
+    600 31px/1 'EB Garamond',
     serif;
   text-decoration: none;
   display: flex;
@@ -275,7 +278,7 @@ footer {
 }
 .auj blockquote p {
   font:
-    500 clamp(29px, 3.5vw, 46px)/1.16 Cormorant,
+    500 clamp(29px, 3.5vw, 46px)/1.16 'EB Garamond',
     serif;
   text-wrap: balance;
 }
@@ -300,7 +303,7 @@ footer {
 .lst b {
   display: block;
   font:
-    600 25px/1.15 Cormorant,
+    600 25px/1.15 'EB Garamond',
     serif;
 }
 .lst a:hover b,
@@ -338,7 +341,7 @@ footer {
 .ong b {
   display: block;
   font:
-    600 26px/1.15 Cormorant,
+    600 26px/1.15 'EB Garamond',
     serif;
   color: var(--iv);
 }
@@ -412,7 +415,7 @@ footer {
 .cart b {
   display: block;
   font:
-    600 25px/1.12 Cormorant,
+    600 25px/1.12 'EB Garamond',
     serif;
   margin-bottom: 3px;
 }
@@ -481,7 +484,7 @@ summary {
   cursor: pointer;
   padding: 15px 34px 15px 0;
   font:
-    600 25px/1.2 Cormorant,
+    600 25px/1.2 'EB Garamond',
     serif;
   list-style: none;
   position: relative;
@@ -600,7 +603,7 @@ details p {
 }
 .cap::first-letter {
   font:
-    600 3.1em/0.72 Cormorant,
+    600 3.1em/0.72 'EB Garamond',
     serif;
   float: left;
   color: var(--red);
@@ -664,7 +667,7 @@ details p {
 }
 .gr button b {
   font:
-    600 25px/1 Cormorant,
+    600 25px/1 'EB Garamond',
     serif;
 }
 .gr button i {

@@ -44,7 +44,7 @@ français, et ce que rien ne remplace n'est pas montré (pages Prières et Ordin
 |---|---|
 | `img/*.webp` | Gravures : `autel`, `elevation`, `saints`, `communion`, `croix` |
 | `img/*.jpg` | Chapelets (`<clé>.jpg`) et écrans de l'application (`app-<clé>.jpg`) |
-| `polices/` | Cormorant et EB Garamond, et leurs licences |
+| `polices/` | Rien à y mettre : EB Garamond vient de l'app (`apps/mobile/assets/fonts/`), avec sa licence |
 | `missel/`, `gravures/` | L'ordinaire de la messe, page à part montrée dans un cadre |
 | `titres.json`, `versets.json`, `evangiles.json` | Par date `AAAA-MM-JJ` |
 | `saints.json` | Par jour `MM-JJ` |

@@ -1,7 +1,7 @@
 ---
 import ToProvide from '../components/ToProvide.astro';
 import { buildSourceFileUrl, DIVINUM_OFFICIUM_NOTICE, LATIN_SOURCE } from '../build/credits.ts';
-import { hasFonts } from '../build/fonts.ts';
+import { FONT_LICENSE_FILE, hasFonts } from '../build/fonts.ts';
 import { readSiteOnce } from '../build/read-site.ts';
 import { findFile } from '../content/site-content.ts';
 import TextPage from '../layouts/TextPage.astro';
@@ -54,9 +54,8 @@ const isTranslated = [...masses.values()].flat().some(({ french }) => Object.key
   {
     hasFonts(content) ? (
       <p>
-        Le site sert lui-même ses polices, Cormorant et EB Garamond, sous licence SIL Open Font License 1.1 :
-        <a href={findFile(content, 'polices/OFL-cormorant.txt')}>avis de Cormorant</a>,
-        <a href={findFile(content, 'polices/OFL-eb-garamond.txt')}>avis d’EB Garamond</a>.
+        Le site sert lui-même sa police, EB Garamond, sous
+        <a href={findFile(content, `polices/${FONT_LICENSE_FILE}`)}>licence SIL Open Font License 1.1</a>.
       </p>
     ) : (
       <p>Le site se sert des polices de l’appareil.</p>
