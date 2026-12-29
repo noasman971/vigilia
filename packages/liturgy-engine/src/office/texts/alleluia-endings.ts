@@ -15,6 +15,7 @@ import type { TextReader } from '../../text/text-resolution.ts';
 import { addAlleluiaToVersicle, ensureSingleAlleluia } from '../prayers/alleluia.ts';
 import { notePsalmodyRule, type PsalmodyRuleId } from '../prayers/prayer-rules.ts';
 import { readAlleluiaWord } from '../prayers/prayer-texts.ts';
+import { isLittleOffice } from './office-day.ts';
 import type { OfficeText, OfficeTexts } from './office-texts.ts';
 
 /** Fin d'un texte, et la règle qui la demande. */
@@ -34,7 +35,7 @@ const ENDINGS: Readonly<Record<'antiphon' | 'versicle', AlleluiaEnding>> = {
  * @param texts Textes de l'heure.
  */
 export function requiresAlleluia(texts: OfficeTexts): boolean {
-  return /Pasc/i.test(texts.day.week) && texts.day.votive !== 'C12';
+  return /Pasc/i.test(texts.day.week) && !isLittleOffice(texts.day);
 }
 
 /**

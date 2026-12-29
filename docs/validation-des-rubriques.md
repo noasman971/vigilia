@@ -1314,13 +1314,14 @@ l'état.
 
 ## 4. Entrées hors de la phase 2 (35)
 
-Point de décision écrit : `lowMassIncensation` (phase 3), que l'ordinaire de la messe consulte, et vingt entrées de la
+Point de décision écrit : `lowMassIncensation` (phase 3), que l'ordinaire de la messe consulte, et vingt-deux entrées de la
 phase 5, que seules les heures de l'office consultent : treize de la concurrence, de la semaine du mois et des mémoires du
-soir (lot L7), sept que les textes d'une heure consultent (de `january12Scripture` à `aprilRogationLitanies`, sauf les
-deux du Petit Office). Les autres n'en ont pas avant leur lot : leur réglage (`do`) n'a pas d'effet aujourd'hui ; elles figurent ici
+soir (lot L7), sept que les textes d'une heure consultent (de `january12Scripture` à `aprilRogationLitanies`), et deux que
+seul le Petit Office consulte (lot L16). Les autres n'en ont pas avant leur lot : leur réglage (`do`) n'a pas d'effet aujourd'hui ; elles figurent ici
 pour que le dossier couvre tout le registre. Les huit autres questions de l'ordinaire suivent DO et attendent une
-réponse avant d'avoir une seconde option. Les deux questions du Petit Office se branchent au lot L16 de la phase 5
-([ADR 0010](decisions/0010-moteur-de-l-office-divin.md), section 9).
+réponse avant d'avoir une seconde option. Les deux questions du Petit Office attendent aussi une
+seconde option : leur point est écrit, sous le seul réglage `do` ([ADR 0010](decisions/0010-moteur-de-l-office-divin.md),
+section 9 ; jours mesurés : [office.md](office.md), section 12).
 
 Mesures des heures (refaites à la réunion des huit heures, 25 décembre 2026) : 2020-2050, huit heures par jour, toutes les
 clés actives `hours.<heure>.<clé>`, textes compris. `script` et `text` disent l'heure entière : ils changent avec chacune de
@@ -1713,9 +1714,9 @@ messe : voir [office.md](office.md), « Preuves ».
 - Réglage courant : `do` ; état : `pending`.
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : exemples : 2026-02-11, 2026-03-25.
-- Tests : aucun point de décision avant la phase de l’entrée.
+- Tests : une seule option, celle de DO : sans base, `packages/liturgy-engine/test/rubric-decisions/littleOfficeTeDeum.test.ts` ; avec la base, `packages/liturgy-cli/test-content/little-office.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Sorte `disagreement` provisoire : aucune règle écrite n'a été trouvée dans les copies du Code ni des *Variationes*. Une seule option est admise d'ici là (conventions, « Sortes ») ; la seconde dépend du livre que le propriétaire désigne. Recommandation : `do`, ou la règle du livre que le propriétaire désigne.
-- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, ou la règle du livre que le propriétaire désigne.
+- Recommandation : `do`, ou la règle du livre que le propriétaire désigne.
 - Réponse du propriétaire : à venir.
 
 ### `littleOfficeChristmasVespersPrayer`
@@ -1730,9 +1731,9 @@ messe : voir [office.md](office.md), « Preuves ».
 - Réglage courant : `do` ; état : `pending`.
 - Jours touchés (2020-2050) :
   - jours où la règle joue (`appliesOn`) : exemples : 2026-12-24, 2026-12-25.
-- Tests : aucun point de décision avant la phase de l’entrée.
+- Tests : une seule option, celle de DO : sans base, `packages/liturgy-engine/test/rubric-decisions/littleOfficeChristmasVespersPrayer.test.ts` ; avec la base, `packages/liturgy-cli/test-content/little-office.test.ts`.
 - Notes du registre (recopiées) : Relevée à la conception de la phase 5 (lot L1, 24 décembre 2026). Sorte `disagreement` provisoire : aucune règle écrite n'a été trouvée dans les copies du Code ni des *Variationes*. Une seule option est admise d'ici là (conventions, « Sortes ») ; la seconde dépend du livre que le propriétaire désigne. Recommandation : `do`, ou l'oraison du livre que le propriétaire désigne.
-- Recommandation : le point de décision se branche dans son lot de la phase 5 : le réglage `do` n'a aucun effet d'ici là. Une réponse est possible dès maintenant. Recommandation du registre : `do`, ou l'oraison du livre que le propriétaire désigne.
+- Recommandation : `do`, ou l'oraison du livre que le propriétaire désigne.
 - Réponse du propriétaire : à venir.
 
 ### `aprilRogationLitanies`

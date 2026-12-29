@@ -14,13 +14,15 @@ import {
 import {
   DEFAULT_HOURS_OUTPUT_DIRECTORY,
   DEFAULT_HOURS_REPORT_DIRECTORY,
+  DEFAULT_LITTLE_OFFICE_OUTPUT_DIRECTORY,
 } from '../../src/liturgy/hours-paths.ts';
 import { resolveRepositoryPath } from '../../src/paths.ts';
 
 describe('readHoursOracleOptions', () => {
   test('sans plage : l’année courante seulement, quatre processus', () => {
     expect(readHoursOracleOptions(['--hours'], 2026)).toEqual({
-      range: { first: '2026-01', last: '2026-12' },
+      votive: null,
+      ranges: [{ first: '2026-01', last: '2026-12' }],
       jobs: 4,
       output: DEFAULT_HOURS_OUTPUT_DIRECTORY,
       isForced: false,
@@ -33,7 +35,31 @@ describe('readHoursOracleOptions', () => {
     [['--to', '2027'], { first: '2027-01', last: '2027-12' }],
     [['--from', '2026-11', '--to', '2027'], { first: '2026-11', last: '2027-12' }],
   ])('%j : une borne seule vaut pour les deux, une année vaut douze mois', (args, range) => {
-    expect(readHoursOracleOptions(['--hours', ...args], 2026).range).toEqual(range);
+    expect(readHoursOracleOptions(['--hours', ...args], 2026).ranges).toEqual([range]);
+  });
+
+  test('--votive C12 : le Petit Office, ses trois années et son dossier', () => {
+    expect(readHoursOracleOptions(['--hours', '--votive', 'C12'], 2026)).toEqual({
+      votive: 'C12',
+      ranges: [
+        { first: '2028-01', last: '2028-12' },
+        { first: '2035-01', last: '2035-12' },
+        { first: '2038-01', last: '2038-12' },
+      ],
+      jobs: 4,
+      output: DEFAULT_LITTLE_OFFICE_OUTPUT_DIRECTORY,
+      isForced: false,
+    });
+    expect(DEFAULT_LITTLE_OFFICE_OUTPUT_DIRECTORY).not.toBe(DEFAULT_HOURS_OUTPUT_DIRECTORY);
+    const args = ['--hours', '--votive', 'C12', '--from', '2035-03', '--output', 'x/y'];
+    expect(readHoursOracleOptions(args, 2026)).toMatchObject({
+      ranges: [{ first: '2035-03', last: '2035-03' }],
+      output: resolveRepositoryPath('x/y'),
+    });
+  });
+
+  test('--votive sans --hours : refusé, et l’erreur dit pourquoi', () => {
+    expect(() => readHoursOracleOptions(['--votive', 'C12'], 2026)).toThrow(/ne va qu'avec --hours/u);
   });
 
   test('--jobs, --output (depuis la racine du dépôt) et --force', () => {
@@ -53,6 +79,10 @@ describe('readHoursOracleOptions', () => {
     [['--output']],
     [['--output', '--force']],
     [['--propers']],
+    [['--votive']],
+    [['--votive', 'C9']],
+    [['--votive', 'C12', '--ordinary']],
+    [['--votive', 'C12', '--compare-fingerprints', 'x']],
   ])('%j refusé, avec l’usage', (args) => {
     expect(() => readHoursOracleOptions(['--hours', ...args], 2026)).toThrow(
       /Usage : npm run liturgie:oracle/u,
@@ -135,7 +165,7 @@ describe('mois et jours', () => {
       { first: '2026-03', last: '2026-12' },
     ]) {
       const args = describeRangeOptions(range).split(' ');
-      expect(readHoursOracleOptions(['--hours', ...args], 2000).range).toEqual(range);
+      expect(readHoursOracleOptions(['--hours', ...args], 2000).ranges).toEqual([range]);
     }
   });
 });
@@ -152,6 +182,9 @@ describe('points d’entrée', () => {
     const hours = run('run-liturgy-oracle.ts', ['--hours', '--propers']);
     expect(hours.status).toBe(2);
     expect(hours.stderr).toContain('Usage : npm run liturgie:oracle -- --hours');
+    const votive = run('run-liturgy-oracle.ts', ['--votive', 'C12', '--propers']);
+    expect(votive.status).toBe(2);
+    expect(votive.stderr).toContain('Usage : npm run liturgie:oracle -- --hours');
     const calendar = run('run-liturgy-oracle.ts', ['--inconnu']);
     expect(calendar.status).toBe(2);
     expect(calendar.stderr).toContain('Usage : npm run liturgie:oracle [');

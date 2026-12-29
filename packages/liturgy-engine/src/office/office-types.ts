@@ -205,7 +205,8 @@ export type HourOffice = HourOfficeBase & {
 /**
  * Petit Office de la Sainte Vierge à une heure (lot L16 ; `docs/office.md`, section 12). `file`, `rank`,
  * `commune` et `ruleLines` sont ceux de son formulaire (`C12…`), jamais ceux du jour. Il n'a ni mémoire du
- * jour, ni concurrence, ni Écriture courante : le type ne les offre pas.
+ * jour, ni concurrence, ni Écriture courante : le type ne les offre pas. Du jour, `ruleLines.scripture` seule reste
+ * (litanies des Rogations d'avril, `litany-days.ts`).
  */
 export type LittleOffice = HourOfficeBase & { readonly kind: 'little-office' };
 
@@ -605,8 +606,8 @@ export type HourPart = {
   readonly omission: HourOmission | null;
   /**
    * Faux : aucun fournisseur ne compose cette partie, ou un de ses morceaux (`HourScriptCall` : une leçon de Matines). Ni
-   * un texte, ni une omission, ni une lacune de la base : l'app dit qu'elle manque. Vrai partout dans l'office du jour
-   * depuis la réunion des huit heures ; à ôter quand le Petit Office le sera aussi (L16).
+   * un texte, ni une omission, ni une lacune de la base : l'app dit qu'elle manque. Vrai partout depuis la réunion des
+   * huit heures, et au Petit Office (L16) : le champ ne sert plus qu'à un fournisseur qu'on écrirait à moitié.
    */
   readonly isAssembled: boolean;
 };

@@ -11,7 +11,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Découvrir (onglet) | La recherche, le temps liturgique, puis une tuile par partie : lectio divina, prières, chapelets, confession, heures, livres, saints, grandes fêtes. Une partie sans texte dans l'app n'a pas de tuile |
 | Messe (onglet) | La messe entière, au fil, en latin, avec ses gravures : celle du jour ou d'un autre jour. Aller à une partie, voir la source d'un texte (garder le doigt sur son titre), changer sa taille, reprendre à la même ligne |
 | Moi (onglet) | Un prénom et une image, les favoris, les intentions, le cahier, les versets gardés, le rappel de confession, « Votre cierge ». Tout reste sur le téléphone |
-| Office | Les huit heures, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. L'écran s'ouvre à l'heure du moment. La reprise à la même ligne, même passé minuit |
+| Office | Les huit heures, au fil, en latin : celles du jour et, de minuit à 3 h, celles de la veille ; un autre jour, par un lien daté seulement. L'écran s'ouvre à l'heure du moment. La reprise à la même ligne, même passé minuit. Au-dessus des heures, le choix entre l'office du jour et le Petit Office de la Sainte Vierge |
 | Évangile du jour | Son texte, en latin et en français si l'app l'a, le même passage dans la Bible, et la messe à une touche |
 | Prière du matin, prière du soir | Les prières de la bibliothèque, ou celles de la base, en latin |
 | Calendrier | Les jours à venir, le mois, l'année, et la fiche d'un jour. S'ouvre par la date de l'accueil ou de l'office, par « Changer de date » dans la messe, et depuis « Grandes fêtes » |
@@ -209,14 +209,19 @@ dans `screens/office/` :
 - `hour-request.ts` : de l'adresse (`/office?date=2026-12-23&heure=complies`) à l'heure montrée, l'heure que nomme
   l'accueil, et le passage de minuit. Une demande servie quitte l'adresse : sans cela, la même, faite deux fois, ne
   mènerait nulle part.
+- `liturgy/office-book.ts` : le livre lu, office du jour ou Petit Office (`/office?livre=vierge`). Il est dans l'adresse d'une
+  heure (`HourAddress`), donc dans la clé de sa page et dans sa place gardée : un livre ne reprend pas la place de l'autre. Un jour ou une
+  heure demandés sans livre sont de l'office du jour. Le Petit Office n'a en tête que son nom ; son texte vient de
+  `AppEngine.littleOfficeHour`.
 - `hour-heading.ts` : la tête. Le titre est celui du jour de l'office, comme sur l'accueil (`readOfficeTitle`) : le moteur
   y ajoute la semaine du mois et les Quatre-Temps de septembre. Un soir qui dit un autre office que Laudes de ce jour (samedi
   23 décembre) prend le titre du fichier de cet office. « Premières » et « Secondes Vêpres » se lisent dans l'office que rend le
   moteur pour ce soir et pour la veille, mémoires comprises (`AppEngine.hourOffice`, sans texte).
 - `use-hour-place.ts`, `hour-place.ts` : la place dans l'heure. La page de lecture dit si la dernière ligne du texte est à
   l'écran (`RestPlace.isEndInView`) : la place s'oublie alors, l'heure est dite. La messe reçoit la même chose et ne s'en sert pas.
-- `hour-page-parts.ts` : les parties de la page, celles du moteur. Deux changements : chaque nocturne en est une, et un titre
-  que la base met en tête du texte (« Hymnus », à Laudes) devient l'étiquette de sa partie.
+- `hour-page-parts.ts` : les parties de la page, celles du moteur. Trois changements : chaque nocturne en est une ; un titre
+  que la base met en tête du texte (« Hymnus », à Laudes) devient l'étiquette de sa partie ; les petites heures et Complies
+  du Petit Office, écrites en entier dans la base, retrouvent leurs parties d'après leurs étiquettes.
 - `hour-page.ts`, `hour-passages.ts` : de l'heure composée aux blocs à montrer. Aucun caractère du moteur ne se perd.
 - `hour-part-names.ts` : noms français des parties et des leçons, à valider par le propriétaire.
 - `hour-engravings.ts` : où une gravure se pose dans le texte. Elle est un bloc de plus : aucun texte ne change de place. La messe

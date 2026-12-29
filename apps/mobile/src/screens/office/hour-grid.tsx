@@ -40,7 +40,7 @@ export function HourGrid({ shown, width }: HourGridProps) {
       {OFFICE_HOURS.map((hour) => (
         <HourButton
           key={hour}
-          address={{ date: shown.date, hour }}
+          address={{ date: shown.date, hour, book: shown.book }}
           // Un cheveu de moins : la somme des arrondis ferait passer la dernière case à la ligne.
           width={Math.floor(cellWidth * 10) / 10}
           isShown={hour === shown.hour}

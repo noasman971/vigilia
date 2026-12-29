@@ -133,10 +133,14 @@ export type {
 } from './liturgy/hours-line.ts';
 export { hoursManifestSchema, readHoursManifest } from './liturgy/hours-manifest.ts';
 export type { HoursCacheKey, HoursManifest, HoursManifestOutput } from './liturgy/hours-manifest.ts';
+export { HOURS_VOTIVES, LITTLE_OFFICE_YEARS, findHoursPass } from './liturgy/hours-pass.ts';
+export type { HoursPass, HoursVotive } from './liturgy/hours-pass.ts';
 export {
   DEFAULT_HOURS_OUTPUT_DIRECTORY,
+  DEFAULT_LITTLE_OFFICE_OUTPUT_DIRECTORY,
   HOURS_MANIFEST_FILE_NAME,
   HOURS_ORACLE_SCRIPT_PATH,
+  LITTLE_OFFICE_ORACLE_SCRIPT_PATH,
   describeHoursFileName,
 } from './liturgy/hours-paths.ts';
 export {

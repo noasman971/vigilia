@@ -18,7 +18,7 @@ import {
 
 type HourInView = {
   readonly shown: HourAddress;
-  /** Va à une autre heure, ou à la même un autre jour. */
+  /** Va à une autre heure, à la même un autre jour, ou à la même dans l'autre livre. */
   readonly show: (address: HourAddress) => void;
 };
 
@@ -28,7 +28,9 @@ function readPhoneMoment(): PhoneMoment {
 }
 
 /** Ce que cet écran demande à son navigateur : ôter de l'adresse ce qui a servi. */
-type HourNavigation = { setParams(params: { date: undefined; heure: undefined }): void };
+type HourNavigation = {
+  setParams(params: { date: undefined; heure: undefined; livre: undefined }): void;
+};
 
 /**
  * Une demande ne sert qu'une fois, puis sort de l'adresse : Aujourd'hui peut redemander la même heure après qu'on en a
@@ -36,16 +38,17 @@ type HourNavigation = { setParams(params: { date: undefined; heure: undefined })
  */
 function useServedRequest(request: HourRequest): void {
   const navigation = useNavigation<HourNavigation>();
-  const { date, hour } = request;
+  const { date, hour, book } = request;
   const serve = useEffectEvent(() => {
-    if (!isEmptyRequest({ date, hour })) navigation.setParams({ date: undefined, heure: undefined });
+    if (isEmptyRequest({ date, hour, book })) return;
+    navigation.setParams({ date: undefined, heure: undefined, livre: undefined });
   });
-  useEffect(() => serve(), [date, hour]);
+  useEffect(() => serve(), [date, hour, book]);
 }
 
 /**
  * Heure que l'écran montre, pour une demande. Elle ne change jamais sous les yeux de qui la dit : ni à minuit, ni au
- * retour après moins de trois heures. Après trois heures, l'onglet revient à l'heure du moment.
+ * retour après moins de trois heures. Après trois heures, l'onglet revient à l'heure du moment, dans l'office du jour.
  */
 export function useFollowedHour(request: HourRequest): HourInView {
   const today = useToday();
@@ -58,8 +61,11 @@ export function useFollowedHour(request: HourRequest): HourInView {
   useLongAbsence(() =>
     setFollowed(({ request: last }) => ({ ...openHour(NO_REQUEST, readPhoneMoment(), null), request: last })),
   );
-  const { date, hour } = next;
-  return { shown: { date, hour }, show: (address) => setFollowed({ ...address, request: next.request }) };
+  const { date, hour, book } = next;
+  return {
+    shown: { date, hour, book },
+    show: (address) => setFollowed({ ...address, request: next.request }),
+  };
 }
 
 /** Prévient au retour sur l'écran, ou dans l'app, quand on l'a quitté depuis trois heures ou plus. */

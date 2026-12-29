@@ -378,6 +378,11 @@ export type { PrayerItem, PrayerOmission } from './office/prayers/prayer-texts.t
 export { finishShortResponsory, settleAlleluias } from './office/prayers/seasonal-alleluia.ts';
 // Une heure de bout en bout : d'une date à l'heure composée.
 export { computeHour, openHourContext } from './office/compute-hour.ts';
+export { computeLittleOffice } from './office/little-office/little-office.ts';
+export {
+  computeLittleOfficeHour,
+  openLittleOfficeContext,
+} from './office/little-office/little-office-hour.ts';
 export type { HourInput } from './office/compute-hour.ts';
 // Assemblage d'une heure (lot L8) : contexte, script, heure composée, fournisseurs de chaque partie.
 export { createHourContext } from './office/hour-context.ts';

@@ -22,6 +22,7 @@ import {
 import { findLastAppliedDecision } from '../../explanation/explanation-step.ts';
 import { applyDecision } from '../../rubric-decisions/apply-decision.ts';
 import { isSundayOffice } from '../minor-hours/minor-hour-context.ts';
+import { isLittleOffice } from '../texts/office-day.ts';
 import { readFileText, readOfficeText } from '../texts/office-texts.ts';
 import {
   openFileBook,
@@ -181,12 +182,12 @@ export function isFirstNocturnSetAside({ office, rules, texts }: MatinsContext):
 }
 
 /**
- * Vrai pour la 3e leçon du 12 janvier, veille d'un dimanche 13. Le samedi de la Vierge, cette leçon est celle du mois : la
- * question ne se pose pas.
+ * Vrai pour la 3e leçon du 12 janvier, veille d'un dimanche 13. Le samedi de la Vierge, cette leçon est celle du mois ; le
+ * Petit Office a les siennes (l. 1025) : la question ne se pose pas.
  */
 function isLessonBeforeJanuary13(context: MatinsContext, lesson: number): boolean {
   const { date, dayOfWeek } = context.office;
-  if (lesson !== 3 || isLessonOfMonth(context, lesson)) return false;
+  if (lesson !== 3 || isLessonOfMonth(context, lesson) || isLittleOffice(context.texts.day)) return false;
   return date.month === 1 && date.day === 12 && dayOfWeek === 6;
 }
 

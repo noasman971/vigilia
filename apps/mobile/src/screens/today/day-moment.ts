@@ -2,6 +2,7 @@
 import type { OfficeHour } from '@vigilia/liturgy-engine';
 import { chooseAngelus } from '../../devotions/angelus.ts';
 import { findDayMoment } from '../../gravures/choose-gravure.ts';
+import { DEFAULT_BOOK, LITTLE_OFFICE_ADDRESS, type OfficeBook } from '../../liturgy/office-book.ts';
 import { formatHourAddress } from '../office/hours.ts';
 
 /** Le soir et la nuit : « Bonsoir », et les prières du soir. */
@@ -10,9 +11,11 @@ export function isEvening(phoneHour: number): boolean {
   return moment === 'soir' || moment === 'nuit';
 }
 
-/** Adresse d'une heure de l'office, à une date. */
-export const writeHourAddress = (date: string, hour: OfficeHour) =>
-  ({ pathname: '/office', params: { date, heure: formatHourAddress(hour) } }) as const;
+/** Adresse d'une heure de l'office, à une date. Sans autre demande, celle de l'office du jour. */
+export const writeHourAddress = (date: string, hour: OfficeHour, book: OfficeBook = DEFAULT_BOOK) => {
+  const livre = book === 'little-office' ? { livre: LITTLE_OFFICE_ADDRESS } : {};
+  return { pathname: '/office', params: { date, heure: formatHourAddress(hour), ...livre } } as const;
+};
 
 /** Heure qui finit la journée : Complies ; passé minuit, les Matines du nouveau jour. */
 export const selectNightHour = (phoneHour: number): OfficeHour =>

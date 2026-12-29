@@ -292,6 +292,9 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 
 ### Phase 5 : office divin (en cours)
 
+- **Le Petit Office de la Sainte Vierge**, aux huit heures, en latin : un second livre, à choisir au-dessus des heures de l'office. Son
+  formulaire suit le temps (Avent, Noël, Carême, reste de l'année). Textes de la base, comparés à Divinum Officium. Deux questions de
+  rubriques de plus à l'œuvre dans le moteur, réglées comme lui en attendant.
 - **App : les huit heures dans l'onglet Office**, au fil, en latin, comme la messe : parties, source de chaque texte, taille du
   texte, reprise pendant trois heures. Complies essayées sur l'émulateur Android ; les sept autres, pas encore vues à l'écran.
 - App : l'onglet s'ouvre à l'heure du moment, d'après l'horloge du téléphone ; Aujourd'hui la nomme aussi. Au bout d'une heure,

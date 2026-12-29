@@ -1,6 +1,11 @@
 // Lecteur des lignes de l'oracle des heures : textes retrouvés, empreintes contrôlées, format strict.
 import { describe, expect, test } from 'vitest';
-import { createHoursLineReader, type OracleHour } from '../../src/liturgy/hours-line.ts';
+import {
+  createHoursLineReader,
+  separateMergedSections,
+  type OracleHour,
+  type OracleHourSection,
+} from '../../src/liturgy/hours-line.ts';
 import { createHour, createHourContent, serializeHours } from './hours-fixtures.ts';
 
 function readAll(lines: readonly string[]): OracleHour[] {
@@ -51,5 +56,70 @@ describe('createHoursLineReader', () => {
     expect(read(change({ schema: 3 }))).toThrow(/invalide/u);
     expect(read(change({ inconnu: 1 }))).toThrow(/invalide/u);
     expect(read(change({ hour: 'Lucernarium' }))).toThrow(/invalide/u);
+  });
+});
+
+describe('separateMergedSections : une étiquette au milieu d’une unité affichée', () => {
+  const FIRST: OracleHourSection = {
+    label: 'Prima ficta',
+    comment: null,
+    script: 'Linea ficta.\n$Prex',
+    display: '<<Prima ficta>> \n\nLinea ficta.\nPrex.\n<<Altera ficta>> \n\nVox.\nTextus.',
+    calls: [
+      { call: '$Prex', text: 'Prex.' },
+      { call: '&voca', text: 'Vox.' },
+    ],
+  };
+  const SECOND: OracleHourSection = {
+    label: 'Altera ficta',
+    comment: null,
+    script: '&voca\nTextus.',
+    display: null,
+    calls: [],
+  };
+
+  test('chaque section retrouve son texte et ses appels', () => {
+    expect(separateMergedSections([FIRST, SECOND])).toEqual({
+      sections: [
+        { ...FIRST, display: '<<Prima ficta>> \n\nLinea ficta.\nPrex.', calls: [FIRST.calls[0]] },
+        { ...SECOND, display: '<<Altera ficta>> \n\nVox.\nTextus.', calls: [FIRST.calls[1]] },
+      ],
+      separatedCount: 1,
+    });
+  });
+
+  test('trois sections dans un même bloc : deux coupes', () => {
+    const third = { ...SECOND, label: 'Tertia ficta', script: 'Finis.', calls: [] };
+    const first = { ...FIRST, display: `${FIRST.display}\n<<Tertia ficta>> \n\nFinis.` };
+    const second = { ...SECOND };
+    const { sections, separatedCount } = separateMergedSections([first, second, third]);
+    expect(separatedCount).toBe(2);
+    expect(sections.map(({ display }) => display?.split('\n').at(-1))).toEqual([
+      'Prex.',
+      'Textus.',
+      'Finis.',
+    ]);
+  });
+
+  test.each<[string, readonly OracleHourSection[]]>([
+    ['rien à couper', [FIRST, { ...SECOND, display: 'Textus.' }]],
+    ['section vide', [FIRST, { ...SECOND, script: null }]],
+    ['étiquette absente du bloc', [{ ...FIRST, display: 'Linea ficta.' }, SECOND]],
+    ['étiquette deux fois', [{ ...FIRST, display: `${FIRST.display}\n<<Altera ficta>>` }, SECOND]],
+    ['appels qui ne se retrouvent pas', [{ ...FIRST, calls: [] }, SECOND]],
+  ])('%s : rien ne bouge', (_name, sections) => {
+    expect(separateMergedSections(sections)).toEqual({ sections, separatedCount: 0 });
+  });
+
+  test('le lecteur coupe, et compte', () => {
+    const reader = createHoursLineReader();
+    const hours = serializeHours([createHour({ sections: [FIRST, SECOND] }), createHour()]).flatMap(
+      (line) => reader.readLine(line) ?? [],
+    );
+    expect(hours.map(({ sections }) => sections.map(({ display }) => display !== null))).toEqual([
+      [true, true],
+      [true],
+    ]);
+    expect(reader.countSeparatedHeadings()).toBe(1);
   });
 });

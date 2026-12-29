@@ -5,18 +5,22 @@
  */
 import { DEFAULT_CONTENT_PATHS } from '@vigilia/content-builder';
 import { resolveRepositoryPath } from '../paths.ts';
+import { HOURS_VOTIVES, LITTLE_OFFICE_YEARS, findHoursPass, type HoursVotive } from './hours-pass.ts';
 import { DEFAULT_HOURS_OUTPUT_DIRECTORY, DEFAULT_HOURS_REPORT_DIRECTORY } from './hours-paths.ts';
 
 /** Option qui choisit les heures, dans les deux commandes. */
 export const HOURS_FLAG = '--hours';
+
+/** Option de l'oracle des heures qui choisit un office votif ; elle ne va qu'avec `HOURS_FLAG`. */
+export const VOTIVE_OPTION = '--votive';
 
 /** Processus Perl simultanés par défaut : le calcul est long, et l'ordinateur peut être partagé. */
 export const DEFAULT_HOURS_JOBS = 4;
 
 /** Rappel de l'usage de l'oracle des heures. */
 export const HOURS_ORACLE_USAGE =
-  'Usage : npm run liturgie:oracle -- --hours [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] ' +
-  '[--jobs <n>] [--output <dossier>] [--force]';
+  `Usage : npm run liturgie:oracle -- --hours [--votive ${HOURS_VOTIVES.join('|')}] [--from <année|AAAA-MM>] ` +
+  '[--to <année|AAAA-MM>] [--jobs <n>] [--output <dossier>] [--force]';
 
 /** Rappel de l'usage de la comparaison des heures. */
 export const HOURS_COMPARE_USAGE =
@@ -26,15 +30,18 @@ export const HOURS_COMPARE_USAGE =
 
 /** Rappel de l'usage de la comparaison des heures entières. */
 export const WHOLE_HOURS_USAGE =
-  'Usage : npm run liturgie:heures -- [--office engine|oracle] [--from <année|AAAA-MM>] [--to <année|AAAA-MM>] ' +
-  '[--hours-oracle <dossier>] [--base <base>] [--output <dossier>]';
+  `Usage : npm run liturgie:heures -- [--office engine|oracle | --votive ${HOURS_VOTIVES.join('|')}] ` +
+  '[--from <année|AAAA-MM>] [--to <année|AAAA-MM>] [--hours-oracle <dossier>] [--base <base>] [--output <dossier>]';
 
 /** Plage de mois civils « AAAA-MM », bornes comprises. */
 export type MonthRange = { readonly first: string; readonly last: string };
 
 /** Options de l'oracle des heures (chemin absolu). */
 export type HoursOracleOptions = {
-  readonly range: MonthRange;
+  /** Office votif, ou `null` : l'office du jour. */
+  readonly votive: HoursVotive | null;
+  /** Plages à calculer, dans l'ordre : une seule, sauf les années par défaut du Petit Office. */
+  readonly ranges: readonly MonthRange[];
   readonly jobs: number;
   readonly output: string;
   readonly isForced: boolean;
@@ -65,9 +72,11 @@ export type OfficeOrigin = (typeof OFFICE_ORIGINS)[number];
 
 /** Options de la comparaison des heures entières (chemins absolus). */
 export type WholeHoursOptions = {
+  /** Office votif, ou `null` : l'office du jour. Le Petit Office est toujours celui que choisit le moteur. */
+  readonly votive: HoursVotive | null;
   readonly office: OfficeOrigin;
-  /** Plage demandée, ou `null` : celle de `hours-expected-counts.json`. */
-  readonly range: MonthRange | null;
+  /** Plages demandées, dans l'ordre, ou `null` : celle de `hours-expected-counts.json`. */
+  readonly ranges: readonly MonthRange[] | null;
   readonly hoursOracle: string;
   /** Base de contenu, ou `null` : la base publique. */
   readonly base: string | null;
@@ -123,27 +132,47 @@ function readRange(values: ReadonlyMap<string, string>, usage: string): MonthRan
   return range;
 }
 
+/** Office votif demandé ; l'office du jour sans rien dire. */
+function readVotive(value: string | undefined, usage: string): HoursVotive | null {
+  if (value === undefined) return null;
+  const votive = HOURS_VOTIVES.find((candidate) => candidate === value);
+  if (votive === undefined)
+    throw new Error(`${VOTIVE_OPTION} : ${HOURS_VOTIVES.join(' ou ')} attendu, reçu « ${value} ».\n${usage}`);
+  return votive;
+}
+
+/** Années de la passe du Petit Office, une plage chacune. */
+const listLittleOfficeRanges = (usage: string): readonly MonthRange[] =>
+  LITTLE_OFFICE_YEARS.map((year) => readBound('--from', year, usage));
+
 /**
  * Lit les options de l'oracle des heures.
  * @param args Arguments, `--hours` compris.
- * @param currentYear Année courante : plage par défaut (2020-2050 demande des heures de calcul).
+ * @param currentYear Année courante : plage par défaut de l'office du jour (2020-2050 demande des heures de calcul). Celle
+ *   du Petit Office : ses trois années (`LITTLE_OFFICE_YEARS`).
  * @throws Error en français, avec l'usage.
  */
 export function readHoursOracleOptions(args: readonly string[], currentYear: number): HoursOracleOptions {
   const usage = HOURS_ORACLE_USAGE;
   const { flags, values } = readRawOptions(args, {
     flags: [HOURS_FLAG, '--force'],
-    values: ['--from', '--to', '--jobs', '--output'],
+    values: [VOTIVE_OPTION, '--from', '--to', '--jobs', '--output'],
     usage,
   });
+  if (!flags.has(HOURS_FLAG)) throw new Error(`${VOTIVE_OPTION} ne va qu'avec ${HOURS_FLAG}.\n${usage}`);
+  const votive = readVotive(values.get(VOTIVE_OPTION), usage);
+  const range = readRange(values, usage);
+  const defaultRanges =
+    votive === null ? [readBound('--from', String(currentYear), usage)] : listLittleOfficeRanges(usage);
   const jobs = values.get('--jobs') ?? String(DEFAULT_HOURS_JOBS);
   if (!/^[1-9]\d?$/u.test(jobs))
     throw new Error(`--jobs : entier de 1 à 99 attendu, reçu « ${jobs} ».\n${usage}`);
   const output = values.get('--output');
   return {
-    range: readRange(values, usage) ?? readBound('--from', String(currentYear), usage),
+    votive,
+    ranges: range === null ? defaultRanges : [range],
     jobs: Number(jobs),
-    output: output === undefined ? DEFAULT_HOURS_OUTPUT_DIRECTORY : resolveRepositoryPath(output),
+    output: output === undefined ? findHoursPass(votive).outputDirectory : resolveRepositoryPath(output),
     isForced: flags.has('--force'),
   };
 }
@@ -203,14 +232,24 @@ export function readWholeHoursOptions(args: readonly string[]): WholeHoursOption
   const usage = WHOLE_HOURS_USAGE;
   const { values } = readRawOptions(args, {
     flags: [],
-    values: ['--office', '--from', '--to', '--hours-oracle', '--base', '--output'],
+    values: [VOTIVE_OPTION, '--office', '--from', '--to', '--hours-oracle', '--base', '--output'],
     usage,
   });
+  const votive = readVotive(values.get(VOTIVE_OPTION), usage);
+  const office = readOfficeOrigin(values.get('--office'), usage);
+  if (votive !== null && office === 'oracle') {
+    throw new Error(
+      `--office oracle ne va pas avec ${VOTIVE_OPTION} : le moteur choisit le formulaire.\n${usage}`,
+    );
+  }
+  const range = readRange(values, usage);
+  const defaultRanges = votive === null ? null : listLittleOfficeRanges(usage);
   const base = values.get('--base');
   return {
-    office: readOfficeOrigin(values.get('--office'), usage),
-    range: readRange(values, usage),
-    hoursOracle: resolveRepositoryPath(values.get('--hours-oracle') ?? DEFAULT_HOURS_OUTPUT_DIRECTORY),
+    votive,
+    office,
+    ranges: range === null ? defaultRanges : [range],
+    hoursOracle: resolveRepositoryPath(values.get('--hours-oracle') ?? findHoursPass(votive).outputDirectory),
     base: base === undefined ? null : resolveRepositoryPath(base),
     output: resolveRepositoryPath(values.get('--output') ?? DEFAULT_HOURS_REPORT_DIRECTORY),
   };

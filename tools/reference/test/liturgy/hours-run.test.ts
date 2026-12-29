@@ -3,9 +3,12 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import type { OracleHour } from '../../src/liturgy/hours-line.ts';
 import { readHoursManifest, type HoursManifest } from '../../src/liturgy/hours-manifest.ts';
+import { findHoursPass } from '../../src/liturgy/hours-pass.ts';
 import {
   HOURS_ZERO_DIAGNOSTICS,
+  SEPARATED_HEADINGS_DIAGNOSTIC,
   buildHoursArguments,
   listHoursOutputProblems,
   runHoursMonths,
@@ -13,6 +16,8 @@ import {
   type HoursRunContext,
 } from '../../src/liturgy/hours-run.ts';
 import {
+  createHour,
+  createHourState,
   createHoursCacheKey,
   createHoursDiagnostics,
   createMonth,
@@ -55,15 +60,16 @@ function createContext(overrides: Partial<HoursRunContext> = {}): HoursRunContex
     cacheKey: createHoursCacheKey(),
     previousManifest: readHoursManifest(directory),
     isForced: false,
+    winnerPattern: null,
     log: () => {},
     ...overrides,
   };
 }
 
-function prepareMonth(month: string): void {
+function prepareMonth(month: string, change?: (hour: OracleHour) => OracleHour): void {
   writeFileSync(
     join(directory, `source-${month}.jsonl`),
-    `${serializeHours(createMonth(month)).join('\n')}\n`,
+    `${serializeHours(createMonth(month, change)).join('\n')}\n`,
   );
 }
 
@@ -111,6 +117,64 @@ test('lignes sans clé : un problème, et les heures à regarder', { timeout: 60
   expect(listHoursOutputProblems('f', outcomes[0]!.output)).toEqual(['f : uncovered-lines = 3 (0 attendu).']);
 });
 
+describe('passe du Petit Office', () => {
+  const { winnerPattern } = findHoursPass('C12');
+  const say = (winner: string) => (hour: OracleHour) => ({ ...hour, state: createHourState({ winner }) });
+
+  test(
+    'ses quatre formulaires sont acceptés, l’office du jour non : le mois n’est pas gardé',
+    { timeout: 60_000 },
+    async () => {
+      prepareMonth('2026-02', (hour) =>
+        say(`Commune/C12${['', 'A', 'N', 'Q'][Number(hour.date.slice(-2)) % 4]}.txt`)(hour),
+      );
+      const good = await runHoursMonths(['2026-02'], 1, createContext({ winnerPattern }));
+      expect(good.failures).toEqual([]);
+      prepareMonth('2026-02', (hour) =>
+        say(hour.date === '2026-02-11' ? 'Sancti/02-11.txt' : 'Commune/C12.txt')(hour),
+      );
+      const { failures } = await runHoursMonths(
+        ['2026-02'],
+        1,
+        createContext({ winnerPattern, isForced: true }),
+      );
+      expect(String(failures[0]?.error)).toContain('2026-02-11, Matutinum : Sancti/02-11.txt');
+    },
+  );
+
+  test('chaque passe a ses fichiers ; l’office du jour n’est pas contrôlé', () => {
+    const accepted = ['C12', 'C12A', 'C12N', 'C12Q'].map((name) => `Commune/${name}.txt`);
+    expect(accepted.filter((file) => winnerPattern?.test(file))).toEqual(accepted);
+    const refused = ['Commune/C11.txt', 'Commune/C1.txt', 'CommuneM/C12.txt', 'Commune/C12p.txt'];
+    expect(refused.filter((file) => winnerPattern?.test(file))).toEqual([]);
+    expect(findHoursPass(null).winnerPattern).toBeNull();
+  });
+
+  test(
+    'étiquettes rendues à leur section : comptées au manifeste, sans problème',
+    { timeout: 60_000 },
+    async () => {
+      const [section] = createHour().sections;
+      prepareMonth('2026-02', (hour) => ({
+        ...hour,
+        sections:
+          hour.date !== '2026-02-03' || hour.hour !== 'Sexta'
+            ? hour.sections
+            : [
+                { ...section!, display: 'Linea ficta.\nTextus.\n<<Pars altera>> \n\nLinea altera.' },
+                { ...section!, label: 'Pars altera', script: 'Linea altera.', display: null, calls: [] },
+              ],
+      }));
+      const context = createContext();
+      writeFakeScript({ 'merged-headings': '1' });
+      const { outcomes } = await runHoursMonths(['2026-02'], 1, context);
+      const { output } = outcomes[0]!;
+      expect(output.diagnostics[SEPARATED_HEADINGS_DIAGNOSTIC]).toBe(1);
+      expect(listHoursOutputProblems('f', output)).toEqual([]);
+    },
+  );
+});
+
 describe('listHoursOutputProblems', () => {
   const output = { month: '2026-02', sha256: `sha256:${'0'.repeat(64)}`, hourCount: 224 };
 
@@ -121,6 +185,23 @@ describe('listHoursOutputProblems', () => {
     ]);
     const rest = Object.fromEntries(Object.entries(diagnostics).filter(([key]) => key !== name));
     expect(listHoursOutputProblems('f', { ...output, diagnostics: rest })).toHaveLength(1);
+  });
+
+  test('étiquette au milieu d’une unité : un problème, sauf si le lecteur l’a rendue à sa section', () => {
+    const list = (changes: Record<string, number>) =>
+      listHoursOutputProblems('f', {
+        ...output,
+        diagnostics: { ...createHoursDiagnostics(224), ...changes },
+      });
+    expect(list({ 'merged-headings': 1 })).toEqual(['f : merged-headings = 1 (0 attendu).']);
+    expect(list({ 'merged-headings': 1, [SEPARATED_HEADINGS_DIAGNOSTIC]: 1 })).toEqual([]);
+    expect(list({ 'merged-headings': 0, [SEPARATED_HEADINGS_DIAGNOSTIC]: 1 })).toHaveLength(1);
+    const rest = Object.fromEntries(
+      Object.entries(createHoursDiagnostics(224)).filter(([name]) => name !== 'merged-headings'),
+    );
+    expect(listHoursOutputProblems('f', { ...output, diagnostics: rest })).toEqual([
+      'f : merged-headings = absent (0 attendu).',
+    ]);
   });
 
   test('huit heures par jour exigées, lues et annoncées', () => {

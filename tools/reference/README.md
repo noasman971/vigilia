@@ -25,8 +25,10 @@ des heures » et « Comparaison des heures »).
 | `npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary` | Oracle du calendrier et de la messe, propres et ordinaire compris, jour par jour (section plus bas) : les deux options sont exigées par `liturgie:comparer`. Sorties dans `.cache/reference/liturgy/oracle`. |
 | `npm run liturgie:comparer -- --check` | Vigilia face à l'oracle, jour par jour, clé par clé (section « Comparaison liturgique »). Rapports dans `.cache/reference/liturgy`. |
 | `npm run liturgie:oracle -- --hours` | Oracle des heures de l'office, l'année courante par défaut (section « Oracle des heures »). Sorties dans `.cache/reference/liturgy/hours`. |
+| `npm run liturgie:oracle -- --hours --votive C12` | Le Petit Office de la Sainte Vierge, 2028, 2035 et 2038 par défaut (section « Petit Office », dans « Oracle des heures »). Sorties dans `.cache/reference/liturgy/little-office`. |
 | `npm run liturgie:comparer -- --hours --check` | Les heures de Vigilia face à cet oracle (section « Comparaison des heures »). Exige la base. |
 | `npm run liturgie:heures -- --hours-oracle <dossier>` | Heures que le moteur compose en entier, face à cet oracle (section « Heures entières »). Rapport `.cache/reference/liturgy/hours/whole-hours.json`. |
+| `npm run liturgie:heures -- --votive C12` | Le Petit Office, 2028, 2035 et 2038, face à son oracle (section « Heures entières », « Petit Office »). Rapport `little-office.json`. |
 | `npm run liturgie:mesurer` | Durée du calcul d'un jour par le moteur, ou de ses huit heures avec `-- --hours` (section « Mesure de performance »). Rapports `performance.json` et `performance-hours.json` dans `.cache/reference/liturgy/`. |
 | `npm run test -w @vigilia/reference-comparison` | Tests unitaires : sans Perl, sans base, sans réseau. Aussi lancés par `npm test`. |
 
@@ -424,7 +426,8 @@ commit épinglé. C'est la référence du moteur de l'office (phase 5, lot L2). 
 | Option | Effet |
 |---|---|
 | `--hours` | Choisit cet oracle. Les options de l'autre (`--propers`, `--ordinary`…) sont alors refusées. |
-| `--from <année ou AAAA-MM>`, `--to <année ou AAAA-MM>` | Mois civils, bornes comprises. Une borne seule vaut pour les deux. Défaut : l'année courante, et non 2020-2050, trop long (« Mesures »). |
+| `--votive C12` | Le Petit Office de la Sainte Vierge, au lieu de l'office du jour (« Petit Office », plus bas). Sans `--hours`, ou avec une autre valeur : refusé (code 2). |
+| `--from <année ou AAAA-MM>`, `--to <année ou AAAA-MM>` | Mois civils, bornes comprises. Une borne seule vaut pour les deux. Défaut : l'année courante, et non 2020-2050, trop long (« Mesures ») ; avec `--votive C12`, les années 2028, 2035 et 2038. |
 | `--jobs <n>` | Processus Perl simultanés (défaut : 4, l'ordinateur peut être partagé). |
 | `--output <dossier>` | Autre dossier de sortie (un chemin relatif part de la racine du dépôt). |
 | `--force` | Recalcule les mois demandés. Les autres restent au manifeste. |
@@ -460,7 +463,8 @@ demandé, il s'arrête en le nommant (testé). L'échafaudage qui en tenait lieu
 2. Les fonctions de Divinum Officium ne sont enveloppées que pour observer ce qu'elles rendent, avant
    l'affichage. Une partie dite deux fois, une étiquette perdue, une prière absente ou une mémoire d'origine
    inconnue sont comptées ; chaque diagnostic de `HOURS_ZERO_DIAGNOSTICS` (`src/liturgy/hours-run.ts`) doit
-   valoir 0.
+   valoir 0. À part, `merged-headings`, les étiquettes au milieu d'un bloc affiché : ce nombre doit égaler
+   `separated-headings`, celles que le lecteur a rendues à leur section (0 pour l'office du jour).
 3. `src/liturgy/hours-run.ts` lance un processus Perl par **mois**, avec `PERL_HASH_SEED=0` et
    `PERL_PERTURB_KEYS=0`. Chaque ligne est validée (`src/liturgy/hours-line.ts`, zod strict, empreintes
    recalculées). Le manifeste est réécrit après chaque mois : un lancement interrompu reprend où il s'est arrêté.
@@ -488,10 +492,65 @@ fois par fichier ; et une ligne par heure :
 
 Lire un fichier : `createHoursLineReader()` rend chaque heure avec ses textes.
 
+### Petit Office de la Sainte Vierge (`--votive C12`, lot L16)
+
+La même chose avec l'office votif « Officium parvum Beatae Mariae Virginis » de Divinum Officium : `$votive` vaut
+« C12 », sa valeur dans le menu (`horas.dialog`, `[votives]`), au lieu de « Hodie ». Huit heures par jour, mêmes lignes,
+mêmes contrôles, mêmes codes de sortie.
+
+- **Sorties** : `.cache/reference/liturgy/little-office/`, mêmes noms de fichiers (`hours-AAAA-MM.jsonl`,
+  `hours-manifest.json`). Le manifeste nomme deux scripts au lieu d'un : un dossier ne sert qu'à une passe. La commande
+  refuse d'écrire dans le dossier de l'autre, même avec `--force`, et `liturgie:comparer -- --hours` refuse de lire
+  celui-ci (code 2).
+- **Script** : `perl/little-office-oracle.pl` lance `perl/hours-oracle.pl` tel quel, avec `$votive` liée (`tie`) à
+  « C12 ». L'empreinte de `hours-oracle.pl` ne change donc pas, ni l'oracle des heures déjà calculé.
+- **Années** : 2028 (bissextile, Pâques le 16 avril), 2035 (Pâques tôt, le 25 mars) et 2038 (Pâques tard, le 25 avril).
+  Passe des heures : `src/liturgy/hours-pass.ts` (`findHoursPass`, `LITTLE_OFFICE_YEARS`).
+- **L'office demandé est contrôlé** : chaque heure doit avoir pour gagnant `Commune/C12`, `C12A`, `C12N` ou `C12Q`,
+  sinon le mois est refusé.
+
+Ce que Divinum Officium lit du jour, lu dans son code puis mesuré sur les trois années (8 768 heures, texte affiché
+compris). Sur ces années, rien d'autre ne varie d'un jour à l'autre pour un même formulaire et une même heure :
+
+| Partie | Règle de Divinum Officium |
+|---|---|
+| Formulaire (`horascommon.pl`, l. 1879-1895), heure par heure, première règle vraie | `C12N` : du 24 décembre à Vêpres au 2 février compris. `C12A` : Avent dès ses premières Vêpres, et Annonciation (jour transféré compris ; premières Vêpres comprises quand elles l'emportent, donc pas le 1er avril 2035, dimanche in albis). `C12Q` : des premières Vêpres de la Septuagésime aux Complies du Samedi saint. `C12` : le reste. |
+| Psaumes de Matines | Un nocturne : dimanche, lundi et jeudi ; mardi et vendredi ; mercredi et samedi. Le 24 décembre, un autre verset. |
+| *Te Deum* | `C12` : toujours. `C12N` : sauf dès la Septuagésime (2035, du 21 janvier au 1er février). `C12A`, `C12Q` : non. Mais si l'office du jour prend le commun `C11`, toujours (l. 1922) : 25 mars, 2 avril 2035, 8 décembre, 2 février 2035 ; aucun cas sous `C12Q` ces trois années. |
+| Oraison de Vêpres sous `C12N` | Premières Vêpres : `[Oratio 1]`, celle du 1er janvier. Secondes : celle du commun `C11`, faute d'`[Oratio 3]`. |
+| Antiennes de *Benedictus*, *Magnificat* et *Nunc dimittis* sous `C12` | Une autre au temps pascal. |
+| Antienne finale de Complies | Celle du jour. |
+| Début de chaque heure (`&Alleluia`) | « Laus tibi » des Complies de la veille de la Septuagésime à celles du Samedi saint. |
+| « Allelúja » des antiennes | Ôté de la Septuagésime à Pâques. Entre parenthèses (`C12A`) : dit au temps pascal seulement (2 avril 2035). Aucun autre n'est ajouté au temps pascal (`alleluia_required`, `horas.pl`, l. 740). |
+| *Gloria Patri* | Omis aux répons de Matines à partir du dimanche de la Passion, partout du Jeudi au Samedi saint. |
+| *Benedicamus Domino* | Avec deux « allelúja » aux Laudes et aux Vêpres de l'octave de Pâques, et aux Vêpres de la veille de la Septuagésime. |
+| Conclusion de Laudes | Litanies des saints le lundi des Rogations quand il tombe en avril (30 avril 2035, seul cas). Le 25 avril, non : `specials.pl`, l. 346, ne le demande que sans office votif. |
+
+Ce sont des réponses de Divinum Officium, pas une validation des rubriques (ADR 0010, section 10).
+
+**Champs sans objet.** Sous « C12 », `state.commemorated` et `state.concurrent` répètent l'Écriture courante, que
+Divinum Officium y copie (l. 1896-1898). `state.side` reste celui de l'office du jour ; il choisit l'oraison des Vêpres.
+Aux Quatre-Temps de la Pentecôte, le renseignement (`comment`) des psaumes de Laudes ajoute « Laudes:1 », sans effet sur
+le texte. `commemorations` : liste vide à Matines, Laudes et Vêpres ; `null` aux cinq autres heures, écrites en entier
+dans le fichier (`isSpecial`).
+
+**Étiquettes au milieu d'un bloc.** Dans `C12A` et `C12N`, « Oratio » suit le capitule des petites heures sans ligne vide :
+Divinum Officium montre les deux dans un même bloc. Dans le fichier brut, le texte affiché et les appels de l'oraison sont
+donc sur la ligne « Capitulum », et ceux d'« Oratio » sont vides. `createHoursLineReader()` rend à chaque section les siens
+(`separateMergedSections`). Un lecteur qui se passe de lui doit le savoir.
+
+Mesures (28 décembre 2026 ; Windows, Perl 5.38, 4 processus, poste chargé par d'autres travaux) : 36 mois, 8 768 heures ;
+février 2028 en 258 s, seul, puis les 35 autres mois en 1 125 s ; 29,1 Mo. Diagnostics à 0 ; `merged-headings` 780, tous
+rendus à leur section. Relancée : tout vient du cache, 4 s. Soixante-quatre heures de huit jours, calculées une à une dans
+autant de processus : identiques à celles de la série. Sept jours (23 au 26 décembre 2028, 24 au 26 mars 2038) recalculés
+avec une copie de `hours-oracle.pl` où la seule ligne `$votive = 'Hodie'` devient « C12 » : mêmes octets.
+
 ### Tests
 
 `npm run test:oracle` lance aussi, avec Perl : `hours-isolation.test.ts` (26 décembre 2026 : seul, en série, une
-heure seule, et les deux raccourcis faux), `hours-edge-dates.test.ts` (dates limites de la phase 5),
+heure seule, et les deux raccourcis faux), `little-office.test.ts` (lot L16, 28 décembre 2026 : Petit Office ;
+formulaire selon la date et l'heure, psaumes, *Te Deum*, oraison de Noël, étiquettes séparées, état neuf),
+`hours-edge-dates.test.ts` (dates limites de la phase 5),
 `hours-template.test.ts` (ordre des parties, prières et oraison, balises, gabarit absent),
 `commemoration-rule-citations.test.ts` (lot L3 : lignes de Perl citées pour « commemoratio » dans `docs/office.md`,
 11.4), `office-psalms.test.ts` (lot L5 : psaumes et prières du moteur, un mois entier et les jours à part),
@@ -523,7 +582,7 @@ ses défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 - 2020-2050 : **pas lancé**. Extrapolation : environ 35 min avec 7 processus, 2 h avec 3, et 1,1 Go.
 - Le texte affiché de 96 heures (12 dates) était identique à celui du prototype sans observateur (avant les
   gabarits ; pas refait).
-- Pas testés : Linux, les offices votifs, `uncovered-lines` hors de 2026 et des dates limites.
+- Pas testés : Linux, les offices votifs autres que le Petit Office, `uncovered-lines` hors de 2026 et des dates limites.
 
 ## Comparaison liturgique (`liturgie:comparer`)
 
@@ -1149,6 +1208,22 @@ et 22 sur 22 à Vêpres ; deux mémoires échangées, 6 sur 6 ; à Matines, tabl
 Hors de ces années, une fois, à la main (lot L15) : une année entière de chacun des 45 types d'année qu'elles n'ont pas,
 131 601 heures égales sur 131 608 (`docs/office.md`, 10.3, avec les commandes ; environ une minute et 35 Mo par année).
 
+### Petit Office (`--votive C12`, lot L16)
+
+La même comparaison, avec l'oracle du Petit Office (`liturgie:oracle -- --hours --votive C12`, à lancer avant).
+
+- **Le moteur calcule tout** : l'office du jour, puis le formulaire et l'heure (`createLittleOfficeOpener`). L'oracle ne lui donne
+  que la date et l'heure. `--votive` ne se combine donc pas avec `--office oracle` : code 2.
+- **L'office choisi se compare ici**, et non par `liturgie:comparer -- --hours` : formulaire, rang, côté, commun, semaine, férie,
+  schéma de Laudes, [Rule] (`src/liturgy/little-office-choice.ts`). Ni l'office en concurrence, ni la mémoire que l'oracle
+  nomme : ce n'est que l'Écriture courante. La ligne du *Te Deum* de la [Rule] ne compte qu'à Matines.
+- **Titres d'une heure écrite en entier** (Prime à None, Complies) : des étiquettes des deux côtés, ôtées du texte affiché et
+  comparées à part (`displayHour`).
+- **Plages** : 2028, 2035 et 2038 par défaut ; `--from` et `--to` pour une autre, si l'oracle l'a.
+- **Rapport** : `little-office.json` dans `--output`, à côté de `whole-hours.json` ; avec des textes, jamais versionné.
+
+Mesure : **à compléter** (nombre d'heures égales par heure, durée, différences).
+
 ## Mesure de performance (`liturgie:mesurer`)
 
 Mesure la durée du calcul d'un jour par le moteur : office (`computeLiturgicalDay`), plan de la messe
@@ -1233,7 +1308,8 @@ Le code de ce dossier est sous MPL-2.0. `perl/dump-sections.pl`, `perl/liturgy-o
 sans le recopier. `perl/liturgy-oracle.pl` en reproduit la logique de quelques passages (liste en tête
 du fichier : `setmissanumber`, tests de `getitem` et de `oratio`, versement d'`officestring`, ordre et
 branches de l'Ordo, renvois d'`itemissaest`, lecture d'un appel par `resolve_refs`, boucle de
-`print_content`). `perl/hours-oracle.pl` fait de même pour les heures (liste en tête du fichier).
+`print_content`). `perl/hours-oracle.pl` fait de même pour les heures (liste en tête du fichier) ; `perl/little-office-oracle.pl`
+ne fait que le lancer.
 `src/liturgy/temporal-substitutions-1960.ts` reproduit le filtre de `load_tempora`, et
 `src/liturgy/compare-ordinary.ts` la lecture d'un appel. Avis MIT en tête de ces fichiers ; avis complet :
 `THIRD_PARTY_LICENSES.md`.

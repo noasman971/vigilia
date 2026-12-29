@@ -9,6 +9,10 @@
  * Non portés, sans cas en 1960 : les oraisons des papes (`OPapa`, `CPapa` : aucune [Rule] de l'office n'a ces mots),
  * `[Oratio Vigilia]` et les mémoires « precedenti » ou « sequenti » (aucun texte de la base), les autres versions.
  */
+import type { FileId } from '@vigilia/content-schema';
+import { findLastAppliedDecision } from '../../explanation/explanation-step.ts';
+import { noteRuleOnce } from '../../explanation/note-rule-once.ts';
+import { applyDecision } from '../../rubric-decisions/apply-decision.ts';
 import type { HourAbsence, HourContext } from '../office-types.ts';
 import { createScriptItem, type HourScriptItem } from '../hour-provider.ts';
 import { readPrayerLines } from '../prayers/prayer-texts.ts';
@@ -21,10 +25,17 @@ import {
   markInitial,
   noteOrationRule,
   readOfficeWord,
+  type OrationRuleId,
 } from './oration-context.ts';
 
-/** Oraison trouvée, et l'office dont elle prend le nom du saint. */
-type FoundCollect = { readonly text: OfficeText; readonly office: OfficeFile };
+/** Oraison trouvée, l'office dont elle prend le nom du saint, et la règle qui dit d'où elle vient. */
+type FoundCollect = {
+  readonly text: OfficeText;
+  readonly office: OfficeFile;
+  readonly ruleId: OrationRuleId;
+  /** Fichier que nomme la phrase de la règle. */
+  readonly place: { readonly file: FileId };
+};
 
 /** Rang à partir duquel une férie de la semaine après la Pentecôte n'a plus l'oraison du dimanche (`or` l. 63). */
 const SECOND_CLASS_RANK = 5;
@@ -90,9 +101,8 @@ function findCollect(context: HourContext): FoundCollect | null {
 
   const own = findOwnCollect(context, chosen);
   if (own !== null) {
-    const rule = sunday === null ? 'oration.own-collect' : 'oration.sunday-collect';
-    noteOrationRule(texts, rule, describePlace(own));
-    return { text: own, office: chosen };
+    const ruleId = sunday === null ? 'oration.own-collect' : 'oration.sunday-collect';
+    return { text: own, office: chosen, ruleId, place: describePlace(own) };
   }
 
   const common = readFirst([`Oratio ${side}`, `Oratio ${4 - side}`, 'Oratio'], (section) =>
@@ -100,24 +110,43 @@ function findCollect(context: HourContext): FoundCollect | null {
   );
   if (common !== null) {
     const { file } = texts.commune!;
-    const rule = isCommonOfSaints(file) ? 'oration.common-collect' : 'oration.cited-office-collect';
-    noteOrationRule(texts, rule, { file });
-    return { text: common, office: chosen };
+    const ruleId = isCommonOfSaints(file) ? 'oration.common-collect' : 'oration.cited-office-collect';
+    return { text: common, office: chosen, ruleId, place: { file } };
   }
 
   const otherSides = side === 2 ? ['Oratio 3', 'Oratio 1'] : ['Oratio 2', `Oratio ${4 - side}`];
   const other = readFirst(otherSides, (section) => readOfficeText(texts, chosen, section));
   if (other !== null) {
-    noteOrationRule(texts, 'oration.own-collect', describePlace(other));
-    return { text: other, office: chosen };
+    return { text: other, office: chosen, ruleId: 'oration.own-collect', place: describePlace(other) };
   }
 
   if (!office.file.startsWith('Tempora/')) return null;
   const preceding = openOfficeFile(texts.reader, `Tempora/${texts.day.week}-0`);
   const found = readFirst(['Oratio', 'Oratio 2'], (section) => readOfficeText(texts, preceding, section));
   if (found === null) return null;
-  noteOrationRule(texts, 'oration.sunday-collect', describePlace(found));
-  return { text: found, office: preceding };
+  return { text: found, office: preceding, ruleId: 'oration.sunday-collect', place: describePlace(found) };
+}
+
+/** Formulaire de Noël du Petit Office : une oraison aux premières Vêpres, une autre à Laudes, aucune aux secondes. */
+const LITTLE_OFFICE_AT_CHRISTMAS: FileId = 'Commune/C12N';
+
+/**
+ * Oraison de l'heure. Aux Vêpres du Petit Office de Noël, question `littleOfficeChristmasVespersPrayer` : DO suit le côté des
+ * Vêpres de l'office du jour ; aux secondes, il trouve celle du commun.
+ */
+function chooseCollect(context: HourContext): FoundCollect | null {
+  const { office, texts } = context;
+  if (office.hour !== 'vespers' || office.file !== LITTLE_OFFICE_AT_CHRISTMAS) return findCollect(context);
+  const { decisions } = texts.reader;
+  const found = applyDecision<'littleOfficeChristmasVespersPrayer', FoundCollect | null>(
+    'littleOfficeChristmasVespersPrayer',
+    { do: () => findCollect(context) },
+    decisions,
+    (collect) => (collect === null ? 'oraison absente' : `oraison de ${collect.place.file}`),
+  );
+  const decision = findLastAppliedDecision(decisions.recorder, 'littleOfficeChristmasVespersPrayer');
+  noteRuleOnce(decisions.recorder, 'littleoffice.christmas-vespers-prayer', {}, decision);
+  return found;
 }
 
 /**
@@ -142,8 +171,9 @@ function settleJoinedApostle(context: HourContext, text: string): string {
  */
 export function readDayCollect(context: HourContext): OfficeText | HourAbsence {
   const { office, texts } = context;
-  const found = findCollect(context);
+  const found = chooseCollect(context);
   if (found === null) return { kind: 'absence', file: office.file, section: 'Oratio' };
+  noteOrationRule(texts, found.ruleId, found.place);
   const { text, sources } = insertOwnName(texts, found.text, found.office);
   return { text: markInitial(settleJoinedApostle(context, text)), sources };
 }

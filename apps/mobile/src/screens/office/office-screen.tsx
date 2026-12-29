@@ -20,9 +20,12 @@ const HOUR_FAILED_TEXT = 'Nous n’avons pas pu préparer cette heure.';
 
 type ReadyContent = Extract<ContentState, { status: 'ready' }>;
 
-type HourParams = { date?: string; heure?: string };
+type HourParams = { date?: string; heure?: string; livre?: string };
 
-/** Office : une heure du jour, `/office?heure=complies`, et les huit heures sous son titre. */
+/**
+ * Office : une heure du jour, `/office?heure=complies`, et les huit heures sous son titre. Le Petit Office de la Sainte
+ * Vierge s'y lit de même : `/office?livre=vierge`.
+ */
 export function OfficeScreen() {
   const { state } = useContentState();
   // Le temps de l'installation, l'app montre son écran d'installation ; ici, seulement le fond.
@@ -38,8 +41,8 @@ export function OfficeScreen() {
 }
 
 function FollowedHourPage({ state }: { readonly state: ReadyContent }) {
-  const { date, heure } = useLocalSearchParams<HourParams>();
-  const { shown, show } = useFollowedHour(readHourRequest({ date, heure }));
+  const { date, heure, livre } = useLocalSearchParams<HourParams>();
+  const { shown, show } = useFollowedHour(readHourRequest({ date, heure, livre }));
   const hour = usePreparedHour(state, shown);
   return (
     <HourChoiceProvider shown={shown} onShow={show}>
@@ -76,7 +79,7 @@ function HourView({ address, hour, keepsPreviousVersion }: HourViewProps) {
  * Heure composée une fois ; seuls les réglages qui changent les blocs la font refaire. À l'ouverture de l'onglet, la
  * tête paraît d'abord : la composition ne retarde pas la première image.
  */
-function usePreparedHour({ content }: ReadyContent, { date, hour }: HourAddress): HourContent | null {
+function usePreparedHour({ content }: ReadyContent, { date, hour, book }: HourAddress): HourContent | null {
   const engine = useEngine();
   const { showRubrics, showVerseNumbers, popeName, bishopName } = useSettings().settings;
   const isHeadShown = useDeferredValue(true, false);
@@ -85,12 +88,12 @@ function usePreparedHour({ content }: ReadyContent, { date, hour }: HourAddress)
       isHeadShown
         ? readHourContent(
             { engine, data: content.data, texts: content.texts },
-            { date, hour },
+            { date, hour, book },
             {
               ...{ showRubrics, showVerseNumbers, popeName, bishopName },
             },
           )
         : null,
-    [isHeadShown, engine, content, date, hour, showRubrics, showVerseNumbers, popeName, bishopName],
+    [isHeadShown, engine, content, date, hour, book, showRubrics, showVerseNumbers, popeName, bishopName],
   );
 }

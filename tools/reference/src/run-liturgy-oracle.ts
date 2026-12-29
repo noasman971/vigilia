@@ -4,7 +4,7 @@
 // npm run liturgie:oracle -- --from 2020 --to 2050 --propers --ordinary
 //
 // Avec --hours, un autre oracle, celui des heures de l'office : src/run-hours-oracle.ts (sorties, manifeste et
-// options à part ; rien de ce qui suit n'est lancé).
+// options à part ; rien de ce qui suit n'est lancé). Avec --hours --votive C12, celui du Petit Office de la Sainte Vierge.
 //
 // Sorties dans .cache/reference/liturgy/oracle/ (elles contiennent des textes : jamais versionnées) :
 // horas-<année>.jsonl, missa-<année>.jsonl, propers-<année>.jsonl, ordinary-<année>.jsonl,
@@ -32,7 +32,7 @@ import {
   readOracleCommandOptions,
   type OracleCommandOptions,
 } from './liturgy/oracle-command.ts';
-import { HOURS_FLAG } from './liturgy/hours-command.ts';
+import { HOURS_FLAG, VOTIVE_OPTION } from './liturgy/hours-command.ts';
 import {
   buildLineFingerprints,
   readLineFingerprints,
@@ -284,6 +284,7 @@ async function runCalendarOracleCommand(args: readonly string[]): Promise<number
 }
 
 const args = process.argv.slice(2);
-process.exitCode = args.includes(HOURS_FLAG)
-  ? await runHoursOracleCommand(args)
-  : await runCalendarOracleCommand(args);
+process.exitCode =
+  args.includes(HOURS_FLAG) || args.includes(VOTIVE_OPTION)
+    ? await runHoursOracleCommand(args)
+    : await runCalendarOracleCommand(args);

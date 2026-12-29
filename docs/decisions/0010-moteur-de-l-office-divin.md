@@ -220,7 +220,7 @@ est dans la mémoire **dite** (`concurrentUnderHighestRank`, lot L7).
 | L18 | Écran d'une heure, passage d'une heure à l'autre | `ComposedHour` ; L9 | gros |
 | L19 | Bilan : plage entière, écarts classés, dossier du propriétaire, CI Linux, documents | tous | moyen |
 
-**État au 25 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et
+**État au 29 décembre 2026** : L0 à L5 faits, relus, corrigés, réunis sur `feature/phase-5-office`. L6, L8, L9, L10 et
 L14 faits, relus, corrigés, réunis sur `feature/phase-5-heures`. L7 et L11 faits, relus, corrigés, réunis aux précédents ;
 L12, L13 et L17 faits, relus, corrigés, réunis aux autres sur `feature/phase-5-huit-heures` ; L15 fait sur cette
 branche, à relire : **les huit heures se composent en entier**, office, mémoires et textes choisis par le moteur, égales
@@ -228,6 +228,7 @@ branche, à relire : **les huit heures se composent en entier**, office, mémoir
 texte, chacune par une décision du registre ([office.md](../office.md), début).
 L18 fait sur `feature/phase-5-piste-ecran`, relu et corrigé, Complies essayées sur l'émulateur Android seulement ; sur
 `feature/phase-5-ecran-huit-heures`, l'onglet Office ouvre les huit heures : **à relire**, et à voir à l'écran.
+L16 fait sur `feature/petit-office` (moteur, passe `C12` de l'oracle, comparaison), **à relire** ([office.md](../office.md), section 12).
 
 ### 5.2 Contrat de chaque lot
 
@@ -389,7 +390,7 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
     tête a sa règle (`specialday.prelude`) ; à la place du capitule, « un verset » ou « une antienne », selon le texte ;
     chaque texte pris à un commun ou à un autre office le nomme.
   - **Garde** : `liturgy-cli/test-content/special-days.test.ts`, un exemple par genre de jour, aux huit heures.
-  - **Pour L16.** `isAssembled` n'attend plus que le Petit Office. Une [Rule] sans sa section `[Special <Heure>]` donne
+  - **Pour L16.** `isAssembled` n'attendait plus que le Petit Office : vrai partout depuis L16. Une [Rule] sans sa section `[Special <Heure>]` donne
     l'heure ordinaire, sans rien dire : DO aussi.
 - **L16.** `computeLittleOffice(day: HourOffice, data: CalendarData, settings): LittleOffice`, puis `composeHour`, avec
   le même `HourContext` (réglages, lecteur de textes) que toute heure. Du jour, il ne lit que ce que DO lit (`hc`
@@ -397,7 +398,11 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   `C12A`), commun (`C11` : « Feria Te Deum » dans la règle). Rang, règle et commun rendus sont ceux du formulaire
   (`C12…`, « ex C11 »), jamais ceux du jour ; aucune mémoire. `ruleLines.exCommune` vaut `null` : DO y laisse la règle
   du jour, mais ne la lit pas, les petites heures et Complies étant écrites en entier (`[Special …]`). Preuve : passe
-  `--votive=C12` de l'oracle sur trois années (Pâques tôt, Pâques tard, bissextile).
+  `--votive C12` de l'oracle sur trois années (2035, Pâques tôt ; 2038, Pâques tard ; 2028, bissextile), puis
+  `npm run liturgie:heures -- --votive C12` : résultat **à compléter**. Moteur fait (28 décembre 2026) :
+  `src/office/little-office/`, et `computeLittleOfficeHour(date, hour, input)`, sœur de `computeHour`. La question du
+  *Te Deum* est consultée à Matines seules, où il se dit. De l'Écriture du jour, `ruleLines.scripture`
+  seule reste, sans aucun texte : DO en tire les litanies des Rogations d'avril ([office.md](../office.md), section 12).
 - **L17.** `liturgy-cli hour <date> <heure>` : mêmes options que `day` et `mass`, étapes, « Décision à valider ».
   Mesure : les huit heures d'un jour, sous Node et `--jitless` ; objectif de la spécification : moins de 50 ms par
   jour sur téléphone. Fait : la commande, avec `--priest` (récitant ; faux par défaut, comme `HourInput.isPriest`), et
@@ -594,7 +599,8 @@ Le registre a 22 entrées de la phase 5 : 7 `provisional`, 15 `pending`.
   valider, sans aucun jour de 2020-2050 ; `eveningMonthWeek`, question.
 - Onze ouvertes au lot L1, toutes `pending` ; `newYearsEveConcurrence` et `concurrentUnderHighestRank` ont leur point de
   décision depuis L7 ; sept autres, que consultent les textes d'une heure, ont le leur depuis leur lot, leurs jours et leur
-  impact depuis la réunion des huit heures ; les deux du Petit Office attendent L16. Détail :
+  impact depuis la réunion des huit heures ; les deux du Petit Office ont le leur depuis L16, sans impact à mesurer : une
+  seule option. Détail :
   [office.md](../office.md), section 13.
 - `concurrentUnderHighestRank`, `january12Scripture`, `saintJamesEpistleBeginning` et `aprilRogationLitanies` ont une
   recommandation autre que `do`. Aucune n'est appliquée : la question reste ouverte jusqu'à la réponse du
