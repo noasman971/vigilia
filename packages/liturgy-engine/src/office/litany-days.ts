@@ -7,14 +7,14 @@
  * - Litanies majeures : le 25 avril ; le mardi suivant si c'est le dimanche ou le lundi de Pâques (CR n. 80, 84).
  * - Rogations : DO les dit aussi quand elles tombent en avril (« Laudes Litania » dans une [Rule]), jamais en mai. Le Code
  *   ne met rien dans l'office (n. 88, 90) : question ouverte `aprilRogationLitanies`.
- * - Petit Office : jamais aux litanies majeures (l. 342) ; aux Rogations d'avril, comme DO, par la règle de l'Écriture
+ * - Petit Office : jamais aux litanies majeures (l. 346) ; aux Rogations d'avril, comme DO, par la règle de l'Écriture
  *   du jour (l. 364). Même question.
  */
 import { decideWithTrace } from '../calendar/calendar-decisions.ts';
 import { noteRuleOnce } from '../explanation/note-rule-once.ts';
 import type { HourContext, HourOffice, HourOfficeBase } from './office-types.ts';
 
-/** Litanies majeures (`$flag`, l. 342-348) : 25 avril, ou mardi de Pâques. */
+/** Litanies majeures (`$flag`, l. 344-350) : 25 avril, ou mardi de Pâques. */
 function isGreaterLitaniesDay({ date, dayOfWeek, week }: HourOffice): boolean {
   if (date.month !== 4) return false;
   const isInEasterWeek = /Pasc0/.test(week);

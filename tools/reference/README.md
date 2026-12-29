@@ -1222,7 +1222,8 @@ La même comparaison, avec l'oracle du Petit Office (`liturgie:oracle -- --hours
 - **Plages** : 2028, 2035 et 2038 par défaut ; `--from` et `--to` pour une autre, si l'oracle l'a.
 - **Rapport** : `little-office.json` dans `--output`, à côté de `whole-hours.json` ; avec des textes, jamais versionné.
 
-Mesure : **à compléter** (nombre d'heures égales par heure, durée, différences).
+Mesure (29 décembre 2026) : 8 768 heures égales sur 8 768, 1 096 à chacune des huit heures, aucune différence ; 14 s par année,
+les trois lancées ensemble.
 
 ## Mesure de performance (`liturgie:mesurer`)
 

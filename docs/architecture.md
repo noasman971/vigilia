@@ -404,5 +404,5 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 - `content/original/` : textes de l'association, relus (phase 7).
 - Durée d'un jour et d'une messe sur un vrai téléphone : pas encore mesurée. `createLiturgicalEngine` (ADR 0008,
   section 3.5) n'est pas écrit : l'app garde elle-même ses derniers résultats (`liturgy/engine.ts`).
-- Petit Office (phase 5), rappels des prières (phase 6), français de la messe (phase 7), verrou du carnet et coffre d'Android (phase 8).
+- Rappels des prières (phase 6), français de la messe (phase 7), verrou du carnet et coffre d'Android (phase 8).
 - Site Astro dans `apps/website` (phase 11).

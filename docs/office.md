@@ -1507,12 +1507,8 @@ les mêmes fournisseurs.
   1 044.
 
 **Preuves.** Par la commande du dépôt, `npm run liturgie:heures -- --votive C12` : office choisi, étiquettes, lignes et texte
-affiché des 8 768 heures de 2028 (bissextile), 2035 (Pâques le 25 mars) et 2038 (Pâques le 25 avril), politique de fidélité.
-Résultat : **à compléter**.
-
-[exécuté, 28 décembre 2026, script jetable] Office, règle, textes et texte affiché, les huit heures de 2024 (bissextile), 2026,
-2035 et 2038, face au Perl de DO (`--votive=C12`), politique de fidélité : 11 688 heures, un seul écart, les litanies du 30
-avril 2035, que le moteur ne disait pas encore ; il les dit depuis le 29 décembre (à confirmer par la commande ci-dessus).
+affiché de chaque heure de 2024 et 2028 (bissextiles), 2026, 2035 (Pâques le 25 mars) et 2038 (Pâques le 25 avril), politique de
+fidélité. Résultat [exécuté, 29 décembre 2026] : 14 616 heures égales sur 14 616, litanies du 30 avril 2035 comprises.
 
 [exécuté, 29 décembre 2026, script jetable] Jours des deux questions, 2020-2050 : 90, et 227 et 1 044 soirs, les mêmes sous
 la politique de fidélité et sous les réglages courants.
@@ -1578,8 +1574,8 @@ l'invitatoire (6.1).
 - Les parties hors du gabarit : relevées par l'oracle sur 2026 et les dates d'essai ; litanies, sur toutes les
   Laudes de 2020-2050 (lot L0). Une partie ajoutée une autre année serait comptée par l'oracle (`uncovered-lines`).
 - Propres locaux, votifs autres que le Petit Office : aucune heure essayée.
-- Petit Office : comparé à DO seulement ; aucun livre désigné, aucune rubrique lue. Années face à DO : 2024, 2026, 2035 et 2038
-  (section 12) ; 2028 : **à compléter**. Sous les réglages courants, aucune comparaison.
+- Petit Office : comparé à DO seulement ; aucun livre désigné, aucune rubrique lue. Années face à DO : 2024, 2026, 2028, 2035
+  et 2038 (section 12). Sous les réglages courants, aucune comparaison.
 - Les nombres de soirs de la section 3 viennent du moteur (scripts jetables des lots L6 et L7 ; jours des décisions :
   test avec la base). Les autres nombres de jours viennent des études, non remesurés par une commande du dépôt.
 - Les lignes de DO citées viennent des études ; relues au lot L1 : `hc` l. 958-1083, 1213-1316, 1340-1411, 1636-1650,

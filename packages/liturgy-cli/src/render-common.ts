@@ -25,7 +25,7 @@ import {
 export const COMPARED_YEARS = { first: 2020, last: 2050 } as const;
 
 /** Années où le Petit Office a été comparé à Divinum Officium (`docs/office.md`, section 12) : celles-là seulement. */
-export const LITTLE_OFFICE_COMPARED_YEARS: readonly number[] = [2024, 2026, 2035, 2038];
+export const LITTLE_OFFICE_COMPARED_YEARS: readonly number[] = [2024, 2026, 2028, 2035, 2038];
 
 /** Ligne écrite pour une année qui n'a pas été comparée (ADR 0008, section 9). */
 export const NOT_COMPARED_LINE = 'Non comparé à Divinum Officium pour cette année.';

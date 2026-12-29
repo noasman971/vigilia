@@ -102,7 +102,7 @@ Petit Office (`hour … --little-office` ; règles : `docs/office.md`, section 1
   ni couleur, ni office concurrent : il n'en a pas. L'office du jour ne change pas : la même commande sans l'option le donne.
 - Ses deux questions, `littleOfficeTeDeum` et `littleOfficeChristmasVespersPrayer`, n'ont qu'une option (`do`) : aucun bloc
   « Décision en attente », rien n'y diverge. `--explain` les montre à l'étape qui les consulte, avec leur état.
-- Il n'a été comparé à Divinum Officium qu'en 2024, 2026, 2035 et 2038 (`LITTLE_OFFICE_COMPARED_YEARS`). La ligne « Non
+- Il n'a été comparé à Divinum Officium qu'en 2024, 2026, 2028, 2035 et 2038 (`LITTLE_OFFICE_COMPARED_YEARS`). La ligne « Non
   comparé… » vient donc toutes les autres années, même en 2020-2050. Une année comparée de plus s'ajoute à cette liste.
 
 Hors de 2020-2050, une ligne le dit : « Non comparé à Divinum Officium pour cette année. »

@@ -61,7 +61,8 @@ C4, puis C5. Attendent sa réponse : C0 (outils de compilation à télécharger)
 - Calcul des huit heures mergé (PR `noasman971/vigilia#24`, merge `71acdb2`, 26 décembre 2026). Ensuite : L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
 - L16, Petit Office de la Sainte Vierge (`feature/petit-office`, 29 décembre 2026) : un livre à part, `computeLittleOfficeHour`
   (`office/little-office/`) ; `computeHour` ne change pas. Oracle : `liturgie:oracle -- --hours --votive C12`. Dans l'app :
-  `/office?livre=vierge`. Règles et écart voulu (litanies du 30 avril 2035, à confirmer par le propriétaire) : `docs/office.md`, section 12.
+  `/office?livre=vierge`. Égal à DO sur les 8 768 heures de 2028, 2035 et 2038 (`liturgie:heures -- --votive C12`). Règles : `docs/office.md`, section 12.
+  Au propriétaire : litanies des Rogations les 30 avril 2035 et 2046, dites aussi au Petit Office, comme DO (`aprilRogationLitanies`) ; aucun livre désigné.
   Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
 - Attend le propriétaire : ADR 0010, section 10 (points 17 à 35 : rubriques relevées par L2 à L6, L11 à L15 et la relecture des huit
   heures ; seuls 19 et 23 ont leur entrée au registre ; les autres suivent DO, même contre un Code explicite).

@@ -399,7 +399,7 @@ la fusion, en plus de `typecheck`, `lint`, `format:check` et `test`.
   (`C12…`, « ex C11 »), jamais ceux du jour ; aucune mémoire. `ruleLines.exCommune` vaut `null` : DO y laisse la règle
   du jour, mais ne la lit pas, les petites heures et Complies étant écrites en entier (`[Special …]`). Preuve : passe
   `--votive C12` de l'oracle sur trois années (2035, Pâques tôt ; 2038, Pâques tard ; 2028, bissextile), puis
-  `npm run liturgie:heures -- --votive C12` : résultat **à compléter**. Moteur fait (28 décembre 2026) :
+  `npm run liturgie:heures -- --votive C12` : 8 768 heures égales sur 8 768 (29 décembre 2026). Moteur fait (28 décembre 2026) :
   `src/office/little-office/`, et `computeLittleOfficeHour(date, hour, input)`, sœur de `computeHour`. La question du
   *Te Deum* est consultée à Matines seules, où il se dit. De l'Écriture du jour, `ruleLines.scripture`
   seule reste, sans aucun texte : DO en tire les litanies des Rogations d'avril ([office.md](../office.md), section 12).
