@@ -22,6 +22,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Un outil pour relire le français** (29 décembre 2026, issue 27) : `npm run relecture` ouvre dans le navigateur le latin et le français face à
+  face, pour accepter ou corriger, au clavier aussi. Sur l'ordinateur seulement ; les relectures sont signées, datées, et ne s'effacent jamais.
+  Un texte changé depuis sa relecture redevient à relire (`docs/relecture.md`).
 - **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905, le canon d'un paroissien de 1913 et
   le propre du *Missel des fidèles* de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3320 textes. Restent en
   latin saint Joseph au canon, ajouté en 1962, le *Communicántes* et le *Hanc ígitur* des grandes fêtes et de leurs octaves, et les fêtes

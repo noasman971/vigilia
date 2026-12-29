@@ -60,6 +60,7 @@ prie en latin ; l'onglet Bible montre le psautier (« La bibliothèque », plus 
 | `npm run contenu:app` | Copie la base et la bibliothèque publiques dans les actifs de l'app (`apps/mobile/assets/content/contenu.db`, `bibliotheque.db`, jamais versionnés) ; sans bibliothèque construite, en met une vide ; lancé seul par `start`, `android` et `ios` de l'app | non | **oui** |
 | `npm run contenu:app -- --prive` | Le même, avec la bibliothèque **privée** : pour un essai sur son propre téléphone | non | **oui** |
 | `npm run contenu:app -- --publique` | Remet la bibliothèque publique à la place de la privée | non | **oui** |
+| `npm run relecture -- <série>` | Ouvre une série de textes français à relire dans le navigateur, sur le poste seulement ([relecture.md](relecture.md)) ; `exemple` pour apprendre | non | **oui** |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium ; rapports dans `.cache/reference/fidelity` ; `-- --check` en CI (écarts classés, nombres et textes marqués de `tools/reference/expected-counts.json`) ; `-- --update-expected-counts` après un changement voulu | non | **oui** |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte (`--reference`, `--candidate`, `--output`) | non | **oui** (deux) |
 | `npm run liturgie:oracle` | Oracle du calendrier et de la messe : ce que calcule le moteur Perl de Divinum Officium, jour par jour (2020-2050 par défaut ; `-- --propers --ordinary`, exigés par la comparaison, `--from`, `--to`, `--force`, `--compare-fingerprints <fichier>`) ; sorties dans `.cache/reference/liturgy/oracle/`, jamais versionnées ; détail : [tools/reference/README.md](../tools/reference/README.md) | non | non (copie de Divinum Officium et Perl) |
@@ -204,8 +205,8 @@ biblique. Un texte absent s'affiche comme absent (latin seul).
 
 **Aujourd'hui** : la relecture de l'analyse des droits se note dans la fiche (champ `review`). La base a
 déjà ses colonnes de relecture **par texte** (`texts.reviewer`, `texts.reviewed_on`), vides en phase 1.
-Le fichier des relectures et l'outil local de relecture (latin, français, source, accepter ou corriger)
-arrivent en phase 7. Les relecteurs sont choisis par le propriétaire.
+L'outil local de relecture (latin, français, source, accepter ou corriger) et le fichier des relectures : [relecture.md](relecture.md).
+Les relectures n'entrent pas encore dans la base. Les relecteurs sont choisis par le propriétaire.
 
 ## Pièges connus
 

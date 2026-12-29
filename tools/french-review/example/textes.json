@@ -1,0 +1,45 @@
+{
+  "title": "Exemple, pour apprendre l'outil",
+  "sourceId": "exemple-remplissage",
+  "texts": [
+    {
+      "domain": "missa",
+      "file": "Tempora/Adv1-0",
+      "section": "Introitus",
+      "title": "Introït",
+      "page": "1",
+      "french": "[Remplissage] Cette phrase ne traduit pas le latin. Elle sert à apprendre l'outil : acceptez-la avec la touche A."
+    },
+    {
+      "domain": "missa",
+      "file": "Tempora/Adv1-0",
+      "section": "Oratio",
+      "title": "Collecte",
+      "page": "1",
+      "french": "[Remplissage] Cette phrase a une fote. Corrigez-la avec la touche C, puis enregistrez."
+    },
+    {
+      "domain": "missa",
+      "file": "Tempora/Adv1-0",
+      "section": "Graduale",
+      "title": "Graduel",
+      "french": null
+    },
+    {
+      "domain": "missa",
+      "file": "Tempora/Adv1-0",
+      "section": "Offertorium",
+      "title": "Offertoire",
+      "page": "1",
+      "french": "[Remplissage] Passez ce texte avec la flèche de droite, puis revenez-y avec la flèche de gauche."
+    },
+    {
+      "domain": "missa",
+      "file": "Tempora/Adv1-0",
+      "section": "Communio",
+      "title": "Communion",
+      "page": "1",
+      "french": "[Remplissage] Fermez l'outil ici, puis relancez-le : il s'ouvre au même endroit.\n[Remplissage] Une seconde ligne, pour voir."
+    }
+  ]
+}

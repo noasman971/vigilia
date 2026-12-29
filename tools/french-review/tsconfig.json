@@ -1,0 +1,10 @@
+{
+  // Outil Node : petit serveur local, lecture de la base, fichier des relectures.
+  // La page (src/page/page.ts) tourne dans le navigateur : tsconfig.page.json.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src", "test", "test-content"],
+  "exclude": ["src/page/page.ts"]
+}

@@ -1,0 +1,8 @@
+{
+  // Page de l'outil : elle tourne dans le navigateur, sans module de Node.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src/page"]
+}

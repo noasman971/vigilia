@@ -1,0 +1,327 @@
+/* Couleurs et police de l'app (apps/mobile/src/theme/tokens.ts) : le relecteur voit le texte comme on le priera. */
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/regular.ttf');
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  src: url('/italic.ttf');
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-weight: 600;
+  src: url('/semibold.ttf');
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f4efe4, #17130e);
+  --sheet: light-dark(#f9f5ec, #1e1912);
+  --block: light-dark(#ebe4d3, #241e16);
+  --chosen: light-dark(#dcd2bc, #3b3226);
+  --ink: light-dark(#1c1813, #ece3d0);
+  --soft: light-dark(#655c4d, #b3a68f);
+  --rubric: light-dark(#a01c1c, #e58a7a);
+  --line: light-dark(#c9bfaa, #3b3226);
+  --contour: light-dark(#7f7461, #85775f);
+  --focus: light-dark(#0a5a86, #9ccbe8);
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    1.1875rem/1.5 'EB Garamond',
+    Georgia,
+    serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+#text:focus {
+  outline: none;
+}
+#text {
+  scroll-margin-top: 3rem;
+}
+.soft {
+  color: var(--soft);
+}
+/* Pour un texte déclaré latin, EB Garamond écrit « v » à la place de « u ». Le relecteur doit voir les lettres de la base. */
+[lang='la'] {
+  font-feature-settings: 'locl' 0;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.75rem 2rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+label {
+  display: block;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  min-height: 2.75rem;
+  border: 1px solid var(--contour);
+  border-radius: 4px;
+}
+input,
+select,
+textarea {
+  background: var(--sheet);
+  padding: 0.25rem 0.75rem;
+  width: 100%;
+}
+
+.notice {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ground);
+  min-height: 2.8125rem;
+  padding: 0.5rem 1.5rem;
+}
+.notice.error,
+.warning {
+  color: var(--rubric);
+  font-weight: 600;
+}
+
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+  gap: 0 2rem;
+  padding: 0 1.5rem 2rem;
+}
+.list ol {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  max-height: calc(100vh - 19rem);
+  min-height: 8rem;
+  overflow: auto;
+}
+.list li button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: start;
+}
+.list li button:focus-visible {
+  outline-offset: -3px;
+}
+.list [aria-current] {
+  background: var(--chosen);
+}
+.list [aria-current] .soft {
+  color: inherit;
+}
+
+/* Les deux langues se font face, comme dans un missel. */
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 1.25rem 0;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+}
+.page > section {
+  padding: 1.25rem 1.5rem 1.5rem;
+  min-width: 0;
+}
+.page > section + section {
+  border-inline-start: 1px solid var(--rubric);
+}
+.page p {
+  font-size: 1.375rem;
+  line-height: 1.45;
+  margin-top: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.said {
+  white-space: pre-wrap;
+}
+.page .rubric,
+.page .heading,
+.page .call {
+  color: var(--rubric);
+}
+.page .rubric {
+  font-size: 1.1875rem;
+  font-style: italic;
+}
+.page .heading {
+  font-weight: 600;
+}
+.absent {
+  color: var(--rubric);
+  font-style: italic;
+}
+details {
+  margin-top: 1.25rem;
+}
+summary {
+  padding-block: 0.625rem;
+  color: var(--soft);
+  cursor: pointer;
+}
+pre {
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#correction,
+#corrected-view {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+textarea {
+  display: block;
+  margin-top: 0.5rem;
+  min-height: 14rem;
+  font-size: 1.375rem;
+  line-height: 1.45;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.status.accepted,
+.status.corrected {
+  font-weight: 600;
+}
+.outdated {
+  margin-top: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--block);
+}
+.outdated h3 {
+  margin-top: 0.75rem;
+}
+dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  margin: 0.5rem 0 0;
+}
+dt {
+  color: var(--soft);
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+}
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--block);
+  border-top: 1px solid var(--line);
+}
+.deciding,
+.moving {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.actions button {
+  padding: 0.25rem 1.25rem;
+  background: var(--sheet);
+  cursor: pointer;
+}
+.actions .primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ground);
+}
+.actions button:disabled {
+  background: none;
+  border-color: var(--line);
+  color: var(--soft);
+  cursor: default;
+}
+kbd {
+  font: inherit;
+  margin-inline-start: 0.5rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .list ol {
+    max-height: 14rem;
+  }
+}
+@media (max-width: 44rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page > section + section {
+    border-inline-start: 0;
+    border-top: 1px solid var(--rubric);
+  }
+  .actions {
+    position: static;
+  }
+}
