@@ -26,6 +26,8 @@ const VERSE_COUNTS: Readonly<Record<string, number>> = {
 };
 /** Ordre du choix dans l'app. */
 const BIBLE_IDS = Object.keys(VERSE_COUNTS);
+/** Bibles de la bibliothèque publique, dans le même ordre. */
+const PUBLIC_BIBLE_IDS = ['fillion', 'crampon-1894', 'glaire'];
 
 const hasFolder = (id: string) =>
   [PATHS.versionedLibraryTexts, PATHS.privateLibraryTexts].some((directory) =>
@@ -94,7 +96,7 @@ describe('clone du dépôt, comme en CI', { timeout: 300_000 }, () => {
     const [content] = readColumn(path, "SELECT content FROM documents WHERE name = 'sources'");
     const entered = (JSON.parse(String(content)) as { id: string }[]).map(({ id }) => id);
     expect(entered.sort()).toEqual([...VERSIONED_SOURCE_IDS].sort());
-    expect(readRows(path, COUNT_VERSES)).toEqual([['glaire', VERSE_COUNTS.glaire]]);
+    expect(readRows(path, COUNT_VERSES)).toEqual(PUBLIC_BIBLE_IDS.map((id) => [id, VERSE_COUNTS[id]]));
     expect(listProblems(path)).toEqual([]);
   });
 });
@@ -176,7 +178,7 @@ describe.skipIf(isMissing)('bibliothèque publique', { timeout: 300_000 }, () =>
     const entered = (JSON.parse(String(content)) as { id: string }[]).map(({ id }) => id);
     expect(entered.length).toBeGreaterThan(0);
     expect(entered.filter((id) => !publishable.includes(id))).toEqual([]);
-    expect(readColumn(path, 'SELECT id FROM bibles')).toEqual(['glaire']);
+    expect(readColumn(path, 'SELECT id FROM bibles ORDER BY position')).toEqual(PUBLIC_BIBLE_IDS);
     expect(readColumn(path, "SELECT name FROM documents WHERE name IN ('rosary', 'devotions')")).toEqual([]);
     expect(listProblems(path)).toEqual([]);
   });
@@ -190,7 +192,8 @@ describe.skipIf(isMissing)('bibliothèque publique', { timeout: 300_000 }, () =>
     writeFileSync(file, JSON.stringify({ ...sheet, rightsStatus: 'a_clarifier' }));
     const { path, lines } = assemble('public', { sourcesDirectory });
     expect(lines).toContain('bible-glaire : statut « a_clarifier », hors de la bibliothèque publique.');
-    expect(readColumn(path, 'SELECT count(*) FROM verses')).toEqual([0]);
+    const others = PUBLIC_BIBLE_IDS.filter((id) => id !== 'glaire');
+    expect(readRows(path, COUNT_VERSES)).toEqual(others.map((id) => [id, VERSE_COUNTS[id]]));
     expect(readColumn(path, "SELECT name FROM documents WHERE name LIKE 'commentary/vigouroux/%'")).toEqual(
       [],
     );
