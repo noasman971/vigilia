@@ -649,7 +649,7 @@ describe('iPhone sans code à la première note, code posé ensuite', () => {
   });
 });
 
-describe('clé emballée, rendue par le gardien (Android, lot C6)', () => {
+describe('clé emballée, rendue par le gardien (Android)', () => {
   /** Emballage simulé : l'entrée renversée. Le téléphone ne garde rien d'autre. */
   const wrap = (text: string) => new Uint8Array(Buffer.from(text).reverse());
   const createWrappingKeeper = () => {
@@ -1038,7 +1038,7 @@ describe('rien ne sort', () => {
   });
 });
 
-describe('un build sans gardien (Android, avant le lot C6)', () => {
+describe('un build sans gardien (Android, sans le module `device-guard`)', () => {
   test('dit qu’il ne peut pas, et n’a rien pour écrire', async () => {
     const vault = createMissingVault();
     expect(vault.protection).toBe('missing');

@@ -268,7 +268,7 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 | Réglages, neuvaines, dernière place dans la messe, dans l'office et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
 | Surlignages, signets et notes de la Bible (`bible-notes.v2`), écran « Moi » (`personal.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 26 décembre 2026 |
 | Lectio, commentaire choisi, rappel de confession, lieu d'où l'on cherche une église (`diary.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 28 décembre 2026 |
-| Examen, cahier, date de la dernière confession | Coffre chiffré, `vault/vault.db` dans les documents de l'app ; sa clé est dans le trousseau. Un build Android n'en a pas encore : tout reste dans `diary.v1`, en clair | La clé d'abord, puis les fichiers. Dans une sauvegarde seulement si la personne le demande |
+| Examen, cahier, date de la dernière confession | Coffre chiffré, `vault/vault.db` dans les documents de l'app ; sa clé est dans le trousseau. App Android compilée : la clé est emballée par le Keystore (`modules/device-guard`) et rangée dans `vault.db` ; codé, jamais compilé. Sans ce module, tout reste dans `diary.v1`, en clair | La clé d'abord, puis les fichiers. Dans une sauvegarde seulement si la personne le demande |
 | Derniers horaires reçus de Confessio (`churches-update.v1`) | Même base `preferences` | Avec les réglages. Hors de la sauvegarde |
 | Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | Au retour dans l'app, après « Je me suis confessé », à l'ouverture suivante, à l'envoi suivant, et par « Effacer mes données » ; aussitôt si l'envoi échoue |
 | Image d'un verset envoyée | Cache de l'app, dossier `images` | À l'envoi suivant, à l'ouverture suivante, et par « Effacer mes données » |
@@ -406,5 +406,5 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 - `content/original/` : textes de l'association, relus (phase 7).
 - Durée d'un jour et d'une messe sur un vrai téléphone : pas encore mesurée. `createLiturgicalEngine` (ADR 0008,
   section 3.5) n'est pas écrit : l'app garde elle-même ses derniers résultats (`liturgy/engine.ts`).
-- Rappels des prières (phase 6), français de l'office (phase 7), verrou du carnet et coffre d'Android (phase 8).
+- Rappels des prières (phase 6), français de l'office (phase 7), verrou du carnet, et essais du coffre d'Android (phase 8).
 - Site Astro dans `apps/website` (phase 11).

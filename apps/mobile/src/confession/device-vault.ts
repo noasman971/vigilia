@@ -5,9 +5,11 @@ import { Directory, File, Paths } from 'expo-file-system';
 import type * as SecureStoreModule from 'expo-secure-store';
 import { openDatabaseSync } from 'expo-sqlite';
 import { Platform } from 'react-native';
+import { findDeviceGuard } from '../../modules/device-guard';
+import { createKeystoreKeeper } from './keystore-keeper';
 import { NONCE_BYTES, TAG_BYTES, type VaultCipher } from './sealed-box';
 import { createSecureStoreKeeper, hasPhoneCode } from './secure-store-keeper';
-import { createMissingVault, createVault } from './vault';
+import { createClosedVault, createMissingVault, createVault } from './vault';
 import { createVaultBase, type VaultFile } from './vault-base';
 import { findVaultProtection, type Vault, type VaultContent } from './vault-port';
 import type { PhoneSystem } from './vault-session';
@@ -68,6 +70,12 @@ function createDeviceFile(): VaultFile {
   };
 }
 
+/** Coffre d'un build qui n'a pas de quoi garder la clé. Celui qu'un autre build a écrit reste fermé, et se dit. */
+export function createVaultWithoutKey<Content>(): Vault<Content> {
+  const file = createDeviceFile();
+  return file.exists() ? createClosedVault(createVaultBase(file)) : createMissingVault();
+}
+
 /**
  * Crée le coffre de l'app : un seul, gardé tant qu'elle vit.
  * @param content Ce qu'il garde.
@@ -78,16 +86,19 @@ export function createDeviceVault<Content>(
   askForCode?: () => Promise<boolean>,
 ): Vault<Content> {
   const system = Platform.OS as PhoneSystem;
-  const protection = findVaultProtection(system, isRunningInExpoGo(), __DEV__);
-  if (protection === 'missing') return createMissingVault();
+  const guard = system === 'android' ? findDeviceGuard() : null;
+  const protection = findVaultProtection(system, isRunningInExpoGo(), __DEV__, guard !== null);
+  if (protection === 'missing') return createVaultWithoutKey();
+  const base = createVaultBase(createDeviceFile());
+  const common = { protection, content, cipher: deviceCipher, base };
+  if (protection === 'phoneKey' && guard !== null) {
+    return createVault({ ...common, keeper: createKeystoreKeeper(guard, base.hasRow) });
+  }
   // Un `import` en tête du fichier arrêterait un build Android, qui n'a pas ce module.
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const store = require('expo-secure-store') as typeof SecureStoreModule;
   return createVault({
-    protection,
-    content,
-    cipher: deviceCipher,
+    ...common,
     keeper: createSecureStoreKeeper(store, system, askForCode ?? (() => hasPhoneCode(store))),
-    base: createVaultBase(createDeviceFile()),
   });
 }

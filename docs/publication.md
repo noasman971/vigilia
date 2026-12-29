@@ -65,8 +65,10 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 ### Vie privée et dons
 
 - [ ] Page de confidentialité relue par une personne compétente (voir [vie-privee.md](vie-privee.md)).
-- [ ] **Avant tout build Android diffusé** : le module qui garde la clé du coffre (ADR 0013, lot C6). Sans lui, l'examen, le cahier et la date
-      de confession restent en clair dans les préférences.
+- [ ] **Avant tout build Android diffusé** : le module qui garde la clé du coffre (ADR 0013, lot C6, `device-guard`), compilé, puis essayé.
+      Il est **codé, jamais compilé**. Sans lui, l'examen, le cahier et la date de confession restent en clair dans les préférences. À faire :
+      les huit essais de l'« État des lots » de l'ADR 0013, dont la mise à jour d'une app qui avait des notes en clair, en Release, et sur
+      Android 11 ou plus ancien ; et le manifeste comparé avant et après, sans permission de plus.
 - [ ] **Coffre essayé sur de vrais téléphones** : iPhone avec et sans code, nouvel iPhone, effacement.
 - [ ] **Horaires de Confessio** : l'app appelle `confessio.fr`, qui voit l'adresse IP. À dire dans la page de confidentialité et dans les
       formulaires des stores.

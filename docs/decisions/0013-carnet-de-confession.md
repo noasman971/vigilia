@@ -7,6 +7,7 @@
 - **27 décembre 2026, décidé par Nadleycode** : sur la branche de sa maquette, le coffre du lot C2 garde l'examen, le cahier et la date de
   confession de ses écrans, et l'effacement (section 9) est codé (ADR 0015, « Examen, cahier et date de confession »). Les points de la
   section 13 restent ouverts.
+- **29 décembre 2026** : la clé d'Android (lot C6, en partie) est codée, jamais compilée (section 12, « État des lots »).
 - **28 décembre 2026** : dépassé par endroits, voir l'[ADR 0016](0016-le-melange-des-deux-versions.md) et les notes de ce jour
   (menace 14, lot C7, point 13).
 - Phase : 8, « Bible, confession et bibliothèque » (spécification, sections 1, 3, 6 et 7)
@@ -233,8 +234,9 @@ Base `vault.db`, seule dans le dossier `vault/`. Une table, une ligne :
 - **Chiffre** : AES-256-GCM. Nonce tiré au hasard à chaque écriture, par `expo-crypto`, jamais fourni par l'app.
 - **Donnée liée** (`additionalData`) : nom et version du format, `vigilia-vault/1`. Un bloc d'un autre format est refusé.
 - **Relu avant d'être écrit** : l'app rouvre le bloc qu'elle vient de sceller, et compare. Il va remplacer le seul qui existe.
-- **Octets mis à zéro** : le clair, scellé ou rouvert, et chaque copie de la clé, dès qu'ils ne servent plus. Les chaînes, non :
-  JavaScript ne le permet pas.
+- **Octets mis à zéro** : le clair, scellé ou rouvert, et chaque copie de la clé que le code de Vigilia tient, dès qu'ils ne servent plus.
+  Les chaînes, non : JavaScript ne le permet pas. Sur Android, une copie de plus échappe à l'app : l'entrée déballée que le module rend à
+  Expo, à l'ouverture et avant chaque note (lu dans le code d'Expo). Elle ne quitte pas la mémoire de l'app.
 - **Écriture** : SQLite remplace la ligne en une transaction ; une coupure laisse l'ancienne. `secure_delete` allumé.
 - **Limite** : 64 Ko de clair. Au-delà, l'app refuse la suite et le dit, sans rien perdre.
 - **Bloc abîmé** : AES-GCM le refuse. L'app dit que le carnet ne s'ouvre pas ; elle ne montre jamais un texte partiel.
@@ -414,7 +416,7 @@ préférences.
 |---|---|---|
 | 0 | Poser la marque « effacement commencé » dans les préférences (`vault-erasure.v1`). Tant qu'elle existe, **toute écriture du carnet est refusée** | Une coupure se répare au lancement suivant, et ne passe pas pour une clé perdue |
 | 1 | Annuler l'écriture prévue, attendre la fin de celle qui court, avec un délai (section 12, lot C2) ; fermer la base | Sinon une écriture en retard recréerait un carnet. `expo-sqlite` refuse d'effacer une base ouverte (vérifié). Le texte ouvert reste en mémoire jusqu'à l'étape 2 : si elle échoue, rien n'est perdu. Effacer ne passe donc **jamais** par la fermeture ordinaire, qui scelle d'abord |
-| 2 | Android : détruire la clé du Keystore. iOS : ôter l'entrée du trousseau, puis la relire. Ensuite, oublier le texte et la clé | **Dès ici, les notes sont illisibles**, vieilles copies comprises. Sur Android, la réussite est l'absence d'erreur de `deleteEntry` ; `containsAlias` ne prouve rien (section 6). Limite d'iOS : menace 12 |
+| 2 | Android : détruire la clé du Keystore. iOS : ôter l'entrée du trousseau, puis la relire. Ensuite, oublier le texte et la clé | **Dès ici, les notes sont illisibles**, vieilles copies comprises. Sur Android, `deleteEntry` peut se taire sur une clé qui reste : née sous Android 7 ou 8, sur un téléphone passé à Android 9 (lu dans le code d'Android). Le module redemande donc la clé par `getKey`, et refuse s'il l'a encore ; `containsAlias` ne prouve rien (section 6). Limite d'iOS : menace 12 |
 | 3 | Effacer `vault.db` et ses fichiers voisins (`-journal`, `-wal`, `-shm`), puis le dossier `vault/` | `deleteDatabaseAsync` ôte les quatre (vérifié). Sur Android, il se tait si un fichier voisin résiste, et refuse d'agir si la base n'est déjà plus là (vérifié) : à la reprise, ôter les voisins un à un avec `expo-file-system`, déjà installé |
 | 4 | Constater que le dossier n'existe plus | Ne rien dire sans l'avoir constaté |
 | 5 | Ôter la marque, puis le dire | |
@@ -455,7 +457,7 @@ Conditions :
 
 | N° | Essai | Geste | Attendu |
 |---|---|---|---|
-| E1 | **Contrôle de la recherche** | Donner à `scripts/search-marker.mjs` un fichier fabriqué où le témoin est caché en UTF-8, UTF-16, hexadécimal et base64 (ses trois écritures), et la vraie clé d'un bloc en octets, en hexadécimal et en base64 | Tout est **trouvé**. Sinon, E2 ne prouve rien |
+| E1 | **Contrôle de la recherche** | Donner à `scripts/search-marker.mjs` un fichier fabriqué où le témoin est caché en UTF-8, UTF-16, hexadécimal et base64 (ses trois écritures), et la vraie clé d'un bloc en octets, en hexadécimal et en base64 ; coupés en lignes, écrits en UTF-16, et codés deux fois | Tout est **trouvé**. Sinon, E2 ne prouve rien |
 | E2 | **Fichiers illisibles hors de l'app** | Écrire le témoin, fermer, arrêter l'app, la rouvrir et **relire le témoin** ; copier les fichiers ; lancer la recherche. Elle essaie comme clé chaque suite de 32 octets, sous ces trois formes, des fichiers nouveaux ou changés depuis `vide.tar` | Le témoin se relit dans l'app, et n'est dans aucun fichier. Aucune suite n'ouvre le bloc. Bloc de 4 096 octets ou un multiple, plus 28 |
 | E3 | La base seule ne sert à rien | Désinstaller, réinstaller, remettre l'ancien `vault.db`, ouvrir le carnet | « … ne retrouve pas la clé de ces notes ». Si elles s'ouvrent, la clé est dans le code ou dans le fichier |
 | E4 | Journaux | `adb logcat -d > journal.txt` après avoir écrit, fermé, rouvert, perdu la clé, effacé | Ni témoin, ni « confession », ni « carnet » |
@@ -584,7 +586,7 @@ Ce que ce lot a trouvé, à régler plus loin :
 | `secure-store-keeper.ts` | La clé dans le trousseau, avec la classe d'accès du point 14 à chaque écriture |
 | `device-vault.ts` | Le lien avec `expo-crypto`, `expo-sqlite` et `expo-secure-store` |
 
-- **Un build Android ne garde rien** avant le lot C6 : le coffre se dit indisponible et n'écrit rien. `expo-secure-store` n'y entre même
+- **Une app Android compilée ne garde rien** sans le module du lot C6 : le coffre se dit indisponible et n'écrit rien. `expo-secure-store` n'y entre même
   pas : `package.json` l'exclut de la liaison automatique, pour Android seulement. Expo Go a le sien : on y essaie, en développement.
   Vérifié avec `expo-modules-autolinking` ; pas encore dans un build (C0).
 - **Permissions inchangées** : le projet Android que fait `expo prebuild` est le même, octet pour octet, avec et sans les deux paquets.
@@ -649,6 +651,53 @@ Ce que ce lot a trouvé, à régler plus loin :
 | Carnet écrit par une version plus récente de l'app | « Indisponible », code `NEWER_FORMAT`, sans jamais proposer d'effacer | C5 : une phrase qui dise de mettre l'app à jour ; mots à valider |
 | Un build d'iPhone sans le module du lot C6 aurait un coffre, sans cache d'écran ni exclusion des sauvegardes | Le contrat le dit ; le coffre ne le refuse pas | C5 : refuser d'ouvrir |
 
+**C6, la clé d'Android seulement : codé le 29 décembre 2026, jamais compilé ni essayé sur un téléphone.** Le cache d'écran, le champ
+discret et l'exclusion des sauvegardes d'iOS, du même lot, ne sont pas commencés.
+
+| Fichier | Rôle |
+|---|---|
+| `modules/device-guard/android/…/DeviceGuardModule.kt` | Emballe, déballe, détruit, avec une clé AES-256 du Keystore. Manifeste vide : aucune permission |
+| `modules/device-guard/contract.ts`, `index.ts` | Son contrat, et de quoi le chercher (`requireOptionalNativeModule`) : Expo Go et iOS ne l'ont pas |
+| `src/confession/keystore-keeper.ts` | Le gardien : il relit ce qu'il vient d'emballer, et n'autorise une clé neuve que si `vault.db` n'a pas de ligne |
+| `scripts/search-marker.mjs` | L'outil des essais E1, E2 et E7. **E1 est passé** : c'est un test (`test/scripts/search-marker.test.ts`) |
+
+- **Bloc emballé** : nonce du Keystore (12 octets), entrée de la clé chiffrée, marque (16 octets). L'enveloppe des notes ne change pas.
+- **La clé n'est liée à rien** : ni empreinte, ni visage, ni code, ni téléphone déverrouillé.
+- **Clé disparue du Keystore, carnet ouvert : décidé.** Avant chaque note, le coffre redemande au Keystore de déballer la clé. S'il la dit
+  absente, la note **n'est pas dite gardée** (`KEY_ABSENT`), et rien ne s'écrit : ni ligne, ni clé neuve. Elle reste à l'écran, et l'app
+  réessaie. En créer une autre à ce moment aurait sauvé les notes ouvertes ; mais Android 11 et avant dit aussi « absente » pendant une
+  panne, et une clé neuve prendrait alors la place de la bonne. Une panne dite comme telle n'empêche pas d'écrire, avec la clé emballée
+  d'avant. Prix : si la clé est vraiment perdue, ce qui est à l'écran se perd en fermant l'app.
+- **Clé remplacée** (le Keystore refuse le bloc deux fois, carnet ouvert) : l'entrée se remballe avec celle qui y est.
+- **Clé emballée abîmée** : « abîmé », et non « réessayez » sans fin. Il faut deux refus de suite ; toute autre erreur est une panne.
+- **Effacement refusé** : le coffre relit la clé emballée dans la base pour savoir si « rien n'a changé ». Avant, il aurait toujours
+  répondu « pas fini » sur Android.
+- **Clé dite absente à l'ouverture** : l'écran ne proposait que « Repartir de zéro ». Il propose aussi « Réessayer », et sa phrase le
+  conseille d'abord, comme la section 6 le demande (**mots à valider**). « Repartir de zéro » rouvre le coffre une dernière fois avant
+  d'effacer : si la panne est finie, tout revient ; si le téléphone ne répond plus, rien ne s'efface.
+- **Build sans le module, sur un téléphone qui a déjà un coffre** : le coffre est dit fermé, jamais absent. Sinon les notes suivantes iraient
+  en clair dans les préférences, et « Effacer mes données » dirait effacé un coffre toujours là. L'effacement ôte alors les fichiers, et
+  répond « pas fini » : la clé attend un build qui sache la détruire.
+- **Anciennes notes en clair** : `companion/diary-store.ts` les passe au coffre, sans changement. Essayé avec un faux Keystore et
+  des préférences en mémoire : notes relues, plus rien en clair dans la valeur gardée. Ce qu'il en reste dans les fichiers de la vraie
+  base des préférences et dans son journal, seul l'essai 3 le dira ; coupure à chaque étape de la première écriture, et panne : l'ancienne copie reste, et passe ensuite.
+- **Ce que les tests ne voient pas** : la CI ne compile pas ce module. Ceux de Node emploient un faux Keystore, et `device-guard.test.ts` ne
+  fait que lire le code Kotlin et vérifier qu'Expo le trouve.
+
+**À faire avant de dire « chiffré » sur Android**, sur un téléphone ou l'émulateur, avec une phrase inventée :
+
+| N° | Essai | État |
+|---|---|---|
+| 1 | Écrire, arrêt forcé, rouvrir : la phrase est là | Pas fait |
+| 2 | Copier les fichiers de l'app : la phrase n'est nulle part (E2) | Pas fait ; l'outil est prêt |
+| 3 | Installer par-dessus une version qui gardait tout en clair | Pas fait |
+| 4 | Désinstaller, réinstaller, remettre l'ancien `vault.db` (E3) | Pas fait |
+| 5 | « Effacer mes données », puis remettre l'ancien `vault.db` (E7, E8b) | Pas fait |
+| 6 | Arrêter l'app pendant une écriture, puis pendant un effacement (E10) | Pas fait |
+| 7 | Ajouter une empreinte, changer le code, redémarrer | Pas fait |
+| 8 | Essai 1 en Release, et sur Android 11 ou plus ancien | Pas fait |
+| — | Manifeste fusionné par Gradle, avant et après : aucune permission de plus | Pas fait |
+
 - `package.json` et `app.json` servent à T, C2 et C4 : ces lots ne se font jamais en même temps.
 - Relecture : **deux angles** pour C2, C3, C4 et C6 (cryptographie et vie privée) ; un tour ailleurs.
 - Une dépendance de plus par paquet : `expo-crypto`, `expo-secure-store`, `expo-local-authentication`, toutes sous MIT, toutes
@@ -688,7 +737,7 @@ téléchargés (lot C0, section 12).
 **Pas prouvé**
 - Tout le comportement sur un vrai téléphone. Le lot T n'est prouvé que sur ses fichiers, le lot C1 que par des fonctions pures. Le
   lot C2 a passé son aller et retour à l'émulateur, dans Expo Go ; rien sur iPhone, où la clé ne tient qu'à des tests simulés.
-- Le module Android de la clé : il n'est pas écrit, et la fréquence des pannes du Keystore n'est pas connue.
+- Le module Android de la clé : il est écrit, jamais compilé ; la fréquence des pannes du Keystore n'est pas connue.
 - Que lâcher la clé native efface sa mémoire : le système la reprend, rien ne dit qu'il la remet à zéro.
 - Le cache d'iOS posé avant l'image que prend le système.
 - Le respect, par chaque clavier, de la demande de ne pas apprendre.

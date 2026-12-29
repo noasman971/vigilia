@@ -21,7 +21,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Angélus et *Regina cæli* | Une seule page : celui du jour, l'autre à une touche. Le texte de l'Angélus manque à la base : sans la bibliothèque, le *Regina cæli* seul, sans choix |
 | Neuvaines | Une fête à venir, transfert compris, ou aucune ; les prières de chaque jour. L'écran dit le jour, d'après la date. Trois au plus ; finie, une neuvaine s'efface |
 | Lectio divina | La Bible en 260 jours, en quatre temps : lire, méditer, prier, contempler. Le plan de la bibliothèque, sinon celui que l'app calcule. Demande une Bible en français |
-| Confession | L'examen de conscience (avec la bibliothèque), « Se confesser pas à pas », le cahier, le rappel. L'examen, le cahier et la date de la dernière confession sont chiffrés ([vie-privee.md](../../docs/vie-privee.md)) |
+| Confession | L'examen de conscience (avec la bibliothèque), « Se confesser pas à pas », le cahier, le rappel. L'examen, le cahier et la date de la dernière confession sont chiffrés ; pas prouvé sur une app Android compilée ([vie-privee.md](../../docs/vie-privee.md)) |
 | Où se confesser | Les églises proches et leurs horaires, un filtre pour la messe traditionnelle ([eglises.md](../../docs/eglises.md)). Avec la bibliothèque ; sans fond de carte aujourd'hui, donc la liste seule |
 | Livres, Les saints | L'étagère des livres et les vies de saints. Avec la bibliothèque |
 | Réglages | Lumière, texte, langue, messe, chapelet, confort, noms du pape et de l'évêque, diocèse ([dioceses.md](../../docs/dioceses.md)), sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer. Un réglage dont les textes manquent ne se montre pas |
@@ -40,7 +40,8 @@ Le design : [design-system.md](../../docs/design-system.md), [ADR 0015](../../do
 | Texte de l'Angélus, en latin | 6 | Rien : sans la bibliothèque, sa page montre le *Regina cæli* ; avec elle, l'Angélus en français seulement |
 | Gestes de la messe, consignes du servant | 7 | Rien : ces réglages ne se montrent que si la bibliothèque a le missel. Son accord est à demander |
 | Français des heures | 7 | Rien |
-| Verrou du cahier, contenu caché dans l'aperçu des apps | 8 | Rien. Un build Android garderait l'examen et le cahier en clair ([vie-privee.md](../../docs/vie-privee.md)) |
+| Verrou du cahier, contenu caché dans l'aperçu des apps | 8 | Rien |
+| Coffre d'une app Android compilée | 8 | Codé (`modules/device-guard`), jamais compilé ni essayé ([vie-privee.md](../../docs/vie-privee.md)) |
 
 Un texte absent s'affiche absent. L'app n'en invente aucun.
 
@@ -149,6 +150,9 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 À côté de `src/`, `plugins/` change le projet natif au moment de le créer. `with-no-data-transfer.ts` exclut les données de l'app des
 sauvegardes et des transferts d'Android ; il reste le premier de la liste d'`app.json`, pour s'appliquer en dernier.
 `with-firebase-off` interdit à Firebase, venu avec `expo-notifications`, de démarrer seul.
+
+`modules/device-guard` est un module natif à nous, en Kotlin, pour Android seulement et sans aucune permission : une clé du Keystore, qui
+n'en sort pas, emballe celle du coffre. `npx expo run:android` le trouve seul. Expo Go ne l'a pas, et s'ouvre quand même.
 
 Relire le manifeste sans compiler : copier l'app hors du dépôt, puis, depuis cette copie, `node ../node_modules/expo/bin/cli prebuild
 --platform android --no-install`, avec `EXPO_OFFLINE=1` et `EXPO_NO_TELEMETRY=1`. Sous Windows, `node_modules` se place **à côté** de
@@ -289,6 +293,10 @@ gravure : [ASSETS.md](ASSETS.md).
 --platform android --output-dir dist`) : code, base, polices, reste. Avec `--check`, il échoue au-dessus d'un plafond de
 `export-budget.json` ; il refuse aussi une base qui n'est pas publique. La CI le fait. `dist` contient des textes : ne pas le partager.
 
+`node scripts/search-marker.mjs <vide> <apres>` cherche une phrase témoin et la clé du coffre dans les fichiers pris sur un téléphone
+d'essai (ADR 0013, section 10, essais E1, E2 et E7). `<vide>` : ces fichiers avant la première note ; `<apres>` : ensuite. Code 0,
+introuvable ; 1, trouvé ; 2, la recherche ne prouve rien. Jamais avec de vraies notes.
+
 ## Configuration (`app.json`)
 
 - **Identifiants provisoires** : `ios.bundleIdentifier` et `android.package` valent `org.vigilia.app`. Ils ne
@@ -318,10 +326,10 @@ gravure : [ASSETS.md](ASSETS.md).
   second React. `react-dom` n'entre pas dans le bundle Android.
 - `npx expo install` reformate `app.json`, y ajoute parfois un greffon (celui d'`expo-sharing` ne fait rien sans option :
   ôté), et peut récrire d'autres entrées de `package-lock.json`. Relire les deux diffs, et n'y garder que le nouveau paquet.
-- Un module absent d'Expo Go demanderait un **build de développement** (`expo-dev-client`). Rien n'en a besoin aujourd'hui : le coffre
-  se chiffre avec `expo-crypto`, et sa clé va dans le trousseau par `expo-secure-store`, deux modules d'Expo Go.
-- `expo-secure-store` est exclu de l'app Android compilée (`expo.autolinking`, dans `package.json`). Un build Android n'a donc pas
-  encore de coffre : lot C6 de l'[ADR 0013](../../docs/decisions/0013-carnet-de-confession.md).
+- Un module absent d'Expo Go demande une app compilée (`npx expo run:android`). Un seul l'est : `modules/device-guard`, qui garde la clé
+  du coffre sur Android. Dans Expo Go, cette clé va dans `expo-secure-store`, pour essayer seulement.
+- `expo-secure-store` est exclu de l'app Android compilée (`expo.autolinking`, dans `package.json`), et doit le rester : lire peut y
+  détruire la clé. Lot C6 de l'[ADR 0013](../../docs/decisions/0013-carnet-de-confession.md).
 
 ## Vérifié, pas testé
 
