@@ -23,7 +23,11 @@ import {
   createMemoryEnvironment,
   createUnavailableEnvironment,
 } from './support/memory-content.ts';
-import { createMemoryHourData, MEMORY_HOUR_TEXTS } from './support/memory-hours.ts';
+import {
+  createMemoryHourData,
+  MEMORY_HOUR_TEXTS,
+  MEMORY_LITTLE_OFFICE_TEXTS,
+} from './support/memory-hours.ts';
 
 /** Lance une commande sur le contenu en mémoire. */
 function run(...args: string[]) {
@@ -43,6 +47,9 @@ describe('aide', () => {
       expect(result.stdout).toContain(`heures : ${OFFICE_HOURS.join(', ')}\n`);
       expect(result.stdout).toMatch(
         /--priest\s+récitant prêtre ou diacre \(par défaut : ni l’un ni l’autre\)/u,
+      );
+      expect(result.stdout).toMatch(
+        /--little-office\s+Petit Office de la Sainte Vierge, livre à part \(par défaut : office du jour\)/u,
       );
       expect(result.stdout).toMatch(/--policy <politique>\s+divinum-officium, written-rubrics, current/u);
       expect(result.stdout).toMatch(/3 base absente, occupée, illisible ou d’une autre version de schéma/u);
@@ -100,6 +107,17 @@ describe('erreurs d’usage : code 2, base non ouverte', () => {
     [['hour', '2026-10-07', 'terce', '--priest=oui'], /ne prend pas de valeur/u],
     [['day', '2026-10-07', '--priest'], /« --priest » n'existe pas pour la commande day/u],
     [['mass', '2026-10-07', '--priest'], /« --priest » n'existe pas pour la commande mass/u],
+    [['day', '2026-10-07', '--little-office'], /« --little-office » n'existe pas pour la commande day/u],
+    [['mass', '2026-10-07', '--little-office'], /« --little-office » n'existe pas pour la commande mass/u],
+    [['hour', '2026-10-07', 'terce', '--little-office=oui'], /« --little-office » ne prend pas de valeur/u],
+    [
+      ['hour', '2026-10-07', '--little-office'],
+      /^Heure attendue après la date \(matins, .*, compline\)\.$/mu,
+    ],
+    [
+      ['hour', '2026-10-07', 'terce', '--little-office', '--mass-number', '1'],
+      /« --mass-number » n'existe pas pour la commande hour/u,
+    ],
     [['day', '2026-10-07', 'lauds'], /^Argument en trop : « lauds »\.$/mu],
   ];
 
@@ -503,6 +521,56 @@ describe('hour', () => {
     expect(runPrayer('--priest')).toMatch(/\nSacerdos\.\nRespondet\.\n/u);
     expect(runPrayer('--priest', '--json')).toContain('Sacerdos.');
     expect(runPrayer('--priest') + runPrayer('--priest', '--json')).not.toContain('Laicus');
+  });
+
+  describe('--little-office', () => {
+    /** Lance les Complies du 7 octobre, dont la base en mémoire a aussi le Petit Office. */
+    const runCompline = (...args: string[]) => {
+      const opened = createMemoryEngineData([...MEMORY_HOUR_TEXTS, ...MEMORY_LITTLE_OFFICE_TEXTS]);
+      const result = runCommandLine(
+        ['hour', '2026-10-07', 'compline', ...args],
+        createMemoryEnvironment(opened),
+      );
+      expect([result.exitCode, result.stderr]).toEqual([EXIT_CODES.success, '']);
+      return result.stdout;
+    };
+
+    test('le Petit Office, ses textes et eux seuls ; sans l’option, l’office du jour', () => {
+      const littleOffice = runCompline('--little-office');
+      expect(littleOffice).toContain(
+        "\nOffice de l'heure : Petit Office de la Sainte Vierge (Commune/C12)\nCôté de l'office du jour : 3 ",
+      );
+      expect(littleOffice).toContain('\nTextus parvus.\n');
+      expect(littleOffice).not.toMatch(/Textus sextus|Festum fictum|^(Mémoires|Couleur|Office concurrent)/mu);
+      const day = runCompline();
+      expect(day).toContain("\nOffice de l'heure : Festum fictum primum");
+      expect(day).toContain('\nTextus sextus.\n');
+      expect(day).not.toMatch(/Petit Office|Textus parvus/u);
+    });
+
+    test('--explain, --structure, --priest et --json comme pour l’office du jour', () => {
+      const explained = runCompline('--little-office', '--explain', '--structure');
+      expect(explained).toMatch(/\nExplication \(office de l'heure\) :\n {2}1\. Petit Office/u);
+      expect(explained).toContain('Règle propre à Divinum Officium.');
+      expect(explained).not.toContain('Textus parvus');
+      expect(runCompline('--little-office')).toMatch(/\nLaicus\.\nRespondet laico\.\n/u);
+      expect(runCompline('--little-office', '--priest')).toMatch(/\nSacerdos\.\nRespondet\.\n/u);
+      const json = JSON.parse(runCompline('--little-office', '--json')) as HourJson;
+      expect([json.isComplete, json.hour.office]).toMatchObject([
+        true,
+        { kind: 'little-office', date: '2026-10-07', file: 'Commune/C12' },
+      ]);
+      expect(json.hour.office).not.toHaveProperty('commemorations');
+    });
+
+    test('formulaire absent de la base : code 1, dit en français', () => {
+      const missing = runHour('2026-10-07', 'compline', '--little-office');
+      expect(missing).toMatchObject({ exitCode: EXIT_CODES.computationError, stdout: '' });
+      expect(missing.stderr).toBe(
+        "Erreur du calcul : Petit Office : la base n'a pas le formulaire Commune/C12.\n",
+      );
+      expect(missing.environment.opened.closeCount()).toBe(1);
+    });
   });
 
   test('hors des années comparées : dit, comme pour day', () => {

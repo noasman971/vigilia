@@ -17,9 +17,15 @@ import {
   type HourPsalmPiece,
   type HourTextPiece,
   type HourTextSource,
+  type LittleOffice,
   type OfficeHour,
 } from '@vigilia/liturgy-engine';
-import { assessHourCompleteness, renderStepPhrase } from '../src/index.ts';
+import {
+  assessHourCompleteness,
+  LITTLE_OFFICE_COMPARED_YEARS,
+  NOT_COMPARED_LINE,
+  renderStepPhrase,
+} from '../src/index.ts';
 import { describeHourJson } from '../src/json-output.ts';
 import { CODE_NUMBERS_NOTE } from '../src/render-common.ts';
 import { describeHourCommemorations, renderHour } from '../src/render-hour.ts';
@@ -227,24 +233,53 @@ describe('en-tête : l’office de l’heure', () => {
     expect(describeHourCommemorations([], data, base.office.date)).toBe('aucune');
   });
 
-  test('Petit Office : ses seules lignes, rien du jour', () => {
+  /** En-tête d'une heure du Petit Office, faite à la main. */
+  function renderLittleOfficeHeader(changes: Partial<LittleOffice> = {}): string[] {
     const { date, dayOfWeek, rank, laudsScheme, ruleLines, explanation } = base.office;
     const common = { date, dayOfWeek, rank, laudsScheme, ruleLines, explanation };
     const commune = { type: 'ex', name: 'C11' };
     const own = { kind: 'little-office', hour: 'sext', side: 2, file: 'Commune/C12', week: 'Adv1' } as const;
-    const office = { ...common, ...own, commune };
+    const office: LittleOffice = { ...common, ...own, commune, ...changes };
     const hour = { ...base, office, parts: [SAID] };
     const lines = renderHour({ hour, data, settings, isPriest: false, explain: false, structure: true });
-    expect(lines.slice(0, lines.indexOf(''))).toEqual([
+    return lines.slice(0, lines.indexOf(''));
+  }
+
+  test('Petit Office : ses seules lignes ; ni classe, ni mémoire, ni couleur', () => {
+    expect(renderLittleOfficeHeader()).toEqual([
       'Heure : Sexte (sext), mercredi 7 octobre 2026 (2026-10-07)',
       'Composition : heure entière (1 partie).',
       "Office de l'heure : Petit Office de la Sainte Vierge (Commune/C12)",
-      'Côté : 2 (de Matines à None)',
+      "Côté de l'office du jour : 2 (de Matines à None)",
       'Semaine : Adv1',
       'Commun : ex C11',
       'Récitant : ni prêtre ni diacre (par défaut)',
       POLICY_LINE,
     ]);
+    const vespers = renderLittleOfficeHeader({
+      hour: 'vespers',
+      side: 1,
+      file: 'Commune/C12N',
+      week: 'Nat29',
+      commune: null,
+    });
+    expect([vespers[0], ...vespers.slice(2, 6)]).toEqual([
+      'Heure : Vêpres (vespers), mercredi 7 octobre 2026 (2026-10-07)',
+      "Office de l'heure : Petit Office de la Sainte Vierge (Commune/C12N)",
+      "Côté de l'office du jour : 1 (premières Vêpres, et Complies qui les suivent)",
+      'Semaine : Nat29',
+      'Commun : aucun',
+    ]);
+  });
+
+  test('Petit Office : comparé à Divinum Officium certaines années seulement', () => {
+    expect(LITTLE_OFFICE_COMPARED_YEARS).toContain(2026);
+    for (const year of [2019, 2024, 2025, 2026, 2030, 2035, 2038, 2050, 2051]) {
+      const header = renderLittleOfficeHeader({ date: parseCivilDate(`${year}-10-07`) });
+      const isCompared = LITTLE_OFFICE_COMPARED_YEARS.includes(year);
+      expect([year, header.at(-1) === NOT_COMPARED_LINE]).toEqual([year, !isCompared]);
+    }
+    expect(renderHeader({ date: parseCivilDate('2030-10-07') })).not.toContain(NOT_COMPARED_LINE);
   });
 });
 

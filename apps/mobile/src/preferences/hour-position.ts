@@ -3,10 +3,12 @@
  *
  * Une seule place, et rien d'autre : ni heure finie, ni compte des heures dites. Lue jusqu'au bout, une heure oublie la
  * sienne (`screens/office/use-hour-place.ts`) : le téléphone ne garde pas qu'elle a été dite. L'heure de la veille se reprend passé
- * minuit : des Complies commencées à 23 h 50 ne se perdent pas (`docs/parcours-utilisateur.md`).
+ * minuit : des Complies commencées à 23 h 50 ne se perdent pas (`docs/parcours-utilisateur.md`). La place dit son livre :
+ * celle du Petit Office ne se reprend jamais dans l'office du jour.
  */
 import { OFFICE_HOURS, type OfficeHour } from '@vigilia/liturgy-engine';
 import { addDays } from '../liturgy/day-view.ts';
+import { DEFAULT_BOOK, isOfficeBook, type OfficeBook } from '../liturgy/office-book.ts';
 import { isStillResumable } from './reading-position.ts';
 import type { PreferencesStore } from './store.ts';
 import { readStoredJson, writeStoredJson } from './stored-json.ts';
@@ -15,6 +17,7 @@ export type HourPosition = {
   /** Jour de l'heure lue : « 2026-12-23 ». */
   readonly date: string;
   readonly hour: OfficeHour;
+  readonly book: OfficeBook;
   readonly blockId: string;
   /** Part du bloc déjà passée. */
   readonly part: number;
@@ -29,10 +32,18 @@ const isOfficeHour = (value: unknown): value is OfficeHour => OFFICE_HOURS.some(
 /** Place lue depuis un enregistrement de forme inconnue, ou `null` si un champ ne convient pas. */
 export function parseHourPosition(stored: unknown): HourPosition | null {
   if (typeof stored !== 'object' || stored === null) return null;
-  const { date, hour, blockId, part, savedAt } = stored as Readonly<Record<string, unknown>>;
+  // Une place gardée avant le Petit Office n'a pas de livre : elle est de l'office du jour.
+  const {
+    date,
+    hour,
+    book = DEFAULT_BOOK,
+    blockId,
+    part,
+    savedAt,
+  } = stored as Readonly<Record<string, unknown>>;
   if (typeof date !== 'string' || !isOfficeHour(hour) || typeof blockId !== 'string') return null;
-  if (typeof part !== 'number' || typeof savedAt !== 'number') return null;
-  return { date, hour, blockId, part, savedAt };
+  if (typeof part !== 'number' || typeof savedAt !== 'number' || !isOfficeBook(book)) return null;
+  return { date, hour, book, blockId, part, savedAt };
 }
 
 /** Garde la place, tout de suite. */

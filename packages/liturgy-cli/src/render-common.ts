@@ -12,6 +12,7 @@ import {
   readRankLine,
   type CivilDate,
   type Commemoration,
+  type ComposedHour,
   type DayOfWeek,
   type EngineSettings,
   type TextSource,
@@ -23,7 +24,10 @@ import {
  */
 export const COMPARED_YEARS = { first: 2020, last: 2050 } as const;
 
-/** Ligne écrite pour une date hors de `COMPARED_YEARS` (ADR 0008, section 9). */
+/** Années où le Petit Office a été comparé à Divinum Officium (`docs/office.md`, section 12) : celles-là seulement. */
+export const LITTLE_OFFICE_COMPARED_YEARS: readonly number[] = [2024, 2026, 2028, 2035, 2038];
+
+/** Ligne écrite pour une année qui n'a pas été comparée (ADR 0008, section 9). */
 export const NOT_COMPARED_LINE = 'Non comparé à Divinum Officium pour cette année.';
 
 /** Note des numéros du Code (décision du propriétaire du 4 décembre 2026, Q-E1). */
@@ -88,11 +92,17 @@ export function describeSettings(settings: EngineSettings): string[] {
 }
 
 /**
- * Ligne « Non comparé… » si l'année est hors de la plage comparée, sinon rien.
+ * Ligne « Non comparé… » si l'année n'a pas été comparée, sinon rien.
  * @param date Date du calcul.
+ * @param book Livre rendu : le Petit Office a ses propres années.
  */
-export function describeComparison(date: CivilDate): string[] {
-  return date.year < COMPARED_YEARS.first || date.year > COMPARED_YEARS.last ? [NOT_COMPARED_LINE] : [];
+export function describeComparison(date: CivilDate, book: ComposedHour['office']['kind'] = 'day'): string[] {
+  const { year } = date;
+  const isCompared =
+    book === 'little-office'
+      ? LITTLE_OFFICE_COMPARED_YEARS.includes(year)
+      : year >= COMPARED_YEARS.first && year <= COMPARED_YEARS.last;
+  return isCompared ? [] : [NOT_COMPARED_LINE];
 }
 
 /**

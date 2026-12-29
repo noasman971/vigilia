@@ -90,6 +90,14 @@ export type OfficeTextDay = {
   readonly votive: 'Hodie' | 'C12';
 };
 
+/**
+ * Vrai au Petit Office (`$votive` : « C12 ») : ses textes ne suivent pas toutes les règles de l'office du jour.
+ * @param day Jour de l'heure (`texts.day`).
+ */
+export function isLittleOffice({ votive }: Pick<OfficeTextDay, 'votive'>): boolean {
+  return votive === 'C12';
+}
+
 /** Titres et office commémoré, que les textes lisent. Un `HourOffice` les donne ; un `LittleOffice` n'en a pas. */
 export type OfficeTextDetails = Pick<OfficeTextDay, 'title' | 'commemorated' | 'commemorationTitle'>;
 

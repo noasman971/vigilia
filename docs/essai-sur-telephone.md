@@ -150,5 +150,4 @@ Pour un **texte** qui semble faux, ajouter ce que dit votre livre, et lequel. Ri
 - **Le français de la messe et de l'office.** Celui de la messe demande un accord.
 - **Les rappels des prières.** Seul celui de confession sonne.
 - **Le verrou du cahier de confession.**
-- **Le Petit Office de la Sainte Vierge.**
 - **Le texte de l'Angélus, en latin.** Sans la bibliothèque, sa page montre le *Regina cæli*.

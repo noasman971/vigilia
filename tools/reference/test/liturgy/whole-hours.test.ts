@@ -11,15 +11,18 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { createMemoryCalendarData, createMemoryTextLookup } from '@vigilia/content-reader';
 import { createPart, type HourProviders } from '@vigilia/liturgy-engine';
 import { readWholeHoursOptions } from '../../src/liturgy/hours-command.ts';
+import { displayHour, displayOracleHour } from '../../src/liturgy/hours-display.ts';
 import type { OracleHour, OracleHourSection } from '../../src/liturgy/hours-line.ts';
 import { openHoursOracle } from '../../src/liturgy/hours-outputs.ts';
 import {
   DEFAULT_HOURS_OUTPUT_DIRECTORY,
   DEFAULT_HOURS_REPORT_DIRECTORY,
+  DEFAULT_LITTLE_OFFICE_OUTPUT_DIRECTORY,
 } from '../../src/liturgy/hours-paths.ts';
 import {
   compareWholeHour,
   createHourOpener,
+  createLittleOfficeOpener,
   createWholeHoursComparison,
   describeWholeHours,
   listWholeHoursProblems,
@@ -90,6 +93,7 @@ const listDifferences = (hour: OracleHour, open = FROM_ORACLE) =>
 describe('compareWholeHour', () => {
   test('heure égale : chaque section l’est, aucune différence', () => {
     expect(compareWholeHour(createCompline(), FROM_ORACLE)).toEqual({
+      isOfficeCompared: false,
       sections: [
         { label: 'Incipit', status: 'identical' },
         { label: 'Conclusio', status: 'identical' },
@@ -144,6 +148,7 @@ describe('compareWholeHour', () => {
       compline: { 'Preces Feriales': () => ({ parts: [createPart('preces', items)] }) },
     };
     expect(compareWholeHour(hour, base, providers)).toEqual({
+      isOfficeCompared: false,
       sections: [{ label: 'Preces Feriales', status: 'identical' }],
       differences: [],
     });
@@ -198,6 +203,100 @@ describe('office choisi par le moteur', () => {
   });
 });
 
+describe('Petit Office', () => {
+  // Mardi 3 février 2026, après la Septuagésime ; son formulaire réduit à ses en-têtes et à ses Complies, écrites en entier, avec un titre.
+  const section = (file: string, name: string, text: string) =>
+    ({ domain: 'horas', file, section: name, text }) as const;
+  const texts = [
+    section('Ordinarium/Completorium', '__preamble', '#Incipit'),
+    section('Tempora/Epi4-2', 'Rank', 'Feria;;Feria;;1'),
+    section('Tempora/Epi4-3', 'Rank', 'Feria;;Feria;;1'),
+    section('Commune/C11', 'Rank', 'Fictum;;Duplex;;1'),
+    section('Commune/C12Q', 'Rank', 'Parvum fictum;;Simplex;;1;;ex C11'),
+    section('Commune/C12Q', 'Rule', 'ex C11;\nno Te Deum'),
+    section('Commune/C12Q', 'Special Completorium', 'V. Initium fictum.\n#Hymnus\nV. Hymnus fictus.'),
+  ];
+  const base = { data: createMemoryCalendarData({ texts }), texts: createMemoryTextLookup(texts) };
+  const open = createLittleOfficeOpener(base);
+  const { week, side } = open(createCompline()).office;
+  const STATE = {
+    winner: 'Commune/C12Q.txt',
+    rank: '1',
+    commune: 'Commune/C11.txt',
+    week,
+    side,
+    dayOfWeek: 2,
+    // DO rend le Te Deum à toute heure ; il ne se dit qu'à Matines.
+    rule: ['ex C11;', 'Feria Te Deum'],
+  };
+  const createLittleCompline = (state: Parameters<typeof createHourState>[0] = {}, title = 'Hymnus') =>
+    createCompline({
+      isSpecial: true,
+      state: createHourState({ ...STATE, ...state }),
+      sections: [
+        { ...createSection('', 'V. Initium fictum.'), display: 'V. Initium fictum.' },
+        createSection(title, 'V. Hymnus fictus.'),
+      ],
+    });
+
+  test('égal : l’office choisi est comparé, et les titres de l’heure écrite en entier sont des étiquettes', () => {
+    expect(compareWholeHour(createLittleCompline(), open)).toEqual({
+      isOfficeCompared: true,
+      sections: [
+        { label: '', status: 'identical' },
+        { label: 'Hymnus', status: 'identical' },
+      ],
+      differences: [],
+    });
+    expect(listDifferences(createLittleCompline({}, 'Psalmi'), open)).toEqual([
+      'étiquettes',
+      'texte affiché',
+    ]);
+  });
+
+  test.each([
+    ['formulaire', { winner: 'Commune/C12N.txt' }],
+    ['rang', { rank: '2' }],
+    ['côté', { side: side === 1 ? 3 : 1 }],
+    ['commun', { commune: 'Commune/C10.txt' }],
+    ['commun', { communeType: 'vide' }],
+    ['semaine', { week: 'Adv1' }],
+    ['férie', { dayOfWeek: 3 }],
+    ['schéma de Laudes', { laudesScheme: 2 }],
+    ['règle', { rule: ['ex C11;', 'Votive nocturn', 'no Te Deum'] }],
+  ])('autre valeur, une différence : %s', (name, state) => {
+    expect(listDifferences(createLittleCompline(state), open)).toEqual([`office, ${name}`]);
+  });
+
+  test('compté : autant d’offices comparés que d’heures, dit au rapport', () => {
+    const comparison = createWholeHoursComparison(open, ['Completorium']);
+    comparison.add(createLittleCompline());
+    const result = comparison.finish();
+    expect(result.countsByHour.get('Completorium')).toMatchObject({ hours: 1, officeHours: 1 });
+    expect(describeWholeHours(result)[0]).toContain('(office choisi, étiquettes, lignes, texte affiché)');
+  });
+});
+
+describe('heure écrite en entier : ses titres', () => {
+  const said = 'V. Textus fictus.';
+  const sections = [createSection('Psalmi', said)];
+
+  test('affichés des deux côtés ; ceux du gabarit, d’aucun', () => {
+    const list = (key: string) =>
+      displayHour({
+        parts: [{ key, title: 'Psalmi', blocks: [{ title: null, items: [{ kind: 'text', text: said }] }] }],
+      } as unknown as Parameters<typeof displayHour>[0]);
+    expect([list('special'), displayOracleHour({ sections, isSpecial: true })]).toEqual([
+      'PsalmiV.Textusfictus.',
+      'PsalmiV.Textusfictus.',
+    ]);
+    expect([list('psalmody'), displayOracleHour({ sections, isSpecial: false })]).toEqual([
+      'V.Textusfictus.',
+      'V.Textusfictus.',
+    ]);
+  });
+});
+
 describe('plage', () => {
   let directory = '';
   beforeAll(() => {
@@ -211,8 +310,8 @@ describe('plage', () => {
 
   test('Complies de chaque jour ; les heures qu’on ne demande pas sont passées', () => {
     const oracle = openHoursOracle(directory, { pinnedCommit: FAKE_COMMIT, scripts: FAKE_SCRIPTS }, RANGE);
-    const comparison = runWholeHoursComparison(oracle, RANGE, FROM_ORACLE, ['Completorium']);
-    expect(listWholeHoursProblems(comparison, RANGE)).toEqual([]);
+    const comparison = runWholeHoursComparison([{ oracle, range: RANGE }], FROM_ORACLE, ['Completorium']);
+    expect(listWholeHoursProblems(comparison, [RANGE])).toEqual([]);
     expect(describeWholeHours(comparison)).toEqual([
       "Completorium : 28 heures égales sur 28 (étiquettes, lignes, texte affiché), dont 0 écrites en entier par l'office.",
       '- Incipit : 28 identiques.',
@@ -226,7 +325,7 @@ describe('plage', () => {
     comparison.add(createCompline({ date: '2026-02-04', sections: [] }));
     const result = comparison.finish();
     expect(result.countsByHour.get('Completorium')).toMatchObject({ hours: 2, identicalHours: 1 });
-    expect(listWholeHoursProblems(result, RANGE)).toEqual([
+    expect(listWholeHoursProblems(result, [RANGE])).toEqual([
       'Completorium : 2 heures lues, 28 attendues.',
       '2026-02-04 Completorium, étiquettes.',
       '2026-02-04 Completorium, texte affiché.',
@@ -237,8 +336,9 @@ describe('plage', () => {
 describe('commande', () => {
   test('options : office du moteur, plage du fichier et dossiers par défaut ; chemins depuis la racine du dépôt', () => {
     expect(readWholeHoursOptions([])).toEqual({
+      votive: null,
       office: 'engine',
-      range: null,
+      ranges: null,
       hoursOracle: DEFAULT_HOURS_OUTPUT_DIRECTORY,
       base: null,
       output: DEFAULT_HOURS_REPORT_DIRECTORY,
@@ -246,8 +346,9 @@ describe('commande', () => {
     const range = ['--from', '2020', '--to', '2050'];
     const args = [...range, '--office', 'oracle', '--hours-oracle', 'x', '--base', 'y', '--output', 'z'];
     expect(readWholeHoursOptions(args)).toEqual({
+      votive: null,
       office: 'oracle',
-      range: { first: '2020-01', last: '2050-12' },
+      ranges: [{ first: '2020-01', last: '2050-12' }],
       hoursOracle: resolveRepositoryPath('x'),
       base: resolveRepositoryPath('y'),
       output: resolveRepositoryPath('z'),
@@ -256,12 +357,32 @@ describe('commande', () => {
     expect(() => readWholeHoursOptions(['--office', 'moteur'])).toThrow(/engine ou oracle attendu/u);
   });
 
+  test('Petit Office : ses trois années et son dossier par défaut ; l’office vient toujours du moteur', () => {
+    const years = ['2028', '2035', '2038'].map((year) => ({ first: `${year}-01`, last: `${year}-12` }));
+    expect(readWholeHoursOptions(['--votive', 'C12'])).toMatchObject({
+      votive: 'C12',
+      office: 'engine',
+      ranges: years,
+      hoursOracle: DEFAULT_LITTLE_OFFICE_OUTPUT_DIRECTORY,
+    });
+    expect(readWholeHoursOptions(['--votive', 'C12', '--from', MONTH]).ranges).toEqual([RANGE]);
+    expect(() => readWholeHoursOptions(['--votive', 'C9'])).toThrow(/C12 attendu/u);
+    expect(() => readWholeHoursOptions(['--votive', 'C12', '--office', 'oracle'])).toThrow(/ne va pas avec/u);
+  });
+
   test('oracle absent : code 2, avec la commande à lancer', () => {
     const command = fileURLToPath(new URL('../../src/compare-whole-hours.ts', import.meta.url));
     const flags = ['--experimental-strip-types', '--disable-warning=ExperimentalWarning'];
     const args = ['--from', MONTH, '--hours-oracle', join(tmpdir(), 'vigilia-heures-absentes')];
-    const run = spawnSync(process.execPath, [...flags, command, ...args], { encoding: 'utf8' });
-    expect(run.status).toBe(2);
-    expect(run.stderr).toContain('npm run liturgie:oracle -- --hours --from 2026-02 --to 2026-02');
+    const run = (given: readonly string[]) =>
+      spawnSync(process.execPath, [...flags, command, ...args, ...given], { encoding: 'utf8' });
+    for (const [given, passFlags] of [
+      [[], '--hours'],
+      [['--votive', 'C12'], '--hours --votive C12'],
+    ] as const) {
+      const { status, stderr } = run(given);
+      expect(status).toBe(2);
+      expect(stderr).toContain(`npm run liturgie:oracle -- ${passFlags} --from 2026-02 --to 2026-02`);
+    }
   }, 60_000);
 });

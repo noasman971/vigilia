@@ -16,6 +16,8 @@ import {
   type HoursExpectedCounts,
 } from '../../src/liturgy/hours-expected-counts.ts';
 import type { OracleHour } from '../../src/liturgy/hours-line.ts';
+import { openHoursOracle } from '../../src/liturgy/hours-outputs.ts';
+import { findHoursPass } from '../../src/liturgy/hours-pass.ts';
 import { HOURS_EXPECTED_COUNTS_PATH } from '../../src/liturgy/hours-paths.ts';
 import { computeFileSha256Label } from '../../src/liturgy/oracle-fingerprints.ts';
 import { buildOracleManifest, writeOracleManifest } from '../../src/liturgy/oracle-manifest.ts';
@@ -219,6 +221,22 @@ describe('oracles inutilisables', () => {
   test('script changé depuis le calcul : oracle périmé, et la commande à lancer', () => {
     const scripts = { 'perl/fake.pl': `sha256:${'d'.repeat(64)}` };
     expect(() => run(oracle, { scripts })).toThrow(/périmé.*perl\/fake\.pl a changé.*liturgie:oracle/su);
+  });
+
+  test('dossier du Petit Office : refusé, même si le script commun n’a pas changé', () => {
+    const directory = join(root, 'little-office');
+    mkdirSync(directory);
+    const scripts = { ...FAKE_SCRIPTS, 'perl/votive.pl': `sha256:${'d'.repeat(64)}` };
+    writeMonth(directory, MONTH, createMonth(MONTH), createHoursCacheKey({ scripts }));
+    expect(() => run(directory)).toThrow(/Oracle des heures attendu.*autre passe.*perl\/votive\.pl/su);
+  });
+
+  test('l’inverse : les heures du jour à la place du Petit Office, et la commande à lancer', () => {
+    const scripts = { ...FAKE_SCRIPTS, 'perl/votive.pl': `sha256:${'d'.repeat(64)}` };
+    const origin = { pinnedCommit: FAKE_COMMIT, scripts, pass: findHoursPass('C12') };
+    expect(() => openHoursOracle(oracle, origin, RANGE)).toThrow(
+      /Oracle du Petit Office attendu.*--hours --votive C12 --from 2026-02 --to 2026-02/su,
+    );
   });
 
   test('dossier vide, autre commit, fichier modifié, diagnostic non nul', () => {

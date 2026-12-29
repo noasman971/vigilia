@@ -10,6 +10,7 @@ import {
   computeHour,
   computeHourOffice,
   computeLiturgicalDay,
+  computeLittleOfficeHour,
   listEngineSettingsProblems,
   parseCivilDate,
   parseEngineSettings,
@@ -38,6 +39,8 @@ export type AppEngine = {
    * aucun réglage de l'app n'en dit plus.
    */
   hour(date: string, hour: OfficeHour): ComposedHour;
+  /** Une heure du Petit Office de la Sainte Vierge, entière, telle qu'elle se dit ce jour-là. */
+  littleOfficeHour(date: string, hour: OfficeHour): ComposedHour;
   /** L'office qu'une heure dit, sans ses textes. */
   hourOffice(date: string, hour: OfficeHour): HourOffice;
 };
@@ -82,6 +85,10 @@ export function createAppEngine(data: CalendarData, texts: TextLookup, settings:
       ),
     hour: (date, hour) =>
       hours(`${date}|${hour}`, () => computeHour(parseCivilDate(date), hour, { data, texts, settings })),
+    littleOfficeHour: (date, hour) =>
+      hours(`${date}|${hour}|little-office`, () =>
+        computeLittleOfficeHour(parseCivilDate(date), hour, { data, texts, settings }),
+      ),
     // Rien de gardé : un quart de milliseconde, une fois par page.
     hourOffice: (date, hour) => computeHourOffice(parseCivilDate(date), hour, data, settings),
   };

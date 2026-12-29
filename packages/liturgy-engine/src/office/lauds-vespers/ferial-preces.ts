@@ -8,9 +8,11 @@
  * - les Quatre-Temps, samedi compris, mais à Laudes seulement ; jamais dans l'octave de la Pentecôte.
  *
  * Le jour est le jour civil ; l'office, celui de l'heure : un vendredi soir, les premières Vêpres d'un saint n'en ont pas.
+ * Le Petit Office n'en a jamais (l. 16).
  */
+import { noteRuleOnce } from '../../explanation/note-rule-once.ts';
 import type { HourAbsence } from '../office-types.ts';
-import { DIVINUM_OFFICIUM_HOURS } from '../texts/office-day.ts';
+import { DIVINUM_OFFICIUM_HOURS, isLittleOffice } from '../texts/office-day.ts';
 import { readOfficeText, type OfficeText } from '../texts/office-texts.ts';
 import { noteSharedRule, type MajorHour, type MajorHourContext } from './major-hour-context.ts';
 import { readMajorSpecialText } from './major-hour-texts.ts';
@@ -52,6 +54,7 @@ function isEmberDay(context: MajorHourContext): boolean {
 export function hasFerialPreces(context: MajorHourContext, hour: MajorHour): boolean {
   const { office, rules } = context;
   const { dayOfWeek, week, file } = office;
+  if (isLittleOffice(context.texts.day)) return false;
   if (file.startsWith('Sancti/') || isDoubleOffice(context) || /Pasc[67]/i.test(week)) return false;
   if (dayOfWeek === 0 || (dayOfWeek === SATURDAY && hour === 'vespers')) return false;
   if (isEmberDay(context)) return true;
@@ -69,7 +72,9 @@ export function readFerialPreces(
   hour: MajorHour,
 ): OfficeText | HourAbsence | null {
   if (!hasFerialPreces(context, hour)) {
-    noteSharedRule(context, hour, 'without-preces');
+    if (isLittleOffice(context.texts.day)) {
+      noteRuleOnce(context.texts.reader.decisions.recorder, 'littleoffice.without-preces');
+    } else noteSharedRule(context, hour, 'without-preces');
     return null;
   }
   noteSharedRule(context, hour, 'ferial-preces');

@@ -1,6 +1,7 @@
 /** Place gardée dans une heure de l'office : quand la reprendre, quand l'écrire. Pur, le stockage en argument. */
 import type { OfficeHour } from '@vigilia/liturgy-engine';
 import { todayInPhoneTimeZone } from '../../liturgy/day-view.ts';
+import type { OfficeBook } from '../../liturgy/office-book.ts';
 import {
   forgetHourPosition,
   isResumableDay,
@@ -11,11 +12,15 @@ import {
 import type { PreferencesStore } from '../../preferences/store.ts';
 import { loadSettings } from '../../preferences/stored-settings.ts';
 
-/** Une heure de l'office : son jour, son nom. */
-export type HourAddress = { readonly date: string; readonly hour: OfficeHour };
+/** Une heure de l'office : son jour, son nom, le livre où elle se lit. */
+export type HourAddress = {
+  readonly date: string;
+  readonly hour: OfficeHour;
+  readonly book: OfficeBook;
+};
 
-/** Clé de la page d'une heure : une autre heure, ou un autre jour, est une autre page. */
-export const formatHourKey = ({ date, hour }: HourAddress): string => `${date}|${hour}`;
+/** Clé de la page d'une heure : une autre heure, un autre jour ou un autre livre est une autre page. */
+export const formatHourKey = ({ date, hour, book }: HourAddress): string => `${date}|${hour}|${book}`;
 
 /** Place à reprendre, si le réglage le veut. */
 export function findResumableHour(store: PreferencesStore, now: Date): HourPosition | null {
@@ -26,11 +31,11 @@ export function findResumableHour(store: PreferencesStore, now: Date): HourPosit
 /** Place à reprendre dans cette heure. */
 export function findPlaceInHour(
   store: PreferencesStore,
-  { date, hour }: HourAddress,
+  address: HourAddress,
   now: Date,
 ): HourPosition | null {
   const position = findResumableHour(store, now);
-  return position?.date === date && position.hour === hour ? position : null;
+  return position !== null && formatHourKey(position) === formatHourKey(address) ? position : null;
 }
 
 /** Vrai si la place dans cette heure vaut d'être gardée : une autre, plus ancienne ou à venir, ne se reprend pas. */

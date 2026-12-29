@@ -1,12 +1,13 @@
 /**
- * Lecture des arguments de la ligne de commande (ADR 0008, section 9 ; `hour` : ADR 0010, lot L17), sans rien exécuter :
+ * Lecture des arguments de la ligne de commande (ADR 0008, section 9 ; `hour` : ADR 0010, lots L16 et L17), sans rien
+ * exécuter :
  *
  * ```
  * liturgy-cli day <AAAA-MM-JJ> [--explain] [--json] [--policy …] [--rubric <id>=<option>]... [--db <chemin>]
  * liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--json] [--policy …]
  *                  [--rubric …]... [--db <chemin>]
- * liturgy-cli hour <AAAA-MM-JJ> <heure> [--priest] [--structure] [--explain] [--json] [--policy …]
- *                  [--rubric …]... [--db <chemin>]
+ * liturgy-cli hour <AAAA-MM-JJ> <heure> [--little-office] [--priest] [--structure] [--explain] [--json]
+ *                  [--policy …] [--rubric …]... [--db <chemin>]
  * ```
  *
  * Les noms d'heure sont ceux du moteur (`OFFICE_HOURS`).
@@ -61,6 +62,8 @@ export type HourCommand = CommandOptions & {
   readonly structure: boolean;
   /** `--priest` : récitant prêtre ou diacre ; faux par défaut, comme dans le moteur (`HourInput.isPriest`). */
   readonly isPriest: boolean;
+  /** `--little-office` : l'heure du Petit Office de la Sainte Vierge, et non celle de l'office du jour. */
+  readonly isLittleOffice: boolean;
 };
 
 /** Commande qui calcule, lue. */
@@ -80,6 +83,7 @@ const FLAG_OPTIONS: Readonly<Record<string, readonly EngineCommandName[]>> = {
   '--json': ENGINE_COMMAND_NAMES,
   '--structure': ['mass', 'hour'],
   '--priest': ['hour'],
+  '--little-office': ['hour'],
 };
 
 /** Option à valeur, et les commandes qui l'acceptent. Seule `--rubric` se répète. */
@@ -238,7 +242,9 @@ function completeCommand(
 ): EngineCommand {
   const structure = own.flags.has('--structure');
   if (own.hour !== null) {
-    return { name: 'hour', ...options, hour: own.hour, structure, isPriest: own.flags.has('--priest') };
+    const isPriest = own.flags.has('--priest');
+    const isLittleOffice = own.flags.has('--little-office');
+    return { name: 'hour', ...options, hour: own.hour, structure, isPriest, isLittleOffice };
   }
   if (name === 'mass') return { name, ...options, massNumber: own.massNumber, structure };
   return { name: 'day', ...options };

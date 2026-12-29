@@ -2,8 +2,10 @@
 import {
   DEFAULT_ENGINE_SETTINGS,
   parseCivilDate,
+  type ComposedHour,
   type HourOffice,
   type LiturgicalDay,
+  type LittleOffice,
 } from '@vigilia/liturgy-engine';
 import { createMemoryCalendarData } from '@vigilia/content-reader';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -14,7 +16,8 @@ import { announceHour, describeHourHeading } from '../../../src/screens/office/h
 import { LOREM, NO_TEXTS, SETTINGS } from '../mass/mass-fixtures.ts';
 import { buildPage, hourPart, omittedPart, piece } from './hour-fixtures.ts';
 
-const ADDRESS = { date: '2026-12-23', hour: 'compline' } as const;
+const ADDRESS = { date: '2026-12-23', hour: 'compline', book: 'day' } as const;
+const LITTLE_ADDRESS = { ...ADDRESS, book: 'little-office' } as const;
 
 describe('une heure qui ne se prépare pas', () => {
   beforeEach(() => void vi.spyOn(console, 'warn').mockImplementation(() => undefined));
@@ -24,7 +27,7 @@ describe('une heure qui ne se prépare pas', () => {
     const fail = () => {
       throw new RangeError('Texte secret du 2026-12-23');
     };
-    const engine = { day: fail, hour: fail, hourOffice: fail };
+    const engine = { day: fail, hour: fail, littleOfficeHour: fail, hourOffice: fail };
     const sources = { engine, data: createMemoryCalendarData({}), texts: NO_TEXTS };
     const content = readHourContent(sources, ADDRESS, SETTINGS);
     expect(content).toMatchObject({ status: 'failed', heading: { ...ADDRESS, office: null } });
@@ -37,6 +40,25 @@ describe('une heure qui ne se prépare pas', () => {
     const data = createMemoryCalendarData({});
     const engine = createAppEngine(data, NO_TEXTS, DEFAULT_ENGINE_SETTINGS);
     expect(readHourContent({ engine, data, texts: NO_TEXTS }, ADDRESS, SETTINGS).status).toBe('failed');
+  });
+});
+
+describe('le Petit Office', () => {
+  const fail = () => {
+    throw new Error('Demandé à l’office du jour.');
+  };
+  const composed: ComposedHour = {
+    office: { kind: 'little-office' } as LittleOffice,
+    parts: [hourPart('oration', [piece(LOREM)])],
+    explanation: { steps: [], decisions: [] },
+  };
+  const engine = { day: fail, hour: fail, hourOffice: fail, littleOfficeHour: () => composed };
+  const sources = { engine, data: createMemoryCalendarData({}), texts: NO_TEXTS };
+
+  test('se compose par sa propre entrée du moteur ; sa tête n’a rien du jour', () => {
+    const content = readHourContent(sources, LITTLE_ADDRESS, SETTINGS);
+    expect(content).toMatchObject({ status: 'ready', heading: announceHour(LITTLE_ADDRESS) });
+    expect(content.heading).toMatchObject({ office: null, lampColor: 'black' });
   });
 });
 
@@ -104,8 +126,8 @@ describe('describeHourHeading', () => {
         },
       };
       const said = { ...office, side } as HourOffice;
-      return describeHourHeading({ engine, data }, { date, hour: 'vespers' }, { office: said }).office
-        ?.vespers;
+      return describeHourHeading({ engine, data }, { date, hour: 'vespers', book: 'day' }, { office: said })
+        .office?.vespers;
     };
     expect(rank(1, { side: 3, file }, '2026-12-23')).toBe('first');
     expect(rank(3, { side: 1, file })).toBe('second');

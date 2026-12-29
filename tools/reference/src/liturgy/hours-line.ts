@@ -96,9 +96,9 @@ export type OracleHourSection = {
   readonly comment: string | null;
   /** Lignes d'avant l'affichage ; `null` si elles sont toutes vides. */
   readonly script: string | null;
-  /** Texte affiché, balises HTML ôtées ; `null` si rien ne l'est. */
+  /** Texte affiché, balises HTML ôtées ; `null` si rien ne l'est. Chaque section a le sien (`separateMergedSections`). */
   readonly display: string | null;
-  /** Appels « $ » et « & » développés, dans l'ordre. */
+  /** Appels « $ » et « & » développés, dans l'ordre ; ceux de la section, comme `display`. */
   readonly calls: readonly { readonly call: string; readonly text: string | null }[];
 };
 
@@ -218,6 +218,11 @@ export type OracleHour = {
 /** Lecteur d'une sortie, ligne après ligne. */
 export type HoursLineReader = {
   /**
+   * Étiquettes rendues jusqu'ici à leur section (`separateMergedSections`). Égal au diagnostic `merged-headings`, ou une
+   * étiquette est perdue.
+   */
+  countSeparatedHeadings(): number;
+  /**
    * Lit la ligne suivante du fichier.
    * @returns L'heure, ou `null` pour une définition.
    * @throws Error en français : ligne invalide, empreinte fausse, ou citée avant sa définition.
@@ -263,6 +268,66 @@ function resolveContent(content: OracleHourLine['content'], findText: FindText):
   };
 }
 
+/** Appels d'une section : ses lignes « $… » et « &… », comme le script les note. */
+function listScriptCalls({ script }: OracleHourSection): string[] {
+  return (script ?? '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => /^[$&]/u.test(line));
+}
+
+/**
+ * Coupe en deux le bloc affiché de deux sections.
+ * @returns Les deux sections, ou `null` si l'étiquette n'y est pas une seule fois, ou si les appels ne se retrouvent pas.
+ */
+function splitMergedSection(
+  first: OracleHourSection,
+  second: OracleHourSection,
+): readonly [OracleHourSection, OracleHourSection] | null {
+  const lines = (first.display ?? '').split('\n');
+  const isHeading = (text: string): boolean => text.startsWith(`<<${second.label}>>`);
+  const start = lines.findIndex(isHeading);
+  if (start < 1 || lines.filter(isHeading).length > 1) return null;
+  const expected = listScriptCalls(second);
+  const calls = first.calls.slice(first.calls.length - expected.length);
+  if (calls.map(({ call }) => call).join('\n') !== expected.join('\n')) return null;
+  return [
+    {
+      ...first,
+      display: lines.slice(0, start).join('\n').trimEnd(),
+      calls: first.calls.slice(0, first.calls.length - calls.length),
+    },
+    { ...second, display: lines.slice(start).join('\n'), calls },
+  ];
+}
+
+/**
+ * Rend à chaque section ce qu'elle affiche. Divinum Officium affiche un bloc à la fois, d'une ligne vide à l'autre : quand
+ * une étiquette suit la section d'avant sans ligne vide, les deux tombent dans le même bloc, que le script donne à la
+ * première, texte et appels (`merged-headings`). Seul cas connu : « Oratio » aux petites heures du Petit Office, dans
+ * `Commune/C12A` et `C12N`. Un bloc qui ne se coupe pas sûrement reste tel quel.
+ * @param sections Sections d'une heure, textes retrouvés.
+ * @returns Les sections, et le nombre de celles que cette coupe a séparées.
+ */
+export function separateMergedSections(sections: readonly OracleHourSection[]): {
+  readonly sections: readonly OracleHourSection[];
+  readonly separatedCount: number;
+} {
+  const separated: OracleHourSection[] = [];
+  let separatedCount = 0;
+  for (const section of sections) {
+    const previous = separated.at(-1);
+    const isMerged = previous !== undefined && section.display === null && section.script !== null;
+    const pair = isMerged ? splitMergedSection(previous, section) : null;
+    if (pair === null) separated.push(section);
+    else {
+      separated.splice(-1, 1, ...pair);
+      separatedCount++;
+    }
+  }
+  return { sections: separated, separatedCount };
+}
+
 function resolveHour(line: OracleHourLine, findText: FindText): OracleHour {
   const { date, hour, isSpecial, state, error } = line;
   return {
@@ -285,6 +350,7 @@ function resolveHour(line: OracleHourLine, findText: FindText): OracleHour {
 /** Crée le lecteur d'une sortie `hours-<mois>.jsonl`. */
 export function createHoursLineReader(): HoursLineReader {
   const texts = new Map<string, string>();
+  let separatedHeadings = 0;
   const findText = (<Value extends string | null>(fingerprint: Value) => {
     if (fingerprint === null) return null;
     const text = texts.get(fingerprint);
@@ -294,9 +360,15 @@ export function createHoursLineReader(): HoursLineReader {
     return text;
   }) as FindText;
   return {
+    countSeparatedHeadings: () => separatedHeadings,
     readLine(source) {
       const line = parseLine(source);
-      if (!('define' in line)) return resolveHour(line, findText);
+      if (!('define' in line)) {
+        const hour = resolveHour(line, findText);
+        const { sections, separatedCount } = separateMergedSections(hour.sections);
+        separatedHeadings += separatedCount;
+        return separatedCount === 0 ? hour : { ...hour, sections };
+      }
       if (computeShortFingerprint(line.text) !== line.define) {
         throw new Error(`Oracle des heures : ${line.define} n'est pas l'empreinte de son texte.`);
       }

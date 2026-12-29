@@ -10,7 +10,8 @@ import { join } from 'node:path';
 import { describeRepositoryPath } from '../paths.ts';
 import { describeRangeOptions, type MonthRange } from './hours-command.ts';
 import { createHoursLineReader, type OracleHour } from './hours-line.ts';
-import { findIntactOutput, readHoursManifest, type HoursManifest } from './hours-manifest.ts';
+import { findIntactOutput, isSamePass, readHoursManifest, type HoursManifest } from './hours-manifest.ts';
+import { findHoursPass, type HoursPass } from './hours-pass.ts';
 import { describeHoursFileName } from './hours-paths.ts';
 import { listHoursOutputProblems } from './hours-run.ts';
 import { computeFileSha256Label } from './oracle-fingerprints.ts';
@@ -32,10 +33,12 @@ export type HoursOracle = {
 export type HoursOracleOrigin = {
   readonly pinnedCommit: string;
   readonly scripts: Readonly<Record<string, string>>;
+  /** Passe attendue ; l'office du jour par défaut. */
+  readonly pass?: HoursPass;
 };
 
-function describeRunHint(range: MonthRange): string {
-  return `Lance « npm run liturgie:oracle -- --hours ${describeRangeOptions(range)} ».`;
+function describeRunHint(range: MonthRange, pass: HoursPass): string {
+  return `Lance « npm run liturgie:oracle -- ${pass.flags} ${describeRangeOptions(range)} ».`;
 }
 
 /**
@@ -43,26 +46,29 @@ function describeRunHint(range: MonthRange): string {
  * @param directory Dossier des sorties.
  * @param origin Commit et scripts attendus.
  * @param range Plage demandée, pour la commande que cite une erreur.
- * @throws Error en français : manifeste absent, d'un autre commit, ou d'un script changé depuis.
+ * @throws Error en français : manifeste absent, d'une autre passe, d'un autre commit, ou d'un script changé depuis.
  */
 export function openHoursOracle(
   directory: string,
-  { pinnedCommit, scripts }: HoursOracleOrigin,
+  { pinnedCommit, scripts, pass = findHoursPass(null) }: HoursOracleOrigin,
   range: MonthRange,
 ): HoursOracle {
   const label = describeRepositoryPath(directory);
-  const hint = describeRunHint(range);
-  const manifest = readHoursManifest(directory);
-  if (manifest === null) {
-    throw new Error(`Oracle des heures absent, ou d'un ancien format (${label}). ${hint}`);
+  const hint = describeRunHint(range, pass);
+  const { title } = pass;
+  const manifest = readHoursManifest(directory, pass);
+  if (manifest === null) throw new Error(`${title} absent, ou d'un ancien format (${label}). ${hint}`);
+  if (!isSamePass(manifest.cacheKey, scripts)) {
+    const names = Object.keys(manifest.cacheKey.scripts).join(', ');
+    throw new Error(`${title} attendu ; ${label} contient une autre passe (${names}). ${hint}`);
   }
   const { divinumOfficiumCommit } = manifest.cacheKey;
   if (divinumOfficiumCommit !== pinnedCommit) {
-    throw new Error(`Oracle des heures du commit ${divinumOfficiumCommit}, et non ${pinnedCommit}. ${hint}`);
+    throw new Error(`${title} du commit ${divinumOfficiumCommit}, et non ${pinnedCommit}. ${hint}`);
   }
   const changed = Object.keys(scripts).filter((name) => manifest.cacheKey.scripts[name] !== scripts[name]);
   if (changed.length > 0) {
-    throw new Error(`Oracle des heures périmé (${label}) : ${changed.join(', ')} a changé. ${hint}`);
+    throw new Error(`${title} périmé (${label}) : ${changed.join(', ')} a changé. ${hint}`);
   }
   return {
     manifest,
@@ -71,7 +77,7 @@ export function openHoursOracle(
       const output = findIntactOutput(manifest.outputs, directory, fileName);
       if (output === null) throw new Error(`${fileName} absent de ${label}, ou modifié. ${hint}`);
       const problems = listHoursOutputProblems(fileName, output);
-      if (problems.length > 0) throw new Error(`Oracle des heures à revoir :\n- ${problems.join('\n- ')}`);
+      if (problems.length > 0) throw new Error(`${title} à revoir :\n- ${problems.join('\n- ')}`);
       return readHours(join(directory, fileName));
     },
   };

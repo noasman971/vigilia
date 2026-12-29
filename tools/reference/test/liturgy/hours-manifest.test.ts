@@ -6,9 +6,12 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import {
   findIntactOutput,
   isSameHoursCacheKey,
+  isSamePass,
   listKeptOutputs,
   readHoursManifest,
+  refuseOtherPass,
 } from '../../src/liturgy/hours-manifest.ts';
+import { findHoursPass } from '../../src/liturgy/hours-pass.ts';
 import { HOURS_MANIFEST_FILE_NAME } from '../../src/liturgy/hours-paths.ts';
 import { createHoursCacheKey, createMonth, writeMonth } from './hours-fixtures.ts';
 
@@ -33,6 +36,7 @@ describe('manifeste', () => {
     expect(readHoursManifest(directory)).toBeNull();
     writeFileSync(join(directory, HOURS_MANIFEST_FILE_NAME), '{');
     expect(() => readHoursManifest(directory)).toThrow(/JSON illisible.*--hours --force/su);
+    expect(() => readHoursManifest(directory, findHoursPass('C12'))).toThrow(/--hours --votive C12 --force/u);
   });
 
   test('un fichier modifié ou absent n’est pas repris', () => {
@@ -54,6 +58,32 @@ describe('manifeste', () => {
     const sparseCheckoutPatterns = ['/web/www/horas/Latin/', '/web/www/horas/Ordinarium/'];
     expect(listKeptOutputs(manifest, createHoursCacheKey({ sparseCheckoutPatterns }))).toEqual({});
     expect(listKeptOutputs(null, createHoursCacheKey())).toEqual({});
+  });
+
+  test('le Petit Office a les scripts de l’office du jour, plus le sien : deux passes', () => {
+    const [day, little] = [findHoursPass(null), findHoursPass('C12')];
+    expect(Object.keys(little.scripts)).toEqual(expect.arrayContaining(Object.keys(day.scripts)));
+    expect(Object.values(little.scripts)).toContain(little.scriptPath);
+    const createKey = (scripts: Readonly<Record<string, string>>) =>
+      createHoursCacheKey({
+        scripts: Object.fromEntries(Object.keys(scripts).map((name) => [name, `sha256:${'e'.repeat(64)}`])),
+      });
+    expect(isSamePass(createKey(day.scripts), day.scripts)).toBe(true);
+    expect(isSamePass(createKey(little.scripts), little.scripts)).toBe(true);
+    expect(isSamePass(createKey(little.scripts), day.scripts)).toBe(false);
+    expect(isSamePass(createKey(day.scripts), little.scripts)).toBe(false);
+  });
+
+  test('une passe ne s’écrit jamais dans le dossier d’une autre', () => {
+    const [day, little] = [findHoursPass(null), findHoursPass('C12')];
+    const scripts = Object.fromEntries(
+      Object.keys(little.scripts).map((name) => [name, `sha256:${'e'.repeat(64)}`]),
+    );
+    writeMonth(directory, '2028-02', createMonth('2028-02'), createHoursCacheKey({ scripts }));
+    const manifest = readHoursManifest(directory);
+    expect(() => refuseOtherPass(manifest, day, directory)).toThrow(/autre passe.*little-office-oracle\.pl/u);
+    expect(() => refuseOtherPass(manifest, little, directory)).not.toThrow();
+    expect(() => refuseOtherPass(null, day, directory)).not.toThrow();
   });
 
   test('l’ordre des champs de la clé ne compte pas, celui des motifs si', () => {

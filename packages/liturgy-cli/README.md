@@ -10,7 +10,8 @@ jour consulte (blocs « Décision à valider » et « Décision en attente »).
 
 Phase 5, lot L17 de l'ADR 0010 : la commande `hour` montre une heure de l'office, telle que le moteur la compose
 (`computeHour`). Les huit heures de 2026 sont entières (relevé : `docs/office.md`, 14.1). S'il manque quelque chose, la
-commande le lit dans l'heure rendue, et le dit. Aucune liste d'heures n'est écrite dans ce paquet.
+commande le lit dans l'heure rendue, et le dit. Aucune liste d'heures n'est écrite dans ce paquet. Depuis le lot L16,
+`--little-office` donne la même heure du Petit Office de la Sainte Vierge (`computeLittleOfficeHour`).
 
 Le paquet porte aussi, depuis le lot P09, les tests du moteur qui ont besoin de la base
 (`test-content/`). Le moteur (`@vigilia/liturgy-engine`) ne dépend pas du lecteur de la base, même en
@@ -30,7 +31,7 @@ liturgy-cli day <AAAA-MM-JJ> [--explain] [--json] [--policy divinum-officium|wri
                 [--rubric <id>=<option>]... [--db <chemin>]
 liturgy-cli mass <AAAA-MM-JJ> [--mass-number <n>] [--structure] [--explain] [--json]
                  [--policy …] [--rubric …]... [--db <chemin>]
-liturgy-cli hour <AAAA-MM-JJ> <heure> [--priest] [--structure] [--explain] [--json]
+liturgy-cli hour <AAAA-MM-JJ> <heure> [--little-office] [--priest] [--structure] [--explain] [--json]
                  [--policy …] [--rubric …]... [--db <chemin>]
 liturgy-cli help | --help | -h
 ```
@@ -64,6 +65,9 @@ La commande vient d'abord ; les options suivent, avant ou après la date (et l'h
 - `--priest` (`hour`) : récitant prêtre ou diacre. Par défaut, ni l'un ni l'autre, comme dans le moteur
   (`HourInput.isPriest`) : le salut est « Dómine, exáudi », et non « Dóminus vobíscum » (CR n. 247, à vérifier).
 
+- `--little-office` (`hour`) : l'heure du Petit Office de la Sainte Vierge, livre à part (« Petit Office », plus bas), au lieu
+  de celle de l'office du jour. Se combine avec toutes les options de `hour`. Avec `day` ou `mass` : code 2.
+
 Les textes sont affichés tels que la composition les rend : jetons `$…` et `&…`, marques
 `⟦manquant …⟧`, lignes vides comprises. Rien n'est réécrit.
 
@@ -91,6 +95,16 @@ Heure de l'office (`hour`) :
   Divinum Officium. Les 322 soirs de 2020-2050 où elle n'est pas celle de l'office dit, un bloc « Décision en attente » le
   dit.
 
+Petit Office (`hour … --little-office` ; règles : `docs/office.md`, section 12) :
+
+- L'en-tête dit « Petit Office de la Sainte Vierge » et son formulaire (`Commune/C12`, `C12A`, `C12N` ou `C12Q`), puis le côté
+  **de l'office du jour** (il choisit l'oraison des Vêpres au temps de Noël), la semaine et le commun. Ni classe, ni mémoire,
+  ni couleur, ni office concurrent : il n'en a pas. L'office du jour ne change pas : la même commande sans l'option le donne.
+- Ses deux questions, `littleOfficeTeDeum` et `littleOfficeChristmasVespersPrayer`, n'ont qu'une option (`do`) : aucun bloc
+  « Décision en attente », rien n'y diverge. `--explain` les montre à l'étape qui les consulte, avec leur état.
+- Il n'a été comparé à Divinum Officium qu'en 2024, 2026, 2028, 2035 et 2038 (`LITTLE_OFFICE_COMPARED_YEARS`). La ligne « Non
+  comparé… » vient donc toutes les autres années, même en 2020-2050. Une année comparée de plus s'ajoute à cette liste.
+
 Hors de 2020-2050, une ligne le dit : « Non comparé à Divinum Officium pour cette année. »
 
 Blocs des décisions : une décision du registre que le jour consulte, dont les options divergent ce
@@ -117,6 +131,7 @@ npm start -w @vigilia/liturgy-cli -- mass 2026-10-07
 npm start -w @vigilia/liturgy-cli -- mass 2023-05-18 --rubric papalCoronationAnniversary=may-18-with-impediments
 npm start -w @vigilia/liturgy-cli -- hour 2026-10-07 compline --explain
 npm start -w @vigilia/liturgy-cli -- hour 2026-04-08 compline --rubric easterOctaveNuncDimittis=no-antiphon
+npm start -w @vigilia/liturgy-cli -- hour 2026-12-28 vespers --little-office
 npx liturgy-cli --help
 ```
 
@@ -137,7 +152,7 @@ retirant les types. Sous Windows, npm lit cette ligne pour créer `liturgy-cli.c
 | `CLI_NAME`, `EXIT_CODES`, `CommandUsageError` | Nom de la commande, codes de sortie, erreur d'usage levée après l'ouverture (messe absente). |
 | `collectOpenDecisions`, `renderStepPhrase` | Décisions ouvertes d'une liste de décisions appliquées ; phrase d'une étape de l'explication. |
 | `assessHourCompleteness(hour)` | Ce qui manque à une heure composée (`HourCompleteness`) : parties, textes. |
-| `COMPARED_YEARS`, `NOT_COMPARED_LINE` | Années comparées à DO (2020-2050), ligne des autres années. |
+| `COMPARED_YEARS`, `LITTLE_OFFICE_COMPARED_YEARS`, `NOT_COMPARED_LINE` | Années comparées à DO (2020-2050), celles du Petit Office, ligne des autres années. |
 
 L'hôte Node (`src/open-engine.ts` : `openEngineData`, `createNodeEnvironment`, `DEFAULT_DATABASE_PATH`)
 n'est pas exporté par `index.ts` : seul `cli.ts` l'importe (`node:sqlite`).
@@ -167,7 +182,7 @@ npm run test:contenu -w @vigilia/liturgy-cli
 - en-têtes de `day` et de `mass` ligne par ligne, chaque champ avec une valeur à lui, puis absent
   (`render-headers.test.ts`) ;
 - `hour`, ligne par ligne : en-tête où chaque champ a une valeur à lui, puis absent ; chaque sorte de morceau, de raison
-  d'omission et de manque ; `--structure`, `--json`, `--priest` (`render-hour.test.ts`, `command-line.test.ts`,
+  d'omission et de manque ; `--structure`, `--json`, `--priest`, `--little-office` (`render-hour.test.ts`, `command-line.test.ts`,
   `support/memory-hours.ts`). Les heures y sont faites à la main : aucun test ne suppose lesquelles le moteur compose ;
 - blocs « Décision à valider » et « Décision en attente », décision citée par une étape, sous chaque
   état d'entrée (`provisional`, `pending`, `decided`) donné par le test (`decision-blocks.test.ts`,
@@ -266,5 +281,3 @@ propriétaire n'y demande donc rien (registre, « Modifier ce registre »).
 - Le temps liturgique de `day` est celui de Laudes. Le Samedi saint et la vigile de la Pentecôte, la messe est déjà
   du temps suivant (`docs/calendrier.md`, « Temps liturgiques : bornes ») ; `mass` n'en dit rien.
 - Les titres viennent de `[Rank]` (ou `[Officium]`) du fichier gagnant, en latin, sans traduction.
-- `hour` ne dit pas le Petit Office de la Sainte Vierge : le rendu le prévoit (`LittleOffice`), le moteur ne le calcule pas
-  encore (lot L16).

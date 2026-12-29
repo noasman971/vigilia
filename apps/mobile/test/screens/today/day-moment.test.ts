@@ -47,6 +47,10 @@ test('l’heure qui finit la journée : les Complies ; passé minuit, les Matine
     pathname: '/office',
     params: { date: DATE, heure: 'complies' },
   });
+  // Une heure du Petit Office se rouvre dans son livre.
+  expect(writeHourAddress(DATE, 'compline', 'little-office').params).toEqual({
+    ...{ date: DATE, heure: 'complies', livre: 'vierge' },
+  });
 });
 
 test('au temps pascal, le Regina cæli, que l’app ait ou non le texte de l’Angélus', () => {

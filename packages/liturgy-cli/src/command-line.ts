@@ -1,5 +1,5 @@
 /**
- * Ligne de commande (ADR 0008, section 9) : `day`, `mass` et `hour` (ADR 0010, lot L17), sans rien écrire ni lire elle-même.
+ * Ligne de commande (ADR 0008, section 9) : `day`, `mass` et `hour` (ADR 0010, lots L16 et L17), sans rien écrire ni lire elle-même.
  * `runCommandLine` reste pure : l'ouverture de la base lui est donnée (`CommandEnvironment`) ; dans
  * Node, `open-engine.ts` la fournit (`cli.ts`).
  */
@@ -8,6 +8,7 @@ import {
   composeMass,
   computeHour,
   computeLiturgicalDay,
+  computeLittleOfficeHour,
   formatCivilDate,
   OFFICE_HOURS,
   planMass,
@@ -98,6 +99,7 @@ export function renderHelp(): string {
     'Options de hour :',
     '  --structure               en-tête, psaumes et sources, sans les textes',
     '  --priest                  récitant prêtre ou diacre (par défaut : ni l’un ni l’autre)',
+    '  --little-office           Petit Office de la Sainte Vierge, livre à part (par défaut : office du jour)',
     '',
     'Codes de sortie : 0 succès, 1 erreur du calcul, 2 erreur d’usage, 3 base absente, occupée, illisible ou d’une autre version de schéma.',
     '',
@@ -153,11 +155,12 @@ function runMass(command: MassCommand, opened: OpenedEngineData): string {
   return joinLines(renderMass({ plan, composed, data, settings, explain, structure }));
 }
 
-/** `hour` : une heure de l'office, en texte ou en JSON. */
+/** `hour` : une heure de l'office du jour, ou du Petit Office (`--little-office`), en texte ou en JSON. */
 function runHour(command: HourCommand, opened: OpenedEngineData): string {
   const { data, texts } = opened;
   const { settings, isPriest, explain, structure } = command;
-  const hour = computeHour(command.date, command.hour, { data, texts, settings, isPriest });
+  const compute = command.isLittleOffice ? computeLittleOfficeHour : computeHour;
+  const hour = compute(command.date, command.hour, { data, texts, settings, isPriest });
   if (command.json) return formatJson(describeHourJson(hour, structure));
   return joinLines(renderHour({ hour, data, settings, isPriest, explain, structure }));
 }

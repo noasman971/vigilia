@@ -188,7 +188,8 @@ export function createHoursCacheKey(overrides: Partial<HoursCacheKey> = {}): Hou
 
 /** Diagnostics d'une sortie sans défaut. */
 export function createHoursDiagnostics(units: number): HoursManifestOutput['diagnostics'] {
-  return { ...Object.fromEntries(HOURS_ZERO_DIAGNOSTICS.map((name) => [name, 0])), units };
+  const zeros = [...HOURS_ZERO_DIAGNOSTICS, 'merged-headings'].map((name) => [name, 0]);
+  return { ...Object.fromEntries(zeros), units };
 }
 
 /** Écrit un mois et l'ajoute au manifeste, comme le lanceur. */

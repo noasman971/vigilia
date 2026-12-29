@@ -6,6 +6,7 @@
  */
 import { join } from 'node:path';
 import { createHoursLineReader } from './hours-line.ts';
+import { checkHourWinner } from './hours-pass.ts';
 import { listMonthDates } from './hours-command.ts';
 import {
   findIntactOutput,
@@ -28,14 +29,13 @@ export const HOURS_PER_DAY = 8;
 
 /**
  * Diagnostics qui doivent valoir 0. `repeated-parts` : une fonction a rendu deux fois une partie dite une
- * fois. `merged-headings` : une étiquette au milieu d'une unité affichée. `missing-prayers` : un appel « $ »
- * sans prière de ce nom. `html-tags` : une balise que le script n'ôte pas. `uncovered-lines` : une ligne qui
- * ne vient ni du gabarit ni d'une partie de `content`, donc qu'aucune clé de partie ne lirait.
+ * fois. `missing-prayers` : un appel « $ » sans prière de ce nom. `html-tags` : une balise que le script n'ôte
+ * pas. `uncovered-lines` : une ligne qui ne vient ni du gabarit ni d'une partie de `content`, donc qu'aucune clé
+ * de partie ne lirait. À part, `merged-headings` : voir `SEPARATED_HEADINGS_DIAGNOSTIC`.
  */
 export const HOURS_ZERO_DIAGNOSTICS = [
   'error-units',
   'html-tags',
-  'merged-headings',
   'missing-prayers',
   'repeated-parts',
   'transfered-tempora-return',
@@ -44,6 +44,13 @@ export const HOURS_ZERO_DIAGNOSTICS = [
   'unknown-commemoration-sources',
   'warning-count',
 ] as const;
+
+/**
+ * Étiquettes que le lecteur a rendues à leur section, noté au manifeste à côté de `merged-headings` : les étiquettes au
+ * milieu d'une unité affichée. Les deux nombres doivent être égaux, sinon une étiquette est perdue. Un manifeste d'avant
+ * le lot L16 ne l'a pas : il vaut alors 0.
+ */
+export const SEPARATED_HEADINGS_DIAGNOSTIC = 'separated-headings';
 
 /** Contexte d'une exécution. */
 export type HoursRunContext = {
@@ -56,6 +63,8 @@ export type HoursRunContext = {
   readonly previousManifest: HoursManifest | null;
   /** `--force` : les mois demandés sont recalculés. */
   readonly isForced: boolean;
+  /** Fichiers que l'office de chaque heure peut avoir ; `null` : aucun contrôle (`HoursPass.winnerPattern`). */
+  readonly winnerPattern: RegExp | null;
   readonly log: (message: string) => void;
 };
 
@@ -84,7 +93,7 @@ export function buildHoursArguments(scriptPath: string, month: string): string[]
 }
 
 /**
- * Problèmes d'une sortie : diagnostic non nul, nombre d'heures différent de huit par jour.
+ * Problèmes d'une sortie : diagnostic non nul, étiquette perdue, nombre d'heures différent de huit par jour.
  * @param fileName Nom de la sortie.
  * @param output Sortie notée au manifeste.
  */
@@ -93,6 +102,11 @@ export function listHoursOutputProblems(fileName: string, output: HoursManifestO
   const problems = HOURS_ZERO_DIAGNOSTICS.filter((name) => diagnostics[name] !== 0).map(
     (name) => `${fileName} : ${name} = ${diagnostics[name] ?? 'absent'} (0 attendu).`,
   );
+  const merged = diagnostics['merged-headings'];
+  const separated = diagnostics[SEPARATED_HEADINGS_DIAGNOSTIC] ?? 0;
+  if (merged !== separated) {
+    problems.push(`${fileName} : merged-headings = ${merged ?? 'absent'} (${separated} attendu).`);
+  }
   const expected = listMonthDates(month).length * HOURS_PER_DAY;
   if (hourCount !== expected || diagnostics.units !== expected) {
     problems.push(
@@ -119,7 +133,10 @@ async function computeMonth(month: string, context: HoursRunContext): Promise<Ho
     env: buildPerlEnvironment(process.env),
     path: join(context.outputDirectory, fileName),
     onLine: (line) => {
-      if (reader.readLine(line) !== null) hourCount++;
+      const hour = reader.readLine(line);
+      if (hour === null) return;
+      checkHourWinner(hour, context.winnerPattern);
+      hourCount++;
     },
   });
   if (run.exitCode !== 0) {
@@ -129,6 +146,7 @@ async function computeMonth(month: string, context: HoursRunContext): Promise<Ho
   const diagnostics = parseOracleDiagnostics(run.stderr);
   const uncoveredHours = diagnostics.texts['uncovered-hours'];
   if (uncoveredHours !== undefined) context.log(`${fileName} : lignes sans clé : ${uncoveredHours}.`);
+  diagnostics.numbers[SEPARATED_HEADINGS_DIAGNOSTIC] = reader.countSeparatedHeadings();
   return { month, sha256: run.sha256, hourCount, diagnostics: selectManifestDiagnostics(diagnostics) };
 }
 

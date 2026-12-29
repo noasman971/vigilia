@@ -4,13 +4,15 @@
 /**
  * Psaumes, antiennes et verset de chaque nocturne (`docs/office.md`, section 5.3 ; CR n. 161-163, 204-207, à vérifier).
  * Trois nocturnes ont chacun le verset de leur liste. Un nocturne unique dit tous les psaumes de la liste, neuf ou
- * trois, et un seul verset (`selectSingleVersicle`).
+ * trois, et un seul verset (`selectSingleVersicle`). Le Petit Office (« votive nocturn ») ne dit que les trois psaumes du
+ * nocturne qui revient au jour, et le même verset (section 12).
  *
- * Deux branches de DO ne sont pas portées, faute d'office qui les suive en 1960 : les versets du temps à trois nocturnes
- * sans antiennes propres (l. 342-360 ; en Avent, en Carême et au temps pascal, tout office du temps à neuf leçons et sans
- * ces antiennes est un dimanche ou une férie, relevé dans la base), et « votive nocturn » (Petit Office, lot L16).
+ * Une branche de DO n'est pas portée, faute d'office qui la suive en 1960 : les versets du temps à trois nocturnes sans
+ * antiennes propres (l. 342-360 ; en Avent, en Carême et au temps pascal, tout office du temps à neuf leçons et sans ces
+ * antiennes est un dimanche ou une férie, relevé dans la base).
  */
 import { findLastAppliedDecision } from '../../explanation/explanation-step.ts';
+import { noteRuleOnce } from '../../explanation/note-rule-once.ts';
 import { applyDecision } from '../../rubric-decisions/apply-decision.ts';
 import { sayAntiphon } from '../minor-hours/minor-hour-antiphon.ts';
 import type { HourAbsence, NocturnPsalmody, PsalmAntiphon, PsalmAssignment } from '../office-types.ts';
@@ -150,8 +152,22 @@ function readTable(context: MatinsContext): MatinsPsalmTable | HourAbsence {
   return replaceSpecialAntiphon(context, applyPaschalAntiphons(context, table));
 }
 
+/**
+ * « Votive nocturn » (l. 451-458) : les psaumes d'un nocturne du tableau, selon le jour de la semaine. Le verset, choisi
+ * avant, reste celui du nocturne unique.
+ */
+function selectVotiveNocturn(context: MatinsContext, table: MatinsPsalmTable): NocturnLines {
+  const nocturn = selectWeekdayNocturn(context.office.dayOfWeek);
+  noteRuleOnce(context.texts.reader.decisions.recorder, 'littleoffice.votive-nocturn', { nocturn });
+  return {
+    psalms: table.nocturns[nocturn - 1]?.psalms ?? [],
+    versicle: selectSingleVersicle(context, table),
+  };
+}
+
 /** Le nocturne unique : tous les psaumes du tableau, et un verset. */
 function mergeNocturns(context: MatinsContext, table: MatinsPsalmTable): NocturnLines {
+  if (context.rules.office.matins.isVotiveNocturn) return selectVotiveNocturn(context, table);
   noteMatinsRule(context, table.nocturns.length === 1 ? 'matins.three-psalms' : 'matins.one-nocturn');
   return {
     psalms: table.nocturns.flatMap(({ psalms }) => psalms),

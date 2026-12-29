@@ -3,6 +3,8 @@
  * office concurrent, temps, semaine, couleur, mémoires), les réglages ; puis chaque partie dans l'ordre où elle se dit
  * (`render-hour-parts.ts`), les décisions non décidées dont les options divergent, et l'explication avec `--explain`.
  *
+ * Le Petit Office de la Sainte Vierge (lot L16) a son propre en-tête : ni classe, ni mémoire, ni couleur.
+ *
  * Une heure incomplète se dit dès la deuxième ligne. Rien ici ne sait quelles heures sont entières : tout vient de
  * l'heure rendue par le moteur (`assessHourCompleteness`).
  */
@@ -123,7 +125,7 @@ export function describeHourCommemorations(
 }
 
 /** Lignes que toute heure a : côté, semaine, commun. */
-const describeSide = ({ side }: HourOfficeBase) => `Côté : ${side} (${SIDE_LABELS[side]})`;
+const describeSide = ({ side }: HourOfficeBase) => `${side} (${SIDE_LABELS[side]})`;
 const describeCommune = ({ commune }: HourOfficeBase) =>
   `Commun : ${commune === null ? 'aucun' : `${commune.type} ${commune.name}`}`;
 
@@ -136,7 +138,7 @@ function describeDayOffice(office: HourOffice, data: CalendarData): string[] {
   return [
     `Office de l'heure : ${describeOffice(office.file, title === '' ? null : title)}`,
     `Jour de l'office : ${formatFrenchDate(officeDate, computeDayOfWeek(officeDate))}`,
-    describeSide(office),
+    `Côté : ${describeSide(office)}`,
     `Office concurrent : ${describeConcurrentOffice(office, data)}`,
     `Temps liturgique : ${describeLiturgicalSeason(season)}`,
     `Semaine : ${office.week}${month}`,
@@ -147,11 +149,14 @@ function describeDayOffice(office: HourOffice, data: CalendarData): string[] {
   ];
 }
 
-/** Lignes du Petit Office : il n'a ni concurrence, ni mémoire, ni couleur du jour. */
+/**
+ * Lignes du Petit Office : il n'a ni classe, ni concurrence, ni mémoire, ni couleur. Le côté est celui de l'office du jour,
+ * dont son oraison dépend aux Vêpres du temps de Noël (`docs/office.md`, section 12) : la ligne le dit.
+ */
 function describeLittleOffice(office: LittleOffice): string[] {
   return [
     `Office de l'heure : Petit Office de la Sainte Vierge (${office.file})`,
-    describeSide(office),
+    `Côté de l'office du jour : ${describeSide(office)}`,
     `Semaine : ${office.week}`,
     describeCommune(office),
   ];
@@ -167,7 +172,7 @@ function renderHeader({ hour, data, settings, isPriest }: HourRenderInput): stri
     ...(office.kind === 'day' ? describeDayOffice(office, data) : describeLittleOffice(office)),
     `Récitant : ${reciter}`,
     ...describeSettings(settings),
-    ...describeComparison(office.date),
+    ...describeComparison(office.date, office.kind),
   ];
 }
 

@@ -142,6 +142,9 @@ valider.
 - **La feuille des parties** : à Matines, un nocturne par ligne, avec ses psaumes et ses leçons dessous. Les flèches suivent
   l'ordre de la feuille.
 - **Une autre heure** : par la grille. Le jour reste celui de l'heure lue. L'app ne passe jamais seule au lendemain.
+- **Le Petit Office de la Sainte Vierge** : un second livre, choisi au-dessus des heures (« Office du jour », « Petit Office »). Même
+  heure, même jour ; sa tête ne dit que son nom. Adresse : `/office?livre=vierge`. Un jour ou une heure demandés sans livre sont
+  de l'office du jour. La place gardée est celle d'un seul livre : elle ne se reprend pas dans l'autre.
 - **Ce que l'heure dit d'elle-même** : une partie omise se dit à sa place (« Pas d'hymne ce jour-là. », « Pas de Gloria
   Patri ici. »), et la feuille des parties la garde, sans y mener. Un texte absent se dit comme à la messe.
 - **« Maintenant »** : l'heure du téléphone désigne une heure de l'office. C'est elle qui s'ouvre d'elle-même, que l'accueil

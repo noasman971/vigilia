@@ -42,7 +42,7 @@ const getParts = () => screen.getByRole('button', { name: /^Parties, / });
 /** Complies du 23 décembre, quittées il y a tant de minutes, à la page des psaumes. */
 const keepLastNight = (minutesAgo: number) =>
   saveHourPosition(preferences, {
-    ...{ date: '2026-12-23', hour: 'compline', blockId: 'psalmody-2', part: 0 },
+    ...{ date: '2026-12-23', hour: 'compline', book: 'day', blockId: 'psalmody-2', part: 0 },
     savedAt: Date.now() - minutesAgo * 60_000,
   });
 

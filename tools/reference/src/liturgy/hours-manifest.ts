@@ -5,6 +5,8 @@
  * l'autre. Clé de cache : celle de `oracle-manifest.ts` (commit, motifs du sparse-checkout, script, Perl,
  * plateforme). Le commit et les motifs, sur une copie sans modification, disent aussi les gabarits. Il est écrit
  * après chaque mois fini : un lancement interrompu reprend où il s'est arrêté. Il ne contient aucun texte.
+ *
+ * Le Petit Office a le sien, de même forme, dans son dossier (`hours-pass.ts`). Les noms des scripts disent la passe.
  */
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,6 +14,7 @@ import { validateWithSchema } from '@vigilia/content-schema';
 import * as z from 'zod';
 import { describeRepositoryPath } from '../paths.ts';
 import { HOURS_MANIFEST_FILE_NAME } from './hours-paths.ts';
+import { findHoursPass, type HoursPass } from './hours-pass.ts';
 import { computeFileSha256Label } from './oracle-fingerprints.ts';
 import { oracleManifestSchema, type OracleCacheKey } from './oracle-manifest.ts';
 
@@ -51,14 +54,18 @@ function isOtherVersion(value: unknown): boolean {
 /**
  * Lit le manifeste d'un dossier de sorties.
  * @param outputDirectory Dossier des sorties.
+ * @param pass Passe attendue, pour la commande que cite une erreur.
  * @returns Le manifeste, ou `null` s'il n'existe pas ou s'il est d'une autre version du format.
  * @throws Error en français s'il est illisible ou invalide.
  */
-export function readHoursManifest(outputDirectory: string): HoursManifest | null {
+export function readHoursManifest(
+  outputDirectory: string,
+  pass: HoursPass = findHoursPass(null),
+): HoursManifest | null {
   const path = join(outputDirectory, HOURS_MANIFEST_FILE_NAME);
   if (!existsSync(path)) return null;
   const label = describeRepositoryPath(path);
-  const hint = 'Relance « npm run liturgie:oracle -- --hours --force ».';
+  const hint = `Relance « npm run liturgie:oracle -- ${pass.flags} --force ».`;
   let value: unknown;
   try {
     value = JSON.parse(readFileSync(path, 'utf8'));
@@ -69,6 +76,37 @@ export function readHoursManifest(outputDirectory: string): HoursManifest | null
   const result = validateWithSchema(hoursManifestSchema, value);
   if (!result.success) throw new Error(`${label} invalide :\n- ${result.problems.join('\n- ')}\n${hint}`);
   return result.data;
+}
+
+/**
+ * Le manifeste est-il de cette passe ? Ses scripts ont alors les mêmes noms, quelles que soient leurs empreintes. Le
+ * Petit Office a les scripts de l'office du jour, plus le sien : comparer les seules empreintes ne suffirait pas.
+ * @param cacheKey Clé de cache du manifeste.
+ * @param scripts Scripts de la passe, par nom.
+ */
+export function isSamePass(cacheKey: HoursCacheKey, scripts: Readonly<Record<string, string>>): boolean {
+  const describe = (value: Readonly<Record<string, string>>): string => Object.keys(value).sort().join('\n');
+  return describe(cacheKey.scripts) === describe(scripts);
+}
+
+/**
+ * Refuse d'écrire une passe dans le dossier d'une autre, même avec `--force` : ses mois seraient remplacés, et ils sont
+ * longs à refaire.
+ * @param manifest Manifeste du dossier, ou `null`.
+ * @param pass Passe à calculer.
+ * @param outputDirectory Dossier des sorties, pour le message.
+ * @throws Error en français, qui nomme les scripts trouvés.
+ */
+export function refuseOtherPass(
+  manifest: HoursManifest | null,
+  pass: HoursPass,
+  outputDirectory: string,
+): void {
+  if (manifest === null || isSamePass(manifest.cacheKey, pass.scripts)) return;
+  const names = Object.keys(manifest.cacheKey.scripts).join(', ');
+  throw new Error(
+    `${describeRepositoryPath(outputDirectory)} contient une autre passe de l'oracle (${names}). Donne un autre --output.`,
+  );
 }
 
 /**

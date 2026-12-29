@@ -33,7 +33,7 @@ export type SaidOffice = {
 };
 
 export type HourHeading = HourAddress & {
-  /** `null` : l'heure n'est pas encore composée, ou n'a pas pu l'être. */
+  /** `null` : l'heure n'est pas encore composée, ou n'a pas pu l'être ; ou elle est du Petit Office, qui n'est d'aucun jour. */
   readonly office: SaidOffice | null;
   /** Couleur de la lampe ; noir : éteinte. */
   readonly lampColor: LiturgicalColor;
@@ -79,13 +79,7 @@ function rankVespers(
   return evening.some((said) => said.side === 1 && said.file === file) ? 'second' : null;
 }
 
-function describeOffice(
-  sources: HeadingSources,
-  address: HourAddress,
-  office: ComposedHour['office'],
-): SaidOffice {
-  // Le Petit Office de la Vierge n'est d'aucun jour ; l'app ne le demande pas encore.
-  if (office.kind !== 'day') return { title: null, nextDay: null, vespers: null, colorLine: null };
+function describeOffice(sources: HeadingSources, address: HourAddress, office: HourOffice): SaidOffice {
   const officeDay = formatCivilDate(office.officeDate);
   return {
     title: readSaidTitle(sources, office),
@@ -96,17 +90,18 @@ function describeOffice(
 }
 
 /** Tête avant la composition : ce qui se sait sans le moteur. */
-export const announceHour = ({ date, hour }: HourAddress): HourHeading => ({
-  ...{ date, hour, office: null, lampColor: 'black' },
+export const announceHour = ({ date, hour, book }: HourAddress): HourHeading => ({
+  ...{ date, hour, book, office: null, lampColor: 'black' },
   isVerifiedYear: isVerifiedYear(Number(date.slice(0, 4))),
 });
 
-/** Tête d'une heure composée. */
+/** Tête d'une heure composée. Le Petit Office n'a ni titre du jour, ni couleur, ni mémoire : son nom suffit. */
 export function describeHourHeading(
   sources: HeadingSources,
   address: HourAddress,
   { office }: Pick<ComposedHour, 'office'>,
 ): HourHeading {
+  if (office.kind === 'little-office') return announceHour(address);
   const said = describeOffice(sources, address, office);
   return { ...announceHour(address), office: said, lampColor: said.colorLine?.color ?? 'black' };
 }

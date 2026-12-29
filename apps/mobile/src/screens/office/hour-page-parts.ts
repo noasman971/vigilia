@@ -1,9 +1,10 @@
 /**
- * Parties d'une heure telles que la page les montre : celles du moteur, dans leur ordre. Deux choses seulement changent :
- * les nocturnes de Matines, une seule partie pour le moteur, en deviennent une chacun ; et un titre que la base met en tête
- * du texte (« Hymnus », à Laudes) devient l'étiquette de sa partie. Aucun texte ne change de place. Pur.
+ * Parties d'une heure telles que la page les montre : celles du moteur, dans leur ordre. Trois choses seulement changent :
+ * les nocturnes de Matines, une seule partie pour le moteur, en deviennent une chacun ; un titre que la base met en tête
+ * du texte (« Hymnus », à Laudes) devient l'étiquette de sa partie ; et les heures que le Petit Office écrit en entier
+ * retrouvent leurs parties, d'après leurs étiquettes. Aucun texte ne change de place. Pur.
  */
-import type { HourPart, OfficeHour } from '@vigilia/liturgy-engine';
+import type { HourPart, HourPartKey, OfficeHour } from '@vigilia/liturgy-engine';
 import type { PartTitle } from '../../prayer-text/display-blocks.ts';
 import { nameHourPart, nameNocturne } from './hour-part-names.ts';
 
@@ -58,12 +59,36 @@ function adoptBlockTitle(part: HourPart): HourPart {
   return { ...part, title: only.title, blocks };
 }
 
+const HYMN_LABEL = 'Hymnus';
+/** Parties que nomment les étiquettes des petites heures et de Complies, au Petit Office. */
+const KEYS_OF_LABELS: Readonly<Record<string, HourPartKey>> = {
+  Incipit: 'opening',
+  [HYMN_LABEL]: 'hymn',
+  Psalmi: 'psalmody',
+  Capitulum: 'chapter',
+  'Capitulum Versus': 'chapter',
+  'Canticum: Nunc dimittis': 'gospel-canticle',
+  Conclusio: 'conclusion',
+  'Antiphona finalis B.M.V.': 'marian-antiphon',
+};
+
+/**
+ * Partie d'une heure écrite en entier, rendue à son genre : elle a alors son nom français, et sa gravure. Ce qui précède
+ * l'hymne sans étiquette est le début. Les heures du 2 novembre et des Jours saints n'ont pas ces étiquettes.
+ */
+function recognizePart(part: HourPart, next: HourPart | undefined): HourPart {
+  if (part.key !== 'special') return part;
+  if (part.title === null) return next?.title === HYMN_LABEL ? { ...part, key: 'opening' } : part;
+  const key = KEYS_OF_LABELS[part.title];
+  return key === undefined ? part : { ...part, key };
+}
+
 /** Parties de la page, dans l'ordre du texte, chacune avec son nom et son identifiant. */
 export function listPageParts(parts: readonly HourPart[], hour: OfficeHour): PagePart[] {
   const named = parts.flatMap((source, index): NamedPart[] => {
     const nocturnes = splitNocturnes(source);
     if (nocturnes !== null) return nocturnes;
-    const part = adoptBlockTitle(source);
+    const part = recognizePart(adoptBlockTitle(source), parts[index + 1]);
     const isContinued = parts.slice(0, index).some(({ key, title }) => key === part.key && title === null);
     return [{ names: nameHourPart(part, hour, { isContinued }), part }];
   });
