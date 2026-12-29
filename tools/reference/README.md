@@ -550,6 +550,7 @@ avec une copie de `hours-oracle.pl` où la seule ligne `$votive = 'Hodie'` devie
 `npm run test:oracle` lance aussi, avec Perl : `hours-isolation.test.ts` (26 décembre 2026 : seul, en série, une
 heure seule, et les deux raccourcis faux), `little-office.test.ts` (lot L16, 28 décembre 2026 : Petit Office ;
 formulaire selon la date et l'heure, psaumes, *Te Deum*, oraison de Noël, étiquettes séparées, état neuf),
+`little-office-whole-hours.test.ts` (lot L16 : ses heures entières, moteur face à DO ; exige aussi la base publique),
 `hours-edge-dates.test.ts` (dates limites de la phase 5),
 `hours-template.test.ts` (ordre des parties, prières et oraison, balises, gabarit absent),
 `commemoration-rule-citations.test.ts` (lot L3 : lignes de Perl citées pour « commemoratio » dans `docs/office.md`,
@@ -568,9 +569,10 @@ entière, et la lune du martyrologe, son nom et l'année confrontés au Perl de 
 `vigilia_commemoratio` appelée seule) et `office-whole-hours.test.ts` (heures entières, 34 jours : section « Heures
 entières ») ; ces huit derniers exigent aussi la base publique. `minor-hour-rule-citations.test.ts`,
 `prime-rule-citations.test.ts`, `oration-rule-citations.test.ts` et `matins-rule-citations.test.ts` (lots L9, L14, L11 et L13,
-par `support/rule-citations.ts`) et `lauds-vespers-rule-citations.test.ts` (lot L10) : lignes de Perl que citent leurs
-règles ; `omitted-antiphon-years.test.ts` (lot L10) : années où DO reprend une antienne d'avant le Carême (`getseant`), et
-documents qui les disent. Ces six-là n'exigent que la copie. Les dates limites gardent les réponses de Divinum Officium, dont
+par `support/rule-citations.ts`), `lauds-vespers-rule-citations.test.ts` (lot L10) et
+`little-office-rule-citations.test.ts` (lot L16) : lignes de Perl que citent leurs règles ;
+`omitted-antiphon-years.test.ts` (lot L10) : années où DO reprend une antienne d'avant le Carême (`getseant`), et
+documents qui les disent. Ces sept-là n'exigent que la copie. Les dates limites gardent les réponses de Divinum Officium, dont
 ses défauts probables (2 mai 2021) : ce n'est pas une validation des rubriques.
 
 ### Mesures (24 décembre 2026 ; Windows, Perl 5.38.2, poste partagé)

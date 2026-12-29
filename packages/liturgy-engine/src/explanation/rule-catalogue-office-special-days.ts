@@ -59,7 +59,8 @@ export const SPECIAL_DAY_RULES = {
     [{ file: 'hc', lines: 'l. 1896-1898, 1919-1933' }],
   ),
   'littleoffice.without-paschal-alleluia': littleOfficeRule(
-    'Petit Office au temps pascal : aucun « Allelúja » ajouté aux antiennes ni aux versets.',
+    'Petit Office au temps pascal : aucun « Allelúja » ajouté aux antiennes ni aux versets. Ceux que son formulaire écrit ' +
+      'pour ce temps se disent.',
     [
       { file: 'ho', lines: 'l. 739-743' },
       { file: 'sm', lines: 'l. 293-295, 376-384' },
@@ -73,6 +74,10 @@ export const SPECIAL_DAY_RULES = {
   'littleoffice.votive-nocturn': littleOfficeRule(
     'Petit Office : un seul nocturne de trois psaumes, le nocturne {nocturn} de sa liste, qui revient au jour de la semaine.',
     [{ file: 'sm', lines: 'l. 451-458' }],
+  ),
+  'littleoffice.versicle-of-paschal-octaves': littleOfficeRule(
+    'Petit Office, octaves de Pâques et de la Pentecôte : le verset du nocturne est le premier de sa liste de psaumes.',
+    [{ file: 'sm', lines: 'l. 445-449' }],
   ),
   'littleoffice.blessings': littleOfficeRule('Petit Office : absolution et bénédictions propres ({file}).', [
     { file: 'sm', lines: 'l. 567-574' },

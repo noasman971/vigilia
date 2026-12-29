@@ -11,6 +11,7 @@ import {
 } from '../hour-provider.ts';
 import { readLabel } from '../hour-script-section.ts';
 import { buildPsalmodyScript, createScriptText } from '../minor-hours/script-parts.ts';
+import { isLittleOffice } from '../texts/office-day.ts';
 import { readFerialPreces } from './ferial-preces.ts';
 import { selectGospelCanticle } from './gospel-canticle.ts';
 import type { MajorHour, MajorHourContext } from './major-hour-context.ts';
@@ -63,11 +64,17 @@ const provideCanticle =
     parts: [createPart('gospel-canticle', buildPsalmodyScript(selectGospelCanticle(context, hour)))],
   });
 
+/** Preces omises : le temps ne les demande pas (n. 260) ; au Petit Office, jamais, un usage de DO sans numéro du Code. */
+const omitPreces = ({ texts }: MajorHourContext): HourScriptPart =>
+  isLittleOffice(texts.day)
+    ? createOmittedPart('preces', 'office')
+    : createOmittedPart('preces', 'season', ['260']);
+
 const providePreces =
   (hour: MajorHour): MajorHourProvider =>
   (context) => {
     const preces = readFerialPreces(context, hour);
-    if (preces === null) return { parts: [createOmittedPart('preces', 'season', ['260'])] };
+    if (preces === null) return { parts: [omitPreces(context)] };
     return { parts: [createPart('preces', [createScriptText(preces)])], progress: { hasPreces: true } };
   };
 

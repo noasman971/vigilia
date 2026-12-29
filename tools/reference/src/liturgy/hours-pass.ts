@@ -22,8 +22,8 @@ export type HoursVotive = (typeof HOURS_VOTIVES)[number];
 
 /**
  * Années de la passe du Petit Office : bissextile (2028, Pâques le 16 avril), Pâques tôt (2035, le 25 mars, jour de
- * l'Annonciation) et Pâques tard (2038, le 25 avril). Choix de l'ADR 0010 (5.2, « L16 ») ; les autres années ne sont pas
- * essayées.
+ * l'Annonciation) et Pâques tard (2038, le 25 avril). Choix de l'ADR 0010 (5.2, « L16 »). D'autres années se demandent par
+ * `--from` et `--to` ; celles déjà comparées : `docs/office.md`, section 12.
  */
 export const LITTLE_OFFICE_YEARS = ['2028', '2035', '2038'] as const;
 

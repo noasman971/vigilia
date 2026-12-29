@@ -77,9 +77,28 @@ describe('Matines : un nocturne de trois psaumes', () => {
   });
 
   it('au temps pascal, mêmes antiennes et même verset, sans « Allelúja »', () => {
-    for (const week of ['Pasc0', 'Pasc3', 'Pasc6', 'Pasc7']) {
-      const { nocturns } = readPsalmody({ day: { week, dayOfWeek: 3 } });
+    for (const week of ['Pasc1', 'Pasc3', 'Pasc6']) {
+      const { nocturns, rules } = readPsalmody({ day: { week, dayOfWeek: 3 } });
       expect(nocturns, week).toEqual([{ psalms: listThree(3), versicle: 'V. Versus Virgo 3.' }]);
+      expect(rules, week).toContain('matins.last-versicle');
+    }
+  });
+
+  // DO y prend celui qui suit les trois premiers psaumes (`sm` l. 445-449), avant de choisir le nocturne du jour.
+  it('octaves de Pâques et de la Pentecôte, dimanche compris : le premier verset de la liste, et sa règle', () => {
+    for (const week of ['Pasc0', 'Pasc7']) {
+      for (const [dayOfWeek, nocturn] of [
+        [0, 1],
+        [3, 3],
+      ] as const) {
+        const { nocturns, rules } = readPsalmody({ day: { week, dayOfWeek } });
+        expect(nocturns, week).toEqual([{ psalms: listThree(nocturn), versicle: 'V. Versus Virgo 1.' }]);
+        expect(rules, week).toEqual([
+          'matins.psalms-of-office',
+          'littleoffice.votive-nocturn',
+          'littleoffice.versicle-of-paschal-octaves',
+        ]);
+      }
     }
   });
 

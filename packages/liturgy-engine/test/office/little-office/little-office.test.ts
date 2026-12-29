@@ -67,11 +67,17 @@ describe('computeLittleOffice', () => {
     expect(listLittleOfficeRules(office)).toEqual(['ordinary-formulary', 'apart-from-the-day']);
     expect(office.explanation.steps[0]!.parameters).toEqual({ file: 'Commune/C12' });
     expect(office.explanation.decisions).toEqual([]);
-    expect(listLittleOfficeRules(computeTestLittleOffice({ office: { week: 'Pasc3' } }))).toEqual([
-      'ordinary-formulary',
-      'apart-from-the-day',
-      'without-paschal-alleluia',
-    ]);
+    // Chaque semaine du temps pascal, les octaves de Pâques et de la Pentecôte comprises ; pas les Rameaux ni la Trinité.
+    const WITHOUT = 'without-paschal-alleluia';
+    for (const week of [0, 1, 2, 3, 4, 5, 6, 7].map((number) => `Pasc${number}`)) {
+      const rules = listLittleOfficeRules(computeTestLittleOffice({ office: { week } }));
+      expect(rules, week).toEqual(['ordinary-formulary', 'apart-from-the-day', WITHOUT]);
+    }
+    for (const week of ['Quad6', 'Pent01']) {
+      expect(listLittleOfficeRules(computeTestLittleOffice({ office: { week } })), week).not.toContain(
+        WITHOUT,
+      );
+    }
   });
 
   it('un formulaire absent de la base : une erreur qui le nomme', () => {

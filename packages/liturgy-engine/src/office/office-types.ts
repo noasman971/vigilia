@@ -549,7 +549,7 @@ export type HourPsalmPiece = {
 
 /**
  * Raison d'une omission. `rule` : [Rule] de l'office. `season` : temps liturgique. `office` : nature de
- * l'office (défunts, triduum, samedi de la Vierge). `class` : classe du jour. `replaced` : une autre partie en
+ * l'office (défunts, triduum, samedi de la Vierge, Petit Office). `class` : classe du jour. `replaced` : une autre partie en
  * tient lieu. `follows` : la partie est dite par l'heure ou la prière qui suit. `empty-text` : la base a ce texte, mais
  * ses conditions n'en laissent rien ce jour-là, ou un titre n'a rien sous lui.
  */
