@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import { renderMassFallback } from '../views/mass.ts';
+---
+
+<Page
+  description="Le propre de la messe du jour selon le missel de 1962."
+  page="messe"
+  isLive
+>
+  <Fragment set:html={renderMassFallback()} />
+</Page>

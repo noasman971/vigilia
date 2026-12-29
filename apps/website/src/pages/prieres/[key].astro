@@ -1,0 +1,21 @@
+---
+import { readSiteOnce } from '../../build/read-site.ts';
+import Page from '../../layouts/Page.astro';
+import { renderPrayer } from '../../views/prayers.ts';
+
+export function getStaticPaths() {
+  const { content } = readSiteOnce(import.meta.env.BASE_URL);
+  return Object.keys(content.prayers.textes).map((key) => ({ params: { key } }));
+}
+const { content } = readSiteOnce(import.meta.env.BASE_URL);
+const { key } = Astro.params;
+---
+
+<Page
+  description={`${content.prayers.textes[key]?.[0]}, en latin et en français.`}
+  page="prieres"
+  item={key}
+  isLive
+>
+  <Fragment set:html={renderPrayer(content, key, 'both')} />
+</Page>

@@ -9,9 +9,11 @@
     "dev": "node --disable-warning=ExperimentalWarning scripts/astro.js dev",
     "build": "node --disable-warning=ExperimentalWarning scripts/astro.js build",
     "preview": "node scripts/astro.js preview",
+    "apercu": "node --disable-warning=ExperimentalWarning scripts/astro.js apercu",
     "typecheck": "tsc -p . && tsc -p tsconfig.client.json",
     "lint": "eslint --max-warnings 0 .",
-    "test": "vitest run --dir test --execArgv=--disable-warning=ExperimentalWarning"
+    "test": "vitest run --dir test --execArgv=--disable-warning=ExperimentalWarning",
+    "test:contenu": "vitest run --dir test-content --execArgv=--disable-warning=ExperimentalWarning"
   },
   "dependencies": {
     "@vigilia/content-reader": "0.0.0",
