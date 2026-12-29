@@ -1,26 +1,79 @@
 # @vigilia/website
 
-Emplacement du site web de Vigilia (nom provisoire). **Vide pour l'instant** : le site sera construit en
-phase 11.
+Site de Vigilia : pages statiques, construites avec Astro. Aucun traceur, aucun cookie, aucun appel à un
+service extérieur. Rien n'est en ligne.
 
-## Ce qui est prévu
+Pages faites : accueil, calendrier. À faire : confidentialité, crédits et licences, dons, mentions
+légales.
 
-- Un site **statique**, fait avec [Astro](https://astro.build).
-- Il utilisera `@vigilia/liturgy-engine`, le même moteur que l'app, sans Expo ni React Native.
-- Aucun compte, aucune télémétrie, aucun traceur, comme l'app.
+## Commandes
 
-## Son rôle
+À la racine du dépôt, après `npm ci` :
 
-- **Dons** : un simple lien vers HelloAsso. Aucun don ne débloque quoi que ce soit.
-- **Confidentialité** : ce que l'app stocke, où, et comment l'effacer.
-- **Mentions légales** de l'association.
-- **Calendrier public** : le jour liturgique et les fêtes à venir, calculés par le moteur.
-- Crédits et licences des contenus.
+```
+npm run contenu                         # la base publique, une fois
+npm run dev -w @vigilia/website         # le site en local, rechargé à chaque changement
+npm run build -w @vigilia/website       # apps/website/dist
+npm run preview -w @vigilia/website     # le site construit, en local
+npm run test -w @vigilia/website        # sans la base
+```
 
-Les textes juridiques seront relus par une personne compétente avant la mise en ligne.
+`dev` et `build` lisent `content/build/public.sqlite`. Si elle manque, ils s'arrêtent et donnent la
+commande à lancer. `typecheck`, `lint` et `test` marchent sans elle.
 
-## État actuel
+Pour servir le site dans un sous-dossier : `npm run build -w @vigilia/website -- --base /dossier`.
 
-Ce dossier ne contient qu'un `package.json` minimal, sans dépendance ni script. Il existe pour que la place du
-site soit réservée dans le monorepo (`apps/*`). Sans script, il est sauté par `npm run typecheck`,
-`npm run lint` et `npm test` à la racine, qui délèguent avec `--if-present`.
+## Le calendrier
+
+- À la construction, `@vigilia/liturgy-engine` calcule chaque jour avec la base publique, du premier
+  jour du mois en cours au 31 décembre de l'année suivante. Le site n'ajoute aucun titre et n'en corrige
+  aucun. Un jour sans titre, sans classe ou sans couleur arrête la construction.
+- « Aujourd'hui » n'est pas calculé à la construction : il serait faux dès le lendemain. Un petit script
+  lit la date de l'appareil et choisit le jour parmi ceux de la page. Il n'envoie rien et ne garde rien.
+- Sans JavaScript, le calendrier montre tous ses mois, l'un après l'autre.
+- Après le dernier jour, le site dit qu'il doit être mis à jour. **Il faut le reconstruire au moins une
+  fois par an.**
+- Un jour porte « rubriques à confirmer » quand une question du registre
+  (`docs/decisions-rubriques.md`) n'est pas décidée et que ses lectures diffèrent ce jour-là.
+
+## Changer l'apparence
+
+Couleurs, polices, tailles et espacements sont dans un seul fichier : `src/styles/tokens.css`. La mise en
+page est dans `src/styles/global.css`, qui se sert de ces valeurs. Les polices sont celles du système.
+
+Le cadre de l'accueil garde la place d'une gravure. Ses rayons sont tracés par calcul
+(`src/build/engraved-rays.ts`) et ne représentent rien. La gravure attend l'accord du propriétaire.
+
+## Astro sans sharp
+
+Astro demande `sharp`, un outil d'images, en dépendance facultative. Ses binaires (`@img/…`) contiennent
+du code sous LGPL, que `npm run verifier-droits` refuse. Le site ne transforme aucune image : il n'en a
+pas besoin. Le montage :
+
+- `sharp-absent/` est un paquet vide nommé `sharp`. L'appeler donne une erreur claire.
+- Dans le `package.json` de la racine, `devDependencies` et `overrides` mettent ce paquet à la place du
+  vrai `sharp`, pour tout le dépôt. Aucun dossier `@img` n'est installé.
+- `astro.config.ts` choisit `passthroughImageService()` : Astro sert les images telles quelles.
+
+Le contrôle des droits n'est pas modifié. Si un autre paquet du dépôt a un jour besoin du vrai `sharp`, ce
+montage est à revoir.
+
+`npm audit` signale quand même `sharp`, d'après son nom et son numéro de version : le code visé n'est pas
+installé.
+
+## Version et télémétrie d'Astro
+
+- Astro est fixé à la version exacte 6.4.8, en dépendance de développement : rien d'Astro n'est embarqué
+  dans l'app, et le site publié n'est fait que de fichiers.
+- `npm audit` complet signale des failles d'Astro 6.4.8, dont une critique, corrigées dans Astro 7. Celles
+  du rendu à la demande, des îlots et du traitement d'images ne concernent pas ce site, qui ne s'en sert
+  pas. Une autre touche `esbuild` et le serveur de développement sous Windows : ne pas exposer
+  `npm run dev` sur un réseau. `npm audit --omit=dev`, celui de la CI, ne les voit pas.
+- `scripts/astro.js` coupe la télémétrie (`ASTRO_TELEMETRY_DISABLED`) puis lance Astro. Il marche sous
+  Windows, macOS et Linux. Passer par les scripts npm, pas par `npx astro`.
+
+## Limites
+
+`tsc` et Prettier ne lisent pas les fichiers `.astro` : il faudrait `@astrojs/check` et
+`prettier-plugin-astro`, deux dépendances de plus. Ces fichiers restent donc courts ; le code est dans des
+fichiers `.ts`, contrôlés et testés.

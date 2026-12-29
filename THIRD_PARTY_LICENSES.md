@@ -146,6 +146,7 @@ Les paquets internes `@vigilia/*` sont sous MPL-2.0.
 | `@types/node` | `^22.20.7` | 22.20.7 | MIT |
 | `eslint` | `^9.39.5` | 9.39.5 | MIT |
 | `prettier` | `3.10.2` | 3.10.2 | MIT |
+| `sharp` | `file:apps/website/sharp-absent` | 0.34.0 (paquet vide de Vigilia, pas le vrai `sharp`) | MPL-2.0 |
 | `typescript` | `~6.0.3` | 6.0.3 | Apache-2.0 |
 | `typescript-eslint` | `^8.74.0` | 8.74.0 | MIT |
 | `vitest` | `^5.1.2` | 5.1.2 | MIT |
@@ -253,9 +254,20 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `@vigilia/text-markup` (tests seulement) | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 
+### `@vigilia/website`
+
+| Paquet | Plage déclarée | Version installée | Licence |
+|---|---|---|---|
+| `@vigilia/content-reader` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `@vigilia/liturgy-engine` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
+| `astro` (outil de développement) | `6.4.8` | 6.4.8 | MIT |
+
+Le vrai `sharp`, facultatif pour Astro, n'est pas installé : ses binaires contiennent du code sous LGPL
+(`apps/website/README.md`).
+
 ### Sans dépendance
 
-`@vigilia/text-markup` et `@vigilia/website` n'ont aucune dépendance npm.
+`@vigilia/text-markup` n'a aucune dépendance npm.
 
 ### Versions imposées (`overrides` de `package.json`)
 
@@ -263,26 +275,27 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 |---|---|---|---|---|
 | `plist` | `simple-plist` | `^5.2.2` | 5.2.2 | MIT |
 | `css-select` | `react-native-svg` | `^7.0.0` | 7.0.0 | BSD-2-Clause |
+| `sharp` | tout le dépôt | `apps/website/sharp-absent` | paquet vide du dépôt | MPL-2.0 |
 
 ## Dépendances indirectes : contrôle des licences
 
-Contrôle fait le 23 décembre 2026 sur le champ `license` des 1 453 paquets du lockfile, binaires de toutes les
-plateformes et outils de test compris (866 à la fin de la phase 2).
+Contrôle fait le 29 décembre 2026 sur le champ `license` des 1 715 paquets du lockfile, binaires de toutes les
+plateformes et outils de test compris (866 à la fin de la phase 2 ; 1 440 sans le site).
 
 | Licence | Paquets |
 |---|---|
-| MIT | 1 236 |
-| ISC | 93 |
-| BSD-3-Clause | 34 |
-| BlueOak-1.0.0 | 26 |
-| Apache-2.0 | 23 |
-| BSD-2-Clause | 18 |
+| MIT | 1 477 |
+| ISC | 97 |
+| BSD-3-Clause | 36 |
+| BlueOak-1.0.0 | 28 |
+| BSD-2-Clause | 26 |
+| Apache-2.0 | 25 |
 | MPL-2.0 | 12 |
+| CC0-1.0 | 4 |
 | (MIT OR CC0-1.0) | 2 |
 | Unlicense | 2 |
 | 0BSD | 1 |
 | CC-BY-4.0 | 1 |
-| CC0-1.0 | 1 |
 | MIT-0 | 1 |
 | Python-2.0 | 1 |
 | (MIT OR Apache-2.0) | 1 |

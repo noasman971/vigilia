@@ -146,7 +146,7 @@ Toutes les commandes : [docs/contribuer.md](docs/contribuer.md).
 | `packages/liturgy-cli` | Ligne de commande de test (`day`, `mass`, `hour`) ; tests du moteur avec la base |
 | `tools/reference` | Comparaison avec le moteur Perl de Divinum Officium, non-régression, mesure de performance |
 | `apps/mobile` | App Expo, Android et iOS |
-| `apps/website` | Site Astro (phase 11) |
+| `apps/website` | Site Astro, statique : accueil et calendrier ([README](apps/website/README.md)) |
 | `content/bibliotheque` | Textes de la bibliothèque admis dans le dépôt, chacun avec sa licence |
 | `content/sources` | Fiches de droits des sources, manifeste des actifs (`assets.json`) |
 | `docs` | Documentation : commencer par [architecture.md](docs/architecture.md) et [contribuer.md](docs/contribuer.md) |

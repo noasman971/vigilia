@@ -56,6 +56,7 @@ export default defineConfig(
     '**/dist/',
     '**/coverage/',
     '**/.expo/',
+    '**/.astro/',
     'apps/mobile/',
   ]),
   {

@@ -1,0 +1,8 @@
+---
+interface Props {
+  direction: 'previous' | 'next';
+}
+const path = Astro.props.direction === 'previous' ? 'M21 12H3m7-7-7 7 7 7' : 'M3 12h18m-7-7 7 7-7 7';
+---
+
+<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d={path}></path></svg>
