@@ -174,4 +174,5 @@ Demande du propriétaire : prendre les anciens missels et paroissiens du domaine
   l'app et après « Je me suis confessé ».
 - Numéros de téléphone et noms de prêtres dans les annuaires d'églises : les garder ou les ôter. Les adresses électroniques sont déjà
   ôtées ([eglises.md](../eglises.md)).
-- Fond de carte : télécharger ou non celui d'OpenFreeMap (45 Mo, ODbL).
+- Fond de carte : le monde de loin et la France dans l'app (3,3 Mo, estimé), les autres pays au choix. Proposition du 29 décembre 2026 :
+  [eglises.md](../eglises.md), « Le fond de la carte ».

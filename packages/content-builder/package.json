@@ -18,6 +18,7 @@
     "contenu:bibliotheque": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/library/assemble-library.ts",
     "contenu:dioceses": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/dioceses/fetch-dioceses.ts",
     "contenu:eglises": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/churches/fetch-churches.ts",
+    "contenu:fond-de-carte": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/map-ground/fetch-map-ground.ts",
     "verifier-droits": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/verify-rights.ts"
   },
   "dependencies": {

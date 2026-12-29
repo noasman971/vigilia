@@ -47,7 +47,9 @@ describe('sous le nombre', () => {
 
   it('de loin, comment les ouvrir, et les filtres qui ne comptent pas encore', () => {
     const far = { timed: 0, count: 9000, isFar: true };
-    expect(describeShown({ ...far, filter: NO_FILTER })).toBe('Touchez un rond ou agrandissez la carte pour voir les églises.');
+    expect(describeShown({ ...far, filter: NO_FILTER })).toBe(
+      'Touchez un rond ou agrandissez la carte pour voir les églises.',
+    );
     expect(describeShown({ ...far, filter: { ...NO_FILTER, isTimed: true } })).toBe(
       'Touchez un rond ou agrandissez la carte pour voir les églises.',
     );

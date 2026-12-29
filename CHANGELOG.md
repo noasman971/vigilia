@@ -22,6 +22,10 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **La carte des églises prend tout l'écran** (29 décembre 2026) : on s'y promène du doigt, avec un élan ; la liste est un panneau à trois
+  hauteurs ; des filtres se combinent (« Maintenant », le jour, « Heure connue », messe traditionnelle, communauté) ; toucher une église
+  fait monter sa fiche. Elle demande le fond de carte, que l'app publique n'a pas encore : celle-ci garde la liste, avec les mêmes
+  filtres. `npm run contenu:fond-de-carte` refait ce fond, hors du dépôt (`docs/eglises.md`).
 - **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905, le canon d'un paroissien de 1913 et
   le propre du *Missel des fidèles* de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3320 textes. Restent en
   latin saint Joseph au canon, ajouté en 1962, le *Communicántes* et le *Hanc ígitur* des grandes fêtes et de leurs octaves, et les fêtes

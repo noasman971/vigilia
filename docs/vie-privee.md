@@ -138,8 +138,8 @@ l'aperçu des apps, illisibilité du carnet hors de l'app.
 
 ## Réseau
 
-Aujourd'hui, le réseau ne sert qu'aux horaires de Confessio et aux liens que la personne ouvre. Le fond de carte n'est pas encore dans
-la bibliothèque : l'écran des églises n'a que la liste. Prévus : les audios à la demande et les mises à jour.
+Aujourd'hui, le réseau ne sert qu'aux horaires de Confessio et aux liens que la personne ouvre. La carte des églises ne lit que la
+bibliothèque : se promener dessus n'appelle aucun serveur. Prévus : les audios à la demande et les mises à jour.
 Un échec réseau ne bloque jamais une prière. Les dons passent par un lien HelloAsso ouvert dans le navigateur.
 
 ## Site web

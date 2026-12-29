@@ -92,7 +92,7 @@ describe('ce qu’il dit', () => {
     expect([reminders.length, pauses]).toEqual([26, 26]);
     expect(reminders[0]?.title).toBe('Le moment de se confesser');
     expect(reminders[0]?.body).toMatch(
-      /^Église inventée, à 1,2 km\. Confession : .+ 18\sh\. Horaire vérifié le 1er décembre 2026\.$/u,
+      /^Église inventée, à 1,2\skm\. Confession : .+ 18\sh\. Horaire vérifié le 1er décembre 2026\.$/u,
     );
   });
 

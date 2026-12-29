@@ -8,5 +8,5 @@
   "rightsStatus": "licence_ouverte",
   "proof": "https://openfreemap.org/, lu le 27 décembre 2026 : les mentions d'OpenMapTiles et d'OpenStreetMap « are required by their licenses », les données viennent d'OpenStreetMap. https://openmaptiles.org/docs/, lu le même jour : schéma « licensed under BSD + CC-BY », données sous ODbL.",
   "digitalFile": "Textes : content/private/bibliotheque/fond-de-carte/, hors du dépôt.",
-  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. 45 Mo. L'ODbL demande de donner cette base à qui la demande : l'app dit comment."
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. 45 Mo. À refaire par « npm run contenu:fond-de-carte » avant toute diffusion : l'outil de décembre n'a pas été gardé, et il a sans doute lu une à une les tuiles du service d'OpenFreeMap, ce que ses conditions du 19 décembre 2026 interdisent à un programme (https://openfreemap.org/tos/, lu le 29 décembre 2026). La nouvelle commande lit le fichier de la planète, offert au téléchargement. L'ODbL demande de donner cette base à qui la demande : l'app dit comment."
 }

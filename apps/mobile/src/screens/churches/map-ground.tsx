@@ -68,8 +68,9 @@ function Ground({ level: { zoom, unit, tiles }, reach, paint, colors }: GroundPr
       {tiles.map(({ key, x, y }) => (
         <Rect key={key} x={x - 0.5} y={y - 0.5} width={side + 1} height={side + 1} fill={colors.block} />
       ))}
-      {layer('v', (tile) => tile.v, { fill: paint.garden, fillRule: 'evenodd' })}
-      {layer('e', (tile) => tile.e, { fill: paint.water, fillRule: 'evenodd' })}
+      {/* « nonzero » : un trou tourne à l'envers de son contour. Deux jardins superposés ne s'effacent donc pas l'un l'autre. */}
+      {layer('v', (tile) => tile.v, { fill: paint.garden, fillRule: 'nonzero' })}
+      {layer('e', (tile) => tile.e, { fill: paint.water, fillRule: 'nonzero' })}
       {layer('f', (tile) => tile.f, line(paint.water, zoom === 11 ? 3 : 1.2))}
       {!isWideRegion &&
         roads

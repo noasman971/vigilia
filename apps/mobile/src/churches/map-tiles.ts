@@ -35,12 +35,10 @@ export type MapLevel = {
 };
 
 export const TILE_SIDE = 1024;
-/** Niveau de chaque fond, et demi-largeur en km jusqu'à laquelle il se montre : monde, régions, villes. */
-const LEVELS = [
-  { zoom: 4, widest: Infinity },
-  { zoom: 8, widest: FAR },
-  { zoom: 11, widest: 14 },
-] as const;
+/** Niveau d'un fond, et demi-largeur en km jusqu'à laquelle il se montre. */
+const REGION = { zoom: 8, widest: FAR } as const;
+/** Le monde, les régions, les villes. */
+const LEVELS = [{ zoom: 4, widest: Infinity }, REGION, { zoom: 11, widest: 14 }] as const;
 const KEPT_TILES = 240;
 
 const caches = new WeakMap<Library, Map<string, MapTile | null>>();
@@ -57,9 +55,12 @@ function readTile(library: Library, key: string): MapTile | null {
   return tile;
 }
 
-/** Vrai si la bibliothèque a le fond de carte de ce lieu. Des ronds sur un fond nu ne diraient pas où sont les églises. */
+/**
+ * Vrai si la bibliothèque a le fond de carte de ce lieu, au niveau des régions. Des ronds sur un fond nu ne diraient pas où sont
+ * les églises, et le monde de loin n'a ni route ni petite ville.
+ */
 export function hasMapGround(library: Library, { lat, lon }: Point): boolean {
-  const [{ zoom }] = LEVELS;
+  const { zoom } = REGION;
   const side = (2 * Math.PI) / 2 ** zoom;
   const [column, row] = [(projectLon(lon) + Math.PI) / side, (Math.PI - projectLat(lat)) / side];
   return readTile(library, `${zoom}/${Math.floor(column)}/${Math.floor(row)}`) !== null;

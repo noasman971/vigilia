@@ -49,8 +49,12 @@ jest.mock('../src/layout/use-safe-window', () => {
 
 /** Relevé du 23 décembre 2026, jour de ces tests. */
 const RELEASE = { le: '2026-12-23', depuis: '2026-12-23T08:00:00.000Z' };
-/** Seul fond de carte de la bibliothèque, au premier niveau : celui d'une autre ville. Bourg-Inventé n'en a pas. */
-const GROUND = 'map/4/8/8';
+/** Seul fond de carte de la bibliothèque : le monde de loin, et la région d'une autre ville. Bourg-Inventé n'en a pas. */
+const GROUND = ['map/4/8/8', 'map/8/129/128'];
+/** Un lac sous cette ville. */
+const LAKE = 'M0 0l1024 0 0 1024-1024 0z';
+/** Le nombre par lequel react-native-svg écrit « nonzero ». */
+const NONZERO = 1;
 const MAPPED_PLACE = { name: 'Autreville', lat: -0.5, lon: 2 };
 const churches = makeLibrary({
   confessio: {
@@ -81,7 +85,7 @@ const churches = makeLibrary({
 });
 deliverLibrary({
   ...createFantasyLibrary({ bibles: ['fillion'] }),
-  readDocument: (name) => (name === GROUND ? {} : churches.readDocument(name)),
+  readDocument: (name) => (GROUND.includes(name) ? { e: LAKE } : churches.readDocument(name)),
 });
 
 /** Midi à Paris, où sont ces églises : un poste réglé ailleurs voit les mêmes heures. */
@@ -196,6 +200,13 @@ describe('la carte', () => {
     }
     throw new Error(`« ${name} » ne se touche nulle part sur la carte.`);
   };
+  it('peint d’après le sens des contours : deux parcs superposés restent verts, une île reste vide', async () => {
+    await openMap();
+    const lakes = screen.root?.queryAll(({ props }) => props.d === LAKE) ?? [];
+    expect(lakes).not.toHaveLength(0);
+    for (const { props } of lakes) expect(props.fillRule).toBe(NONZERO);
+  });
+
   const countShown = () => String(screen.getByTestId('panel-count').props.children);
 
   it('prend tout l’écran ; le panneau compte les églises de la vue, la plus proche d’abord', async () => {
