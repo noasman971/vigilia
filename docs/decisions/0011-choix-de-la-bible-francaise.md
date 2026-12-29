@@ -26,6 +26,8 @@ téléchargé aucune Bible.** Ces fichiers sont dans `content/private/bibles`, i
 | Tours, 1866 | Vulgate | 73, 1 334, 35 806 | `a_clarifier` : accord écrit à demander | non |
 | Crampon, révision de 2022 | hébreu et grec | 73, 1 334, 35 530 | `licence_ouverte` : CC BY-SA 4.0 | **oui, la seule** |
 
+**Depuis le 29 décembre 2026**, Fillion et la Crampon de 1894 sont publiques, dépôt compris (ADR 0016, note de ce jour).
+
 Comptes **mesurés** dans les bibliothèques construites ce jour-là. Preuves de droits, réserves et travail à faire :
 `content/sources/bible-fillion.json`, `bible-vulgate.json`, `bible-tours.json`, `bible-crampon.json`.
 

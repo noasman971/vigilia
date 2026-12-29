@@ -25,7 +25,7 @@ Ce document n'est pas un avis juridique. Il dit ce qui a été lu et ce qui rest
 | Statut | Publié | Sens |
 |---|---|---|
 | `libre` | oui | Domaine public, preuve à l'appui |
-| `licence_ouverte` | oui | Licence ouverte (MIT, CC0, CC BY…), preuve à l'appui |
+| `licence_ouverte` | oui | Licence ouverte (MIT, CC0, CC BY…), ou reprise permise par l'éditeur sous condition d'être cité, preuve à l'appui |
 | `a_clarifier` | non | Droits incertains |
 | `autorisation_requise` | non | Accord écrit nécessaire |
 
@@ -242,14 +242,16 @@ pas dans le cache de GitHub Actions. Le fichier s'appelait `do-francais.json` en
 
 ### La bibliothèque
 
-État au 28 décembre 2026. Preuves, éditions et fichiers : la fiche de chacune. Les textes de `bible-glaire`, `chaine-d-or-marc`,
-`chaine-d-or-peronne` et `meditations-chapelet` sont dans le dépôt, `content/bibliotheque/<id>/` ; tous les autres dans
+État au 29 décembre 2026. Preuves, éditions et fichiers : la fiche de chacune. Les textes de `bible-fillion`, `bible-crampon-1894`,
+`bible-glaire`, `chaine-d-or-marc`, `chaine-d-or-peronne` et `meditations-chapelet` sont dans le dépôt, `content/bibliotheque/<id>/` ; tous les autres dans
 `content/private/bibliotheque/<id>/`, hors du dépôt. Les sources publiables entrent dans la bibliothèque publique ; les autres,
 dans la bibliothèque d'essai seulement (`-- --prive`).
 
 | Fiche | Œuvre | Statut | Ce qui reste à prouver |
 |---|---|---|---|
 | `bible-glaire` | La sainte Bible selon la Vulgate, traduction de l'abbé Glaire, notes de l'abbé Vigouroux, d'après Wikisource | `licence_ouverte` | Compatibilité de CC BY-SA avec l'App Store |
+| `bible-fillion` | La Sainte Bible, traduction et commentaires de l'abbé Fillion, d'après Scriptura | `licence_ouverte` |  |
+| `bible-crampon-1894` | La Sainte Bible, traduction du chanoine Crampon, d'après Scriptura | `licence_ouverte` |  |
 | `chaine-d-or-marc` | La Chaîne d'or sur saint Marc, traduction Péronne, 1868 | `libre` |  |
 | `chaine-d-or-peronne` | La Chaîne d'or sur saint Matthieu, saint Luc et saint Jean, traduction Péronne, 1868 | `libre` | Les mots abîmés, rétablis avec la version de Charles Duyck : à contrôler sur le fac-similé |
 | `meditations-chapelet` | Méditations des vingt mystères du chapelet, par le propriétaire | `licence_ouverte` | Relecture par un prêtre |
@@ -257,10 +259,8 @@ dans la bibliothèque d'essai seulement (`-- --prive`).
 | `eglises-localmass` | Horaires de LocalMass | `licence_ouverte` |  |
 | `eglises-openstreetmap` | Églises de la messe traditionnelle, OpenStreetMap ([eglises.md](eglises.md)) | `licence_ouverte` |  |
 | `fond-de-carte` | Fond de la carte des églises | `licence_ouverte` |  |
-| `bible-fillion` | La Sainte Bible, traduction et commentaires de l'abbé Fillion, d'après Scriptura | `a_clarifier` | L'accord écrit de Scriptura |
-| `bible-tours` | La Sainte Bible, dite Grande Bible de Tours, d'après Scriptura et La Porte Latine | `a_clarifier` | L'accord écrit de La Porte Latine et de Scriptura |
-| `bible-crampon-1894` | La Sainte Bible, traduction du chanoine Crampon, d'après Scriptura | `a_clarifier` | L'accord écrit de Scriptura |
-| `lectio` | Plan de lectio divina, d'après Scriptura | `a_clarifier` | L'accord écrit de Scriptura. Sans ce plan, l'app calcule le sien |
+| `bible-tours` | La Sainte Bible, dite Grande Bible de Tours, d'après Scriptura et La Porte Latine | `a_clarifier` | L'accord de La Porte Latine, dont c'est l'édition numérique |
+| `lectio` | Plan de lectio divina, d'après Scriptura | `a_clarifier` | Que la phrase de Scriptura sur « les textes » vaut aussi pour ce plan. Sans lui, l'app calcule le sien |
 | `bible-vulgate` | Vulgate clémentine | `a_clarifier` | La phrase de l'auteur du fichier, à retrouver ou à demander |
 | `messe-barroux` | Missel en français, gestes et notes, d'après le missel de l'abbaye du Barroux | `a_clarifier` | L'accord écrit de l'abbaye et de l'éditeur, ou une traduction neuve relue par un prêtre |
 | `chapelet-documents` | Chapelets, documents du propriétaire : prières et passages | `a_clarifier` | La traduction des passages et des citations, l'origine des prières, l'édition française du Petit Journal |
@@ -274,9 +274,15 @@ dans la bibliothèque d'essai seulement (`-- --prive`).
 | `eglises-ember` | Horaires d'Ember | `a_clarifier` | D'où vient l'annuaire, et si une copie figée est permise ; noms de personnes à régler. Les adresses électroniques sont ôtées à l'assemblage |
 | `villes-de-france` | Villes de France, pour chercher une église | `a_clarifier` | D'où vient cette liste |
 
-- **Scriptura** : ses mentions légales réservent à l'éditeur la mise en forme, les corrections et la structure des textes, et disent
-  une reprise bienvenue « en citant Scriptura et la source de l'édition ». Ce n'est pas une permission donnée au projet : un accord
-  écrit reste à demander. Un verset partagé cite déjà Scriptura et l'édition.
+- **Scriptura** (relu à la source le 29 décembre 2026, page mise à jour le 6) : « Reprendre les textes, par les EPUB, l’API publique ou le
+  lecteur à intégrer, est bienvenu en citant Scriptura et la source de l’édition ; les données venues d’un tiers suivent leur propre
+  licence ». Décision du propriétaire, même jour : cette phrase suffit pour Fillion et Crampon, que Scriptura a numérisées lui-même,
+  dépôt public compris. Ce n'est pas une licence type. La page réserve à l'éditeur la mise en forme, les corrections, la structure des
+  textes et le code du site : nous n'en avons que le texte des EPUB. Tours reste dehors : son édition numérique est d'un tiers, La
+  Porte Latine, sans licence indiquée.
+- **Où Scriptura est cité** : « Sources et licences » (Réglages, « À propos »), sous chaque Bible ; un verset partagé, en texte et en
+  image ; `LICENCE.md` de chaque dossier.
+- **La Bible Straubinger**, chez Scriptura aussi, ne se prend pas : « aucune licence n'est déclarée pour ce texte numérique ».
 - **Français de la messe** : comparé au missel tiré du site Missel.fr, il en vient presque entièrement.
 - **La Chaîne d'or** : la version de Charles Duyck n'entre, dans la bibliothèque d'essai, que si les textes de la reprise de 1868
   manquent.
@@ -303,7 +309,7 @@ Détails et SHA-256 : `apps/mobile/ASSETS.md`.
 Bibles : étudiées le 25 décembre 2026, ADR [0011](decisions/0011-choix-de-la-bible-francaise.md). Autres lignes : 1er décembre.
 
 Tableau repris de [reflexions-initiales.md](reflexions-initiales.md), section 6. Depuis, des
-textes de ce tableau sont dans la bibliothèque d'essai : Fillion et Tours (« Fiches actuelles », plus haut). **Chaque source se décide avec le propriétaire
+textes de ce tableau sont dans la bibliothèque : Fillion, publique, et Tours, d'essai seulement (« Fiches actuelles », plus haut). **Chaque source se décide avec le propriétaire
 avant tout téléchargement.**
 
 | Texte | Sert à | Situation | Verdict |

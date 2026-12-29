@@ -1,0 +1,656 @@
+{
+ "documents": {
+  "commentary/crampon/mi": {
+   "introduction": [
+    "MICHÉE de Morasthi (hébr. ⟦Morescheth⟧) est un contemporain d’Isaïe.⸨1⸩ Comme lui il était du royaume de Juda et prophétisa sous les règnes de Joathan, d’Achaz et d’Ézéchias (Comp. ⟦Jér.⟧ xxvi, 18 sv.). Comme Isaïe il eut à reprendre les vices du peuple, et surtout des grands et des faux prophètes (ii, 1-5 ; iii, 1-8 ; vi, 3-5, 9-vii, 6) ; comme lui il annonce la ruine de la théocratie ; mais comme lui il en annonce aussi le rétablissement sous une forme nouvelle plus excellente : de « Bethléem Éphrata sortira celui qui dominera sur Israël ; son origine est dès le commencement, dès les jours de l’éternité. » Sous sa conduite le peuple de Dieu se reformera ; « les restes de Jacob seront au milieu de peuples nombreux comme une rosée qui vient du Seigneur » et « comme un lion parmi les bêtes de la forêt. » Alors l’idolâtrie étant détruite, se réaliseront toutes les bénédictions messianiques : ce sera une ère de paix, de triomphe sur les puissances ennemies, de prospérité sans fin (v, 2-14 ; vii, 14-20. Comp. iv, 7. 8. 10. 12. 13).⸨2⸩",
+    "Le livre de Michée, résumé de ses prédications, se compose de trois discours, qui commencent chacun par le mot « entendez » (i, 2 ; iii, 1 ; vi, i). Dans chacun de ces discours on distingue une triple série de développements : reproches, annonce des jugements divins, résurrection et salut messianique. La prédication du prophète s’adresse aux deux royaumes, bien que la part faite à Juda soit plus grande.",
+    "Le 1er Discours (i, 2-ii, 13) annonce le châtiment des deux royaumes (i, 2-ii, 11) ; il se termine brusquement par la promesse du salut (ii, 12, 13).",
+    "Le 2e Discours (iii, 1-v, 14) insiste sur la gravité du châtiment qui frappera Juda. À l’humiliation profonde de la nation sainte, vaincue, captive, et exilée à cause de son infidélité, le prophète oppose les gloires que lui apportera le Messie après l’exil.",
+    "Le 3e Discours (vi, 1-vii, 20) a la forme d’un dialogisme émouvant entre Dieu et le peuple. Il se termine par l’humble confession des Israélites repentants, et par un acte de confiance en la fidélité de Jéhovah. « Il donnera la vérité à Jacob et la miséricorde à Abraham, comme il l’a juré à nos pères dans les jours anciens » (vii, 20).",
+    "L’authenticité du livre de Michée est incontestable. C’est en vain que quelques rationalistes ont essayé de faire une exception pour la dernière partie. La forme particulière du colloque, adoptée ici par l’auteur, n’est pas une raison de lui attribuer une autre origine qu’aux deux premières parties.",
+    "L’autorité divine de cette prophétie est attestée par les sanhédrites de Jérusalem. Interrogés par Hérode sur le lieu de la naissance du Messie, ils répondent par la prédiction de Michée (ii, 2. Comp. ⟦Matth.⟧ ii, 4 sv.). Notre-Seigneur emprunte à Michée, sans le nommer, et sans aucune formule de citation, ce trait que « l’homme a pour ennemis ceux de sa maison. » ⟦Matth.⟧ x, 35 sv. Comp. ⟦Mich.⟧ vii, 6."
+   ],
+   "notes": [
+    "Le nom de Michée (hébr. ⟦Mikah⟧, forme abrégée de ⟦Mikayah⟧, ⟦Jér.⟧ xxvi, 18, qui est comme Jéhovah ?) a été porté par un autre voyant, que l’on a quelquefois, mais à tort, identifié avec le petit prophète : c’est ⟦Michée⟧, fils de ⟦Jemla⟧, contemporain d’Élie et d’Élisée. Il prédit à l’impie roi Achab l’issue funeste de sa campagne syrienne (I ⟦Rois⟧, xxii, 8 sv. Comp. II ⟦Par.⟧ xviii, 7). ⟦Morescheth-Gath⟧, patrie de Michée, était situé, suivant S. Jérôme, à l’orient d’Éleuthéropolis. M. ⟦Victor Guérin⟧, Description de la Palestine, Judée II, p. 328, se déclare « porté à l’identifier avec le ⟦Khirbet-Mar-Hanna⟧, situé à vingt minutes au sud-est de Beit-Djibrid, et à voir dans l’église Sainte-Anne celle que signale S. Jérôme, et qui avait été construite sur le tombeau du prophète Michée. » Voyez ⟦S. Hier.⟧ in Mich. Prol. M. xxv, c. 1152. ⟦S. Hier.⟧ epist. 108, 14 (ad Eustoch.), M. xxii, c. 889.",
+    "On a relevé un assez grand nombre de ressemblances entre la prophétie d’Isaïe et celle de Michée. En première ligne, la vision de la Montagne du Seigneur : ⟦Mich.⟧ iv, 2 sv. et ⟦Is.⟧ ii, 1 sv. Plusieurs exégètes pensent qu’Isaïe reproduit la vision de son contemporain. En outre les passages suivants : ⟦Mich.⟧ ii, 11 et ⟦Is.⟧ xxviii, 7 ; ⟦Mich.⟧ iii, 5-7 et ⟦Is.⟧ xxix, 9-12. Comp. v, 11, 20, 23. ⟦Mich.⟧ iii, 12 et ⟦Is.⟧ xxxii, 13, 14. ⟦Mich.⟧ v, 2 sv. et ⟦Is.⟧ vii, 14 ; viii, 9-15. ⟦Mich.⟧ vi, 6-8 et ⟦Is.⟧ i, 11 sv. etc."
+   ],
+   "titles": {
+    "1": "CHAP. I. – Jugement contre Samarie et Juda.",
+    "2": "CHAP. II. – Péchés des grands ; nouvelles menaces ; restauration d’Israël après le châtiment.",
+    "3": "CHAP. III. – Crimes des chefs du peuple, cause de la destruction de Jérusalem et du temple.",
+    "4": "CHAP. IV. – Le salut messianique [vers. 1–7], après une période de souffrances [8–14].",
+    "5": "CHAP. V. – Le salut sortira de Bethléem. Règne pacifique du Roi-Messie. Imminens urbis Jerusalem vastatio ostenditur, et Christus in Bethlehem nasciturus : reliquiæ Israel exaltabuntur, de victis inimicis, et ablata ab ipsis idololatria.",
+    "6": "CHAP. VI. – Procès de Jéhovah avec son peuple ; exhortation au repentir et menace du jugement divin.",
+    "7": "CHAP. VII. – Confession du peuple pénitent. Promesses de salut."
+   }
+  },
+  "commentary/crampon/mi/1": {
+   "1": [
+    [
+     "",
+     "Voy. l’introduction, et comp. le titre de la prophétie d’Amos. Michée de Morescheth, litt. le Morasthite, c.-à-d. originaire de Morescheth. – Samarie et Jérusalem représentent les deux royaumes d’Israël et de Juda, dont elles sont les capitales."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Vous tous : le Maître de l’Univers va parler par son prophète ; toutes les nations de la terre doivent prêter l’oreille. D’ailleurs le jugement qui sera prononcé sur Israël les intéresse aussi, puisqu’il n’est que le premier acte d’un dessein plus vaste qui aboutira au salut du monde. – Que Jéhovah qui, de son palais du ciel, voit les crimes de son peuple, témoigne, par le jugement même qu’il va prononcer et exécuter, contre vous, Samarie et Jérusalem ; les autres peuples sont invités seulement à écouter les menaces prononcées contre Israël et à en profiter pour eux-mêmes."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "sv. Dans la description de cette théophanie, les images sont empruntées à une tempête accompagnant un tremblement de terre. Comp. les Ps. xviii, 8-15 ; lxviii, 9 ; xcvii, 2 sv. C’est au milieu d’une semblable commotion de toute la nature que Dieu parut sur le Sinaï pour sceller son alliance avec Israël (Exod. xix, 16 sv.)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Les montagnes se fondront… comme la cire : comp. Jug. v, 4 ; les vallées s’effondreront comme l’eau qui se brise sur une pente : comp. II Sam. xiv, 14."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Du crime, propr. de la rébellion, de l’apostasie. Dans ce 1er membre, Jacob et Israël sont synonymes et désignent le peuple tout entier ; dans le 2e, Jacob opposé à Juda, est le royaume des dix tribus. – Quel est le crime (hébr. Pescha = l’apostasie), etc. : quelle est la cause, l’origine du crime de Jacob ? Quel est le foyer d’où il s’est répandu sur le reste du peuple. – Les hauts lieux, sanctuaires établis sur des collines, où l’on mêlait des pratiques idolâtriques au culte de Jéhovah. Les rois de Juda les plus pieux ne parvinrent jamais à les abolir complètement ; plusieurs, comme Amasias et Achaz, donnèrent ouvertement à leurs sujets l’exemple de l’idolâtrie."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Samarie est plus particulièrement menacée à cause de sa plus grande corruption : voy. les chap. xv-xvii du 2ᵉ (4ᵉ) livre des Rois. Un champ à planter la vigne, dont les pierres, gênantes pour la culture, ont été ramassées et amoncelées en petits tas sur la surface du champ. Comp. Is. v, 2. – Ses pierres, les pierres de ses édifices écroulés, dans la vallée qui entoure cette ville bâtie sur une colline (I Rois, xvi, 24)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Tous ses salaires ou gains : le mot hébr. signifie un salaire de prostituée ; l’idolâtrie étant souvent présentée comme une infidélité de la nation envers son époux Jéhovah, il désigne ici les dons déposés par les adorateurs dans les sanctuaires des veaux d’or et de Baal. – Elles redeviendront, etc. : pillées par les païens qui les placeront dans leurs temples, elles serviront de nouveau à un culte idolâtre. L’accomplissement de cette prophétie est raconté II Rois, xviii, 9 sv."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Je pleurerai, dit le prophète. – Dépouillé et nu, comme un prisonnier de guerre, pour représenter symboliquement le sort de Juda. Comp. Is. xx, 2 sv. – Le chacal ; Vulg., le dragon (Comp. Is. xiii, 22). – L’autruche : comp. Job. xxx, 29."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Car la plaie de Samarie est mortelle, litt. mauvaise, incurable ; Vulg., désespérée. – La porte de mon peuple, Jérusalem est ainsi appelée parce qu’elle est la ville capitale de Juda, le lieu le plus fréquenté, où le peuple tient ses assemblées (Amos, x, 12. Comp. Is. xxxiii, 20) : l’ennemi pénétrera jusqu’au cœur du pays. – Le prophète voit sur un même plan ces deux événements chronologiquement très distants l’un de l’autre (721-587), mais dont la cause est la même : l’apostasie de la nation."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "sv. Peinture dramatique du jugement. Le prophète nomme une série de villes qui seront frappées par l’ennemi ; ces villes appartiennent pour la plupart à la plaine de Juda, où était située Morescheth, patrie de Michée. Chacune d’elles est l’occasion d’un de ces jeux de mots auxquels se complaisent les Orientaux. Ne l’annoncez pas : fugitifs d’Israël, ne faites pas connaître votre malheur aux villes des Philistins, et ne donnez pas ce sujet de joie aux ennemis du peuple de Dieu. Geth, hébr. Gath, ville frontière des Philistins au sud ; Acco, la Ptolémaïs des Grecs, auj. S. Jean d’Acre, ville frontière sur la Méditerranée, au nord du Carmel. L’hébr. baco est une contraction pour be-acco ; S. Jérôme l’a pris pour l’infinitif du verbe baca, pleurer. Les premiers mots du verset sont reproduits de l’élégie de David sur la mort de Saül (II Sam. i, 20). – Beth-Aphra, peut-être Ophra, ville de Benjamin (Jos. xviii, 23) ? Aphra rappelle caphar, poussière, d’où le jeu de mots : à Beth-Aphra, c.-à-d. dans la maison de poussière, je (le prophète parlant au nom du peuple) me roule dans la poussière en signe de deuil. Vulg., couvrez-vous de poussière."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Passe en exil. – Saphir signifie beauté ; cette ville est inconnue, à moins qu’elle ne soit la même que Samir (Jos. xv, 48). – Tsoanan signifie sortie : l’invasion ennemie tiendra enfermés dans leurs murs les habitants de cette localité inconnue. – Beth-Haetsel, probablement l’Atsal de Zach. xiv, 5. Ce mot signifie maison d’à côté, du voisinage (hébr. 'atsel, côté) ; sens : la présence de l’ennemi dans cette ville désolée vous fera perdre cet abri, ce poste militaire. Vulg. : la maison voisine, qui s’était jusque là soutenue par ses propres forces, reçoit de vous, par suite de son voisinage, deuil et lamentation."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "L’habitante de Maroth (c.-à-d. des amertumes, hébr. Mâr, amer), localité inconnue dans le voisinage de Jérusalem, est en détresse, litt. se tord de douleur, à cause de ses biens menacés par l’ennemi, qui occupe déjà Jérusalem."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Attelle, etc., afin de fuir plus vite l’ennemi qui s’avance. – Lachis, ville forte dans la Séphéla, auj. ruines d’Oum-Lakhis (Jos. x, 3 ; xv, 39). Ce nom offre à peu près la même assonance que rékesch, cheval. – Ce fut, etc. Sens : tu es justement punie, parce que tu as eu la part principale dans l’introduction de l’idolâtrie en Juda. Comment cela ? Les livres historiques ne nous apprennent rien à ce sujet. Knabenbauer préfère l’interprétation de D. Calmet : le principe de ton péché, par conséquent de tes maux, ô fille de Sion, Jérusalem, c’est qu’on a trouvé chez toi les crimes d’Israël, l’idolâtrie du royaume du Nord. Le c’est pourquoi du verset suiv. favorise ce sens. Vulg. : le bruit des chars de guerre jette la stupéfaction parmi les habitants de Lachis."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Tu renonceras, ô fille de Sion, à posséder Morescheth, située dans le voisinage de Geth, et tu livreras à l’ennemi cette ville qui semblait devoir être pour toujours à toi, puisque son nom signifie héritage, propriété. Ou bien, comme Morescheth est voisin de morescha qui veut dire fiancée : tu donneras des présents de renvoi ou de congé, comme un père en donne à sa fille au moment où elle le quitte pour joindre son mari, à ⟦Morescheth⟧, c.-à-d. tu devras céder cette fiancée à son époux, à l’ennemi. Vulg., ⟦Dieu enverra des émissaires⟧, les guerriers ennemis, ⟦s’emparer de l’héritage de Geth⟧. – ⟦Aczib⟧ (c.-à-d. ⟦mensonge⟧, ⟦déception⟧), ville de la plaine de Juda, ⟦sera une déception⟧, un leurre, pour les rois d’Israël et de Juda, qui ne pourront la garder."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Maresa⟧ signifie ⟦possession⟧ ; cette ville, située dans la plaine de Juda (auj. ruines de Marasch), a eu dans Israël un premier maître ou possesseur ; elle en aura bientôt un autre. – ⟦La noblesse⟧ (litt. ⟦la gloire⟧) d’Israël, la fleur de la nation, ⟦s’en ira⟧ chercher un refuge jusque dans les cavernes d’⟦Odollam⟧, aux environs de Bethléem."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Arrache tes cheveux⟧, ô Sion, en signe de grand deuil. – ⟦Comme le vautour (hébr. néser, Vulg., l’aigle), vultur percnopterus⟧, commun en Égypte et en Syrie, et dont la tête est presque nue."
+    ]
+   ]
+  },
+  "commentary/crampon/mi/2": {
+   "1": [
+    [
+     "",
+     "⟦Sur leurs couches⟧, dans les méditations de la nuit. – ⟦Leur bras est leur dieu⟧, ils ne connaissent pas de puissance supérieure à leur propre force. Vulg., ⟦car c’est contre Dieu que se lève leur main⟧."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Ils convoitent⟧, comme Achab, roi d’Israël, avait fait pour la vigne de Naboth."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Retirer votre cou⟧ : image empruntée au joug mis sur la tête des bœufs ; ce joug, pour Israël, c’est l’invasion ennemie et la captivité. – ⟦Un temps mauvais⟧, de dure calamité."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Un proverbe, hébr. maschal, parole symbolique, proverbe ; ici, un discours moqueur, méprisant. – On chantera une complainte⟧ ; Vulg., ⟦une chanson plaisante⟧, ironique. – ⟦On dira⟧ ; vous-mêmes vous gémirez sur votre malheur, en disant. – ⟦Il aliène⟧ : ⟦il⟧, Jéhovah, qu’ils ne nomment pas, parce qu’ils sont irrités contre lui ; il livre aux infidèles le pays de Chanaan qu’il avait donné à mon peuple d’Israël. – ⟦Comment me l’enlève-t-il ?⟧ Se peut-il qu’il me l’enlève ? La Vulg. traduit la fin du verset : ⟦comment ce malheur se retirerait-il de moi, puisque l’ennemi qui se partage nos champs reviendra⟧ à plusieurs reprises ?"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Tu n’auras⟧ : tu désigne tous les Israélites coupables d’impiété et d’injustice, représentés par celui qui vient de dire mon, me, au vers. 4. – ⟦Qui étende le cordeau⟧ : allusion au mode de partage de la Terre Sainte entre les tribus, les familles et les chefs de maison (⟦Jos. xiv⟧, 1 sv.). Sens : tous ces grands seront exclus de la communauté d’Israël, du nouveau peuple de Dieu qui se reconstituera après le châtiment de l’exil et le retour d’un reste fidèle."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Disent-ils, litt. prophétisent-ils : il s’agit des faux prophètes qui veulent imposer silence aux véritables, tels que Michée et son contemporain Isaïe. Dieu, ou Michée, répond : Si les vrais prophètes ne parlent pas à ceux-ci, au peuple, comment Israël pourra-t-il échapper à l’opprobre de la captivité ? Vulg. : Ne prophétisez plus ; les maux que vous annoncez ne tomberont pas sur ceux-ci, l’opprobre ne les couvrira pas : ce sont les impies qui parlent ainsi."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Toi, Israël, indigne d’être appelé maison de Jacob, qui accuses Dieu et son prophète de prendre plaisir à la ruine du peuple, est-ce que, etc."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Hier encore : Vulg., au contraire : bien pour le sens. Loin que ce soit Jéhovah qui soit l’ennemi de son peuple, c’est son peuple qui se pose devant lui en adversaire et qui le provoque, en dépouillant injustement les faibles. – Vous les traitez en ennemis, comme on traite les ennemis après la victoire ; litt. comme des gens qui reviennent de la guerre. Ou bien : … le manteau de ceux qui passent sans défiance, éloignés de la guerre, c-à-d. sans aucun dessein hostile. Comp. Ps. cxx, 7."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Les femmes, les veuves : comp. Marc, xii, 40. – Ma gloire, l’honneur d’être le peuple de Dieu, dont Israël sera privé par suite des crimes des chefs infidèles ; ou bien : tout ce que Dieu avait donné à ces orphelins : la liberté, l’aisance, les vêtements."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Levez-vous : à votre tour, quittez vos maisons, partez pour l’exil, car ce pays n’est plus un lieu de repos où vous puissiez habiter en sécurité, comme Dieu l’avait promis à vos pères (Deut. xii, 9 sv. Comp. Jos. i, 13). – La souillure qui vous détruira : comp. Lév. xviii, 25."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Des prophéties comme celles de Michée déplaisent à Israël ; le peuple ne veut entendre que ce qui le flatte. Après le vent : le vent est l’image du néant, de ce qui n’a rien de réel, par opposition à la vérité. – Te prophétiser vin et cervoise, te parler des biens et des jouissances terrestres. Vulg. : plût à Dieu que je ne fusse pas éclairé par l’Esprit-Saint et que je disse des mensonges, lorsque je vous fais entendre ces menaces ! Malheureusement pour vous, je suis un vrai prophète et je dis la vérité ; je vous verserai donc mon discours comme un vin pur qui vous enivrera, vous fera choir, tomber dans le malheur. Nous ne pouvons saisir le sens des derniers mots. De la menace, le prophète passe sans transition à la promesse."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Tout entier, Israël et Judas réunis. – Comme des brebis dans un bercail ; plusieurs modernes, comme les brebis de Bosra, ville de l’Idumée. Comp. Gen. xxxvi, 33 ; Is. xxxiv, 6. Cette belle comparaison sera employée par Ézéchiel, xxxiv, 31 ; xxxvi, 37 sv. – Ainsi bruira, etc. : tant les restes d’Israël se multiplieront, deviendront foule !"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Celui qui fait la brèche, qui ouvre le passage ; l’exil est présenté sous l’image d’une prison. L’accomplissement de cette prophétie a commencé avec le retour des exilés sous la conduite de Zorobabel ; il se continue dans l’Église par la prédication de l’Évangile ; il ne s’achèvera que par la conversion d’Israël au Messie et le rassemblement de tous les membres épars de ce peuple. Comp. Is. x, 20 sv. ; Jér. xxxi, 8 sv. ; Ezéch. xxxiv, 11 sv."
+    ]
+   ]
+  },
+  "commentary/crampon/mi/3": {
+   "1": [
+    [
+     "",
+     "Chefs, magistrats : les autorités politiques et judiciaires, les chefs de tribu et de famille, les prêtres. – De connaître le droit et de l’appliquer dans vos décisions."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Alors, au temps du châtiment."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Sur les prophètes : comp. ii, 11. – Qui annoncent la paix, etc. : qui, au lieu de dénoncer les crimes des grands et du peuple, leur promettent un avenir prospère, pourvu qu’on les entretienne grassement, et qui menacent de la vengeance divine les gens trop pauvres ou trop intègres pour leur donner de l’argent."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "La nuit, les ténèbres : symbole du châtiment et du malheur (Amos, v, 8 ; comp. Is. viii, 22). – Le soleil de leur bonheur (Jér. xv, 9 ; comp. Is. xxix, 9 sv. ; Ezéch. xiii, 22 sv. ; Ps. lxxiv, 9."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Se couvriront la barbe, se voileront le bas du visage (Vulg.) en signe de deuil et de honte (Lév. xiii, 45 ; Ezéch. xxiv, 17)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Moi, Michée. – De jugement pratique, de justice, comme au vers. 1."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Ceci : le résumé de vos crimes et le châtiment qui vous attend (vers. 12)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Bâtissant dans Jérusalem de splendides palais avec le fruit de vos meurtres et de vos rapines."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Ses prêtres, obligés à instruire le peuple gratuitement (Lév. x, 11 ; Deut. xvii, 11), se font de cet enseignement une source de lucre. – Ils s’appuient sur Jéhovah : comp. Jér. v, 12 ; vii, 4-10."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "À cause de vous et de vos crimes, juges, prêtres, prophètes. – Sion, ici, la partie de la ville où se trouvait le palais royal avec sa citadelle. Comp. Jér. xxvi, 17 sv. Cette prophétie fut accomplie partiellement lors de la prise de Jérusalem, par Nabuchodonosor (Jér. 411, 7-14), et d’une manière plus complète par Titus, qui fit passer la charrue sur le sol de la ville."
+    ]
+   ]
+  },
+  "commentary/crampon/mi/4": {
+   "1": [
+    [
+     "",
+     "À la fin des jours : c’est l’époque messianique, où les promesses de Dieu recevront leur accomplissement définitif. – La montagne de la maison de Jéhovah, Sion, la colline du temple. – Élevée : cette élévation doit s’entendre, évidemment, dans un sens spirituel ; dépositaire privilégié de la révélation divine, Israël sera un foyer de lumière pour tous les peuples ; sa religion, fécondée et élargie par les lumières plus vives et les grâces plus abondantes de l’Évangile deviendra la religion universelle (vers. 2). Nous lisons ces versets à peu près à la lettre dans Is. ii, 2-4 ; peut-être les deux prophètes ont-ils tiré ce passage d’un prophète plus ancien, tel que Joël. Comp. Zach. viii, 20 sv."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "La loi, la doctrine du salut."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "L’arbitre, le juge : tous les peuples acceptant sa loi, les querelles ne se videront plus par les armes, il n’y aura plus de guerres. – Serpettes, pour couper les grappes de raisin."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Comp. Is. ix et xi ; Virgile, Egl. iv. – La bouche de Jéhovah, etc. : cette promesse a pour garantie la parole même de Dieu ; peut-être allusion à un oracle antérieur."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Chacun au nom de son dieu, appuyé sur la force de son Dieu, lequel n’est que néant. Ces peuples seront donc impuissants à troubler la paix d’Israël, serviteur du Dieu vivant. Comp. I Sam. xvii, 45 ; Zach. x, 12."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Celles qui boitent⟧ : le peuple est représenté sous l’image d’un troupeau de brebis. En hébr., ⟦celle qui boite⟧, au sing. dans le sens collectif."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Un reste⟧, pour le conserver et en faire la souche du nouvel Israël. – ⟦Eloignées⟧, en exil."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Et toi⟧ : le prophète renouvelle la promesse en y ajoutant un trait nouveau, le rétablissement de la royauté davidique, anéantie par la destruction de Jérusalem (iii, 12). Mais avant d’atteindre ce brillant avenir, Israël doit traverser une période de souffrances. – On pourrait aussi, avec la plupart des interprètes, relier ce verset à ce qui précède. ⟦Colline de la fille de Sion⟧ : la ⟦colline de Sion⟧ étant Jérusalem ou sa population personnifiée, cette colline ne peut être que la montagne de Sion (vers. 7). Par suite, la ⟦tour du troupeau⟧ doit être une tour située sur Sion, probablement la tour principale de la citadelle royale, appelée ailleurs ⟦tour de David⟧ (⟦Cant.⟧ iv, 4 ; II ⟦Esdr.⟧ iii, 25), ou simplement ⟦la tour⟧ (⟦Is.⟧ xxxii, 14). Elle était située dans le voisinage d’Ophel, à l’extrémité méridionale du mont Sion. Par son élévation au-dessus de la ville et du pays environnant, elle symbolise la domination de la famille de David sur Israël tout entier."
+    ],
+    [
+     "",
+     "Mais pourquoi ce nom de tour du troupeau, c.-à-d. une de ces tours où, en Orient, se tient le berger pour surveiller ses brebis ? Michée a sans doute choisi cette image parce que David avait été berger avant de gouverner la nation d’Israël, comp. v, où il décrit sous les traits d’un berger le nouveau David, le Messie, et vii, 14, où il représente Israël comme le troupeau de l’héritage de Jéhovah. Peut-être aussi y a-t-il dans cette expression, qui ne se retrouve que Gen. xxxv, 21, non seulement une allusion à ce passage, mais encore l’indication que la tour du troupeau de la Genèse occupait le même emplacement que celle de Michée. – L’ancienne domination, la glorieuse royauté de l’époque de David et de Salomon, type de la félicité des temps messianiques. Au lieu de 'ophel par un ain, c.-à-d. colline, S. Jérôme a lu 'ophel par un aleph, c.-à-d. obscurité, brouillard ; d’où la traduction de la Vulg., et toi, tour ténébreuse du troupeau de la fille de Sion."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Maintenant⟧ : le prophète voit comme déjà présente la calamité prédite. – ⟦N’y a-t-il plus de roi⟧ : manière dramatique d’annoncer la chute de la royauté et l’exil. La perte de son roi était pour Israël un malheur plus grand que pour toute autre nation, et comme un signe de la malédiction divine, à cause des magnifiques promesses attachées à la famille royale de David. Comp. ⟦Lament⟧, iv, 20."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Tu vas sortir captive.⟧ – ⟦Jusqu’à Babylone⟧ : prophétie remarquable par sa précision : au temps de Michée Ninive était à l’apogée de sa puissance. Humainement, rien ne faisait prévoir la prochaine élévation de Babylone. Comp. ⟦Is.⟧, xxxix, 6 sv."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Maintenant⟧ : après que Sion aura été sauvée de la puissance de Babylone et sera redevenue le siège du règne de Jéhovah, elle sera l’objet d’une attaque des puissances païennes révoltées contre Dieu."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Il les a rassemblées⟧, non pour la ruine de Sion, mais pour leur propre perte."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Foule ces nations rebelles⟧, comme le bœuf foule de son pied les gerbes étendues sur l’aile. C’est la victoire spirituelle de Sion par le Messie que le prophète annonce. – ⟦Je consacrerai, propr. je dévouerai par interdit, à moi, Jéhovah.⟧ Ce qui était l’objet d’un interdit, frappé d’anathème, comme s’exprime la Vulg., appartenait à Dieu. Tels seront les ⟦gains⟧ injustes des conquérants païens ; leurs ⟦richesses⟧ (Vulg., ⟦leur force⟧), fruit du meurtre et de la rapine, n’enrichiront pas Israël, mais seront consacrées à Dieu."
+    ]
+   ]
+  },
+  "commentary/crampon/mi/5": {
+   "1": [
+    [
+     "",
+     "14 (Vulg. Chap. V, 1). ⟦Maintenant⟧ : le prophète revient, de l’avenir le plus lointain, à l’avenir le plus proche, aux luttes qui précéderont l’exil. Il s’adresse à Sion, qu’il appelle ⟦fille de troupes⟧, parce qu’elle rassemble en armes tous ses enfants pour défendre la capitale assiégée. Efforts impuissants ! Jérusalem sera prise, et le juge d’Israël, le roi, ignominieusement traité."
+    ],
+    [
+     "",
+     "Dans la Vulg., ce verset commence le chapitre suivant ; il peut se traduire ainsi : ⟦Maintenant tu vas être dévastée, fille de brigand⟧ (est-ce l’Assyrie ? est-ce Sion ? Les interprètes sont partagés) ; ils nous assiégent, etc."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "sv. (Vulg. vers. 2). Après avoir annoncé la gloire future de Sion et le rétablissement de la royauté dans la famille de David, Michée nous dit dans ce chapitre comment cette merveille s’accomplira. ⟦Et toi⟧ : brusque début qui annonce une antithèse entre le tableau qui précède (iv, 14) et celui qui suit. – Bethléem (Beith-lechem), c.-à-d. ⟦maison⟧ ou ⟦lieu du pain⟧, patrie de David, à 2 lieues au S. de Jérusalem. –"
+    ],
+    [
+     "",
+     "Éphrata, c.-à-d. la fertile, ancien nom de Bethléem (Gen. xxxv, 16 ; xlviii, 7 ; Ruth, i, 2) ; comme le premier, il fait allusion à la grande fertilité de la campagne environnante. C’est pour donner plus de solennité à son discours que Michée réunit les deux appellations. – Petite … milliers : on appelait chiliades ou milliers les grandes divisions de chaque tribu, des groupes comptant chacun au moins mille familles (Comp. Exod. xviii, 21 sv. ; Nombr. i, 16 ; x, 4). On entend ordinairement que Bethléem était trop petite pour former un de ces groupes ; mais la phrase hébraïque admet aussi cet autre sens : bien petite pour figurer, comme en effet elle y figure, parmi les milliers de Juda. I Sam. xx, 6, 29, favoriserait cette dernière interprétation. – C’est de toi : le nouveau David, le Messie, qui doit rétablir en Sion la glorieuse domination de son ancêtre, sortira, sera originaire, comme lui, de l’humble bourgade de Bethléem. C’est ainsi que les Juifs entendaient ce passage à l’époque de Jésus-Christ (Matth. ii, 6 ; Jean, vii, 42). – Les mots pour moi signifient que l’apparition du Messie est destinée à accomplir les desseins de Dieu (c’est Jéhovah qui parle), et par conséquent qu’elle est certaine. – Dominateur (Môschel) rappelle domination de iv, 8. – Dont l’origine (hébr. motsa’ôt, les sorties, pluriel d’intensité) remonte au-delà de la création, c.-à-d. est éternelle et divine. Comp. Prov. viii, 22 sv. Le mot jours ne fait pas obstacle à cette interprétation, car il répond à notre conception humaine de l’éternité, que nous ne pouvons nous représenter que comme une succession sans fin de jours et de moments. Ainsi Michée attribue au Messie deux origines, l’une terrestre, Bethléem ; l’autre supra-terrestre, divine. Ce double aspect du Messie, comme Dieu-Homme, se trouve aussi dans Isaïe (vii, 14 ; ix, 5 ; xi, 1). Ce verset est cité assez librement par S. Matthieu (ii, 6). L’apparente contradiction qu’on remarque entre le texte de Michée et celui de l’Évangéliste (tu n’es pas la plus petite) n’est que dans les termes et n’existe pas dans la pensée ; car la petitesse extérieure de Bethléem que le prophète énonce expressément, S. Matthieu la suppose lorsqu’il relève avec admiration la gloire attachée désormais à cette bourgade pour avoir donné naissance au Messie."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "C’est pourquoi : le restaurateur d’Israël, le Messie, devant naître dans la petite ville de Bethléem, et non dans le palais royal de Jérusalem, cela suppose que la postérité de David aura été renversée du trône et profondément humiliée. Comp. Is. xi, 1. Pour réaliser ce dessein, Dieu livrera Israël aux mains de ses ennemis. – La mère (hébr. ioledâh), non la communauté d’Israël, puisque les membres de cette communauté sont dits ses frères, mais la femme encore inconnue de Michée, et qu’Isaïe (Is. vii, 14) salue du nom de Vierge, 'almah. Le prophète décrit ensuite les bénédictions que le Messie apportera à son peuple. Le reste de ses frères, de dix tribus dispersées, se réunira, sous le sceptre du Messie, aux enfants de Juda, qui sont le véritable noyau du peuple de Dieu ; le schisme des dix tribus aura cessé pour toujours. Comp. II Sam. v, 1. Quelques-uns traduisent un peu autrement : le reste de ses frères reviendra, se convertira à Jéhovah, avec les enfants de Juda."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Il se tiendra là, debout, appuyé sur sa houlette et veillant sur le troupeau (comp. II Sam. v. 2 ; Jean, x, 10 sv.). – Dans la force de Jéhovah : pour défendre ses brebis, il est revêtu d’une force divine ; en lui resplendit la majesté du nom de Jéhovah, c.-à-d. la divinité. Comp. Is. ix, 5 ; xxiii, 21. – Elles se reposeront sans avoir rien à craindre (hébr. iaschabou) ; la Vulg. a lu : iaschoubou, elles se convertiront. – Car la puissance du Messie s’étendra jusqu’aux extrémités de la terre."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La paix : ce mot résume tous les bienfaits du règne du Messie ; il possède la paix en lui et la répand autour de lui. Comp. Is. ix, 6 ; Ephés. ii, 14. – L’Assyrien était, à l’époque de Michée, la plus grande puissance mondaine hostile au règne de Dieu ; il figure ici comme type des ennemis des derniers temps. – Sept pasteurs, sept princes de la famille royale, dont le chef est décrit sous l’image d’un pasteur, et huit princes ou chefs choisis parmi le peuple. Ces chiffres sont symboliques : le premier, sept, est le nombre de la perfection ; sept pasteurs suffiraient à repousser l’ennemi. Le second, huit, qui va au-delà, indique la surabondance : il y aura plus de forces qu’il n’en faudrait pour remporter la victoire. Comp. Amos, i, 3."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Non seulement le peuple de Dieu repoussera les attaques de l’ennemi, mais il le poursuivra jusque dans son propre pays et en fera la conquête. Ils paîtront, dans le sens de régir, gouverner : comp. Ps. ii, 7. – Le pays de Nemrod, l’Assyrie, ainsi appelée parce que Nemrod est le fondateur du premier empire universel hostile à Dieu, dont l’Assyrie faisait partie : comp. Gen. x, 9 sv. – Dans ses portes, c.-à-d. dans ses cités et ses forteresses. Vulg., avec ses lances : mieux pour le parallélisme ; les versions anciennes diffèrent entre elles sur ce mot."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "6-7. Le reste de Jacob sera une source de bénédictions pour tous les peuples qui se soumettront au Messie, et en même temps un instrument de destruction pour les impies et les rebelles. Comp. ce qui est dit de Jésus-Christ lui-même. Luc. ii, 34. Lequel n’attend rien, etc. : le gazon desséché et flétri, image de l’humanité privée de la grâce divine, n’a rien à attendre de l’homme ; Dieu seul peut lui envoyer la rosée qui ranime et vivifie. Le pronom relatif pourrait se rapporter aussi à rosée ; la pensée resterait à peu près la même : c’est Dieu seul qui, par pure grâce, donne la rosée ; ni l’industrie, ni les efforts de l’homme ne peuvent la faire tomber sur la terre."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Que votre main, ô Jéhovah, etc."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "En ce temps-là, avant qu’Israël puisse remplir parmi les nations le rôle qui vient d’être décrit. – Tes chevaux, et plus loin tes forteresses, tes idoles, tout ce en quoi tu mettais une vaine confiance, provoquant ainsi ma jalousie."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Tes villes fortes. Jéhovah sera désormais la seule forteresse d’Israël, et cela suffira à le garder en paix. Comp. Zach. ix, 8 ; Is. xxvi, 1."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Comp. ⟦Zach.⟧ xiii, 2."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Tes Astartés⟧ : la Vénus phénicienne, représentée souvent par des poteaux ou des troncs d’arbres. Comp. ⟦Exod.⟧ xxxiv, 13. – ⟦Tes villes⟧ fortes. Plusieurs voient dans ce mot une faute de copiste et, avec le Targum, lisent, ⟦tes ennemis⟧ ; mais il n’y a pas lieu de changer la leçon des Massorètes : ce verset résume les diverses idées qui précèdent."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Et⟧, alors, Israël étant devenu un peuple saint, Jéhovah pourra exercer son jugement contre les nations encore rebelles."
+    ]
+   ]
+  },
+  "commentary/crampon/mi/6": {
+   "1": [
+    [
+     "",
+     "⟦Lève-toi⟧, Michée, mon serviteur. – ⟦Devant⟧ (et non pas ⟦contre⟧, comme traduit la Vulg.) ⟦les montagnes⟧ : étant là debout dès la plus haute antiquité, elles ont vu tout ce que Dieu a fait à travers les âges pour Israël et comment Israël a répondu aux bienfaits de Dieu ; elles peuvent donc rendre un témoignage véridique."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Réponds-moi⟧, défends-toi, si tu peux : t’ai-je imposé un fardeau trop lourd (comp. ⟦Is.⟧ xliii, 23) ? Ai-je manqué à mes promesses (comp. ⟦Jér.⟧ ii, 5, 31) ?"
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Maison de servitude⟧ : voy. ⟦Exod.⟧ xx, 2. – ⟦Marie⟧, associée à ses deux frères comme prophétesse et médiatrice : comp. ⟦Exod.⟧ xv, 20 ; ⟦Nombr.⟧ xii, 1 sv."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Balac, Balaam⟧ : voy. ⟦Nombr.⟧ xxii, 2 sv. xxv. – ⟦De Sétim⟧, à l’Est du Jourdain, dans le pays de Moab. C’est le dernier terme de la longue pérégrination des Israélites à travers le désert vers la terre de Chanaan (⟦Nombr.⟧ xxv, 1). – ⟦Galgala⟧, près de Jéricho, le premier campement au-delà du Jourdain (Jos. iv, 19). Entre ces deux stations se placent de nombreux bienfaits de Jéhovah, entre autres la prise de Jéricho, l’établissement en Chanaan, et le renouvellement de l’alliance (Jos. v-viii). Le prophète considère ces événements comme la conséquence et comme la manifestation en acte de la bénédiction de Balaam. – Les justices, les œuvres merveilleuses de Jéhovah pour l’accomplissement de son dessein de salut, œuvres qui prouvent sa fidélité à ses promesses. Suit la réponse du peuple : il s’avoue coupable et demande au prophète, par quel moyen il pourra apaiser la colère divine."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Réponse du peuple. – Avec quoi, avec quelles offrandes. – Veaux d’un an, réputés les meilleures victimes (Lév. ix, 2 sv.)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Milliers … myriades de torrents d’huile (Vulg., de boucs gras) : les quantités sont exagérées à dessein, pour faire mieux ressortir cette idée que Dieu ne veut pas de satisfaction purement matérielle. – Mon premier-né : cette offre est fondée sur l’idée vraie que ce que Dieu réclame, c’est le sacrifice de l’homme lui-même ; mais les interlocuteurs oublient que ce que Dieu demande, ce n’est pas le sacrifice sanglant, celui de la chair, – il le condamne au contraire comme une abomination, – mais l’holocauste spirituel, celui de l’esprit et du cœur, par l’obéissance à sa volonté. Suit la réponse du prophète."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "On, Dieu, par la bouche de Moïse. – La justice et la miséricorde résument tous les devoirs envers le prochain, écrits sur la seconde table ; l’humilité devant Dieu, une humble adoration de Jéhovah, résume la première table. Le procès de Jéhovah avec son peuple aboutit à une sentence de condamnation contre celui-ci ; car cette justice, il ne l’a pas pratiquée ; c’est Dieu lui-même qui va la prononcer."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "La ville de Jérusalem. – Écoutez l’annonce de la verge, du peuple étranger, l’Assyrien, qui doit châtier Israël. Comp. Is. x, 5, 24. – Qui l’a ordonnée, qui lui a donné sa mission, son mandat. Vulg., la voix du Seigneur crie à la ville, et le salut sera à ceux qui craignent votre nom : ceux-là seuls seront sauvés. Écoutez, ô tribus, le grondement du tonnerre qui approche ; mais qui l’approuvera, aura égard à cet avertissement pour revenir au Seigneur ? Personne, ou presque personne."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Y a-t-il encore : le mot hébr. 'isch est une forme adoucie pour 'iesch. Sens : les méchants ont-ils cessé d’amasser dans leurs maisons des trésors injustement acquis, à se servir de mesures trop petites, que Dieu déteste ? Deut. xxv, 14. Comp. Amos, viii, 5."
+    ],
+    [
+     "",
+     "Cette sentence sévère est méritée, puisque, affirme le prophète, l’injustice continue de régner dans le peuple. La forme interrogative n’est que pour mieux réveiller la conscience d’Israël."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Serais-je pur, dit le prophète, comme représentant de la conscience du peuple. – Poids, propr. pierres à peser ; on les portait dans une bourse. Vulg., puis-je justifier une balance fausse : c’est Dieu qui parlerait. lèverai ; si je suis assise dans les ténèbres, Jéhovah est ma lumière."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Je te frapperai de coups mortels ; litt., je te rendrai malade en te frappant. Comp. Is. i, 5 sv."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Mais pas assez pour te rassasier. – La faim, propr. le vide, l’inanition. Vulg., ton humiliation, par suite des ravages de l’ennemi ; ou bien, ce qui se rapproche davantage de l’hébreu, par suite de la famine. – Tu emporteras avec toi dans ta fuite quelques débris de tes biens, peut-être ta femme et tes enfants (Vulg.)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Tu ne moissonneras pas : l’ennemi recueillera tout. – Tu ne t’oindras pas d’huile : les Juifs s’oignaient souvent d’huile parfumée."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Amri (hébr. Omri), père d’Achab et fondateur de cette dynastie impie qui fit du culte de Baal la religion officielle du royaume des dix tribus. Comp. I Rois, xvi, 25. 31 sv. ; xviii, xxiv sv. – Afin que : on dirait que votre dessein est que je vous livre. – Que vous portiez chacun votre part de l’opprobre national."
+    ]
+   ]
+  },
+  "commentary/crampon/mi/7": {
+   "1": [
+    [
+     "",
+     "⟦Je suis⟧ : le prophète parle au nom du peuple ; il se compare à un homme affamé qui chercherait encore des fruits après que la récolte en a été faite ; il n’en trouverait guère. Ainsi (vers. 2) il n’y a plus ou presque plus de justes en Israël. – Les ⟦premières figues⟧, qui ont mûri en été, sont supérieures à celles qui mûrissent toute l’année."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦L’homme pieux⟧, etc. Comp. ⟦Ps.⟧ xii, 2 sv. ⟦Is.⟧ lvii, 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Pour le bien faire⟧ : ils ne font bien que le mal ; ou : ⟦leurs mains sont habiles à faire le mal⟧. D’autres, avec la Vulg., ⟦leurs mains vont au mal pour le faire paraître bon⟧ : ils donnent au mal qu’ils font l’apparence du bien. – ⟦Le prince exige⟧, par ex. la condamnation d’un innocent pour s’emparer de ses biens. – ⟦Le juge fait son prix⟧, ou ⟦se vend⟧, pour rendre la sentence qu’on lui demande. – ⟦Le grand manifeste son avidité⟧ par ses discours, soit en se faisant l’accusateur de"
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Tes sentinelles⟧, les prophètes : vivement ému d’une telle perversité, le prophète interrompt sa description pour annoncer le châtiment. – ⟦Dans la confusion⟧, le trouble, la perplexité. Vulg., ⟦maintenant leur dévastation approche⟧."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "5-6. Suite du tableau de la corruption morale : les liens sacrés de l’amitié et de la famille n’existent plus."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Les gens de sa maison⟧, ses domestiques. Comp. ⟦Matth.⟧ x, 35 sv. ; ⟦Luc⟧, xii, 53. 7-13. Confiance d’Israël dans le salut divin."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦J’attendrai⟧, en comptant sur lui, ⟦le Dieu⟧, etc. Comp. ⟦Is.⟧ viii, 17."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Mon ennemie⟧, Babel (iv, 10) : c’est à Sion après sa chute que Michée prête ce langage. – ⟦Les ténèbres⟧, figure du malheur, ici de l’exil. – ⟦Ma lumière⟧, mon salut."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Ma cause contre les nations païennes.⟧ – ⟦Sa justice⟧, sa fidélité aux promesses faites à son peuple."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "36. l’innocent, soit en flattant le prince pour avoir droit à ses faveurs. – ⟦C’est ainsi⟧ : Vulg., ⟦et ils bouleversent cela⟧, peut-être l’État."
+    ],
+    [
+     "",
+     "⟦Que mon ennemi le voie⟧, voie le triomphe de Sion ; ou avec la Vulg., ⟦mon ennemie le verra⟧, etc. – ⟦Qu’elle soit⟧, etc. : il s’agit de Babylone, conquise par les Médo-Perses."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "C’est le prophète qui parle. ⟦Le décret⟧ (hébr. chôq et non pas ⟦thorah⟧) qui a condamné Israël à l’exil ⟦sera retiré⟧, propr. ⟦éloigné⟧. Ou bien avec la Vulg., ⟦la dure loi⟧ de l’ennemi ⟦s’éloignera⟧, Sion ne sera plus soumise à sa tyrannie. Knabenbauer, ⟦tes limites⟧, tes frontières, ⟦seront élargies⟧, afin qu’il y ait une place pour tous les peuples dans la nouvelle théocratie ; la Vulg. pourrait s’entendre de même : ⟦la loi⟧ ancienne, qui enfermait Israël dans d’étroites limites, ⟦sera élargie⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Ce jour-là⟧, les païens viendront de tous les côtés se joindre à Sion. – ⟦Des villes d’Égypte⟧, litt. des villes de ⟦Matsor⟧ (c.-à-d. ⟦forteresse⟧), nom poétique de l’Égypte qui rappelle son nom biblique, Mitsraïm. Vulg., et ⟦jusqu’aux villes fortes⟧. – ⟦Au fleuve⟧ de l’Éuphrate. – ⟦D’une mer à l’autre⟧, de la Méditerranée à la mer Morte ; ⟦d’une montagne à l’autre⟧, du Liban au Sinaï ; ou bien dans un sens plus général : de tous les points de l’horizon."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Mais avant que s’accomplissent ces promesses, qu’il soit bien entendu que le pays d’Israël doit être dévasté."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Prière du peuple pour l’accomplissement de la promesse. – ⟦Paissez⟧, ô Jéhovah, berger d’Israël (⟦Ps.⟧ xxiii, 1, 4), etc. : ce qui revient à dire : Que paraisse le roi promis qui réunira sous sa houlette tout Israël en un seul troupeau. – ⟦Solitaires⟧, propr. à l’écart, séparées des nations païennes et à l’abri de leurs attaques. – Carmel, célèbre par ses belles forêts ; Basan et Galaad, au-delà du Jourdain, renommés pour leurs pâturages. Ces trois noms désignent la Palestine entière. Si aucun district de Juda n’est mentionné, c’est que ce royaume n’avait pas de région boisée ou de pâturages bien remarquables."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Réponse du Seigneur à cette prière, particulièrement aux mots qui la terminent. Tu, l’Israël actuel ; lui, l’Israël purifié de l’avenir ; c’est en faveur de ce dernier que Dieu renouvellera les prodiges d’autrefois."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Seront confuses, en voyant que cette puissance dont elles étaient fières est incapable de résister à la vertu du Très-Haut ; muettes de terreur, elles mettront la main sur la bouche (Jug. xviii, 19 ; Job, xxi, 5). – Assourdies, comme par le tonnerre du jugement divin (Job, xxvi, 14)."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Elles lécheront la poussière, elles s’humilieront profondément devant la puissance de Jéhovah. Suit un hymne d’actions de grâces pour ces grands bienfaits de Dieu promis à son peuple. Comp. le cantique de Moïse Exod. xv, et dans le Nouv. Testament Rom. viii, 30-38 ; xi, 33-36."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Qui oubliez, propr. qui passez outre, ou par-dessus, comme si vous ne voyiez pas nos péchés. – Il ne garde pas, etc. Vulg., il ne reprendra plus sa fureur."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Vous jetterez au fond de la mer tous leurs péchés (LXX et Vulg., nos péchés), comme vous fîtes autrefois des Égyptiens (Exod. xv, 5, 10. Comp. Is. xliii, 25)."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Fidélité aux promesses, miséricorde gratuite : ces deux mots résument les voies, c.-à-d. les desseins et la conduite de Dieu envers son peuple, représenté par Jacob et Abraham."
+    ]
+   ]
+  }
+ }
+}

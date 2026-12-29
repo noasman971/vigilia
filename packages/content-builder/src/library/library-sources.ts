@@ -1,7 +1,7 @@
 /**
  * Sources de la bibliothèque, dans l'ordre où elles y entrent. Leurs textes sont dans content/private/bibliotheque/<id>/,
  * hors du dépôt, sauf ceux des sources marquées `isVersioned`, dans content/bibliotheque/<id>/ (ADR 0016, note du
- * 28 décembre 2026) ; leurs droits, dans leur fiche (content/sources/<id>.json), qui dit seule si elles entrent dans la
+ * 28 et du 29 décembre 2026) ; leurs droits, dans leur fiche (content/sources/<id>.json), qui dit seule si elles entrent dans la
  * bibliothèque publique. Ajouter une source : une ligne ici, sa fiche, son dossier.
  */
 
@@ -27,6 +27,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
     brings: 'la Bible Fillion, ses commentaires et ses introductions',
     // Scriptura demande d'être cité, avec l'édition (fiche bible-fillion) ; de même pour Tours et la Crampon de 1894.
     credit: 'Letouzey et Ané, 1922-1925, édition numérique Scriptura (scriptura.fsspx.org)',
+    isVersioned: true,
   },
   {
     id: 'bible-tours',
@@ -37,6 +38,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
     id: 'bible-crampon-1894',
     brings: 'la Bible Crampon et ses notes',
     credit: 'Desclée, 1894-1904, édition numérique Scriptura (scriptura.fsspx.org)',
+    isVersioned: true,
   },
   { id: 'bible-glaire', brings: 'la Bible Glaire et les notes de Vigouroux', isVersioned: true },
   { id: 'bible-vulgate', brings: 'la Vulgate' },

@@ -34,7 +34,8 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 - [ ] **Bibliothèque publique relue** : elle n'a que les sources `libre` et `licence_ouverte`. Pour en ajouter une, prouver ce que
       dit le champ `toProve` de sa fiche, puis changer son statut. Liste : [sources-et-droits.md](sources-et-droits.md), « La
       bibliothèque ». Accords écrits à demander :
-  - Scriptura, pour Fillion, Tours et Crampon 1894 (et La Porte Latine pour Tours) ;
+  - La Porte Latine, pour la Bible de Tours. Pour Fillion et Crampon 1894, relire les mentions légales de Scriptura juste avant la
+    diffusion : elles demandent de le citer avec l'édition ;
   - l'abbaye du Barroux et son éditeur, pour le français de la messe.
 - [ ] **Origine inconnue**, à établir : les passages et méditations des mystères, la Vulgate, l'annuaire d'Ember, les villes de France.
 - [ ] **Textes écrits ou traduits par Claude** relus par un prêtre : prières, saints, jours, chapelets, examen.
@@ -87,8 +88,8 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 ### Qualité
 
 - [ ] Ouverture à froid en moins de 2 s sur un Android modeste (mesure rapportée).
-- [ ] Taille de l'app relevée. Plafond des bases : 53 Mo dans `apps/mobile/export-budget.json`, pour 48,3 Mo mesurés le 28 décembre
-      2026 (textes et bibliothèque publique). À relever si le fond de carte entre. Code et autres actifs : à remesurer sur un export.
+- [ ] Taille de l'app relevée. Plafond des bases : 99,5 Mo dans `apps/mobile/export-budget.json`, pour 90,4 Mo mesurés le 29 décembre
+      2026 (textes et bibliothèque publique) ; les Bibles Fillion et Crampon en font 42. À relever si le fond de carte entre. Code et autres actifs : à remesurer sur un export.
       La bibliothèque privée, avec tous les textes, fait 102 Mo le même jour.
 - [ ] Mode avion, très grand texte, lecteur d'écran, thèmes clair, sombre et « église ».
 - [ ] Manifeste Android final relu, celui du build : permissions bloquées bien retirées, `allowBackup` à `false`,

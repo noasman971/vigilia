@@ -22,6 +22,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Les Bibles Fillion et Crampon (1894) dans le dépôt public et dans l'app publique**, avec leurs commentaires et leurs introductions, par
+  décision du propriétaire (29 décembre 2026). Les mentions légales de Scriptura disent cette reprise bienvenue si on le cite avec
+  l'édition : c'est fait dans « Sources et licences », sur chaque verset partagé et dans chaque dossier (ADR 0016).
 - **Des textes français dans le dépôt public**, par décision du propriétaire (28 décembre 2026) : la Bible Glaire et ses notes, la Chaîne
   d'or sur les quatre Évangiles, et ses méditations des vingt mystères du chapelet, sous CC BY-SA 4.0, avec les
   versets de la Bible Glaire. Un clone construit donc une
@@ -206,8 +209,8 @@ sans ses textes.
 
 - Les autres textes de la bibliothèque restent hors du dépôt : `content/private/bibliotheque/`, que Git ignore. Une seule construction, publique ou
   d'essai (`-- --prive`).
-- Les deux statuts ajoutés le 27 décembre sont ôtés : seuls `libre` et `licence_ouverte` se publient. Fillion, Tours, Crampon de 1894 et
-  le plan de lectio attendent un accord écrit.
+- Les deux statuts ajoutés le 27 décembre sont ôtés : seuls `libre` et `licence_ouverte` se publient. La Bible de Tours et
+  le plan de lectio attendent un accord.
 - Le latin de Divinum Officium garde son statut : ses réponses publiques suffisent au propriétaire (ADR 0006).
 - Un export de l'app avec des textes privés est refusé. Les adresses électroniques des annuaires d'églises n'entrent plus dans la
   bibliothèque.

@@ -87,12 +87,29 @@ Décision du propriétaire, le même jour. Elle change la ligne « Textes de la 
   prières gardent leur fiche, `chapelet-documents`, et restent dehors. Huit méditations contenaient onze citations d'une
   traduction non nommée : neuf versets viennent maintenant de la Bible Glaire (demande du propriétaire, même jour ; un test les compare
   à son texte), deux citations qui ne sont pas des versets sont marquées « […] ». Avec les textes privés, l'app montre les siennes.
-- **Pas encore** : Fillion et Crampon de 1894, dont l'accord écrit de Scriptura n'est pas au dossier.
 - L'interdiction de merger les branches de Nadleycode reste : leurs 83 Mo de textes sont dans leur historique.
+
+### Note du 29 décembre 2026 : les Bibles Fillion et Crampon
+
+Décision du propriétaire. Elle remplace la condition d'un accord écrit de Scriptura, pour ces deux Bibles seulement.
+
+| Source | Droits | Taille |
+|---|---|---|
+| `bible-fillion` : la traduction, les commentaires et les introductions | Domaine public ; édition numérique de Scriptura, à citer | 23,0 Mo |
+| `bible-crampon-1894` : la traduction, les notes et les introductions | Domaine public ; édition numérique de Scriptura, à citer | 14,7 Mo |
+
+- **Pourquoi** : les mentions légales de Scriptura, relues à la source ce jour-là, disent la reprise des textes par les EPUB bienvenue
+  « en citant Scriptura et la source de l’édition ». Nos fichiers viennent de ces EPUB, et Scriptura a numérisé ces deux éditions
+  lui-même. Preuve et phrase entière : les deux fiches.
+- **La condition est tenue** à trois endroits : « Sources et licences » dans les réglages, chaque verset partagé, et `LICENCE.md` dans
+  chaque dossier. Un test garde les deux premiers.
+- **Limite** : une phrase de mentions légales n'est pas une licence type ; l'éditeur peut la changer. La page est datée dans les fiches.
+- **Restent dehors** : Tours, dont l'édition numérique est de La Porte Latine, et le plan de lectio.
+- **Effet** : la bibliothèque publique a trois Bibles, Fillion proposée d'abord, comme dans l'app d'essai.
 
 ## À décider par le propriétaire
 
-- Accord écrit de Scriptura pour les Bibles Fillion, Tours et Crampon de 1894, avant toute diffusion, dépôt public compris.
+- Bible de Tours : l'accord de La Porte Latine, avant toute diffusion, dépôt public compris.
 - Méditations du chapelet : l'auteur des deux citations ôtées, à la Transfiguration et à l'institution de l'Eucharistie.
 - Textes à faire relire : examen de conscience, vies de saints et prières écrits par une IA dans la version de Nadleycode.
 - `expo-notifications` et Firebase (ADR 0012, point 12), avant toute diffusion.

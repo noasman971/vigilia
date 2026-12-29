@@ -1,0 +1,653 @@
+{
+ "documents": {
+  "commentary/fillion/esd": {
+   "introduction": [
+    "# Esdras – Livre I",
+    "# Le Livre d’Esdras",
+    "# INTRODUCTION",
+    "1° ⟦Relations du livre d’Esdras avec celui de Néhémie.⟧ – Les anciens écrivains juifs, entre autres les auteurs du Talmud⸨1⸩ et Josèphe⸨2⸩, puis, à leur suite, les écrivains ecclésiastiques des premiers siècles⸨3⸩, envisageaient ces deux écrits comme formant ensemble un seul et même ouvrage. De là les titres qu’ils portent encore dans les éditions des Septante et de la Vulgate : \"Εσδρας πρώτος, ou ⟦Liber primus Esdræ⟧, et \"Εσδρας δεύτερος, ou ⟦Liber Nehemiæ, qui et Esdræ secundus dicitur⟧. En réalité, « ils se relient intimement l’un à l’autre »⸨4⸩ par le sujet traité. Néanmoins on les regarde communément aujourd’hui comme deux livres bien distincts ; et à bon droit, car leur style, malgré certaines analogies frappantes, accuse deux auteurs différents, et les premières lignes du second (Neh. I, 1) attestent plus clairement encore cette diversité d’origine, sans parler de la tradition, dont nous allons citer le jugement.",
+    "2° ⟦L’auteur et la date de composition du livre d’Esdras.⟧ – Ce nom même l’exprime, d’après le témoignage unanime de l’antiquité juive et chrétienne, l’auteur n’est autre qu’Esdras⸨5⸩, ce prêtre si saint, ce savant docteur de la loi. ⟦Esdras scripsit librum suum⟧, dirons-nous avec le Talmud⸨6⸩ et tous ceux des Pères qui se sont occupés de cette question",
+    "Tout en adoptant ce sentiment pour une portion très considérable du livre, plusieurs critiques modernes ont objecté l’emploi alternatif des pronoms de la première et de la troisième personne dans la seconde partie de ce petit volume⸨7⸩, concluant de là que les derniers chapitres ne pouvaient être d’Esdras, comme les précédents. Objection futile, car d’autres exemples démontrent que ce passage d’une personne à l’autre avait lieu non seulement dans les narrations bibliques (témoins Isaïe, VII, 3, et VIII, 1 ; Jérémie, XX, 1-6 et 7 ; XXVIII, 1, 2 et 5 ; Daniel, I-VII, 1, et VII, 2-IX, 27 ; X, 1, et X, 2 et ss., etc.), mais aussi chez les historiens classiques (témoin Thucydide). D’ailleurs, alors même que les pronoms changent, le style demeure constamment le même dans les pages dont on attaque ainsi à tort l’authenticité.",
+    "Esdras écrivit probablement son livre peu de temps après la grave affaire des mariages mixtes, par laquelle il le termine si brusquement ; c’est-à-dire, comme l’indiquera plus explicitement le commentaire, en 459 avant J.-C. Il paraît certain, du moins, que la composition est antérieure à l’arrivée de Néhémie à",
+    "Jérusalem⸨8⸩, circonstance importante qu’Esdras n’aurait point passée sous silence si elle avait précédé les faits qu’il raconte.",
+    "3° ⟦La véracité, les sources.⟧ – Le livre d’Esdras, qui ne contient aucun récit miraculeux capable d’effaroucher les rationalistes, et qui, d’autre part, relate des épisodes d’une réalité historique trop bien garantie pour qu’on puisse les révoquer en doute, a eu la bonne fortune, – extrêmement rare pour un écrit biblique, – de voir sa véracité admise à peu près sans conteste.",
+    "Pour les derniers chapitres (vii-x), l’auteur n’eut qu’à consulter ses souvenirs personnels ; pour les premiers (i-vi), qui relatent des événements plus anciens que lui, il lui fut facile de puiser dans les documents spéciaux, soit juifs⸨9⸩, soit persans⸨10⸩, indépendamment de l’attestation des témoins encore survivants.",
+    "4° ⟦Sujet, but et division du livre d’Esdras.⟧ – Le sujet, c’est la très simple histoire du retour et de l’établissement en Judée, d’abord sous la conduite de Zorobabel, puis sous celle d’Esdras lui-même, d’un certain nombre de Juifs jusque-là captifs en Chaldée. Deux faits principaux sont mis en relief : la reconstruction du temple, accompagnée de très grandes difficultés (chap. I, III-v, VII), et l’affaire des mariages mixtes (ch. IX-x). Comme les autres historiens sacrés, Esdras ne se propose nullement d’être complet. Il choisit, parmi les événements, ceux qui cadrent et s’harmonisent le mieux avec son plan, et il glisse rapidement sur le reste, ou l’omet entièrement. Il commence là où s’était arrêté l’auteur des Paralipomènes⸨11⸩, dont il continue ainsi les annales⸨12⸩.",
+    "Son dessein est de raconter brièvement les premiers essais de reconstitution du peuple théocratique, depuis l’édit de Cyrus, qui mit fin officiellement à la captivité de Babylone, jusqu’à la huitième année d’Artaxercès Longue-Main : cela, en vue d’encourager les descendants des premiers colons à poursuivre, à achever l’œuvre si péniblement inaugurée ; en vue aussi de leur montrer qu’ils pouvaient compter à leur tour sur le secours de Dieu, s’ils obéissaient fidèlement à la loi.",
+    "Deux parties. 1° I, 1-vi, 22 : retour en Judée, sous la conduite de Zorobabel, d’une première caravane de Juifs exilés, et reconstruction du temple. 2° VII, 1-x, 44 : Esdras conduit en Palestine une seconde caravane d’exilés et continue l’œuvre commencée. La première partie embrasse une période de vingt ans : depuis l’édit de Cyrus jusqu’à la sixième année de Darius (536 à 516 avant J.-C.). La seconde ne comprend qu’un intervalle de douze mois : d’avril 459 au mois d’avril suivant. Les deux parties sont donc séparées par un hiatus de cinquante-sept années, sur lesquelles le récit demeure entièrement muet.",
+    "5° ⟦Caractère du livre d’Esdras.⟧ – C’est, sous le rapport du fond et de la tendance, un caractère qui rappelle beaucoup celui des Paralipomènes⸨13⸩. Comme les Paralipomènes, Esdras cite volontiers des listes de noms, des généalogies. Comme les Paralipomènes, il insiste fréquemment sur le rôle de la Providence dans les affaires humaines, et surtout dans les affaires du peuple juif (cf. v, 5 ; VII, 9, 28 ; VIII, 22-23, 31 ; IX, 7, 9, 14 ; X, 14, etc.). Comme les Paralipomènes, il manifeste le plus vif intérêt pour les choses de la religion (reconstruction du temple, rétablissement du culte, importance attribuée aux lévites, célébration des fêtes, soin des vases sacrés ; cf. I, 7-11 ; III, 4 ; VI, 18-19, 22 ; VII, 19 ; VIII, 24-30, 33-34, etc.).",
+    "Au point de vue de la forme, grande ressemblance avec la prophétie de Daniel, et mélange analogue d’hébreu et de chaldéen. Dans le texte original, la plus grande partie du livre a été écrite en hébreu (I, 1-iv, 7 ; vi, 19-22 ; vii, 1-11 ; vii, 27-x, 44) ; le reste (c’est-à-dire certains documents officiels, iv, 8-22 ; v, 6-17 ; vi, 6-12 ; vii, 12-26, et le récit de la construction du temple, iv, 13-vi, 18) est en chaldéen. Ça et là nous rencontrerons des expressions d’origine persane ; ce qui n’aura pas lieu de nous surprendre, puisque les Juifs avaient alors de fréquents rapports avec la Perse. Le ton du livre, dans son ensemble, est le ton digne et uniforme de l’histoire.",
+    "Rien de directement messianique, et pourtant tout conduit au Messie et prépare sa venue, puisque c’est son peuple qui se reforme, purifié par l’épreuve, et son temple que l’on rebâtit.",
+    "6° ⟦Ouvrages à consulter.⟧ – C. Sanchez, ⟦Commentarius in libros Ruth, Esdræ, Nehemiæ⟧, Lyon, 1628 ; Nic. Lombard, ⟦In Nehemiam et Esdram commentarius litteralis, moralis et allegoricus⟧, 1643 ; les commentaires de Cornelius a Lapide et de dom Calmet ; Clair, ⟦Esdras et Néhémias⟧, Paris, 1882."
+   ],
+   "notes": [
+    "⟦Baba bathra⟧, f. 14, 2.",
+    "⟦C. Apion⟧, 1, 8.",
+    "Cf. Méliton, ap. Euseb., ⟦Hist. eccl.⟧, IV, 26 ; saint Jérôme, ⟦Prol. galcat.⟧, 27.",
+    "⟦Man. bibl.⟧, t. II, n. 513.",
+    "En hébreu, ⟦'Esra⟧.",
+    "⟦Baba bathra⟧, I. c.",
+    "VII, 1-11, l’auteur parle à la première personne ; VII, 27-IX, 15, à la troisième ; il emploie encore la troisième au chap. X.",
+    "Pendant la vingtième année d’Artaxercès Longue-Main, qui équivaut à l’ar 445 de notre ère.",
+    "Par exemple, pour les listes qu’il cite I, 9-11, et II, 2-69.",
+    "Pour l’édit de Cyrus, I, 2-4, la lettre de Réum, IV, 9 et ss., etc.",
+    "Voyez II Par. XXXVI, 20-23, et le commentaire.",
+    "C’est pour ce motif que salut Hilaire initiale assez ingénieusement notre livre : ⟦Sermones dierum Esdrae⟧. Voyez l’Introduction aux Paralipomènes, p. 5, 2°.",
+    "Voyez les pages 6 et 7."
+   ],
+   "titles": {}
+  },
+  "commentary/fillion/esd/1": {
+   "1": [
+    [
+     "",
+     "PREMIÈRE PARTIE Retour en Judée, sous la conduite de Zorobabel, d’une première caravane de Juifs exilés, et reconstruction du temple. I, 1 – VI, 22."
+    ],
+    [
+     "",
+     "§ I. – Le voyage de retour, heureusement entrepris sous les auspices de Cyrus. I, 1 – II, 70."
+    ],
+    [
+     "",
+     "1° Édit de Cyrus, autorisant la rentrée des Juifs en Palestine et la reconstruction du temple. I, 1-4."
+    ],
+    [
+     "",
+     "Comparez II Par. xxxvi, 22-23. La ressemblance de ces deux passages est presque littérale ; mais Esdras cite le décret d’une manière plus complète."
+    ],
+    [
+     "",
+     "CHAP. I. – 1. Introduction historique. – Anno primo Cyri : non pas l’année où ce prince devint roi de Perse (559 avant J.-C.), mais celle qui suivit sa glorieuse conquête de Babylone (536). – Regis Persarum. En hébreu, Paras ; Paraga des inscriptions cunéiformes ; l’empire persan. – Ut compleretur… Jeremiæ. Voyez Jer. xxv, 12, et xxix, 10. – Suscitavit Dominus… : par une influence immédiate, décisive, dont le mode spécial n’est pas déterminé."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "L’édit de Cyrus. Voyez les notes de II Par. xxxvi, 23. Tout est nouveau ici à partir des mots in Jerusalem quæ est… (vers. 3b). – Omnes reliqui (vers. 4). C.-à-d. tous les Juifs domiciliés dans l’empire persan, et qui ne songeaient pas actuellement au retour. – Viri de loco suo : tous les habitants, à quelque religion ou nationalité qu’ils appartinssent. – Trois points distincts dans l’édit : la permission générale de revenir à Jérusalem et en Judée ; celle de reconstruire le temple ; celle d’emporter en argent et en nature toute sorte de biens."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "2° Départ d’une colonie de Juifs pour la Terre sainte. I, 5-6."
+    ],
+    [
+     "",
+     "⟦Principes patrum⟧ : les chefs de quelques-unes des familles de Juda et de Benjamin. – ⟦Sacerdotes et levitæ⟧, pour représenter l’élément sacré de la nation. – ⟦Omnis cujus…⟧ : l’élément laïque. La partie de beaucoup la plus considérable du peuple juif préféra demeurer en Chaldée, n’ayant pas le courage de rompre avec les attaches contractées sur la terre d’exil (fortune, position, etc.) ; l’historien Josèphe le constate avec douleur, ⟦Ant.⟧, XI, 1. Ceux qui se décidèrent au départ le firent par une motion spéciale de l’esprit de Dieu (⟦Deus suscitavit…⟧ ; voyez la note du verset 1). – ⟦Ad ædificandum templum⟧ : ce fut et ce devait être leur premier acte, le but direct de leur retour, la nation sainte ne pouvant être restaurée sans son culte, et par conséquent sans son temple. – ⟦Qui… in circuitu⟧ : les « viri » du vers. 4 (voyez la note)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "3° Cyrus rend aux Juifs les vases et objets sacrés que les Chaldéens avaient autrefois enlevés du temple de Jérusalem. I, 7-11."
+    ],
+    [
+     "",
+     "L’ordre du roi et son exécution. – ⟦Vasa… quæ tulerat⟧. Comparez II Par. XXXVI, 7 ; Dan. I, 2, etc. – ⟦Dei sui⟧ : Mérodach, ou Bel-Mérodach, que Nabuchodonosor nomme souvent son « maître » dans ses annales. – ⟦Filii Gazabar⟧. Dans l’hébreu : ⟦haggizbar⟧, nom commun, d’origine persane, précédé de l’article et signifiant « le trésorier ». Donc : Mithridate le trésorier. – ⟦Sassabasar⟧. Ou plutôt, ⟦Sešbaşar⟧, nom que les Chaldéens donnèrent à Zorobabel. Comp. Dan."
+    ],
+    [
+     "",
+     "I, 7, et le commentaire. – ⟦Principi Juda⟧ : Il appartenait ainsi à la race royale. Cf. I Par. III, 19 ; Matth. I, 12-13."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Énumération des objets sacrés que Cyrus fit restituer aux Juifs. – ⟦Phialæ⟧. Le mot hébreu ⟦'agart’lim⟧ n’est employé qu’en ce passage : sa signification est incertaine. Il en est de même du substantif ⟦mahalafiri⟧, que la Vulgate traduit par ⟦cultri⟧. – ⟦Scyphi… secundi⟧ : c.-à-d. de qualité inférieure. – ⟦Quinque millia⟧. Le texte a été probablement corrompu, car l’addition des chiffres cités aux versets 9-10 ne fournit qu’un total de 2 499 pièces."
+    ]
+   ]
+  },
+  "commentary/fillion/esd/2": {
+   "1": [
+    [
+     "",
+     "4° Liste des Juifs qui revinrent à Jérusalem avec Zorobabel. II, 1-70."
+    ],
+    [
+     "",
+     "Nous retrouverons cette liste au livre de Néhémie, VII, 7-69, avec quelques modifications sans importance dans les noms et dans les chiffres. Les fautes étaient moralement inévitables lorsqu’il fallait transcrire des pages de ce genre, surtout avec des lettres pour représenter les nombres. Voyez aussi une reproduction de ce même passage au troisième livre apocryphe d’Esdras, v, 8-43."
+    ],
+    [
+     "",
+     "CHAP. II. – 1-2ᵉ. Introduction. – ⟦Provinciæ filii⟧. Hébraïsme, pour désigner les Juifs rentrés en Palestine sous la conduite de Zorobabel, par opposition à ceux qui étaient demeurés en Chaldéé et en Perse. La « province », c’est la Judée, qui n’était plus qu’une minime portion de l’empire persan. – ⟦Unusquisque in civitatem…⟧ : la ville habitée avant l’exil par les ancêtres de chacun des nouveaux colons. – ⟦Zorobabel, Josué…⟧ Le chef de l’expédition, puis le grand prêtre, croit-on (cf. III, 2). Les autres noms représentent évidemment d’autres personnages importants. Néhémie en ajoute un douzième (entre ⟦Rahelaïa⟧ et ⟦Mardochai⟧), qui a dû disparaître de la liste d’Esdras. Ce chiffre de douze est significatif au moment où le peuple théocratique va se reconstituer d’après ses anciennes bases. On a même conjecturé que nous aurions ici des chefs des douze tribus."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Hommes du peuple. – ⟦Filii Pharos…⟧ Les noms désignent des familles aux vers. 3-19, 30-32, et des villes aux vers. 20-29, 33-35. – Vers. 5. Néhémie a 652, au lieu de 775. – Vers. 6 duodecim. Dix-huit d’après Néhémie. – Vers. 8 Esdras : 945 ; Néhémie : 845 seulement. – Vers."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Bani est appelé « Bannui » dans l’autre récit, qui compte en outre 648 membres de cette famille, au lieu de 642. – Vers. 11. Esdras : 623 ; Néhémie : 628. – Vers. 12. Mille ducenti… Néh. : 2 372. – Vers. 13 et 14. Néhémie ajoute une unité à chaque nombre : 667 et 2 067. – Vers. 15. Néh. : 655, au lieu de 454. – Vers. 17. Néh. : 324, au lieu de 323. – Vers. 18. Jora est appelé « Hareph » dans l’autre liste. – Vers. 19. Esdr. : 223. Néh. : 328. – Vers. 20. Gebbar : Néhémie dit « Gabaon ». Cette ville et les suivantes nous sont connues par les livres de Josué, des Juges et des Rois ; elles étaient toutes aux environs de Jérusalem. Voyez l’Atl. géogr., pl. VII et XVI. – Vers. 22. Viri Netupha : Néhémie les compte simultanément avec les habitants de Bethléem, et donne un total de 188, au lieu de 179. – Vers. 24. Azmaveth : Bethazmoth dans l’autre liste. – Vers. 28. Esdr. : 223 ; Néh. : seulement 123. – Vers. 29. Filii Nebo. D’après Néh. : « de l’autre Nébo, » quoiqu’il ne mentionne qu’une ville de ce nom. – Vers. 30. Les fils de Megbis sont omis dans la liste de Néhémie. – Vers. 31. Élam alterius : par opposition à celui du vers. 7. Coïncidence extraordinaire : les familles des deux Élam fournirent un chiffre absolument identique de leurs membres, 1 254 de part et d’autre. – Vers. 33. ⟦Hadid⟧ est sans doute la même localité que l’Ἰδεία du premier livre des Machabées, XII, 38, et XIII, 13 ; actuellement El-Hadithé, près de Lydda (⟦Al. géogr.⟧, pl. x et xii). Dans Néh. 721 au lieu le 725. – Vers. Néh. 1 930, au lieu le 3 630. La bourgade de ⟦Senaa⟧ n’a pas été identifiée avec certitude ; saint Jérôme, la place au nord de Jéricho."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Les prêtres. – Sur les vingt-quatre classes organisées par David, trois seulement sont représentées. Comp. I Par. xxiv, 7, 8, 14. ⟦Pheshur⟧ (hébr., ⟦Pætur⟧) n’était pas un chef de classe. – ⟦In tomo Josue⟧ : vraisemblablement la famille du grand prêtre alors en fonctions. – On constate avec intérêt que le nombre des prêtres qui s’associeront à Zorobabel pour revenir en Palestine est relativement considérable."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "Les lévites. – Ils sont partagés en trois catégories : les lévites ordinaires (vers. 40), les chantres (vers. 41) les portiers (vers. 42). – Deux variantes dans Néhémie au sujet des chiffres : 148 et 138, au lieu de 128 et 139."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "Les Nathinéens et les descendants des serviteurs de Salomon. – 1° ⟦Nathinæi⟧ (vers. 43-54). Hébr. : les ⟦n’finim⟧, ou « donnés », consacrés. Voyez I Par. ix, 2, et le commentaire. Ils formaient la classe inférieure des ministres du sanctuaire et étaient chargés des gros travaux. Les noms d’Accub (vers. 45), d’Hagab (vers. 46) et d’Asena (vers. 50) sont omis dans la liste parallèle. – 2° ⟦Filii servorum Salomonis⟧ (vers. 55-57). Quoique mentionnés à part, ils remplissaient des fonctions analogues à celles des Nathinéens. Ils étaient, eux aussi, peines d’origine ; cf. III Reg. IX, 21-22. Le concours de ces deux catégories de ministres fut très utile immédiatement après le retour d’exil, les lévites proprement dits n’étant revenus qu’en petit nombre."
+    ]
+   ],
+   "59": [
+    [
+     "",
+     "Liste des Juifs, laïques ou prêtres, qui ne purent indiquer leur lignée d’une manière certaine. – 1° Vers. 59-60 : trois familles laïques. Les villes de ⟦Thelmala⟧, ⟦Thelharsa⟧, etc., étaient sans doute en Chaldée ; on ignore leur emplacement exact. Au lieu de 652, l’autre liste porte 642. – 2° Vers. 61-63 : également trois familles sacerdotales. Sur ⟦Berzellaï⟧, voyez II Reg. XVII, 27, et XIX, 31-39. ⟦Ejecti sunt⟧ (vers. 62) : comme pollués, ajoute l’hébreu. – ⟦Athersatha⟧ : mieux, ⟦haffirāṭa⟧, nom commun précédé de l’article, et, ce semble, d’origine persane, signifiant « le redouté » : c’était un des titres officiels de Zorobabel en tant que chef civil de la colonie juive, nommé par le roi lui-même. – ⟦Ut non comederent…⟧ : comme ceux des ministres sacrés qui devenaient légalement impurs. ⟦De sancto sanctorum⟧ : c.-à-d. « les choses très saintes » ; voyez Lev. II, 2, 10 ; XXII, 4, 10, etc. ; les prêtres en tiraient leur subsistance ordinaire. – ⟦Donec… sacerdos doctus…⟧ Dans l’hébreu : jusqu’à ce qu’un prêtre se tint avec l’⟦urim⟧ et le ⟦fumim⟧. Voyez Ex. XXVIII, 30, et le commentaire. Esdras ne voulut point trancher lui-même définitivement le sort de ces prêtres qui avaient perdu leurs titres d’origine ; car il espérait que bientôt le culte divin serait rétabli dans son intégrité, et que Dieu rendrait au pontife suprême du judaïsme le privilège, perdu depuis l’exil, de consulter directement le ciel sur les questions difficiles, par le mystérieux moyen de l’⟦urim⟧ et du ⟦fumim⟧."
+    ]
+   ],
+   "64": [
+    [
+     "",
+     "Chiffre total des Juifs qui revinrent en Palestine avec Zorobabel. – ⟦Multitudo quasi unus⟧ : additionnée en un seul nombre. La somme qui est ensuite marquée, 42 360, se trouve dépasser de beaucoup celle de tous les chiffres partiels qui ont été cités dans les versets 7-63 ; car elle n’est que de 29 818 (Néh. : 39 089). Il y a eu des erreurs de transcription. – Cantores… cantatrices. Il ne faut pas les confondre avec les chantres lévitiques (cf. vers. 41). C’étaient simplement de ces chanteurs et chanteuses à gages comme il en existe encore en Orient, et qu’on associe à toutes les joies et à toutes les solennités privées ou publiques. Dans la circonstance présente, disent les Rabbins, on les avait pris « pour que le retour des Israélites fût plus joyeux ». – Vers. 66-67, chiffre des bêtes de somme et du bétail que les Juifs ramenèrent avec eux en Judée. ⟦Asini⟧ : la monture accoutumée dans l’Orient biblique ; de là un nombre plus considérable."
+    ]
+   ],
+   "68": [
+    [
+     "",
+     "Arrivée des nouveaux colons à Jérusalem ; ils offrent des dons pour le temple. – De principibus patrum : les chefs des familles ; cf. 1, 5. – Templum : l’emplacement du temple détruit. – Auri solidos. Hébr. : des dariques (dark’mōnim). Voyez I Par. xxix, 7, et la note. – Sexaginta millia… Comp. Neh. VII, 70-72, qui varie sur ces divers détails. – Argenti mnas. La mine (mâneh) d’argent peut être approximativement évaluée à 141 francs."
+    ]
+   ],
+   "70": [
+    [
+     "",
+     "Les colons se dispersent et s’établissent dans les villes et bourgades de la Terre sainte. – In urbibus suis : les résidences de leurs familles avant la captivité. – Universus… Israël. C.-à-d. les membres de l’ancien royaume schismatique du Nord, car il en revint aussi un certain nombre avec Zorobabel. Cf. I Par. ix, 3 ; Neh. VII, 7."
+    ]
+   ]
+  },
+  "commentary/fillion/esd/3": {
+   "1": [
+    [
+     "",
+     "§ II. – La reconstruction du temple est commencée sans retard ; les Samaritains envieux font arrêter les travaux. III, 1 – IV, 24."
+    ],
+    [
+     "",
+     "1° Érection de l’autel, rétablissement du sacrifice perpétuel, fête des tabernacles. III, 1-5."
+    ],
+    [
+     "",
+     "CHAP. III. – 1-3. L’autel des holocaustes est dressé sur l’emplacement de l’ancien temple. – Jamque venerat. Plutôt, d’après l’hébreu : et s’approchait. – ⟦Mensis septimus⟧ : le mois de tichri, qui correspond à peu près à notre mois de septembre ; période très solennelle de l’année ecclésiastique des Juifs. Cf. Ex. XXIII, 16 ; Lev. XXIII, 34-41. – ⟦Congregatus… quasi vir unus⟧. Tous n’étaient pas présents, mais ils avaient tous même esprit et même cœur. L’objet de ce concours était la célébration de la fête des tabernacles (vers. 4 ; cf. Deut. XVI, 16). – ⟦Josue⟧ était alors grand prêtre, et chef de la communauté sous le rapport religieux. Son père, ⟦Josedec⟧, avait été emmené captif par Nabuchodonosor. Cf. I Par. VI, 18. – ⟦Zorobabel⟧ : le chef civil, officiellement reconnu par la Perse. C’est dans le sens large qu’il est appelé ⟦filius Salathiel⟧ (voyez I Par. III, 19, et l’explication). – ⟦Fratres ejus⟧ : les Israélites laïques, qui formaient le gros de la communauté. – ⟦Ædificaverunt altare⟧. L’autel était la partie la plus essentielle du culte ; voilà pourquoi il est immédiatement dressé. – ⟦Moysi, viri Dei⟧. Sur cette belle épithète, voyez I Par. XXIII, 14, et l’explication. – ⟦Super bases suas⟧ (vers. 3) : sur son ancien emplacement, qu’il fut aisé de découvrir parmi les décombres (⟦Atl. arch.⟧, pl. xcix, fig. 1 et 2). – ⟦Deterrentibus eos…⟧ L’hébreu exprime à peu près la même pensée, mais avec une nuance : « car, dit-il, la crainte était sur eux (les Juifs), à cause du peuple de ces contrées ». Les nouveaux colons s’aperçurent bientôt qu’ils étaient jalousés, hais par les peuples voisins. Or, contre cette haine, d’abord un peu dissimulée, puis ouverte et déclarée (cf. IV, 1, 4, etc.), ils n’avaient, si faibles humainement parlant, d’autre appui que Jéhovah ; mais, pour mieux s’attirer sa protection toute-puissante, ils se mettent au plus vite en état de lui complaire, en lui offrant des sacrifices d’agréable odeur. « Auprès de l’autel, ils se sentiraient forts. » – ⟦Et obtulerunt…⟧ : le premier jour du septième mois, d’après le verset 6."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Célébration de la fête des Tabernacles, reprise des divers sacrifices depuis si longtemps interrompus. – ⟦Sicut scriptum… secundum præceptum⟧. On voulait rétablir toutes choses sur l’ancien pied, c.-à-d. en parfaite conformité avec les ordonnances émanées de Dieu lui-même. – ⟦Sacrificium juge⟧ : l’holocauste offert chaque matin et chaque soir au nom du peuple ; c’était l’un des principaux sacrifices. Cf. Ex. XXIX, 38 et ss. – ⟦In calendis… solemnitatibus⟧. Sur les sacrifices des néoménies et des fêtes, voyez Num. XXVIII, 11-15 ; XXIX, 13, 17, 20, 23, etc."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° Ou pose les fondements du nouveau temple. III, 6-13."
+    ],
+    [
+     "",
+     "Transition. – ⟦A primo die⟧. Détail rétrospectif sur le rétablissement des sacrifices."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Arrangements pour se procurer des ouvriers et des matériaux. – ⟦Pecunias latomis…⟧ : les ouvriers juifs furent payés en espèces ; les ouvriers étrangers reçurent leur salaire en nature (cibum… Sidoniis), comme au temps de Salomon. Cf. III Reg. v, 6-11. Les Phéniciens n’avaient rien perdu de leur habileté ancienne. – Joppe : le port de Jérusalem. Cf. II Par. II, 16, et l’Atl. 8ogr., pl. VII, x."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Mesures pour pousser activement la construction. – Époque à laquelle on commença les travaux : anno secundo, c.-à-d. en 535 avant J.-C. (note de I, 1) ; mense secundo, comme pour le temple de Salomon (voyez III Reg. vi, 1, et l’explication). – Constituerunt levitas : en qualité de surintendants des travaux ; il était dans l’ordre qu’ils fussent chargés de ce beau rôle. – A viginti annis : l’âge légal de leur entrée en fonctions. Cf. I Par. xxiii, 24. – Josue et Cedmihel étaient les chefs de deux des familles lévitiques récemment arrivées à Jérusalem avec Zorobabel. Cf. II, 40. – Et filii Juda. La conjonction et manque dans le texte hébreu, où les mots « fils de Juda » forment une apposition aux noms de Josué et de Cedmihel. Juda est ici une erreur de transcription pour « Odovia » (cf. II, 40, et Neh. VII, 43) ; les deux noms se ressemblent beaucoup en hébreu. Henadad n’a pas été mentionné dans la liste du chap. II."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "On pose avec une grande solennité les fondements du nouveau temple. Tableau touchant et pittoresque. – In ornatu suo. Voyez Ex. xxxi, 10 ; xxxix, 27 ; l’Atl. arch., pl. cvii, fig. 6. – Cum tubis : l’instrument sacré des prêtres. Cymbalis : celui des lévites. Cf. I Par. xv, 19, 24 ; xvi, 5 ; II Par. 5, 12, etc. – Per manus David. C.-à-d. d’après les ordonnances de David. Cf. II Par. vi, 31 ; xvi, 4-5, 7 ; xxv, 1-31. Le narrateur insiste sur ce point : on ne voulait innover en rien, on tenait au contraire absolument à rétablir les institutions anciennes. Voyez la note du verset 2. – Quoniam bonus : le suave refrain liturgique, qui exprime si bien la vraie nature du Dieu d’Israël. Cf. II Par. v, 13, et la commentaire."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "La tristesse se mélange à la joie. – Templum prius : le temple de Salomon, dont la magnificence était demeurée proverbiale ; les Chaldéens l’avaient incendié en 588, environ quatre-vingt-dix ans avant les faits ici racontés. Hoc templum : le nouveau temple, pauvre et modeste à ses débuts. – Flebant… Comp. Agg. II, 3 ; Zach. IV, 10. Trait pathétique. La réflexion qui suit est charmante : nec poterat quispiam… Le bruit des sanglots était étouffé par les cris de joie de ceux qui, n’ayant pas contemplé l’ancien temple, ne songeaient pas à établir une douloureuse comparaison entre les deux édifices ; pour eux, ils étaient actuellement tout entiers au bonheur de voir la théocratie surgir de ses ruines."
+    ]
+   ]
+  },
+  "commentary/fillion/esd/4": {
+   "1": [
+    [
+     "",
+     "3° Les Samaritains s’opposent à la reconstruction du temple. IV, 1-5."
+    ],
+    [
+     "",
+     "CHAP. IV. – 1-2. Ils demandent à Zorobabel comme une faveur de pouvoir participer à la construction. – Hostes. Néhémie, IV, 11, dit formellement que c’étaient les Samaritains. Le nom d’ennemis leur est donné ici par anticipation, pour montrer dès l’abord ce qu’ils seront bientôt et à jamais ; leurs intentions premières ne paraissent pas avoir été hostiles. Sur cette race formée d’éléments très disparates, parmi lesquels le sang israélite comptait pour bien peu de chose, voyez IV Reg. XVII, 24-34, et le commentaire (Atl. d’hist. nat., pl. CXII, fig. 1). – Filii captivitatis. Hébralsme, pour désigner les Juifs revenus de Babylone. Cf. VI, 19 ; VIII, 35, etc. – Ita ut vos quærimus… Assertion des plus fausses, car la religion des Samaritains consistait en un amalgame non moins étrange que celui de leur origine. Voyez IV Reg. XVII, 33. Le culte du vrai Dieu n’en était aussi qu’un simple élément. – Immolavimus : en l’honneur de Jéhovah. – A diebus Asor-Haddan. Asarhaddon de IV Reg. XIX, 37 (voyez la note). Il était monté sur le trône l’an 681 avant J.-C., mort en 668 ; les Samaritains font donc appel à une tradition qui durait depuis un siècle et demi. – Qui adduxit nos. On le voit, tout en se disant les adorateurs de Jéhovah, ils dédaignent de faire entrer en ligne de compte, sous le rapport de leur descendance, les Israélites que les Assyriens avaient laissés en Palestine, et avec lesquels ces nouveaux venus s’étaient fondus peu à peu."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Refus énergique de Zorobabel et du grand prêtre. – Nos ipsi soli. Et ce refus est basé sur deux excellents motifs : en premier lieu, le Seigneur n’était pas en réalité le Dieu les Samaritains, mais seulement celui des Juifs (Domino Deo nostro) ; en outre, l’autorisation de Cyrus (sicut præcepit nobis…) s’adressait aux seuls Juifs. La réponse de Zorobabel et de Josué tores… : des officiers de la cour persane, qui étaient payés pour créer des difficultés aux Juifs et arrêter les travaux commencés. – Usque ad Darii… En hébreu, Dariávés ; en persan, Darapavus. Il s’agit de Darius, fils d’Hystaspe, qui date son règne de la fin de celui de Cambyse, fils de Cyrus, c.-à-d. de l’an 521. Les perfides menées des Samaritains se poursuivirent donc pendant quinze ans (les huit dernières années de Cyrus, les sept ans de Cambyse ; le règne très court de Smerdis le Mage ne compte pas)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Méccontentement et menées hostiles des Samaritains. – Populus terræ : les Samaritains formaient la partie principale de la population du pays. – Conduxerunt : sans regarder à la dépense, pourvu qu’ils arrivassent à leurs fins. Le moyen était adroitement choisi. – Consiliaet mis à mort par Darius, fils d’Hystaspe, après sept mois de règne. – ⟦Accusationis⟧. Dans le texte : ⟦nišťeán⟧, expression d’origine persane. – ⟦Scripta syriace⟧. C.-à-d. en caractères araméens ou chaldéens, conservés dans l’hébreu actuel. – ⟦Legebatur⟧ (hébr. : elle était traduite) ⟦sermone syro⟧ : la lettre était donc composée en araméen ; aussi, à partir du verset 8, l’écrivain sacré emploie-t-il lui-même le chaldéen. Voyez l’Introduction, p. 241. Sur la diffusion de cet idiome en Asie, voyez la note de IV Reg. XVIII, 26. – ⟦Beselam, Mithridates, Thabeel⟧ : Samaritains influents, qui furent les principaux instigateurs de la lettre d’accusation. – ⟦Reum⟧ (vers. 8) était le gouverneur persan de la Palestine. – ⟦Beelteem⟧ n’est point un surnom, mais un titre officiel, qui doit se décomposer ainsi : ⟦b’ei t’em⟧, « maître du jugement, » ou juge suprême. – ⟦Samsai scriba⟧ : l’un des serviteurs royaux qui, d’après Hérodote (III, 128), accompagnaient toujours les gouverneurs persans dans les provinces qu’ils avaient à administrer. – Vers. 9-11, l’adresse de la lettre. Nous y lisons, après la mention des personnages officiels (⟦Reum… consiliatores eorum⟧), une longue énumération des races diverses qui avaient donné naissance au peuple samaritain (comp. le vers. 10) ; il n’est pas aisé de les identifier toutes. Voyez l’⟦Ail. géogr.⟧, pl. III, VIII. – ⟦Dinæi⟧ (chald. : ⟦Dinayé⟧) : peut-être une tribu mède originaire de la ville de Deinaveh ; selon d’autres, les ⟦Dayáni⟧ des inscriptions cunéiformes, domiciliées en Arménie. – ⟦Apharsathachæi⟧ (chald. : ⟦Afarasthayé⟧) : tribu assyrienne, demeurée inconnue. – ⟦Terphalæi⟧ (⟦Tary’layé⟧) : suivant les uns, les Tibarènes des Grecs, Tubal de la Genèse (X, 2, etc.) ; selon d’autres, les ⟦Ταπουροί⟧ de Ptolémée (VI, 2, 6), dont la résidence était à l’est de l’Élymaïde. – ⟦Apharsæi⟧ (⟦Afarasyé⟧) : les Persans, a-t-on dit ; mais rien de moins certain. – ⟦Erchuæi⟧ (⟦Ark’eayé⟧) : les habitants d’Érech ou d’Orchoé, en Babyloni ; cf. Gen. X, 10. – ⟦Susanechæi⟧ (⟦Šušánkayé⟧) : les habitants de la célèbre ville de Suse, nommée ⟦Šušan⟧ en hébreu (cf. Dan. VIII, 2 ; ⟦Ail. géogr.⟧, pl. IX). – ⟦Dievi⟧ (⟦D’hayé⟧) : les ⟦Δόοι⟧ d’Hérodote (I, 125), peuplade persane. – ⟦Ælamitæ⟧ : les habitants de la province d’Élam, à l’est de l’Assyrie. – ⟦Quas transtulit Asenaphar⟧ (chald. : ⟦Osnappar⟧). Personnage inconnu. On a conjecturé, avec assez de vraisemblance, que c’était l’officier assyrien chargé par Asarhaddon d’installer en Palestine les nombreux colons qui viennent d’être énumérés. – ⟦Trans flumen⟧ : l’Euphrate, le fleuve par antonomase dans ces régions. L’expression « au delà du fleuve », ambiguë en elle-même, est précisée par le contexte ; elle dénote ici les provinces situées à l’ouest de l’Euphrate. – ⟦In pace⟧. En chaldéen : ⟦uk’ēnet⟧ ; formule d’abréviation qui correspond à notre « et cetera » (littéral. : et ainsi), et qui revient plus loin trois autres fois (vers. 11, 17 ; VII, 12). – Vers. 12-16, le contenu de la lettre. On en remarquera les exagérations et les insinuations pleines de perfidie. Tout en avant (vers. 12), in lication sommaire du fait qui avait excité les bases jalousies des Samaritains : la reconstruction de Jérusalem. Puis, conséquence fatale qui, d’après eux, résultera de ce fait pour l’empire persan (vers. 13). Il est probable que, par ⟦tributum⟧, il faut entendre les impositions qu’on devait payer en argent ; par vectigal, les impôts en nature ; par annuos reditus, la taxe imposée à ceux qui utilisaient les routes de l’État. – La requête proprement dite est insinuée avec beaucoup d’adresse à la suite de ces prémisses (vers. 14-15). Les Samaritains s’y posent en amis et défenseurs vigilants des droits royaux. – La locution pittoresque memores salis… est toujours usitée en Orient, pour marquer ceux qui reçoivent d’un autre leur nourriture ou leur salaire. – In libris historiarum. Tous les rois orientaux faisaient écrire régulièrement les annales de leur administration. Cf. Esth. II, 23 ; VI, 1 ; X, 12, etc. – Patrum tuorum : au figuré, dans un sens large, pour désigner les prédécesseurs d’Assuérus. – La lettre se termine, vers. 16, par une répétition de l’acte d’accusation."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° Les Samaritains écrivent plusieurs lettres au roi de Perse pour incriminer les Juifs. IV, 6-16."
+    ],
+    [
+     "",
+     "Première lettre, adressée à Assuérus. – Assueri. En hébreu, 'Ahašvérós. Ce nom représente sans doute ici Cambyse, fils et successeur de Cyrus. Les rois de Perse avaient souvent deux noms distincts. Les Samaritains durent profiter de l’avènement du nouveau prince pour lancer leur odieuse accusation avec plus de chances de succès. Le narrateur ne dit rien du résultat de cette première lettre, qui fut nul évidemment"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Deuxième lettre, adressée à Artaxerxès. – Introduction, vers. 7-8. Artaxerxès : en hébreu, 'Artahšašta' ; en persan, 'Artakšajrá' ; vraisemblablement, en cet endroit, Gomata, le faux Smerdis, ou Smerdis le Mage, qui occupa le trône à la mort de Cambyse, et qui fut déposé n’était pas moins habile que ferme. Assurément, ils devaient refuser l’offre singulière des Samaritains ; s’ils l’eussent acceptée, c’en eût été fait bientôt de la pureté de la religion judaïque."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "6° Réponse d’Artaxerés. IV, 17-22."
+    ],
+    [
+     "",
+     "Introduction historique. – Verbum. Dans le texte primitif : pīṯgāmā', un ordre, un décret ; mot persan d’origine."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "La lettre du roi. – Vers. 18, accusé de réception. Lecta coram me : c’est encore la coutume en Orient de lire aux rois les documents officiels. – Vers. 19-20, résultat des recherches opérées dans les archives royales. Quoniam… rebellat : ainsi que cela avait eu lieu sous Joakim, Joachim et Sédécias, dont les noms et les œuvres étaient assurément cités dans les annales chaldéennes. Cf. IV Reg. XXIV, 1, 10, 20. Reges fortissimi… dominati sunt… : David et Salomon avaient en effet exercé une domination suprême sur une partie considérable des contrées situées à l’ouest de l’Éuphrate (voyez l’Atl. géogr., cartouche de la pl. VII) ; néanmoins ce détail peut convenir aussi aux rois juifs Manahem et Josias (cf. IV Reg. XV, 16 ; II Par. XXXIV, 6-7, etc.). – Vers. 21-22, conclusion pratique, qui consiste en un décret interdisant aux Juifs toute œuvre de reconstruction."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "6° Les travaux commencés sont tristement interrompus. IV, 23-24."
+    ],
+    [
+     "",
+     "⟦Prohibuerunt… in brachio…⟧ : de vive force. C’était un succès complet pour les Samaritains. – ⟦Ad annum secundum…⟧ : ou 520 avant J.-C. L’interruption ne dura guère que deux ans, puisque Smerdis le Mage régna moins d’une année entière."
+    ]
+   ]
+  },
+  "commentary/fillion/esd/5": {
+   "1": [
+    [
+     "",
+     "§ III. – ⟦La construction est reprise et menée à bonne fin.⟧ V, 1 – VI, 22."
+    ],
+    [
+     "",
+     "1° Encouragés par leurs prophètes, les Juifs se remettent d’eux-mêmes, et sans autorisation nouvelle, à bâtir le temple. V, 1-2."
+    ],
+    [
+     "",
+     "CHAP. V. – 1-2. Intervention des prophètes Aggée et Zacharie. – ⟦Aggæus… Zacharias⟧ : le onzième et le douzième des petits prophètes. Aggée inaugura son ministère au sixième mois de la seconde année de Darius ; Zacharie, deux mois plus tard. – ⟦Filius Addo⟧ : petit-fils en réalité. Voyez Zach. I, 1. – ⟦Prophetantes⟧ : et, par leurs oracles, excitant leurs compatriotes à reprendre quand même l’œuvre interrompue. – ⟦Tunc surrexerunt…⟧ : bravant sans crainte la défense royale. – ⟦Prophetæ… adjuvantes…⟧ Les écrits d’Aggée et de Zacharie nous ont transmis leurs brûlantes paroles."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "2° Appel du gouverneur Thathanai à l’autorité de Darius. V, 3-5."
+    ],
+    [
+     "",
+     "⟦Thathanai dux⟧. En chaldéen, ⟦págaf⟧, c.-à-d. gouverneur de l’immense province de Syrie. Il avait sans doute succédé à Réum. Averti de la reprise des travaux du temple, il accourut sur les lieux pour se rendre compte par lui-même de ce qui se passait. – ⟦Stharbuzanai⟧ : le nouveau secrétaire, qui avait remplacé Samsaï (note de IV, 8). – ⟦Quis dedit vobis…⟧ ? La conduite des Juifs était en effet illégale sous le rapport purement humain, le décret de Smerdis n’ayant pas été révoqué. – ⟦Respondimus⟧. Notez l’emploi de la première personne, qui indique le témoin oculaire. Voyez l’introduction, p. 239. – Oculus autem Dei… Belle et vivante expression, pour marquer une protection toute spéciale du Seigneur. – Non potuerunt inhibere. Thathanaï et les autres offithanaï ne s’était pas laissé influencer comme Réum par les ennemis des Juifs, mais il avait étudié personnellement la question. – Les Arphasachæi (en chaldéen : 'Afars’kayé') sont peut-être identiques aux Apharséens de IV, 9. Dans ce cas, ils représenteraient toute la liste citée en tête de la lettre de Réum, c.-à-d. la population samaritaine."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "3° Lettre de Thathanaï à Darius au sujet de la reconstruction du temple. V, 6-17."
+    ],
+    [
+     "",
+     "Introduction historique, analogue à celle qui précède la lettre de Réum. Cf. IV, 8 et ss. – Sermo… sic scriptus… Cette fois, le ton est calme, sans passion ou exagération injuste ; Thatoire de leur gloire nationale, de leur infidélité nationale, de leur humiliation nationale. » – In templum Babylonis (vers. 14) : dans tel temple spécial de la fameuse cité, car elle en contenait un grand nombre. – Sassabasar : Zorobabel, ainsi qu’il a été dit plus haut (note de 1, 8). – Principem. Chald. : péphah, comme au vers. 3, mais pour marquer une dignité inférieure : Zorobabel, étant le subordonné de Thathanaï, n’était préposé qu’aux Juifs de la Palestine. – Tolle, vade, pone (vers. 15). Belle et joyeuse rapidité du style. – Ex eo tempore : depuis l’an 536 Usque nunc : jusqu’en 520. Néanmoins la construction avait été arrêtée pendant quelque temps. Cf. IV, 21. – Vers. 17, conclusion de la lettre du gouverneur. Recenseat… : tout dépendait, en effet, du décret de Cyrus, et il importait de retrouver le document original, ou du moins une copie officielle."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Corps de la lettre. C’est une reproduction pure et simple des faits. – Ad domum Dei magni : cette épithète contient un magnifique éloge en l’honneur de Jéhovah, et rappelle le langage semblable de Cyrus (I, 2-3). – Ædificatur… : description graphique du travail des Juifs. Lapide impolito ; littéral. : « des pierres que l’on roule, » locution qui désigne de grandes pierres de taille. Ligna… in parietibus : il s’agit des parois secondaires, et non des gros murs d’enceinte. – Interrogavimus… Le gouverneur expose rapidement (vers. 9-10) la manière dont il crut devoir intervenir dans cette affaire. Cf. vers. 3-4. – Résultat de son enquête, vers. 11-16. Il communique tout au long à Darius la réponse qu’avaient faite à ses questions les chefs du peuple juif : réponse non moins touchante que vraie et courageuse. Ils avaient exposé très simplement à Thathanaï l’état réel des choses, « lui traçant en quelques mots pathétiques l’hisciers royaux n’osèrent pas, Dieu agissant sur leur volonté en faveur de son peuple, arrêter d’eux-mêmes la construction sans en référer au roi."
+    ]
+   ]
+  },
+  "commentary/fillion/esd/6": {
+   "1": [
+    [
+     "",
+     "4° Rescrit de Darius, permettant de continuer la construction du temple. VI, 1-12."
+    ],
+    [
+     "",
+     "CHAP. VI. – 1-2. L’écrit de Cyrus est retrouvé dans les archives d’Ecbatane. – ⟦In bibliotheca librorum⟧. Littéral : dans la maison des écrits. On a découvert un édifice de ce genre à Koyoundjik, sur l’emplacement de l’ancienne Ninive (⟦Atl. géogr.⟧, pl. IX) : c’est une série de chambres du palais, remplies de briques que recouvraient des inscriptions officielles. – ⟦Ecbatanis⟧. En chald. : 'Ahm’ta' ; l’Ecbatane des Grecs (cf. Judith, I, 1, 14 : τὰ Ἐκδόττα), dont la dénomination persane était ⟦Hagmatana⟧. C’était, d’après Hérodote et Césias, la capitale de Cyrus ; il n’est donc pas surprenant que l’édit en question ait été déposé dans ses archives. Elle avait été bâtie par Déjocès, non loin de l’Hamadan moderne (⟦Atl. géogr.⟧, pl. VIII). – ⟦Castrum⟧. Hébr., ⟦birah⟧ : le palais royal fortifié et servant de citadelle. – ⟦Volumen⟧. C’était en réalité un « rouleau » (⟦m’glilah⟧) de parchemin. Voyez l’⟦Atl. arch.⟧, pl. LXVII, fig. 8 ; pl. LXVIII, fig. 1, 2, 4 ; pl. LXX, fig. 2, 3. Nous savons encore par Césias que les Perses employaient cette matière pour leurs documents publics. Cf. Diodore de Sicile, II, 32. – ⟦Commentarius⟧. Chald. : ⟦dikrōnah⟧, un « mémoire »."
+    ],
+    [
+     "",
+     "7° Célébration solennelle de la Pâque. VI 19-22."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La lettre de Darius. – Les versets 3-5 citent une partie de l’édit de Cyrus qu’on venait de retrouver à Ecbatane. – ⟦Cubitorum sexaginta⟧. Environ 31ᵐ 500. D’après III, 12 (cf. Agg. II, 3 ; Zach. IV, 10), le temple de Zorobabel était moins riche et moins magnifique que celui de Salomon. Mais il était plus considérable en hauteur et en largeur (cf. III Reg. VI, 2). – ⟦Ordines⟧ (vers. 4). L’expression chaldéenne n’est pas employée ailleurs, et sa signification est douteuse. Probablement des assises, comme le dit la Vulgate ; mais non pas des étages, ainsi qu’on l’a parfois prétendu. – ⟦Ordines de lignis⟧… Le texte ne parle que d’une rangée de bois. Il est difficile de déterminer la place qu’elle occupait. – ⟦Sumptus… de domo regis⟧… On ignore si cette partie du décret fut jamais mise à exécution par son auteur. – ⟦Nunc ergo…⟧ (vers. 6). De l’édit de Cyrus, nous sommes brusquement transportés à celui de Darius, qui le réitère et le complète. – ⟦Procul recedite…⟧ : c.-à-d. ne les gênez ni ne les inquiétez ; ne vous mêlez plus de cette affaire. – De tributis (vers. 8) : une portion du budget de la province syrienne devait être employée à la reconstruction du temple juif."
+    ],
+    [
+     "",
+     "Retour merveilleux des choses ! – Sed et vitulos…, oleum (vers. 9) : les différentes matières des sacrifices mosaïques, sanglants et non sanglants, sont très exactement décrites. Cf. Ex. xxix ; Lev. 1-11. – Secundum ritum… Mieux : selon la demande des prêtres. – Offerant… orentque… (vers. 10). Double but de ces offrandes : honorer le Dieu des Juifs, obtenir de lui les grâces nécessaires au roi et à la famille royale."
+    ],
+    [
+     "",
+     "Les Israélites étaient encouragés par leurs prophètes eux-mêmes à prier pour les princes païens dont ils dépendaient (cf. Jer. xxix, 7 ; I Mach. VII, 33). Au lieu de oblationes, le texte chaldéen emploie une expression figurée, qui signifie « suave odeur » ; on ne la rencontre qu’ici et Dan. II, 46 ; l’idée est très belle, et en parfaite conformité avec d’autres passages de la Bible (cf. Ex. xxix, 18, 25 ; Lev. I, 9, 13, etc.). – Conclusion de la réponse de Darius, vers. 11-12. Elle consiste en une double sanction, destinée à confirmer l’autorité du décret. – Sanction humaine (vers. 11)."
+    ],
+    [
+     "",
+     "Configatur : le cruciflement était un supplice très en usage chez les anciens Persans ; mais, d’ordinaire, on décapitait d’abord le condamné, et l’on n’attachaient au poteau que son cadavre. – Sanction divine (vers. 12). Dissipet : malédiction terrible. – Ego, Darius : signature du roi."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "5° Les Juifs achèvent de reconstruire le temple. VI, 13-15."
+    ],
+    [
+     "",
+     "Thathanaï exécute fidèlement les ordres du roi."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Zèle des Juifs, et prompt achèvement de l’édifice. – Juxta prophetam… Voyez Agg. I-II, et Zach. I-VIII. – Le verset 14 signale tous ceux qui participeront d’une manière ou de l’autre à cette reconstruction du temple : les anciens (seniores) ou notables, qui agissaient au nom du peuple entier ; les prophètes Aggée et Zacharie, déjà mentionnés antérieurement (cf. v, 1) ; trois rois de Perse, Cyrus, Darius et Artaxercès. Ce dernier diffère évidemment de son homonyme du chap. IV (vers. 7, voyez la note), qui s’était fait, au contraire, le persécuteur d’Israël. Il est connu dans l’histoire sous le nom d’Artaxercès Longue-Main. Il ne régna, il est vrai, que cinquante ans après la date ici marquée (vers. 15) ; mais Esdras l’unit dès à présent aux deux autres bienfaiteurs royaux de la nation théocratique, parce qu’il contribua pour une part considérable à l’embellissement du temple et à la restauration du culte. Cf. VII, 13-25. – Regibus Persarum. Le texte dit au singulier : le roi de Perse ; ce titre ne retombe donc que sur Artaxercès. – Diem tertium… adar : le dernier mois de l’année ecclésiastique des Juifs ; il correspond à peu près à mars. – Annus sextus… Dorii. L’an 516-515 avant J.-C. Vingt et un ans s’étaient écoulés depuis la première tentative de reconstruction (cf. III, 10) ; seulement quatre ans, cinq mois, dix jours depuis la reprise des travaux. Cf. Agg. I, 15."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "6° Dédicace du second temple. VI, 16-18."
+    ],
+    [
+     "",
+     "La solennité. – Vitulos centum… Ce n’étaient plus les riches sacrifices immolés par Salomon le jour où il consacra le premier temple. Cf. III Reg. VIII, 63. Les temps étaient profondément changés. – Hircos… duodecim : un pour chaque tribu d’Israël."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Réorganisation des classes sacerdotales et lévitiques. – Ordinibus, vicibus : les classes autrefois instituées par David (I Par. XXIII, 6-24 ; XXIV, 1-19). – Super opera Dei : le culte et les choses saintes. – Sicut scriptum… in libro Moysi : la base de cette distribution des ministres sacrés en différentes catégories était dans le Pentateuque ; mais c’est David qui traduisit le principe en actes."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Fecerunt autem… Dans le texte original, le chaldéen, qui a été employé à partir de IV, 8, cède maintenant la place à l’hébreu. – Pascha, quarta decima… Le jour légal ; cf. Ex."
+    ]
+   ]
+  },
+  "commentary/fillion/esd/7": {
+   "1": [
+    [
+     "",
+     "VII, 6. – Purificati sacerdotes. Comp. II Par. XXIX, 34, et XXX, 3, où il est raconté que les prêtres n’avaient pas toujours manifesté le même zèle. – Ad immolandum… universis. Cette coutume, en vertu de laquelle les lévites immolaient toutes les victimes pascales, semble remonter à la Pâque si célèbre d’Ézéchias. Voyez II Par. XXX, 17, et le commentaire. – Gentium terræ (vers. 21) : les païens domiciliés en Terre sainte. – Regis Assur. Darius est ainsi nommé en tant qu’il était le successeur des monarques assyriens, ces conquérants farouches qui avaient commencé l’oppression et la ruine d’Israël."
+    ],
+    [
+     "",
+     "DEUXIÈME PARTIE Esdras revient de Babylone en Judée avec une nouvelle colonie d’Israélites, et continue l’œuvre de la restauration théocratique. VII, 1 – X, 44."
+    ],
+    [
+     "",
+     "§ 1. – Le voyage d’Esdras et de ses compagnons, de Babylone à Jérusalem. VII, 1 – VIII, 36."
+    ],
+    [
+     "",
+     "1° Généalogie d’Esdras. VII, 1-5."
+    ],
+    [
+     "",
+     "CHAP. VII. – 1-5. Les ancêtres d’Esdras."
+    ],
+    [
+     "",
+     "Comp. I Par. v, 30-40 ; VI, 7-10. Nous n’avons ici qu’un simple sommaire ; plusieurs générations ont été omises. – Post hæc… Après un intervalle de cinquante-sept ans environ, c.-à-d. depuis la sixième année de Darius, fils d’Hystaspe (VI, 15) jusqu’à la septième d’Artaxercès Longue-Main (VII, 7). – Artaxerxis. Voyez la note de VI, 14. – Filius Saraiæ. Fils dans le sens large ; en effet, ce Saraïas ayant exercé les fonctions de grand prêtre au moment de la ruine de Jérusalem (en 588), cent trente années s’étaient écoulées depuis sa mort. Cf. IV Reg. XXV, 18."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° Récit sommaire du voyage. VII, 6-10."
+    ],
+    [
+     "",
+     "Le chef de l’expédition. – Scriba velox in lege. Bel éloge d’Esdras. Cf. Ps. XLIV, 2. À son titre de prêtre il unissait celui de docteur, et de docteur zélé, de la loi mosaïque. Cf. vers. 10 et 11. – Dedit… omnem petitionem. Les détails de ce fait important seront amplement donnés plus bas, vers. 11 et ss. – Secundum manum Domini. C.-à-d. grâce à une intervention providentielle toute spéciale, qui apparaît très visiblement dans l’histoire d’Esdras et de Néhémie et que ces saints personnages relèvent très volontiers. Cf. vers. 28 ; VIII, 18 ; Neh. II, 8, 18."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les membres de la caravane, dates du voyage. – De filiis Israel… Énumération analogue à celle de II, 70. – Date du départ : anno septimo… (vers. 7) ; primo die mensis primi (vers. 9) ; ou le premier nisan 459. Date de l’arrivée (vers. 8 et 9) : primo die mensis quinti, ou le premier ab de la même année. Les mois de nisan et d’ab correspondent à peu près à nos mois d’avril et d’août. Le voyage dura quatre mois, ce qui est long pour la distance à franchir (voyez l’Atl. géogr., pl. VIII) ; mais la route habituelle ne suit pas la ligne droite, et il y eut des retards occasionnés par les dangers auxquels il sera bientôt fait allusion (cf. VIII, 22, 31)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Nouvel éloge d’Esdras. – Investigaret, faceret, doceret. Les trois degrés, admirablement conçus, de son étude de la loi : la comprendre, l’accomplir, l’enseigner. Grand exemple pour tous ceux qui sont chargés d’instruire et de former les âmes."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "3° Édit royal d’Artaxercès, conférant de pleins pouvoirs à Esdras. VII, 11-26."
+    ],
+    [
+     "",
+     "Jusqu’à la fin du chap. VIII, le narrateur revient sur les faits qu’il a très brièvement exposés ci-dessus (vers. 6-10), et il les raconte avec assez d’ampleur."
+    ],
+    [
+     "",
+     "Introduction."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Texte de l’édit. C’est de nouveau le chaldéen qui est employé dans l’écrit original d’Esdras, à partir de cet endroit. – Vers. 12, l’adresse. Rex regum : titre superbe, que les rois de Perse prenaient à la suite des monarques assyriens et babyloniens. Cf. Dan. II, 37, etc. – Vers. 13-15, autorisation de départ. Septem consiliatorum : ces personnages sont vraisemblablement identiques, sous le rapport de leurs fonctions, à ceux que le livre d’Esther, I, 14, appelle les « sept princes de Perse et de Médic, qui voyaient la face du roi, et qui occupaient le premier rang dans le royaume ». – Ut visites. Littéralement, dans le texte : pour t’enquérir. Esdras était ainsi officiellement chargé par Artaxercès de veiller à ce que ses coreligionnaires observassent fidèlement leur loi. Xénophon, Cyrop., VIII, 6, 16, raconte que c’était la coutume des rois persans de faire inspecter chaque année les provinces de l’empire par un délégué spécial. – ⟦Lege… quæ… in manu tua.⟧ Métaphore expressive : la loi que tu connais à fond. – Vers. 16-19, permission accordée à Esdras de recevoir et d’emporter à Jérusalem toute sorte de dons. – ⟦Domui Dei… quæ… in Jerusalem⟧ (vers. 16) : expression solennelle, qui dénote un profond respect ; elle est répétée quatre fois de suite (cf. vers. 15, 17, 18). – ⟦Studiose eme…⟧ (vers. 17). Avant toutes choses, Esdras devait pourvoir à l’immolation de nombreuses victimes en l’honneur du Dieu d’Israël. ⟦Minhah⟧, l’équivalent chaldéen de ⟦sacrificia⟧, désigne, comme d’habitude, les offrandes non sanglantes qui étaient associées aux sacrifices sanglants. Cf. Lev. II, 1 et ss. ; Num. xv, 1-16. – ⟦De reliquo argento…⟧ (vers. 18). Clause très libérale, qui laissait toute latitude à Esdras pour travailler à l’embellissement du temple. Cf. vers. 27. – Vers. 20-24 : autorisation de puiser dans le trésor royal pour les frais du culte israélite ; exemption d’impôts accordée aux ministres sacrés. – ⟦De the-sauro et… fisco…⟧ ; dans le texte : de la maison des trésors du roi. – ⟦Custodibus arcæ…⟧ (vers. 21). Chaque province persane avait ses finances et ses caisses spéciales. Cf. Arrien, ⟦Erp. Alex.⟧, I, 17 ; III, 18, etc. – ⟦Usque ad… centum⟧ (vers. 22). Malgré cette réserve, la libéralité royale demeurait très grande, puisque le talent d’argent valait 8 500 fr. – ⟦Coros. Le kor⟧ contenait 338 litres 80. – Batos. Le bat était la dixième partie du kor (38 litres 88). – Dei cæli. Autre expression à remarquer ; elle revient quatre fois dans la lettre d’Artaxerces (cf. vers. 12, 21, 23). – Vobis quoque… (vers. 24). Privilège considérable, que Cyrus lui-même n’avait pas accordé. – Vectigal, tributum… Voyez la note de IV, 13. – Vers. 25-26, pouvoirs spéciaux conférés à Esdras. Tu autem… : c’était, de fait, une autorité suprême dans la province pour toutes les affaires juives, soit religieuses (vers. 25), soit civiles (vers. 26). – Judicent omni populo : seulement les Juifs, d’après le contexte. – Imperitos docete : ceux des Israélites qui auraient plus ou moins oublié la loi mosaïque."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "4° Esdras remercie Dieu avec effusion au sujet de cet édit. VII, 27-28."
+    ],
+    [
+     "",
+     "L’hébreu est de nouveau employé, jusqu’à la fin du livre. – Benedictus… Sorte d’oraison jaculatoire, insérée sans transition dans le récit. Elle dénote un cœur tout brûlant d’amour pour Dieu et pour la nation sainte. L’édit accordait, en effet, d’immenses avantages aux Juifs, et une entière facilité de se reconstituer sur le sol sacré."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Encouragé par la bienveillance de Dieu et des hommes, Esdras fait ses premiers préparatifs de départ."
+    ]
+   ]
+  },
+  "commentary/fillion/esd/8": {
+   "1": [
+    [
+     "",
+     "5° Liste des Juifs qui revinrent à Jérusalem avec Esdras. VIII, 1-14."
+    ],
+    [
+     "",
+     "Le texte a souffert, comme dans toutes les autres listes de noms propres ; aussi les LXX et le syriaque présentent-ils des variantes assez nombreuses."
+    ],
+    [
+     "",
+     "CHAP. VIII. – 1. Introduction. – Genealogia : cette expression sera justifiée par l’insertion habituelle du nom de la famille à laquelle appartenaient les membres de l’expédition."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Énumération des compagnons d’Esdras. Il est intéressant de remarquer qu’ils descendaient, pour la plupart, des mêmes familles qu’un certain nombre des compagnons de Zorobabel."
+    ],
+    [
+     "",
+     "Cf. II, 3-15. – Au vers 3, les mots de filiis Secheniæ doivent être rattachés à ceux qui terminent le verset 2 : « Des fils de David : Hattus, (qui était) des fils de Séchénias. » En effet, d’après I Par. III, 22, Hattus était un petit-fils de Séchénias. Lisez ensuite : Des fils de Pharos, Zacharie. – Qui erant novissimi (vers. 13) : les aînés de la famille étaient partis autrefois avec Zorobabel. Cf. II, 13."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "6° Préparatifs de départ. VIII, 15-30."
+    ],
+    [
+     "",
+     "Esdras s’associe des ministres sacrés. – Fluvium qui… ad Ahava. D’après les versets 21 et 31, Ahava paraît avoir été en même temps le nom d’un fleuve et d’une ville. La caravane d’Esdras ayant mis neuf jours (voyez le vers. 31, et VII, 9) pour franchir la distance qui séparait ce fleuve de Babylone, ou l’a parfois identifié à la rivière de Hit, dont le nom est également porté par une ville, et qui se trouve précisément à cette distance de Babil. – De filiis Levi, non invent. Pas un seul, alors qu’ils auraient dû être les premiers à se présenter pour le retour. Déjà il n’en était revenu que soixante-quatorze avec Zorobabel (cf. II, 40), et pourtant ils étaient indispensables pour le service religieux. – Itaque misi (vers. 16)… : une délégation composée de onze membres. – In Chasphiae loco (vers. 17) : ville ou bourgade de la Babylone demeurée inconnue. Là se trouvait une colonie juive importante, composée en partie notable de Nathinéens (voyez la note de II, 43), et gouvernée par Eddo, qui appartenait lui-même à cette classe. – Per manum Dei bonam (vers. 18). La locution pleine de foi, déjà signalée plus haut (note de VII, 6). – Moholi, filii Levi : ou plutôt, son petit-fils. Cf. Ex. VI, 16-19 ; I Par. VI, 1. – Omnes… vocabantur (vers. 20b). Le narrateur a jugé superflu d’insérer cette autre liste."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Jeûne et prière pour la prospérité du voyage. – Prædicavi… jejunum : puissant moyen d’intercession, auquel les Juifs avaient recours dans les circonstances graves et pressantes. Cf. II Par. XX, 3 ; Jer. XXXVI, 9 ; Joel, I, 14, etc. – Viam rectam : un voyage heureux, sans encombres. – Filiis nostris. Le mot ta/ désigne en hébreu des enfants tout petits encore ; expression délicate. – ⟦Erubui… petere⟧ (vers. 22). du Seigneur, craignait d’humilier en quelque sorte le Dieu des Juifs, en implorant un secours humain. – ⟦Ab inimico⟧ : probablement les pillards arabes, qui ont de tout temps infesté l’immense désert situé entre la Chaldée et la Palestine (⟦Atl. géogr.⟧, pl. VIII)."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Esdras conde à douze prêtres et à douze lévites la garde du trésor sacré, pour toute la durée du voyage. – ⟦Sarabiam, Hasabiam⟧. Deux lévites mentionnés plus haut (vers. 18 et 19). Deux autres, Jozabed et Noadaia, seront cités nommément au verset 33. – ⟦Appendit⟧. Selon l’usage oriental. Voyez Gen. XXIII, 16, et le commentaire (⟦Atl. arch.⟧, pl. LXIV, fig. 9). – ⟦Argenti… sercenta quinquaginta⟧ : c.-à-d. environ 5 525 000 francs. – ⟦Auri… centum⟧ : environ 13 185 000 francs. – ⟦Solidos millenos⟧."
+    ],
+    [
+     "",
+     "Le motif de cette réserve est indiqué à la ligne suivante (⟦disceramus enim…⟧) : Esdras, après avoir vanté devant le roi la toute-puissance et la bonté Mille dariques, d’après l’hébreu. C.-à-d. environ 25000 fr. – ⟦Éris fulgentis⟧ : peut-être l’orichalcum, alors si apprécié. – ⟦Dixi eis…⟧ Touchante allocution d’Esdras (vers. 28-29) à ceux auxquels il faisait l’honneur de confier un dépôt si sacré."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "7° Le voyage et l’arrivée à Jérusalem. VIII, 31-36."
+    ],
+    [
+     "",
+     "Récit abrégé du voyage. – ⟦Duodecimo die…⟧ On était parti de Babylone le premier jour du premier mois (cf. VII, 9), et l’on avait fait auprès du fleuve Ahave une station de trois jours (VIII, 15). – ⟦De manu inimici.⟧ Voyez la note du verset 22."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "La caravane fait son entrée à Jérusalem ; premiers actes des nouveaux colons. – ⟦Venimus Jerusalem⟧ : le premier jour du cinquième mois (VII, 9), après quatre mois complets de voyage. – ⟦Mansimus… tribus diebus⟧ : petite période d’un repos bien légitime. – ⟦Appensum… argentum⟧ : pour vérifier si rien ne manquait au dépôt. Voyez les versets 25 et 26. Un inventaire détaillé fut fait alors (⟦descriptumque⟧, vers. 34). – ⟦Obtulerunt holocautomata⟧ (vers. 35) : saluant ainsi joyeusement leur Dieu, le remerciant et se consacrant à lui. – ⟦Satrapis.⟧ Hébreu : ⟦'aḥašdarp’nim⟧ ; nom persan, duquel dérive le mot satrape. Il désigne vraisemblablement les chefs militaires des provinces, tandis que les ⟦pahōf⟧ ou pachas (⟦ducibus⟧) en étaient les chefs civils. – ⟦Dicta regis⟧ : la lettre citée tout au long VII, 11-26. Esdras en fit reconnaître l’authenticité par les officiers royaux. – ⟦Elevaverunt populum⟧ : en gloire et en autorité."
+    ]
+   ]
+  },
+  "commentary/fillion/esd/9": {
+   "1": [
+    [
+     "",
+     "§ II. – On annule les mariages illicites que plusieurs Israélites avaient contractés en Palestine. IX, 1 – X, 44."
+    ],
+    [
+     "",
+     "Esdras va nous apparaître, dans ces derniers chapitres, sous les traits d’un grand réformateur moral."
+    ],
+    [
+     "",
+     "1° Les chefs du peuple révèlent à Esdras l’existence d’un certain nombre de mariages irréguliers. IX, 1-2."
+    ],
+    [
+     "",
+     "CHAP. IX. – 1-2. Accesserunt… principes : des chefs de famille, des notables par conséquent, qui avaient à cœur les intérêts de leur peuple. – Non est separatus… Ils énoncent d’abord le fait d’une manière générale, et en termes négatifs. Dieu avait si instamment recommandé que la nation théocratique vécût séparée des païens, de crainte qu’elle n’en adoptât les mœurs perverses et les pratiques idolâtriques ! – Chananæi. Trois rameaux de cette race fameuse sont aussitôt énumérés : Hethæi… Jebusæi. Cf. Gen. x, 15-18. – Et Ammonitarum. Le texte de la loi mosaïque n’interdisait directement aux Hébreux que les mariages avec les Chananéens (cf. Deut. VII, 3) ; mais on avait compris de bonne heure qu’il y avait là un principe dont il serait excellent d’étendre l’application. – Tulerunt enim… (vers. 2) : le cas spécial, exposé en termes positifs. Grande énergie dans les mots commiscuerunt semen sanctum… ; c’était une sorte de sacrilège. Puis, circonstance aggravante : manus etiam principum… ; les classes supérieures n’avaient pas rougi de donner l’exemple."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "2° La tristesse d’Esdras et sa fervente prière. IX, 3-16."
+    ],
+    [
+     "",
+     "Désolation de l’homme de Dieu lorsqu’il reçut cette nouvelle. – Scidi…, evelli. Marques d’un deuil extrême. Comp. Gen. XXXVII, 29, 34 ; Jos. VII, 6 ; Neh. XIII, 25 ; Joh. I, 20, etc. – Pallium… et tunicam : les deux principaux vêtements des Orientaux. Voyez l’Atl. arch., pl. I, fig. 9, 10 ; pl. II, fig. 1-2, 11. – Omnes qui timebant… Ils redoutaient les jugements de Dieu sur le peuple entier, à cause de cette transgression. – Sacrificium vespertinum. Voyez Ex. xxix, 38-47, et le commentaire."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Humble et pressante supplication d’Esdras. – Le verset 5 sert d’introduction. In sacrificio vespertino : par conséquent, sous les yeux de nombreux fidèles assemblés dans la cour du temple. – Scisso… : pour la seconde fois. – Curvavi… expandi… Deux beaux gestes qui ont toujours fréquemment accompagné la prière chez les Orientaux. Voyez l’Atl. arch., pl. xcv, fig. 3 ; pl. xcvi, fig. 5, 6 ; pl. cix, fig. 1. – Et dixi. La prière s’ouvre par une humble confession, vers. 6-7 : les péchés d’Israël et les malheurs qu’ils ont attirés sur lui. Multiplicatæ… super caput… : de manière à submerger, pour ainsi dire, les coupables (cf. Ps. xxxvii, 5). Creverunt… ad cælum : criant vengeance jusqu’au trône divin (cf. II Par. xxviii, 9). Iniquitates… a diebus patrum… : Esdras envisage le peuple hébreu, durant tout le cours de son histoire, comme formant une seule et même personne morale ; en ce sens, les crimes des pères étaient aussi ceux des fils (cf. Nch. ix, 29-35 ; Dan. ix, 5 et ss.). Sed et nos ipsi… : des fautes de la race, Esdras passe bientôt (vers. 7) à celles des générations plus récentes ; il montre par quelques traits vigoureux les châtiments terribles qu’elles avaient valus à ses contemporains. – Vers. 8-9, les miséricordes du Seigneur sur son peuple dans le temps présent, malgré les iniquités commises. Quasi parum et ad momentum : les quelques années de relâche dont on avait joui depuis l’édit de Cyrus. Reliquiæ : l’humble communauté qui commençait à sortir des ruines. Daretur… paxillus : saisissante métaphore (cf. Is. xxii, 23, 25) ; au temple étaient en quelque sorte suspendues toutes leurs espérances. Illuminaret oculos : autre belle métaphore, qui marque un renouveau de vie et de bonheur (voyez la note de I Reg. xiv, 27). Servi sumus : quelque de grandes libertés leur eussent été récemment octroyées, les Juifs demeuraient soumis à la domination persane et ne jouissaient nullement de leur indépendance. Daret… sepem : encore une image frappante et juste ; elle exprime la manière dont le temple abritait et protégeait Israël. – Vers. 10-12."
+    ],
+    [
+     "",
+     "Esdras passe maintenant au sujet proprement dit de sa prière, et il rappelle que Dieu avait interdit aux Hébreux de la façon la plus formelle les alliances matrimoniales avec les païens, ne voulant pas que la nation sainte fût souillée. ⟦Dicens⟧ (vers. 11) : citation large, qui résume le sens de divers passages du Pentateuque. ⟦Terra immunda⟧ : à cause des abominations de tout genre auxquelles se livraient les Chananeens. ⟦Ab ore… ad os⟧ : locution très énergique ; d’une extrémité à l’autre, entièrement. ⟦Filias… ne detis⟧ (vers. 12) : cf. Deut. VII, 3 ; Jos. XXIII, 12. ⟦Non⟧ ⟦quæratis pacem⟧ : cf. Deut. XXIII, 6. – Vers. 13-14 : opposant aux bontés de Dieu l’indique conduite de la nation, Esdras se demande si Israël coupable ne sera pas bientôt anéanti. ⟦Post omnia…⟧ : les châtiments que le verset 7 a brièvement décrits. – Vers. 18, conclusion pathétique. Il n’y a pas de prière dans le sens strict de ce mot ; Esdras se proposait surtout de décrire, soit devant Dieu, soit devant le peuple, le triste état des choses et la grièveté de la faute commise, afin de pouvoir ensuite remédier plus facilement à un abus si énorme."
+    ]
+   ]
+  },
+  "commentary/fillion/esd/10": {
+   "1": [
+    [
+     "",
+     "3° Esdras ordonne de répudier les femmes étrangères. X, 1-17."
+    ],
+    [
+     "",
+     "CHAP. X. – 1. Transition. – Orante, implorante, flente : traits dramatiques ; et surtout jacente. Tout d’abord, IX, 5, Esdras n’était qu’à genoux ; le voilà maintenant prosterné complètement devant Dieu. Voyez l’Atl. arch., pl. XCVI, fig. 7. – Collectus est… Son émotion gagna bientôt tout le peuple."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Courageuse proposition de Séchénias. – Sechenias paraît avoir été, d’après le verset 26, le fils d’un des coupables, circonstance qui accroît le mérite de sa généreuse intervention. – Si est pœnitentia… Dans l’hébreu : « Mais maintenant, il y a de l’espérance en Israël à ce sujet. » Et la phrase se termine ainsi. – Percutiamus fœdus. Les livres historiques de la Bible mentionnent d’assez fréquents exemples de ces renouvellements généraux ou partiels de l’alliance théocratique, en des circonstances solennelles. Cf. II Par. XV, 12 ; XXIX, 10 ; XXXIV, 31-32 ; Neh. X, 29, etc. – Secundum legem fiat. Or la loi prescrivait nettement le divorce en pareil cas. Cf. Deut. VII, 1 et ss. – Surge… Exhortation pleine d’entrain, qui eut le plus heureux effet sur Esdras : la faute du peuple l’avait attristé, découragé ; ces marques d’un repentir sincère l’encouragèrent vivement."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Jeûne d’Esdras. – Cubiculum Johanan. Peut-être une des chambres latérales du temple. Cf. III Reg. VI, 5-6 (Atl. arch., pl. XCVI, fig. 2 ; pl. XCVII, fig. 3 et 4). – Éliasib fut grand prêtre au temps de Néhémie (Neh. III, 2)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le peuple se réunit à Jérusalem pour statuer sur ce point délicat des mariages mixtes. – La convocation, vers. 7-8. Omnis qui non… (vers. 8) ; double pénalité pour quiconque n’assisterait pas à cette assemblée : la confiscation des biens (⟦auferetur… substantia⟧), et l’excommunication (⟦ipse abjicietur…⟧) ; car la question à trancher était d’une extrême gravité et concernait la nation entière. ⟦Tribus diebus⟧ : ce temps suffisait largement, puisque les colons étaient pour la plupart domiciliés à proximité de Jérusalem. Voyez II, 20-35, 70. – Vers. 9, obéissance du peuple à l’ordre reçu. ⟦Mensis nonus⟧ : le mois de ⟦kistev⟧, qui correspondait à peu près à décembre (cf. Neh. I, 19 ; I Mach. I, 57, etc.). ⟦Sedit… in platea…⟧ : sur l’esplanade du temple. ⟦Trementes⟧ : détail pittoresque ; on tremblait tout ensemble de frayeur (⟦pro peccato⟧, à cause des châtiments divins que l’on avait mérités) et de froid (⟦pro pluviæ⟧ : le mois de décembre est souvent très pluvieux en Palestine). – Vers. 10-11, Esdras reproche aux coupables leur faute, et exige le renvoi des femmes étrangères. ⟦Date confessionem…⟧ : avouez et confessez votre faute en présence du Seigneur. ⟦Facite placitum ejus⟧ : le sacrifice à accomplir était énorme ; aussi Esdras ne le demande-t-il qu’au nom de Dieu. – Vers. 12-14 : le peuple accorde son assentiment plein et entier, se contentant de demander qu’une commission soit nommée pour régler les détails de l’affaire. ⟦Sic fiat⟧ : prompte et généreuse parole d’obéissance. ⟦Verumtamen…⟧ : réserve bien légitime, et très modestement présentée. ⟦Tempus pluviæ… non sustinemus⟧ : le peuple était en plein air, exposé aux froides averses de décembre (note du vers. 9). ⟦Constituantur principes…⟧ : plutôt, d’après l’hébreu : que nos chefs restent donc pour toute l’assemblée (comme délégués, pour étudier et trancher les points secondaires). – Vers. 15-17, la commission et son œuvre. Steterunt super hoc ; dans l’hébreu : s’opposèrent à cela ; il n’y eut donc pas tout à fait unanimité absolue dans les suffrages ; mais qu’étaient quatre opposants sur un aussi grand nombre ? Aussi l’on passa outre : fecerunt sic. Esdras… et… principes familiarum : tels furent les membres de la commission. Leur première séance (sederunt) eut lieu die primo mensis decimi (le mois de tébeth, Esth. II, 16) ; par conséquent, dix jours après l’assemblée générale (cf. vers. 9), et leur travail minutieux fut achevé juste trois mois plus tard (ad diem primam mensis primi ; le mois de nisan, Nch. II, 1 ; Esth. III, 7)."
+    ],
+    [
+     "",
+     "« La liste des transgresseurs. X, 18-44. 18-22. Parmi les prêtres. – De filiis sacerdotum. On en compte dix-sept, dont quatre de la famille du grand prêtre (vers. 18), qui offrirent un sacrifice expiatoire tout spécial (pro delicto… arietem, vers. 19). Dederunt manus ; c.-à-d. : ils prirent un engagement formel et solennel. – De filiis Pheshur (vers. 22). L’énumération qui suit, Élioenai, Maasia, etc., montre que toutes les familles sacerdotales qui étaient rentrées en Palestine avec Zorobabel avaient pris part à l’abus signalé. Cf. II, 36-39."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Parmi les lévites. – De filiis levitarum. Dix transgresseurs sont nommés. Les chantres et les portiers obtiennent une mention à part, comme plus haut. Cf. II, 41-42."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Parmi les laïques. – Ex Israel. Quatre-vingt-six coupables."
+    ]
+   ],
+   "44": [
+    [
+     "",
+     "Conclusion. – ⟦Omnes hi…⟧ Cent treize en tout. – Circonstance pathétique, relevée intentionnellement par le narrateur : ⟦ex eis mulieres… pepererant⟧. La séparation fut exigée quand même, et acceptée, pour Dieu. Le livre se termine brusquement sur cet acte de courageuse réforme."
+    ]
+   ]
+  }
+ }
+}

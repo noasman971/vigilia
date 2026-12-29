@@ -134,7 +134,7 @@ fichiers : [modele-de-donnees.md](modele-de-donnees.md), « La bibliothèque » 
 ou on en retire un sans reconstruire la base de contenu, sans toucher à son empreinte ni à la comparaison avec Divinum Officium.
 
 ```
-content/bibliotheque/<source>/          textes admis dans le dépôt : Glaire, la Chaîne d'or, les méditations
+content/bibliotheque/<source>/          textes admis dans le dépôt : trois Bibles, la Chaîne d'or, les méditations
 content/private/bibliotheque/<source>/  les autres textes, un dossier par source, ignorés par Git
 content/sources/<source>.json           fiche, dans le dépôt : son statut décide si la source entre
    │  npm run contenu:bibliotheque
@@ -148,8 +148,8 @@ apps/mobile/assets/content/bibliotheque.db    ignorée par Git, livrée avec l'a
 src/library/ : useLibrary()             Bible, messe, prières, chapelets, églises
 ```
 
-**Quatre sources seulement sont dans le dépôt** (ADR 0016, note du 28 décembre 2026) : la Bible Glaire, les deux parts de la Chaîne
-d'or et les méditations du chapelet. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.
+**Six sources seulement sont dans le dépôt** (ADR 0016, notes du 28 et du 29 décembre 2026) : les Bibles Fillion, Crampon (1894) et
+Glaire, les deux parts de la Chaîne d'or et les méditations du chapelet. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.
 
 **Une seule construction, deux versions.** `npm run contenu:bibliotheque -- --prive` prend toutes les sources, quel que soit leur
 statut, et écrit `content/private/bibliotheque.sqlite` : pour un essai sur son propre téléphone, jamais diffusée. Elle y ajoute ce que

@@ -696,14 +696,15 @@ Règles :
 - Pas d'empreinte dans la base : deux constructions depuis les mêmes sources donnent les mêmes octets, et la commande
   affiche leur SHA-256. Pas de rapport écrit non plus : les comptes sont affichés.
 
-Mesuré le 28 décembre 2026, sans le français de la messe, la liste des villes ni le fond de carte, absents de ce poste :
+Mesuré sans le français de la messe, la liste des villes ni le fond de carte, absents de ce poste : la publique le 29 décembre 2026, la
+privée le 28. D'un clone, sans les églises : 6 sources, 4 329 documents, les trois mêmes Bibles, 61 972 480 octets.
 
 | | Publique | Privée |
 |---|---|---|
-| Sources, documents | 6, 1 581 | 20, 5 866 |
-| Bibles, dans l'ordre du choix | Glaire | Fillion, Vulgate, Tours, Crampon (1894), Glaire, Néo-Crampon |
-| Versets | 35 815 | 35 808, 35 809, 35 806, 35 730, 35 815, 35 530 |
-| Taille | 29 315 072 octets | 101 941 248 octets |
+| Sources, documents | 9, 4 409 | 20, 5 866 |
+| Bibles, dans l'ordre du choix | Fillion, Crampon (1894), Glaire | Fillion, Vulgate, Tours, Crampon (1894), Glaire, Néo-Crampon |
+| Versets | 35 808, 35 730, 35 815 | 35 808, 35 809, 35 806, 35 730, 35 815, 35 530 |
+| Taille | 71 458 816 octets | 101 941 248 octets |
 
 ### Fichiers de la bibliothèque
 
