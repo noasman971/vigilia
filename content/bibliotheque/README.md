@@ -13,6 +13,8 @@ Les textes que le propriétaire a admis dans le dépôt public, et eux seuls
 | `chaine-d-or-peronne/` | La Chaîne d'or sur saint Matthieu, saint Luc et saint Jean, même traduction | Domaine public |
 | `meditations-chapelet/` | Méditations des vingt mystères du chapelet, versets cités d’après la Bible Glaire | CC BY-SA 4.0 : [LICENCE.md](meditations-chapelet/LICENCE.md) |
 | `messe-gueranger/` | Explications de l'ordinaire de la messe, tirées de *L'Année liturgique* de Dom Guéranger, 1911 | Domaine public |
+| `messe-paroissien-1905/` | Français de l'ordinaire de la messe, *Paroissien romain très complet*, Mame, 1905 | Domaine public |
+| `messe-caloen-1882/` | Français du propre de la messe, *Missel des fidèles* de Dom Gérard van Caloen, 1882 | Domaine public |
 
 - **Un dossier par source**, du nom de sa fiche : `content/sources/<id>.json` dit l'auteur, l'édition, la licence et la preuve.
 - **Des JSON**, et `LICENCE.md` si une mention est demandée. Forme :

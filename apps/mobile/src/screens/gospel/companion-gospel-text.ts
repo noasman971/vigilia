@@ -21,11 +21,17 @@ export type MissalGospel = {
   readonly paragraphs: readonly string[];
 };
 
+/** L'évangile finit au premier titre : le Jeudi saint, le lavement des pieds et ses antiennes le suivent. */
+const keepGospel = (blocks: readonly DisplayBlock[]): readonly DisplayBlock[] => {
+  const end = blocks.findIndex(({ kind }) => kind === 'heading');
+  return end === -1 ? blocks : blocks.slice(0, end);
+};
+
 /** L'évangile du missel, en français ; `null` s'il en manque un morceau : le reste ne ferait pas un évangile. */
 export function readMissalGospel(blocks: readonly DisplayBlock[], words: MassWords): MissalGospel | null {
   const translate = (block: SaidBlock) =>
     (words.french[`gospel|${keyOf(block)}`] ?? []).flatMap(([, paragraphs]) => paragraphs ?? []);
-  const said = blocks.filter(
+  const said = keepGospel(blocks).filter(
     (block): block is SaidBlock => block.kind === 'text' || block.kind === 'dropCap',
   );
   const body = said.filter((block) => !isAnnouncement(block)).map(translate);

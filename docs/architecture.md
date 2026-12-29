@@ -148,8 +148,8 @@ apps/mobile/assets/content/bibliotheque.db    ignorée par Git, livrée avec l'a
 src/library/ : useLibrary()             Bible, messe, prières, chapelets, églises
 ```
 
-**Sept sources seulement sont dans le dépôt** (ADR 0016, notes du 28 et du 29 décembre 2026) : les Bibles Fillion, Crampon (1894) et
-Glaire, les deux parts de la Chaîne d'or, les méditations du chapelet et les explications de la messe par Dom Guéranger. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.
+**Neuf sources seulement sont dans le dépôt** (ADR 0016, notes du 28 et du 29 décembre 2026) : les Bibles Fillion, Crampon (1894) et
+Glaire, les deux parts de la Chaîne d'or, les méditations du chapelet, les explications de la messe par Dom Guéranger et le français de la messe, de deux vieux livres. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.
 
 **Une seule construction, deux versions.** `npm run contenu:bibliotheque -- --prive` prend toutes les sources, quel que soit leur
 statut, et écrit `content/private/bibliotheque.sqlite` : pour un essai sur son propre téléphone, jamais diffusée. Elle y ajoute ce que
@@ -406,5 +406,5 @@ Les actions sont épinglées par empreinte de commit, la version en commentaire.
 - `content/original/` : textes de l'association, relus (phase 7).
 - Durée d'un jour et d'une messe sur un vrai téléphone : pas encore mesurée. `createLiturgicalEngine` (ADR 0008,
   section 3.5) n'est pas écrit : l'app garde elle-même ses derniers résultats (`liturgy/engine.ts`).
-- Rappels des prières (phase 6), français de la messe (phase 7), verrou du carnet et coffre d'Android (phase 8).
+- Rappels des prières (phase 6), français de l'office et du canon de la messe (phase 7), verrou du carnet et coffre d'Android (phase 8).
 - Site Astro dans `apps/website` (phase 11).

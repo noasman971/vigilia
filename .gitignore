@@ -29,7 +29,9 @@ content/bibliotheque/*
 !content/bibliotheque/chaine-d-or-marc/
 !content/bibliotheque/chaine-d-or-peronne/
 !content/bibliotheque/meditations-chapelet/
+!content/bibliotheque/messe-caloen-1882/
 !content/bibliotheque/messe-gueranger/
+!content/bibliotheque/messe-paroissien-1905/
 
 # Base publique produite par « npm run contenu:construire ».
 content/build/

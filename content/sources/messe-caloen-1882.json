@@ -1,0 +1,15 @@
+{
+  "id": "messe-caloen-1882",
+  "name": "Français du propre de la messe, tiré du Missel des fidèles de Dom Gérard van Caloen",
+  "authors": [
+    "Dom Gérard van Caloen, bénédictin de l'abbaye de Maredsous (1853-1932)",
+    "Traductions plus anciennes reprises par le livre : Dom Guéranger, Carrières, et d'autres auteurs qu'il ne nomme pas (préface, tome I, vue 17)"
+  ],
+  "edition": "Missel des fidèles, contenant le texte du missel romain avec traduction française et notices explicatives, liturgiques et historiques, deux tomes, Imprimerie liturgique de Saint-Jean l'Évangéliste, Desclée, Lefebvre et Cie, Tournai, 1882.",
+  "url": "https://archive.org/details/missel-des-fideles-2",
+  "license": "Domaine public",
+  "rightsStatus": "libre",
+  "proof": "Tout le français est imprimé dans ce livre de 1882, il y a plus de 140 ans, traductions reprises d'autres auteurs comprises. Dom van Caloen, qui a traduit le reste, est mort en 1932, il y a plus de 70 ans.",
+  "digitalFile": "Deux tomes numérisés par Google, sur archive.org. Tome I : missel-des-fideles-2_202202 ; tome II : missel-des-fideles-2. Textes : content/bibliotheque/messe-caloen-1882/.",
+  "note": "Demande du propriétaire, 29 décembre 2026 : une traduction libre, à la place de celle du missel de l'abbaye du Barroux (fiche messe-barroux), qui reste hors du dépôt. 3110 textes du propre et de quelques prières de l'ordinaire. Copié par Claude depuis les images des pages, puis contrôlé par une seconde lecture séparée, contre l'image et contre deux lectures automatiques. Mots, orthographe et fautes d'impression du livre gardés ; seules la typographie (apostrophes, espaces des ponctuations) et les capitales qui suivent une lettrine changent. « Vue » est le rang de l'image dans le PDF de l'exemplaire, compté depuis zéro. Aucune relecture humaine. Un texte n'est repris que si le latin imprimé en face est celui de l'app ; s'il diffère par des mots, deux juges séparés ont dit si le français le rend encore fidèlement, et un seul refus suffit à l'ôter. Manquent : les fêtes entrées au calendrier après 1882 (Christ-Roi, Sainte Famille, saint Joseph artisan, nouvelle messe de l'Assomption, rites de la Semaine sainte de 1955), les textes que le livre abrège, et ceux où il propose une prière libre. « N. » y tient la place du nom du saint, comme dans les messes communes du livre."
+}

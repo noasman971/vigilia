@@ -10,14 +10,15 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 
 **Le mélange des deux versions** (28 décembre 2026, branche `feature/app-melange`) : ADR 0016, choix du propriétaire écran par écran entre sa maquette D
 (ADR 0014) et la version de Nadleycode (PR `noasman971/vigilia#30`, ADR 0015). Le code vient de Nadleycode, sans ses textes.
-- **Sept textes de la bibliothèque dans le dépôt, et eux seuls** (propriétaire, 28 et 29 décembre 2026) : `bible-fillion`, `bible-crampon-1894`, `bible-glaire`,
-  `chaine-d-or-marc`, `chaine-d-or-peronne`, `meditations-chapelet` (CC BY-SA 4.0), `messe-gueranger` (explications de la messe), dans `content/bibliotheque/`. Liste blanche : `isVersioned` (`library-sources.ts`) et `.gitignore`, comparés par un test.
+- **Neuf textes de la bibliothèque dans le dépôt, et eux seuls** (propriétaire, 28 et 29 décembre 2026) : `bible-fillion`, `bible-crampon-1894`, `bible-glaire`,
+  `chaine-d-or-marc`, `chaine-d-or-peronne`, `meditations-chapelet` (CC BY-SA 4.0), `messe-gueranger` (explications de la messe), `messe-paroissien-1905` et `messe-caloen-1882` (français de la messe), dans `content/bibliotheque/`. Liste blanche : `isVersioned` (`library-sources.ts`) et `.gitignore`, comparés par un test.
   Les autres, un dossier par source, dans `content/private/bibliotheque/` (hors de Git), une fiche par source.
   Fillion et Crampon : citer Scriptura et l'édition partout où le texte sort (fiche, `credit`, `LICENCE.md`). Tours reste privée (La Porte Latine).
   `npm run contenu:bibliotheque -- --prive` fait la bibliothèque d'essai, sans option la publique (`libre` et `licence_ouverte` seulement).
   L'app d'essai : `npm run start:prive -w @vigilia/mobile`. Ne jamais merger les branches de Nadleycode : `content/bibliotheque/` y est versionné (83 Mo).
 - **Le même dessin avec ou sans textes.** Un texte absent laisse la place au texte public, latin compris ; sinon son élément se masque. Test :
-  `apps/mobile/test-ui/without-texts.test.tsx`. Le français de la messe manque (missel du Barroux, accord écrit à obtenir).
+  `apps/mobile/test-ui/without-texts.test.tsx`. Le français de la messe vient de deux vieux livres (ordinaire de 1905, propre de 1882), document `mass/french` ; il manque presque tout le canon, et les fêtes d'après 1882. Celui du
+  Barroux (`mass/words`, accord écrit à obtenir) prend toute la place dans l'app d'essai : une seule traduction à la fois.
   Les explications publiques sont de Dom Guéranger ; celles de la maquette restent privées, et les remplacent dans l'app d'essai (`standsInFor`).
 - **Examen, cahier et date de confession** : dans le coffre chiffré de l'ADR 0013, par `companion/diary-store.ts`. Les écrans passent par
   `useDiary` et `changeDiary`, jamais par le coffre. Un build Android les garde encore en clair (lot C6).
@@ -481,6 +482,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Java** : `java` sur le PATH est une 1.8. Un JDK 21 est installé (Temurin dans
   `C:\Program Files\Eclipse Adoptium\`, et le `jbr` d'Android Studio). Gradle lit `JAVA_HOME` : il doit
   désigner un JDK 17 ou plus.
+- **APK sous Windows** : CMake échoue sur les chemins de plus de 260 caractères (« ninja: mkdir … No such file or directory »). Compiler dans un
+  dossier court (`D:/vapk`), avec `-DCMAKE_OBJECT_PATH_MAX=250` (29 décembre 2026).
 - **Disque C: presque plein** (0,9 Go libres le 3 décembre 2026, 5,6 Go après le déplacement de l'AVD).
   L'émulateur refuse alors de démarrer (« not enough disk space »). L'AVD `Pixel_9` est donc sur D:
   (`D:\Android\avd\Pixel_9.avd`, désigné par `path=` dans `%USERPROFILE%\.android\avd\Pixel_9.ini`).

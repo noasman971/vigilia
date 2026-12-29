@@ -42,15 +42,44 @@ export type MassWords = {
 
 export const NO_MASS_WORDS: MassWords = { french: {}, aids: {}, notes: [] };
 
-/** Les propres en français peuvent venir sans les notes : chaque document se lit à part. */
+/**
+ * Français tiré de livres du domaine public (`mass/french`), par « partie|clé du bloc » (`keyOf`) : un texte par bloc latin, un
+ * alinéa par ligne, et la page d'où il vient, que l'app ne montre pas.
+ */
+type PrintedFrench = { readonly text: string; readonly page: string };
+
+/** Même forme que le français d'un missel : un seul morceau, sans coupure. */
+function readPrintedFrench(library: Library): MassWords['french'] {
+  const printed = library.readDocument('mass/french');
+  if (!isRecord(printed)) return {};
+  return Object.fromEntries(
+    Object.entries(printed as Readonly<Record<string, PrintedFrench>>).map(
+      ([key, { text }]): [string, readonly FrenchPiece[]] => [key, [[0, text.split('\n')]]],
+    ),
+  );
+}
+
+/** Le propre de l'année fait plus d'un million de lettres : il se lit une fois, puis se garde avec sa bibliothèque. */
+const readOnce = new WeakMap<Library, MassWords>();
+
+/**
+ * Chaque document se lit à part : le français peut venir sans les notes, et les notes sans le français. Une seule traduction à
+ * la fois : celle des vieux livres ne sert que si le missel (`mass/words`) n'en a aucune. Ajoutée dans ses places vides, elle
+ * redirait ce que le bloc voisin a déjà dit.
+ */
 export function readMassWords(library: Library | null): MassWords {
-  const words = library?.readDocument('mass/words') ?? null;
-  const notes = library?.readDocument('mass/notes') ?? null;
-  if (!isRecord(words)) return NO_MASS_WORDS;
-  return {
-    ...(words as Omit<MassWords, 'notes'>),
-    ...(isRecord(notes) ? { notes: notes.notes as MassWords['notes'] } : { aids: {}, notes: [] }),
+  if (library === null) return NO_MASS_WORDS;
+  const known = readOnce.get(library);
+  if (known !== undefined) return known;
+  const words = library.readDocument('mass/words');
+  const notes = library.readDocument('mass/notes');
+  const { french, aids } = isRecord(words) ? (words as Omit<MassWords, 'notes'>) : NO_MASS_WORDS;
+  const read: MassWords = {
+    french: Object.keys(french).length > 0 ? french : readPrintedFrench(library),
+    ...(isRecord(notes) ? { aids, notes: notes.notes as MassWords['notes'] } : { aids: {}, notes: [] }),
   };
+  readOnce.set(library, read);
+  return read;
 }
 
 /** Vrai : la messe a du français, la langue se choisit. */

@@ -636,17 +636,39 @@ L'app change l'affichage, jamais un texte ni une règle. Le choix du propriétai
   ne laisse sa place qu'à une rubrique française de la bibliothèque, posée au même endroit pour cette forme de messe (basse ou
   chantée). Sinon elle reste. En « Latin », aucune rubrique française ne se montre (`accompany.ts`).
 - **Le français d'une oraison** se pose après sa conclusion, si le bloc suivant est bien cette conclusion. Sinon (deux oraisons sous
-  une seule conclusion, une rubrique entre les deux), il se pose juste sous son latin.
+  une seule conclusion, une rubrique entre les deux), il se pose juste sous son latin. Une oraison sans français garde sa conclusion en
+  latin, même si le livre la traduit : une seule phrase, une seule langue.
 - **La feuille des parties** ne liste que les parties de la page. À la messe chantée, avec les notes, les prières après la messe
   basse n'y sont pas. Une partie omise y reste, avec « pas aujourd'hui » ou « pas à cette messe ».
-- **Sans le français de la messe** : le latin entier, avec ses rubriques. Rien ne dit un manque. C'est le cas aujourd'hui : la
-  bibliothèque publique n'a pas ce texte.
+- **Là où le français manque** : le latin entier, avec ses rubriques. Rien ne dit un manque.
+- **Le français public** vient de deux livres du domaine public : l'ordinaire du *Paroissien romain très complet* (Mame, 1905, 182 textes) et
+  le propre du *Missel des fidèles* de Dom van Caloen (1882, 3110 textes). Un texte par bloc latin, posé dessous
+  (`readPrintedFrench`, `mass-words.ts`). Mots et orthographe du livre gardés.
+- **Il manque** presque tout le canon : les deux livres y mettent une prière pour les fidèles, et non une traduction. Et les fêtes
+  d'après 1882 : Christ-Roi, Sainte Famille, saint Joseph artisan, messe de l'Assomption de 1950, rites de 1955.
+- **Part des textes dits qui ont leur français**, messes de 2020 à 2050, chaque texte compté une fois par messe :
+
+  | Partie | Toutes les messes | Le dimanche |
+  |---|---|---|
+  | Introït | 97,3 % | 98,2 % |
+  | Collecte | 96,6 % | 98,9 % |
+  | Épître | 93,8 % | 92,3 % |
+  | Graduel, trait, Alléluia, séquence | 98,2 % | 98,5 % |
+  | Évangile | 99,3 % | 99 % |
+  | Offertoire | 99,6 % | 99,6 % |
+  | Secrète | 95,4 % | 97,9 % |
+  | Préface | 98,9 % | 99,5 % |
+  | Canon | 21 % | 21 % |
+  | Communion | 97,2 % | 97,4 % |
+  | Postcommunion | 98 % | 99,2 % |
+- **Une seule traduction à la fois** : dans l'app d'essai, le français du missel du Barroux (`mass/words`) prend toute la place. Les vieux
+  livres n'y comblent rien : le français d'un bloc y est parfois dit dans le bloc voisin, et la même phrase se lirait deux fois.
 - **Les explications publiques** sont de Dom Guéranger (*L'Année liturgique*, *Le Temps après la Pentecôte*, tome I, 1911, pages 38 à
   73) : 73 passages, dans la graphie du livre (« Eglise », « Epître »). Quatre ne se montrent qu'à la messe chantée : l'encens, deux
   fois, le diacre, le baiser de paix. « Notes explicatives » les cache. Fichier : `content/bibliotheque/messe-gueranger/messe.json`.
 - **Leur place** se dit par la clé latine du bloc qu'elles précèdent (`companion-keys.ts`). Relevée sur chaque messe de 2020 à 2050 : aucune
   deux fois à la même messe. Une messe sans Gloria, sans Credo ou sans Alléluia n'a pas l'explication correspondante. L'Alléluia finit
-  souvent le verset du graduel : le verset se coupe là, sans perdre un mot. Après 2050, un verset jamais vu n'aurait que cette explication en moins.
+  souvent le verset du graduel : le verset se coupe là, sans perdre un mot, et son français au même endroit (`cutBeforeAlleluia`). Après 2050, un verset jamais vu n'aurait que cette explication en moins.
 - **Accrochée au titre d'une partie**, une note a deux places : le premier morceau se lit devant le titre (elle parle de ce qui précède, comme
   dans les notes du propriétaire), le second dessous (elle ouvre la partie, comme chez Dom Guéranger). La gravure de la partie reste sous le titre.
 - **Des explications sans gestes ni consignes** : ces deux réglages ne se montrent pas, et l'app pose elle-même ses gravures
@@ -656,6 +678,7 @@ L'app change l'affichage, jamais un texte ni une règle. Le choix du propriétai
 
 - **De haut en bas** : la gravure de l'évangéliste, les messes du jour s'il y en a plusieurs, la date, le nom latin de la fête, le
   choix de la langue, puis l'évangile comme à la messe : son annonce (« Sequéntia… »), sa référence, sa grande lettrine.
+- **L'évangile finit au premier titre** : le Jeudi saint au soir, le lavement des pieds le suit dans la même partie.
 - **Le français** est celui du missel, si la bibliothèque l'a en entier. Sinon, l'app prend les versets dans une Bible
   française, d'après la référence latine montrée, et la nomme : « Saint Luc 2, 33-40 (Bible Fillion) ». Ce n'est jamais dit
   être le texte du missel.

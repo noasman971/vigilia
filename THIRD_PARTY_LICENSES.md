@@ -110,7 +110,7 @@ mention ou gardent leur licence :
 | `fond-de-carte` | OpenFreeMap © OpenMapTiles, Data from OpenStreetMap | ODbL 1.0 |
 
 Les trois Bibles de ce tableau et `meditations-chapelet` sont dans le dépôt, `content/bibliotheque/<id>/`, avec leur licence ou leurs
-mentions (`LICENCE.md`) ; la Chaîne d'or et `messe-gueranger` aussi, domaine public. Les autres sont dans l'app, pas dans le dépôt. La base dérivée de chaque source sous ODbL se demande par
+mentions (`LICENCE.md`) ; la Chaîne d'or, `messe-gueranger`, `messe-paroissien-1905` et `messe-caloen-1882` aussi, domaine public. Les autres sont dans l'app, pas dans le dépôt. La base dérivée de chaque source sous ODbL se demande par
 une « issue » du dépôt.
 
 La bibliothèque d'essai, jamais diffusée, a d'autres sources, sans licence ouverte établie : la Bible de Tours, édition numérique de
