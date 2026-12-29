@@ -1,14 +1,17 @@
 import { StyleSheet, View } from 'react-native';
+import { useLibrary } from '../../library/library-context';
 import { LatinSource } from '../../sheets/source-sheet';
 import { describeTextVersion, type ContentFacts } from '../../sheets/text-provenance';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText, TextSpan } from '../../ui/app-text';
-import { DIVINUM_OFFICIUM_NOTICE, FONT_CREDITS } from './about';
+import { DIVINUM_OFFICIUM_NOTICE, FONT_CREDITS, listFontNames } from './about';
+import { readLibraryCredits } from './library-credits';
 import { FONT_LICENSE_TEXT, FONT_LICENSE_TITLE } from './font-license';
 
 /** Feuille « Sources et licences » : textes d'après la base, puis polices, dessins et code. */
 export function Credits({ facts }: { readonly facts: ContentFacts }) {
+  const library = useLibrary();
   return (
     <View style={styles.sections}>
       <View style={styles.lines}>
@@ -20,8 +23,17 @@ export function Credits({ facts }: { readonly facts: ContentFacts }) {
         ))}
         <Detail>{describeTextVersion(facts)}</Detail>
       </View>
+      {readLibraryCredits(library).map(({ id, name, lines, url }) => (
+        <View key={id} style={styles.lines}>
+          <AppText type="ui">{name}</AppText>
+          {lines.map((line) => (
+            <Detail key={line}>{line}</Detail>
+          ))}
+          {url !== '' && <Detail>{url}</Detail>}
+        </View>
+      ))}
       <View style={styles.lines}>
-        <AppText type="ui">{`Polices : ${FONT_CREDITS.map(({ name }) => name).join(' et ')}, licence OFL 1.1.`}</AppText>
+        <AppText type="ui">{`Polices : ${listFontNames()}, licence OFL 1.1.`}</AppText>
         {FONT_CREDITS.map((credit) => (
           <Detail key={credit.name}>{`${credit.copyright} (${credit.url})`}</Detail>
         ))}
@@ -29,6 +41,10 @@ export function Credits({ facts }: { readonly facts: ContentFacts }) {
           {'Le signe '}
           <TextSpan family={FONT.signs}>✠</TextSpan>
           {' et les icônes sont dessinés pour Vigilia.'}
+        </AppText>
+        <AppText type="ui">
+          Gravures anciennes, du domaine public ou sous CC0. Leurs sujets, leurs auteurs et leurs sources sont
+          listés avec le code source.
         </AppText>
       </View>
       <View style={styles.lines}>

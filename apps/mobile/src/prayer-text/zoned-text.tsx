@@ -33,9 +33,18 @@ export function ZonedText({ layout, onHeadLineLayout }: ZonedTextProps) {
 }
 
 /** Alinéa pendant d'un verset de psaume ou d'un vers : la suite de la ligne rentre. */
-export function HangingText({ runs }: { readonly runs: readonly PrayerRun[] }) {
+export function HangingText({
+  runs,
+  indent,
+}: {
+  readonly runs: readonly PrayerRun[];
+  /** Retrait de la suite, en corps du texte ; sans lui, celui d'un vers. */
+  readonly indent?: number;
+}) {
   const metrics = usePrayerMetrics();
   const { fit, hasGivenUp, checkHeadLine } = useHeadFit();
   if (hasGivenUp) return <RunText runs={runs} />;
-  return <ZonedText layout={layoutHangingIndent(runs, metrics, fit)} onHeadLineLayout={checkHeadLine} />;
+  return (
+    <ZonedText layout={layoutHangingIndent(runs, metrics, fit, indent)} onHeadLineLayout={checkHeadLine} />
+  );
 }

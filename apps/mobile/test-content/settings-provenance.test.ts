@@ -30,10 +30,10 @@ describe('base publique', () => {
   });
 
   test('nomme sa source, sa licence, et la réserve sur l’édition', () => {
-    const [source] = facts.sources;
+    expect(facts.sources.map(({ id }) => id)).toEqual(['do-latin']);
+    const source = facts.sources.find(({ id }) => id === 'do-latin');
     if (source === undefined) throw new Error('aucune fiche dans la base');
-    expect(facts.sources).toHaveLength(1);
-    expect(source).toMatchObject({ id: 'do-latin', shortName: 'Divinum Officium', shortLicense: 'MIT' });
+    expect(source).toMatchObject({ shortName: 'Divinum Officium', shortLicense: 'MIT' });
     expect(describeEdition(source)).toBe('Édition : non établie, à contrôler avant publication.');
   });
 });

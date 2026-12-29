@@ -23,7 +23,7 @@ type LightLayerProps = {
   readonly marks: readonly ReadingMark[];
   readonly markIndex: number;
   readonly measures: LightMeasures;
-  /** Éclairer la partie lue. */
+  /** Éclairer la partie lue : nappe, halo et lampe. Sinon, le fil seul. */
   readonly isPartLit: boolean;
   readonly topInset: number;
   readonly scrollY: SharedValue<number>;
@@ -31,7 +31,7 @@ type LightLayerProps = {
 };
 
 /**
- * Lumière d'une page de lecture : nappe, halo, fil, nœuds, pastille, du fond vers le dessus. Elle se pose
+ * Lumière d'une page de lecture : nappe, halo, fil, lampe, du fond vers le dessus. Elle se pose
  * sous le texte, qui reste transparent. Pendant le défilement, seules trois translations changent.
  */
 export const LightLayer = memo(function LightLayer(props: LightLayerProps) {
@@ -46,25 +46,20 @@ export const LightLayer = memo(function LightLayer(props: LightLayerProps) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      {isPartLit && <PartGlows partId={partId} frames={measures.parts} scrollY={scrollY} />}
-      <Animated.View style={lampPoint}>
-        <LampHalo
-          color={color}
-          radius={column.haloRadius}
-          base={isPartLit ? 'blockLit' : 'background'}
-          ink={column.nearbyInk}
-        />
-      </Animated.View>
-      <ReadingThread
-        x={column.threadX}
-        trace={measures.trace}
-        marks={marks}
-        markIndex={markIndex}
-        topInset={topInset}
-      />
-      <Animated.View style={lampPoint}>
-        <LampDot color={color} size={column.lampSize} />
-      </Animated.View>
+      {isPartLit && (
+        <>
+          <PartGlows partId={partId} frames={measures.parts} scrollY={scrollY} />
+          <Animated.View style={lampPoint}>
+            <LampHalo color={color} radius={column.haloRadius} base="blockLit" ink={column.nearbyInk} />
+          </Animated.View>
+        </>
+      )}
+      <ReadingThread x={column.threadX} topInset={topInset} />
+      {isPartLit && (
+        <Animated.View style={lampPoint}>
+          <LampDot color={color} size={column.lampSize} />
+        </Animated.View>
+      )}
     </View>
   );
 });

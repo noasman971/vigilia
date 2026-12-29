@@ -23,6 +23,15 @@ export const findReachedMark = (
   place: number,
 ): number => findMarkBlocks(marks, blocks).findLastIndex((index) => index >= 0 && index <= place);
 
+/** Repère du bloc où la page s'ouvre : le dernier qui commence avant lui, ou le premier de la page. */
+export function findMarkAt(
+  { blocks, marks }: { readonly blocks: readonly ReadingBlock[]; readonly marks: readonly ReadingMark[] },
+  blockId: string | undefined,
+): string | null {
+  const place = blocks.findIndex((block) => block.id === blockId);
+  return (marks[findReachedMark(marks, blocks, place)] ?? marks[0])?.id ?? null;
+}
+
 /** Blocs de chaque partie qui a un repère. */
 export function findPartRanges(
   marks: readonly ReadingMark[],
@@ -36,6 +45,10 @@ export function findPartRanges(
   });
   return ranges;
 }
+
+/** Rang du dernier bloc du texte : ce qui suit la dernière partie (une touche) n'en est pas. -1 sans repère. */
+export const findLastTextBlock = (marks: readonly ReadingMark[], blocks: readonly ReadingBlock[]): number =>
+  Math.max(-1, ...[...findPartRanges(marks, blocks).values()].map(({ last }) => last));
 
 /** Partie d'un repère : lui-même, ou son parent. */
 export function findPartOf(
@@ -56,17 +69,26 @@ export function findReadPlace(marks: readonly ReadingMark[], markId: string | nu
   return { mark, part: part === mark ? null : part };
 }
 
-/** Partie voisine de celle du repère `markId`, ou `null` au bout de la page (la flèche se grise). */
-export function findNeighbourPart(
+/** Étape d'un repère : lui-même si les flèches s'y arrêtent (un psaume), sinon sa partie. */
+export const findStepOf = (
+  marks: readonly ReadingMark[],
+  mark: ReadingMark | undefined,
+): ReadingMark | undefined => (mark?.isStep === true ? mark : findPartOf(marks, mark));
+
+/**
+ * Étape voisine de celle du repère `markId`, ou `null` au bout de la page (la flèche se grise). Même ordre que la feuille
+ * des parties : de partie en partie, et de psaume en psaume dans celle qui en a plusieurs.
+ */
+export function findNeighbourStep(
   marks: readonly ReadingMark[],
   markId: string,
   direction: StepDirection,
 ): ReadingMark | null {
-  const parts = marks.filter((mark) => mark.parentId === null);
-  const current = findPartOf(
+  const steps = marks.filter(({ parentId, isStep }) => parentId === null || isStep === true);
+  const current = findStepOf(
     marks,
     marks.find((mark) => mark.id === markId),
   );
-  const index = parts.findIndex((part) => part.id === current?.id);
-  return index < 0 ? null : (parts[index + direction] ?? null);
+  const index = steps.findIndex((step) => step.id === current?.id);
+  return index < 0 ? null : (steps[index + direction] ?? null);
 }

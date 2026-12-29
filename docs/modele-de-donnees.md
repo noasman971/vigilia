@@ -1,7 +1,10 @@
 # Modèle de données
 
-État : phase 5 commencée ; dernier changement le 24 décembre 2026 (lot L0 : six gabarits des heures,
-empreinte `sha256:d29ade9c…` ; schéma inchangé). Schéma de la base de contenu, **version 2**. La version 1 est décidée par
+Ce document décrit deux schémas : la **base de contenu** (version 2, le latin du missel et du bréviaire), et la
+**bibliothèque** (version 1, les Bibles et les textes du chapelet, 26 décembre 2026 : section « La bibliothèque »).
+
+Base de contenu : dernier changement le 24 décembre 2026 (lot L0 : six gabarits des heures,
+empreinte `sha256:d29ade9c…` ; schéma inchangé). Schéma **version 2**. La version 1 est décidée par
 [l'ADR 0007](decisions/0007-schema-definitif-du-contenu.md) (section 2). La version 2 ajoute la table
 `temporal_substitutions` ([ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-messe.md),
 section 4.4).
@@ -20,6 +23,7 @@ Source de vérité : `CONTENT_DATABASE_SCHEMA_SQL` dans
 - Chaque construction écrit aussi un rapport à côté de la base : `public-report.json` ou
   `prive-report.json` (chiffres par corpus, exclusions, renvois introuvables, contrôle de langue).
 - Aucune base n'est versionnée : `.gitignore`, `verifier-droits` et la CI le contrôlent.
+- Les Bibles n'y sont pas : elles ont leur propre base, « La bibliothèque », plus bas.
 
 ## Schéma SQL, version 2
 
@@ -115,7 +119,8 @@ Une ligne par nom (`CONTENT_METADATA_NAMES`), valeurs en texte :
 
 ### `sources`
 
-Une ligne par fiche de `content/sources/` retenue pour cette base : copie de la fiche.
+Une ligne par fiche de `content/sources/` retenue pour cette base : copie de la fiche. Seules les sources de ses propres textes et de
+son calendrier y entrent (`divinum-officium.json`) ; celles de la bibliothèque ont leur place dans son document `sources`.
 
 | Colonne | Contenu |
 |---|---|
@@ -650,13 +655,82 @@ La base ne contient pas d'index FTS5 : `node:sqlite` de Node 22.14 n'a pas le mo
 - il ne garde que des mots repliés (sans accents, « i » pour « j ») et les numéros `texts.id` ;
 - son nom porte celui de la base de contenu, donc son MD5 : une autre base donne un autre index, et l'ancien est effacé.
 
+## La bibliothèque
+
+Seconde base, à part ([architecture.md](architecture.md), « La bibliothèque »). Source de vérité :
+`LIBRARY_DATABASE_SCHEMA` dans `packages/content-schema/src/library-schema.ts`, **version 1**, dans `PRAGMA user_version`.
+
+| Version | Chemin | Commande | Contenu |
+|---|---|---|---|
+| Publique | `content/build/bibliotheque.sqlite` | `npm run contenu:bibliotheque` | Les sources au statut `libre` ou `licence_ouverte`, et rien d'autre |
+| Privée | `content/private/bibliotheque.sqlite` | `npm run contenu:bibliotheque -- --prive` | Toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée** |
+
+Une seule construction pour les deux (`src/library/library-assembly.ts` du constructeur). Les textes viennent de deux dossiers, un
+sous-dossier par source : `content/bibliotheque/<id>/`, dans le dépôt, pour les sources que le propriétaire y a admises, et
+`content/private/bibliotheque/<id>/`, hors du dépôt, pour les autres. En CI et dans un clone, la publique n'a que les premières.
+Les deux bases sont ignorées par Git. Même schéma, cinq tables, toutes `WITHOUT ROWID` :
+
+| Table | Colonnes | Sens |
+|---|---|---|
+| `metadata` | `name` (clé), `value` | Une ligne : `kind`, « public » ou « private » |
+| `bibles` | `id` (clé), `position`, `name`, `detail`, `language`, `psalm_numbering`, `credit`, `source_id`, `rights_status` | Une ligne par Bible, dans l'ordre du choix. `language` : `la` ou `fr`. `psalm_numbering` : `vulgate` ou `hebrew`. `credit` : la mention que la licence demande, vide si elle n'en demande pas. `source_id` : fiche de `content/sources` |
+| `books` | `id` (clé), `position`, `name`, `latin_name`, `section`, `chapter_count` | Les livres, dans l'ordre de la Vulgate, communs à toutes les Bibles. `section` : `law`, `history`, `wisdom`, `prophets`, `gospels`, `acts-and-letters`, `revelation` |
+| `verses` | `bible`, `book`, `chapter`, `verse` (clé, à quatre), `text`, `ends_paragraph` | Un verset. `ends_paragraph` : 1 si un alinéa finit après lui |
+| `documents` | `name` (clé), `content` | Un document, en JSON : `devotions`, `rosaries`, `days`, `mass/…`, `commentary/<commentaire>/<livre>/<chapitre>`, `introduction/…`, `churches/…`, `map/…`, `sources` ; dans la privée, `rosary` aussi |
+
+Règles :
+
+- **`sources`** : une entrée par source, `id`, `name`, `authors`, `edition`, `url`, `license`, `rightsStatus`, `toProve` si la fiche
+  l'a, et `documents`, les documents qu'elle donne. `verifier-droits` la compare aux fiches ; l'app l'affiche.
+- **`rosaries` et `rosary`** sont deux documents : les chapelets pas à pas, et les textes des documents du propriétaire.
+- **`credit`** : la mention du fichier de la Bible ; à défaut, celle du catalogue (`library-sources.ts`). Elle suit un verset partagé.
+- **Le texte est celui de la source.** Les numéros des versets aussi : aucun n'est changé pour faire répondre deux Bibles.
+  Le signe d'alinéa de la Vulgate passe dans `ends_paragraph`. Un blanc (espace ou retour à la ligne) est remis entre deux
+  mots collés dans deux Bibles seulement, la néo-Crampon et la Vulgate, d'après une liste écrite (`src/library/glued-words.ts`
+  du constructeur). Fiches : `content/sources/bible-*.json`.
+- **Psaumes** : la néo-Crampon suit l'hébreu, les autres Bibles la Vulgate. L'app traduit le numéro
+  (`apps/mobile/src/library/psalm-numbers.ts`), la base garde celui de la source.
+- **`rosary`** : type `RosaryTexts` de l'app (`src/library/rosary-texts.ts`). Titres, fruits, passages et méditations des vingt
+  mystères, paroles des prières. Contrôlé champ par champ à l'ouverture.
+- **`rights_status`** recopie la fiche. `verifier-droits` compare les deux dans la version publique.
+- Pas d'empreinte dans la base : deux constructions depuis les mêmes sources donnent les mêmes octets, et la commande
+  affiche leur SHA-256. Pas de rapport écrit non plus : les comptes sont affichés.
+
+Mesuré sans le français de la messe, la liste des villes ni le fond de carte, absents de ce poste : la publique le 29 décembre 2026, la
+privée le 28. D'un clone, sans les églises : 6 sources, 4 329 documents, les trois mêmes Bibles, 61 972 480 octets.
+
+| | Publique | Privée |
+|---|---|---|
+| Sources, documents | 9, 4 409 | 20, 5 866 |
+| Bibles, dans l'ordre du choix | Fillion, Crampon (1894), Glaire | Fillion, Vulgate, Tours, Crampon (1894), Glaire, Néo-Crampon |
+| Versets | 35 808, 35 730, 35 815 | 35 808, 35 809, 35 806, 35 730, 35 815, 35 530 |
+| Taille | 71 458 816 octets | 101 941 248 octets |
+
+### Fichiers de la bibliothèque
+
+Des JSON, dans `content/bibliotheque/<id>/` ou `content/private/bibliotheque/<id>/` et leurs sous-dossiers. Un fichier porte une ou
+plusieurs de ces clés ; une autre clé, un dossier absent du catalogue, un dossier du dépôt qui n'y est pas admis, ou une source
+présente dans les deux, arrête la construction.
+
+| Clé | Contenu |
+|---|---|
+| `bible` | Une Bible : `id`, `position` (son rang dans le choix), `name`, `detail`, `language`, `psalmNumbering`, `credit` |
+| `verses` | Un livre : `bible`, `book`, et `chapters`, `{ chapitre : { verset : texte } }`. « ¶ » à la fin d'un verset : un alinéa finit là |
+| `documents` | Des documents entiers, par nom : `commentary/fillion/gn/1` |
+| `parts` | La part d'un document que plusieurs sources font ensemble : `devotions`, `rosaries` |
+
+- Dans une citation des Pères (`[auteur, ouvrage, texte]`), un saut de ligne dans le texte ouvre un alinéa de la même citation. Un
+  auteur vide veut dire que le nom n'est pas connu : on ne le devine pas.
+- La clé d'un commentaire est le premier verset du passage. Quand une note de Fillion commence par un intervalle de versets, sa clé
+  est le premier de cet intervalle, dans son chapitre.
+
 ## Fiches de sources et manifeste des actifs
 
 Fichiers JSON versionnés dans `content/sources/`, validés par zod (`@vigilia/content-schema`). Un
 champ inconnu est refusé.
 
 - `<id>.json` : fiche d'une source. Champs `id`, `name`, `authors`, `edition`, `url`, `license`,
-  `rightsStatus`, `proof`, `digitalFile`, `note` ; facultatifs `repositoryRightsStatus` et `review`
+  `rightsStatus`, `proof`, `digitalFile`, `note` ; facultatifs `toProve` et `review`
   (`reviewer`, `reviewedOn`). `id` égale le nom du fichier ; `assets` est réservé.
 - `assets.json` : `{ "assets": [...] }`, chaque actif avec `path`, `origin`, `license`, `rightsStatus`,
   `proof`, `sha256`.
@@ -678,12 +752,22 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
 - `compareContentDatabases` lit les schémas 0 (phase 0, noms français), 1 et 2. Il compare
   `temporal_substitutions` quand la référence l'a ; face à une référence aux schémas 0 ou 1, les lignes
   du candidat sont comptées sans être comparées.
+- **Bibliothèque** : même règle, avec `LIBRARY_DATABASE_SCHEMA_VERSION`. Elle se reconstruit et se remplace seule. Changer son
+  schéma : le SQL et la version, le constructeur, l'app (`src/library/open-library.ts`, qui ne compile plus si la version
+  diffère), ce document, dans la même PR. Les anciennes copies sont refusées par `contenu:app` et par `verifier-droits`.
 - **Réglages et position de lecture** (phase 3) : base `preferences` d'`expo-sqlite/kv-store`, hors de la base de
-  contenu. Trois clés, en JSON : `settings.v1`, `reading-position.v1` et `theme-before-church.v1` (thème à rendre en
-  quittant « Église »). Une valeur illisible est ignorée.
-- **Autres données de l'utilisateur** (neuvaines, notes, surlignages) : seconde base SQLite, jamais mêlée au
-  contenu, avec migrations testées depuis chaque version publiée. **À venir** (phases 6 à 8). Une clé qui
-  disparaît laissera une annotation orpheline, montrée comme « texte introuvable ».
+  contenu et de la bibliothèque. Une valeur par clé, en JSON : `settings.v1`, `reading-position.v1`, `hour-place.v1`,
+  `rosary-place.v1`, et `theme-before-church.v1` (thème à rendre en quittant « Église »). Une valeur illisible est ignorée.
+- **Autres données de l'utilisateur**, dans la même base `preferences` : neuvaines (`novenas.v1`), rappels
+  (`reminders.v1`, format prêt, aucun rappel posé), écran « Moi » (`personal.v1`), surlignages, signets et notes de la Bible
+  (`bible-notes.v2`, qui reprend `bible-notes.v1`). La sauvegarde porte les réglages, les rappels, les neuvaines,
+  `personal.v1` et `bible-notes.v2` (`apps/mobile/src/backup`) ; un fichier d'avant le 26 décembre 2026 n'a pas ces deux-là.
+- **Lectio, examen, cahier, églises** (28 décembre 2026) : `diary.v1` (lectio, commentaire choisi, rappel de confession, lieu d'où l'on
+  cherche), et `churches-update.v1` (derniers horaires reçus de Confessio). L'examen, le cahier et la date de confession vont dans le
+  coffre chiffré de l'ADR 0013 ; là où le téléphone n'en a pas encore (build Android), ils restent dans `diary.v1`. `vault-erasure.v1`
+  retient un effacement du coffre à finir. Ce que la sauvegarde en prend : `docs/vie-privee.md`.
+- **Notes liées aux textes liturgiques, carnet** : autre base SQLite, avec migrations testées depuis chaque version
+  publiée. **À venir** (phase 8). Une clé qui disparaît laissera une annotation orpheline, montrée comme « texte introuvable ».
 
 ## Limites de la version 2
 

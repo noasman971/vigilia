@@ -15,13 +15,23 @@ import type { TokenResolver } from '@vigilia/text-markup';
 import { hasGloriaInCollectPart } from '../../liturgy/moved-gloria.ts';
 import {
   buildDisplayBlocks,
-  describeMissingPassage,
   type DisplayBlock,
   type DisplaySettings,
-  type PartNature,
+  type PrayerPart,
 } from '../../prayer-text/display-blocks.ts';
+import {
+  createMissingBlock,
+  findPlace,
+  hasOnlyTitle,
+  insertLine,
+  isHiddenBySettings,
+  LINE_SPACE_EM,
+  type OmissionBlock,
+} from '../../prayer-text/placed-lines.ts';
 import { writeSignLegend } from '../../prayer-text/sign-legend.ts';
-import type { ReadingBlock, ReadingMark } from '../../reading/reading-types.ts';
+import type { ReadingMark } from '../../reading/reading-types.ts';
+import { listDistinctSources } from '../../sheets/part-sources.ts';
+import type { ReadingPart } from '../../sheets/parts-list.ts';
 import { lacksGradual } from './lone-tracts.ts';
 import { listPlacedMarks, type PlacedMark } from './mass-marks.ts';
 import { createTokenResolver, readMassPart, type PlacedOmission } from './mass-passages.ts';
@@ -33,32 +43,13 @@ import {
 } from './omission-lines.ts';
 import { nameFullText, nameMassPart, type PartNames } from './part-names.ts';
 
-/** Ligne courte à la place de ce qui ne se dit pas. */
-export type OmissionBlock = ReadingBlock & {
-  readonly kind: 'omission';
-  /** Blanc avant la ligne, en corps du texte prié. */
-  readonly spaceBefore: number;
-  readonly text: string;
-  readonly spoken: string;
-};
-
 /** Bloc de la page. */
 export type MassPageBlock = DisplayBlock | OmissionBlock;
 
-/** Partie, telle que la feuille des parties et celle de la source la montrent. */
-export type MassPagePart = {
-  /** `partId` de ses blocs, et `id` de son repère. */
-  readonly id: string;
+/** Partie de la messe. Son `id` est le `partId` de ses blocs, et l'`id` de son repère si elle est dite. */
+export type MassPagePart = ReadingPart & {
   readonly key: MassPartKey;
-  readonly title: string;
   readonly latinTitle: string | null;
-  readonly nature: PartNature;
-  /** Vrai : la partie entière est omise. Elle a une ligne dans la page, et pas de repère. */
-  readonly isOmitted: boolean;
-  /** Ce que la feuille des parties en dit alors (« pas aujourd'hui ») ; `null` si la partie est dite. */
-  readonly omittedWords: string | null;
-  /** Textes lus, sans doublon, dans l'ordre ; vide si la partie est omise. */
-  readonly sources: readonly TextSource[];
 };
 
 /** Page entière. Un Gloria dit plus loin n'a que sa ligne : ses blocs n'ont pas de partie dans `parts`. */
@@ -66,6 +57,12 @@ export type MassPage = {
   readonly parts: readonly MassPagePart[];
   readonly blocks: readonly MassPageBlock[];
   readonly marks: readonly ReadingMark[];
+};
+
+/** Réglages qui changent la page de la messe. */
+export type MassPageSettings = DisplaySettings & {
+  /** Faux : ni les prières de Léon XIII, ni la ligne qui les dirait omises. */
+  readonly showLowMassPrayers?: boolean;
 };
 
 /** Partie prête : ses blocs, ses repères. */
@@ -82,9 +79,6 @@ type PageContext = {
   readonly settings: DisplaySettings;
 };
 
-/** Blancs avant une omission, en corps du texte : la ligne qui remplace une partie, celle qui est dedans. */
-const SPACE_EM = { omittedPart: 2, line: 0.7 } as const;
-
 const COMMUNION_OF_THE_FAITHFUL = 'Communion des fidèles';
 
 function createOmissionBlock(
@@ -92,36 +86,14 @@ function createOmissionBlock(
   { item }: Pick<MassOmission, 'item'>,
   text: string,
 ): OmissionBlock {
-  const spaceBefore = item === 'part' ? SPACE_EM.omittedPart : SPACE_EM.line;
+  const spaceBefore = item === 'part' ? LINE_SPACE_EM.omittedPart : LINE_SPACE_EM.line;
   const place = { id: `${key}-omission-${item}`, partId: key, isPartTitle: false };
   return { ...place, kind: 'omission', spaceBefore, text, spoken: text };
 }
 
 /** Un trait sans son graduel : le manque se dit au-dessus, le trait reste tel quel. */
-function createMissingGradualBlock({ key, title }: MassPart): MassPageBlock {
-  const { title: name } = nameMassPart({ key, title });
-  const place = { id: `${key}-missing`, partId: key, isPartTitle: false, spaceBefore: SPACE_EM.line };
-  return { ...place, kind: 'missing', name, spoken: describeMissingPassage(name) };
-}
-
-/** Rang du texte d'où vient un bloc (`canon-12`, `canon-12-nature`) ; -1 pour un titre ou une omission. */
-export const readRank = ({ id, partId }: ReadingBlock): number =>
-  Number(/^-(\d+)(?:-(?:nature|voices))?$/.exec(id.slice(partId.length))?.[1] ?? -1);
-
-/** Place, parmi les blocs montrés, du texte de rang `rank`, ou de ce qui le suit s'il est masqué. */
-function findPlace(blocks: readonly ReadingBlock[], rank: number): number {
-  const place = blocks.findIndex((block) => readRank(block) >= rank);
-  return place < 0 ? blocks.length : place;
-}
-
-/** Pose une ligne de l'app entre deux blocs. Le premier bloc d'une partie n'a pas de blanc avant lui. */
-function insertLine(blocks: MassPageBlock[], place: number, line: MassPageBlock): void {
-  const next = blocks[place];
-  const isFirst = blocks[place - 1]?.isPartTitle ?? true;
-  if (next !== undefined)
-    blocks.splice(place, 1, { ...next, spaceBefore: Math.max(next.spaceBefore, SPACE_EM.line) });
-  blocks.splice(place, 0, isFirst ? { ...line, spaceBefore: 0 } : line);
-}
+const createMissingGradualBlock = ({ key, title }: MassPart): MassPageBlock =>
+  createMissingBlock(`${key}-missing`, key, nameMassPart({ key, title }).title);
 
 /** Pose à leur place les lignes d'omission, et le graduel que la base n'a pas. */
 function insertLines(
@@ -157,18 +129,11 @@ function createSubMarks(
   return [...marks].sort(([left], [right]) => left - right).map(([, mark]) => mark);
 }
 
-/** Textes lus par une partie, sans doublon. Les lignes de l'Ordo ne se montrent pas. */
-function listSources({ blocks }: MassPart): TextSource[] {
-  const sources = new Map<string, TextSource>();
-  for (const item of blocks.flatMap(({ items }) => items)) {
-    if (item.kind === 'omission') continue;
-    for (const { domain, file, section, variantCondition } of item.sources) {
-      const key = [domain, file, section, variantCondition].join('|');
-      if (!sources.has(key)) sources.set(key, { domain, file, section, variantCondition });
-    }
-  }
-  return [...sources.values()];
-}
+/** Textes lus par une partie. */
+const listSources = ({ blocks }: MassPart): TextSource[] =>
+  listDistinctSources(
+    blocks.flatMap(({ items }) => items).flatMap((item) => (item.kind === 'omission' ? [] : item.sources)),
+  );
 
 function buildOmittedPart(
   part: MassPart,
@@ -193,7 +158,10 @@ const buildMovedGloria = (part: MassPart, omission: MassOmission): BuiltPart => 
   marks: [],
 });
 
-/** Partie dite, ou `null` s'il n'en reste rien : la messe chrismale n'a qu'une rubrique avant l'introït. */
+/**
+ * Partie dite. Vide, elle se dit manquante : jamais elle ne disparaît sans un mot. `null` si rien n'y manque : elle n'a
+ * que des rubriques, et les réglages les masquent (messe chrismale, avant l'introït), ou rien ne s'y dit ce jour-là.
+ */
 function buildSaidPart(
   part: MassPart,
   names: PartNames,
@@ -202,10 +170,14 @@ function buildSaidPart(
   const { key } = part;
   const { passages, omissions } = readMassPart(part, resolve);
   const heading = { ...names, titleLanguage: 'fr', signLegend: null } as const;
-  const display = buildDisplayBlocks({ id: key, heading, isCanon: key === 'canon', passages }, settings);
-  const blocks = insertLines(display, omissions, part, mass);
+  const prayer: PrayerPart = { id: key, heading, isCanon: key === 'canon', passages };
+  const blocks = insertLines(buildDisplayBlocks(prayer, settings), omissions, part, mass);
   const [title] = blocks;
-  if (title?.kind !== 'partTitle' || blocks.length === 1) return null;
+  if (title?.kind !== 'partTitle') return null;
+  if (hasOnlyTitle(blocks)) {
+    if (omissions.length > 0 || isHiddenBySettings(prayer, settings)) return null;
+    blocks.push(createMissingBlock(`${key}-missing`, key));
+  }
   const placedMarks = listPlacedMarks(
     key,
     passages.flatMap((passage) => passage.blocks),
@@ -234,20 +206,22 @@ function addSignLegend(blocks: readonly MassPageBlock[]): readonly MassPageBlock
  * Construit la page d'une messe.
  * @param mass Messe composée par le moteur (`AppEngine.ordinary`).
  * @param texts Textes de la base, pour un jeton que le moteur aurait laissé.
- * @param settings Rubriques, numéros de versets, noms du pape et de l'évêque.
+ * @param settings Rubriques, numéros de versets, noms du pape et de l'évêque, prières après la messe basse.
  * @param isToday Vrai si la page suit le jour du téléphone. Sans lui, les lignes parlent de « cette messe ».
- * @returns Parties, blocs et repères. Une partie dont les réglages ne laissent rien n'y est pas.
+ * @returns Parties, blocs et repères. Une partie dont les réglages ne laissent rien n'y est pas ; une partie vide y est,
+ *   dite manquante.
  */
 export function buildMassPage(
   mass: ComposedOrdinary,
   texts: TextLookup,
-  settings: DisplaySettings,
+  settings: MassPageSettings,
   isToday = false,
 ): MassPage {
   const omitting: OmittingMass = { massNumber: mass.massNumber, isToday };
   const context: PageContext = { mass: omitting, resolve: createTokenResolver(texts), settings };
   const isGloriaMoved = hasGloriaInCollectPart(mass);
   const built = mass.parts
+    .filter(({ key }) => key !== 'leonine-prayers' || settings.showLowMassPrayers !== false)
     .map((part) => {
       const names = mass.isFullText ? nameFullText(mass.date) : nameMassPart(part);
       if (part.omission === null) return buildSaidPart(part, names, context);

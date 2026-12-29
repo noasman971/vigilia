@@ -8,10 +8,6 @@ import { capitalize, COLOR_NAMES, formatColorName } from '../ui/liturgical-words
 import { nameCelebration } from './celebration-name.ts';
 import type { ColorView, DayView, MassSummary } from './day-view.ts';
 
-const NO_BREAK_SPACE = String.fromCharCode(0xa0);
-/** Entre deux faits d'une même ligne : le point reste au bout de la sienne, jamais en tête de la suivante. */
-export const FACT_SEPARATOR = `${NO_BREAK_SPACE}· `;
-
 /** Une ligne : sa pastille et ses mots. */
 export type ColorLine = {
   readonly color: LiturgicalColor;
@@ -116,6 +112,13 @@ export function describeColorLines(
   return [...office, ...describeMassLines(day)];
 }
 
+/** Ligne de couleur d'une heure de l'office : « Blanc » ; `null` sans couleur calculée. */
+export function describeOfficeColorLine(view: ColorView | null): ColorLine | null {
+  if (view === null) return null;
+  const text = capitalize(describeColors(view, 'Office'));
+  return { color: startColor(view), allowedColor: view.allowedColor, text };
+}
+
 /** Ligne de couleur d'une messe seule : « Noir, puis violet à la communion » ; `null` sans couleur calculée. */
 export function describeMassColorLine(
   mass: Pick<MassSummary, 'color' | 'isFullText'>,
@@ -124,12 +127,4 @@ export function describeMassColorLine(
   if (mass.color === null) return null;
   const text = capitalize(describeColors(mass.color, nameCelebration(mass, dayOfWeek)));
   return { color: startColor(mass.color), allowedColor: mass.color.allowedColor, text };
-}
-
-/**
- * Couleur de la lampe d'Aujourd'hui : celle du jour. Le Vendredi saint, c'est le violet de l'office (maquette C) ;
- * la page de l'action liturgique, qui commence en noir, a sa lampe éteinte.
- */
-export function selectLampColor(day: Pick<DayView, 'color'>): LiturgicalColor | null {
-  return day.color === null ? null : startColor(day.color);
 }

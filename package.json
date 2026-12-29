@@ -23,6 +23,8 @@
     "contenu": "npm run contenu -w @vigilia/content-builder --",
     "contenu:sources": "npm run contenu:sources -w @vigilia/content-builder --",
     "contenu:construire": "npm run contenu:construire -w @vigilia/content-builder --",
+    "contenu:bibliotheque": "npm run contenu:bibliotheque -w @vigilia/content-builder --",
+    "contenu:eglises": "npm run contenu:eglises -w @vigilia/content-builder --",
     "contenu:comparer": "npm run contenu:comparer -w @vigilia/reference-comparison --",
     "contenu:non-regression": "npm run contenu:non-regression -w @vigilia/reference-comparison --",
     "liturgie:oracle": "npm run liturgie:oracle -w @vigilia/reference-comparison --",

@@ -1,0 +1,11 @@
+{
+ "bible": {
+  "id": "fillion",
+  "position": 1,
+  "name": "Bible Fillion",
+  "detail": "Français, 1922-1925",
+  "language": "fr",
+  "psalmNumbering": "vulgate",
+  "credit": ""
+ }
+}

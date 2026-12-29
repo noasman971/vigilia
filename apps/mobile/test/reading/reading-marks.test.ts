@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findReachedMark, findReadPlace } from '../../src/reading/reading-marks.ts';
+import { findLastTextBlock, findReachedMark, findReadPlace } from '../../src/reading/reading-marks.ts';
 import type { ReadingMark } from '../../src/reading/reading-types.ts';
 
 const introit: ReadingMark = { id: 'introit', title: 'Introït', titleLanguage: 'fr', parentId: null };
@@ -44,6 +44,12 @@ describe('le repère d’un bloc', () => {
     expect([0, 1, 2, 3, 4, 5, 6].map((place) => findReachedMark(marks, blocks, place))).toEqual([
       ...[-1, 0, 0, 1, 1, 2, 2],
     ]);
+  });
+
+  it('la fin du texte est le dernier bloc d’une partie, pas la touche qui le suit', () => {
+    expect(findLastTextBlock(marks, [...blocks, block('end-nextHour', 'end')])).toBe(6);
+    // Le début d'une longue page, montré seul, n'a pas de repères : on n'en connaît pas la fin.
+    expect(findLastTextBlock([], blocks)).toBe(-1);
   });
 
   it('ne compte pas un repère sans bloc', () => {

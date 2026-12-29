@@ -2,8 +2,6 @@ import { StyleSheet, View, type ViewProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSettings } from '../preferences/settings-context';
 import { useAppTheme } from '../theme/app-theme';
-import { SPACE } from '../theme/tokens';
-import { AppText } from './app-text';
 
 /**
  * Écran entier au fond du thème : aucune image blanche ou grise entre deux écrans. Ses enfants sont posés entre
@@ -36,19 +34,4 @@ export function BelowStatusBar({ style, ...rest }: ViewProps) {
   return <View {...rest} style={[styles.screen, { marginTop: top }, style]} />;
 }
 
-/** Grand titre d'un écran, dans `BelowStatusBar` ; il laisse au fil sa marge. */
-export function ScreenTitle({ children }: { readonly children: string }) {
-  const sides = useThreadMargins();
-  return (
-    <View style={[styles.title, sides]}>
-      <AppText type="day" heading>
-        {children}
-      </AppText>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  title: { paddingTop: SPACE[10], paddingBottom: SPACE[5] },
-});
+const styles = StyleSheet.create({ screen: { flex: 1 } });

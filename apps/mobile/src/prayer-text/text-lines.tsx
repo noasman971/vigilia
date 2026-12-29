@@ -1,6 +1,9 @@
 /** Blocs d'un seul paragraphe : rubrique, référence, titre de mémoire, consécration, titre de section. */
 import { StyleSheet, Text, View } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
+import { SPACE } from '../theme/tokens';
+import { FONT } from '../theme/typography';
+import { AppText } from '../ui/app-text';
 import { NatureWord } from './nature-word';
 import { usePrayerMetrics } from './prayer-metrics';
 import { toStyleSize } from './prayer-size';
@@ -10,7 +13,7 @@ import { selectTitleFamily } from './title-family';
 
 const LEADING = { rubric: 1.36, reference: 1.3, consecration: 1.5, heading: 1.2 } as const;
 /** Corps d'un titre de section, en part de celui du texte. */
-const HEADING_RATIO = 1.18;
+const HEADING_RATIO = 0.8;
 
 type RunsProps = { readonly runs: readonly PrayerRun[] };
 
@@ -21,30 +24,26 @@ export function RubricParagraph({ runs }: RunsProps) {
 
 type ReferenceLineProps = {
   readonly text: string;
-  /** Origine du texte qui suit, écrite à gauche sur la même ligne. */
+  /** Origine du texte qui suit, écrite sur la même ligne. */
   readonly nature: 'proper' | 'ordinary' | null;
 };
 
-/** Référence biblique, à droite. */
+/** Référence biblique, en rouge ; l'origine du texte la suit. */
 export function ReferenceLine({ text, nature }: ReferenceLineProps) {
   const base = RUN_STYLES.reference;
-  const reference = (
-    <RunText runs={[{ ...base, text }]} base={base} leading={LEADING.reference} style={styles.reference} />
-  );
+  const reference = <RunText runs={[{ ...base, text }]} base={base} leading={LEADING.reference} />;
   if (nature === null) return reference;
   return (
     <View style={styles.row}>
-      <NatureWord nature={nature} />
       {reference}
+      <NatureWord nature={nature} />
     </View>
   );
 }
 
-/** Ligne centrée au-dessus d'un texte : mémoire, titre de la préface. */
+/** Ligne au-dessus d'un texte : mémoire, titre de la préface. */
 export function CaptionLine({ runs }: RunsProps) {
-  return (
-    <RunText runs={runs} base={RUN_STYLES.caption} textBreakStrategy="balanced" style={styles.centered} />
-  );
+  return <RunText runs={runs} base={RUN_STYLES.caption} />;
 }
 
 /** Paroles de la consécration. */
@@ -65,33 +64,43 @@ export function ConsecrationText({ runs }: RunsProps) {
   );
 }
 
-/** Titre à l'intérieur d'une partie (« Sequentia »). */
-export function SectionHeading({ text }: { readonly text: string }) {
+type SectionHeadingProps = { readonly text: string; readonly latinTitle?: string | undefined };
+
+/** Titre à l'intérieur d'une partie (« Sequentia », « Psaume 4 »). Le titre latin se lit dessous, comme sous une partie. */
+export function SectionHeading({ text, latinTitle }: SectionHeadingProps) {
   const metrics = usePrayerMetrics();
-  const { colors } = useAppTheme();
+  const { name: themeName, colors } = useAppTheme();
   const size = metrics.size * HEADING_RATIO;
   return (
-    <Text
-      allowFontScaling={false}
-      textBreakStrategy="balanced"
-      style={[
-        styles.heading,
-        {
-          color: colors.ink,
-          fontFamily: selectTitleFamily(text),
-          fontSize: toStyleSize(size, metrics),
-          lineHeight: toStyleSize(size * LEADING.heading, metrics),
-        },
-      ]}
-    >
-      {text}
-    </Text>
+    <>
+      <Text
+        // Une vue neuve à chaque thème : voir `AppText`.
+        key={themeName}
+        allowFontScaling={false}
+        textBreakStrategy="balanced"
+        style={[
+          styles.heading,
+          {
+            color: colors.ink,
+            fontFamily: selectTitleFamily(text),
+            fontSize: toStyleSize(size, metrics),
+            lineHeight: toStyleSize(size * LEADING.heading, metrics),
+          },
+        ]}
+      >
+        {text}
+      </Text>
+      {latinTitle !== undefined && (
+        <AppText type="small" family={FONT.textItalic} tone="inkSoft" language="la">
+          {latinTitle}
+        </AppText>
+      )}
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  reference: { textAlign: 'right', flexShrink: 1 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: SPACE[2] },
   centered: { textAlign: 'center' },
-  heading: { textAlign: 'center', includeFontPadding: false, overflow: 'visible' },
+  heading: { includeFontPadding: false, overflow: 'visible' },
 });

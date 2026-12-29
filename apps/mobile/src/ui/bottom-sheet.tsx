@@ -16,25 +16,28 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 import type { ScreenShape } from '../layout/screen-shape';
-import { describeTiming } from '../light/motion';
+import { describeSlide } from '../light/motion';
 import { useSettings } from '../preferences/settings-context';
 import { useBars } from '../reading/bars-context';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../theme/tokens';
-import { FONT } from '../theme/typography';
 import { AppText } from './app-text';
-import { Touchable } from './touchable';
+import { useKeyboardHeight } from './keyboard-room';
+import { RoundButton } from './pills';
 
-/** `half` : le texte reste visible au-dessus, sans voile. `tall` : liste ou lecture, page voilée. */
-export type SheetVariant = 'half' | 'tall';
+/**
+ * `half` : la page reste visible au-dessus, sans voile. `tall` : liste ou lecture, page voilée. `full` : un champ à
+ * remplir ; toute la hauteur, le champ en haut. Ailleurs, le clavier le couvrirait : une fenêtre `Modal` bord à bord ne se
+ * réduit pas sous Android, et iOS pose le clavier par-dessus.
+ */
+export type SheetVariant = 'half' | 'tall' | 'full';
 
 /** Hauteur au plus, en part de l'écran. Sur un écran bas, une moitié ne montrerait rien. */
-const MAX_HEIGHT = { half: '50%', tall: '82%', tallOnTablet: '70%', short: '92%' } as const;
-/** Voile de la page : le fond du thème à 72 %, écrit en fin de « #rrggbb ». */
-const VEIL_ALPHA = 'b8';
-const ENTRY_TRAVEL = 24;
+const MAX_HEIGHT = { half: 0.6, tall: 0.84, tallOnTablet: 0.7, short: 0.92 } as const;
+/** Voile de la page, et ombre d'une feuille sans voile : la couleur de la barre, suivie de son opacité. */
+const VEIL_ALPHA = '77';
+const SHADOW_ALPHA = '44';
 const TABLET_WIDTH = 480;
-const CLOSE_HEIGHT = 56;
 /** Toutes : par défaut, une fenêtre `Modal` ne s'ouvre que droite sur iPhone. */
 const SHEET_ORIENTATIONS: NonNullable<ModalProps['supportedOrientations']> = [
   'portrait',
@@ -45,7 +48,7 @@ const SHEET_ORIENTATIONS: NonNullable<ModalProps['supportedOrientations']> = [
 
 export type BottomSheetProps = {
   readonly visible: boolean;
-  /** Dit à l'ouverture. À l'écran pour `tall` ; pour le seul lecteur d'écran sinon, faute de place. */
+  /** En haut de la feuille, à côté de la croix ; dit à l'ouverture. */
   readonly title: string;
   readonly titleLanguage?: 'fr' | 'la';
   readonly variant: SheetVariant;
@@ -64,8 +67,10 @@ export type BottomSheetProps = {
 export function BottomSheet(props: BottomSheetProps) {
   const { visible, title, titleLanguage = 'fr', variant, onClose, onClosed, scrollRef, children } = props;
   const { colors, margins } = useAppTheme();
+  const { bottom } = useSafeAreaInsets();
   const { isMounted, motion, opacity } = useSheetMotion(visible);
   const frame = useSheetFrame(variant);
+  const keyboard = useKeyboardHeight(variant === 'full');
   const titleRef = useRef<HostInstance>(null);
   useSteadyBars(visible);
   useClosedCall(isMounted, onClosed);
@@ -86,9 +91,9 @@ export function BottomSheet(props: BottomSheetProps) {
       onShow={focusTitle}
       onDismiss={onClosed}
     >
-      {variant === 'tall' && (
+      {variant !== 'half' && (
         <Animated.View
-          style={[StyleSheet.absoluteFill, { backgroundColor: colors.background + VEIL_ALPHA }, opacity]}
+          style={[StyleSheet.absoluteFill, { backgroundColor: colors.rim + VEIL_ALPHA }, opacity]}
         />
       )}
       {/* Muette pour le lecteur d'écran : « Fermer » et le bouton retour lui suffisent. */}
@@ -98,46 +103,39 @@ export function BottomSheet(props: BottomSheetProps) {
         onPress={onClose}
         style={StyleSheet.absoluteFill}
       />
-      <Animated.View accessibilityViewIsModal onAccessibilityEscape={onClose} style={[frame, motion]}>
-        <ScrollView
-          ref={scrollRef}
-          style={styles.scroll}
-          contentContainerStyle={[styles.content, { paddingHorizontal: margins.margin }]}
-        >
-          <AppText
-            ref={titleRef}
-            type="block"
-            heading
-            language={titleLanguage}
-            style={variant === 'tall' ? styles.title : styles.spokenTitle}
-          >
+      <Animated.View
+        testID="bottom-sheet"
+        accessibilityViewIsModal
+        onAccessibilityEscape={onClose}
+        style={[frame, motion]}
+      >
+        <View style={[styles.header, { paddingLeft: margins.margin }]}>
+          <AppText ref={titleRef} type="block" heading language={titleLanguage} style={styles.title}>
             {title}
           </AppText>
+          <RoundButton icon="close" label="Fermer" onPress={onClose} />
+        </View>
+        <ScrollView
+          testID="sheet-scroll"
+          ref={scrollRef}
+          style={styles.scroll}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={[
+            styles.content,
+            { paddingHorizontal: margins.margin, paddingBottom: SPACE[6] + bottom + keyboard },
+          ]}
+        >
           {children}
         </ScrollView>
-        <CloseButton onPress={onClose} />
       </Animated.View>
     </Modal>
   );
 }
 
-function CloseButton({ onPress }: { readonly onPress: () => void }) {
-  const { colors } = useAppTheme();
-  const { bottom } = useSafeAreaInsets();
-  return (
-    <View style={[styles.closeRow, { borderColor: colors.hairline, paddingBottom: bottom }]}>
-      <Touchable onPress={onPress} style={styles.close}>
-        <AppText type="ui" family={FONT.textSemiBold}>
-          Fermer
-        </AppText>
-      </Touchable>
-    </View>
-  );
-}
-
-/** Entrée et sortie. La fenêtre reste montée jusqu'à la fin de la sortie. */
+/** Entrée et sortie : la feuille monte du bas de l'écran. La fenêtre reste montée jusqu'à la fin de la sortie. */
 function useSheetMotion(visible: boolean) {
-  const { duration } = useAppTheme();
+  const { duration, shape } = useAppTheme();
+  const travel = shape.height;
   const [isMounted, setMounted] = useState(visible);
   const progress = useSharedValue(0);
   if (visible && !isMounted) setMounted(true);
@@ -145,15 +143,14 @@ function useSheetMotion(visible: boolean) {
   useEffect(() => {
     const target = visible ? 1 : 0;
     progress.set(
-      withTiming(target, describeTiming(duration.medium), (isFinished) => {
+      withTiming(target, describeSlide(duration.page), (isFinished) => {
         if (isFinished === true && target === 0) scheduleOnRN(setMounted, false);
       }),
     );
-  }, [visible, duration.medium, progress]);
+  }, [visible, duration.page, progress]);
 
   const motion = useAnimatedStyle(() => ({
-    opacity: progress.get(),
-    transform: [{ translateY: (1 - progress.get()) * ENTRY_TRAVEL }],
+    transform: [{ translateY: (1 - progress.get()) * travel }],
   }));
   const opacity = useAnimatedStyle(() => ({ opacity: progress.get() }));
   return { isMounted, motion, opacity };
@@ -178,27 +175,32 @@ function useSteadyBars(visible: boolean) {
 }
 
 /**
- * Cadre : un seul grand coin rond, du côté du fil ; sur tablette, une colonne sous le pouce. Le contenu s'écarte
+ * Cadre aux coins ronds ; sur tablette, une colonne sous le pouce. Le contenu s'écarte
  * de l'encoche des bords que le cadre touche.
  */
 function useSheetFrame(variant: SheetVariant): ViewStyle {
   const { colors, shape } = useAppTheme();
   const { settings } = useSettings();
-  const { left, right } = useSafeAreaInsets();
+  const { top, left, right } = useSafeAreaInsets();
   const isLeftHand = settings.hand === 'left';
   return {
     ...styles.sheet,
     paddingLeft: shape.isWide && !isLeftHand ? 0 : left,
     paddingRight: shape.isWide && isLeftHand ? 0 : right,
-    ...(isLeftHand ? styles.roundRight : styles.roundLeft),
     ...(shape.isWide && (isLeftHand ? styles.columnLeft : styles.columnRight)),
-    maxHeight: selectMaxHeight(variant, shape),
-    backgroundColor: colors.blockLit,
-    borderColor: colors.contour,
+    // En dp, jamais en « % » : Android ouvre la fenêtre sans la place des barres, puis l'agrandit, et la feuille ne
+    // reprendrait sa part qu'au premier changement de son contenu. Elle montait alors sous le doigt.
+    ...(variant === 'full'
+      ? // Tenue par le haut : si l'écran se réduit devant le clavier, le champ ne descend pas dessous.
+        { top, bottom: 'auto', height: Math.round(shape.height - top) }
+      : { maxHeight: Math.round(shape.height * selectHeightShare(variant, shape)) }),
+    backgroundColor: colors.background,
+    borderColor: colors.hairline,
+    ...(variant === 'half' && { boxShadow: `0 -10px 34px ${colors.rim}${SHADOW_ALPHA}` }),
   };
 }
 
-function selectMaxHeight(variant: SheetVariant, shape: ScreenShape) {
+function selectHeightShare(variant: Exclude<SheetVariant, 'full'>, shape: ScreenShape): number {
   if (shape.isShort) return MAX_HEIGHT.short;
   if (variant === 'half') return MAX_HEIGHT.half;
   return shape.isTablet ? MAX_HEIGHT.tallOnTablet : MAX_HEIGHT.tall;
@@ -212,16 +214,22 @@ const styles = StyleSheet.create({
     bottom: 0,
     overflow: 'hidden',
     borderTopWidth: STROKE.hair,
+    borderTopLeftRadius: RADIUS.large,
+    borderTopRightRadius: RADIUS.large,
   },
-  roundLeft: { borderTopLeftRadius: RADIUS.large },
-  roundRight: { borderTopRightRadius: RADIUS.large },
   columnRight: { left: 'auto', width: TABLET_WIDTH, borderLeftWidth: STROKE.hair },
   columnLeft: { right: 'auto', width: TABLET_WIDTH, borderRightWidth: STROKE.hair },
   // Rétrécit sous la hauteur au plus, mais ne grandit pas : une feuille courte reste basse.
   scroll: { flexGrow: 0, flexShrink: 1 },
-  content: { paddingTop: SPACE[5], paddingBottom: SPACE[3] },
-  title: { marginBottom: SPACE[3] },
-  spokenTitle: { position: 'absolute', height: 1, overflow: 'hidden', color: 'transparent' },
-  closeRow: { borderTopWidth: STROKE.hair },
-  close: { minHeight: CLOSE_HEIGHT, alignItems: 'center' },
+  content: { paddingTop: SPACE[1] },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACE[2],
+    paddingTop: SPACE[3],
+    paddingBottom: SPACE[1],
+    paddingRight: SPACE[2],
+  },
+  // Sa marge intérieure garde le bas des « g » et des « q », que Expo Go 58.0.6 coupe au premier choix (`AppText`).
+  title: { flexGrow: 1, flexShrink: 1, flexBasis: 0, paddingVertical: SPACE[2] },
 });

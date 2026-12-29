@@ -21,6 +21,15 @@ export function readPageGesture(start: TouchPoint, end: TouchPoint): 1 | -1 | nu
   return x > 0 ? -1 : 1;
 }
 
+/** Un doigt qui part de côté : au-delà de cette distance, en dp, la page ne défile plus sous lui. */
+const SIDEWAYS_START = 10;
+
+/** Vrai si le doigt part de côté plutôt que vers le haut ou le bas. */
+export function isSideways(start: TouchPoint, now: TouchPoint): boolean {
+  const [x, y] = [Math.abs(now.x - start.x), Math.abs(now.y - start.y)];
+  return x >= SIDEWAYS_START && x > 1.5 * y;
+}
+
 /** Vrai si une touche suit la précédente de trop près : un doigt qui rebondit ne saute pas un grain. */
 export const isBounce = (previous: number | null, now: number): boolean =>
   previous !== null && now - previous >= 0 && now - previous < BOUNCE_MS;

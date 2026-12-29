@@ -92,17 +92,41 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Textes de la bibliothèque
+
+Chaque source a sa fiche dans `content/sources/` ; liste : `docs/sources-et-droits.md`, « La bibliothèque ». Celles qui demandent une
+mention ou gardent leur licence :
+
+| Fiche | Origine | Licence |
+|---|---|---|
+| `bible-glaire` | Contributeurs de Wikisource, par Scriptura | CC BY-SA 4.0. Changé : la forme du fichier, pas les mots |
+| `bible-fillion` | La Sainte Bible, trad. Fillion (Letouzey et Ané, 1922-1925). Édition numérique : Scriptura, scriptura.fsspx.org | Domaine public ; reprise en citant Scriptura et l'édition. Changé : la forme du fichier, pas les mots |
+| `bible-crampon-1894` | La Sainte Bible, trad. Crampon (Desclée, 1894-1904). Édition numérique : Scriptura, scriptura.fsspx.org | Domaine public ; reprise en citant Scriptura et l'édition. Changé : la forme du fichier, pas les mots |
+| `meditations-chapelet` | noasman971, Méditations des vingt mystères du chapelet | CC BY-SA 4.0 |
+| `eglises-localmass` | Data from LocalMass.org contributors and © OpenStreetMap contributors | ODbL 1.0 |
+| `eglises-confessio` | Confessio, https://confessio.fr | ODbL 1.0 |
+| `eglises-openstreetmap` | © les contributeurs d'OpenStreetMap, https://www.openstreetmap.org/copyright | ODbL 1.0 |
+| `fond-de-carte` | OpenFreeMap © OpenMapTiles, Data from OpenStreetMap | ODbL 1.0 |
+
+Les trois Bibles de ce tableau et `meditations-chapelet` sont dans le dépôt, `content/bibliotheque/<id>/`, avec leur licence ou leurs
+mentions (`LICENCE.md`) ; la Chaîne d'or aussi, domaine public. Les autres sont dans l'app, pas dans le dépôt. La base dérivée de chaque source sous ODbL se demande par
+une « issue » du dépôt.
+
+La bibliothèque d'essai, jamais diffusée, a d'autres sources, sans licence ouverte établie : la Bible de Tours, édition numérique de
+La Porte Latine reprise par Scriptura, dont l'accord reste à demander, et Ember (https://ember.dpgu.me) pour des églises. Elle a
+aussi la Néo-Crampon Libre, © 2022 Fraternité de Tibériade, sous CC BY-SA 4.0.
+
 ## Polices et dessins de l'app mobile
 
 | Fichiers (`apps/mobile/assets/`) | Origine | Licence |
 |---|---|---|
-| `fonts/Cormorant_500Medium.ttf`, `fonts/Cormorant_600SemiBold.ttf`, `fonts/Cormorant_700Bold.ttf` | Paquet npm `@expo-google-fonts/cormorant` 0.4.2, fichiers repris sans modification | SIL OFL 1.1, Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) |
+| `fonts/NotoSans_500Medium.ttf`, `fonts/NotoSans_600SemiBold.ttf`, `fonts/NotoSans_700Bold.ttf` | Paquet npm `@expo-google-fonts/noto-sans` 0.4.2, fichiers repris sans modification | SIL OFL 1.1, Copyright 2022 The Noto Project Authors (github.com/notofonts/latin-greek-cyrillic) |
 | `fonts/EBGaramond_400Regular.ttf`, `fonts/EBGaramond_400Regular_Italic.ttf`, `fonts/EBGaramond_500Medium.ttf`, `fonts/EBGaramond_600SemiBold.ttf` | Paquet npm `@expo-google-fonts/eb-garamond` 0.4.3, fichiers repris sans modification | SIL OFL 1.1, Copyright 2017 The EB Garamond Project Authors (github.com/octaviopardo/EBGaramond12) |
 | `fonts/VigiliaSignes-Regular.ttf` (la croix ✠) | Dessin original du projet | MPL-2.0 |
 | `images/icon.png`, `images/android-icon-foreground.png`, `images/splash-icon.png` (la lampe sur son fil) | Dessin original du projet | MPL-2.0 |
 
-- Texte complet de la licence OFL, avec l'avis de droit d'auteur : `apps/mobile/assets/fonts/OFL-cormorant.txt`
-  et `OFL-eb-garamond.txt`. L'app le montre aussi (Réglages, « Sources et licences »).
+- Texte complet de la licence OFL, avec l'avis de droit d'auteur : `apps/mobile/assets/fonts/OFL-eb-garamond.txt`
+  et `OFL-noto-sans.txt`. L'app le montre aussi (Réglages, « Sources et licences »).
 - Ces deux paquets npm ne sont pas des dépendances : seuls les fichiers de police en viennent.
 - Chaque fichier est déclaré dans `content/sources/assets.json`, avec son SHA-256. `npm run verifier-droits`
   le compare au fichier à chaque exécution, en local et en CI. Origine et empreintes : `apps/mobile/ASSETS.md`.
@@ -177,14 +201,19 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `@vigilia/text-markup` | `0.0.0` | 0.0.0 (workspace) | MPL-2.0 |
 | `expo` | `~58.1.5` | 58.1.5 | MIT |
 | `expo-asset` | `~58.0.21` | 58.0.21 | MIT |
+| `expo-clipboard` | `~58.0.4` | 58.0.4 | MIT |
 | `expo-constants` | `~58.0.16` | 58.0.16 | MIT |
+| `expo-crypto` | `~58.0.9` | 58.0.9 | MIT |
 | `expo-file-system` | `~58.0.18` | 58.0.18 | MIT |
 | `expo-font` | `~58.0.12` | 58.0.12 | MIT |
 | `expo-glass-effect` | `~58.0.6` | 58.0.6 | MIT |
 | `expo-haptics` | `~58.0.8` | 58.0.8 | MIT |
 | `expo-keep-awake` | `~58.0.4` | 58.0.4 | MIT |
 | `expo-linking` | `~58.0.18` | 58.0.18 | MIT |
+| `expo-location` | `~58.0.24` | 58.0.24 | MIT |
+| `expo-notifications` | `~58.1.12` | 58.1.12 | MIT |
 | `expo-router` | `~58.1.2` | 58.1.2 | MIT |
+| `expo-secure-store` | `~58.0.4` | 58.0.4 | MIT. Hors des builds Android (ADR 0013, section 6) |
 | `expo-sharing` | `~58.0.25` | 58.0.25 | MIT |
 | `expo-splash-screen` | `~58.0.16` | 58.0.16 | MIT |
 | `expo-sqlite` | `~58.0.20` | 58.0.20 | MIT |

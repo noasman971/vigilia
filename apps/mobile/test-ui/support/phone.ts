@@ -1,4 +1,5 @@
 // Le téléphone d'un test : fichiers et pannes simulés, mais la vraie base publique dès qu'elle s'ouvre.
+import { chooseDay } from '../../src/liturgy/chosen-day';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -8,6 +9,7 @@ import { createOpenContent } from '../../src/content/open-content';
 import { FakePhone, makeDatabaseFile, type PhoneOptions } from '../../test/content/fake-phone';
 import { createNodeConnection } from '../../test/node-connection';
 import { createMemoryStore } from '../../test/preferences/memory-store';
+import { diaryVault } from './fake-diary-vault';
 import { FakeBackupPort } from './fake-backup-port';
 
 const DATABASE_PATH = join(__dirname, '../../../../content/build/public.sqlite');
@@ -58,6 +60,25 @@ export const contentSession: ContentSession = {
   retry: () => getSession().retry(),
 };
 
+/**
+ * Relit ce que l'app garde en mémoire tant qu'elle vit : prénom, favoris, intentions, marques de la Bible. Sans cela, un
+ * test verrait ceux du test d'avant.
+ */
+function forgetSessions(): void {
+  jest
+    .requireActual<typeof import('../../src/personal/use-personal')>('../../src/personal/use-personal')
+    .reloadPersonal();
+  jest
+    .requireActual<typeof import('../../src/screens/bible/use-bible-notes')>(
+      '../../src/screens/bible/use-bible-notes',
+    )
+    .reloadBibleNotes();
+  diaryVault.reset();
+  jest
+    .requireActual<typeof import('../../src/companion/use-diary')>('../../src/companion/use-diary')
+    .reloadDiary();
+}
+
 /** Prend un téléphone neuf : il est midi, aucun réglage n'est gardé, et la base n'est pas installée. */
 export function takePhone(options: Partial<PhoneOptions> = {}): FakePhone {
   const phone = new FakePhone({ embedded: DELIVERED, ...options });
@@ -67,6 +88,7 @@ export function takePhone(options: Partial<PhoneOptions> = {}): FakePhone {
   };
   jest.useFakeTimers({ now: NOON });
   preferences.clear();
+  forgetSessions();
   backupPort.reset();
   session = createContentSession({ ...phone.ports, open });
   return phone;
@@ -75,6 +97,8 @@ export function takePhone(options: Partial<PhoneOptions> = {}): FakePhone {
 /** Prend un téléphone où la base est déjà installée : l'app s'ouvre tout de suite. */
 export function takeReadyPhone(): FakePhone {
   const { currentName } = new FakePhone({ embedded: DELIVERED });
+  // Le jour choisi à l'accueil vit en mémoire : chaque test repart d'aujourd'hui.
+  chooseDay('', '');
   return takePhone({ files: { [currentName]: DELIVERED } });
 }
 

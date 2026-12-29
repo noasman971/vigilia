@@ -1,7 +1,7 @@
 // Neuvaines, avec la vraie base : choisir la fête, commencer, changer de jour, arrêter, et rien après le neuvième jour.
 import { act, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
 const KEY = 'novenas.v1';
@@ -16,7 +16,7 @@ const press = async (name: string | RegExp) =>
 const readNovenas = () => JSON.parse(preferences.get(KEY) ?? '[]');
 const save = (...novenas: object[]) => preferences.set(KEY, JSON.stringify(novenas));
 
-it('une fête, « Commencer », les prières choisies, et la neuvaine vient en tête de la liste', async () => {
+it('une fête, « Commencer », les prières choisies, et la neuvaine vient en tête des dévotions', async () => {
   await openApp('/prieres');
   await press('Nouvelle neuvaine');
   await press(/^In Epiphania Domini, Mercredi 6 janvier/);
@@ -41,8 +41,11 @@ it('une fête, « Commencer », les prières choisies, et la neuvaine vient en t
   ]);
   await press('Retour');
   expect(screen).toHavePathname('/prieres');
-  const [first] = screen.getAllByRole('button');
-  expect(first).toHaveAccessibleName(/In Epiphania Domini.*Commence le lundi 28 décembre/);
+  // Le chapelet est la première dévotion de l'écran ; la neuvaine passe juste avant lui.
+  const buttons = screen.getAllByRole('button');
+  const novena = buttons[buttons.indexOf(screen.getByRole('button', { name: 'Chapelet' })) - 1];
+  expect(novena).toHaveAccessibleName(/In Epiphania Domini.*Commence le lundi 28 décembre/);
+  expect(screen.getAllByRole('header')[1]).toHaveAccessibleName('Dévotions');
 });
 
 it('fête à moins de neuf jours : la neuvaine s’ouvre à son jour du moment, et l’écran le dit', async () => {
@@ -54,6 +57,16 @@ it('fête à moins de neuf jours : la neuvaine s’ouvre à son jour du moment, 
   await press('Commencer');
   expect(screen.getByRole('header', { name: 'Huitième jour' })).toBeOnTheScreen();
   expect(screen.getByText(/^Aucune prière choisie\. Priez avec votre livre/)).toBeOnTheScreen();
+});
+
+it('la feuille des prières a sa hauteur en dp : en part de l’écran, elle montait au premier choix', async () => {
+  await openApp('/neuvaine/nouvelle');
+  await press('Sans fête');
+  // Le réglage du premier jour porte son nom, à l'écran aussi.
+  expect(screen.getByText('Premier jour')).toBeOnTheScreen();
+  await press('Choisir les prières');
+  const { maxHeight } = StyleSheet.flatten(screen.getByTestId('bottom-sheet').props.style);
+  expect(maxHeight).toEqual(expect.any(Number));
 });
 
 const EVE_NOTE = /^Le neuvième jour est la veille de la fête\./;
@@ -75,7 +88,9 @@ it('minuit passe pendant le choix : la neuvaine sans fête part du nouveau jour'
   await press('Sans fête');
   expect(screen.getByText('Du mercredi 23 décembre au jeudi 31 décembre.')).toBeOnTheScreen();
   await act(async () => void jest.advanceTimersByTime(60_000));
-  expect(screen.getByText('Du jeudi 24 décembre au vendredi 1er janvier 2027.')).toBeOnTheScreen();
+  // Vrai exposant à l'écran ; le lecteur d'écran, lui, garde « 1er ».
+  const dates = screen.getByText('Du jeudi 24 décembre au vendredi 1ᵉʳ janvier 2027.');
+  expect(dates).toHaveAccessibleName('Du jeudi 24 décembre au vendredi 1er janvier 2027.');
   expect(screen.getByRole('button', { name: 'Un jour plus tôt' })).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Un jour plus tard' })).toBeEnabled();
   await press('Commencer');

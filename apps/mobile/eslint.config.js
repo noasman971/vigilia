@@ -26,6 +26,13 @@ module.exports = defineConfig([
     },
   },
   {
+    // Un `useMemo` qui ne rend rien ne sert qu'à agir : React Compiler l'ôte, et l'action se refait à chaque rendu.
+    files: ['**/*.ts', '**/*.tsx'],
+    rules: {
+      'react-hooks/void-use-memo': 'error',
+    },
+  },
+  {
     // `react-native-svg/css` charge css-select, imposé dans une version que ce module n'a pas essayée
     // (ADR 0009, « Dépendance corrigée »). L'app n'en a pas besoin.
     files: ['**/*.ts', '**/*.tsx'],

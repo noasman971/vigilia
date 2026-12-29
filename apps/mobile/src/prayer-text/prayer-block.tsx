@@ -9,17 +9,31 @@ type PrayerBlockProps = {
   /** Vrai : le lecteur d'écran s'y arrête de titre en titre. */
   readonly isHeading?: boolean;
   readonly style?: ViewStyle;
+  /** Ouvre la source du texte : une action du lecteur d'écran, faute de pouvoir garder le doigt sur le titre. */
+  readonly onSource?: () => void;
   readonly children: ReactNode;
 };
 
+const SOURCE_ACTIONS = [{ name: 'source', label: 'Voir la source' }];
+
 /** Un geste du lecteur d'écran par bloc : ce qui se voit est découpé en lignes, ce qui se dit ne l'est pas. */
-export function PrayerBlock({ spoken, language, isHeading = false, style, children }: PrayerBlockProps) {
+export function PrayerBlock({
+  spoken,
+  language,
+  isHeading = false,
+  style,
+  onSource,
+  children,
+}: PrayerBlockProps) {
   return (
     <View
       accessible
       accessibilityLabel={spoken}
       accessibilityLanguage={language}
       {...(isHeading ? { accessibilityRole: 'header' } : {})}
+      {...(onSource === undefined
+        ? {}
+        : { accessibilityActions: SOURCE_ACTIONS, onAccessibilityAction: onSource })}
       style={style}
     >
       <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>

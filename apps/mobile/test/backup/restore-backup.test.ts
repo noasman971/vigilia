@@ -7,10 +7,13 @@ import { createSetAll, type RunInTransaction } from '../../src/preferences/set-a
 import type { PreferencesStore } from '../../src/preferences/store.ts';
 import { loadSettings } from '../../src/preferences/stored-settings.ts';
 import { loadReminders } from '../../src/reminders/stored-reminders.ts';
-import { CONTENT } from './backup-content.ts';
+import { CONFESSION, CONTENT } from './backup-content.ts';
 
 const BEFORE = {
+  'bible-notes.v2': '{"bible":"essai","marks":[]}',
+  'diary.v1': '{"isCardDark":false}',
   'novenas.v1': '[{"id":"old","firstDay":"2026-01-01"}]',
+  'personal.v1': '{"firstName":"Luc"}',
   'reading-position.v1': '{"date":"2026-12-25"}',
   'reminders.v1': '{"reminders":[],"quietHours":null,"wording":"discreet"}',
   'settings.v1': '{"theme":"dark"}',
@@ -64,23 +67,47 @@ const readAll = () =>
   );
 
 describe('restoreBackup', () => {
-  test('remplace les trois parties, relues par les vrais lecteurs, sans toucher à la place de lecture', () => {
-    restoreBackup(CONTENT, store.setAll);
+  test('remplace chaque partie, relue par les vrais lecteurs, sans toucher à la place de lecture', () => {
+    restoreBackup(CONTENT, store);
     expect(loadSettings(store)).toEqual(CONTENT.settings);
     expect(loadReminders(store)).toEqual({ settings: CONTENT.reminders, leftAside: 0 });
     expect(readNovenas(JSON.parse(store.get('novenas.v1') ?? 'null')).kept).toEqual(CONTENT.novenas);
+    expect(JSON.parse(store.get('personal.v1') ?? 'null')).toEqual(CONTENT.personal);
+    expect(JSON.parse(store.get('bible-notes.v2') ?? 'null')).toEqual(CONTENT.bibleNotes);
+    expect(JSON.parse(store.get('diary.v1') ?? 'null')).toEqual(CONTENT.diary);
     expect(Object.keys(readAll()).sort()).toEqual(Object.keys(BEFORE));
     expect(store.get('reading-position.v1')).toBe(BEFORE['reading-position.v1']);
   });
 
-  test.each([0, 1, 2])('une panne après %i écriture(s) ne change rien, et se dit', (count) => {
+  test('une partie que le fichier n’a pas garde celle du téléphone', () => {
+    restoreBackup({ ...CONTENT, personal: null, bibleNotes: null, diary: null }, store);
+    expect(store.get('personal.v1')).toBe(BEFORE['personal.v1']);
+    expect(store.get('bible-notes.v2')).toBe(BEFORE['bible-notes.v2']);
+    expect(store.get('diary.v1')).toBe(BEFORE['diary.v1']);
+    expect(loadSettings(store)).toEqual(CONTENT.settings);
+  });
+
+  test('un examen que le coffre n’a pas encore repris reste avec la lectio du fichier', () => {
+    store.set('diary.v1', JSON.stringify(CONFESSION));
+    restoreBackup(CONTENT, store);
+    expect(JSON.parse(store.get('diary.v1') ?? 'null')).toEqual({ ...CONTENT.diary, ...CONFESSION });
+  });
+
+  test('l’examen et le cahier du fichier ne s’écrivent jamais en clair : l’écran les remet dans le coffre', () => {
+    restoreBackup({ ...CONTENT, confession: CONFESSION }, store);
+    expect(JSON.stringify(readAll())).not.toMatch(/faults|notebook|lastConfession|Un point neutre/);
+  });
+
+  test.each([0, 1, 2, 3, 4, 5])('une panne après %i écriture(s) ne change rien, et se dit', (count) => {
     writesBeforeFailure = count;
-    expect(() => restoreBackup(CONTENT, store.setAll)).toThrow('disk is full');
+    expect(() => restoreBackup(CONTENT, store)).toThrow('disk is full');
     expect(readAll()).toEqual(BEFORE);
   });
 
   test('sans transaction possible, rien n’est écrit', () => {
-    expect(() => restoreBackup(CONTENT, createSetAll(null, store.set))).toThrow('aucune transaction');
+    expect(() => restoreBackup(CONTENT, { ...store, setAll: createSetAll(null, store.set) })).toThrow(
+      'aucune transaction',
+    );
     expect(readAll()).toEqual(BEFORE);
   });
 });

@@ -1,7 +1,8 @@
 /** Endroit demandé par l'adresse de la messe : `/messe?date=…&messe=1&partie=canon&ligne=42`. Pur. */
 import { MASS_PART_KEYS, type MassPartKey } from '@vigilia/liturgy-engine';
-import { readRank, type MassPage } from './mass-page.ts';
-import type { Param } from './mass-request.ts';
+import type { Param } from '../../navigation/address-params.ts';
+import { readRank } from '../../prayer-text/placed-lines.ts';
+import type { MassPage } from './mass-page.ts';
 
 export type PlaceRequest = {
   readonly part: MassPartKey;

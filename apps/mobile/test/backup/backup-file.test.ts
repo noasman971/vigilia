@@ -1,4 +1,4 @@
-// Fichier de sauvegarde : aller et retour, fichier vide, coupé, abîmé, d'une version future, trop grand.
+// Fichier de sauvegarde : aller et retour, examen et cahier à la demande, fichier vide, coupé, abîmé, d'une version future, trop grand.
 import { describe, expect, test } from 'vitest';
 import {
   BACKUP_VERSION,
@@ -9,18 +9,30 @@ import {
   readBackup,
   type BackupContent,
 } from '../../src/backup/backup-file.ts';
+import { omitSecrets } from '../../src/companion/diary-secrets.ts';
+import { EMPTY_DIARY, MAX_NOTE as MAX_NOTEBOOK_NOTE, MAX_NOTES } from '../../src/companion/diary.ts';
 import type { Novena } from '../../src/devotions/novena.ts';
 import { readNovenas } from '../../src/devotions/stored-novenas.ts';
+import { EMPTY_PERSONAL, MAX_INTENTION } from '../../src/personal/personal.ts';
 import { DEFAULT_SETTINGS, MAX_NAME_LENGTH, parseSettings } from '../../src/preferences/settings.ts';
 import { DEFAULT_REMINDER_SETTINGS } from '../../src/reminders/reminders.ts';
-import { CONTENT } from './backup-content.ts';
+import { EMPTY_NOTES, MAX_MARKS, MAX_NOTE } from '../../src/screens/bible/bible-notes.ts';
+import { CONFESSION, CONTENT } from './backup-content.ts';
 
 const EMPTY: BackupContent<Novena> = {
   settings: DEFAULT_SETTINGS,
   reminders: DEFAULT_REMINDER_SETTINGS,
   novenas: [],
+  personal: EMPTY_PERSONAL,
+  bibleNotes: EMPTY_NOTES,
+  diary: omitSecrets(EMPTY_DIARY),
+  confession: null,
 };
-const NOTHING_LEFT_ASIDE = { reminders: 0, novenas: 0, names: 0 };
+const NOTHING_LEFT_ASIDE = {
+  ...{ reminders: 0, novenas: 0, names: 0 },
+  ...{ favourites: 0, intentions: 0, prayedDays: 0, marks: 0 },
+  ...{ lectio: 0, faults: 0, notes: 0 },
+};
 const TEXT = formatBackup(CONTENT, '2026-12-25');
 
 const read = (text: string) => readBackup(text, readNovenas);
@@ -44,9 +56,26 @@ describe('formatBackup', () => {
       version: 1,
       createdOn: '2026-12-25',
       excluded: ['confession'],
-      data: { settings: CONTENT.settings, reminders: CONTENT.reminders, novenas: CONTENT.novenas },
+      data: {
+        settings: CONTENT.settings,
+        reminders: CONTENT.reminders,
+        novenas: CONTENT.novenas,
+        personal: CONTENT.personal,
+        bibleNotes: CONTENT.bibleNotes,
+        diary: CONTENT.diary,
+      },
     });
     expect(nameBackupFile('2026-12-25')).toBe('vigilia-sauvegarde-2026-12-25.json');
+  });
+
+  test('l’examen et le cahier n’y entrent que si la personne les donne ; le fichier cesse alors de les dire dehors', () => {
+    expect(TEXT).not.toMatch(/faults|notebook|lastConfession|neutre\.\\n/);
+    const text = formatBackup({ ...CONTENT, confession: CONFESSION }, '2026-12-28');
+    expect(JSON.parse(text)).toMatchObject({ version: 1, excluded: [], data: { confession: CONFESSION } });
+    expect(read(text)).toMatchObject({
+      content: { ...CONTENT, confession: CONFESSION },
+      leftAside: NOTHING_LEFT_ASIDE,
+    });
   });
 
   test('un champ étranger mêlé aux réglages, comme une place de lecture, n’entre pas dans le fichier', () => {
@@ -109,6 +138,37 @@ describe('readBackup : fichiers refusés', () => {
     }
   });
 
+  test('« Moi » ou la Bible abîmés, ou sans leurs listes : les accepter viderait ceux du téléphone', () => {
+    const lists = [
+      ['personal', 'favourites'],
+      ['personal', 'intentions'],
+      ['personal', 'prayedDays'],
+      ['bibleNotes', 'marks'],
+    ] as const;
+    for (const [part, list] of lists) {
+      for (const value of [null, 'x', 3, []]) {
+        expect(changeData({ [part]: value }), part).toEqual(refused('not-a-backup'));
+      }
+      for (const value of [undefined, null, 'x', {}]) {
+        expect(changeData({ [part]: { ...CONTENT[part], [list]: value } }), list).toEqual(
+          refused('not-a-backup'),
+        );
+      }
+    }
+  });
+
+  test('lectio, examen ou cahier abîmés : les accepter viderait ceux du téléphone', () => {
+    for (const value of [null, 'x', 3, []]) {
+      expect(changeData({ diary: value })).toEqual(refused('not-a-backup'));
+      expect(changeData({ confession: value })).toEqual(refused('not-a-backup'));
+      expect(changeData({ diary: { ...CONTENT.diary, lectio: value } })).toEqual(refused('not-a-backup'));
+      expect(changeData({ confession: { ...CONFESSION, faults: value } })).toEqual(refused('not-a-backup'));
+    }
+    for (const notebook of [undefined, null, 'x', {}]) {
+      expect(changeData({ confession: { ...CONFESSION, notebook } })).toEqual(refused('not-a-backup'));
+    }
+  });
+
   test('version future, même si ses données ont une forme inconnue', () => {
     expect(change({ version: BACKUP_VERSION + 1 })).toEqual(refused('newer-version'));
     expect(change({ version: 99, data: 'chiffré' })).toEqual(refused('newer-version'));
@@ -123,19 +183,52 @@ describe('readBackup : fichiers refusés', () => {
     expect(read(TEXT.padEnd(MAX_BACKUP_BYTES + 1))).toEqual(refused('too-large'));
   });
 
-  test('la plus grosse sauvegarde possible reste loin de la borne', () => {
+  test('la plus grosse sauvegarde possible se relit : elle tient sous la borne', () => {
     const reminders = Array.from({ length: 24 }, (_, index) => ({
       id: `${index}`.padStart(64, 'r'),
       target: { kind: 'prayer', prayer: 'p'.repeat(64) } as const,
       time: { hour: 23, minute: 59 },
       isOn: false,
     }));
-    const text = formatBackup({ ...CONTENT, reminders: { ...CONTENT.reminders, reminders } }, '2026-12-25');
-    expect(new TextEncoder().encode(text).length).toBeLessThan(MAX_BACKUP_BYTES / 50);
+    const place = { bible: 'b'.repeat(20), book: 'l'.repeat(20), chapter: 150 };
+    const marks = Array.from({ length: MAX_MARKS }, (_, index) => ({
+      ...{ ...place, id: `${index}`.padStart(64, 'm'), kind: 'note' as const, at: Number.MAX_SAFE_INTEGER },
+      ...{ verses: [100, 101, 102], text: 'é'.repeat(MAX_NOTE) },
+    }));
+    const intentions = Array.from({ length: 200 }, (_, index) => ({
+      ...{ id: `${index}`.padStart(64, 'i'), text: 'é'.repeat(MAX_INTENTION), isGranted: false },
+    }));
+    const text2000 = 'é'.repeat(MAX_NOTEBOOK_NOTE);
+    const notebook = Array.from({ length: MAX_NOTES }, (_, index) => ({
+      ...{ id: `${index}`, kind: 'Note', date: '26 décembre', text: text2000, isDone: false },
+    }));
+    const lectioNotes = Object.fromEntries(Array.from({ length: 260 }, (_, day) => [day + 1, text2000]));
+    const content: BackupContent<Novena> = {
+      ...CONTENT,
+      diary: { ...CONTENT.diary!, lectio: { ...CONTENT.diary!.lectio, notes: lectioNotes } },
+      confession: { ...CONFESSION, notebook },
+      reminders: { ...CONTENT.reminders, reminders },
+      personal: { ...EMPTY_PERSONAL, intentions },
+      bibleNotes: { ...EMPTY_NOTES, marks },
+    };
+    const text = formatBackup(content, '2026-12-25');
+    const byteCount = new TextEncoder().encode(text).length;
+    // Plus que la borne d'avant les notes de la Bible (1 Mo) : l'app aurait refusé son propre fichier.
+    expect(byteCount).toBeGreaterThan(10_000_000);
+    expect(isBackupTooLarge(byteCount)).toBe(false);
+    expect(read(text)).toMatchObject({ kind: 'ready', content, leftAside: NOTHING_LEFT_ASIDE });
   });
 });
 
 describe('readBackup : fichiers acceptés avec des restes', () => {
+  test('un fichier d’avant « Moi », la Bible et la lectio se lit, et dit qu’il ne les a pas', () => {
+    const { settings, reminders, novenas } = JSON.parse(TEXT).data;
+    expect(change({ data: { settings, reminders, novenas } })).toEqual({
+      ...{ kind: 'ready', createdOn: '2026-12-25', leftAside: NOTHING_LEFT_ASIDE },
+      content: { ...CONTENT, personal: null, bibleNotes: null, diary: null },
+    });
+  });
+
   test('une marque d’ordre des octets en tête ne gêne pas', () => {
     expect(read(`${String.fromCharCode(0xfeff)}${TEXT}`)).toEqual(read(TEXT));
   });
@@ -170,6 +263,41 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
     expect(reading).toMatchObject({
       content: { reminders: { reminders: others }, novenas: CONTENT.novenas },
       leftAside: { reminders: 2, novenas: 1, names: 0 },
+    });
+  });
+
+  test('favoris, intentions, jours et marques illisibles : laissés de côté et comptés', () => {
+    const { personal, bibleNotes } = CONTENT;
+    const reading = changeData({
+      personal: {
+        ...personal,
+        portrait: 'image-inconnue',
+        favourites: [...personal!.favourites, { kind: 'autre', id: 'x' }],
+        intentions: [{ id: 'intention-3', text: '' }, ...personal!.intentions, 3],
+        prayedDays: [...personal!.prayedDays, 'hier'],
+      },
+      bibleNotes: { ...bibleNotes, marks: [{ ...bibleNotes!.marks[0], verses: [] }, ...bibleNotes!.marks] },
+    });
+    expect(reading).toMatchObject({
+      content: { personal: { ...personal, portrait: EMPTY_PERSONAL.portrait }, bibleNotes },
+      leftAside: { ...NOTHING_LEFT_ASIDE, favourites: 1, intentions: 2, prayedDays: 1, marks: 1 },
+    });
+  });
+
+  test('jours de lectio, points et notes illisibles : laissés de côté et comptés', () => {
+    const { diary } = CONTENT;
+    const lectio = { ...diary!.lectio, read: { ...diary!.lectio.read, 4: 12 }, notes: { 5: null, 6: [] } };
+    const reading = changeData({
+      diary: { ...diary, lectio },
+      confession: {
+        ...CONFESSION,
+        faults: { ...CONFESSION.faults, 'c2.1': { count: 0 }, 'c2.2': 'oui' },
+        notebook: [...CONFESSION.notebook, { id: 'n2' }],
+      },
+    });
+    expect(reading).toMatchObject({
+      content: { diary: { ...diary, lectio: { ...diary!.lectio, notes: {} } }, confession: CONFESSION },
+      leftAside: { ...NOTHING_LEFT_ASIDE, lectio: 3, faults: 2, notes: 1 },
     });
   });
 
@@ -227,7 +355,18 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
   });
 
   test('des parties vides donnent les valeurs de départ', () => {
-    expect(changeData({ settings: {}, reminders: { reminders: [] }, novenas: [] })).toMatchObject({
+    const personal = { favourites: [], intentions: [], prayedDays: [] };
+    // Le lecteur de `diary` a ses propres valeurs de départ : un fichier sans elles les donne.
+    const diary = { lectio: {} };
+    const empty = {
+      settings: {},
+      reminders: { reminders: [] },
+      novenas: [],
+      personal,
+      bibleNotes: { marks: [] },
+      diary,
+    };
+    expect(changeData(empty)).toMatchObject({
       content: { ...EMPTY, settings: parseSettings({}) },
       leftAside: NOTHING_LEFT_ASIDE,
     });

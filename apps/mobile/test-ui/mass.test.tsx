@@ -1,8 +1,8 @@
 // Écran de la messe, avec la vraie base : la tête, les feuilles, le choix d'une messe, la reprise au lancement.
-import { act, userEvent, within } from '@testing-library/react-native';
+import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
 import { screen, testRouter } from 'expo-router/testing-library';
-import { AccessibilityInfo } from 'react-native';
-import { createSettingsSession } from '../src/preferences/stored-settings';
+import { AccessibilityInfo, Platform } from 'react-native';
+import { chooseDay } from '../src/liturgy/chosen-day';
 import { loadResumablePosition, saveReadingPosition } from '../src/preferences/reading-position';
 import * as massPage from '../src/screens/mass/mass-page';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
@@ -21,7 +21,7 @@ const keepPlace = (minutesAgo: number) =>
   });
 
 // En premier : l'app ne reprend qu'une fois par lancement, et ce fichier n'en fait qu'un.
-it('sans adresse de lancement (Expo Go), la reprise passe par Aujourd’hui sans le montrer', async () => {
+it('sur Android, la reprise passe par l’accueil sans le montrer : « Retour » y mène', async () => {
   keepPlace(10);
   await openApp('/');
   expect(screen).toHavePathname('/messe');
@@ -29,16 +29,18 @@ it('sans adresse de lancement (Expo Go), la reprise passe par Aujourd’hui sans
   expect(screen.getByRole('button', { name: /^Parties, Canon/ })).toBeOnTheScreen();
   await act(() => testRouter.back());
   expect(screen).toHavePathname('/');
-  expect(screen.getByRole('tab', { name: 'Aujourd’hui' })).toBeSelected();
-  expect(screen.getByRole('header', { name: 'Feria IV infra Hebdomadam IV Adventus' })).toBeOnTheScreen();
+  expect(screen.getByRole('tab', { name: 'Accueil' })).toBeSelected();
+  // Le jour, en haut et dans la carte du calendrier.
+  expect(screen.getAllByRole('header', { name: 'Feria IV infra Hebdomadam IV Adventus' })).toHaveLength(2);
 });
 
-it('montre la page entière, sa tête et une source par partie', async () => {
+it('montre la page entière, de sa tête aux prières après la messe basse', async () => {
   await openApp('/messe');
-  expect(screen.getByLabelText('Violet, deuxième classe')).toBeOnTheScreen();
-  expect(screen.getByRole('button', { name: 'Source : Introït' })).toBeOnTheScreen();
-  // La dernière partie : le second temps du montage est donc passé.
-  expect(screen.getByRole('button', { name: 'Lire ces prières' })).toBeOnTheScreen();
+  expect(screen.getByLabelText('Violet, deuxième classe. Sans Gloria ni Credo.')).toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: /^Introït/ })).toBeOnTheScreen();
+  // La dernière partie : le second temps du montage est donc passé. Rien n'y est replié.
+  expect(screen.getByRole('header', { name: /^Prières après la messe basse/ })).toBeOnTheScreen();
+  expect(screen.getAllByLabelText(/Salve,? Reg[ií]na/i)[0]).toBeOnTheScreen();
 });
 
 it('« Parties » dit le propre, l’omis et la partie en cours ; un second appui sur l’onglet l’ouvre aussi', async () => {
@@ -50,6 +52,44 @@ it('« Parties » dit le propre, l’omis et la partie en cours ; un second appu
   expect(screen.getByRole('button', { name: /^Introït/ })).not.toBeSelected();
   expect(screen.getAllByText('pas aujourd’hui')).toHaveLength(2);
   expect(screen.getAllByText(/ici$/)).toHaveLength(1);
+});
+
+describe('en tête', () => {
+  it('la mémoire et la préface du jour se lisent', async () => {
+    // Le 25 décembre 2026 : la deuxième messe a la mémoire de sainte Anastasie.
+    await openApp('/messe?date=2026-12-25&messe=2');
+    expect(screen.getByText('Mémoire :')).toBeOnTheScreen();
+    expect(screen.getByText(/Anastasi/)).toBeOnTheScreen();
+    expect(screen.getByText('Préface :')).toBeOnTheScreen();
+    expect(screen.getByText('de Nativitate Domini')).toBeOnTheScreen();
+  });
+
+  it('« Changer de date » ouvre le calendrier', async () => {
+    await openApp('/messe');
+    await press('Changer de date, ouvrir le calendrier');
+    expect(screen).toHavePathname('/calendrier');
+  });
+});
+
+describe('minuit', () => {
+  const passMidnight = async () => {
+    jest.setSystemTime(new Date(2026, 11, 23, 23, 59, 59));
+    // Le minuteur de l'app attendait depuis midi.
+    await act(async () => void jest.advanceTimersByTime(12 * 3_600_000 + 60_000));
+  };
+
+  it('la messe d’un jour choisi à l’accueil reste sous les yeux ; quittée, elle rend la messe du jour', async () => {
+    chooseDay('2026-12-25', '2026-12-23');
+    await openApp('/messe');
+    expect(screen.getByText('Vendredi 25 décembre 2026')).toBeOnTheScreen();
+    await passMidnight();
+    expect(screen.getByText('Vendredi 25 décembre 2026')).toBeOnTheScreen();
+    const user = userEvent.setup();
+    await user.press(screen.getByRole('tab', { name: 'Accueil' }));
+    await user.press(screen.getByRole('tab', { name: 'Messe' }));
+    expect(screen.queryByText('Vendredi 25 décembre 2026')).toBeNull();
+    expect(screen.getByText('Jeudi 24 décembre 2026')).toBeOnTheScreen();
+  });
 });
 
 it('Noël : choisir la deuxième messe ouvre sa page', async () => {
@@ -89,29 +129,22 @@ it('Vendredi saint : l’action liturgique est dite', async () => {
   expect(screen.getByText(/l’action liturgique tient lieu/)).toBeOnTheScreen();
 });
 
-it('la traduction absente se dit une fois, et se retire d’un bouton', async () => {
-  createSettingsSession(preferences).update({ language: 'both' });
+it('garder le doigt sur le titre d’une partie ouvre sa source ; le lecteur d’écran a une action pour cela', async () => {
   await openApp('/messe');
-  expect(screen.getAllByText(/^Les traductions françaises/)).toHaveLength(1);
-  await press('Afficher le latin seul');
-  expect(screen.queryByText(/^Les traductions françaises/)).toBeNull();
-});
-
-it('les prières après la messe basse se déplient', async () => {
-  await openApp('/messe');
-  const fold = () => screen.getByRole('button', { name: 'Lire ces prières' });
-  expect(fold()).toBeCollapsed();
-  await press('Lire ces prières');
-  expect(fold()).toBeExpanded();
-});
-
-it('« Source » ouvre la fiche de sa partie', async () => {
-  await openApp('/messe');
-  await press('Source : Introït');
+  const [title] = screen.getAllByText('Introït', { includeHiddenElements: true });
+  await userEvent.setup().longPress(title!);
+  await press('Fermer');
+  expect(screen.queryByRole('button', { name: 'Fermer' })).toBeNull();
+  await fireEvent(screen.getByRole('header', { name: /^Introït/ }), 'accessibilityAction', {
+    nativeEvent: { actionName: 'source' },
+  });
   expect(screen.getByRole('button', { name: 'Fermer' })).toBeOnTheScreen();
 });
 
-describe('au lancement', () => {
+describe('au lancement, sur iPhone', () => {
+  beforeEach(() => void jest.replaceProperty(Platform, 'OS', 'ios'));
+  afterEach(() => jest.restoreAllMocks());
+
   /**
    * Un lancement neuf : la reprise ne se prend qu'une fois par lancement, donc chaque test recharge ses modules.
    * Les préférences, elles, restent celles du téléphone.
@@ -132,7 +165,7 @@ describe('au lancement', () => {
     expect(redirect({ path: 'vigilia:///', initial: true })).toBe('vigilia:///');
   });
 
-  it('après trois heures, l’app s’ouvre sur Aujourd’hui', () => {
+  it('après trois heures, l’app s’ouvre sur l’accueil', () => {
     expect(launch(181)({ path: 'vigilia:///', initial: true })).toBe('vigilia:///');
   });
 
@@ -154,7 +187,8 @@ it('une messe qui ne se prépare pas garde sa tête et dit quoi faire ; « Rées
   });
   await openApp('/messe');
   expect(screen.getByText('Nous n’avons pas pu préparer cette messe.')).toBeOnTheScreen();
-  expect(screen.getByLabelText('Violet, deuxième classe')).toBeOnTheScreen();
+  // Sans la messe, la tête ne dit rien du Gloria ni du Credo.
+  expect(screen.getByLabelText('Violet, deuxième classe.')).toBeOnTheScreen();
 
   await press('Voir le détail');
   expect(screen.getByText(/RangeError/)).toBeOnTheScreen();
@@ -164,5 +198,5 @@ it('une messe qui ne se prépare pas garde sa tête et dit quoi faire ; « Rées
   build.mockRestore();
   await press('Réessayer');
   expect(screen.queryByText('Nous n’avons pas pu préparer cette messe.')).toBeNull();
-  expect(screen.getByRole('button', { name: 'Source : Introït' })).toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: /^Introït/ })).toBeOnTheScreen();
 });

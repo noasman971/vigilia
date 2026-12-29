@@ -17,6 +17,8 @@ type SlidingBarProps = {
   readonly bottom: number;
   /** Chemin à faire pour sortir de l'écran. */
   readonly travel: number;
+  /** Vrai : une pastille, dont l'appelant donne le côté, la largeur et le fond. Faux : une barre d'un bord à l'autre. */
+  readonly isFloating?: boolean;
   readonly onLayout?: (event: LayoutChangeEvent) => void;
   readonly style?: StyleProp<ViewStyle>;
   readonly children: ReactNode;
@@ -27,14 +29,19 @@ type SlidingBarProps = {
  * dès qu'un clavier entre dans l'un de ses boutons : le focus d'un enfant remonte jusqu'à elle. Le Contrôle de
  * sélection d'iOS n'envoie pas ce focus : pour lui, seul le réglage « les barres restent » suffit.
  */
-export function SlidingBar({ bottom, travel, onLayout, style, children }: SlidingBarProps) {
+export function SlidingBar(props: SlidingBarProps) {
+  const { bottom, travel, isFloating = false, onLayout, style, children } = props;
   const { colors } = useAppTheme();
   const { hidden, show } = useBars();
   const isRefusing = useRefusalAfterReturn();
+  const paint = { backgroundColor: colors.rim, borderColor: colors.hairline };
   const slide = useAnimatedStyle(() => ({ transform: [{ translateY: hidden.get() * travel }] }));
-  const paint = { bottom, backgroundColor: colors.rim, borderColor: colors.hairline };
   return (
-    <Animated.View onLayout={onLayout} onFocus={() => show()} style={[styles.bar, paint, style, slide]}>
+    <Animated.View
+      onLayout={onLayout}
+      onFocus={() => show()}
+      style={[styles.floating, { bottom }, !isFloating && [styles.bar, paint], style, slide]}
+    >
       {children}
       {isRefusing && <View style={StyleSheet.absoluteFill} onStartShouldSetResponder={() => true} />}
     </Animated.View>
@@ -60,5 +67,6 @@ function useRefusalAfterReturn(): boolean {
 }
 
 const styles = StyleSheet.create({
-  bar: { position: 'absolute', left: 0, right: 0, borderTopWidth: STROKE.hair },
+  floating: { position: 'absolute' },
+  bar: { left: 0, right: 0, borderTopWidth: STROKE.hair },
 });

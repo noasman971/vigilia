@@ -117,6 +117,6 @@ function Memory({ title }: { readonly title: string }) {
 const styles = StyleSheet.create({
   colorLine: { flexDirection: 'row', alignItems: 'center', columnGap: SPACE[2], marginVertical: SPACE[1] },
   memory: { flexDirection: 'row', columnGap: SPACE[1] },
-  words: { flexShrink: 1 },
+  words: { flexGrow: 1, flexShrink: 1 },
   button: { marginTop: SPACE[4] },
 });

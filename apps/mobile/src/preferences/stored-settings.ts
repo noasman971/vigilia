@@ -1,5 +1,6 @@
 /** Réglages gardés : lus une fois, écrits à chaque changement. Module pur, le stockage en argument. */
-import { forgetRosaryPlace } from '../devotions/rosary-place.ts';
+import { forgetLuminousPlace, forgetRosaryPlace } from '../devotions/rosary-place.ts';
+import { forgetHourPosition } from './hour-position.ts';
 import { forgetReadingPosition } from './reading-position.ts';
 import { DEFAULT_SETTINGS, parseSettings, type AppSettings } from './settings.ts';
 import type { PreferencesStore } from './store.ts';
@@ -17,7 +18,11 @@ export type SettingsSession = {
   getSettings(): AppSettings;
   /** @returns De quoi se désabonner. */
   subscribe(listener: () => void): () => void;
-  /** Change des réglages et les écrit tout de suite. Couper « Reprendre » oublie aussi les places gardées. */
+  /**
+   * Change des réglages et les écrit tout de suite. Couper « Reprendre » oublie aussi les places gardées ; changer la
+   * forme du chapelet, la sienne : les deux formes n'ont pas les mêmes pas ; éteindre les mystères lumineux, une place
+   * qui s'y trouve.
+   */
   update(patch: Partial<AppSettings>): void;
   /** Relit les réglages gardés, après une restauration. « Reprendre » s'y lit « Non » : les places s'oublient aussi. */
   reload(): void;
@@ -35,6 +40,7 @@ export function createSettingsSession(store: PreferencesStore): SettingsSession 
   const listeners = new Set<() => void>();
   const forgetPlaces = () => {
     forgetReadingPosition(store);
+    forgetHourPosition(store);
     forgetRosaryPlace(store);
   };
   const publish = (next: AppSettings) => {
@@ -51,11 +57,15 @@ export function createSettingsSession(store: PreferencesStore): SettingsSession 
       const next = { ...settings, ...patch };
       writeStoredJson(store, SETTINGS_KEY, next);
       if (settings.resumeReading && !next.resumeReading) forgetPlaces();
+      if (settings.rosaryForm !== next.rosaryForm) forgetRosaryPlace(store);
+      if (settings.showLuminousMysteries && !next.showLuminousMysteries) forgetLuminousPlace(store);
       publish(next);
     },
     reload() {
       const next = loadSettings(store);
       if (!next.resumeReading) forgetPlaces();
+      if (settings.rosaryForm !== next.rosaryForm) forgetRosaryPlace(store);
+      if (!next.showLuminousMysteries) forgetLuminousPlace(store);
       publish(next);
     },
     clearAll() {

@@ -7,12 +7,14 @@ export type ReadingMark = {
   readonly title: string;
   readonly titleLanguage: 'fr' | 'la';
   readonly parentId: string | null;
+  /** Vrai : les flèches s'y arrêtent, comme à une partie. Un psaume, parmi plusieurs. */
+  readonly isStep?: true;
 };
 
 /** Bloc de texte : un enfant direct du défilement. */
 export type ReadingBlock = { readonly id: string; readonly partId: string; readonly isPartTitle: boolean };
 
-/** Sens d'un pas : partie précédente ou suivante. */
+/** Sens d'un pas : étape précédente ou suivante. */
 export type StepDirection = -1 | 1;
 
 /** Commandes d'une page de lecture. */
@@ -24,7 +26,7 @@ export type ReadingController = {
    * va dès qu'elle est mise en page.
    */
   goToBlock(blockId: string): void;
-  /** Va à la partie voisine. La flèche inverse défait la flèche si on a lu moins d'un écran. */
+  /** Va à l'étape voisine : une partie, ou un psaume. La flèche inverse défait la flèche si on a lu moins d'un écran. */
   step(direction: StepDirection): void;
   /** Revient à la place du premier saut (« Revenir à : … »). */
   goBack(): void;

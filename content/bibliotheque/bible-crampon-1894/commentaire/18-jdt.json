@@ -1,0 +1,1050 @@
+{
+ "documents": {
+  "commentary/crampon/jdt": {
+   "introduction": [
+    "# Introduction",
+    "# I.",
+    "IRRITÉ par les péchés de son peuple, le Seigneur avait déchaîné le torrent de l’invasion Assyro-Babylonienne, qui devait, après avoir détruit le royaume d’Israël, renverser aussi Jérusalem et le trône de Juda. Mais, jusque dans cette période de justice sévère, la bonté de Dieu nous apparaît, toujours empressée à secourir ceux qui mettent en elle leur confiance. C’est ce que le livre de Tobie nous a montré dans l’histoire d’une pieuse famille, et le livre de Judith va nous le faire voir sur la scène plus vaste des événements politiques.",
+    "Grandi par ses succès contre les Mèdes, un roi d’Assyrie, que notre livre appelle Nabuchodonosor, prétend soumettre toute l’Asie Occidentale, du mont Taurus jusqu’au Nil (i-ii, 6). Holoferne, son général, après la conquête de la Cilicie et le pillage des tribus Ismaélites du désert syrien (ii, 12-13), repasse soudain l’Euphrate, soumet la Mésopotamie, puis achève de dompter les nomades de la rive droite jusqu’au pays des Nabatéens, au sud (ii, 15-16). Fondant alors sur la plaine de Damas, il y exerce des ravages qui répandent la terreur dans tout l’Occident, et amènent la soumission des villes de la côte palestinienne (ii, 17-iii, 13, texte grec). Le vainqueur s’apprête à envahir les montagnes d’Israël qui résiste encore, et, remontant la plaine d’Esdrelon, il concentre ses troupes entre Gelboë et Scythopolis (iii, 14-15 texte grec), tandis que les Israélites, sous la direction du prêtre Éliacim, invoquent le secours de Dieu et organisent la résistance (iv). Étonné d’une telle audace, Holoferne interroge Achior, chef des auxiliaires Ammonites. Par le récit de l’histoire des Hébreux, celui-ci cherche à lui prouver que ce peuple est invincible tant qu’il est fidèle à son Dieu. En punition de sa franchise, Achior est livré aux Israélites de Béthulie, afin de partager leur sort (v, vi). Pendant que les habitants de la petite forteresse adressent à Jéhovah des prières publiques, les Assyriens commencent le siège de la place et s’emparent de toutes les fontaines avoisinantes, si bien qu’après une vingtaine de jours, les assiégés, épuisés de soif, demandent à leurs chefs de capituler (vii).",
+    "Ici commence le rôle de Judith. Cette pieuse veuve reproche aux chefs leur peu de foi, et, fortifiée par la prière, elle se rend, avec une servante, au camp d’Holoferne (viii-x, 16). Ayant gagné ses bonnes grâces par sa beauté et la prudence de ses paroles, Judith passe trois jours dans le jeûne et la prière, avec pleine liberté de sortir du camp et d’y rentrer ; enfin, le quatrième jour, ayant accepté de prendre part à un festin, elle profite de l’ivresse du général assyrien pour lui trancher la tête, qu’elle rapporte à Béthulie, au milieu des acclamations du peuple (x, 17-xiii). Le lendemain, suspendant la tête d’Holoferne à leurs remparts, les assiégés font une sortie générale, qui jette la frayeur dans le camp des Assyriens privés de leur chef. Ils fuient en désordre ; de toutes parts, les Israélites se mettent à leur poursuite, en massacrent un grand nombre et font un immense butin (xiv-xv, 8). Félicitée par le grand-prêtre et par tout le peuple, Judith chante un hymne à Jéhovah et lui consacre les dépouilles d’Holoferne ; elle peut ensuite, jusqu’à un âge avancé, jouir de sa gloire et de la paix d’Israël (xv, 9-xvi).",
+    "# II.",
+    "Le livre de Judith, comme celui de Tobie, ne nous est point parvenu dans son texte original ; nous n’en possédons que le texte grec (dont dépendent l’Italia et la Peschito) et le texte de la Vulgate, traduit par S. Jérôme d’après un manuscrit chaldéen. De l’aveu de tous les critiques, le texte grec n’est point primitif, et l’étude des nombreux sémitismes qu’il renferme appuie le sentiment de ceux qui admettent un original hébreu.",
+    "Quoique le texte grec et la Vulgate rapportent absolument les mêmes faits, dans le même ordre et avec les mêmes circonstances, on y remarque pourtant d’assez nombreuses différences de détail, surtout dans les premiers chapitres. L’autorité de l’un et de l’autre nous est garantie par l’usage séculaire qu’en a fait l’Église catholique d’Orient et d’Occident ; mais si la Vulgate, au point de vue dogmatique, mérite un respect particulier à cause de l’approbation officielle que lui a donnée le Concile de Trente, le texte grec paraît être, au point de vue critique, une plus fidèle reproduction de l’original.⸨1⸩ En effet, le texte chaldéen dont s’est servi S. Jérôme, n’était lui-même, très probablement, qu’une traduction de l’hébreu ; de plus, le S. Docteur déclare l’avoir rendu d’une manière libre, et parfois sommaire,⸨2⸩ tandis que le texte grec présente tous les indices d’une version littérale. D’ailleurs, la comparaison des deux textes permet d’y constater, de part et d’autre, un certain nombre d’altérations, surtout dans les nombres et les noms propres. Celui même de Nabuchodonosor, donné par tous les textes au roi d’Assyrie, semble dû à quelque ancien traducteur qui aura remplacé un nom inconnu et barbare, par un nom éminemment populaire, devenu en quelque sorte symbolique pour désigner l’ennemi du peuple de Dieu.",
+    "# III.",
+    "Un autre trait de ressemblance entre le livre de Judith et celui de Tobie, ce sont les doutes émis sur leur caractère historique depuis l’origine du protestantisme. À part trois ou quatre exceptions, les écrivains catholiques ont défendu le sentiment traditionnel, faisant valoir à l’appui les raisons que nous avons indiquées dans l’introduction au livre de Tobie ; et les découvertes assyriologiques de notre siècle sont venues faciliter leur tâche, en permettant de montrer des points de contact entre l’histoire générale de l’Orient et l’épisode de Judith.",
+    "D’après les seules données de notre livre, comparées à l’histoire autrefois connue d’Israël et de l’Assyrie, on pouvait conclure que l’expédition d’Holoferne devait avoir eu lieu après la ruine du royaume d’Israël, mais avant l’établissement de la monarchie Médo-Perse, avant même que la puissance chaldéenne se fût élevée sur les ruines de Ninive. La situation du peuple d’Israël, gouverné par le prêtre Éliacim, sans qu’il soit fait mention d’un roi, semblait indiquer aussi l’époque de la captivité de Manassé (II Par. xxxiii, 11).",
+    "Mais la découverte des annales d’Assurbanipal, contemporain de Manassé, a puissamment confirmé ces conclusions. Nous y voyons en effet que ce prince ambitieux prétendait dominer sur toute l’Asie Occidentale, jusqu’à l’Éthiopie ; qu’il fit une guerre victorieuse au roi Mède Birizhadri (Phaorte, Arphaxad ?) ; qu’à l’instigation de son frère Saul-mugina ou Samassumukin, vice-roi de Babylone, une révolte formidable éclata parmi les peuples occidentaux, de la Lydie jusqu’aux bords du Nil, révolte dont la répression exigea plusieurs campagnes.⸨3⸩ La défaite subie devant Béthulie n’est pas consignée dans ces annales (d’ailleurs incomplètes) où l’on n’enregistrait que les succès ; mais il est certain qu’un grave événement dut arrêter les armées assyriennes sur le chemin de l’Égypte, que nous voyons conserver son indépendance après la révolte de Psammétique.",
+    "Les mesures défensives prises par Manassé, à son retour (II Par. xxxiii, 14), ne prouvent-elles pas aussi que, si l’on craignait alors un retour offensif des Assyriens, on avait du moins l’intention de leur tenir tête et la confiance d’y réussir ? Telles devaient être les dispositions du peuple d’Israël après l’échec d’Holoferne.⸨4⸩ On trouvera dans les notes plus de détails sur cette identification du Nabuchodonosor de Judith avec Assurbanipal, ainsi que la réponse aux difficultés qu’elle pourrait soulever.",
+    "# IV.",
+    "La tradition ne nous apprend rien sur l’origine du livre de Judith. Il paraît avoir eu pour auteur un pieux Israélite de Palestine, versé dans la littérature sacrée et plein de zèle pour la gloire du Dieu de ses pères. Écrivant probablement vers la fin du règne de Josias, au début des invasions chaldéennes, il aura pu employer les mémoires de quelque témoin oculaire, peut-être d’Achior, dont il connaissait la famille (xiv, 16). L’inspiration de son récit nous est attestée par la tradition catholique, depuis S. Clément de Rome et Tertullien, jusqu’au Concile de Trente. S. Jérôme, bien que porté à exclure du canon des Écritures les livres qui ne se trouvaient point, de son temps, dans la bible hébraïque, nous apprend cependant que les Juifs mettaient Judith au nombre de leurs livres historiques, et que le Concile de Nicée l’avait rangé parmi les Livres Saints.⸨5⸩",
+    "À cette doctrine traditionnelle les protestants ont parfois opposé la conduite de Judith qui trompe Holoferne, le trahit, le provoque au péché, et reçoit néanmoins les plus grands éloges. Peut-être ne serait-il pas très difficile de montrer que l’héroïne juive n’a point violé la loi morale ; qu’en trompant le chef ennemi elle a usé d’un stratagème autorisé par les lois de la guerre ; que, sans le provoquer au mal, elle s’est bornée à permettre, dans l’accomplissement d’un acte légitime, qu’une occasion de péché s’offrit à Holoferne ; que ses prétendus mensonges enfin se réduisent à des paroles ambiguës et susceptibles d’un double sens. Quoi qu’il en soit, nous pouvons admettre, avec S. Thomas d’Aquin, que les procédés de Judith ne sont pas irréprochables au point de vue moral ; mais, sans parler de la bonne foi qui semble devoir l’excuser de tout péché formel, les louanges qu’elle reçoit se rapportent à sa piété, à son amour pour la chasteté, au courage qui lui fit exposer noblement sa vie pour le salut de son peuple. Il n’y a là rien de contraire au caractère inspiré du livre qui propose Judith à l’admiration de la postérité.",
+    "# Carte : Asie antérieure, environs de Béthulie"
+   ],
+   "notes": [
+    "Cornely, Introductio, II-ii, cap. ix, n° 133.",
+    "« Huic (libro) unam lucubratiunculam dedi, magis sensum e sensu quam ex verbo verbum transferens, … sola ea quæ intelligentia integra in verbis chaldæis invenire potui, latinis expressi. » S. Jérôme, Préface du livre de Judith.",
+    "Voir Vigouroux, La Bible et les découvertes modernes, t. iv, l. iii, ch. iv et v.",
+    "Après le P. Palmieri (De veritate historica libri Judith), le P. Cornely croit reconnaître dans la première partie des oracles de Nahum (i, 12-iii, 4), une description du désastre de l’armée assyrienne devant Béthulie, prélude de la chute de Ninive prophétisée dans la seconde partie. (Introductio II-ii, cap. ix, n. 139, nota 3).",
+    "S. Jérôme, loc. cit."
+   ],
+   "titles": {
+    "1": "Arphaxad construit urbem Ecbatanis, at vero Nabuchodonosor, victo rege Medorum, cunctis regnis imperare cupiens, nuntios ad ea mittit; quibus absque honore remissis, indignatus jurat se id ulturum.",
+    "2": "2° – CHAP. II, 7 – III. – Campagnes d’Holoferne dans l’Asie occidentale. Holofernes a Nabuchodonosor mittitur, omnia regna et populos vastaturus : describitur potentia exercitus ipsius ; multisque locis per ipsum expugnatis, vehemens timor universos invasit.",
+    "3": "Holoferni se ultro dedunt tantis copiis territi universarum urbium ac provinciarum principes : ex quibus auxiliares ipse sibi assumit; et tamen ipsorum civitates ac deos destruit, quo solus Nabuchodonosor deus habeatur.",
+    "4": "3° – CHAP. IV. – Encouragés par le grand prêtre Éliacim, les Israélites se disposent à la résistance et implorent le secours de Dieu.",
+    "5": "4° – CHAP. V et VI. – Achior, chef des Ammonites, menace Holoferne de la puissance du Dieu d’Israël. Il est livré aux Israélites pour partager leur sort.",
+    "6": "Iratus Holofernes jubet Achiorem duci in Bethuliam, ut ea devicta simul puniatur; at servi a fundibulariis repulsi, eum arbori alligant : quem solutum filii Israel cognita causa benigne consolantur, Deum humiliter implorantes.",
+    "7": "1° – CHAP. VII. – Les assiégés, privés d’eau, songent à rendre la ville.",
+    "8": "2° – CHAP. VIII. – Judith relève le courage de ses concitoyens.",
+    "9": "3° – CHAP. IX – X, 16. – Ayant imploré le secours de Dieu, Judith se rend au camp d’Holoferne.",
+    "10": "4° – CHAP. X, 17 – XIII, 11. – Judith gagne les bonnes grâces d’Holoferne ; après trois jours de prières, invitée à un festin, elle tranche la tête à l’ennemi de son peuple. Judith pulcherrima aptissime ornata Bethulia cum sua ancilla egreditur, et ab exploratoribus deprehensa ducitur ad Holofernem, qui mox ejus capitur pulchritudine.",
+    "11": "Judith ab Holoferne super causa fugæ suæ interrogata imponit illi, speciosam pollicens victoriam.",
+    "12": "Judith in locum thesaurorum Holofernis introducta, facultatem obtinet propriis vescendi cibis, nocteque ad orationem egrediendi : quarto autem die in convivium inducta, coram Holoferne comedit et bibit ; qui ejus concupiscentia ardens, vehementer inebriatur.",
+    "13": "5° – CHAP. XIII, 12 – XV, 8. – Rentrée à Béthulie, Judith est félicitée par les Anciens et le peuple ; sur son conseil, les assiégés sortent en masse et mettent en fuite les Assyriens consternés.",
+    "14": "Holofernis capite de muro Bethuliæ suspenso, Achiorque circumciso, Judæi in Assyrios irruunt ; qui Holofernem excitantes, mortuumque invenientes vehementi timore concutiuntur.",
+    "15": "CHAP. XV, 9 – XVI. – Honneurs rendus à Judith. Son cantique. Ses dernières années.",
+    "16": "Canticum Judith ob victoriam : venit populus Jerusalem holocausta cum gratiarum actionibus oblaturus : tandemque Judith plena dierum moritur; et dies hujus victoriæ perpetuo apud Judæos in numero sanctorum dierum celebratur."
+   }
+  },
+  "commentary/crampon/jdt/1": {
+   "1": [
+    [
+     "",
+     "Arphaxad : ce nom, défiguré par les copistes, désigne probablement Phraorte (forme médique, Phravortis ou Phraazad), fils de Déjocès et le véritable fondateur du royaume des Mèdes (655-633 av. J.-C.) – Bâtit, ou seulement agrandit et fortifia. – Ecbatane, auj. Hamadan, en Perse."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Hautes de soixante-dix coudées : c’est la leçon du grec, qui donne à ces murs une largeur de cinquante coudées. La leçon ordinaire de la Vulg. larges de soixante-dix coudées pourrait peut-être s’entendre de l’enceinte entière, formée de sept murailles successives (Hérodote) ; peut-être encore les copistes auront-ils confondu (comme deux éditions que j’ai sous les yeux) altitudinem et latitudinem."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Vingt pieds de large paraissent peu en rapport avec une hauteur de cent coudées ; peut-être le carré des tours ressortait-il de vingt pieds sur la ligne des remparts. Le grec en effet donne aux tours soixante coudées de largeur à la base, ce qui ferait, sur les murs de cinquantes coudées, un relief de dix coudées, soit vingt empans. – Les portes d’après la Vulg. sembleraient avoir eu cent coudées de haut ; mais d’après le grec, plus explicite, Arphaxad leur, donna soixante-dix coudées de haut et quarante de large, pour laisser sortir les bataillons de ses vaillants et les rangées de ses fantassins (I, 4)."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Nabuchodonosor : lisez probablement Assurbanipal (668-626 av. J.-C.) : est-ce une ancienne erreur de copiste, ou le fait d’un traducteur qui ne connaissant pas Assurbanipal, ou ne trouvant à cet endroit du texte original aucun nom donné au roi d’Assyrie, y mit un nom célèbre entre tous ? Peut-être aussi qu’Assurbanipal, qui régnait également à Babylone, avait adopté, comme souverain de cette contrée, un nom qui rendait hommage à la principale divinité du pays : Nabuchodonosor, c.-à-d., le dieu Nébo protège la couronne. – Et le vainquit : ces mots manquent en grec. Voy. vers. 11."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Grande plaine appelée Ragau, sans doute de la ville de Raga ou Ragès (Tob. I, 16), auj. le plateau d’Irak-Adjémi, où se trouve la ville de Téhéran. – Près de l’Euphrate ; la Vulg. semble déterminer ici la position du champ de bataille précédemment appelé Ragau ; mais la situation géographique des pays désignés nous engage à suivre le texte grec qui énumère ici les alliés de Nabuchodonosor. – Jadason, nom inconnu ; la version syriaque nomme le fleuve Ulai ou Choaspès (devenu Hydaspès dans le texte grec) qui entourait la forteresse de Suse (Dan. viii, 2) et séparait la Susiane de l’Élymaïde. – Érioch, peut-être la plaine d’Arach, hébr. Érech (Gen.x, 10) aujourd’hui Warka, sur la rive gauche du Bas-Euphrate ; peut-être serait-ce un nom d’homme comp. Arioch, roi d’Ellasar (Gen. xiv, 9) ville voisine d’Érech. – Roi des Éliciens : Elicorum de la Vulg. (écrit parfois Eliochorum) pourrait être une faute de copiste pour Elymæorum que nous trouvons en grec. Le roi des Élyméens (d’Élam) se serait donc appelé Érioch, ou bien il aurait exercé son autorité sur le pays d’Érech."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Cilicie, province au N. O. de la Syrie."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Cédar, en gr. Galaad le désert d’Arabie, habité par les enfants d’Ismaël (Gen.xxv,13), -Plaine d’Esdrelon, ou de Jezraël, qui s’étend du mont Carmel au Jourdain."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Gessen (Gen. xlv, 10 etc.) dans la Basse-Égypte, la Vulg. Jesse."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "À tous ces peuples, de l’Asie occidentale, tributaires de l’Assyrie, et qui s’étaient révoltés, le roi d’Assyrie envoya des messagers pour les ramener sous sa domination et en recevoir des tributs."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Refusèrent ; les LXX sont plus explicites : refusèrent de se joindre à lui pour faire la guerre à Arphaxad ; ils ajoutent que cette guerre dura 5 ans ; que Nabuchodonosor finit par détruire toute la puissance de son rival et s’emparer d’Ecbatane ; enfin qu’ayant fait prisonnier le roi des Mèdes, il le tua de sa propre main. – Sans présents, en signe de leur soumission."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/2": {
+   "1": [
+    [
+     "",
+     "Le 22ᵉ jour du 1ᵉʳ mois, vers le 15 avril : c’était l’époque où les armées se mettaient en campagne."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "– Nabuchodonosor vainqueur d’Arphaxad, roi des Mèdes, veut soumettre à sa puissance tous les peuples à l’ouest de l’Euphrate."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Angé, le mont Argée, la principale cime des montagnes de la Cappadoce."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Mélitène. (Vulg. Melothi) en Cappadoce ; cette ville donna son nom à la province de Mélitène. Les LXX et la Peschito ajoutent ici que Holoferne ravagea ensuite Phud (pour Phusd), la Pisidie, et Lud, la Lydie. – Tarse (Vulg. Tharsis, en grec Rassis : faute de copiste) ville principale de la Cilicie. – Les enfants d’Ismaël, les Ismaélites ou Arabes nomades, qui campaient alors, comme aujourd’hui, en face, c’est-à-dire à l’orient du désert, de l’Arabie déserte, sur la rive droite de l’Euphrate, au sud du pays de Cellon, peut-être ainsi nommé du fleuve Chalus (Xénoph. Anab. I, 4, 9) qui passe à Alep et va se perdre dans un marais. D. Calmet fait de Cellon un canton méridional de la Palmyrène."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Repassant l’Euphrate, probablement pour réprimer une révolte qui, à l’instigation de Sammughes, Saosduchinos, en assyrien, Samassumukin, frère d’Assurbanipal, avait éclaté à Babylone et sur le Bas-Euphrate, révolte longuement racontée dans les inscriptions de ce règne. On a des raisons de croire que Manassé, captif à Babylone (II Par. xxxiii, 11), fut remis en liberté par Sammughes désireux de s’en faire un allié contre Assurbanipal. – Le Chaboras ou Aborras des Grecs, le Khabour actuel est un affluent gauche de l’Euphrate, à la hauteur de Circésium. Le texte grec l’appelle ici Abrona ou, dans le ms. sinaïtique, Chebron, d’où vient peut-être le Mambre de la Vulg. ; comp. Gen. xii, 18. – La mer, le golfe Persique."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Après avoir soumis la Mésopotamie inférieure, Holoferne reprend son expédition interrompue contre les Ismaélites (ou Madianites, voir Gen. xxxvii, 27-28) établis sur la rive droite de l’Euphrate, depuis la Cilicie au nord, jusqu’au territoire de Japheth au sud. Japheth doit sans doute se lire Napheth ou Nabeth, et indique le pays des Nabatéens (Nabaioth, Gen. xxv, 13 en assyrien, Nabaithai ou Napiathi)."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Il descendit ensuite : étant remonté au nord, il descendit les pentes du Hauran vers Damas."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/3": {
+   "1": [
+    [
+     "",
+     "Soba, écrit Sobal dans le livre de Judith et dans le titre du Psaume lix (LXX et Vulg.), se trouvait, d’après I Par. xviii, 3 sv., dans la direction d’Émath au nord de Damas ; elle donnait son nom à la Syrie occidentale (cis-euphratique), tandis que la Syrie orientale s’appelait Aram-Naharaïm, Mésopotamie. – Libye, contrée d’Afrique, à l’O. de l’Égypte ; il faut très probablement lire Lydie ; voir la note de II, 13. – Omettant tous les pays cités ici par la Vulg., le grec (II, 28) nous dit que la terreur se répandit à Sidon, Tyr, Sour (l’ancienne Tyr continentale, détruite sous Cambyse), Ocina (Acco, Acre), Jemnaa (ville maritime connue par les documents assyriens), Azot et Ascalon. Toutes ces villes, voisines de la Judée, avaient jusqu’alors échappé aux ravages de l’armée d’Holoferne."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Il vaut mieux accepter la servitude, que de périr après avoir subi tous les désastres qui accompagnent une répression violente."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "En grande force, avec une armée nombreuse."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Leurs bois sacrés ; voir II, 17, les arbres sont, en Orient surtout, la richesse et le charme du pays ; plusieurs bas-reliefs assyriens nous font voir les soldats occupés à couper les palmiers de l’ennemi."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Seul appelé dieu : comp. II Reg. xviii, 32 sv. ; Is. xiv, 13 sv. ; Dan. iii, 5 sv. Les Césars de Rome se feront aussi décerner les honneurs divins."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Syrie de Soba : voy vers. 1. – Apamée, sur l’Oronte, ville et prov. de la Syrie occidentale. – Les Iduméens : lisez, d’après les indications du texte grec, les Judéens, les Juifs. – Gabaa, en grec Gaibai, très probablement Gelboë."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Leurs villes : d’après le texte grec, Holoferne descendit sur la côte méditerranéenne, pilla les villes citées plus haut (vers. 1 note), puis, passant par la plaine d’Esdrelon, près de Dothaïn (voy. Gen. xxxvii, 17 ; II Rois, vi, 13) il vint camper pendant un mois entre Gelboë (I Sam., xxviii, 4) et Scythopolis, l’antique Bethsan (Jos. xvii, 11)."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/4": {
+   "1": [
+    [
+     "",
+     "Ces choses, l’approche d’Holoferne et la manière dont il traitait les vaincus."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La Samarie et d’autres parties du royaume d’Israël, depuis la destruction de ce royaume par Salmanasar, s’étaient dans une certaine mesure rattachés à celui de Juda, voir II Par. xxx, 1, 5 sv."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le grec ajoute qu’on venait de faire la moisson."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Esdrelon ou Jezraël, dans la plaine de ce nom (Jos. xix, 18). – Le grand prêtre Éliacim (le gr. partout et la Vulg. xv, 9, disent Joacim : le nom abrégé de Jéhovah, Jo, et celui de Dieu, El, peuvent alterner dans la composition d’un même nom) : il avait alors la principale autorité dans la nation, Manassé, roi de Juda, étant retenu captif à Babylone, ou à peine sorti de captivité (II Par. xxxiii, 11 sv.). – Le nom d’Éliacim ne se trouve point dans la liste des grands prêtres, II Par. vi, 12-15 ; mais il paraît certain qu’il faut y admettre des lacunes intentionnelles ou accidentelles ; ainsi, Joïada qui eut un rôle si important sous Joas, n’y est point nommé. Cependant il n’est pas absolument certain que le texte original de Judith fit d’Éliacim un grand prêtre ; et la régence du royaume aurait bien pu être confiée à un simple prêtre, distingué par son caractère et ses talents. Isaïe (xxii, 20 sv.) promet à Éliacim fils d’Helcias, intendant du palais sous Ézéchias (xxxvi, 3), un rôle semblable à celui du personnage de ce nom à l’époque de Judith : il sera comme le père des habitants de Jérusalem et de la maison de Juda. Rien d’ailleurs ne s’oppose à ce que cet intendant ait été de famille sacerdotale, et soit devenu grand prêtre sous Manassé, fils d’Ézéchias ; succédant ainsi à Azarias fils d’Helcias (II Par. xxxi, 10)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le grec ajoute, et (les ordres) des anciens de tout le peuple d’Israël qui demeuraient à Jérusalem."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Cilices, vêtements d’étoffes grossières, en signe de deuil et de pénitence. L’autel même prit le deuil, parce qu’il était menacé de destruction, et comme pour attester devant Dieu, dans les sacrifices, la terreur du peuple et le besoin qu’il avait du secours d’en haut."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Comp. Exod. xvii, 9-13."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "En sa présence, dans le temple."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/5": {
+   "2": [
+    [
+     "",
+     "Holoferne, dont le nom indique l’origine aryenne (ce nom s’écrit aussi Oropherne ; comp. les noms perses Artapherne, Tissapherne, Datapherne, etc.), devait, moins encore que le reste des Assyriens, connaître les Israélites. Il espérait obtenir sur eux des renseignements utiles en interrogeant les chefs des Ammonites et des Moabites, voisins d’Israël et connus par leur hostilité constante à son égard."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "De l’Occident, Vulgate de l’Orient ; mais tous les peuples qu’Holoferne venait de soumettre étaient pour les Assyriens des Occidentaux, comme porte le texte grec."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Achior, c.-à-d. frère ou ami de la lumière. Ce nom se retrouve Nombr. xxxiv, 27 ; Tob. ii, 20."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Abraham, père des Israélites, était d’Ur en Chaldée (Gen. xi, 28). C’est sans doute pour attirer la bienveillance d’Holoferne sur les Israélites qu’Achior rappelle cette circonstance."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "En Mésopotamie, à Haran ou Charan (Gen. xi, 31)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "En Chanaan (Vulg. Charan) d’après le grec et le syriaque. En quittant Ur, la famille d’Abraham s’arrêta bien à Haran, mais le but du voyage était la terre de Chanaan, où Dieu l’appelait ; comp. Act. vii, 2 et Gen. xi, 31 ; xv, 7."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Comp. Exod. v-xiii."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Pas un seul ; c’est Achior qui parle et l’Écriture ne garantit pas l’exactitude de toutes ses assertions. Au chap. XIV de l’Exode, vers. 28, on lit une formule semblable, mais elle ne semble pas devoir se prendre rigoureusement à la lettre ; comp. Ex. viii, 27 ; x, 19, où la même chose se dit des mouches et des sauterelles."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Comp. Jér. ii, 6 ; Is. xiii, 20."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Comp. Jos. xxiv, 11. – Hésébon : voy. Nombr. xxi, 26 sv."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "L’iniquité, ici, c’est surtout l’idolâtrie, la grande infidélité envers Jéhovah."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "En effet introduit un exemple de châtiment divin contre l’idolâtrie d’Israël. – Avant ces dernières années, tout récemment, Achior fait allusion aux défaites infligées aux Israélites, en punition de leurs infidélités, par les Égyptiens, les Syriens, les Assyriens, et spécialement à la destruction du royaume d’Israël par Salmanasar (II Rois. xvii, 6 sv.) et à la captivité toute récente de Manassé et d’un certain nombre de ses sujets à Babylone (II Par. xxxiii, 11). – Le grec ajoute, et le temple de leur Dieu est devenu un sol, d’où plusieurs interprètes concluent que l’histoire de Judith serait postérieure à la prise de Jérusalem par Nabuchodonosor et à la ruine du temple. Mais, outre que l’on suspecte à bon droit l’authenticité de cette addition qui paraît empruntée à Mich. iii, 12 (comp. Jér. xxvi, 6, 18), ces mots s’entendent naturellement, non d’une destruction, mais d’une profanation du temple, telle que celle qui eut lieu au temps de Manassé, alors que le sol du sanctuaire fut foulé aux pieds par les idolâtres."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Ils se sont réunis : L’invasion des armées assyriennes qui précéda la captivité de Manassé (II Par. xxxiii, 11) avait dû chasser de leurs demeures bon nombre d’Israélites ; sans parler des captifs emmenés avec le roi, et qui venaient d’être rendus à la liberté par Samassumukin ; voir la note de ii, 14. – D’après le grec, on pourrait croire qu’un assez grand nombre d’anciens habitants du royaume d’Israël, autrefois transportés en Assyrie (II ⟦Rois⟧, xv, 29 ; xvii, 6), étaient revenus de l’exil, s’étaient rattachés à Jérusalem, la ville sainte, et, trouvant les plaines occupées par les colons étrangers (II ⟦Rois⟧, xvii, 24), s’étaient établis dans les villes de la région montagneuse demeurée déserte (vers. 19 gr.)."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Comp. ⟦Rom.⟧ viii, 31."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Voy. iii, 13. Comp. ⟦Is.⟧ xiv, 13 sv. ⟦Dan.⟧ vi, 7 ; ⟦Apoc.⟧ xiii, 12."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/6": {
+   "4": [
+    [
+     "",
+     "⟦Tu ne respireras plus⟧, tu n’auras plus un instant de sécurité (comp. vers. 6) ; d’autres : ⟦tu n’en échapperas pas, mais …⟧"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Béthulie (c.-à-d. Vierge de Jéhovah, ou plutôt Maison de la montée, située sur une hauteur, hébr. Baith-elyôn, Béthélion forme quelquefois employée), identifiée par V. Guérin avec le bourg fortifié actuel de Sanour, à sept kilomètres au sud de Tell-Dothan (Dothaïn) et de la plaine d’Esdrelon. Le chemin le plus direct de cette plaine à Jérusalem passe par Sanour. La source dont il est parlé vii, 6 sv., coulait au S. de la ville. – Dans le Dictionnaire de la Bible publié par M. Vigouroux, après un minutieux examen des identifications proposées, M. Heidet se détermine pour Khirbeth-Scheikh-Schibel, éminence autrefois couronnée par une forteresse, à six kilomètres au nord de Dothaïn, ayant vue sur Jezraël (Esdrelon) et sur la petite plaine de Dothaïn (viii, 3 ; gr. iv, 6), à quelques kilomètres de Chelmon (gr. Kyamôn, auj. El-Yámon) au nord, et de Belma (Jéblaam, II Rois ix, 27, ou Bil’am, I Par. vi, 55 hébr., auj. Kh. Bel’ameh) à l’est (vii, 3 ; gr. viii, 3). Une source abondante, Bîr-el-Maléh, coule au nord de la colline, à 120 mètres environ du sommet (vii, 7) ; au sud, mais plus bas, est la fontaine connue sous le nom de Bîr-el-Hasou (vii, 6 ?)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "En gr. … Micha, Chabri, fils de Gothoniel, et Charmi, fils de Melchiel."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Sur vos saints : tout Israël est un peuple saint, Ex. xix, 6 etc."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Dieu soit encore avec toi, te soit favorable et te bénisse, montrant ainsi qu’il t’admet par privilège spécial (les Ammonites étaient rigoureusement exclus du peuple de Dieu, Deut. xxiii, 3 ; Néh. xiii, 1) à demeurer parmi nous."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Le jeûne étant passé, après le coucher du soleil ; il avait commencé la veille au soir Comp. Jug. xx, 26 ; II Sam. i, 12. –⊕–"
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/7": {
+   "2": [
+    [
+     "",
+     "⟦Les hommes propres à la guerre⟧ : l’armée d’Holoferne s’était accrue (comp. ii, 7) en route des guerriers d’Ammon, de Moab et d’Édom qu’il avait incorporés de force comme auxiliaires : voy. iii, 8. Les chiffres du grec sont différents. Le mot ⟦præparationem⟧ de la Vulg. ne désignerait-il par les bagages et ⟦impedimenta⟧ mentionnés ii, 8 ? Dans ce cas il faudrait ajouter et avant ⟦virorum⟧."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦De la montagne⟧ de Gelboë ; voir la note de iii, 14. – ⟦Ils campèrent⟧, c’est le sens indiqué par le texte grec ; voir la note de vi, 7 pour la position de ⟦Belma⟧ et ⟦Chelmon⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Le grec ne parle point d’aqueduc, il dit simplement : ⟦il rencontra leurs sources et s’en empara⟧ (vii, 7)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "La garde des sources fut faite pendant ⟦vingt jours⟧, mais le siège dura en tout ⟦trente-quatre jours⟧ d’après le texte grec vii, 20."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Ozias⟧ : voy. vi, 11."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Assemblez⟧, au plur. : les anciens se trouvaient là avec Ozias (vii, 23 gr.)."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "En vous châtiant vous-même directement, sans prendre pour instruments les Assyriens (comp. II Sam. xxiv, 14), et par suite paternellement : comp. Jér. x, 24 sv."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "D’après un passage du texte gr. (viii, 31), Ozias espérait que Dieu enverrait une pluie abondante pour remplir les citernes et les réservoirs ; la ville, située sur un rocher, lui paraissait autrement imprenable."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/8": {
+   "1": [
+    [
+     "",
+     "Judith, forme féminine dérivée de Juda (louange, comp. Gen. xxix, 35) ; c’était déjà le nom d’une des femmes d’Ésaü, Gen. xxvi, 34. Employée comme adverbe, elle signifie à la juive, judaice (II Rois, xviii, 26), comme nom commun, une Juive. – Fille de Mérari : dans cette table généalogique ne figurent que les principaux ancêtres de Judith. – Fils d’Israël (Jacob), comme portent les divers textes grecs et la Peschito : comp. ix, 2. La plupart des commentateurs, après Bellarmin, voient une erreur de copiste dans le Ruben de la Vulgate."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Le grec ajoute : dans la plaine qui sé⟦pare Dothaïn de Belamon (Belma)⟧ : voir la note de vi, 7 : ce détail prouve que Béthulie était fort voisine des deux localités mentionnées ici."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Sur le toit⟧ en plate-forme, comp. I Sam. xi, 25 ; Néh. viii, 16. – ⟦Une chambre⟧, le grec dit ⟦une tente⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Cilice⟧, vêtement de deuil ou de pénitence, d’étoffe rude et de couleur sombre, que l’on portait sur la tunique (⟦Is.⟧ xxxvii, 1), ou immédiatement sur la chair (⟦II Rois⟧, vi, 30) ; les expressions employées ici font croire que Judith le portait de cette dernière manière. Par un deuil si prolongé, elle donnait à son mari un témoignage extraordinaire d’estime et d’affection."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "D’après le texte grec Ozias est aussi convoqué, et la Vulg. elle-même le suppose présent au vers. 28."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Mettre le Seigneur à l’épreuve⟧, en lui fixant un délai dans les limites duquel il devra vous secourir (vers. 13). *"
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "La vie des Israélites dépendait des anciens de Béthulie, qui pouvaient, en défendant la place, empêcher les Assyriens d’aller plus loin ; en la rendant, leur permettre de ravager tout le pays."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "L’épreuve d’Abraham fut l’ordre que Dieu lui donna d’immoler son fils (Gen. xxii, 1 sv.). – L’ami de Dieu, comp. Is. xli, 8 ; Jacq. ii, 23."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Comp. Jacq. i, 2-12 ; Act. xiv, 21."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "L’exterminateur, un ange, ministre des vengeances de Dieu. Voy. Nombr. xxi, 6 sv., et comp. 1 Cor. x, 9 sv. ; Sag. xviii, 25."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Comp. Prov. iii, 11 ; Hébr. xii, 5-13 ; Apoc. iii, 19."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Comme vous l’avez dit implicitement : les anciens de la ville devaient demander à Dieu de secourir la ville dans l’espace de ces cinq jours."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Prince de Juda⟧, c’est-à-dire du peuple d’Israël (xiii, 23) réduit alors au royaume de Juda ; Ozias était de la tribu de Siméon (vi, 11)."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/9": {
+   "1": [
+    [
+     "",
+     "⟦Entra dans son oratoire⟧ : le grec ajoute, à l’heure du soir où l’on offrait l’encens à Jérusalem dans la maison de Dieu : Voy. ⟦Exod.⟧ xxx, 7 sv. – ⟦Revêtue d’un cilice⟧, en grec, ⟦découvrant son cilice⟧ ; elle avait sans doute ôté sa robe de dessus, afin de se présenter devant Dieu en pénitente."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Mon père Siméon⟧, chef de ma tribu. – ⟦Pour se venger des étrangers⟧, des Sichémites, qui avaient outragé Dina : voy. ⟦Gen.⟧ xxxiv. En demandant à Dieu de lui accorder la force et l’énergie dont son ancêtre avait fait preuve, elle ne juge ni n’approuve toutes les circonstances de sa conduite, que Jacob le premier avait condamnée comme inhumaine (⟦Gen.⟧ xxxiv, 30. Comp. xlix, 5 sv)."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Une veuve⟧, qui est seule sur la terre et qui a d’autant plus besoin de la protection divine."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Les merveilles des temps anciens⟧ pour la délivrance d’Israël."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Les voies⟧ et les ⟦jugements⟧ de Dieu, c’est tout ce qu’il fait dans ses relations avec les hommes : tout cela a été conçu et réglé d’avance dans ses desseins éternels. Pensée du verset : Vous conduisez toutes choses, avec puissance et sagesse, au but voulu."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Des Égyptiens⟧ ; voir ⟦Exod.⟧ xiv, 24."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Dès le commencement⟧, depuis les temps les plus reculés ; ⟦terrassez les armées⟧, c’est une citation du cantique de Moïse (⟦Ex.⟧ xv, 3) il n’est donc pas douteux que le texte original n’eût ici le nom de Jéhovah."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Les cornes⟧ : chacun des angles de l’autel des holocaustes se terminait par une éminence en forme de corne : c’en était la partie la plus sainte et la plus inviolable. Voir ⟦Exod.⟧ xxvii, 2."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Les superbes⟧ : peut-être Judith a-t-elle particulièrement en vue les géants d’avant le déluge (Gen. vi, 4)."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Conserve, ne perde point, par les profanations des Assyriens idolâtres, la sainteté dont vous l’avez revêtue, ou qui convient à votre demeure."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/10": {
+   "3": [
+    [
+     "",
+     "S’oignit : comp. Ruth, iii, 3. – Le turban, coiffure des grandes dames. – Son collier, où se trouvaient des ornements en forme de lys (Vulg.) ; selon d’autres, un voile léger et transparent jeté sur le cou ; comp. Is. iii, 18-24."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Une outre, un vase, une sorte de bouteille recouverte d’une peau. – De la farine, des grains de blé ou d’orge grossièrement concassés et grillés. Judith emportait ces vivres, pour ne pas avoir à user des aliments des idolâtres, et éviter ainsi toute souillure légale. Comp. I. Sam. xxv, 18."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ozias : voy. viii, 32."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Sur les moyens employés par Judith pour exécuter sa noble et courageuse entreprise, voir l’introduction."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Pris par les yeux, comp. ix, 13."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Pavillon, grand voile qui entourait le lit de repos, pour préserver des moustiques, si incommodes en Orient."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Elle l’adora : hommage civil, non religieux, que les Orientaux rendent aux rois et aux grands en se prosternant devant eux."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/11": {
+   "4": [
+    [
+     "",
+     "Le Seigneur réalisera, etc. parole équivoque, qu’Holoferne entendit naturellement dans le sens favorable à ses désirs."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Aussi vrai que, c.-à-d., j’en jure par la vie de Nabuchodonosor. Comp. le serment de Joseph par le salut de Pharaon (Gen. xlii, 15). – ⟦Pour le châtiment⟧, etc. : paroles vagues à dessein, qui signifiaient dans la pensée de Judith : pour le châtiment des pécheurs, mais auxquelles Holoferne devait donner cet autre sens : pour la correction des hommes qui ne veulent pas reconnaître que Nabuchodonosor seul est Dieu."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Puissant⟧, probablement dans le sens de ⟦capable⟧."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Achior⟧ : voy. vi, 2 sv."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Boire le sang⟧, ce qui était défendu par la loi sous peine d’extermination (⟦Lév.⟧ xvii, 10)."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Choses consacrées⟧, destinées au sanctuaire pour servir aux sacrifices et à la nourriture des prêtres et des lévites."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Sortira⟧ : Judith, sous le prétexte d’accomplir ses devoirs religieux, se ménage le moyen de sortir du camp des Assyriens et d’y rentrer à son gré : comp. vers. 16."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦À travers la Judée⟧, ces paroles se lisent dans le texte grec. – ⟦Un chien⟧, etc. : locution proverbiale ; c’est-à-dire sans rencontrer la moindre résistance : comp. Exod. xi, 7."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Judith donne à entendre qu’elle reçoit de son Dieu des communications surnaturelles. Son but est d’obtenir la liberté de sortir du camp et de rentrer à Béthulie sans être inquiétée. Persuadé, comme tous les païens, que ces communications avaient lieu au moyen d’oracles qui ne pouvaient être rendus que sur place, Holoferne tomba facilement dans le piège. Voy. xii, 5 sv. et comp. Nombr. xxiii, 3 et 27."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Dieu, le Dieu national des Israélites, dans la pensée d’Holoferne."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Il sera mon Dieu, je lui rendrai des hommages, bien entendu sans renoncer au culte des dieux assyriens. D’après une autre explication, qui nous paraît peu probable, Holoferne ferait à Judith une promesse fallacieuse. – Tu seras grande ; en gr. tu siégeras, tu occuperas à la cour une haute position."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/12": {
+   "1": [
+    [
+     "",
+     "Où étaient déposés ses trésors, en gr. son argenterie ; si, comme plusieurs le pensent, c’était la tente, richement ornée, où Holopherne donnait des festins, elle diffère de celle qui est mentionnée vers. 4 Le refus de Judith, vers. 2, fit qu’on lui assigna une autre tente."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Maintenant laisse entendre qu’elle le fera plus tard. – Coupable d’un péché, en mangeant, par exemple, des viandes offertes aux idoles."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le dessein que j’ai formé : paroles à double sens. – Dans la tente : celle de l’argenterie, (vers. 1) ou plutôt une autre tente où elle serait seule."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Se lavait, comme les Israélites, et même plusieurs nations païennes, avaient coutume de le faire avant la prière. Comp. Exod. xix, 10. À l’endroit où la vallée de Kefr-Qoud, au pied de Scheikh-Schibel, débouche sur la plaine de Dothaïn, est la fontaine appelée Bîr-el-Hasou, dont les eaux se déversent dans un bassin rectangulaire, où les musulmans de la contrée viennent pratiquer leurs ablutions. Voir la note de vi, 7."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Diriger sa voie, faire réussir son dessein."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Elle y demeurait pure : la Vulg. met la virgule après introiens ; peut-être vaudrait-il mieux la mettre après munda, et traduire : puis, rentrant pure (ou purifiée), elle demeurait dans sa tente, etc. – Vers le soir, après avoir jeûné tout le jour."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Vagao, gr. Bagoas, nom donné par les Perses à tous les eunuques, comme Pharaon était le nom commun de tous les rois d’Égypte. Les inscriptions nous apprennent que les eunuques occupaient chez les Assyriens des emplois importants (Layard)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Les paroles de l’eunuque, prises en elles-mêmes, n’expriment qu’une invitation à assister au festin donné par son maître. Judith accepte avec empressement, jugeant d’une part que l’occasion sera favorable à son dessein, et, de l’autre, ayant pleine confiance que Dieu la préservera de tout péril."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Se présenta : le gr. ajoute que sa suivante l’accompagnait, et qu’elle étendit par terre, en face d’Holoferne, le tapis de peaux de brebis que Judith avait reçu de Bagoas (Vagao) pour son usage ordinaire, afin qu’elle pût s’y coucher pour prendre son repas."
+    ],
+    [
+     "",
+     "Judith témoigne sa soumission en employant les formules obséquieuses à l’excès en usage chez les Orientaux."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Un seul jour ; ces mots se lisent dans le grec."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/13": {
+   "1": [
+    [
+     "",
+     "Le soir, une heure assez avancée du soir. D’ordinaire, ces sortes de festins duraient toute la nuit, mais les officiers d’Holoferne se retirèrent plus tôt, pour laisser leur maître seul avec Judith. – Ayant fermé, du dehors, ajoute le grec ; mais la servante de Judith faisait le guet dans l’antichambre (vers. 5), la tente du général renfermant sans doute plusieurs pièces ou compartiments, voir xiv, 9."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Seule avec Holoferne."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Était étendu ; en gr., était tombé la face sur son lit, non le divan sur lequel il se couchait à table, mais le lit de repos avec baldaquin à filet mentionné x, 19. Comp. vers. 10."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "En silence, comme la mère de Samuel, I Sam. i, 13."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Votre promesse : comp. I Rois, ix, 3 ; II Rois, xix, 34"
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "L’épée ; le mot gr. désigne l’épée courte en usage chez les Perses."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Le rideau ou voile servant de moustiquaire (x, 19), pour l’emporter, soit comme trophée, soit comme preuve pour les habitants de Béthulie que c’était bien la tête d’Holoferne qu’elle leur apportait, car ce rideau était d’une étoffe très riche."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Sac de cuir qui avait servi à apporter les provisions, et dans lequel elle mettait chaque nuit le linge nécessaire aux ablutions de Judith."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Les anciens de la ville, seuls dépositaires des clefs pendant le siège. Comp. Néh. vii, 3 ; xiii, 19."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Miséricorde, consistant dans la victoire donnée à Israël repentant sur ses ennemis : comp. Lév. xxvi, 7 sv."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Son ange : comp. Exod. xxiii, 20 ; Tob. iii, 25 ; Dan. x, 13."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Comp. II Par. v, 13 ; Ps. cxxxvi, h."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Ozias imite la formule de bénédiction employée par Melchisédech, Gen. xiv, 19, 20."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "En marchant dans la droiture, ces mots se lisent dans le grec et complètent heureusement le sens. D’autres suppléent : en te présentant suppliante…"
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "On fit, en gr. Judith fit, etc. Achior n’était pas venu avec tous les autres, sans doute parce qu’il n’avait pas encore son entière liberté ; peut-être aussi parce qu’il ne fut pas informé du retour de Judith. – Ce témoignage : voy. v, 19-21."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "De ton Dieu n’est pas dans le grec. – Dans toutes les tentes de Jacob, dans tout le pays d’Israël."
+    ],
+    [
+     "",
+     "Le sens ne serait-il pas : Tu as été bénie de ton Dieu plus qu’aucune autre femme habitant dans une tente de Jacob, aucune autre Israélite ?"
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/14": {
+   "1": [
+    [
+     "",
+     "Suspendez cette tête : comp. II Mach. xv, 35."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Avec impétuosité, en faisant un grand bruit (vers. 7). – Non à la dérobée et par petites bandes, comme vous le faisiez pour aller chercher de l’eau aux sources (vii, 7) : les sentinelles n’iraient pas, pour si peu, réveiller Holoferne, et ne s’apercevraient pas de sa mort."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La délivrance d’Israël, dit S. Ambroise, ne fut pas seulement l’œuvre d’un bras intrépide, mais elle fut aussi le trophée plus glorieux d’une rare sagesse. Par son bras, Judith ne vainquit qu’Holoferne ; par son sage conseil, elle anéantit l’armée entière des Assyriens."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Se circoncit : la circoncision était en usage, mais non obligatoire, chez les Ammonites ; Achior, qui appartenait à cette nation, ne l’avait pas reçue. – Ainsi que tous ses descendants : ces mots ne sont pas dans le grec. – Jusqu’au temps présent, jusqu’à l’époque de la composition du livre. Voir l’Introduction."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Ceux qui étaient dans la tente, mais dans un autre compartiment : les gardes du corps ou les chambellans."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Du plus grand, litt. de la puissance, de celui sur qui reposait la puissance des Assyriens."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Ces rats, les Israélites, qui se tenaient jusque-là enfermés dans Béthulie. Comp. I Sam. xiv, 11."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La chambre, pièce séparée par une tenture de la chambre à coucher."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/15": {
+   "1": [
+    [
+     "",
+     "La frayeur et le désordre du premier moment pourraient s’expliquer par la soudaineté du coup qui venait de frapper le généralissime, sans qu’aucune mesure eût pu être prise pour la direction de l’armée ; il est encore certain que, dans cette immense agglomération d’hommes qu’Holoferne traînait après lui, beaucoup servaient à contre-cœur (III,8) et s’empressèrent de mettre l’occasion à profit pour recouvrer leur liberté et rentrer dans leur pays ; néanmoins dans cette panique qui disperse une si puissante armée, il faut reconnaître l’intervention miraculeuse de Dieu en faveur d’Israël. Comp. II Rois, vii, 6 ; II Par. xiii, 15 ; xiv, 12."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Joacim, ou Éliacim : voir iv, 5."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Tous les objets, etc. ; en gr. : la tente d’Holoferne et tout ce qu’elle renfermait : argenterie, lits ou divans, bassins, etc."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Comp. Jug. xi, 34 ; I Sam. xviii, 6 sv."
+    ]
+   ]
+  },
+  "commentary/crampon/jdt/16": {
+   "1": [
+    [
+     "",
+     "Ce cantique (comp. celui de Débora, Jug. v, 2), un des plus beaux de la littérature hébraïque. L’expression y est concise, pressée, vive et pittoresque : elle offre tous les caractères d’une œuvre originale."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Célébrez : gr. et Vulg. Commencez. Le traducteur primitif paraît avoir lu, au lieu de hallelû, une forme, de châlal, commencer. – Un cantique nouveau, écho de nouveaux bienfaits."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Citation littérale du cantique de Moïse (Ex. xv, 3), nous la rendons d’après l’hébreu."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Il a dressé son camp, etc. : il a mis à notre service toute sa puissance. Comp. II Rois, vi, 17."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Des montagnes du Liban et de l’Hermon. – Arrêtait, empêchait de couler ; d’autres, ⟦entourait les torrents⟧, en sorte que personne ne pouvait y boire. En grec, ⟦leur multitude encombrait les vallées, et leurs chevaux couvraient les collines⟧. Le même mot hébreu signifie ⟦torrent⟧ et ⟦vallée⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "L’extrême frontière des Israélites. D’après le gr., les Assyriens auraient été poursuivis jusqu’à Damas, ce qui semble peu probable."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "8. ⟦Les fils des braves⟧, les braves. Le terme ⟦Titan⟧ (gr. Vulg.) doit correspondre à l’hébr. ⟦gibborim⟧, héros."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Perses, Mèdes, troupes auxiliaires des Assyriens, renommées pour leur bravoure ; ici, peut-être, synonymes d’Assyriens."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Lorsque les habitants de Béthulie sortirent en masse contre les Assyriens, ceux-ci firent entendre des cris, d’abord de moquerie (xiv, 12), puis de frayeur (xiv, 18)."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Des fils de jeunes femmes⟧, des guerriers encore jeunes. Telle est l’explication commune ; mais des fils de jeunes femmes pouvaient avoir atteint l’âge mûr lorsque se livra la bataille. Ces mots désignent, à notre avis, des hommes affaiblis par les privations du siège, et jusque-là timides et craintifs (comp. fils de Titan, c.-à-d. braves, vers. 8 ; fille de Bélial, méchante, pécheresse, I Sam. i, 16). – Des enfants qui s’enfuient ; gr. des fils de fuyards, c.-à-d. des lâches. Sens du verset : Dieu les a anéantis par de faibles instruments. On pourrait voir aussi dans l’expression quelque chose d’ironique : des hommes que les Assyriens regardaient presque comme des filles timides, ont vaincu ceux qui se disaient des héros (v, 27) !"
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Comp. Gen. 1 ; Ps. xxxiii, 6 h. – Votre esprit, votre souffle, personnification de la parole créatrice."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Comp. Ps. xcvii, 4 sv. h. – Les fondements de la terre plongent dans les eaux ; comp. Ps. xxiv, 2 h."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Comp. Is. lxvi, 24 ; Marc, ix, 45. L’enfer sera l’éternel partage des ennemis de Dieu et de son Église."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Purifiés de la souillure légale qu’ils avaient contractée en versant le sang, en touchant les cadavres, etc. (Nombr. xix, 11 sv. xxxi, 19."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Elle offrit toutes les armes d’Holoferne : cet usage existait chez les païens (I Sam. xxxi, 10) aussi bien que chez les Juifs (I Sam., xxi, 9). – En anathème, hébr. chérem, comme une chose absolument consacrée à Dieu et soustraite à l’usage des hommes. – D’oubli : ce mot, qui n’est pas dans le gr., est diversement expliqué. Selon plusieurs, ces armes déposées dans le temple, devaient préserver de l’oubli l’événement qu’elles rappelaient ; selon d’autres, au contraire, elles devaient faire oublier les malheurs passés d’Israël. Ne faudrait-il pas entendre par un anathème d’oubli une extermination d’oubli, c.-à-d. une destruction totale qui fait disparaître jusqu’au souvenir ? Comp. Ezéch. xxxix, 9 sv. Is. ix, 5."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Ce verset manque en gr. et dans les anciennes versions."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Demeuré… dans la maison de son mari, en gr. elle parvint à l’âge avancé de cent cinq ans, dans la maison de son mari ; la vers. Syriaque donne aussi ce nombre comme celui des années de la vie entière de Judith. Voir la note du vers. 30. – Donné la liberté à sa servante, probablement aussitôt⟧ après la défaite des Assyriens, pour la récompenser de l’assistance qu’elle en avait reçue."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Sept jours : comp. I Sam. xxv, 1.⟧"
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Pendant de longues années, jusqu’au roi Josias vaincu et tué à Mageddo par le pharaon Néchao, en 608 av. J.-C. (II Rois, xxiii, 29). Si, comme nous avons de sérieux motifs de le croire, l’expédition d’Holoferne⟧ eut lieu vers le temps de la révolte de Samassoumukin contre Assurbanipal (648), il faut admettre que le chiffre des années de Judith, vers. 28, est altéré (comme plusieurs autres dans ce livre) et qu’elle ne mourut pas à un âge aussi avancé. D’ailleurs, l’espace de 40 ans semble suffire pour justifier l’expression de la Vulgate : annis multis (en gr. pendant de longs jours) ; c’est le temps que dura la paix après la victoire de Débora (Jug. v, 32) et sous le règne de Salomon (I Rois, iv, 25 ; xi, 42)."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "On ne trouve plus aucun vestige de cette fête après la captivité : ne serait-ce pas pour cette raison que ce verset a été omis dans les textes différents de la Vulg. ?"
+    ]
+   ]
+  }
+ }
+}

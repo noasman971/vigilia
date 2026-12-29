@@ -5,13 +5,16 @@ import type { ReadingPosition } from '../preferences/reading-position';
 import { openContentRuler, type ContentRuler } from './content-ruler';
 import { focusBlock } from './focus-block';
 import { planJump, type Jump } from './jump-history';
+import type { RestPlace } from './line-place';
+import { isAtPlace, judgeRest } from './page-rest';
 import { anchorAtBlock, locateAnchor, readAnchor, resolveAnchor, type ReadingAnchor } from './reading-anchor';
 import {
+  findLastTextBlock,
   findMarkBlocks,
-  findNeighbourPart,
-  findPartOf,
+  findNeighbourStep,
   findPartRanges,
   findReachedMark,
+  findStepOf,
   type BlockRange,
 } from './reading-marks';
 import type { ReadingBlock, ReadingController, ReadingMark, StepDirection } from './reading-types';
@@ -25,13 +28,16 @@ type ReadingPageOptions = {
   readonly initialPosition: Pick<ReadingPosition, 'blockId' | 'part'> | null;
   readonly openingBlockId: string | null;
   readonly controllerRef: Ref<ReadingController>;
-  readonly onPositionChange?: (position: { blockId: string; part: number }) => void;
+  readonly onPositionChange?: (place: RestPlace) => void;
   readonly onMarkChange?: (markId: string) => void;
   readonly onReturnTargetChange?: (target: ReadingMark | null) => void;
 };
 
 /** Lieu à tenir si la page change de hauteur, et le repère demandé si un saut y a mené. */
 type HeldPlace = { readonly anchor: ReadingAnchor; readonly arrivalIndex: number | null };
+
+/** Remises en place d'une ligne après une mise en page, au plus : l'ancrage natif peut passer après l'une d'elles. */
+const MOST_PUT_BACKS = 3;
 
 const findBlock = (blocks: readonly ReadingBlock[], blockId: string | null) =>
   blocks.findIndex(({ id }) => id === blockId);
@@ -70,7 +76,14 @@ export function useReadingPage(options: ReadingPageOptions) {
   const jumps = useRef<readonly Jump[]>([]);
   const announcedMark = useRef<string | null>(null);
   const [opening] = useState(() => planOpening(options));
+  /** Ligne tenue. `null` : le doigt a repris la page, la ligne se relève à l'arrêt. */
   const heldPlace = useRef(opening.place);
+  /** Hauteur du texte aux dernières mesures. */
+  const measuredHeight = useRef(0);
+  /** Remises en place encore permises depuis la dernière mise en page. 0 : la page ne bouge plus sans le lecteur. */
+  const putBacksLeft = useRef(0);
+  /** Vrai : un arrêt est venu avant les mesures de sa page. */
+  const isRestMissed = useRef(false);
   /** Place à reprendre qu'un bloc demandé a devancée : la première mise en page en fait la place quittée. */
   const leftPlace = useRef(opening.left);
   /** Bloc demandé pendant que la page ne pouvait pas y aller. */
@@ -86,8 +99,25 @@ export function useReadingPage(options: ReadingPageOptions) {
     bottomBar: bottomBarHeight,
   });
   const announceReturn = () => {
-    const partId = jumps.current[0]?.fromPartId;
-    onReturnTargetChange?.(marks.find((mark) => mark.id === partId) ?? null);
+    const stepId = jumps.current[0]?.fromStepId;
+    onReturnTargetChange?.(marks.find((mark) => mark.id === stepId) ?? null);
+  };
+
+  /** Défilement où un bloc est à sa place, dans les bornes de la page. */
+  const resolveScroll = (ruler: ContentRuler, anchor: ReadingAnchor, index: number) =>
+    Math.min(computeMaxScroll(readHeights(ruler)), Math.max(0, resolveAnchor(anchor, ruler.frame(index))));
+  /** Défilement où la ligne tenue est à sa place ; `null` : aucune ne l'est, ou il n'en reste rien. */
+  const findHeldScroll = (ruler: ContentRuler): number | null => {
+    const place = heldPlace.current === null ? null : locateAnchor(heldPlace.current.anchor, blocks);
+    return place === null ? null : resolveScroll(ruler, place.anchor, place.index);
+  };
+
+  /** Vrai si la dernière ligne du texte se voit. Le début d'une longue page, seul, n'a pas de repères : jamais vrai. */
+  const isEndInView = (ruler: ContentRuler): boolean => {
+    const last = findLastTextBlock(marks, blocks);
+    if (last < 0) return false;
+    const { top, height } = ruler.frame(last);
+    return top + height <= ruler.scrollY + viewportHeight.current - bottomBarHeight;
   };
 
   const scroll = useReadingScroll({
@@ -101,14 +131,34 @@ export function useReadingPage(options: ReadingPageOptions) {
     },
     onDrag: () => {
       heldPlace.current = null;
+      putBacksLeft.current = 0;
       awaitedBlockId.current = null;
     },
-    onRest: (y, arrivalIndex) => {
+    onRest: (arrivalIndex) => {
       const ruler = openRuler();
       if (ruler === null) return;
-      const anchor = readAnchor(blocks, ruler, y);
-      heldPlace.current = { anchor, arrivalIndex };
-      onPositionChange?.({ blockId: anchor.blockId, part: anchor.part });
+      const verdict = judgeRest({
+        y: ruler.scrollY,
+        heldY: findHeldScroll(ruler),
+        contentHeight: ruler.contentHeight,
+        measuredHeight: measuredHeight.current,
+        isSettling: putBacksLeft.current > 0,
+      });
+      const held = heldPlace.current;
+      isRestMissed.current = verdict === 'wait';
+      if (verdict === 'wait') return;
+      if (verdict === 'putBack' && held !== null) {
+        putBacksLeft.current -= 1;
+        goToAnchor(ruler, held.anchor, held.arrivalIndex);
+        return;
+      }
+      putBacksLeft.current = 0;
+      if (verdict === 'read') {
+        heldPlace.current = { anchor: readAnchor(blocks, ruler, ruler.scrollY), arrivalIndex };
+      }
+      const place = heldPlace.current?.anchor;
+      if (place === undefined) return;
+      onPositionChange?.({ blockId: place.blockId, part: place.part, isEndInView: isEndInView(ruler) });
     },
     onReturnRange: (isNear) => (isNear ? announceReturn() : onReturnTargetChange?.(null)),
   });
@@ -118,8 +168,7 @@ export function useReadingPage(options: ReadingPageOptions) {
     const place = locateAnchor(wanted, blocks);
     if (place === null) return null;
     heldPlace.current = { anchor: place.anchor, arrivalIndex };
-    const target = resolveAnchor(place.anchor, ruler.frame(place.index));
-    const y = Math.min(computeMaxScroll(readHeights(ruler)), Math.max(0, target));
+    const y = resolveScroll(ruler, place.anchor, place.index);
     scroll.goTo(y, arrivalIndex);
     return { y, index: place.index };
   };
@@ -127,6 +176,9 @@ export function useReadingPage(options: ReadingPageOptions) {
   const measure = () => {
     const ruler = openRuler();
     if (ruler === null || viewportHeight.current === 0) return;
+    measuredHeight.current = ruler.contentHeight;
+    // Dès maintenant : un arrêt peut passer avant l'image suivante, où la ligne est remise.
+    putBacksLeft.current = heldPlace.current === null ? 0 : MOST_PUT_BACKS;
     const heights = readHeights(ruler);
     const markTops = findMarkBlocks(marks, blocks).map((index) => (index < 0 ? 0 : ruler.frame(index).top));
     const trace = computeThreadTrace(markTops, heights);
@@ -144,7 +196,7 @@ export function useReadingPage(options: ReadingPageOptions) {
       if (held !== null && laidOut !== null) {
         const landed = goToAnchor(laidOut, held.anchor, held.arrivalIndex);
         if (landed !== null) noteLeftPlace(landed.y);
-      }
+      } else if (isRestMissed.current) scroll.watchRest();
       if (awaitedBlockId.current !== null) goToBlock(awaitedBlockId.current, held?.anchor);
       setIsPlaced(true);
     });
@@ -161,7 +213,7 @@ export function useReadingPage(options: ReadingPageOptions) {
     if (from === null) return;
     leftPlace.current = null;
     const markLeft = marks[findReachedMark(marks, blocks, findBlock(blocks, from.blockId))];
-    jumps.current = [{ from, fromPartId: findPartOf(marks, markLeft)?.id ?? '', arrow: null, arrival }];
+    jumps.current = [{ from, fromStepId: findStepOf(marks, markLeft)?.id ?? '', arrow: null, arrival }];
     proposeReturn();
   };
 
@@ -198,9 +250,9 @@ export function useReadingPage(options: ReadingPageOptions) {
       return;
     }
     const from = left ?? readAnchor(blocks, ruler, y);
-    const fromPartId = findPartOf(marks, marks[markIndex])?.id ?? '';
+    const fromStepId = findStepOf(marks, marks[markIndex])?.id ?? '';
     const landed = goToAnchor(ruler, anchorAtBlock(target.id), arrivalIndex);
-    if (landed !== null) jumps.current = [...plan.kept, { from, fromPartId, arrow, arrival: landed.y }];
+    if (landed !== null) jumps.current = [...plan.kept, { from, fromStepId, arrow, arrival: landed.y }];
     settle(landed);
   };
 
@@ -224,7 +276,7 @@ export function useReadingPage(options: ReadingPageOptions) {
     },
     goToBlock: (blockId) => goToBlock(blockId),
     step: (direction) => {
-      const next = findNeighbourPart(marks, marks[markIndex]?.id ?? '', direction);
+      const next = findNeighbourStep(marks, marks[markIndex]?.id ?? '', direction);
       if (next !== null) jumpToMark(marks.indexOf(next), direction);
     },
     goBack: () => {
@@ -238,8 +290,11 @@ export function useReadingPage(options: ReadingPageOptions) {
       const ruler = openRuler();
       if (ruler === null) return;
       scroll.freeze();
+      const heldY = findHeldScroll(ruler);
+      // Déjà tenue : la relever d'après la hauteur la ferait glisser un peu à chaque réglage.
+      if (heldY !== null && isAtPlace(ruler.scrollY, heldY)) return;
       const arrivalIndex = heldPlace.current?.arrivalIndex ?? null;
-      heldPlace.current = { anchor: readAnchor(blocks, ruler, scroll.scrollY.get()), arrivalIndex };
+      heldPlace.current = { anchor: readAnchor(blocks, ruler, ruler.scrollY), arrivalIndex };
     },
   }));
 

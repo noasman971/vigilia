@@ -180,5 +180,5 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   numberInLine: { flexDirection: 'row', alignItems: 'baseline', columnGap: SPACE[2] },
-  words: { flexShrink: 1, rowGap: SPACE[1] / 2 },
+  words: { flexGrow: 1, flexShrink: 1, rowGap: SPACE[1] / 2 },
 });

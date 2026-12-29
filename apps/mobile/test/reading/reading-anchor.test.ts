@@ -23,9 +23,12 @@ const BLOCKS = [
   block('kyrie-la', 'kyrie'),
 ];
 
+/** Haut de la vue qui défile, sous la barre d'état. */
+const VIEW_TOP = 80;
+
 /** Page affichée, défilée de `scrollY` : seuls comptent les écarts entre les hauteurs. */
 function layOut(heights: readonly number[], scrollY = 0) {
-  const start = 80 - scrollY;
+  const start = VIEW_TOP - scrollY;
   const rects = heights.map((height, index) => ({
     y: start + heights.slice(0, index).reduce((sum, other) => sum + other, 0),
     height,
@@ -41,6 +44,7 @@ function layOut(heights: readonly number[], scrollY = 0) {
         return rect === undefined ? null : { getBoundingClientRect: () => rect };
       },
     },
+    parentElement: { getBoundingClientRect: () => ({ y: VIEW_TOP, height: 800 }) },
   };
   return { content, countReadings: () => readings };
 }
@@ -57,11 +61,17 @@ describe('la règle', () => {
     }
   });
 
+  it('dit le défilement vu à l’écran, où que soit la page', () => {
+    expect(ruleOver([40, 200, 100]).scrollY).toBe(0);
+    expect(ruleOver([40, 200, 100], 250).scrollY).toBe(250);
+  });
+
   it('refuse une page cachée, absente, ou qui ne montre pas encore tous ses blocs', () => {
     expect(openContentRuler(null, 3)).toBeNull();
     expect(openContentRuler(layOut([0, 0, 0]).content, 3)).toBeNull();
     expect(openContentRuler(layOut([40, 200]).content, 3)).toBeNull();
     expect(openContentRuler(layOut([]).content, 0)).toBeNull();
+    expect(openContentRuler({ ...layOut([40]).content, parentElement: null }, 1)).toBeNull();
   });
 
   it('trouve un bloc parmi 300 en neuf mesures', () => {

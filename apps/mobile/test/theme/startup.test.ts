@@ -42,7 +42,7 @@ describe('prepareStartup', () => {
     expect(recordStartup('church', false)).toEqual([
       'splash',
       'réglages',
-      { background: '#060301', colorScheme: 'dark', statusBarInk: 'light' },
+      { background: '#0a0705', colorScheme: 'dark', statusBarInk: 'light' },
     ]);
   });
 

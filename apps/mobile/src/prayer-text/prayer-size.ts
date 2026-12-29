@@ -77,7 +77,7 @@ export function computePrayerMetrics(input: PrayerMetricsInput): PrayerMetrics {
     marginIn,
     signGap: shape.width < SMALL_PHONE.width ? SMALL_PHONE.signGap : SPACE[2],
     scale: shape.prayerScale,
-    hasMarginSigns: shape.isTablet || shape.prayerScale === 'normal',
+    hasMarginSigns: shape.isTablet,
     canonCapLines: selectCanonCapLines(shape),
     density,
     styleOffset: roundsSizesUp ? 0.25 / density : 0,

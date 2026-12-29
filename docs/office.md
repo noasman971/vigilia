@@ -5,15 +5,16 @@ Règles de l'office selon les livres de 1962, avec leur référence. Elles s'éc
 0010](decisions/0010-moteur-de-l-office-divin.md). Calendrier et occurrence : [calendrier.md](calendrier.md). Messe :
 [messe.md](messe.md). Décisions de rubriques : [decisions-rubriques.md](decisions-rubriques.md), seul à faire foi.
 
-État au 25 décembre 2026 (lots L0 à L15, et L17) : règles relevées, gabarits lus. Codés : lecture de la [Rule] (section
-11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5), office de chaque
-heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et ses décisions (3.2, 3.6, lot L7), assemblage (11.7,
-lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10), oraison, mémoires et
-litanies (8, lot L11), Matines (5.1 à 5.6, lots L12 et L13), Prime (9, lot L14), jours à part (10, lot L15), commande
-`hour` et mesure des heures (14.1, lot L17). **Les huit heures se composent en entier**, de la date à l'heure
-(`computeHour`), égales à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages courants, 25
-heures ont un autre texte, chacune par une décision du registre. Chaque lot relit sa section dans le Perl avant
-d'écrire, la corrige s'il y a lieu, et note ce qu'il a vérifié.
+État au 25 décembre 2026 (lots L0 à L15, L17 et L18) : règles relevées, gabarits lus. Codés : lecture de la [Rule]
+(section 11, lot L3), recherche des textes (6.1, lot L4), texte des psaumes et des prières (4.3 à 4.5, lot L5), office
+de chaque heure (section 3, lot L6), ses mémoires, sa semaine, sa couleur et ses décisions (3.2, 3.6, lot L7),
+assemblage (11.7, lot L8), petites heures et Complies (4.1, 6.3, 9, lot L9), Laudes et Vêpres (4.2, 6.2, 7, lot L10),
+oraison, mémoires et litanies (8, lot L11), Matines (5.1 à 5.6, lots L12 et L13), Prime (9, lot L14), jours à part (10,
+lot L15), commande `hour` et mesure des heures (14.1, lot L17), écran d'une heure dans l'app (4.6, lot L18). **Les huit
+heures se composent en entier**, de la date à l'heure (`computeHour`),
+égales à DO chaque jour de 2020 à 2050 sous la politique de fidélité ; sous les réglages courants, 25 heures ont un
+autre texte, chacune par une décision du registre. Chaque lot relit sa section dans le Perl avant d'écrire, la corrige
+s'il y a lieu, et note ce qu'il a vérifié.
 
 Ces 25 heures sur 90 584 [exécuté, 2020-2050] : de Matines à None, les samedis 12 janvier 2030, 2036, 2041 et 2047, samedi
 de la Vierge au lieu de la férie (`saturdayJanuary12Office`) ; Vêpres du 1er juillet 2038, Précieux Sang au lieu du
@@ -467,8 +468,8 @@ l'oracle, oraison et litanies aussi ; refaite depuis sans rien de l'oracle (8.4)
 - Un verset est une ligne entière de la base : la coupe n'ôte ni n'ajoute aucun caractère. Les parts du psautier de la
   semaine redonnent chaque psaume en entier, chaque verset une fois ; deux exceptions : 49, divisé de deux façons, et
   *Audíte, cæli* (226), dit jusqu'au verset 27 [vérifié avec la base].
-- Le moteur garde les lettres (« 144:13b »), la flexe « † » et la médiante « ‡ » de la base. DO les ôte à l'affichage
-  (`hs` l. 398-424) : à faire par l'app.
+- Le moteur garde les lettres (« 144:13b »), la flexe « † » et la médiante « ‡ » de la base. DO les change à l'affichage
+  (`hs` l. 398-424) ; l'app aussi : 4.6.
 - *Glória Patri* après chaque psaume et cantique, sauf le *Benedícite* (n. 201). *Réquiem* à l'office des défunts
   (règle `Requiem gloria`). Rien pendant le triduum, sauf aux Ires Vêpres de Pâques (`ho` l. 224-236).
 - Répons : *Glória Patri* omis à l'office du temps, aux deux semaines de la Passion (n. 230 pour Matines, n. 245 pour
@@ -509,7 +510,8 @@ Un texte de l'office en appelle d'autres, seuls sur leur ligne (`webdia.pl`, `ex
   Office, du dimanche de Pâques et de l'Itinéraire, dont aucune antienne n'est reprise [vérifié avec la base].
 - *Te Deum* : la fonction `teDeum` de DO met avant l'hymne une ligne de titre, « !Te Deum » (`hs` l. 21-24), qui n'est
   pas dans la base. Le moteur rend l'hymne seule ; le titre est celui du paragraphe des Matines (`HourBlock.title`, 5.6).
-- Antienne sans point final : DO en ajoute un à l'affichage (`ho` l. 139). Le moteur rend le texte de la base.
+- Antienne sans point final : DO en ajoute un à l'affichage (`ho` l. 139), l'app aussi (4.6). Le moteur rend le texte de
+  la base.
 
 **Vérifié** le 24 décembre 2026, face à l'oracle des heures de toute l'année 2026 : 13 423 psaumes (799 repris),
 40 907 autres appels et 20 014 sections entières (`splitHourText`), telles que DO les affiche, sans aucun écart (marques
@@ -517,6 +519,60 @@ de mise en page et blancs à part ; antiennes et office pris dans l'oracle, pas 
 le refait sur un mois et sur les jours à part (`office-psalms.test.ts`). Fonctions d'alléluia : égales à celles de DO
 sur les 5 127 antiennes, 1 054 versets et 447 répons brefs de la base, par un script jetable (un seul écart, dû à un
 état que ce script gardait d'un texte à l'autre ; lu seul, ce répons est égal).
+
+### 4.6 À l'affichage (lot L18)
+
+La base et le moteur gardent le texte tel quel ; seul l'affichage change, dans `showOfficeSigns`
+(`packages/text-markup/src/office-signs.ts`). La pièce affichée garde son texte d'origine (`raw`).
+
+| Dans la base | À l'écran | DO |
+|---|---|---|
+| Lettre d'un demi-verset : « 4:3a », « (8b) » | « 4:3 », « 8 » ; en marge, « 3 » : le titre dit déjà le psaume | `hs` l. 398-424 |
+| « ‡ » dans un verset | « † » | `hs` l. 398-424 |
+| « /:‡:/ », marque de reprise (n. 198) | « ‡ », en rouge | `ho` l. 89-140 |
+| Antienne qui finit par une lettre | Un point final | `ho` l. 139 |
+
+- **Deux différences avec l'écran de DO.** Avec ses réglages de départ, DO remplace la flexe par « * » et n'écrit pas un
+  numéro placé au milieu d'un verset. L'app montre « † » et garde ce numéro, sans sa lettre ; le réglage « Numéros de
+  versets » les masque tous. Les mots sont les mêmes. Question au propriétaire : ADR 0010, section 10, point 5.
+- **Parenthèses.** Le moteur dit, texte par texte, si elles se disent ou sont une rubrique (`HourTextPiece.parentheses`) ;
+  l'app suit. Celle de l'invitatoire s'écrit « /:(genuflectitur):/ » : ses marques suffisent à en faire une rubrique, quoi que
+  dise le moteur. Dans un psaume, ce sont toujours des rubriques (« (fit reverentia) », « (Aleph) ») [vérifié sur tous les
+  psaumes et cantiques de la base].
+- **Omissions et absences** : ce que le moteur note se dit en français, à sa place. Une partie dite que le moteur rendrait
+  vide se dit manquante, sous son titre (aucun cas dans les heures vérifiées plus bas). Une seule se tait :
+  celle qui n'a que des rubriques, quand la personne les masque.
+- **Cantique de l'Évangile** : la partie porte son nom français (« Cantique de Siméon ») et l'étiquette de la base ; le cantique,
+  après l'antienne, son seul titre latin (« Canticum Simeonis »). Le nom français ne paraît donc pas deux fois, et rien
+  n'est ôté de la base. Le Vendredi saint, aucune partie ne le nomme : il porte les deux. Un autre cantique garde son seul titre latin.
+- **Noms des parties** : des mots français de l'app, tous à valider par le propriétaire (`hour-part-names.ts`), l'étiquette
+  latine de la base dessous. La base n'en donne pas au répons bref, au verset, aux mémoires, au début de Complies ni aux
+  textes d'un seul tenant (triduum, 2 novembre).
+- **Matines** : une partie par nocturne ; une étape par psaume et par leçon. Celle de la première leçon commence au verset
+  qui suit les psaumes [vérifié sur les Matines des 4 608 heures plus bas]. L'ouvrage d'où vient une leçon (« ! » en tête de
+  ligne) se montre comme une référence.
+- **La ligne « _ »** seule est une marque de mise en page de DO : elle ne se montre pas, même quand elle fait un bloc à
+  elle seule, comme avant l'hymne de Laudes et de Vêpres.
+- **Premières et secondes Vêpres** : la tête suit le côté que rend le moteur (`HourOffice.side`). Premières : l'office du soir est
+  celui du lendemain. Secondes : celui du jour, si la veille au soir était déjà à lui, ou en faisait mémoire comme de premières
+  Vêpres (`side` 1). Sinon, rien. De 2020 à 2050 [exécuté] : 1 835 premières ; 1 954 secondes, dont 154 par une mémoire (118
+  dimanches, et des fêtes de Iʳᵉ classe comme la Toussaint après le Christ Roi). Restent sans mention, outre les féries et les
+  fêtes sans premières Vêpres : Pâques et les jours de son octave et de celle de la Pentecôte ; les dimanches dont la veille
+  ne fait pas mémoire.
+- **En tête** : la date est soulignée ; la toucher ouvre le calendrier.
+- **Gravures** (`hour-engravings.ts`) : à Matines, sous l'invitatoire, devant la première référence d'un évangile
+  (l'évangéliste) et au *Te Deum*. Aux autres heures, sous le titre de l'hymne, ou de la psalmodie si l'heure n'a pas d'hymne ; à
+  Vêpres et à Complies, aussi au cantique de l'Évangile ; à Complies, aussi à l'antienne à la Vierge. Aucune sous une partie
+  omise ou absente. Le réglage « Dessins » les ôte toutes ; le thème « Église » n'en a aucune. Aucun texte ne change de place.
+- **Source** : un appui long sur le titre d'une partie ouvre la feuille qui dit d'où vient son texte. Un lecteur d'écran a l'action
+  « Voir la source ».
+- **Récitant** : « Dómine, exáudi », valeur par défaut du moteur (n. 247). L'app n'a pas encore de réglage « prêtre ou
+  diacre » : ADR 0010, section 10, point 9.
+- **Vérifié** le 25 décembre 2026, sur 4 608 heures : les huit de chaque jour de 2026, celles de dix jours à part, et du premier
+  jour de chaque office de 2020-2050 que 2026 n'a pas. Les blocs affichés redonnent, mot à mot, le texte que rend le
+  moteur, signes du tableau traduits ; seule la longueur des blancs n'est pas comparée. Aucun jeton ni marque de la base,
+  aucun texte absent, aucune partie sans nom (`apps/mobile/test-content/screens/office/hour-page.test.ts`). À l'écran, seules
+  Complies ont été vues, sur l'émulateur Android.
 
 ## 5. Matines
 

@@ -149,10 +149,14 @@ jobs:
       - name: Construit la base publique
         run: npm run contenu:construire
 
+      # Ici, elle n'a que les textes que le dépôt admet, content/bibliotheque (ADR 0016, note du 28 décembre 2026).
+      - name: Assemble la bibliothèque
+        run: npm run contenu:bibliotheque
+
       - name: Vérifie qu'aucune base privée n'a été produite
         run: |
-          if [ -e content/private/prive.sqlite ]; then
-            echo "::error::content/private/prive.sqlite ne doit jamais être construite en CI."
+          if [ -e content/private ]; then
+            echo "::error::content/private ne doit jamais exister en CI."
             exit 1
           fi
 
@@ -191,8 +195,8 @@ jobs:
           cd apps/mobile
           npx --no-install expo export --platform android --output-dir dist
 
-      # Code 1 au-dessus d'un plafond de apps/mobile/export-budget.json. Un plafond relevé se justifie dans
-      # le commit. Le tableau va dans le résumé du job.
+      # Code 1 au-dessus d'un plafond de apps/mobile/export-budget.json, ou si une base de l'export n'est pas publique.
+      # Un plafond relevé se justifie dans le commit. Le tableau va dans le résumé du job.
       - name: Suit la taille de l'app
         working-directory: apps/mobile
         run: node scripts/measure-export.mjs dist --check

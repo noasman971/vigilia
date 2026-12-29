@@ -12,10 +12,10 @@ export type FontCredit = {
 /** Avis repris des fichiers de licence des paquets `@expo-google-fonts`. */
 export const FONT_CREDITS: readonly FontCredit[] = [
   {
-    name: 'Cormorant',
-    filePrefix: 'Cormorant_',
-    copyright: 'Copyright 2015 the Cormorant Project Authors',
-    url: 'https://github.com/CatharsisFonts/Cormorant',
+    name: 'Noto Sans',
+    filePrefix: 'NotoSans_',
+    copyright: 'Copyright 2022 The Noto Project Authors',
+    url: 'https://github.com/notofonts/latin-greek-cyrillic',
   },
   {
     name: 'EB Garamond',
@@ -24,6 +24,12 @@ export const FONT_CREDITS: readonly FontCredit[] = [
     url: 'https://github.com/octaviopardo/EBGaramond12',
   },
 ];
+
+/** « Noto Sans et EB Garamond ». */
+export function listFontNames(): string {
+  const names = FONT_CREDITS.map(({ name }) => name);
+  return `${names.slice(0, -1).join(', ')} et ${names.at(-1)}`;
+}
 
 /** Dépôt public du code. */
 export const SOURCE_CODE_URL = 'https://github.com/noasman971/vigilia';

@@ -1,8 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { announce, HAS_LIVE_REGIONS } from '../accessibility/announce';
 import { useAppTheme } from '../theme/app-theme';
-import { RADIUS, STROKE } from '../theme/tokens';
-import { FONT } from '../theme/typography';
+import { RADIUS } from '../theme/tokens';
 import { AppText } from './app-text';
 import { Icon } from './icon';
 import { stepChoice } from './step-choice';
@@ -54,12 +53,10 @@ export function Stepper<T extends string | number>({
     );
   };
   return (
-    <View style={[styles.group, { borderColor: colors.contour }]}>
+    <View style={[styles.group, { backgroundColor: colors.block }]}>
       {step(-1, lessLabel)}
       <AppText
-        type="ui"
-        family={FONT.textSemiBold}
-        numerals="lining"
+        type="label"
         accessible
         accessibilityLabel={describe(value)}
         accessibilityLiveRegion="polite"
@@ -77,8 +74,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     overflow: 'hidden',
-    borderWidth: STROKE.contour,
-    borderRadius: RADIUS.medium,
+    borderRadius: RADIUS.round,
   },
   step: { width: STEP_WIDTH, alignItems: 'center' },
   value: { flex: 1, textAlign: 'center' },

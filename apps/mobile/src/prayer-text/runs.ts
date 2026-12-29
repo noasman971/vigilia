@@ -24,7 +24,7 @@ export const RUN_STYLES = {
   /** Ligne centrée au-dessus d'un texte : mémoire, titre de la préface. */
   caption: { face: 'italic', tone: 'inkSoft' },
   rubric: { face: 'italic', tone: 'rubric', sizeRatio: 0.88 },
-  reference: { face: 'italic', tone: 'inkSoft', sizeRatio: 0.82 },
+  reference: { face: 'italic', tone: 'rubric', sizeRatio: 0.82 },
   consecration: { face: 'medium', tone: 'ink', sizeRatio: 1.16, letterSpacingEm: 0.045 },
   /** La même en très grand texte : le mot le plus long y tient sur une ligne. */
   consecrationHuge: { face: 'medium', tone: 'ink', sizeRatio: 0.9, letterSpacingEm: 0.01 },
@@ -54,6 +54,7 @@ function selectStyle(piece: Piece, base: RunStyle): RunStyle {
     case 'sign':
     case 'flexa':
     case 'mediant':
+    case 'resumption':
       return SIGN;
     case 'asterisk':
       return ASTERISK;
@@ -68,10 +69,11 @@ function selectStyle(piece: Piece, base: RunStyle): RunStyle {
   }
 }
 
-/** Texte d'une pièce ; un signe au milieu d'une ligne reste avec le mot qu'il annonce. */
+/** Texte d'une pièce ; un signe, ou un numéro, au milieu d'une ligne reste avec le mot qu'il annonce. */
 function readRunText(piece: Piece, names: PrayerNames): string {
   if (piece.kind === 'sign') return `${piece.sign === 'versicle' ? '℣' : '℟'}${NO_BREAK_SPACE}`;
   if (piece.kind === 'speaker') return `${piece.raw.trim()}${NO_BREAK_SPACE}`;
+  if (piece.kind === 'verseNumber') return `${readPieceText(piece, names)}${NO_BREAK_SPACE}`;
   return readPieceText(piece, names);
 }
 
@@ -143,10 +145,13 @@ export function selectHangingSignStyle(sign: string): RunStyle {
   return sign === 'Ant.' ? RUN_STYLES.antiphonSign : RUN_STYLES.roleSign;
 }
 
+/** Deux espaces : le blanc de la maquette, sans coupure. */
+const SIGN_SPACE = NO_BREAK_SPACE + NO_BREAK_SPACE;
+
 /** Signe en tête du texte, quand la marge ne peut pas le porter. Au corps du texte : la ligne ne bouge pas. */
 export const createLeadingSign = (sign: string): PrayerRun => ({
   ...(isDialogueSign(sign) ? SIGN : RUN_STYLES.roleSign),
-  text: `${sign}${NO_BREAK_SPACE}`,
+  text: `${sign}${SIGN_SPACE}`,
 });
 
 /**

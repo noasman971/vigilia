@@ -2,7 +2,12 @@
 // en-tête SQLite (taille d'une page, nombre de pages) et un vrai MD5 ; leur contenu ne veut rien dire.
 import { createHash } from 'node:crypto';
 import type { OpenContent } from '../../src/content/content-state.ts';
-import { makeContentFileName, type InstallPorts } from '../../src/content/install-content.ts';
+import {
+  CONTENT_IDENTITY,
+  makeDatabaseFileName,
+  type DatabaseIdentity,
+  type InstallPorts,
+} from '../../src/content/install-content.ts';
 
 const PAGE_SIZE = 512;
 export const MEGABYTE = 1_000_000;
@@ -25,6 +30,8 @@ export class PowerCut extends Error {}
 /** Ce qu'un essai peut changer. */
 export type PhoneOptions = {
   readonly embedded: Uint8Array;
+  /** Base livrée : celle de contenu par défaut. */
+  readonly identity?: DatabaseIdentity;
   readonly files?: Readonly<Record<string, Uint8Array>>;
   readonly freeBytes?: number;
   /** Vrai : comme dans une app iOS, la base se copie depuis le paquet, sans passer par le cache. */
@@ -56,9 +63,12 @@ export class FakePhone {
   constructor(options: PhoneOptions) {
     this.#options = options;
     this.files = new Map(Object.entries(options.files ?? {}));
-    this.freeBytes = options.freeBytes ?? 100 * MEGABYTE;
+    this.freeBytes = options.freeBytes ?? 200 * MEGABYTE;
     this.delivered = options.embedded;
-    this.currentName = makeContentFileName(computeMd5(options.embedded));
+    this.currentName = makeDatabaseFileName(
+      options.identity ?? CONTENT_IDENTITY,
+      computeMd5(options.embedded),
+    );
     this.ports = this.#createPorts();
   }
 
@@ -90,6 +100,7 @@ export class FakePhone {
 
   #createPorts(): InstallPorts {
     return {
+      identity: this.#options.identity ?? CONTENT_IDENTITY,
       folder: {
         prepare: () => this.#act('prepare'),
         list: () => [...this.files.keys()],

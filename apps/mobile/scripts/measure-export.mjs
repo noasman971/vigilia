@@ -2,13 +2,15 @@
  * Mesure l'app exportée par « expo export --platform android » : code, base, polices, autres actifs.
  *
  * Ce n'est pas la taille de l'APK (le moteur natif s'y ajoute, le store compresse) : c'est la part que nos
- * changements font varier. Échoue aussi si le code n'est pas compilé pour Hermes, ou si la base manque.
+ * changements font varier. Échoue aussi si le code n'est pas compilé pour Hermes, si la base manque, ou si une base de
+ * l'export n'est pas publique : un export lancé à la main embarque la bibliothèque privée de l'essai.
  *
  * Usage, depuis apps/mobile : node scripts/measure-export.mjs [dossier=dist] [--check]
- * Avec --check, code 1 si une partie dépasse son plafond (export-budget.json, en octets).
+ * Avec --check, code 1 si une partie dépasse son plafond (export-budget.json, en octets), ou s'il y a un de ces défauts.
  */
 import { appendFileSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
 const BUDGET_FILE = fileURLToPath(new URL('../export-budget.json', import.meta.url));
@@ -30,13 +32,40 @@ function measureParts({ bundle, assets }) {
   return sizes;
 }
 
-function listProblems(bundle, sizes, budget) {
+/** Genre d'une base, d'après sa table `metadata` : `database_kind` pour les textes, `kind` pour la bibliothèque. */
+function readKind(path) {
+  let database;
+  try {
+    database = new DatabaseSync(path, { readOnly: true });
+    const row = database.prepare("SELECT value FROM metadata WHERE name IN ('database_kind', 'kind')").get();
+    return row?.value ?? 'absent';
+  } catch {
+    return 'illisible';
+  } finally {
+    database?.close();
+  }
+}
+
+/** Bases à ne pas diffuser. Liste blanche : une base au genre inconnu est refusée aussi. */
+function listPrivateDatabases(assets) {
+  return assets
+    .filter(({ ext }) => PART_OF_EXTENSION[ext] === 'database')
+    .map(({ path }) => ({ path, kind: readKind(join(directory, path)) }))
+    .filter(({ kind }) => kind !== 'public')
+    .map(
+      ({ path, kind }) =>
+        `Base refusée (${path}) : genre « ${kind} », attendu « public ». Ne pas diffuser cet export. ` +
+        'Relancez : npm run contenu:app -- --publique, puis « expo export ».',
+    );
+}
+
+function listProblems({ bundle, assets }, sizes, budget) {
   const problems = Object.keys(LABELS)
     .filter((part) => sizes[part] > budget[part])
     .map((part) => `${LABELS[part]} : plafond dépassé (${formatMegabytes(budget[part])}).`);
   if (!bundle.endsWith('.hbc')) problems.push('Code non compilé pour Hermes : « .hbc » attendu.');
   if (sizes.database === 0) problems.push("Base de contenu absente de l'export (npm run contenu:app).");
-  return problems;
+  return [...problems, ...listPrivateDatabases(assets)];
 }
 
 const { android } = readJson(join(directory, 'metadata.json')).fileMetadata;
@@ -56,7 +85,7 @@ if (process.env.GITHUB_STEP_SUMMARY) {
 }
 
 if (isChecked) {
-  const problems = listProblems(android.bundle, sizes, budget);
+  const problems = listProblems(android, sizes, budget);
   for (const problem of problems) console.error(`::error::${problem}`);
   process.exitCode = problems.length === 0 ? 0 : 1;
 }

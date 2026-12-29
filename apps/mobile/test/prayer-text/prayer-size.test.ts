@@ -57,8 +57,8 @@ describe('computePrayerMetrics', () => {
     expect(lines(measure({ prayerSize: 25 }))).toEqual([3, 2, 2]);
   });
 
-  test('ne pend les signes dans la marge que si elle est assez large', () => {
-    expect(measure()).toMatchObject({ hasMarginSigns: true, signGap: 8, scale: 'normal' });
+  test('ne pend les signes dans la marge que sur une tablette', () => {
+    expect(measure()).toMatchObject({ hasMarginSigns: false, signGap: 8, scale: 'normal' });
     expect(measure({ width: 360 }).signGap).toBe(6);
     expect(measure({ prayerSize: 25 })).toMatchObject({ hasMarginSigns: false, scale: 'large' });
     expect(measure({ prayerSize: 40, width: 800, height: 1280 }).hasMarginSigns).toBe(true);

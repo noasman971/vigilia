@@ -3,13 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { saveReadingPosition, type ReadingPosition } from '../../preferences/reading-position';
 import { preferences } from '../../preferences/store';
-import { findPlaceInMass, isSamePlace, isWorthKeeping, noteDeparture, type MassPlace } from './mass-place';
+import { isSamePlace, type LinePlace } from '../../reading/line-place';
+import { findPlaceInMass, isWorthKeeping, noteDeparture } from './mass-place';
 
 type PlaceInMass = {
   /** Place à reprendre à l'ouverture, ou `null`. */
   readonly start: ReadingPosition | null;
   /** À appeler quand la page s'arrête. */
-  readonly keepPlace: (place: MassPlace) => void;
+  readonly keepPlace: (place: LinePlace) => void;
 };
 
 /**
@@ -21,7 +22,7 @@ type PlaceInMass = {
 export function useMassPlace(date: string, massNumber: number): PlaceInMass {
   const navigation = useNavigation();
   const [start] = useState(() => findPlaceInMass(preferences, { date, massNumber }, new Date()));
-  const lastPlace = useRef<MassPlace | null>(start);
+  const lastPlace = useRef<LinePlace | null>(start);
 
   useEffect(() => {
     const appState = AppState.addEventListener('change', (state) => {
@@ -31,7 +32,7 @@ export function useMassPlace(date: string, massNumber: number): PlaceInMass {
     return () => appState.remove();
   }, [navigation, date, massNumber]);
 
-  const keepPlace = ({ blockId, part }: MassPlace) => {
+  const keepPlace = ({ blockId, part }: LinePlace) => {
     if (!navigation.isFocused() || isSamePlace(lastPlace.current, { blockId, part })) return;
     if (!isWorthKeeping(preferences, { date, massNumber }, new Date())) return;
     lastPlace.current = { blockId, part };

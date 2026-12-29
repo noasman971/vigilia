@@ -2,13 +2,14 @@
  * Choix des réglages, avec les mots que l'app affiche : écran Réglages et panneau « Aa ». Une seule liste
  * pour les deux, donc les mêmes mots partout. Pur : ni React, ni appareil.
  */
+import type { Choice } from '../ui/segments';
 import type { AppSettings } from '../preferences/settings.ts';
 
 /** Un choix : la valeur gardée, et le mot affiché. */
-export type SettingChoice<Value> = { readonly value: Value; readonly label: string };
+export type SettingChoice<Value> = Choice<Value>;
 
 /** Réglages à choix nommés. */
-export type ChoiceKey = 'theme' | 'leading' | 'language' | 'hand' | 'bars';
+export type ChoiceKey = 'theme' | 'leading' | 'language' | 'massForm' | 'rosaryForm' | 'hand' | 'bars';
 
 type ChoiceTable = { readonly [Key in ChoiceKey]: readonly SettingChoice<AppSettings[Key]>[] };
 
@@ -26,9 +27,17 @@ export const CHOICES: ChoiceTable = {
     { value: 'wide', label: 'Large' },
   ],
   language: [
+    { value: 'both', label: 'Les deux' },
     { value: 'latin', label: 'Latin' },
     { value: 'french', label: 'Français' },
-    { value: 'both', label: 'Les deux' },
+  ],
+  massForm: [
+    { value: 'low', label: 'Basse' },
+    { value: 'sung', label: 'Chantée' },
+  ],
+  rosaryForm: [
+    { value: 'simple', label: 'Simplifié' },
+    { value: 'full', label: 'Complet' },
   ],
   hand: [
     { value: 'left', label: 'Gauche' },
@@ -45,6 +54,23 @@ export type SwitchWords = { readonly onText: string; readonly offText: string };
 
 /** Mots des rubriques, les mêmes dans l'écran et dans « Aa ». */
 export const RUBRIC_WORDS: SwitchWords = { onText: 'Montrées', offText: 'Masquées' };
+
+/** Les mêmes, au masculin : dessins, numéros des versets. */
+export const NUMBER_WORDS: SwitchWords = { onText: 'Montrés', offText: 'Masqués' };
+
+/** Tailles de la feuille « Aa », parmi `PRAYER_SIZES` ; l'écran Réglages les a toutes. */
+export const LETTER_SIZES = [
+  { value: 18, label: 'Petite' },
+  { value: 20, label: 'Moyenne' },
+  { value: 25, label: 'Grande' },
+  { value: 28, label: 'Très grande' },
+] as const satisfies readonly SettingChoice<AppSettings['prayerSize']>[];
+
+/** Taille de la feuille « Aa » la plus proche d'une taille réglée ailleurs. */
+export function findNearestSize(size: AppSettings['prayerSize']): (typeof LETTER_SIZES)[number]['value'] {
+  const distance = ({ value }: { readonly value: number }) => Math.abs(value - size);
+  return LETTER_SIZES.reduce((near, choice) => (distance(choice) < distance(near) ? choice : near)).value;
+}
 
 /** Taille du texte prié, comme l'écrit la maquette : « 20 pt ». */
 export const describePrayerSize = (size: AppSettings['prayerSize']): string => `${size} pt`;

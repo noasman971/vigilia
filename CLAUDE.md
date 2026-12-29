@@ -8,13 +8,32 @@ Vigilia (nom provisoire) : app de prière selon les livres de 1962, gratuite, op
 sans compte. Expo + TypeScript, Android et iOS. Spécification complète : `PROMPT_CLAUDE_CODE.md`.
 Historique des réflexions : `docs/reflexions-initiales.md`.
 
+**Le mélange des deux versions** (28 décembre 2026, branche `feature/app-melange`) : ADR 0016, choix du propriétaire écran par écran entre sa maquette D
+(ADR 0014) et la version de Nadleycode (PR `noasman971/vigilia#30`, ADR 0015). Le code vient de Nadleycode, sans ses textes.
+- **Six textes de la bibliothèque dans le dépôt, et eux seuls** (propriétaire, 28 et 29 décembre 2026) : `bible-fillion`, `bible-crampon-1894`, `bible-glaire`,
+  `chaine-d-or-marc`, `chaine-d-or-peronne`, `meditations-chapelet` (CC BY-SA 4.0), dans `content/bibliotheque/`. Liste blanche : `isVersioned` (`library-sources.ts`) et `.gitignore`, comparés par un test.
+  Les autres, un dossier par source, dans `content/private/bibliotheque/` (hors de Git), une fiche par source.
+  Fillion et Crampon : citer Scriptura et l'édition partout où le texte sort (fiche, `credit`, `LICENCE.md`). Tours reste privée (La Porte Latine).
+  `npm run contenu:bibliotheque -- --prive` fait la bibliothèque d'essai, sans option la publique (`libre` et `licence_ouverte` seulement).
+  L'app d'essai : `npm run start:prive -w @vigilia/mobile`. Ne jamais merger les branches de Nadleycode : `content/bibliotheque/` y est versionné (83 Mo).
+- **Le même dessin avec ou sans textes.** Un texte absent laisse la place au texte public, latin compris ; sinon son élément se masque. Test :
+  `apps/mobile/test-ui/without-texts.test.tsx`. Le français de la messe manque (missel du Barroux, accord à demander).
+- **Examen, cahier et date de confession** : dans le coffre chiffré de l'ADR 0013, par `companion/diary-store.ts`. Les écrans passent par
+  `useDiary` et `changeDiary`, jamais par le coffre. Un build Android les garde encore en clair (lot C6).
+- **Églises** : `docs/eglises.md`. Toutes celles de Confessio, même sans horaire, par morceaux (`churches/c<n>`). Un lieu d'OpenStreetMap sans communauté nommée reste dehors. La position ne quitte jamais le téléphone ; aucun lieu de la FSSPX dans l'app, ni carte ni liste (propriétaire, 28 décembre 2026).
+
+**Phase 8 préparée, carnet de confession** (25 décembre 2026), branche `feature/phase-8-carnet` : ADR 0013, proposé ; lots T (règles de transfert d'Android) et C1 (logique pure, `src/confession/`) codés, montrés nulle part, jamais essayés sur un
+téléphone. **Point 1 décidé par le propriétaire le 25 décembre 2026 : chiffrement du téléphone (AES-GCM, `expo-crypto`), plus SQLCipher.** Suite : C2, puis C3 et
+C4, puis C5. Attendent sa réponse : C0 (outils de compilation à télécharger), les textes (point 8).
+
 **Phase 6 en cours, dévotions et rappels** (25 décembre 2026), première partie mergée (PR `noasman971/vigilia#23`, merge `626c5b4`). Conception, lots D0 à D12, état de chacun
 (section 9.5) et points du propriétaire (section 11) : ADR 0012. Textes : `docs/devotions.md`.
 - Codé : 42 prières (D1, D2), chapelet, sa vibration et sa reprise (D3 à D5), Angélus et *Regina cæli* (D6), neuvaines (D7), logique des
   rappels (D8), sauvegarde, restauration, « Effacer mes données » (D10). Tout est relu et corrigé.
 - Reste : D9, rappels confiés au téléphone, **bloqué** par le point 12 (`expo-notifications` embarque Firebase, de Google). D'ici là, aucun écran ne
   règle ni n'annonce un rappel : il ne sonnerait pas. D11, prières longues, après la phase 5. D12, bilan sur de vrais téléphones, une semaine.
-- Jamais essayés : écrans des dévotions sur un émulateur, force des vibrations, feuille de partage, choix d'un fichier.
+- Essayé sur l'émulateur Android (Expo Go) : garder une sauvegarde dans un dossier, effacer, restaurer. Jamais : vrai téléphone, force des vibrations,
+  iOS.
 - Le plus utile au propriétaire : désigner un livre (Angélus, noms et jours des mystères, début et fin du chapelet, litanies).
 
 **Phase 5 commencée, l'office divin** (24 décembre 2026), fondations mergées (PR `noasman971/vigilia#22`, merge `eec1ea0`). Règles : `docs/office.md` ; conception, 20 lots
@@ -38,7 +57,11 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   genre de jour aux huit heures (`liturgy-cli/test-content/special-days.test.ts`) ; comparé à DO hors de 2020-2050 aussi
   (section 10.3). Huit heures et L15 relus sous deux angles et corrigés (même jour), aucun texte changé : textes manquants dits
   absents (10.1), usages de DO contre le Code sous leur règle (`isDoOnly`), points 33 à 35.
-- Tout cela est réuni sur `feature/phase-5-heures` (PR `noasman971/vigilia#24`). Ensuite : L16 (Petit Office), L18 (écran), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
+- L18, écran d'une heure (`feature/phase-5-piste-ecran`, même jour), relu, essayé sur l'émulateur Android et corrigé. Puis les huit heures dans l'app (`feature/phase-5-ecran-huit-heures`, même jour), relues et corrigées, **pas encore vues à
+  l'écran** : Matines rangées par nocturne, « Heure suivante », premières ou secondes Vêpres dites à la tête. À valider par le
+  propriétaire : noms français des parties (`hour-part-names.ts`), table de l'heure du moment
+  (`docs/parcours-utilisateur.md`, « Office »). Signes affichés : `docs/office.md`, 4.6.
+- Calcul des huit heures mergé (PR `noasman971/vigilia#24`, merge `71acdb2`, 26 décembre 2026). Ensuite : L16 (Petit Office), L19 (bilan). Qui fournit quoi : `office/hour-parts.ts`.
   Une copie de travail par lot. Ce que chacun reçoit des précédents, et comment brancher une heure : ADR 0010, 5.2.
 - Attend le propriétaire : ADR 0010, section 10 (points 17 à 35 : rubriques relevées par L2 à L6, L11 à L15 et la relecture des huit
   heures ; seuls 19 et 23 ont leur entrée au registre ; les autres suivent DO, même contre un Code explicite).
@@ -317,7 +340,7 @@ ligne) ; à confirmer par `gh pr checks 2`.
   dans la base (règles d'exclusion), jamais ce qu'un texte dit.
 - **Rubriques** : ne jamais trancher seul. Citer la règle (*Rubricæ generales* 1960 ou fichier de
   Divinum Officium) et demander.
-- **Droits** : liste blanche `libre`, `licence_ouverte`. Rien sans fiche dans `content/sources/`.
+- **Droits** : liste blanche `libre`, `licence_ouverte`, sans exception, bibliothèque comprise (ADR 0016). Rien sans fiche dans `content/sources/`.
   `verifier-droits` doit passer.
 - **Téléchargements** : demander avant tout texte, audio, image, partition ou donnée (source, taille,
   licence). `npm run contenu:sources` ne récupère que le commit épinglé, sans le français ;
@@ -339,8 +362,8 @@ Monorepo npm workspaces (`packages/*`, `apps/*`, `tools/*`). Détails : `docs/ar
 | `@vigilia/content-reader` | Lecture de la base : synchrone pour le moteur, adaptateur Node dans `./node` | `readCalendarData`, `createTextLookup`, mémoire, `openContentDatabase` (lot P05 ; transaction de lecture jusqu'à la fermeture, lot P17) ; `ContentReader` (app) sans implémentation |
 | `@vigilia/liturgy-cli` | Commandes `day`, `mass` et `hour` ; tests du moteur avec la base | `day` et `mass` (lot P16) ; `hour` (phase 5, lot L17) ; `test-content/` (lot P09 ; invariant n. 91 et OCC, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition, lot P13 ; couleur, lot P14 ; exemples des décisions de rubriques, lot P15 ; cas limites et ligne de commande, lot P16) : le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` : comparaison avec le moteur Perl de DO, non-régression (Node, Perl) | Textes : fait. Oracle du calendrier et de la messe (`liturgie:oracle`, P01) ; comparaison jour par jour à deux passes (`liturgie:comparer`, P02 ; côté du moteur depuis P07 : clé `temporal`, office et messe, numéros de messe empruntés à l'oracle de P07 à P11 ; registre lu depuis P08 : attribution des écarts aux décisions, `decisionDisagreements`, `--decision` ; depuis P09 : base ouverte, `--base`, candidats et traces du moteur ; depuis P10 : `horas.winner`, `horas.classNumber`, `horas.classLabel` ; depuis P11 : `horas.laudesCommemorations`, `missa.commemorations` ; depuis P12 : `planMass`, clés de la messe `winner`, `gloria`, `credo`, `isFullText`, `preface`, `communicantes`, `hancIgitur`, `dismissal`, `lastGospel`, `coronatio` ; depuis sa relecture : `massChoice`, `rankLine`, `rule`, `commune` ; depuis P13 : les dix sections des propres, `missa.propers.*`, et les décisions de la composition ; depuis P14 : `horas.color`, `missa.color` ; depuis P15 : rapports d'impact par option, avec les jours, et méta-tests du dossier de validation ; depuis le 23 décembre 2026 : `missa.propers.Prelude`, `missa.propers.PostMissam`, `rank` et `title` de l'office et de la messe, 39 clés, toutes bloquantes). Mesure de performance (`liturgie:mesurer`, P17) |
-| `@vigilia/text-markup` | D'un texte de la base aux blocs à afficher (rubrique, verset, croix, titre), sans perdre un caractère ; pur, sans dépendance | Fait pour la messe (phase 3) ; l'office en phase 5 |
-| `@vigilia/mobile` | Expo SDK 58, Expo Router. Logique pure dans des `.ts` testés par Vitest ; écrans testés par Jest (`test-ui/`) | Phase 3 : Aujourd'hui, messe entière en latin, calendrier, recherche, réglages (`apps/mobile/README.md`, ADR 0009). Office, chapelet, français : phases 5, 6, 7 |
+| `@vigilia/text-markup` | D'un texte de la base aux blocs à afficher (rubrique, verset, croix, titre), sans perdre un caractère ; pur, sans dépendance | Fait pour la messe (phase 3) et pour l'office (`showOfficeSigns`, phase 5) |
+| `@vigilia/mobile` | Expo SDK 58, Expo Router. Logique pure dans des `.ts` testés par Vitest ; écrans testés par Jest (`test-ui/`) | Phase 3 : Aujourd'hui, messe entière en latin, calendrier, recherche, réglages (`apps/mobile/README.md`, ADR 0009). Phase 6 commencée : prières, chapelet, neuvaines ; rappels à venir. Phase 5 : les huit heures de l'office, en latin. Français en phase 7 |
 | `@vigilia/website` | Astro (phase 11) | Emplacement |
 
 Chaque paquet exporte `./src/index.ts`, sans compilation (`content-reader` aussi `./node`, jamais
@@ -375,6 +398,8 @@ npm run liturgie:mesurer -- --hours --from 2026 --to 2026   # les huit heures de
 npm start -w @vigilia/liturgy-cli -- day 2026-10-07 --explain    # jour calculé, avec ses règles (exige la base publique)
 npm start -w @vigilia/liturgy-cli -- mass 2026-10-07             # messe du jour ; --json, --policy, --rubric id=option, --structure
 npm start -w @vigilia/liturgy-cli -- hour 2026-10-07 compline    # heure de l'office (matins … compline), et ce qui lui manque ; mêmes options, --priest
+npm run contenu:bibliotheque             # assemble la bibliothèque depuis content/bibliotheque et content/private/bibliotheque : sources publiables ; -- --prive : toutes. Dit ce qui manque
+npm run contenu:eglises                  # refait les relevés d'églises (Confessio, OpenStreetMap ; réseau) ; puis reconstruire la bibliothèque (docs/eglises.md)
 npm run contenu:app                      # copie la base publique dans l'app (assets/content/, ignoré) ; fait seul avant start et android
 npm run test:ui                          # tests des écrans de l'app (Jest ; exige la base copiée par contenu:app)
 npm run test:oracle                      # tests de l'oracle (Perl et copie exigés ; hors de npm test)
@@ -395,6 +420,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 | Nombres attendus de la comparaison (sans texte) | `tools/reference/expected-counts.json` | suivi |
 | Copie de Divinum Officium | `.cache/divinum-officium` (ne pas la modifier à la main) | ignoré |
 | Fiches de sources, manifeste des actifs | `content/sources/*.json` (`do-latin`, `do-french`, `assets.json`) | suivi |
+| Textes de la bibliothèque admis dans le dépôt (jamais aussi dans `content/private/bibliotheque/`) | `content/bibliotheque/` | suivi |
 | Base publique et son rapport | `content/build/public.sqlite`, `public-report.json` | ignoré |
 | Base privée (français) et son rapport | `content/private/prive.sqlite`, `prive-report.json` | ignoré, jamais diffusé |
 | Bases de la phase 0 (ne pas supprimer) | `.cache/reference/public-phase-0.sqlite`, `prive-phase-0.sqlite` | ignoré |
@@ -431,8 +457,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   un `package.json`.
 - **Lint** : config racine pour `packages/*` et `tools/*` ; `apps/mobile` a la sienne et son script `lint`.
 - **Médias** : toute image, police, audio, vidéo, partition, document ou fichier binaire entre dans
-  `content/sources/assets.json`, avec un statut publiable et son SHA-256. Sous `content/`, seules les
-  fiches `content/sources/*.json` (et les `README.md`) sont admises.
+  `content/sources/assets.json`, avec un statut publiable et son SHA-256. Sous `content/`, seuls les
+  fiches `content/sources/*.json`, les `README.md` et les sources admises de `content/bibliotheque/` (`.json`, `LICENCE.md`) entrent.
 - **Schéma** : une base de contenu n'est jamais migrée, elle est reconstruite. Changer le schéma : ADR,
   `CONTENT_DATABASE_SCHEMA_VERSION` + 1, lecteurs, `docs/modele-de-donnees.md`, tests, dans la même PR.
 
@@ -674,6 +700,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Une touche autour d'un défilement (Android)** : jamais de `Pressable` autour d'un `ScrollView`. La vue qui
   tient le geste l'intercepte avant ses enfants (`JSResponderHandler`), et la page ne défile plus une fois sur
   deux. Donner la touche aux blocs, dans le défilement (`apps/mobile/src/reading/use-text-press.ts`).
+- **`flexWrap: 'wrap'` et `aspectRatio`** : une rangée qui passe à la ligne et étire ses enfants (le défaut) leur ôte leur proportion ; ils
+  prennent la hauteur de leur contenu. Écrire `alignItems: 'flex-start'` (`src/screens/books/books-screen.tsx`).
 - **`flexWrap: 'wrap'` et hauteur minimale** : la ligne se range en haut de sa case ; ajouter
   `alignContent: 'center'` (`src/sheets/parts-sheet.tsx`).
 - **Metro sur un poste chargé** : « Failed to start watch mode » (surveillance des fichiers trop lente) ; il gèle
@@ -738,6 +766,12 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   l'ôter avant.
 - **1ʳᵉ, 2ᵉ** : EB Garamond a ces exposants, pas Cormorant. « 1re » en chiffres elzéviriens se lit « Ire ».
 
+- **Commentaire d'un chapitre de la Bible** : ne jamais lire `commentary/<auteur>/<livre>/<chapitre>` au numéro de la Bible ouverte ; passer par
+  `findCommentaryChapter`, et donner `bible` à `useChapterComments` et à `CommentarySheet`.
+- **Vitest garde les modules transformés sur disque** (`fsModuleCache`) : une mutation faite par un greffon semble sans effet. Mettre
+  `test: { fsModuleCache: false }` dans la configuration de l'essai, et contrôler que la mutation s'applique.
+- **Coffre de l'examen et du cahier** : ne jamais ôter l'ancienne copie de `diary.v1` avant d'avoir relu le coffre (`dropFormer`). Les tests des
+  écrans en ont un en mémoire (`test-ui/support/fake-diary-vault.ts`) ; le vrai s'essaie dans `diary-store.test.ts` et `device-vault.test.ts`.
 - **Ce qu'efface `clearAll`** : tout le contenu des préférences, quelle que soit la clé. Une donnée nouvelle se nomme dans `describeErasure` et
   `describeErased` (`screens/settings/my-data-words.ts`, montrées par `erase-data.tsx`), et dans `docs/vie-privee.md`.
 - **Sauvegarde** : `readBackup` exige chaque partie et chaque liste, même vide ; une partie nouvelle doit être facultative, ou changer
@@ -760,6 +794,15 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - iOS : la sauvegarde iCloud copierait la base des préférences (**supposé**, lu dans `expo-sqlite`). À régler avant tout
   build iOS (`docs/publication.md`).
 - Langue latine non déclarée à TalkBack (ADR 0009).
+- App, Expo Go 58.0.6 seulement : un paragraphe qui remplit sa ligne au point près peut prendre une ligne de plus que sa case, et
+  chevaucher le suivant. À 411 dp et au corps 20, les trois « Dómine, non sum dignus » de chaque messe. Mesuré : 34 paragraphes sur
+  19 746, en 18 réglages. Le code de React Native 0.88.2 le corrige (**lu**, pas essayé dans une app compilée) : aucun contournement.
+  Un Expo Go plus récent ou un build : à télécharger avec l'accord du propriétaire.
+- App : chapelet redressé (écran couché, puis debout), la mise en page couchée reste 0,3 à 0,6 s dans la fenêtre debout, puis tout est
+  juste (émulateur, Expo Go, mode développement ; app compilée pas essayée). Pas de petit remède trouvé.
+- App : un lien touché dans la première seconde du démarrage se perd encore, React Native le jette avant que l'app n'existe
+  (« onNewIntent while context is not ready », émulateur, Expo Go). Ensuite, `navigation/early-address.ts` le garde. App
+  installée : pas essayée.
 - « N. » reste dans quelques oraisons du commun (mémoire de S. Marc le 7 octobre, secrète du 18 août ; 27 jours chacune en
   2020-2050) : le fichier de messe de DO n'a pas de `[Name]`, et DO rend « N. » aussi. L'office a le nom, à d'autres cas.
 - Fidélité à DO (`docs/fidelite.md`) : 3 écarts classés `vigilia-bug`, non corrigés
@@ -896,11 +939,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - Orthographe du latin à l'affichage (phase 3 ; `docs/messe.md`, « Orthographe ») : (a) celle de la base,
   ou (b) celle que DO affiche en 1960 (« i » pour « j »), base inchangée. Recommandation : (a) tant que le
   missel de référence n'est pas désigné.
-- Droits des numérisations du latin (ADR 0006, option A) : courrier aux mainteneurs de Divinum Officium
-  avant toute publication ; noter la réponse dans `content/sources/do-latin.json`.
-  Le dépôt est public depuis le 18 décembre 2026, alors que l'option A le supposait privé : question ouverte, ADR 0006,
-  « Note du 23 décembre 2026 » (garder `licence_ouverte` provisoire, recommandé, ou repasser le dépôt en privé). Après la
-  réponse : corriger la note de `do-latin.json` (« dépôt privé »), qui entre dans la base, et reconstruire.
+- Droits des numérisations du latin : **décidé** le 28 décembre 2026, les réponses publiques de Divinum Officium suffisent au propriétaire
+  (ADR 0006, note du même jour). Pas de courrier. L'app doit rester gratuite : la numérisation de 1888 est annoncée non commerciale.
 - Rubriques relevées par la comparaison : « non rubrica 1960 » (10 clés) : avec le contexte complet du
   jour, notre moteur rend faux, comme DO ; proposition de clore (`nonRubrica1960Condition`, point écrit
   au lot P13, consulté 31 jours en 2020-2050 : chaque vigile de l'Ascension). Sens de la

@@ -1,24 +1,24 @@
 # @vigilia/content-schema
 
 Ce que le contenu doit respecter : statuts de droits, fiches de sources, manifeste des actifs,
-schéma SQLite de la base ; et le contrat de données du moteur liturgique. Aucune I/O : utilisable
+schémas SQLite de la base et de la bibliothèque ; et le contrat de données du moteur liturgique. Aucune I/O : utilisable
 dans Node, l'app et le site.
 
 ## Statuts de droits
 
-| Statut | Base publique ? | Sens |
+| Statut | Publiable ? | Sens |
 |---|---|---|
 | `libre` | oui | Domaine public, preuve à l'appui |
 | `licence_ouverte` | oui | Licence ouverte (MIT, CC0, CC BY…), preuve à l'appui |
 | `a_clarifier` | non | Droits incertains |
 | `autorisation_requise` | non | Accord écrit nécessaire |
 
-La base publique fonctionne par **liste blanche** (`PUBLISHABLE_RIGHTS_STATUSES`) : un statut
-ajouté plus tard reste dehors tant qu'on ne l'ajoute pas à cette liste.
+La base publique et la bibliothèque publique fonctionnent par **liste blanche** (`PUBLISHABLE_RIGHTS_STATUSES`) :
+un statut ajouté plus tard reste dehors tant qu'on ne l'ajoute pas à cette liste.
 
 ## Fiche de source : `content/sources/<id>.json`
 
-Tous les champs sont obligatoires et non vides, sauf `repositoryRightsStatus` et `review`. Un champ
+Tous les champs sont obligatoires et non vides, sauf `toProve` et `review`. Un champ
 inconnu est refusé (les anciens noms français aussi). Schéma : ADR 0007, section 3.
 
 | Champ | Contenu |
@@ -29,11 +29,11 @@ inconnu est refusé (les anciens noms français aussi). Schéma : ADR 0007, sect
 | `edition` | Édition ou version précise (date, commit, volume) |
 | `url` | Lien http ou https vers la source |
 | `license` | Licence ou situation juridique |
-| `rightsStatus` | Statut pour l'application : la base publique n'admet que `libre` et `licence_ouverte` |
-| `repositoryRightsStatus` | Facultatif : statut pour le dépôt public. Absent : rien de cette source n'est versionné. Pas encore contrôlé (phase 7) |
+| `rightsStatus` | Statut pour l'application : la base et la bibliothèque publiques n'admettent que `libre` et `licence_ouverte` |
 | `proof` | Où le statut a été établi |
 | `digitalFile` | Fichier numérique utilisé (numérisation, OCR, saisie) : origine, conditions, preuve |
 | `note` | Réserves, contrôles restants |
+| `toProve` | Facultatif : ce qui reste à prouver, à demander ou à faire relire. L'app le montre dans « Sources et licences », sous « Reste à faire » |
 | `review` | Facultatif : relecture de la **fiche**, `{ "reviewer": "…", "reviewedOn": "AAAA-MM-JJ" }`. Ce n'est pas la relecture des textes |
 
 ## Manifeste des actifs : `content/sources/assets.json`
@@ -53,7 +53,7 @@ Chaque média versionné (polices, images, audio, vidéo, partitions, documents 
 `DECLARED_MEDIA_EXTENSIONS`), et tout fichier binaire, doit y figurer, une seule fois
 (« path déclaré deux fois » sinon).
 
-## Schéma SQLite, version 2
+## Schéma SQLite de la base de contenu, version 2
 
 `CONTENT_DATABASE_SCHEMA_SQL` crée, pour la base publique comme pour la base privée :
 
@@ -73,6 +73,24 @@ depuis le lot P06 de la phase 2, ADR 0008, section 4.4). Les contraintes `CHECK`
 (`MISSING_REFERENCE_MARKER_PREFIX`). `PUBLIC_DATABASE_LANGUAGES` vaut `['la']` : la base publique est
 latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 
+## Schéma SQLite de la bibliothèque, version 1
+
+`src/library-schema.ts` : `LIBRARY_DATABASE_SCHEMA` crée les cinq tables, `LIBRARY_DATABASE_SCHEMA_VERSION` va dans
+`PRAGMA user_version`. Le même schéma sert à la version publique et à la version privée.
+
+| Table | Contenu |
+|---|---|
+| `metadata` | `kind` : « public » ou « private » |
+| `bibles` | Une ligne par Bible : nom, langue, numéros des psaumes, mention de la licence, fiche, statut |
+| `books` | Les livres, dans l'ordre de la Vulgate, avec leur nombre de chapitres |
+| `verses` | Les versets, avec les numéros de leur source ; `ends_paragraph` pour un alinéa |
+| `documents` | Textes en JSON : prières, chapelets, commentaires, églises, et `sources`, la liste des sources |
+
+Trois lecteurs : le constructeur (`@vigilia/content-builder`, `src/library/`) importe le schéma ; l'app
+(`apps/mobile/src/library/open-library.ts`) recopie la version, avec un type qui refuse la compilation si elle diffère ;
+`apps/mobile/scripts/copy-content.mjs` les lit dans le texte du fichier. **Garder donc la forme des deux `export const`** : le nombre
+sur une ligne, le SQL entre deux accents graves, sans accent grave dedans. Colonnes : `docs/modele-de-donnees.md`, « La bibliothèque ».
+
 ## API
 
 | Export | Rôle |
@@ -82,6 +100,7 @@ latine jusqu'à la phase 7. Sens de chaque colonne : ADR 0007, section 2.
 | `assetManifestSchema`, `declaredAssetSchema`, `DECLARED_MEDIA_EXTENSIONS`, `ASSET_MANIFEST_FILE_NAME`, `isRepositoryRelativePath` | Manifeste des actifs |
 | `validateTextSource`, `validateAssetManifest`, `validateWithSchema` | Validation, problèmes en français (« champ : message ») |
 | `CONTENT_DATABASE_SCHEMA_SQL`, `CONTENT_DATABASE_SCHEMA_VERSION`, `CONTENT_METADATA_NAMES`, `CONTENT_DATABASE_KINDS`, `TEXT_DOMAINS`, `PREAMBLE_SECTION_NAME`, `MISSING_REFERENCE_MARKER_PREFIX`, `PUBLIC_DATABASE_LANGUAGES` | Base SQLite |
+| `LIBRARY_DATABASE_SCHEMA`, `LIBRARY_DATABASE_SCHEMA_VERSION` | Bibliothèque : tables et version |
 | `CalendarData`, `TextLookup`, `FileHeaders`, `StoredVariant`, `FixedCalendarEntry`, `FileId`, `CALENDAR_SECTION_PATTERN` | Contrat entre le moteur et les données (`src/engine-data.ts`, plus bas) |
 
 ### Sous-chemins

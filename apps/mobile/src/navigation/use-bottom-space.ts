@@ -7,7 +7,7 @@ export type BottomSpace = RimLayout & {
   readonly inset: number;
   /** Place prise par les onglets : marge basse d'un écran d'onglet. */
   readonly tabSpace: number;
-  /** Place prise par les onglets et la rangée de lecture : marge basse d'une page de lecture. */
+  /** Place prise par les onglets et la barre de lecture, blancs compris : marge basse d'une page de lecture. */
   readonly readingSpace: number;
 };
 

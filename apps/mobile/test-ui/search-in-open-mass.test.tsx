@@ -1,27 +1,20 @@
 // De la recherche à la page de la messe, avec une mise en page simulée : Jest ne mesure aucune vue. Déjà ouverte
 // ou non, la page va à la prière, le lecteur d'écran aussi, et la place quittée n'est pas perdue.
-import { act, fireEvent, userEvent } from '@testing-library/react-native';
+import { act, userEvent } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import { saveReadingPosition } from '../src/preferences/reading-position';
-import type { ContentRuler } from '../src/reading/content-ruler';
 import { focusBlock } from '../src/reading/focus-block';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
+import { layOut, page, resetPage, VIEWPORT_HEIGHT } from './support/reading-page';
 
-const VIEWPORT_HEIGHT = 800;
-
-/** Faux : la page est cachée, et rien ne s'y mesure (Android). */
-let mockIsLaidOut = true;
-jest.mock('../src/reading/content-ruler', () => ({
-  openContentRuler: (_content: unknown, blockCount: number): ContentRuler | null =>
-    mockIsLaidOut
-      ? {
-          contentHeight: blockCount * 40,
-          blockCount,
-          frame: (index) => ({ top: index * 40, height: 40 }),
-        }
-      : null,
-}));
-
+jest.mock(
+  '../src/reading/content-ruler',
+  () => jest.requireActual<typeof import('./support/reading-page')>('./support/reading-page').rulerModule,
+);
+jest.mock(
+  '../src/reading/use-reading-scroll',
+  () => jest.requireActual<typeof import('./support/reading-page')>('./support/reading-page').scrollModule,
+);
 jest.mock('../src/reading/focus-block', () => ({
   ...jest.requireActual('../src/reading/focus-block'),
   focusBlock: jest.fn(),
@@ -29,15 +22,8 @@ jest.mock('../src/reading/focus-block', () => ({
 
 beforeEach(() => {
   takeReadyPhone();
-  mockIsLaidOut = true;
+  resetPage();
 });
-
-/** Dit à la page sa hauteur, comme le téléphone à chaque mise en page. */
-async function layOut(height: number) {
-  const [page] = screen.root!.queryAll(({ type, props }) => type === 'RCTScrollView' && 'onLayout' in props);
-  await fireEvent(page!, 'layout', { nativeEvent: { layout: { height } } });
-  await act(async () => void jest.advanceTimersByTime(100));
-}
 
 /**
  * Une mise en page de plus : le simulacre de Reanimated oublie ses valeurs à chaque rendu, et la page redit alors
@@ -49,48 +35,50 @@ const findPartsButton = () => screen.getByRole('button', { name: /^Parties, / })
 
 const findReturnButton = () => screen.queryByRole('button', { name: /^Revenir à : / });
 
-/** Cherche depuis Aujourd'hui, et ouvre le premier résultat qui porte ce nom. */
+/** Cherche depuis Découvrir, et ouvre le premier résultat qui porte ce nom. */
 async function openResult(typed: string, name: RegExp) {
   const user = userEvent.setup();
+  await user.press(screen.getByRole('tab', { name: 'Découvrir' }));
   await user.press(screen.getByRole('button', { name: 'Rechercher' }));
-  await user.type(screen.getByLabelText('Chercher dans les textes de la messe'), typed);
+  await user.type(screen.getByLabelText('Chercher dans l’app'), typed);
   await user.press(await screen.findByRole('button', { name }, { timeout: 30_000 }));
   await act(async () => void jest.advanceTimersByTime(100));
 }
 
 /** Ouvre la messe, la laisse sous un autre onglet, et cherche. */
-async function searchFromToday(typed: string, name: RegExp, whileHidden: () => void | Promise<void>) {
+async function searchFromHome(typed: string, name: RegExp, whileHidden: () => void | Promise<void>) {
   const user = userEvent.setup();
   await openApp('/messe');
   await layOut(VIEWPORT_HEIGHT);
   expect(findPartsButton()).toHaveAccessibleName(/Prières au bas de l’autel/);
-  await user.press(screen.getByRole('tab', { name: 'Aujourd’hui' }));
+  await user.press(screen.getByRole('tab', { name: 'Accueil' }));
   await whileHidden();
   await openResult(typed, name);
 }
 
 it('va à la prière, et propose de revenir à la partie quittée', async () => {
-  await searchFromToday('unde et memores', /^Canon, /, () => undefined);
+  await searchFromHome('unde et memores', /^Canon, /, () => undefined);
   expect(screen.getByRole('button', { name: /^Revenir à : Prières au bas de l’autel/ })).toBeOnTheScreen();
+  // Dans une case faite à sa mesure, Android 15 le couperait en deux (`src/ui/app-text.tsx`).
+  expect(screen.getByText(/^Revenir à\s: /)).toHaveStyle({ flexGrow: 1, flexShrink: 1 });
   expect(focusBlock).toHaveBeenCalledTimes(1);
   await layOutAgain();
   expect(findPartsButton()).toHaveAccessibleName(/Unde et memores/);
 });
 
 it('cachée quand on la demande, elle y va dès qu’elle se remet en page', async () => {
-  await searchFromToday('unde et memores', /^Canon, /, async () => {
-    mockIsLaidOut = false;
+  await searchFromHome('unde et memores', /^Canon, /, async () => {
+    page.isLaidOut = false;
     await layOut(0);
   });
   expect(findPartsButton()).toHaveAccessibleName(/Prières au bas de l’autel/);
-  mockIsLaidOut = true;
+  page.isLaidOut = true;
   await layOut(VIEWPORT_HEIGHT);
   expect(findPartsButton()).toHaveAccessibleName(/Unde et memores/);
 });
 
-it('les prières repliées s’ouvrent, puis la page y va', async () => {
-  await searchFromToday('salve regina', /^Prières après la messe basse, /, () => undefined);
-  expect(screen.getByRole('button', { name: 'Lire ces prières' })).toBeExpanded();
+it('la page va jusqu’aux prières après la messe basse', async () => {
+  await searchFromHome('salve regina', /^Prières après la messe basse, /, () => undefined);
   await layOutAgain();
   expect(findPartsButton()).toHaveAccessibleName(/Prières après la messe basse/);
 });
@@ -142,7 +130,7 @@ describe('la page n’était pas encore ouverte', () => {
     expect(findReturnButton()).toBeNull();
   });
 
-  it('même si cette place est dans les prières repliées', async () => {
+  it('même si cette place est tout au bout, après la messe basse', async () => {
     const user = userEvent.setup();
     keepPlace('leonine-prayers-1');
     await openApp('/');

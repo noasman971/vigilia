@@ -1,14 +1,70 @@
 # 0011. Choix de la Bible française
 
 - Date : 2026-12-25
-- Statut : **proposée**. Le choix par l'utilisateur est demandé par le propriétaire (25 décembre 2026) ; les
-  téléchargements, la licence CC BY-SA et les accords à demander attendent sa réponse (section 8)
-- Phase : 7, « Français » ; sert aussi à la phase 8 (Bible)
-- Liens : ADR [0003](0003-sqlite-embarque-et-liste-blanche-des-droits.md), [0007](0007-schema-definitif-du-contenu.md),
+- Statut : **acceptée en partie**, mise à jour le 26 décembre 2026.
+  - Fait : la Bible entière à lire, quatre traductions au choix (section « Ce qui est fait »).
+  - Toujours proposé : le français des lectures **dans la messe** (sections 3, 4 et 6).
+  - Attend le propriétaire : les droits de trois textes sur quatre, et la licence du quatrième (section 8).
+- Phase : 7, « Français », pour la messe ; 8, « Bible », pour l'onglet, fait en avance
+- Liens : [architecture.md](../architecture.md), « La bibliothèque » ; [modele-de-donnees.md](../modele-de-donnees.md), même
+  titre ; ADR [0003](0003-sqlite-embarque-et-liste-blanche-des-droits.md), [0007](0007-schema-definitif-du-contenu.md),
   [0009](0009-architecture-de-l-app.md) ; [sources-et-droits.md](../sources-et-droits.md)
 
 « Vérifié » : lu sur la page citée le 25 décembre 2026, puis contrôlé par une seconde recherche. « Supposé » : le reste.
-Aucun texte de Bible n'a été téléchargé pour cette étude. Ce n'est pas un avis d'avocat.
+Aucun texte de Bible n'a été téléchargé pour cette étude. Ce n'est pas un avis d'avocat. Les sections 1 à 9 sont l'étude du
+25 décembre ; leurs numéros sont cités par les fiches et ne changent pas.
+
+## Ce qui est fait (26 décembre 2026)
+
+Le propriétaire a fourni quatre Bibles, déjà mises en fichiers dans une page de lecture qu'il a préparée. **Le projet n'a
+téléchargé aucune Bible.** Ces fichiers sont dans `content/private/bibles`, ignoré par Git : aucun verset n'est dans le dépôt.
+
+| Bible, dans l'ordre du choix | Traduite de | Livres, chapitres, versets | Droits du fichier | Version publique |
+|---|---|---|---|---|
+| Fillion, 1922-1925 (proposée d'abord) | Vulgate | 73, 1 334, 35 808 | `a_clarifier` : aucune licence vue (Scriptura) | non |
+| Vulgate clémentine | texte latin | 73, 1 334, 35 809 | `a_clarifier` : domaine public dit par un autre projet, page de l'auteur introuvable | non |
+| Tours, 1866 | Vulgate | 73, 1 334, 35 806 | `a_clarifier` : accord écrit à demander | non |
+| Crampon, révision de 2022 | hébreu et grec | 73, 1 334, 35 530 | `licence_ouverte` : CC BY-SA 4.0 | **oui, la seule** |
+
+**Depuis le 29 décembre 2026**, Fillion et la Crampon de 1894 sont publiques, dépôt compris (ADR 0016, note de ce jour).
+
+Comptes **mesurés** dans les bibliothèques construites ce jour-là. Preuves de droits, réserves et travail à faire :
+`content/sources/bible-fillion.json`, `bible-vulgate.json`, `bible-tours.json`, `bible-crampon.json`.
+
+- **La Crampon de l'app n'est pas celle de 1923** (section 2). C'est la « Sainte Bible néo-Crampon Libre », © 2022 Fraternité
+  de Tibériade : une révision moderne.
+- **Deux versions de la bibliothèque.** La publique ne prend que les fiches `libre` ou `licence_ouverte` : la Crampon seule,
+  aucun texte du chapelet. La privée prend tout. Elle sert à l'essai du propriétaire sur son téléphone ; elle n'est ni
+  versionnée ni diffusée.
+- **Sans les fichiers** (clone du dépôt public, CI), la bibliothèque est vide et valide. L'onglet Bible montre alors le
+  psautier latin de l'office, qui vient de la base de contenu.
+- **Aucun mot changé.** Seuls changements : le signe d'alinéa de la Vulgate va dans une colonne, les espaces des bouts de
+  verset sont ôtées, et un blanc est remis entre deux mots que le fichier avait collés. Ces endroits sont listés dans
+  `packages/content-builder/src/library/glued-words.ts` (33 dans la Crampon ; étiquettes de la Vulgate). La construction
+  compare chaque verset à sa source et s'arrête à la première différence.
+- **L'onglet Bible** : choix de la version, deux versions l'une sous l'autre, livres et chapitres, référence tapée
+  (« Jn 3, 16 »), recherche de mots, surlignages, signets et notes gardés sur le téléphone, partage. Un verset partagé porte
+  sa référence, le nom de la Bible et la mention que sa licence demande.
+
+### Ce qui diffère de l'étude
+
+| Étude | Fait | Pourquoi |
+|---|---|---|
+| Premier lot : Glaire, Crampon 1923, Sacy (section 2) | Fillion, Vulgate, Tours, néo-Crampon | Les textes que le propriétaire a fournis. Glaire et Sacy restent possibles, et ont de meilleurs droits |
+| Glaire proposé d'abord (section 4) | Fillion, si elle est là ; sinon la première de la bibliothèque | Pas de Glaire. Dans la version publique, c'est donc la Crampon |
+| Une base par Bible (section 5) | Une base pour toutes, à part de celle du latin | Un seul fichier à installer. Une Bible s'ajoute ou se retire à la construction, sans toucher au latin du missel |
+| Table de correspondance verset par verset (section 5) | Psaumes et chapitres seulement (`psalm-numbers.ts`, `chapter-match.ts`) | Suffit pour lire deux Bibles ensemble : un chapitre qui ne se répond pas verset à verset se montre entier. **Ne suffit pas pour la messe** |
+| Bible dans la messe (sections 3 et 4) | Rien : la messe reste en latin | Demande la table, les contrôles de la section 6 et la relecture |
+
+### Pas fait, pas prouvé
+
+- **La mention CC BY-SA ne se lit que dans un verset partagé.** Réglages, « Sources et licences », ne nomme encore aucune Bible
+  (`apps/mobile/src/screens/settings/credits.tsx`). À ajouter avant toute publication.
+- Aucun texte n'est comparé à son livre imprimé. La Crampon l'est à l'édition en ligne pour **quatre chapitres** seulement
+  (178 versets).
+- La Crampon garde des fautes de son édition en ligne (Mt 19, 29 ; Jon 1, 3 et 10 ; Jon 2, 9), à soumettre au propriétaire. Fillion et
+  Tours ont pu garder des mots collés : la construction les liste, elle n'y touche pas.
+- Défauts connus des copies de Fillion (section 2) : non contrôlés dans ce fichier.
 
 ## 1. Contexte
 
@@ -63,6 +119,8 @@ Une vingtaine de passages lus, choisis pour leurs pièges.
 
 ## 4. Décision proposée pour l'utilisateur
 
+Vaut pour la messe, où rien n'est codé. Dans l'onglet Bible, le choix se fait par le nom de la version, en haut de la page.
+
 1. **Réglages, « Bible française »** : une liste. Chaque Bible montre son nom, son année, et d'où elle est traduite.
    Le choix se change aussi depuis la source affichée sous un texte.
 2. **Par défaut : Glaire**, la plus littérale en face du latin, complète et relue. Son français est un peu raide : c'est le
@@ -77,6 +135,9 @@ Une vingtaine de passages lus, choisis pour leurs pièges.
 7. **Oraisons, secrètes, postcommunions, séquences, ordinaire** : hors de ce choix. Une seule traduction pour tous.
 
 ## 5. Données
+
+Fait le 26 décembre 2026 : une base à part, commune à toutes les Bibles, et une fiche par Bible. Reste à faire pour la messe : la
+table de correspondance.
 
 - **Une base par Bible**, à côté de la base publique, et non dedans. Raisons : licence séparée (CC BY-SA), retrait ou ajout
   d'une Bible sans reconstruire le latin, taille mesurable une par une.
@@ -103,6 +164,22 @@ Une vingtaine de passages lus, choisis pour leurs pièges.
 - Droit moral, sans fin : nommer le vrai traducteur, ne rien altérer.
 
 ## 8. Points du propriétaire
+
+**À régler avant toute publication**, du plus simple au plus long :
+
+- **La Crampon** (point 2) : accepter CC BY-SA 4.0. Dire qui a préparé le fichier, et ce que cette personne a changé. Que faire
+  des fautes de l'édition en ligne : les garder, ou les signaler à l'éditeur ? Recommandation : les signaler, sans les
+  corriger ici.
+- **La Vulgate** : la page du *Clementine Vulgate Project* ne répond plus. L'étude du collaborateur (PR `noasman971/vigilia#13`,
+  pas mergée) dit avoir lu, dans une copie archivée de 2017, que le projet verse son texte au domaine public : **rapporté**, à
+  relire. Recommandation : relire cette copie, noter la phrase dans la fiche, puis choisir le statut.
+- **Tours et Fillion** (points 3 et 4) : accord écrit de Scriptura, et de La Porte Latine pour Tours. La même étude rapporte que
+  Scriptura accueille la réutilisation si on le cite, ce qui n'est pas une licence, et propose cinq questions à lui poser.
+  Recommandation : une seule lettre pour les deux Bibles.
+- **Sans réponse** : (a) publier avec la Crampon seule, ou (b) reprendre Glaire depuis Wikisource (point 1). Recommandation :
+  (b), car la Crampon ne suit pas le latin du missel (section 3).
+
+Aucune lettre n'est partie. Points de l'étude, tels que posés le 25 décembre :
 
 1. **Télécharger Glaire 1905, Crampon 1923 et Sacy depuis Wikisource ?** Textes du domaine public ; site sous CC BY-SA 4.0 ;
    taille non affichée (**supposé** : 5 à 10 Mo chacune). Recommandation : oui, en commençant par Glaire.

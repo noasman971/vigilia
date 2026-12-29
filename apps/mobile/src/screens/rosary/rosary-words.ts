@@ -1,21 +1,17 @@
 /**
- * Mots du chapelet : ce que la page montre et ce que le lecteur d'écran dit, à chaque pas. Pur.
+ * Mots du chapelet : les séries et les mystères. Pur.
  *
- * Les noms des mystères attendent une édition (ADR 0012, point 3) : d'ici là, l'app dit la série et la dizaine.
+ * Les noms des mystères sont ceux de la maquette acceptée le 26 décembre 2026 (ADR 0012, point 3) ; les cinq lumineux
+ * suivent le même style.
  */
-import { getPrayer } from '../../devotions/prayer-catalogue.ts';
-import {
-  AVES_IN_DECADE,
-  type Decade,
-  type MysterySeries,
-  type RosaryStep,
-} from '../../devotions/rosary-steps.ts';
+import { MYSTERY_SERIES, type Decade, type MysterySeries } from '../../devotions/rosary-steps.ts';
 
-/** Noms des trois séries. À valider par le propriétaire. */
+/** Noms des quatre séries. À valider par le propriétaire. */
 export const SERIES_NAMES: Readonly<Record<MysterySeries, string>> = {
   joyful: 'Mystères joyeux',
   sorrowful: 'Mystères douloureux',
   glorious: 'Mystères glorieux',
+  luminous: 'Mystères lumineux',
 };
 
 /** Les mêmes, à côté du mot « Mystères ». */
@@ -23,13 +19,20 @@ export const SERIES_LABELS: Readonly<Record<MysterySeries, string>> = {
   joyful: 'Joyeux',
   sorrowful: 'Douloureux',
   glorious: 'Glorieux',
+  luminous: 'Lumineux',
 };
 
-/** Ce qui manque, dit une fois là où on le cherche. */
-export const MYSTERIES_NOTE = 'Les noms des mystères et leurs jours attendent une source relue.';
+/**
+ * Séries à choisir, dans l'ordre de `MYSTERY_SERIES`.
+ * @param showsLuminous Réglage « Mystères lumineux » : faux, les trois séries de 1962, et rien ne dit qu'il y en a une autre.
+ */
+export const listSeriesChoices = (showsLuminous: boolean) =>
+  MYSTERY_SERIES.filter((series) => showsLuminous || series !== 'luminous').map((value) => ({
+    ...{ value, label: SERIES_LABELS[value] },
+  }));
 
-/** En toutes lettres : la police des titres n'a pas l'exposant de « 3ᵉ ». */
-const DECADE_NAMES: Readonly<Record<Decade, string>> = {
+/** Dizaines d'un chapelet sans mystères. */
+export const DECADE_NAMES: Readonly<Record<Decade, string>> = {
   1: 'Première dizaine',
   2: 'Deuxième dizaine',
   3: 'Troisième dizaine',
@@ -37,30 +40,39 @@ const DECADE_NAMES: Readonly<Record<Decade, string>> = {
   5: 'Cinquième dizaine',
 };
 
-export type RosaryStepWords = {
-  /** Lignes du titre : la série puis la dizaine, ou le nom de la prière avant et après les dizaines. */
-  readonly title: readonly string[];
-  /** Nom de la prière, sous le texte ; `null` s'il est déjà le titre. */
-  readonly prayer: string | null;
-  /** « 4 sur 10 », à côté du nom ; `null` hors des *Ave*. */
-  readonly count: { readonly rank: number; readonly of: number } | null;
-  /** Seule phrase du lecteur d'écran à ce pas. Courte : elle revient soixante fois. */
-  readonly spoken: string;
+/** Nom de l'autre chapelet. */
+export const MERCY_NAME = 'Chapelet de la Miséricorde';
+
+const MYSTERY_NAMES: Readonly<Record<MysterySeries, Readonly<Record<Decade, string>>>> = {
+  joyful: {
+    1: 'L’Annonciation',
+    2: 'La Visitation',
+    3: 'La Nativité',
+    4: 'La Présentation au Temple',
+    5: 'Le Recouvrement de Jésus au Temple',
+  },
+  sorrowful: {
+    1: 'L’Agonie au jardin des Oliviers',
+    2: 'La Flagellation',
+    3: 'Le Couronnement d’épines',
+    4: 'Le Portement de la Croix',
+    5: 'Le Crucifiement et la mort de Jésus',
+  },
+  glorious: {
+    1: 'La Résurrection',
+    2: 'L’Ascension',
+    3: 'La Pentecôte',
+    4: 'L’Assomption de la Vierge Marie',
+    5: 'Le Couronnement de la Vierge Marie',
+  },
+  luminous: {
+    1: 'Le Baptême de Jésus',
+    2: 'Les Noces de Cana',
+    3: 'L’Annonce du Royaume',
+    4: 'La Transfiguration',
+    5: 'L’Institution de l’Eucharistie',
+  },
 };
 
-const lowerFirst = (words: string): string => words.charAt(0).toLowerCase() + words.slice(1);
-
-/** Mots d'un pas. La série se redit au début de chaque dizaine, là où un livre nomme le mystère. */
-export function describeRosaryStep(step: RosaryStep, series: MysterySeries): RosaryStepWords {
-  const name = getPrayer(step.prayer).title;
-  if (step.kind === 'frame') return { title: [name], prayer: null, count: null, spoken: name };
-  const decade = DECADE_NAMES[step.decade];
-  const place = lowerFirst(decade);
-  const words = { title: [SERIES_NAMES[series], decade], prayer: name };
-  if (step.ave !== null) {
-    const count = { rank: step.ave, of: AVES_IN_DECADE };
-    return { ...words, count, spoken: `${name}, ${count.rank} sur ${count.of}, ${place}` };
-  }
-  const spoken = step.prayer === 'pater' ? `${name}. ${SERIES_NAMES[series]}, ${place}` : `${name}, ${place}`;
-  return { ...words, count: null, spoken };
-}
+/** Nom d'un mystère : « La Visitation ». */
+export const nameMystery = (series: MysterySeries, decade: Decade): string => MYSTERY_NAMES[series][decade];

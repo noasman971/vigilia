@@ -1,5 +1,5 @@
 /**
- * Dessine « Vigilia Signes », une police d'un seul signe : ✠ (U+2720), absent de Cormorant et d'EB Garamond.
+ * Dessine « Vigilia Signes », une police d'un seul signe : ✠ (U+2720), absent d'EB Garamond.
  *
  * Tracé original du projet (croix pattée, quatre bras évasés), écrit ici point par point : aucune police
  * n'est copiée. Mêmes hauteurs qu'EB Garamond, pour que le signe ne déplace pas la ligne.

@@ -1,56 +1,119 @@
 /**
- * Groupes et réglages de l'écran Réglages, dans l'ordre et avec les mots de la maquette C. Pur.
+ * Groupes et réglages de l'écran Réglages. Pur. L'ordre vient des choix du propriétaire, écran par écran (ADR 0016).
  *
- * Un réglage n'est montré que s'il agit. Ceux qui n'agissent pas encore sont dans `HIDDEN_SETTINGS`, avec la
+ * Un réglage n'est montré que s'il agit. Les autres, et ceux du chapelet en cours, sont dans `HIDDEN_SETTINGS`, avec la
  * raison : un test vérifie que chaque réglage de l'app est montré une fois, ou caché avec sa raison.
  */
 import type { AppSettings, NameForms } from '../../preferences/settings.ts';
-import { RUBRIC_WORDS, type ChoiceKey, type SwitchWords } from '../../sheets/setting-choices.ts';
+import {
+  NUMBER_WORDS,
+  RUBRIC_WORDS,
+  type ChoiceKey,
+  type SwitchWords,
+} from '../../sheets/setting-choices.ts';
 
 /** Réglages à deux états. */
 export type SwitchKey = {
   [Key in keyof AppSettings]: AppSettings[Key] extends boolean ? Key : never;
 }[keyof AppSettings];
 
-/** Une ligne de réglage. `note` : phrase discrète, sous la commande. */
+/** Une ligne de réglage. */
 export type SettingField =
-  | { readonly kind: 'choice'; readonly key: ChoiceKey; readonly label: string; readonly note?: string }
+  | { readonly kind: 'choice'; readonly key: ChoiceKey; readonly label: string }
   | { readonly kind: 'size'; readonly key: 'prayerSize'; readonly label: string }
-  | ({
-      readonly kind: 'switch';
-      readonly key: SwitchKey;
-      readonly label: string;
-      readonly note?: string;
-    } & SwitchWords);
+  | ({ readonly kind: 'switch'; readonly key: SwitchKey; readonly label: string } & SwitchWords);
 
-/** Un groupe : un bloc de l'écran, avec son titre. */
-export type SettingGroup = { readonly title: string; readonly fields: readonly SettingField[] };
+/** Un groupe : un titre, ses choix, puis une carte pour ses interrupteurs. */
+export type SettingGroup = {
+  readonly id: 'reading' | 'language' | 'texts' | 'mass' | 'rosary' | 'comfort';
+  readonly title: string;
+  readonly fields: readonly SettingField[];
+};
 
 const YES_NO: SwitchWords = { onText: 'Oui', offText: 'Non' };
 
-/** Groupes de réglages, avant les noms au canon, les données et « À propos ». */
-export const SETTING_GROUPS: readonly SettingGroup[] = [
+/** Textes de la bibliothèque dont dépendent des réglages. */
+export type SettingTexts = {
+  /** Une prière, ou la messe, a son français. */
+  readonly hasFrench: boolean;
+  /** La messe a ses gestes et ses notes. */
+  readonly hasMassNotes: boolean;
+  /** La bibliothèque a le document « rosary » : il a une forme simple et une complète. */
+  readonly hasRosaryForms: boolean;
+};
+
+/** Texte sans lequel un réglage n'agit pas : il ne se montre pas alors. */
+const NEEDED_TEXTS: Partial<Readonly<Record<SettingField['key'], keyof SettingTexts>>> = {
+  language: 'hasFrench',
+  massForm: 'hasMassNotes',
+  showGestures: 'hasMassNotes',
+  showExplanations: 'hasMassNotes',
+  showServerCues: 'hasMassNotes',
+  rosaryForm: 'hasRosaryForms',
+};
+
+/** Réglages d'un groupe qui agissent avec les textes de cette app. */
+export const listActiveFields = (group: SettingGroup, texts: SettingTexts): readonly SettingField[] =>
+  group.fields.filter(({ key }) => {
+    const needed = NEEDED_TEXTS[key];
+    return needed === undefined || texts[needed];
+  });
+
+/** Tous les réglages, par sujet. */
+const SETTING_GROUPS: readonly SettingGroup[] = [
   {
+    id: 'reading',
     title: 'Lecture',
     fields: [
-      { kind: 'choice', key: 'language', label: 'Langue' },
+      { kind: 'choice', key: 'theme', label: 'Lumière' },
       { kind: 'size', key: 'prayerSize', label: 'Taille du texte' },
       { kind: 'choice', key: 'leading', label: 'Interligne' },
+    ],
+  },
+  {
+    id: 'texts',
+    title: 'Messe et heures',
+    fields: [
+      { kind: 'choice', key: 'language', label: 'Langue' },
+      { kind: 'switch', key: 'showEngravings', label: 'Dessins', ...NUMBER_WORDS },
       { kind: 'switch', key: 'showRubrics', label: 'Rubriques', ...RUBRIC_WORDS },
+      { kind: 'switch', key: 'showVerseNumbers', label: 'Numéros des versets', ...NUMBER_WORDS },
+      { kind: 'switch', key: 'lightCurrentPart', label: 'Éclairer la partie en cours', ...YES_NO },
+    ],
+  },
+  {
+    id: 'mass',
+    title: 'Messe',
+    fields: [
+      { kind: 'choice', key: 'massForm', label: 'Messe' },
+      { kind: 'switch', key: 'showGestures', label: 'Gestes et attitudes', ...RUBRIC_WORDS },
+      { kind: 'switch', key: 'showExplanations', label: 'Notes explicatives', ...RUBRIC_WORDS },
+      { kind: 'switch', key: 'showServerCues', label: 'Consignes du servant', ...RUBRIC_WORDS },
+      { kind: 'switch', key: 'showLowMassPrayers', label: 'Prières après la messe basse', ...RUBRIC_WORDS },
+    ],
+  },
+  {
+    id: 'rosary',
+    title: 'Chapelet',
+    fields: [
+      { kind: 'choice', key: 'rosaryForm', label: 'Forme' },
+      { kind: 'switch', key: 'showLuminousMysteries', label: 'Mystères lumineux', ...YES_NO },
+      { kind: 'switch', key: 'rosaryVibration', label: 'Vibration du chapelet', ...YES_NO },
       {
         kind: 'switch',
-        key: 'showVerseNumbers',
-        label: 'Numéros de versets',
-        onText: 'Montrés',
-        offText: 'Masqués',
+        key: 'showRosaryText',
+        label: 'Texte des prières',
+        onText: 'Montré',
+        offText: 'Masqué',
       },
     ],
   },
   {
-    title: 'Lumière',
+    id: 'comfort',
+    title: 'Confort',
     fields: [
-      { kind: 'choice', key: 'theme', label: 'Thème' },
-      { kind: 'switch', key: 'lightCurrentPart', label: 'Éclairer la partie en cours', ...YES_NO },
+      { kind: 'choice', key: 'hand', label: 'Tenir le téléphone de la main' },
+      { kind: 'choice', key: 'bars', label: 'Barres pendant la lecture' },
       { kind: 'switch', key: 'keepAwake', label: 'Garder l’écran allumé pendant la prière', ...YES_NO },
       {
         kind: 'switch',
@@ -59,37 +122,41 @@ export const SETTING_GROUPS: readonly SettingGroup[] = [
         onText: 'Oui',
         offText: 'Comme le téléphone',
       },
-    ],
-  },
-  {
-    title: 'En main',
-    fields: [
-      { kind: 'choice', key: 'hand', label: 'Tenir le téléphone de la main' },
-      {
-        kind: 'choice',
-        key: 'bars',
-        label: 'Barres pendant la lecture',
-        note: 'Avec un lecteur d’écran, elles restent toujours.',
-      },
-      {
-        kind: 'switch',
-        key: 'rosaryVibration',
-        label: 'Vibration du chapelet',
-        ...YES_NO,
-        note: 'Un téléphone qui économise sa batterie peut ne pas vibrer.',
-      },
       { kind: 'switch', key: 'resumeReading', label: 'Reprendre là où j’étais', ...YES_NO },
     ],
   },
 ];
 
-/** Sous « Langue », tant que la base n'a pas de français. */
-export const NO_FRENCH_NOTE = 'Les traductions françaises arrivent plus tard. Le latin est complet.';
+const readKey = (key: string): SettingField => {
+  const field = SETTING_GROUPS.flatMap(({ fields }) => fields).find((known) => known.key === key);
+  if (field === undefined) throw new Error(`Réglage ${key} inconnu.`);
+  return field;
+};
 
-/** Réglages que l'écran ne montre pas : sans effet aujourd'hui, ou réglés ailleurs. */
+/** Les premiers réglages : la lumière et la lecture, la langue, la messe ; « Moi » les suit. */
+export const FIRST_GROUPS: readonly SettingGroup[] = [
+  { id: 'reading', title: '', fields: ['theme', 'prayerSize', 'leading'].map(readKey) },
+  { id: 'language', title: '', fields: ['language'].map(readKey) },
+  {
+    ...{ id: 'mass', title: 'Messe' },
+    fields: [
+      ...['massForm', 'showGestures', 'showExplanations', 'showServerCues', 'showEngravings'],
+      'showLowMassPrayers',
+    ].map(readKey),
+  },
+];
+
+/** Les autres réglages de l'app, après « Moi ». */
+export const OTHER_GROUPS: readonly SettingGroup[] = SETTING_GROUPS.map((group) => ({
+  ...group,
+  fields: group.fields.filter((field) =>
+    FIRST_GROUPS.every(({ fields }) => fields.every(({ key }) => key !== field.key)),
+  ),
+})).filter(({ fields }) => fields.length > 0);
+
+/** Réglages que l'écran ne montre pas : sans effet aujourd'hui, ou choisis ailleurs. */
 export const HIDDEN_SETTINGS = {
-  showExplanations: 'Aucune explication n’est encore écrite ni relue.',
-  showRosaryText: 'Il se règle là où il sert : la feuille « Mystères » du chapelet.',
+  rosaryLanguage: 'Sans effet : le chapelet suit la langue des prières (`language`).',
 } as const satisfies Partial<Record<keyof AppSettings, string>>;
 
 /** Personne nommée au canon, avec un exemple des deux formes quand la documentation en donne un. */

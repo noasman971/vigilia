@@ -47,7 +47,7 @@ export function computeBaseline(size: number, lineHeight: number, heights: FontH
  */
 export function measureHangingSignTop(
   sizeRatio: number,
-  { size, lineHeight, density }: Pick<PrayerMetrics, 'size' | 'lineHeight' | 'density'>,
+  { size, lineHeight, density }: Omit<DropCapMetrics, 'width' | 'scale'>,
 ): number {
   const linePixels = Math.round(lineHeight * density);
   const measure = (ratio: number) =>
@@ -64,29 +64,30 @@ function selectFirstLineShift(letter: string, lines: number, scale: DropCapMetri
 
 /**
  * Place d'une lettrine.
- * @param letter Capitale de `CAPITAL_BOXES`.
+ * @param capital Capitale de `CAPITAL_BOXES`.
  * @param lines Nombre de lignes qu'elle couvre.
  * @param metrics Mesures du texte.
  * @returns La place, ou `null` si la police n'a pas cette capitale.
  */
 export function computeDropCapGeometry(
-  letter: string,
+  capital: string,
   lines: number,
   metrics: DropCapMetrics,
 ): DropCapGeometry | null {
-  const box = CAPITAL_BOXES[letter];
+  const box = CAPITAL_BOXES[capital];
   if (box === undefined) return null;
   const { density } = metrics;
+  const heights = FONT_HEIGHTS.text;
   const size = Math.round(metrics.size * density);
   const lineHeight = Math.round(metrics.lineHeight * density);
-  const height = (lines - 1) * lineHeight + FONT_HEIGHTS.text.capHeight * size;
+  const height = (lines - 1) * lineHeight + heights.capHeight * size;
   const depth = -box.yMin / 1000 > DEEPEST_CURVE ? -box.yMin / 1000 : 0;
   const capSize = height / (FONT_HEIGHTS.title.capHeight + depth);
-  const lastBaseline = (lines - 1) * lineHeight + computeBaseline(size, lineHeight, FONT_HEIGHTS.text);
+  const lastBaseline = (lines - 1) * lineHeight + computeBaseline(size, lineHeight, heights);
   const capTop = Math.round(lastBaseline - depth * capSize) - Math.round(FONT_HEIGHTS.title.ascent * capSize);
   const capWidth = ((box.xMax - box.xMin) / 1000) * capSize + CAP_GAP * size;
   const x = Math.ceil(capWidth) / density;
-  const shift = selectFirstLineShift(letter, lines, metrics.scale) * metrics.size;
+  const shift = selectFirstLineShift(capital, lines, metrics.scale) * metrics.size;
   return {
     capSize: capSize / density,
     capLeft: ((-box.xMin / 1000) * capSize) / density,

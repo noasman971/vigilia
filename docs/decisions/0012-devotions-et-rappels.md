@@ -1,8 +1,8 @@
 # 0012. Dévotions et rappels
 
 - Date : 2026-12-25
-- Statut : acceptée pour la conception (décisions techniques déléguées le 3 décembre 2026). Les points de la section 11
-  attendent le propriétaire.
+- Statut : acceptée pour la conception (décisions techniques déléguées le 3 décembre 2026). Points 3 et 5 tranchés le
+  26 décembre 2026 (section 1.1) ; les autres points de la section 11 attendent le propriétaire.
 - Phase : 6, « Dévotions et rappels » (spécification, sections 6 et 7)
 - Liens : ADR [0002](0002-sans-backend-ni-compte.md), [0006](0006-divinum-officium-reference-latine.md),
   [0009](0009-architecture-de-l-app.md) ; [devotions.md](../devotions.md) (règles et adresses des textes) ;
@@ -27,7 +27,28 @@ la base, faits techniques relus à leur source, lots redécoupés.
 - Tout ce que l'app garde ici dit quelque chose d'une pratique religieuse : donnée sensible. Rien ne part, rien ne compte
   la personne, rien ne la culpabilise.
 
+### 1.1 Mise à jour du 26 décembre 2026 : le chapelet entier
+
+Le propriétaire a remis cinq documents : les mystères joyeux, lumineux, douloureux et glorieux, chacun sous une forme
+simplifiée et une forme complète, et le chapelet de la Miséricorde. Ils disent ce qui se récite, dans quel ordre, et donnent
+pour chaque mystère un passage de l'Écriture, une méditation et une grâce. Avec la maquette acceptée le même jour, ils
+tranchent les **points 3 et 5**.
+
+- **Les textes français sont dans la bibliothèque**, jamais dans le code ni dans le dépôt (document `rosary`,
+  [modele-de-donnees.md](../modele-de-donnees.md), « La bibliothèque »). Le latin reste celui de la base de contenu.
+- **Quatre formes** : `simple`, `full`, `mercy`, et `latin` quand la bibliothèque n'a pas ces textes. Ce qui se dit dans
+  chacune : [devotions.md](../devotions.md), section 2.
+- **Les mystères lumineux** sont au choix, comme les trois autres séries. L'app ne les propose jamais d'elle-même : la série du
+  jour reste l'une des quinze (point 4).
+- **Droits non réglés.** Auteur et licence inconnus ; des passages viennent sans doute de traductions modernes protégées
+  (**supposé**). Fiche `content/sources/chapelet-documents.json` : `a_clarifier`. Donc bibliothèque privée seulement : une app
+  publiée aujourd'hui n'aurait que le chapelet latin, sans méditation ni Miséricorde.
+- **Un écart à connaître.** Les mystères lumineux et le chapelet de la Miséricorde ne sont pas dans les livres de 1962. C'est
+  un choix du propriétaire, dans l'écran « Chapelets » ; il ne touche ni la messe ni l'office.
+
 ## 2. Ce qui se fait tout de suite, ce qui attend
+
+État du 25 décembre 2026. Pour le chapelet, voir 1.1.
 
 | Sujet | Sans aucune réponse du propriétaire | Ce qui attend, et quoi |
 |---|---|---|
@@ -55,7 +76,7 @@ la base, faits techniques relus à leur source, lots redécoupés.
 | Bibliothèque des rappels | `expo-notifications` ~58.1.12, derrière un port d'un seul fichier | Module natif à soi : quitter Expo Go, du Kotlin et du Swift à tenir. Reste le repli : le port seul changerait |
 | Heure exacte (Android) | Aucune permission d'alarme exacte. L'app écrit « vers 7 h » : jusqu'à une heure de retard dès Android 12, plus en économie de batterie (vérifié) | `USE_EXACT_ALARM` : réservée par Google Play aux réveils, minuteurs et agendas (vérifié). `SCHEDULE_EXACT_ALARM` : pas accordée sur une installation neuve (vérifié) ; à offrir plus tard si le retard mesuré gêne |
 | Vibration | Android : `Vibration` de React Native, durées choisies. iOS : `expo-haptics` ~58.0.8, sans durée réglable. `VIBRATE` rétablie | `performAndroidHapticsAsync`, qui se passe de `VIBRATE` et que Google conseille : ses effets changent d'un téléphone à l'autre, et il se tait si le retour tactile du système est coupé (vérifié). Or distinguer *Ave*, *Pater* et *Glória Patri* sans regarder est le but. Google juge les durées choisies « souvent trop fortes » (vérifié) : à essayer en main. `VIBRATE` s'accorde sans question et ne donne accès à aucune donnée |
-| Envoi de la sauvegarde | Feuille de partage du téléphone, `expo-sharing` ~58.0.25 (vérifié : aucune permission, MIT) | Choix d'un dossier par `expo-file-system` : Android 11 et suivants refusent le dossier « Téléchargements » et la racine (vérifié), justement là où l'on chercherait. « Enregistrer sous » n'existe pas dans `expo-file-system` 58 (vérifié dans son code) |
+| Garder la sauvegarde | Android : un dossier choisi, par `Directory.pickDirectoryAsync`, déjà installé ; la feuille de partage en second. iOS : la feuille de partage, `expo-sharing` ~58.0.25 (vérifié : aucune permission, MIT) | La feuille de partage seule, choix du départ, corrigé le 25 décembre 2026 : sur l'émulateur, elle n'offrait aucun moyen de garder le fichier sur le téléphone. Limite acceptée : Android 11 et suivants refusent « Téléchargements » et la racine (vérifié) ; le choix s'ouvre donc sur « Documents ». « Enregistrer sous » n'existe pas dans `expo-file-system` 58 (vérifié dans son code) |
 | Lecture de la sauvegarde | `File.pickFileAsync`, déjà installé | `expo-document-picker` : un paquet de plus pour rien. Limite acceptée : `File.pickFileAsync` rend la même réponse si la personne renonce ou si le choix échoue (vérifié dans son code) ; l'app ne dit alors rien |
 | Format de la sauvegarde | JSON versionné | Copie de la base SQLite : liée au schéma, et un fichier inconnu à ouvrir |
 | Place du « Retour » au chapelet | En haut, comme la maquette, sous le nom « Retour » | En bas : la barre du bas a déjà « Précédent », « Mystères », « Aa », « Suivant » |
@@ -101,43 +122,53 @@ type Prayer = {
 
 ### 4.2 Dévotion et étape : le chapelet
 
-```ts
-type MysterySeries = 'joyful' | 'sorrowful' | 'glorious';
+Refait le 26 décembre 2026 (`rosary-forms.ts`, `rosary-steps.ts`) :
 
-/** Forme du chapelet. Début et fin vides tant qu'une édition ne les donne pas (point 5). */
+```ts
+type MysterySeries = 'joyful' | 'sorrowful' | 'glorious' | 'luminous';
+type RosaryFormId = 'simple' | 'full' | 'mercy' | 'latin';
+
+/** Prières d'un même pas, dans l'ordre où elles se disent. */
+type SaidPrayers = readonly [RosaryPrayer, ...RosaryPrayer[]];
+
 type RosaryForm = {
-  readonly id: string;
-  readonly opening: readonly PrayerId[];
-  readonly closing: readonly PrayerId[];
+  readonly opening: readonly OpeningStep[];
+  /** Vrai : la page du mystère vient avant chaque dizaine. */
+  readonly hasMysteries: boolean;
+  readonly largeBead: RosaryPrayer;
+  readonly smallBead: RosaryPrayer;
+  readonly decadeEnd: readonly SaidPrayers[];
+  readonly closing: readonly SaidPrayers[];
 };
 
 type RosaryStep =
-  | { readonly kind: 'decade'; readonly decade: 1 | 2 | 3 | 4 | 5; readonly prayer: 'pater' | 'ave' | 'gloria-patri';
-      /** Rang de l'Ave, de 1 à 10 ; `null` pour les deux autres. */
-      readonly ave: number | null }
-  | { readonly kind: 'frame'; readonly moment: 'opening' | 'closing'; readonly prayer: PrayerId };
+  | { readonly kind: 'mystery'; readonly decade: Decade }
+  | { readonly kind: 'prayer'; readonly moment: 'opening' | 'decade' | 'closing'; readonly decade: Decade | null;
+      readonly prayers: SaidPrayers; readonly count: BeadCount | null; readonly bead: number };
 ```
 
-- `listRosarySteps(form)` rend la suite ; avec la forme `decades-only`, 60 étapes. Tout l'écran s'en déduit : titre, phrase
-  dite, place sur le tour, motif de vibration.
-- Le tour a 55 grains : le *Glória Patri* n'en a pas, la lampe reste sur le dixième *Ave* (maquette).
-- Changer la forme est une donnée. Aucun écran ne compte jusqu'à 60.
+- `listRosarySteps(form)` rend la suite : 72 pas en `simple` et en `latin`, 84 en `full`, 60 en `mercy`. Tout l'écran s'en
+  déduit : titre, phrase dite, grain allumé, vibration. Aucun écran ne compte les pas lui-même.
+- Grains : 0 la croix, 1 à 5 le pendant, 6 à 59 le tour, 60 la médaille. Une prière sans grain à elle garde le grain d'avant.
+- Changer la forme est une donnée. Changer de forme en priant garde le même grain (`findSamePlace`).
+- Le lot D3 avait 60 étapes, une seule forme `decades-only` et trois séries : cette version n'existe plus.
 
 ### 4.3 Place dans le chapelet (le compteur de grains)
 
 ```ts
-type RosaryPlace = { readonly form: string; readonly series: MysterySeries; readonly step: number; readonly savedAt: number };
+type RosaryPlace = { readonly form: RosaryFormId; readonly series: MysterySeries; readonly step: number; readonly savedAt: number };
 ```
 
 - Une seule place, clé `rosary-place.v1`, écrite à **chaque** grain : une app tuée ne prévient pas.
 - Au dernier pas, « Suivant » devient « Terminer » : lui seul ferme l'écran. Toucher la page n'y fait plus rien, pour ne pas
   sortir sans le vouloir quand on ne regarde pas.
 - **Effacée** à la fin, à « Recommencer », quand « Reprendre là où j'étais » passe sur « Non », et à l'ouverture de
-  l'app si elle a plus de trois heures. Elle ne se reprend pas si `form` a changé.
+  l'app si elle a plus de trois heures. Si la forme a changé entre-temps, elle se reprend au même grain. Une Miséricorde
+  commencée ne se reprend que si la Miséricorde est demandée.
 - Le jour n'est pas exigé : un chapelet passe minuit. La messe, elle, l'exige.
 - Ni total, ni date de chapelet fini, ni série de jours. Rien ne permet de les reconstruire.
-- `takeLaunchResume` rend une messe ou un chapelet, la plus récente des deux places, sous un type à `kind` : l'écran d'une
-  heure (phase 5, lot L18) y ajoutera l'office sans rien récrire. Les deux entrées suivent : `+native-intent.ts`, et
+- `takeLaunchResume` rend une messe, une heure de l'office (phase 5, lot L18) ou un chapelet, la plus récente des trois
+  places, sous un type à `kind`. Les deux entrées suivent : `+native-intent.ts`, et
   `(tabs)/index.tsx` pour Expo Go.
 
 ### 4.4 Neuvaine
@@ -176,7 +207,7 @@ type ReminderTarget =
   | { readonly kind: 'angelus' }
   | { readonly kind: 'mass' }
   | { readonly kind: 'novena'; readonly novena: string }
-  // Plus tard : 'office', avec son heure, quand l'écran d'une heure existera (phase 5, lot L18).
+  // Plus tard : 'office', avec son heure. L'écran d'une heure existe (phase 5, lot L18).
   /** Clé du catalogue. Une clé inconnue ouvre la liste des prières (lot D9). */
   | { readonly kind: 'prayer'; readonly prayer: string };
 
@@ -219,9 +250,14 @@ type ReminderSettings = {
   "version": 1,
   "createdOn": "2026-12-25",
   "excluded": ["confession"],
-  "data": { "settings": {}, "reminders": { "reminders": [] }, "novenas": [] }
+  "data": {
+    "settings": {}, "reminders": { "reminders": [] }, "novenas": [],
+    "personal": { "favourites": [], "intentions": [], "prayedDays": [] }, "bibleNotes": { "marks": [] }
+  }
 }
 ```
+
+`personal` et `bibleNotes` sont facultatifs : ajoutés le 26 décembre 2026, sans changer de version. Une app plus ancienne les ignore.
 
 Détail et contrôle : section 7.
 
@@ -234,6 +270,8 @@ Détail et contrôle : section 7.
 | `rosary-place.v1` | Place dans le chapelet | non | idem, à la fin, ou trois heures |
 | `novenas.v1` | Neuvaines en cours | oui | idem, ou à la fin |
 | `reminders.v1` | Rappels, heures silencieuses, libellé | oui | idem |
+| `personal.v1` | « Moi » : prénom, image, favoris, intentions, jours de prière | oui, depuis le 26 décembre 2026 | idem |
+| `bible-notes.v2` | Bible : version, dernier chapitre, surlignages, signets, notes | oui, depuis le 26 décembre 2026 | idem |
 | `reminders-posted.v1` | Fuseau et empreinte du dernier plan confié au système | non | idem |
 
 ## 5. Où va le code
@@ -354,15 +392,20 @@ lot D9, sinon par `(tabs)/index.tsx` seul.
 
 ## 7. Sauvegarde locale
 
-**Dedans** : réglages (noms du pape et de l'évêque compris), rappels, neuvaines. **Dehors** : place dans la messe et dans le
-chapelet, fuseau du dernier plan. Le carnet de confession (phase 8) n'y entrera pas par défaut : `excluded` le dit déjà.
+**Dedans** : réglages (noms du pape et de l'évêque compris), rappels, neuvaines, « Moi », marques et notes de la Bible.
+**Dehors** : place dans la messe et dans le chapelet, fuseau du dernier plan. Le carnet de confession (phase 8) n'y entrera pas par défaut : `excluded` le dit déjà.
 
 **Pas chiffrée, et l'app le dit avant l'envoi** : « Ce fichier n'est pas protégé par un mot de passe. Il contient vos
 réglages, vos rappels et vos neuvaines. Gardez-le où vous seul pouvez le lire. » (mots à valider). Un chiffrement
 demanderait un module et un mot de passe qu'on oublie ; à revoir en phase 8, avec le carnet.
 
-**Écrire**
-1. JSON en UTF-8 dans le cache de l'app, nom `vigilia-sauvegarde-2026-12-25.json`.
+**Écrire dans un dossier** (Android, « Créer une sauvegarde »), JSON en UTF-8, nom `vigilia-sauvegarde-2026-12-25.json` :
+1. Choix du dossier. Y renoncer n'écrit rien et ne dit rien.
+2. Le fichier est écrit, et l'app le dit. Nom déjà pris : Android ajoute « (1) », rien n'est écrasé (vu sur l'émulateur).
+3. Écriture coupée : le fichier est ôté du dossier, et l'app dit l'échec.
+
+**Envoyer** (iOS, « Créer une sauvegarde » ; Android, « Envoyer la sauvegarde à une autre app »)
+1. Le même fichier, dans le cache de l'app.
 2. Feuille de partage. Elle ne dit pas si la personne a gardé le fichier : l'app n'affirme pas « sauvegardé ».
 3. Copie du cache ôtée au lancement suivant, et par « Effacer mes données ». Pas aussitôt : l'app qui reçoit peut encore
    la lire (**supposé**). Si l'écriture échoue ou si la feuille ne s'ouvre pas, la copie part aussitôt : aucune app ne l'a
@@ -370,7 +413,8 @@ demanderait un module et un mot de passe qu'on oublie ; à revoir en phase 8, av
 
 **Lire**, tout ou rien :
 1. Montrer tous les fichiers, sans filtre de type : une app peut avoir gardé le JSON sous un autre type (**supposé**).
-   Refuser au-delà de 1 Mo, avant de lire. Une vraie sauvegarde fait quelques Ko.
+   Refuser au-delà de 20 Mo, avant de lire. Une vraie sauvegarde fait quelques Ko ; la plus grosse possible, 3 000 longues notes
+   de la Bible, une douzaine de Mo.
 2. `JSON.parse`, puis `format`, puis `version`.
 
 | Cas | Ce que fait l'app |
@@ -382,10 +426,12 @@ demanderait un module et un mot de passe qu'on oublie ; à revoir en phase 8, av
 | Réglage faux | Valeur de départ (`parseSettings`, déjà écrit) |
 | Rappel ou neuvaine de forme inconnue | Laissé de côté, et compté dans le résumé |
 | Partie absente ou d'un autre type (`settings`, `reminders`, sa liste `reminders.reminders`, `novenas`) | Fichier abîmé, refusé comme illisible : le restaurer viderait ce que le téléphone garde. L'app écrit toujours ces listes, même vides |
+| `personal` ou `bibleNotes` absents | Fichier plus ancien : lu ; ceux du téléphone restent, et l'app le dit avant |
+| `personal` ou `bibleNotes` d'un autre type, ou sans leurs listes | Fichier abîmé, refusé |
 | Nom du pape ou de l'évêque que la saisie n'aurait pas pu garder : plus de 80 caractères, deux lignes, espaces au bord ou doublés, blancs seuls | Laissé de côté sous ses deux formes, et compté. 80 est la longueur que la saisie permet (`MAX_NAME_LENGTH`) ; les espaces sont ceux que `cleanName` ôte. Un nom fait de blancs effacerait « N. » du canon |
 | Jour de création absent ou impossible | Fichier lu ; l'app ne dit pas de quand il date |
 
-3. Montrer ce qui sera remplacé, demander, puis écrire les trois clés **en une transaction** : `PreferencesStore` gagne
+3. Montrer ce qui sera remplacé, demander, puis écrire ces clés **en une transaction** : `PreferencesStore` gagne
    `setAll(entries)`, dans `securedDatabase.withTransactionSync`. `kv-store` écrit une valeur sans transaction à lui, et
    `expo-sqlite` donne la même connexion à deux ouvertures de même chemin et de mêmes options, sur Android et sur iOS
    (vérifié dans le code installé, **pas testé** sur un téléphone). Si `securedDatabase` vaut `null`, la restauration est
@@ -500,6 +546,8 @@ l'appareil photo ouvert ; le réglage le dit.
 
 **D6, Angélus.** `src/devotions/angelus.ts`, `src/app/angelus.tsx`. *Contrat* : `chooseAngelus(date)` ; hors du temps
 pascal, tant que le texte manque : « Le texte de l'Angélus n'est pas encore dans l'app. Prenez votre livre. »
+**Remplacé le 28 décembre 2026** ([ADR 0016](0016-le-melange-des-deux-versions.md)) : sans le texte de l'Angélus, la page montre le
+*Regina cæli* et le choix se masque ; l'app ne dit plus que le texte manque.
 *Preuves* : 27 et 28 mars 2027, 22 et 23 mai 2027 ; mêmes jours que `computeLiturgicalSeason` de 2020 à 2050.
 
 **D7, neuvaines.** `src/devotions/novena.ts`, `stored-novenas.ts`, `src/screens/prayers/novena-*.tsx`,
@@ -579,15 +627,15 @@ signale à la phase 5.
 |---|---|---|
 | D0 | Codé et relu le 25 décembre 2026 | Le facteur de taille (`sizeRatio`) multiplie la taille choisie **avant** le plafond de 12 % de la largeur : une page courte grossit sans couper un mot long. À la place des captures : l'arbre de rendu de cinq adresses de l'app, dans trois fenêtres, est le même au caractère près avant et après (script jetable). Pas essayé à l'écran |
 | D1 | Codé, relu et corrigé le 25 décembre 2026 | Quarante-deux prières. `readPrayer` ne reçoit pas de réglages (4.1). Une section aux variantes multiples, sous condition ou qui dépend du jour est dite absente, car une dévotion n'a pas de jour. Seule exception : un morceau d'une section qui dépend du jour se lit (`sancte-michael`), et un test prouve qu'il ne porte aucune condition. Un test compare chaque adresse du catalogue aux tableaux de `devotions.md`. Titres français à valider |
-| D2 | Codé, relu et corrigé le 25 décembre 2026 | Pas de captures : ni Metro ni émulateur sur un poste saturé. Pas essayé à l'écran. La page garde l'écran allumé, selon le réglage de la messe. `prayer-blocks.ts` : le titre que la base redit ne se dessine pas deux fois ; une lettrine ouvre la prière ou manque (une prière qui commence par « Orémus » ou par une antienne n'en a donc pas). Noms français des dix groupes à valider |
-| D3 | Codé, relu et corrigé le 25 décembre 2026 | Tour : la maquette laissait moins de place à la croix après le dernier grain qu'avant le premier ; ici, les deux blancs sont égaux (tour de 60,2 pas au lieu de 59,9). Sur une zone basse, les grains rapetissent au lieu de se toucher. La durée de reprise est partagée avec la messe (`isStillResumable`, `preferences/reading-position.ts`, une extraction sans changement). Noms des séries et phrases dites à valider |
-| D4 | Codé, relu et corrigé le 25 décembre 2026 | Pas de captures, pas essayé à l'écran. Texte montré ou masqué : un réglage gardé (`showRosaryText`), réglé dans la feuille « Mystères » seulement. Anneau du grain : 40 % de couleur au lieu de 55 %, sinon 2,1:1 un jour blanc. Barre sur deux rangées dès qu'un de ses mots serait coupé (largeurs mesurées dans la police), et non à un seuil fixe. Marges de la page touchées aussi, par une vue à côté du défilement. La touche n'a pas de durée limite. Troisième action du lecteur d'écran : « Lire la prière ». Couper « Reprendre » efface déjà la place du chapelet (prévu au lot D5). Le journal ne dit plus aucune clé (`stored-json.ts`). Seuil de deux touches trop proches : 350 ms, à essayer ; il vaut pour la page et pour la barre, pas pour les actions du lecteur d'écran |
+| D2 | Codé, relu et corrigé le 25 décembre 2026 | Vu ensuite sur l'émulateur Android (Expo Go), le même jour ; pas sur un vrai téléphone. La page garde l'écran allumé, selon le réglage de la messe. `prayer-blocks.ts` : le titre que la base redit ne se dessine pas deux fois ; une lettrine ouvre la prière ou manque (une prière qui commence par « Orémus » ou par une antienne n'en a donc pas). Noms français des dix groupes à valider |
+| D3 | Codé, relu et corrigé le 25 décembre 2026 | Tour : la maquette laissait moins de place à la croix après le dernier grain qu'avant le premier ; ici, les deux blancs sont égaux (tour de 60,2 pas au lieu de 59,9). Sur une zone basse, les grains rapetissent au lieu de se toucher. La durée de reprise est partagée avec la messe (`isStillResumable`, `preferences/reading-position.ts`, une extraction sans changement). Noms des séries et phrases dites à valider. **Refait le 26 décembre 2026** : quatre formes, quatre séries, page du mystère (1.1 et 4.2) |
+| D4 | Codé, relu et corrigé le 25 décembre 2026 | Vu ensuite sur l'émulateur Android (Expo Go), le même jour ; pas sur un vrai téléphone. Texte montré ou masqué : un réglage gardé (`showRosaryText`), réglé dans la feuille « Mystères » seulement. Anneau du grain : 40 % de couleur au lieu de 55 %, sinon 2,1:1 un jour blanc. Barre sur deux rangées dès qu'un de ses mots serait coupé (largeurs mesurées dans la police), et non à un seuil fixe. Marges de la page touchées aussi, par une vue à côté du défilement. La touche n'a pas de durée limite. Troisième action du lecteur d'écran : « Lire la prière ». Couper « Reprendre » efface déjà la place du chapelet (prévu au lot D5). Le journal ne dit plus aucune clé (`stored-json.ts`). Seuil de deux touches trop proches : 350 ms, à essayer ; il vaut pour la page et pour la barre, pas pour les actions du lecteur d'écran |
 | D5 | Codé, relu et corrigé le 25 décembre 2026 | Rien n'est essayé en main : force et netteté des coups restent à juger (D12). iOS : *Ave*, choc moyen ; *Pater*, « succès » ; *Glória Patri*, « erreur » ; choix **supposé**, d'après la description d'Apple. Le réglage est à deux endroits, comme dans la maquette : « En main » et la feuille « Mystères ». Sa note vaut pour tout téléphone qui économise sa batterie ; la dictée et l'appareil photo d'iOS n'y sont pas. Un chapelet encore au premier grain ne se rouvre pas au lancement, comme une messe ouverte sans être lue : rien n'a été dit. La place de la messe de demain, ouverte avant minuit, ne s'efface pas. Une prière d'avant ou d'après les dizaines, quand une édition les donnera, vibre comme un *Ave*. Module pur : `navigation/latest-place.ts` |
-| D6 | Codé, relu et corrigé le 25 décembre 2026 | Pas essayé à l'écran. Une seule ligne dans la liste, « Angélus et Regina cæli », vraie toute l'année. Un choix à deux cases montre lequel des deux est à l'écran. Le test des bornes compte depuis Pâques, sans `computeLiturgicalSeason` : il la contrôle aussi. Phrases à valider |
-| D7 | Codé, relu et corrigé le 25 décembre 2026 | Le champ `reminder` et `listNovenaReminders` sont ajoutés à la fusion de D8 ; un `reminder` absent ou faux se lit `null`, et la neuvaine reste. **Aucun écran ne règle cette heure** avant le lot D9 : rien ne sonnerait. `listNovenaReminders` rend les neuf jours, passés compris ; le plan ôte ce qui est passé. Pas essayé à l'écran. Une neuvaine peut commencer sans prière choisie : la base n'a aucun texte de neuvaine. Fêtes proposées : 1ʳᵉ et 2ᵉ classe, filtrées par leur titre (`isProposedFeast`) ; les autres jours, par le calendrier (`day-detail.tsx`, un lien de plus). Verset et oraison de la fête : point 7, rien de codé. Une neuvaine finie s'efface à l'ouverture de l'app (lot D10) ou au retour sur un écran de prières, jamais à minuit sous les yeux de qui prie. Si le téléphone refuse d'écrire, l'écran le dit et rien ne change. |
+| D6 | Codé, relu et corrigé le 25 décembre 2026 | Vu ensuite sur l'émulateur Android (Expo Go), le même jour ; pas sur un vrai téléphone. Une seule ligne dans la liste, « Angélus et Regina cæli », vraie toute l'année. Un choix à deux cases montre lequel des deux est à l'écran. Le test des bornes compte depuis Pâques, sans `computeLiturgicalSeason` : il la contrôle aussi. Phrases à valider |
+| D7 | Codé, relu et corrigé le 25 décembre 2026 | Le champ `reminder` et `listNovenaReminders` sont ajoutés à la fusion de D8 ; un `reminder` absent ou faux se lit `null`, et la neuvaine reste. **Aucun écran ne règle cette heure** avant le lot D9 : rien ne sonnerait. `listNovenaReminders` rend les neuf jours, passés compris ; le plan ôte ce qui est passé. Vu ensuite sur l'émulateur Android (Expo Go), le même jour ; pas sur un vrai téléphone. Une neuvaine peut commencer sans prière choisie : la base n'a aucun texte de neuvaine. Fêtes proposées : 1ʳᵉ et 2ᵉ classe, filtrées par leur titre (`isProposedFeast`) ; les autres jours, par le calendrier (`day-detail.tsx`, un lien de plus). Verset et oraison de la fête : point 7, rien de codé. Une neuvaine finie s'efface à l'ouverture de l'app (lot D10) ou au retour sur un écran de prières, jamais à minuit sous les yeux de qui prie. Si le téléphone refuse d'écrire, l'écran le dit et rien ne change. |
 | D8 | Codé, relu et corrigé le 25 décembre 2026, sans écran | Le temps pascal n'y tient qu'en une règle : la destination `angelus` ne dit pas quelle prière est du jour, et le plan est le même avant, pendant et après (tests avec Pâques le 22 mars 2285, le 25 mars 2035, le 28 mars 2027 et le 25 avril 2038). Les mots d'un rappel restent au lot D9 |
 | D9 | **Pas commencé**, à dessein | `expo-notifications` embarque Firebase : le propriétaire répond d'abord (point 12). D'ici là, aucun écran ne règle ni n'annonce un rappel : il ne sonnerait pas. À brancher ce jour-là : `listNovenaReminders` dans le plan, l'heure dans l'écran d'une neuvaine, `syncReminders()` après une restauration, l'annulation dans « Effacer mes données » (`erase-data.tsx`) |
-| D10 | Codé, relu et corrigé le 25 décembre 2026 | Rien n'est essayé sur un téléphone : ni la feuille de partage, ni le choix d'un fichier, ni la transaction de `setAll`. Réglages, « Mes données » : trois gestes, dans `create-backup.tsx`, `restore-backup.tsx` et `erase-data.tsx` ; phrases dans `my-data-words.ts`, à valider. Les rappels ne se nomment que si le téléphone en garde, venus d'une sauvegarde ; l'app dit alors qu'elle ne les fait pas sonner. Une phrase de plus que le contrat : « Votre téléphone n'a pas pu ouvrir ce fichier » (hors ligne, par exemple), car le fichier est peut-être bon. Un stockage qui ne répond pas arrête la création : un fichier incomplet passerait pour entier. « Effacer » : si la copie du cache résiste, l'app le dit et réessaie à l'ouverture suivante. Ménage à l'ouverture (`clean-up-at-launch.ts`) : copie du cache, neuvaines finies. iOS copie le fichier choisi pour l'app : la copie s'efface après lecture. Android donne le fichier lui-même, que l'app n'efface jamais ; il laisse à l'app le droit de relire ce fichier-là, et de le modifier si le téléphone l'accorde ; elle ne se sert d'aucun des deux (vérifié dans le code d'`expo-file-system`, pas essayé sur un téléphone). Une création qui échoue ne laisse pas de copie dans le cache (corrigé le même jour, après relecture) |
+| D10 | Codé, relu et corrigé le 25 décembre 2026 | Essayé sur l'émulateur Android (Expo Go) : garder dans un dossier, effacer, restaurer, un réglage changé revient. Jamais sur un vrai téléphone ni sous iOS. Réglages, « Mes données » : trois gestes, dans `create-backup.tsx`, `restore-backup.tsx` et `erase-data.tsx` ; phrases dans `my-data-words.ts`, à valider. Les rappels ne se nomment que si le téléphone en garde, venus d'une sauvegarde ; l'app dit alors qu'elle ne les fait pas sonner. Une phrase de plus que le contrat : « Votre téléphone n'a pas pu ouvrir ce fichier » (hors ligne, par exemple), car le fichier est peut-être bon. Un stockage qui ne répond pas arrête la création : un fichier incomplet passerait pour entier. « Effacer » : si la copie du cache résiste, l'app le dit et réessaie à l'ouverture suivante. Ménage à l'ouverture (`clean-up-at-launch.ts`) : copie du cache, neuvaines finies. iOS copie le fichier choisi pour l'app : la copie s'efface après lecture. Android donne le fichier lui-même, que l'app n'efface jamais ; il laisse à l'app le droit de relire ce fichier-là, et de le modifier si le téléphone l'accorde ; elle ne se sert d'aucun des deux (vérifié dans le code d'`expo-file-system`, pas essayé sur un téléphone). Une création qui échoue ne laisse pas de copie dans le cache (corrigé le même jour, après relecture) |
 
 ## 10. Hors de la phase
 
@@ -607,10 +655,10 @@ portent les mêmes numéros dans [devotions.md](../devotions.md).
 |---|---|---|---|---|---|
 | 1 | Texte de l'Angélus | Un texte entier, pris dans une édition que vous désignez | Les morceaux de la base, dans l'ordre que vous attestez | (a) | Texte dit absent ; *Regina cæli* seul |
 | 2 | Bornes du *Regina cæli* | Au jour : de Pâques au samedi après la Pentecôte (CR n. 76, à vérifier, qui règle l'office et pas l'Angélus) | À l'heure : dès le soir du Samedi saint, jusqu'à None de ce samedi | (a) : deux soirs par an, et l'autre prière reste à une touche | (a) |
-| 3 | Noms des mystères | Liste d'une édition | Strophes ou antiennes du 7 octobre en légende ; rien pour la crucifixion | (a), les strophes en méditation facultative | « Mystères joyeux, première dizaine » |
-| 4 | Mystères du jour (quinze) | Série proposée d'après l'édition fournie, les autres à une touche | Choix à la main, rien n'est proposé | (a) : la spécification demande les mystères du jour | (b) |
-| 5 | Début et fin du chapelet | Forme complète d'une édition | Cinq dizaines seules | (a) | (b) ; le *Salve Regína* de la maquette attend, le *Glória Patri* de chaque dizaine reste |
-| 6 | Litanies à ajouter | Lorette d'abord | Les cinq ensemble | (a) | Litanies des saints seules |
+| 3 | Noms des mystères | Liste d'une édition | Strophes ou antiennes du 7 octobre en légende ; rien pour la crucifixion | (a), les strophes en méditation facultative | **Tranché le 26 décembre 2026** : (a), noms de la maquette acceptée ; les cinq lumineux « suivent le même style » (code) : à relire |
+| 4 | Mystères du jour (quinze) | Série proposée d'après l'édition fournie, les autres à une touche | Choix à la main, rien n'est proposé | (a) : la spécification demande les mystères du jour | **À valider.** L'app propose une série depuis la maquette D : l'usage des quinze mystères ([devotions.md](../devotions.md), section 2). Aucun livre n'est cité, et les documents du propriétaire ne disent pas le jour |
+| 5 | Début et fin du chapelet | Forme complète d'une édition | Cinq dizaines seules | (a) | **Tranché le 26 décembre 2026** : (a), par les documents du propriétaire ; formes simplifiée et complète au choix. Sans leurs textes, le début est dit en latin et rien ne suit les dizaines |
+| 6 | Litanies à ajouter | Lorette d'abord | Les cinq ensemble | (a) | Litanies des saints seules (en attente de D11). Des litanies de la Sainte Vierge, **en français seulement**, sont dans la forme complète du chapelet : le latin de Lorette manque toujours |
 | 7 | Textes d'une neuvaine | Verset et oraison de la fête, annoncés comme un choix de l'app | Seulement des neuvaines attestées par un livre | (a), puis (b) au cas par cas | Prières choisies par la personne |
 | 8 | Dernier jour d'une neuvaine | La veille de la fête | Le jour de la fête | (a) | (a), premier jour modifiable |
 | 9 | Lignes d'indulgence (1884), et rubriques des prières avant et après l'office (1933, Léon X) | Masquées | Montrées comme historiques | (a) : l'app n'affirme rien de leur valeur actuelle | (a) ; « à genoux », dit dans la même rubrique, manque aussi |
@@ -627,19 +675,29 @@ portent les mêmes numéros dans [devotions.md](../devotions.md).
 | 20 | Une dévotion suit-elle le jour ? *Glória Patri* des psaumes aux trois jours saints, *Glória Patri* de l'*Asperges me* au temps de la Passion, *Asperges me* ou *Vidi aquam* | Non : même texte toute l'année, l'app ne dit pas lequel est du jour | Oui, comme à l'office et à la messe, avec les rubriques citées | (a) pour cette phase : ce sont des prières privées | (a) |
 | 21 | « Prières de la journée selon les horaires choisis », sur Aujourd'hui (spécification, section 6) | Après l'office, dans un lot à part, avec une maquette | Dans cette phase, pour le chapelet, l'Angélus et la neuvaine | (a) : l'écran accepté changerait deux fois | (a) |
 
-**Le plus utile** : désigner un livre. Un seul répondrait aux points 1, 3, 4, 5 et 6. Proposition, contenu à vérifier
+**Note du 28 décembre 2026, points 1 et 15** ([ADR 0016](0016-le-melange-des-deux-versions.md)). Point 1 : sans texte, l'Angélus n'est
+plus dit absent ; sa page montre le *Regina cæli*. Point 15 : le rappel de confession, le seul qui sonne, suit déjà (a). Discret au
+départ, il dit « Le moment que vous avez choisi » ; précis, « Le moment de se confesser », et l'église proche si un lieu est choisi. Les
+deux points restent ouverts.
+
+**Point nouveau, 22.** Documents du chapelet : qui a écrit les méditations, d'où viennent les traductions ? (a) Trouver l'auteur et
+demander les accords ; (b) remplacer ces textes par une édition libre. Recommandation : (a) d'abord, et (b) pour les passages
+de l'Écriture, qu'une Bible libre de la bibliothèque pourrait donner. D'ici là : rien n'est publié.
+
+**Le plus utile** : désigner un livre. Un seul répondrait aux points 1, 4 et 6. Proposition, contenu à vérifier
 livre en main : *Enchiridion Indulgentiarum*, 1952 ([devotions.md](../devotions.md), section 9). Aucun téléchargement
 sans votre accord.
 
 ## 12. Ce qui n'est pas prouvé
 
+- Chapelet entier : droits (1.1, point 22), et l'ordre des documents face à une édition imprimée.
 - Retard réel d'un rappel sans alarme exacte ; effet de l'économie de batterie de chaque marque.
 - Critères de chaque marque pour limiter une app peu ouverte : Android les laisse libres (vérifié).
 - Force et netteté des trois vibrations ; vibration en mode silencieux, ou quand le retour tactile est coupé.
 - Une seule annonce par touche avec TalkBack et VoiceOver.
 - Manifeste final, silence de Firebase, vibration d'un rappel.
 - Réponse d'un rappel lue avant le premier écran.
-- Feuille de partage et choix d'un fichier, sur les deux systèmes.
+- Sauvegarde, effacement et restauration sur un vrai Android et sous iOS (faits sur l'émulateur Android, dans Expo Go).
 - iOS : tout, sauf les mesures du simulateur citées en 6.1.
 
 ## 13. Conséquences

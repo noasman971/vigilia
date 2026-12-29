@@ -11,6 +11,9 @@ const LONGEST_HANGING_SIGN = 4;
 /** Numéro de verset, en part du corps ; jamais sous la plus petite taille de l'app. */
 const VERSE_NUMBER_RATIO = 0.74;
 
+/** Retrait de la suite d'une ligne qu'un signe ouvre, en corps du texte. */
+export const SIGNED_INDENT_EM = 1.35;
+
 /** Signe rouge pendu dans la marge, sur la base de la première ligne. */
 function HangingSign({ text, base }: { readonly text: string; readonly base: RunStyle }) {
   const metrics = usePrayerMetrics();
@@ -37,7 +40,13 @@ export function SignedLine({ sign, runs, isHanging = false }: SignedLineProps) {
   const { hasMarginSigns } = usePrayerMetrics();
   const isInMargin = hasMarginSigns && sign.length <= LONGEST_HANGING_SIGN;
   const Line = isHanging ? HangingText : RunText;
-  if (!isInMargin) return <Line runs={[createLeadingSign(sign), ...runs]} />;
+  if (!isInMargin)
+    return (
+      <HangingText
+        runs={[createLeadingSign(sign), ...runs]}
+        indent={isHanging ? undefined : SIGNED_INDENT_EM}
+      />
+    );
   return (
     <View>
       <HangingSign text={sign} base={selectHangingSignStyle(sign)} />
@@ -56,7 +65,7 @@ export function PsalmVerse({ number, runs }: PsalmVerseProps) {
     ...RUN_STYLES.hangingSign,
     sizeRatio: Math.max(TYPE.small.size / size, VERSE_NUMBER_RATIO),
   };
-  if (!hasMarginSigns) return <HangingText runs={[{ ...base, text: `${number}\u00a0` }, ...runs]} />;
+  if (!hasMarginSigns) return <RunText runs={[{ ...base, text: `${number}\u00a0` }, ...runs]} />;
   return (
     <View>
       <HangingSign text={number} base={base} />

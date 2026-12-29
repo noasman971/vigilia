@@ -1,6 +1,6 @@
 /** Jour montré par les écrans, sans base : dates civiles, règles de mise en page, titres des mémoires. */
 import type { CalendarData, FileHeaders, StoredVariant } from '@vigilia/content-schema';
-import type { Commemoration, LiturgicalDay, MassPlan } from '@vigilia/liturgy-engine';
+import type { Commemoration, LiturgicalDay, MassPlan, OfficeHeaders } from '@vigilia/liturgy-engine';
 import { describe, expect, test } from 'vitest';
 import {
   addDays,
@@ -117,6 +117,22 @@ describe('titre d’une mémoire', () => {
     expect(readCommemorationTitle(data, 'missa', item, DATE)).toBe('Titulus diei');
   });
 
+  test('l’office du temporal en mémoire garde le titre que le moteur a complété', () => {
+    const complete = (file: string, title: string) => ({ file, rank: { title } }) as unknown as OfficeHeaders;
+    const temporal = complete('Tempora/D', 'Titulus diei III. Augusti ');
+    const read = (item: Commemoration, office: OfficeHeaders) =>
+      readCommemorationTitle(data, 'missa', item, DATE, office);
+    expect(read(mention('Tempora/D'), temporal)).toBe('Titulus diei III. Augusti');
+    // Dimanche repris : l'identifiant dit le dimanche, le fichier dit le formulaire lu.
+    expect(read(mention('Tempora/D0', 'Tempora/D'), temporal)).toBe('Titulus diei III. Augusti');
+    // Un autre office, un texte inclus dans celui-ci, un titre vide : leur propre source.
+    expect(read(mention('Sancti/E'), temporal)).toBe('Titulus festi');
+    expect(read(mention('Sancti/E#Commemoratio', 'Sancti/E', 'embedded'), complete('Sancti/E', 'X'))).toBe(
+      'Titulus inclusus',
+    );
+    expect(read(mention('Tempora/D'), complete('Tempora/D', ' '))).toBe('Titulus diei');
+  });
+
   test('une mémoire incluse prend le titre de sa section, jamais celui de la fête', () => {
     const embedded = mention('Sancti/E#Commemoratio', 'Sancti/E', 'embedded');
     expect(readCommemorationTitle(data, 'missa', embedded, DATE)).toBe('Titulus inclusus');
@@ -150,17 +166,18 @@ describe('describeDay', () => {
     const date = { ...DATE, year };
     const rankLine = winner === null ? null : { title: `${winner} ` };
     const liturgicalClass = { classNumber: 2 };
+    const candidates = { temporal: { office: null } };
     const day = {
       date,
       dayOfWeek: 6,
       season: { season: 'per-annum', period: 'after-pentecost' },
       color,
-      office: { precedence: { rankLine }, liturgicalClass },
+      office: { candidates, precedence: { rankLine }, liturgicalClass },
       laudesCommemorations: [mention('Sancti/B'), mention('Sancti/absent')],
     } as unknown as LiturgicalDay;
     const plan = {
       date,
-      day: { liturgicalClass },
+      day: { candidates, liturgicalClass },
       masses: [mass],
       shownMassNumber: null,
     } as unknown as MassPlan;

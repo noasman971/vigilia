@@ -10,8 +10,15 @@ import {
 import { useAppTheme } from '../theme/app-theme';
 import { STROKE, TARGET } from '../theme/tokens';
 
-/** Voile d'une touche : la couleur « choisi » à 60 %, écrite en fin de « #rrggbb ». */
-const PRESSED_ALPHA = '99';
+/** Opacité d'une touche sous le doigt, en part de la sienne. */
+const PRESSED_OPACITY = 0.75;
+/** Un doigt qui fait défiler la page ne change pas ce qu'il traverse, en ms. Un toucher bref répond sans attendre. */
+const PRESS_DELAY = 130;
+
+function describePressed(style: StyleProp<ViewStyle>): ViewStyle {
+  const { opacity } = StyleSheet.flatten(style) ?? {};
+  return { opacity: (typeof opacity === 'number' ? opacity : 1) * PRESSED_OPACITY };
+}
 
 export type TouchableProps = Omit<PressableProps, 'style' | 'children'> & {
   readonly ref?: Ref<HostInstance>;
@@ -20,8 +27,9 @@ export type TouchableProps = Omit<PressableProps, 'style' | 'children'> & {
 };
 
 /**
- * Tout ce qui se touche : 48 dp au moins, un voile quand le doigt appuie, un cadre quand un clavier y
- * arrive. Le cadre est dessiné à l'intérieur : aucune barre voisine ne le cache.
+ * Tout ce qui se touche : 48 dp au moins, un peu plus pâle sous le doigt, un cadre quand un clavier y arrive. Son fond ne
+ * change jamais sous le doigt : un nom écrit en clair y disparaîtrait. Le cadre est dessiné à l'intérieur : aucune barre
+ * voisine ne le cache.
  */
 export function Touchable({ style, onFocus, onBlur, children, ...rest }: TouchableProps) {
   const { colors } = useAppTheme();
@@ -29,6 +37,7 @@ export function Touchable({ style, onFocus, onBlur, children, ...rest }: Touchab
   return (
     <Pressable
       accessibilityRole="button"
+      unstable_pressDelay={PRESS_DELAY}
       {...rest}
       onFocus={(event) => {
         setFocused(true);
@@ -41,7 +50,7 @@ export function Touchable({ style, onFocus, onBlur, children, ...rest }: Touchab
       style={({ pressed }) => [
         styles.target,
         style,
-        pressed && { backgroundColor: colors.selected + PRESSED_ALPHA },
+        pressed && describePressed(style),
         isFocused && [styles.focused, { outlineColor: colors.focus }],
       ]}
     >

@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { findLastDay, findNovenaDay, type Novena } from '../../devotions/novena';
 import { getPrayer } from '../../devotions/prayer-catalogue';
+import { findFeastGravure } from '../../gravures/choose-gravure';
 import { useToday } from '../../liturgy/use-today';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
-import { LinkButton } from '../../ui/button';
+import { PillButton } from '../../ui/pills';
 import { NovenaSheet } from './novena-sheet';
 import { describeNovenaProgress, NOVENA_TEXTS, writeNovenaDates } from './novena-words';
 import { PrayerBody } from './prayer-body';
@@ -36,8 +37,9 @@ function NovenaDay({ novena, onChange, onStop }: NovenaDayProps) {
   const { feast, firstDay } = novena;
   const title = useFeastTitles()(feast);
   const prayers = novena.prayers.map(getPrayer);
+  const gravure = (title === null ? null : findFeastGravure(title)) ?? 'cierge';
   return (
-    <PrayerFrame title={NOVENA_TEXTS.title} prayers={prayers}>
+    <PrayerFrame title={NOVENA_TEXTS.title} picture={{ gravure, section: 'gold' }} prayers={prayers}>
       <View style={styles.head}>
         {title !== null && (
           <AppText type="block" language="la">
@@ -50,7 +52,7 @@ function NovenaDay({ novena, onChange, onStop }: NovenaDayProps) {
         <AppText type="ui" tone="inkSoft">
           {writeNovenaDates(firstDay, findLastDay(firstDay), today)}
         </AppText>
-        <LinkButton label={NOVENA_TEXTS.change} onPress={() => setSheetOpen(true)} />
+        <PillButton label={NOVENA_TEXTS.change} onPress={() => setSheetOpen(true)} style={styles.change} />
       </View>
       {prayers.length === 0 ? (
         <AppText type="ui">{NOVENA_TEXTS.noPrayer}</AppText>
@@ -69,4 +71,7 @@ function NovenaDay({ novena, onChange, onStop }: NovenaDayProps) {
   );
 }
 
-const styles = StyleSheet.create({ head: { gap: SPACE[1], marginBottom: SPACE[4] } });
+const styles = StyleSheet.create({
+  head: { gap: SPACE[1], marginBottom: SPACE[4] },
+  change: { alignSelf: 'flex-start', marginTop: SPACE[2] },
+});

@@ -43,9 +43,12 @@ const FACES = {
   signs: { file: 'VigiliaSignes-Regular', characters: ['✠'], features: [] },
 };
 
+/** Lettrine. */
+const CAPITAL_FILE = 'EBGaramond_500Medium';
+
 /** Lettres des titres latins (test-content/screens/title-sizes.test.ts échoue s'il en manque une). */
 const TITLE_CHARACTERS = [...range('A', 'Z'), ...range('a', 'z'), ...'ÆŒæœéëñ.,'];
-const TITLE_FACES = ['Cormorant_500Medium', 'Cormorant_600SemiBold'];
+const TITLE_FACES = ['NotoSans_600SemiBold'];
 
 /** Police ouverte : début de chaque table, et lecture d'entiers gros-boutistes. */
 function openFont(name) {
@@ -280,7 +283,7 @@ function describePrayerMetrics() {
   const faces = Object.fromEntries(Object.entries(FACES).map(([name, face]) => [name, measureFace(face)]));
   const heights = {
     text: measureHeights('EBGaramond_400Regular'),
-    title: measureHeights('Cormorant_500Medium'),
+    title: measureHeights(CAPITAL_FILE),
   };
   return `
     /**
@@ -297,16 +300,16 @@ function describePrayerMetrics() {
     /** Chasses et crénage. Les chiffres sont les elzéviriens ; « smallCaps » n'a que les lettres qui en ont une. */
     export const FACES = ${writeJson(faces)} as Readonly<Record<FaceName, FaceMetrics>>;
 
-    /** Boîte d'une capitale de Cormorant 500. */
+    /** Boîte d'une capitale d’EB Garamond 500. */
     export type CapitalBox = { readonly xMin: number; readonly xMax: number; readonly yMin: number };
 
     /** Capitales qui peuvent servir de lettrine. */
-    export const CAPITAL_BOXES: Readonly<Record<string, CapitalBox>> = ${JSON.stringify(measureCapitals('Cormorant_500Medium'))};
+    export const CAPITAL_BOXES: Readonly<Record<string, CapitalBox>> = ${JSON.stringify(measureCapitals(CAPITAL_FILE))};
 
     /** Hauteurs d'une police, en part du corps. */
     export type FontHeights = { readonly ascent: number; readonly descent: number; readonly capHeight: number };
 
-    /** EB Garamond (texte) et Cormorant (titres et lettrines). */
+    /** EB Garamond, texte et lettrines. */
     export const FONT_HEIGHTS: Readonly<Record<'text' | 'title', FontHeights>> = ${JSON.stringify(heights)};
   `;
 }
@@ -331,10 +334,32 @@ function describeTitleMetrics() {
   `;
 }
 
+/** Une Bible française a des lettres que le latin n'a pas : tout le latin étendu d'Unicode, « ſ » compris. */
+const CARD_CHARACTERS = [
+  ...new Set([
+    ...EVERYTHING,
+    ...range(String.fromCharCode(0xa1), String.fromCharCode(0x17f)),
+    String.fromCharCode(0x202f),
+  ]),
+];
+
+/** Le texte de l'image se dessine sans crénage ni chiffres elzéviriens : les chasses seules suffisent. */
+function describeCardWidths() {
+  const { advances } = measureFace({ file: CAPITAL_FILE, characters: CARD_CHARACTERS, features: [] });
+  return `
+    /**
+     * Chasses d'EB Garamond 500, pour mille du corps, pour \`verse-card.ts\`. Fichier généré par
+     * scripts/build-font-metrics.mjs : ne pas le modifier à la main.
+     */
+    export const CARD_WIDTHS: Readonly<Record<string, number>> = ${JSON.stringify(advances)};
+  `;
+}
+
 const isCheck = process.argv.includes('--check');
 for (const [name, describe] of [
   ['prayer-text/font-metrics.generated.ts', describePrayerMetrics],
   ['ui/title-metrics.generated.ts', describeTitleMetrics],
+  ['screens/bible/card-widths.generated.ts', describeCardWidths],
 ]) {
   const path = fileURLToPath(new URL(name, SOURCES));
   const source = await format(describe(), { ...(await resolveConfig(path)), parser: 'typescript' });

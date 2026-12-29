@@ -91,8 +91,14 @@ function sayCrosses(text: string): string {
   return joined.replaceAll('✠', CROSS_WORDS);
 }
 
-/** Numéro, astérisque, flexe et médiante guident l'œil ou le chant : ils ne se disent pas. */
-const SILENT_KINDS: ReadonlySet<Piece['kind']> = new Set(['verseNumber', 'asterisk', 'flexa', 'mediant']);
+/** Numéro, astérisque, flexe, médiante et reprise guident l'œil ou le chant : ils ne se disent pas. */
+const SILENT_KINDS: ReadonlySet<Piece['kind']> = new Set([
+  'verseNumber',
+  'asterisk',
+  'flexa',
+  'mediant',
+  'resumption',
+]);
 
 function sayPiece(piece: Piece, names: PrayerNames): string {
   if (SILENT_KINDS.has(piece.kind)) return '';

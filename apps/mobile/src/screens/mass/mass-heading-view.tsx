@@ -1,211 +1,162 @@
-import type { ReactNode } from 'react';
+import { useRouter } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useFocusIfChosen } from '../../accessibility/chosen-page';
+import { findFeastGravure } from '../../gravures/choose-gravure';
+import { Engraving } from '../../gravures/engraving';
 import { useSettings } from '../../preferences/settings-context';
 import { useReadingColumn } from '../../reading/use-reading-column';
 import { useAppTheme } from '../../theme/app-theme';
-import { RADIUS, SPACE } from '../../theme/tokens';
-import { FONT } from '../../theme/typography';
+import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
+import { FONT, resolveTypeSize } from '../../theme/typography';
+import { useDayGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
-import { ThreadDate, TitlePageDate } from '../../ui/date-button';
-import { ColorLineRow, LabelledTitle, MemoryLines } from '../../ui/day-lines';
-import { DoubleRule } from '../../ui/double-rule';
-import { Touchable } from '../../ui/touchable';
-import type { TitleFit } from '../../ui/title-size';
+import { ColorDot } from '../../ui/color-dot';
+import { LabelledTitle, MemoryLines } from '../../ui/day-lines';
+import { formatLongDate } from '../../ui/liturgical-words';
+import { PillButton } from '../../ui/pills';
+import { resolveTitleSize } from '../../ui/title-size';
 import { YearNotice } from '../../ui/year-notice';
-import { useFocusIfChosen, useNoteChosenMass } from './chosen-mass';
-import { useMassActions } from './mass-actions';
-import type { MassChoice, MassHeading } from './mass-heading';
-import { resolveHeaderTitle, resolvePageTitle } from './mass-sizes';
+import { MassChoiceList } from './mass-choice-list';
+import { describeSheetLine, type MassHeading } from './mass-heading';
+import { formatMassKey } from './mass-place';
 
-/** Largeur du titre sur tablette, en corps. */
-const TABLET_TITLE_EM = 13;
+const PICTURE_RATIO = 326 / 262;
+/** Marge du feuillet sur un téléphone ; ailleurs, il ne dépasse pas cette largeur. */
+const SHEET_MARGIN = SPACE[4];
+const LARGEST_SHEET = 440;
+/** Rayon du filet du dehors, blanc entre les deux filets, marge du dedans. */
+const FRAME = { radius: 22, gap: STROKE.medium, padding: SPACE[3] } as const;
 
 type HeadingProps = { readonly heading: MassHeading };
 
-/** Tête de la page : une page de titre, ou, s'il y a plusieurs messes, un en-tête et le choix. */
-export function MassHeadingView({ heading }: HeadingProps) {
-  return heading.choices.length > 0 ? <ChoiceHeader heading={heading} /> : <TitlePage heading={heading} />;
-}
-
-/** Titre à poser dans la colonne de lecture. */
-function useTitleFit(title: string): TitleFit {
-  const { columnWidth } = useReadingColumn();
-  const { scale: density } = useWindowDimensions();
-  return { title, columnWidth, density };
-}
-
-function TitlePage({ heading }: HeadingProps) {
+/** Place du feuillet : il sort de la colonne du texte, jusqu'aux marges de l'écran. */
+function useSheetPlace() {
   const { shape } = useAppTheme();
-  const titleSize = resolvePageTitle(shape, useTitleFit(heading.title));
+  const { paddingLeft, paddingRight, columnWidth } = useReadingColumn();
+  if (shape.isWide) {
+    const width = Math.min(columnWidth, LARGEST_SHEET);
+    return { width, style: { width, alignSelf: 'center' } } as const;
+  }
+  return {
+    width: shape.width - 2 * SHEET_MARGIN,
+    style: { marginLeft: SHEET_MARGIN - paddingLeft, marginRight: SHEET_MARGIN - paddingRight },
+  };
+}
+
+/**
+ * Tête de la page : le feuillet de la messe, ses mémoires, sa préface, un autre jour ; puis les messes du jour s'il y en a
+ * plusieurs.
+ */
+export function MassHeadingView({ heading }: HeadingProps) {
+  const { width, style } = useSheetPlace();
   return (
-    <View>
-      <TitlePageDate date={heading.date} />
-      <DoubleRule />
-      <View style={styles.titlePage}>
-        <AppText type="part" heading language="la" style={[styles.centered, titleSize]}>
+    <View style={style}>
+      <Sheet heading={heading} width={width - 2 * (2 * STROKE.hair + FRAME.gap + FRAME.padding)} />
+      <HeadingDetails heading={heading} />
+      {heading.choices.length > 0 && <MassChoiceList date={heading.date} choices={heading.choices} />}
+    </View>
+  );
+}
+
+/** Feuillet au double filet : gravure de la fête, titre latin, date, couleur, classe, Gloria et Credo. */
+function Sheet({ heading, width }: HeadingProps & { readonly width: number }) {
+  const { colors, shape } = useAppTheme();
+  const { showEngravings } = useSettings().settings;
+  const { ink } = useDayGround(heading.lampColor);
+  const { scale: density } = useWindowDimensions();
+  const titleRef = useFocusIfChosen(formatMassKey(heading));
+  const title = resolveTitleSize('part', shape, { title: heading.title, columnWidth: width, density });
+  const line = { borderColor: colors.ink };
+  return (
+    <View style={[styles.outerFrame, line]}>
+      <View style={[styles.innerFrame, line]}>
+        {showEngravings && (
+          <Engraving
+            name={findFeastGravure(heading.title) ?? 'calice'}
+            ink={ink}
+            ratio={PICTURE_RATIO}
+            style={styles.picture}
+          />
+        )}
+        <AppText ref={titleRef} type="part" heading language="la" style={title}>
           {heading.title}
         </AppText>
-        <HeadingLines heading={heading} isCentered />
-      </View>
-      <DoubleRule isEnd />
-    </View>
-  );
-}
-
-function ChoiceHeader({ heading }: HeadingProps) {
-  const { shape } = useAppTheme();
-  const titleSize = resolveHeaderTitle(shape, useTitleFit(heading.title));
-  const titleRef = useFocusIfChosen(heading);
-  return (
-    <View style={styles.header}>
-      <ThreadDate date={heading.date} type="ui" />
-      <AppText
-        ref={titleRef}
-        type="mass"
-        heading
-        language="la"
-        style={[
-          styles.headerTitle,
-          titleSize,
-          shape.isTablet && { maxWidth: titleSize.fontSize * TABLET_TITLE_EM },
-        ]}
-      >
-        {heading.title}
-      </AppText>
-      <View style={styles.headerLines}>
-        <HeadingLines heading={heading} isCentered={false} />
-      </View>
-      <ChoiceList>
-        {heading.choices.map((choice, index) => (
-          <ChoiceButton key={choice.massNumber} date={heading.date} choice={choice} place={index + 1} />
-        ))}
-      </ChoiceList>
-    </View>
-  );
-}
-
-/** Couleur et classe, mémoires, préface : ce que cette messe a de particulier. */
-function HeadingLines({ heading, isCentered }: HeadingProps & { readonly isCentered: boolean }) {
-  const { colorLine, classNumber, prefaceTitle } = heading;
-  return (
-    <>
-      {colorLine === null ? (
-        <AppText
-          type="ui"
-          family={isCentered ? FONT.text : FONT.textMedium}
-          style={isCentered && styles.centered}
-        >
-          Couleur non déterminée.
+        <AppText type="small" family={FONT.text} tone="inkSoft">
+          {formatLongDate(heading.date)}
         </AppText>
-      ) : (
-        <ColorLineRow line={colorLine} classNumber={classNumber} isCentered={isCentered} />
-      )}
+        <ColorAndChants heading={heading} />
+      </View>
+    </View>
+  );
+}
+
+/** Mémoires, préface, et le bouton du calendrier. */
+function HeadingDetails({ heading }: HeadingProps) {
+  const router = useRouter();
+  const { prefaceTitle } = heading;
+  return (
+    <View style={styles.details}>
       <MemoryLines
+        type="small"
+        tone="inkSoft"
         titles={heading.commemorationTitles}
         untitledCount={heading.untitledCommemorationCount}
-        tone={isCentered ? 'inkSoft' : 'ink'}
-        isCentered={isCentered}
       />
       {prefaceTitle !== null && (
-        <LabelledTitle label="Préface :" title={prefaceTitle} tone="inkSoft" isCentered={isCentered} />
+        <LabelledTitle type="small" tone="inkSoft" label="Préface :" title={prefaceTitle} />
       )}
-      <YearNotice isVerified={heading.isVerifiedYear} isCentered={isCentered} />
-    </>
-  );
-}
-
-/** Messes du jour, posées comme les blocs d'Aujourd'hui : jusqu'au bord de l'écran, du côté de la main. */
-function ChoiceList({ children }: { readonly children: ReactNode }) {
-  const { margins } = useAppTheme();
-  const { settings } = useSettings();
-  const { paddingLeft, paddingRight } = useReadingColumn();
-  const place =
-    settings.hand === 'left'
-      ? { marginLeft: -paddingLeft, marginRight: -margins.margin }
-      : { marginLeft: -margins.margin, marginRight: -paddingRight };
-  return (
-    <View
-      // Sans style visible, Android ôterait cette vue de l'écran, et le nom du groupe avec elle.
-      collapsable={false}
-      accessibilityRole="radiogroup"
-      accessibilityLabel="Messes de ce jour"
-      style={[styles.choices, place]}
-    >
-      {children}
+      <YearNotice isVerified={heading.isVerifiedYear} />
+      <PillButton
+        label="Changer de date"
+        icon="calendar"
+        accessibilityLabel="Changer de date, ouvrir le calendrier"
+        onPress={() => router.navigate('/calendrier')}
+        style={styles.dateButton}
+      />
     </View>
   );
 }
 
-type ChoiceButtonProps = {
-  readonly date: string;
-  readonly choice: MassChoice;
-  /** Rang dans la liste, compté à partir de 1. */
-  readonly place: number;
-};
-
-function ChoiceButton({ date, choice, place }: ChoiceButtonProps) {
-  const { colors, margins, shape } = useAppTheme();
-  const { settings } = useSettings();
-  const { chooseMass } = useMassActions();
-  const noteChosenMass = useNoteChosenMass();
-  const { paddingLeft, paddingRight } = useReadingColumn();
-  const { massNumber, title, form, isShown } = choice;
-  const family = isShown ? FONT.textSemiBold : FONT.textMedium;
-  const isLeftHand = settings.hand === 'left';
-  const sides = isLeftHand
-    ? { paddingLeft, paddingRight: margins.margin }
-    : { paddingLeft: margins.margin, paddingRight };
-  const choose = () => {
-    // La messe déjà montrée ne change rien : le lecteur d'écran reste sur son bouton.
-    if (!isShown) noteChosenMass({ date, massNumber });
-    chooseMass(massNumber);
-  };
+/** « Rouge, 2ᵉ classe. Gloria, sans Credo. », la pastille contre la première ligne. */
+function ColorAndChants({ heading }: HeadingProps) {
+  const { shape } = useAppTheme();
+  const { lineHeight } = resolveTypeSize('small', shape.fontScale, shape.width);
+  const { colorLine } = heading;
+  const { written, spoken } = describeSheetLine(heading);
   return (
-    <Touchable
-      accessibilityRole="radio"
-      accessibilityState={{ checked: isShown }}
-      onPress={choose}
-      style={[
-        styles.choice,
-        shape.isVeryNarrow && styles.stackedChoice,
-        isLeftHand ? styles.roundRight : styles.roundLeft,
-        sides,
-        { backgroundColor: isShown ? colors.selected : colors.block },
-      ]}
-    >
-      <AppText type="ui" family={family} numerals="lining">{`${place}.`}</AppText>
-      <View style={!shape.isVeryNarrow && styles.choiceTitle}>
-        <AppText type="ui" family={family} language="la">
-          {title}
-        </AppText>
-        {form !== null && (
-          <AppText type="small" tone={isShown ? 'ink' : 'inkSoft'} language="la">
-            {form}
-          </AppText>
-        )}
-      </View>
-      {isShown && <AppText type="small">ici</AppText>}
-    </Touchable>
+    <View style={styles.colorLine}>
+      {colorLine !== null && (
+        <View style={[styles.dot, { height: lineHeight }]}>
+          <ColorDot color={colorLine.color} allowed={colorLine.allowedColor} />
+        </View>
+      )}
+      <AppText
+        type="small"
+        family={FONT.text}
+        tone="inkSoft"
+        numerals="lining"
+        accessible
+        accessibilityLabel={spoken}
+        style={styles.words}
+      >
+        {written}
+      </AppText>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  centered: { textAlign: 'center' },
-  titlePage: { gap: SPACE[3], paddingVertical: SPACE[4] },
-  header: { paddingTop: SPACE[7] },
-  headerTitle: { marginTop: SPACE[1], marginBottom: SPACE[2] },
-  headerLines: { gap: SPACE[1] },
-  choices: { gap: SPACE[1], marginTop: SPACE[4] },
-  choice: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: SPACE[2],
-    paddingVertical: SPACE[2],
+  outerFrame: { padding: FRAME.gap, borderWidth: STROKE.hair, borderRadius: FRAME.radius },
+  innerFrame: {
+    gap: SPACE[1],
+    padding: FRAME.padding,
+    borderWidth: STROKE.hair,
+    borderRadius: FRAME.radius - FRAME.gap - STROKE.hair,
   },
-  choiceTitle: { flex: 1 },
-  // Très grand texte : le titre prend toute la largeur, son mot le plus long en a besoin.
-  stackedChoice: { flexDirection: 'column', alignItems: 'stretch', gap: SPACE[1] },
-  roundLeft: { borderTopLeftRadius: RADIUS.small, borderBottomLeftRadius: RADIUS.small },
-  roundRight: { borderTopRightRadius: RADIUS.small, borderBottomRightRadius: RADIUS.small },
+  picture: { marginBottom: SPACE[2], borderRadius: RADIUS.medium },
+  colorLine: { flexDirection: 'row', gap: SPACE[2], marginTop: SPACE[1] },
+  dot: { justifyContent: 'center' },
+  words: { flexGrow: 1, flexShrink: 1 },
+  details: { gap: SPACE[1], paddingHorizontal: SPACE[1], paddingTop: SPACE[3] },
+  dateButton: { alignSelf: 'flex-start', marginTop: SPACE[2], paddingHorizontal: SPACE[4] },
 });

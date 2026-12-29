@@ -7,7 +7,7 @@ import { Segments } from '../ui/segments';
 import { Stepper } from '../ui/stepper';
 import { CHOICES, describePrayerSize, type ChoiceKey } from './setting-choices';
 
-type ControlNameProps = Pick<AppTextProps, 'type' | 'tone'> & {
+type ControlNameProps = Pick<AppTextProps, 'type' | 'tone' | 'family'> & {
   readonly style?: TextStyle;
   readonly children: string;
 };

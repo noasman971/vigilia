@@ -11,11 +11,8 @@ import { loadSettings } from '../../preferences/stored-settings.ts';
 /** Une messe : son jour, son numéro. */
 export type MassAddress = { readonly date: string; readonly massNumber: number };
 
-/** Lieu lu : un bloc, et la part déjà passée. */
-export type MassPlace = Pick<ReadingPosition, 'blockId' | 'part'>;
-
-/** Écart de part qu'une remise en page peut causer sans que personne ait défilé. */
-const PART_TOLERANCE = 0.02;
+/** Clé de la page d'une messe : une autre messe est une autre page. */
+export const formatMassKey = ({ date, massNumber }: MassAddress): string => `${date}|${massNumber}`;
 
 const isPlaceInMass = (position: ReadingPosition, { date, massNumber }: MassAddress): boolean =>
   position.date === date && position.massNumber === massNumber;
@@ -34,11 +31,6 @@ export function findPlaceInMass(
 ): ReadingPosition | null {
   const position = findResumablePlace(store, now);
   return position !== null && isPlaceInMass(position, address) ? position : null;
-}
-
-/** Vrai si le lecteur n'a pas bougé : une remise en page redonne la même place. */
-export function isSamePlace(first: MassPlace | null, second: MassPlace): boolean {
-  return first?.blockId === second.blockId && Math.abs(first.part - second.part) <= PART_TOLERANCE;
 }
 
 /**

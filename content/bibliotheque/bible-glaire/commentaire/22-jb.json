@@ -1,0 +1,2770 @@
+{
+ "documents": {
+  "commentary/vigouroux/jb": {
+   "introduction": [
+    "L’existence réelle de Job ne fait aucun doute pour les Juifs et les chrétiens. Elle est attestée par les écrivains sacrés. Du reste, « on peut croire avec le plus grand nombre des interprètes, dit M. Le Hir, que Job et ses amis n’ont prononcé que le fond des discours qu’on leur met à la bouche, et que la diction appartient à l’auteur sacré. »",
+    "Le patriarche Job est postérieur à Abraham et à Ésaü, puisque deux de ses amis, Éliphaz et Baldad, descendent d’Abraham, le premier par Théman, fils d’Ésaü, le second par Suah, fils d’Abraham et de Cétura. Il y a lieu de croire qu’il est, au contraire, antérieur à Moïse, parce que dans son histoire, il n’est fait aucune allusion aux faits qui se sont passés pendant ou après l’Exode, tandis qu’on y trouve des allusions à tous les grands événements précédents, à la création, à la chute de l’homme, aux géants, au déluge, à la ruine de Sodome.",
+    "Job vivait dans la terre de Hus. D’après S. Jérôme et la plupart des modernes, la terre de Hus se trouvait dans la partie septentrionale du désert d’Arabie, parce que la Genèse en fait une terre araméenne et que Job est appelé ⟦Ben-Qédem⟧, mot qui désigne proprement les Arabes. La tradition syrienne et la tradition musulmane placent, avec raison, ce semble, Hus dans le Hauran, non loin de Damas, dans le pays fertile appelé Él-Bethenijé, où se trouve le monastère de Deir Ejjub, élevé en l’honneur du saint patriarche.",
+    "La question la plus difficile concernant le livre de Job est celle qui regarde la date de sa composition et son auteur. On l’a souvent attribué à Moïse ou au moins à l’époque de Moïse, mais à cause de la langue et du style, on le reporte aujourd’hui, communément, au temps de Salomon ou à l’intervalle qui s’est écoulé de ce roi à Ézéchias.",
+    "Le but du livre de Job est la justification de la Providence, la solution du problème du mal dans le monde. L’occasion des malheurs de Job, leur cause et leur but, la manière dont il les endure et dont ses amis les apprécient, la raison que Dieu en donne, voilà tout le livre.",
+    "Tous les critiques sont unanimes à regarder le livre de Job comme un chef-d’œuvre de littérature ; on le regarde généralement aujourd’hui comme un drame, dans un sens large : le prologue en est l’exposition et ressemble beaucoup à la plupart des expositions des tragédies d’Euripide, qui sont aussi une sorte d’introduction épique à la pièce.",
+    "Dès que le nœud de l’intrigue a été noué dans ce récit préliminaire, il se resserre de plus en plus dans les trois discussions ou les trois actes qui suivent, sous la forme de dialogues entre Job et ses amis. Dans les discours d’Éliu qui viennent ensuite, l’intrigue commence à se dénouer ; ils préparent l’intervention de Dieu qui amène d’une manière admirable le dénouement, complété dans l’épilogue. La préparation, le développement et la conclusion de l’action ne laissent rien à désirer au point de vue de l’art. Le poète procède avec tant d’habileté qu’il détache insensiblement le lecteur des amis de Job, pour le porter de plus en plus vers son héros, et l’intérêt va grandissant jusqu’à la fin.",
+    "S. Grégoire le Grand remarque, dans sa Préface sur Job, que ce saint patriarche a été la figure de Notre-Seigneur, non seulement par ses paroles, mais aussi et plus encore par ses souffrances. Quoiqu’il soit innocent, il est accablé de maux, par la permission de Dieu, comme devait l’être le Sauveur, le juste par excellence ; comme lui, il est abandonné des siens et comme lui enfin, il reçoit la récompense de sa patience et de sa résignation.",
+    "Le livre de Job se divise en cinq parties : 1o Prologue, i-ii ; 2o discussion de Job et de ses trois amis, iii-xxxi ; 3o discours d’Éliu, xxxii-xxxvii ; 4o apparition et discours de Dieu, xxxviii-xlii, 6 ; 5o épilogue, xlii, 7-16."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Origine de Job. Sa vertu, ses richesses. Dieu permet au démon de le tenter. Job perd ses biens et ses enfants.",
+    "2": "Job est frappé d’une plaie horrible. Sa femme lui insulte. Trois amis, venus pour le consoler, restent auprès de lui sans lui parler.",
+    "3": "Job maudit le jour de sa naissance, et déplore sa misère.",
+    "4": "Éliphaz accuse Job d’impatience. Il soutient que l’homme ne peut être affligé que pour ses péchés, et que Job ne doit pas se croire innocent devant Dieu.",
+    "5": "Éliphaz soutient que la prospérité des impies est toujours promptement dissipée. Il exhorte Job à recourir à Dieu par la pénitence.",
+    "6": "Job justifie ses plaintes. Il souhaite de mourir, de peur de perdre la patience. Il reproche à ses amis l’injustice de leurs accusations.",
+    "7": "Maux communs à tous les hommes. Job représente au Seigneur sa misère et sa faiblesse, et le supplie de lui pardonner son péché.",
+    "8": "Baldad soutient que les malheurs de Job sont la peine de ses péchés. Il traite d’hypocrisie la vertu de Job, et l’exhorte à recourir à Dieu.",
+    "9": "Job reconnaît que Dieu est infiniment juste dans ses jugements. Il relève la sagesse et la puissance du Seigneur. Il s’abaisse et se confond devant lui. Il le supplie de lui donner quelque relâche.",
+    "10": "Job adresse ses plaintes à Dieu. Il s’humilie devant lui, et le supplie de lui accorder quelque relâche avant la mort.",
+    "11": "Sophar accuse Job de présomption et d’orgueil, et l’exhorte à se convertir au Seigneur.",
+    "12": "Job reproche à ses amis les fausse confiance qu’ils ont dans leurs lumières. Il relève la souveraine puissance de Dieu.",
+    "13": "Job continue de se défendre contre les reproches de ses amis. Il témoigne sa confiance en Dieu, et il lui adresse ses plaintes.",
+    "14": "Job expose la brièveté de la vie et les misères de l’homme sur la terre, et il se console par l’espérance de la résurrection.",
+    "15": "Éliphaz accuse Job d’imiter les blasphémateurs, et soutient que les méchants sont sans cesse tourmentés dans cette vie.",
+    "16": "Job se plaint de la dureté de ses amis. Il expose ses maux et met sa confiance en Dieu, qui est témoin des on innocence.",
+    "17": "Job se plaint des insultes de ses amis, et les exhorte à rentrer en eux-mêmes.",
+    "18": "Baldad accuse Job de désespoir, et exagère les malheurs et la mauvaise fin des méchants.",
+    "19": "Job se plaint de la dureté de ses amis. Il expose ses peines, et se console par l’espérance de la résurrection.",
+    "20": "Sophar continue de décrire les châtiments dont Dieu punit les impies.",
+    "21": "Job soutient que les impies jouissent souvent d’une longue prospérité, et que c’est après leur mort que Dieu exerce contre eux ses vengeances.",
+    "22": "Éliphaz reproche à Job les crimes dont il le suppose coupable, et il l’exhorte à se convertir au Seigneur.",
+    "23": "Job souhaite de pouvoir se présenter au tribunal de Dieu, et d’y paraître soutenu par le Médiateur en qui il espère. Il est touché de confiance, de crainte et de reconnaissance.",
+    "24": "Job soutient que le crime est souvent impuni en ce monde, parce que Dieu en réserve ordinairement la vengeance après cette vie.",
+    "25": "Baldad soutient que l’homme ne peut, sans présomption, prétendre se justifier devant Dieu.",
+    "26": "Job relève la grandeur et la puissance de Dieu.",
+    "27": "Job persiste à soutenir son innocence. Il expose les malheurs qui menacent l’hypocrite et l’impie.",
+    "28": "Job recherche l’origine, le principe et la source de la sagesse.",
+    "29": "Job fait la description de son premier état.",
+    "30": "Job décrit l’état où il est tombé.",
+    "31": "Job se justifie devant ses amis en leur exposant le détail de la conduite qu’il a tenue dans le temps des a prospérité.",
+    "32": "Éliu accuse ses amis de manquer de sagesse, et relève sa propre suffisance.",
+    "33": "Éliu accuse Job de s’être élevé contre Dieu, et d’abuser des différentes voies dont Dieu se sert pour reprendre les hommes.",
+    "34": "Éliu accuse Job de blasphème. Il relève la justice infinie de Dieu, sa puissance et ses lumières.",
+    "35": "Éliu continue de calomnier Job. Il soutient que c’est pour l’avantage même des hommes que Dieu est attentif à récompenser le bien et à punir le mal. Il exhorte Job à prévenir la sévérité de la justice de Dieu.",
+    "36": "Éliu continue à défendre l’équité des jugements de Dieu. Il exhorte Job à profiter des peines dont Dieu l’a châtié, et relève la puissance du Seigneur.",
+    "37": "Éliu continue de décrire les effets de la puissance et de la sagesse de Dieu.",
+    "38": "Le Seigneur montre à Job la distance qu’il y a entre la créature et le Créateur.",
+    "39": "Le Seigneur continue de montrer à Job la distance qu’il y a de la créature au Créateur. Job reconnaît sa bassesse et se condamne au silence.",
+    "40": "Le Seigneur continue de montrer à Job la distance qu’il y a de la créature au Créateur. Description de Béhémoth et de Léviathan.",
+    "41": "Suite de la description de Léviathan.",
+    "42": "Job s’humilie devant le Seigneur, qui reprend ses trois amis. Job prie pour eux, Rétablissement de Job. Sa mort."
+   }
+  },
+  "commentary/vigouroux/jb/1": {
+   "1": [
+    [
+     "",
+     "* Le prologue nous fait connaître le principal personnage et les circonstances qui amènent la discussion sur le problème de l’existence du mal, problème dont la solution fait le fond du poème. – 1o Piété de Job au milieu de la plus grande prospérité : sa grandeur morale est égale à celle de sa fortune, chapitre 1, versets 1 à 5."
+    ],
+    [
+     "",
+     "* ⟦Dans la terre de Hus⟧. Voir l’⟦Introduction⟧. p. 256."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Parmi les Orientaux⟧, les Arabes."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦À son jour⟧ ; au jour qui lui était marqué ; suivant quelques-uns, ⟦au jour de leur naissance⟧. Comparer à Genèse, 40, 20 ; Matthieu, 14, 6."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Il les sanctifiait⟧ ; c’est-à-dire les préparait au sacrifice par les moyens de purifications qui étaient en usage. – ⟦Maudit⟧ ; littéralement et par antiphrase, ⟦béni⟧. Le grec porte : ⟦Mes fils ont pensé de mauvaises choses⟧. Comparer à 3 Rois, 21, 10."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2o Résolution que Dieu prend d’éprouver la fidélité de son serviteur, chapitre 1, versets 6 à 12. Nous sommes transportés de la terre au ciel, où tout ce qui se passe ici-bas a sa racine et sa raison dernière. Satan, « l’adversaire », l’ennemi des hommes, apparaît au milieu des bons anges pour calomnier le juste ; mais c’est pour concourir finalement, malgré sa malice, aux desseins de Dieu et travailler malgré lui à l’accomplissement du plan de la Providence."
+    ],
+    [
+     "",
+     "⟦Les fils de Dieu⟧ sont les anges. – Dans ce prologue qui s’étend jusqu’à la fin du Ier chapitre, l’écrivain sacré nous montre : 1o les efforts du démon contre les serviteurs de Dieu ; 2o que cet esprit malin ne peut rien sans la permission divine ; 3o que Dieu ne lui permet pas de tenter ces serviteurs au-delà de leurs forces, mais qu’il les assiste de sa grâce, de manière que les efforts impuissants de leur ennemi ne servent qu’à faire éclater leur vertu et à augmenter leur mérite."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦J’ai fait le tour⟧, etc. Comparer à 1 Pierre, 5, 8."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦S’il ne vous maudira pas⟧. Voir le verset 5."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* 3o Job subit sept épreuves consécutives : les quatre premières l’atteignent dans ses biens et dans ses enfants, la cinquième dans son corps ; la sixième et la septième sont des épreuves morales. Les quatre premières ne se passent pas sous ses yeux, il en reçoit la nouvelle par quatre messagers de malheur : 1o Les Sabéens, dans un razzia, lui enlèvent tous ses troupeaux de bœuf et d’ânes, chapitre 1, versets 13 à 15 ; – 2o la foudre fait périr ses brebis, chapitre 1, verset 16 ; – 3o les Chaldéens, dans une razzia, lui enlèvent ses chameaux, sa plus grande richesse, chapitre 1, verset 17 ; – 4o un vent violent renverse la maison où tous ses enfants étaient réunis pour prendre part au festin que leur offrait leur frère aîné, et les écrase tous, chapitre 1, versets 18 et 19. – Job a écouté en silence le récit des trois premiers malheurs, mais, au quatrième, lorsqu’il apprend la mort de ses fils, il ne peut plus contenir sa douleur ; toutefois elle ne sert qu’à faire ressortir davantage la solidité de sa vertu, car elle ne lui arrache que ces paroles admirables, qui sont l’expression même de sa résignation et qui feront à jamais l’admiration des hommes : « Nu, je suis sorti du sein de ma mère, nu j’y retournerai ; Dieu m’a donné, Dieu m’a ôté ; que le nom du Seigneur soit béni ! »"
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Les serviteurs⟧ ; c’est-à-dire les gardiens."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Un feu de Dieu⟧ ; c’est-à-dire un feu très grand, ou, envoyé de Dieu. – * La foudre, d’après le plus grand nombre ; le simoun, vent brûlant qui peut tuer les hommes et les animaux, d’après d’autres commentateurs."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir Ecclésiaste, 5, 14 ;1 Timothée, 6, 7."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/2": {
+   "1": [
+    [
+     "",
+     "* Job n’était pas au terme de ses malheurs : 5o Satan revient à la charge contre lui, au bout d’un temps indéterminé, et demande à le frapper dans sa personne après l’avoir frappé dans ses biens. Dieu le lui permet, et le saint patriarche est atteint d’une des plus terribles maladies de peau qui désolent l’Orient, l’éléphantiasis. Devenu ainsi la proie de la lèpre, Job, doit se retirer hors du village qu’il habite, chapitre 2, versets 1 à 8."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦En vain⟧ ; c’est-à-dire, c’est en vain que tu l’as fait éprouver ; cette épreuve n’a pas ébranlé sa fidélité. D’autres traduisent, ⟦sans motif, à tort, sans qu’il l’ait mérité⟧."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦L’homme donnera peau pour peau⟧, etc. ; c’est-à-dire qu’il donnera volontiers la peau des autres pour conserver la sienne ; il donnera ses enfants même, ses bestiaux et tout ce qu’il possède pour sauver sa propre vie. Ainsi Job a perdu ses biens, ses enfants ; mais il espère en avoir d’autres. S’il était frappé en son propre corps, s’il venait à perdre sa santé, il ne soutiendrait pas cette épreuve ; sa fidélité en serait ébranlée."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Qu’il vous maudira. Voir Job, 1, 5."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Satan… frappa Job d’une plaie horrible⟧. D’après tous les caractères de la maladie de Job disséminés dans le cours du livre, J. D. Michaelis a prouvé que la maladie dont Job fut frappé est l’éléphantiasis. Elle commence par l’éruption de pustules, qui ont comme la forme de nœuds, d’où son nom latin de ⟦lepra nodosa⟧ ; elle couvre ensuite comme un chancre toute la surface du corps et le ronge de telle façon que tous les membres semblent s’en détacher. Les pieds et les jambes s’enflent et se couvrent de croûtes au point d’être pareils à ceux de l’éléphant, d’où le nom d’éléphantiasis. Le visage est boursouflé et luisant, comme si on l’avait oint avec du suif, le regard est fixe et hagard, la voix faible ; le malade finit quelquefois par tomber dans un mutisme complet. En proie à d’atroces douleurs, objet de dégoût pour lui-même et pour les autres, éprouvant une faim insatiable, accablé de tristesse, ne pouvant dormir ou bien tourmenté par d’affreux cauchemars, il ne trouve aucun remède au mal qui le ronge. Ce cruel état peut durer vingt ans et plus. Il meurt quelquefois subitement, après une faible fièvre ou étouffé par la maladie."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Assis sur le fumier⟧. Voir la note 18 à la fin du volume."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* Dieu ménage à Job une nouvelle épreuve : les reproches de sa femme. C’est là sa sixième épreuve. Au lieu de l’encourager à la patience, elle voudrait le pousser au désespoir, mais il lui fait cette réponse admirable : Si nous avons reçu les biens de la main de Dieu, pourquoi n’en recevrions-nous pas aussi les maux ?"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* La septième épreuve de Job fut la visite de ses amis. C’est d’abord une visite muette. Elle prépare la discussion ou le combat qui va être l’objet de la majeure partie du poème. La suite nous montrera que cette épreuve fut la plus difficile par laquelle Job eut à passer. Ils viennent pour le consoler, mais au lieu d’adoucir ses peines, ils ne font que les aggraver par les accusations injustes dont ils le chargent. Il est probable que quelque temps s’était écoulé entre le moment où Job fut frappé et l’arrivée de ses amis."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Le deuil durait sept jours ; mais il ne faut pas croire que les amis de Job ne l’aient pas quitté un seul instant, pendant tout ce temps, et qu’ils ne lui avaient pas adressé une seule parole. Ce sont là des expressions hyperboliques que l’on trouve assez souvent dans la Bible, et en général dans les écrivains orientaux. – * ⟦Ils s’assirent avec lui⟧. Quand ils le voient, ils le saluent à distance, avec ces marques extraordinaires de douleur qui sont en usage en Orient, et ils passent sept jours et sept nuits sans proférer une parole. Ce silence si prolongé prouve qu’à la vue de tant de maux, ils ne sentent pas la force de le consoler. Il faut que Job ouvre le premier la bouche, et ne recevant d’eux aucun mot d’encouragement, il ne peut qu’exhaler ses plaintes."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/3": {
+   "1": [
+    [
+     "",
+     "Les malédictions et les imprécations suivantes ne sont que des expressions emphatiques très usitées en Orient pour peindre une vive douleur. – * Ici commence la deuxième partie, contenant la discussion de Job et de ses trois amis, du chapitre 3 au chapitre 31. Première discussion, du chapitre 3 au chapitre 14. – 1o Monologue de Job, chapitre 3. Il renferme trois idées principales : 1o Job maudit le jour de sa naissance, versets 3 à 10 ; – 2o il regrette de n’être pas mort, versets 11 à 19 ; – 3o il se demande pourquoi la vie a été a donnée au misérable, versets 20 à 26. – Sa douleur longtemps comprimée éclate avec véhémence : il se plaint tout d’abord avec une amère éloquence de ce qu’il souffre et, après avoir épanché ses sentiments, il donne la raison de ses plaintes. Job n’est pas un stoïcien, un Titan ou un Prométhée révolté, comme on l’a prétendu, c’est un homme qui souffre : les aiguillons de la maladie lui font pousser des cris d’angoisse ; mais comme c’est aussi un juste, au fond de sa conscience il demeure ferme, comptant sur la justice de Dieu. Tel nous le verrons dans tout le cours du livre, sentant vivement la souffrance, mais fort de son innocence et animé d’une confiance inébranlable dans le jugement de Dieu."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Jérémie, 20, 14."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Ceux qui maudissent le jour⟧ ; les enchanteurs qui ont des formules de bénédiction et de malédiction pour les jours, qui prédisent des jours heureux ou malheureux, et exercent leur pouvoir sur les animaux les plus terribles. Comparer à Job, 40, 20 ; 41, 1. – On entend généralement par Léviathan le crocodile."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Ai-je été reçu sur des genoux ?⟧ Voir Genèse, 30, 3."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La mort est souvent appelée dans l’Écriture un sommeil, pour nous rappeler le souvenir de la résurrection future."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Les consuls⟧ ; les conseillers du roi, les grands. – ⟦Bâtissent de vastes solitudes⟧ ; c’est-à-dire de superbes mausolées, où ils sont ensevelis seuls, ou bien ils bâtissent de magnifiques palais dans de vastes solitudes."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Enchaînés ensemble⟧. On enchaînait deux ensemble les esclaves fugitifs et indociles. – Job ne nie point ici les jugements que Dieu doit exercer contre les méchants après leur mort ; mais il parle un langage humain et conforme à la manière ordinaire de regarder la mort, c’est-à-dire comme la fin de tous les maux de la vie."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Qui attendent la mort⟧, et la recherchent avec autant d’ardeur que s’ils creusaient la terre pour trouver un trésor."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦À un homme⟧ ; c’est le complément de ⟦pourquoi la lumière ou la vie a-t-elle été donnée⟧, du verset 20. – ⟦Dont la voie est cachée⟧. Le sentier dans lequel il doit marcher est tellement couvert, qu’il ne sait où poser le pied."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/4": {
+   "1": [
+    [
+     "",
+     "* Après le monologue de Job, ses trois amis vont paraître successivement en scène. Ils défendront tous la même thèse : que l’on n’est malheureux que par sa faute et en punition de ses péchés. 1o Éliphaz, vrai scheik patriarcal, grave, digne, plus calme et plus réfléchi que ses deux amis, est nommé le premier et prend le premier la parole, parce qu’il est le plus âgé de tous, voir Job, 15, 10, et peut-être aussi parce qu’il est de Théman, dont la sagesse est célèbre, voir Jérémie, 49, 7 ; Abdias, 1, 8 ; Baruch, 3, 22-23. Il témoigne d’abord à Job dans son premier discours, plus d’affection et de sympathie que ses deux compagnons, mais, trompé par une foi aveugle à une opinion qu’il n’a jamais entendu contester, savoir que l’on souffre jamais que parce qu’on l’a mérité, il ne croit pas à l’innocence de celui qu’il est venu consoler, et ne tarde pas à se montrer dur et injuste à son égard. La vérité qu’il s’attache le plus à faire ressortir dans son langage, c’est la majesté et la pureté de Dieu, voir Job, 4, 12-21 ; 15, 12-16. – Éliphaz ouvre la discussion avec la confiance qu’inspire l’expérience et sur le ton d’un prophète. C’est dans son premier discours qu’il parle avec le plus d’assurance. Le fond de son langage est vrai d’ailleurs ; il n’est faux que dans l’application exagérée qu’il en fait au cas présent. Tout se lie très bien dans ce que dit Éliphaz : au point de vue de la disposition oratoire et de l’arrangement des parties, ce discours est le plus parfait du poème. La révélation et l’expérience, les habitants du ciel et ceux de la terre lui ont appris à quoi s’en tenir sur le problème de la souffrance : 1o Job ne doit pas oublier qu’il a consolé autrefois des malheureux en leur disant que ce ne sont que les méchants, non les justes qui périssent, 4, 2-11. – 2o Une vision nocturne lui a appris à lui-même que personne n’est juste devant Dieu, versets 12-21. – 3o Le chagrin qui empêche Job de recourir à l’intercession des anges est la cause de la ruine des insensés, 5, 1-7. – 4o Il doit se tourner vers Dieu, le juge équitable du juste et de l’impie, versets 8 à 16. – 5o Heureux celui que Dieu châtie ! Dieu, par ce châtiment, veut lui préparer un grand bonheur, versets 17 à 27. Chacune de ces cinq pensées est tout à la fois une thèse et un reproche contre Job."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Qui a jamais péri⟧, etc. On peut être innocent et périr en cette vie ; on peut être éprouvé par des malheurs et cependant être juste et innocent. Plusieurs prophètes et les martyrs en offrent un exemple sensible."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦La suite⟧ ; littér. ⟦les veines⟧. Il paraît certain que saint Jérôme a donné ici au mot latin vena le sens qu’on lui trouve dans le moyen âge, celui de série, ordre, ⟦ordo, series⟧."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir Job, 25, 4."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Job, 15, 15 ; 2 Pierre, 2, 4 ; Jude, 1, 6. – ⟦Ceux qui le servent⟧, etc. ; c’est-à-dire les anges ne sont point par eux-mêmes et sans un secours divin capables de se maintenir dans le bien. – ⟦Dans ses anges⟧ ; déchus, qui quoique si purs et si parfaits, sont cependant tombés dans l’orgueil et l’infidélité."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Non dans la sagesse⟧ ; dans leur folie, en insensés."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/5": {
+   "1": [
+    [
+     "",
+     "⟦Appelle donc⟧, etc. Des adversaires du catholicisme ont prétendu prouver par ce passage que nous ne devions pas invoquer les saints, attendu qu’ils ne pouvaient connaître nos prières. D’abord les discours des amis de Job ne sont pas des dogmes reconnus pour tels par l’Église. Ensuite le but d’Éliphaz ici est tout simplement de prouver à Job que, puisqu’aucun saint n’a été traité de Dieu comme lui, il faut nécessairement que la cause de ses misères et de ses souffrances soit ses propres péchés."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir 1 Corinthiens, 3, 19."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Contractera sa bouche⟧ ; c’est-à-dire la fermera ; il restera muet."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Dans six tribulations⟧, etc. C’est une expression poétique, qui paraît signifier que Dieu empêchera toujours que les malheurs dans lesquels l’homme peut tomber ne lui nuisent en aucune sorte, pourvu qu’il s’humilie et se soumette à ses ordres."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Les bêtes de la terre⟧ ; c’est-à-dire des bêtes sauvages."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Il y aura même⟧, etc. Tu ne heurteras pas contre les pierres ; elles ne blesseront pas tes pieds. Anciennement on marchait nu-pieds. C’est l’interprétation la plus simple ; elle est justifiée d’ailleurs par un assez grand nombre d’expressions analogues."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Ta beauté⟧ ; c’est-à-dire ⟦ta femme⟧, selon quelques-uns ; mais l’hébreu, les Septante, la paraphrase chaldaïque, le syriaque et l’arabe portent ⟦ta demeure, ta maison⟧. – ⟦Tu ne pécheras pas⟧ ; ou bien selon d’autres d’après un des sens de l’hébreu, ⟦tu ne feras pas de faux pas, tu ne manqueras pas ton but⟧."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Tu entreras⟧, etc. ; tu mourras riche."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/6": {
+   "1": [
+    [
+     "",
+     "* IIe discours de Job ; Ire réponse à Éliphaz, 6-7. Le discours d’Éliphaz a surpris et affligé Job qui trouve, au lieu d’un consolateur, un accusateur : 1o Il justifie l’amertume de ses plaintes par la grandeur de ses maux ; ils sont tels qu’en face de la mort qui approche, il n’a d’autre consolation que de n’avoir point renié Dieu, 6, 2-10. – 2o Reproches indirects à ses amis qui ne l’ont point consolé et ont trahi ses espérances, 6, 11-20. – 3o Reproches directs : ils ne lui ont donné que de vaines paroles, 6, 21-30. – 4o Misère de l’homme en général et de Job en particulier : tableau destiné à les apitoyer sur son sort, 7, 1-10. – 5o Prière à Dieu : Pourquoi le frappe-t-il si cruellement ? Pourquoi, s’il a péché, ne lui pardonne-t-il pas ? 7, 11-21."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Un onagre⟧, âne sauvage."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Mon âme⟧, hébraïsme pour ⟦ma personne, moi⟧."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Saint⟧ ; par excellence, Dieu."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Quelle est ma fin ?⟧ c’est-à-dire quelle sera la fin de ma vie, pour que je puisse conserver ma patience jusque-là ?"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "En me fuyant, mes amis croient éviter un mal ; mais, par une juste punition de leur inhumanité, ils tomberont dans un autre bien plus grand."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Sont cachés⟧ (comparer à Job, 3, 23) ; selon d’autres, ⟦détournés, tortueux⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/7": {
+   "3": [
+    [
+     "",
+     "⟦Des mois vides⟧ de repos et de consolation."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Jusqu’aux ténèbres⟧ ; c’est-à-dire jusqu’à la nuit."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦D’une sale poussière⟧ ; littér. et par hébraïsme, ⟦de saletés de poussière⟧."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Les enfers⟧. Voir, pour la vraie signification de ce mot, Genèse, 37, 35."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Son lieu⟧ ; c’est-à-dire le lieu où il était auparavant, son habitation, sa demeure."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Mon âme a choisi⟧ ; c’est-à-dire je préférerais (Comparer à Job, 6, 7). – ⟦Une destruction violente⟧ ; littér. ⟦l’action de se pendre⟧ ; héb. ⟦l’étranglement⟧. Le sens du verset est donc : Tout mon être préférerait une mort violente et cruelle aux maux que je souffre."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Pour que vous fassiez un si grand cas de lui⟧ ; en l’examinant, l’éprouvant et l’affligeant. – ⟦Mettez-vous⟧, etc., c’est-à-dire songez-vous à lui, vous occupez-vous de lui ?"
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "En parlant ainsi Job ne murmurait nullement contre Dieu, mais il déplorait seulement les suites funestes du péché originel."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/8": {
+   "1": [
+    [
+     "",
+     "* ⟦Baldad⟧, dont le nom signifie « fils de contention », n’a ni une grande originalité ni une grande indépendance de caractère ; il s’appuie en partie sur les maximes des sages anciens, en partie sur l’autorité de son ami plus âgé, Éliphaz. Son tempérament est plus violent que celui de ce dernier ; il a moins d’arguments et plus d’invectives ; son langage est aussi moins riche ; il est abrupt, sans tendresse."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Qui souffle de tout côté⟧ ; littér. ⟦multiplié⟧. Le terme hébreu correspondant a aussi cette signification. Cependant on le traduit assez généralement par ⟦grand, fort, impétueux⟧. – * Ier discours de Baldad, chapitre 8. Baldad voit dans la réponse de Job à Éliphaz une accusation d’injustice portée contre Dieu ; il lui répète donc à sa manière le discours de son vieil ami. Dieu n’est pas injuste : ses enfants avaient donc mérité la mort par leurs péchés et lui-même expie actuellement ses propres fautes. Son bonheur d’autrefois prouve seulement que Dieu avait différé à le punir. La pensée dominante, c’est que si Job ne veut pas en croire ses amis, il croie du moins les anciens sages dont Baldad rapporte les pensées, quand il annonce que le bonheur des méchants n’est pas durable et que Dieu punit ceux qui l’ont mérité. La suite de ses idées est celle-ci : 1o Avis et reproches à Job qui a parlé à Dieu sans respect, 2-7. – 2o Appel aux anciens sages qui attestent que les impies sont voués à la perdition, 8-19. – 3o Horizon de bonheur pour Job, s’il se convertit, 20-22."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦La paix⟧ ; c’est-à-dire toute sorte de prospérités. – ⟦La demeure de ta justice⟧ ; la demeure qui t’appartiendra, à toi homme juste, dans laquelle tu te conduiras selon la justice."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Des pères⟧ ; selon l’hébreu, ⟦de leurs pères⟧, c’est-à-dire des pères de la génération passée. Le singulier ⟦génération⟧, étant un nom collectif, peut concorder avec un pluriel."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Voir Job, 14, 2 ; Psaumes, 143, 4."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Carex⟧, espèce de jonc."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Lorsqu’il est⟧ ; c’est-à-dire, ⟦le carex⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Sa folie⟧, etc. Il condamnera lui-même sa folle espérance. – ⟦La maison de l’araignée⟧ est sa toile."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Il s’arrêtera⟧ ; il pullulera même au milieu des cailloux. Sa prospérité paraîtra d’abord ferme et inébranlable."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Lorsque l’impie tombe dans l’infortune, même ceux qui l’approchaient de plus près le renient comme un inconnu."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦La joie de sa voie⟧ ; c’est-à-dire le bonheur de son état, de sa situation. Le sens de ce verset est donc : C’est à quoi se réduit la prospérité du méchant sur la terre ; il se sèche sur la terre, afin que d’autres croissent comme la plante et se développent en prenant sa place."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Le Seigneur ne t’abandonnera pas, si tu vis dans la justice ; il te rétablira dans ton premier état, et te rendra la joie et le bonheur dont tu jouissais auparavant, et, de plus, tes ennemis seront couverts de confusion."
+    ],
+    [
+     "",
+     "⟦Simple⟧ ; c’est-à-dire innocent, juste, parfait."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/9": {
+   "1": [
+    [
+     "",
+     "IIIe discours de Job ; sa réponse à Baldad, ix-x. Comme Job n’a pas dit que Dieu est injuste, toute l’argumentation de Baldad porte à faux, mais elle est blessante pour le juste malheureux à qui l’on affirme que ses souffrances sont méritées. 1o Job répète donc à son tour qu’il sait que Dieu est juste et puissant, 9, 2-12. – 2o Mais il n’en proteste pas moins de son innocence, 9, 13-24. – 3o Il n’accuse pourtant pas Dieu d’injustice, parce qu’il est peut-être coupable de quelques fautes, mais il voudrait pouvoir lui répondre, s’il l’accuse, pour se justifier, 9, 25-35. – 4o Comment Dieu peut-il en effet l’affliger si sévèrement, lui qui connaît son innocence ? 10, 1-12. – 5o Qu’il daigne donc adoucir ses maux avant sa mort, 10, 13-22."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les luthériens se servent de ce passage pour établir que nul homme n’a véritablement la justice intérieure devant Dieu. Mais c’est un abus évident qu’il en font ; car ce passage signifie seulement ou que l’homme qui voudra se comparer à Dieu ne pourra être justifié, parce que cette comparaison même est l’effet d’un grand orgueil, et le fait déchoir de la justice qu’il pouvait avoir ; ou que toute la justice de l’homme, étant comparée à celle de Dieu, n’est rien."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Qui remue la terre⟧, par les tremblements de terre."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Arcturus⟧, la constellation de la Grande Ourse."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Ceux qui portent l’univers⟧ sont les anges que le Créateur a établis pour gouverner et comme pour soutenir le monde par la sagesse de leur conduite, et par la puissance que Dieu a mise pour cet effet entre leurs mains."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Je ne croirais pas⟧, etc., tant je me sens indigne de l’attention d’un Dieu si saint et si élevé, et je ne serais pas assuré que j’ai plus rien à craindre de sa colère."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Sans raison⟧, connue de moi ; car il ne me fait pas connaître la cause pour laquelle il m’envoie tant de maux."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Ma propre bouche⟧, etc., par cela même que je présume de ma justice, et que je me dis innocent, je me rends coupable ; car je manque ainsi au respect dû à sa souveraine majesté."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦S’il frappe⟧, etc. Dans son langage oriental et hyperbolique, Job veut dire simplement que les coups de la main de Dieu sont si terribles, et que le danger de tomber dans l’impatience et le murmure et si grand, que tout juste doit plutôt souhaiter la mort, que d’être exposé à une tentation à laquelle il pourrait succomber. Il veut dire encore qu’il traite ses plus fidèles amis avec une rigueur qui semblerait prouver qu’il est indifférent à ce qu’ils souffrent. Il fait comme le chirurgien qui, dans une opération, continue à couper et à trancher les chairs du malade, en paraissant sourd et insensible à ses cris."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Comme⟧, etc., c’est-à-dire avec la rapidité des vaisseaux qui portent des fruits. Ces vaisseaux sont très rapides, soit parce qu’on les charge peu, soit parce qu’on abrège le temps de leur traversée le plus possible, afin que les fruits ne se corrompent pas."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Pourquoi ai-je travaillé en vain⟧, en prenant tant de soin d’éviter les moindres péchés, et en me purifiant de ceux dans lesquels je craignais d’être tombé."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Comme⟧. Ni l’hébreu ni le grec ne portent cette particule."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/10": {
+   "1": [
+    [
+     "",
+     "⟦Je lâcherai ma propre parole⟧, etc. Comparer à Job, 7, 11."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Et que vous sachiez⟧ au moyen d’informations, d’examen et de recherches."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les anciens croyaient que le fœtus se formait dans le sein maternel à la manière du lait qui se caille et s’épaissit. Job pouvait d’autant mieux conformer son langage à cette opinion, qu’aujourd’hui même la génération de l’homme est un mystère incompréhensible."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Quoique vous cachiez⟧, etc. ; c’est-à-dire quoique par la manière dont vous me traitez aujourd’hui, vous semblez avoir oublié que je suis votre ouvrage, votre créature, comblée autrefois de vos bontés, je suis certain que vous n’êtes pas changé, et que vous ne m’avez pas rejeté."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Pourquoi⟧ voulez-vous aujourd’hui rappeler le souvenir de mes fautes passées ?"
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Si j’ai été impie⟧, etc. Injuste ou juste, je n’ai pas lieu de me plaindre, ni de vous accuser d’injustice. J’adore la profondeur de vos desseins. Compar. à Job, 9, 15, 17, 21, 30, 31."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Comme la lionne⟧ ; c’est-à-dire comme on prend la lionne à la chasse. – ⟦Vous me tourmenterez de nouveau⟧ ; littér. et par hébraïsme : ⟦revenus, vous me tourmenterez⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/11": {
+   "1": [
+    [
+     "",
+     "* Sophar diffère de ses deux amis, Éliphaz et Baldad ; c’est un jeune homme à la parole vive, quelquefois injurieuse et blessante, surtout dans son second discours, xx ; c’est le type des esprits étroits et à préjugés de son époque."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* Ier discours de Sophar contre Job, xi. Toute la réponse à Baldad se résume en ceci : Dieu n’est pas injuste, mais il le punit sévèrement pour des fautes légères dont il n’a pas même conscience. Le fougueux Sophar veut à son tour le réfuter : 1o Il reproche à Job d’oser parler avec présomption contre la divine sagesse, 2-6. – 2o Cette sagesse est impénétrable et insondable. Si Dieu venait discuter avec lui, il lui aurait bientôt prouvé que son sort n’est pas trop dur, 7-12. Cette réflexion sur l’intervention de Dieu, dès le début, prépare avec un art achevé, le dénouement, xxxviii-xli. – 3o Exhortation à Job : qu’il se tourne vers Dieu avec componction et il sera consolé, sinon, comme l’impie, il n’aura pas d’espérance, 13-20."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "La loi, soit naturelle, soit mosaïque, contenait beaucoup de préceptes. – ⟦Qu’il exige⟧, etc. ; littér. ⟦que tu es exigé (châtié) par lui selon beaucoup moins de choses⟧."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les traces ; c’est-à-dire les voies. – ⟦Parfaitement⟧, ou bien : ⟦Le parfait Tout-Puissant⟧, ce qui revient au sens de l’hébreu qui porte : ⟦La perfection du Tout-Puissant⟧."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Est-ce qu’il ne la considère point⟧, pour la punir un jour ?"
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Vers Dieu⟧ ; littér. ⟦vers lui⟧. Le pronom ⟦lui⟧ représente évidemment le mot ⟦Dieu⟧, exprimé au vers. 7."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Tranquille⟧ ; sans craindre que ton sépulcre ne soit violé ; ou, sûr d’une meilleure condition après cette vie."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir Lévitique, 26, 6. – Implorera ta face ; c’est-à-dire recherchera ta faveur."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir Lévitique, 26, 16. – ⟦Leur espérance⟧, etc. Les choses dans lesquelles ils avaient mis leur espérance, comme les honneurs et les richesses, seront pour eux des objets d’abomination."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/12": {
+   "1": [
+    [
+     "",
+     "IVe discours de Job : sa Ire réponse à Sophar, xii-xiv. Les menaces de Sophar blessent le juste innocent. Il réfute d’abord ses amis, xii-xiii, 12 ; puis il se plaint à Dieu lui-même, xiii, 13-xiv. – I. Réfutation de ses amis : 1o Il nie la thèse que le châtiment suive toujours le crime ici-bas et que l’affliction soit une preuve de culpabilité de l’affligé : « Les tentes des voleurs sont dans l’abondance, et ils provoquent audacieusement Dieu », voir Job, 12, 6. Ses amis n’ont pas le privilège exclusif de la connaissance de Dieu, il le connaît comme eux par la nature et par la tradition, xii, 2-13. – 2o Il connaît, lui aussi la puissance et la sagesse de son Maître, et il la décrit en termes magnifiques, ainsi que la Providence générale et particulière, versets 14 à 25. – 3o Il ne veut pas avoir à faire à eux, puisqu’ils sont aveuglés par leurs préjugés, mais à Dieu, xiii, 1-12. – II. Plainte à Dieu, xiii, 13-xiv. – 4o Sa sincérité l’encourage à s’adresser à Dieu même, pourvu qu’il veuille bien ne pas l’accabler par l’éclat de sa majesté, xiii, 13-22. – 5o Alors même que ses péchés seraient aussi grands que ses souffrances, la vie est déjà bien assez amère pour que Dieu ne punisse pas si sévèrement les fautes qui peuvent lui avoir échappé dans sa jeunesse, xiii, 23-xiv, 3. – 6o L’origine de l’homme est trop basse, sa vie trop triste, pour que Dieu soit sans pitié envers lui, 4-12. – 7o Si l’homme devait retourner sur la terre, Dieu pourrait le maltraiter une première fois, mais il n’y revient jamais, xiv, 13-22."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Ce n’est nullement l’orgueil qui inspire à Job ce langage. On a vu, au contraire, combien il s’était humilié devant Dieu, en comparant sa propre justice à celle de ce souverain juge de tous les hommes. D’ailleurs la jactance de ses amis qui appliquaient faussement des sentences vraies jusqu’à un certain point, en elles-mêmes, le forçait à rabaisser leur orgueil ; et c’est uniquement dans ce dessein qu’il a l’air de se glorifier, en montrant leur infériorité."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Job, 20, 2."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Proverbes, 14, 2."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir Job, 34, 3."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Dans une longue vie⟧ ; littér. ⟦dans beaucoup de temps⟧."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦En Dieu⟧ ; littér. ⟦En lui⟧. Job désigne ordinairement ⟦Dieu⟧ par le pronom ⟦lui⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir Isaïe, 22, 22 ; Apocalypse, 3, 7."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Il amène⟧, etc. Calvin a abusé de ce passage, et d’autres semblables, pour établir que Dieu est auteur du péché. Mais de telles expressions dans les auteurs sacrés signifient seulement que Dieu permet qu’on tombe, parce que, par un jugement, il s’éloigne de ceux qui méprisent sa lumière, et qui, voulant suivre leur propre sagesse, tombent en des écarts qui les conduisent jusqu’à la mort."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Il délie le baudrier⟧, etc. ; il dépouille les rois de leur autorité. – ⟦Il ceint⟧, etc. ; c’est-à-dire, il les réduit à la condition des esclaves."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/13": {
+   "6": [
+    [
+     "",
+     "⟦Au jugement de mes lèvres⟧ ; c’est-à-dire aux preuves qui sortiront de ma bouche."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Faire acception de la personne⟧ ou ⟦de la face⟧ de quelqu’un, c’est, selon le langage de l’Écriture, avoir égard à sa puissance, à sa dignité, en un mot, à sa position plutôt qu’à son vrai mérite personnel ; ce que font ordinairement les juges peu consciencieux."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Vos fêtes superbes⟧ ; littér. ⟦vos cous (cervices vestræ)⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Porté-je⟧, etc., c’est-à-dire, exposé-je ma vie au danger, à la mort ?"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Après et ⟦lui-même sera mon sauveur⟧, il y a ellipse de ⟦parce que je ne suis pas hypocrite⟧."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Des énigmes ; des vérités cachées, que vous semblez ne pas vouloir comprendre."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Seulement, ne me faites pas deux choses⟧. Ainsi lisent l’hébreu et la Vulgate ; mais les Septante ne portent pas la négation, ce qui s’accorde beaucoup mieux avec la suite du discours."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦Les chaînes⟧ ; littér. ⟦le nerf⟧, mot qui signifie proprement des liens faits avec des nerfs, mais qui s’applique aussi aux cordes, aux chaînes, aux menottes, et même aux colliers qu’on mettait aux criminels."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/14": {
+   "2": [
+    [
+     "",
+     "Voir Job, 8, 9 ; Psaumes, 143, 4."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Psaumes, 50, 4. – ⟦Celui qui a été conçu⟧, etc. Job fait évidemment allusion au péché originel ; aussi les Pères de l’Église, grecs et latins, se sont-ils servis de ce passage pour établir le dogme de la tache originelle, source de tous les maux et surtout de la concupiscence."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Il faut évidemment faire violence à ce passage, pour y trouver, comme l’ont fait plusieurs hérétiques, de quoi établir une certaine fatalité ou destinée, qui impose une espèce de nécessité inévitable à tous les hommes, soit pour leur mort, soit même pour toutes les actions de leur vie."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Si un tronc était entièrement mort, on ne pourrait, en aucune manière, lui faire pousser des rejetons ; mais il arrive souvent qu’un tronc qui paraît mort conserve encore, dans l’intérieur, quelque fibre vivante que l’humidité met en action."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* ⟦Où est-il, je vous prie ?⟧ Les vivants ne peuvent plus le trouver, le voir et lui parler."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Elles n’y reviennent plus… il ne coule pas de nouveau⟧. Ces mots ou autres semblables sont évidemment sous-entendus. Au reste les ellipses de ce genre se rencontrent souvent dans l’Écriture."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Lorsqu’il s’est endormi⟧ ; lorsqu’il est mort. Ce qui est dit dans ce verset s’applique très vraisemblablement à la résurrection qui aura lieu à la fin du monde."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "La suite du discours prouve que sous la forme d’une interrogation, Job exprime sa conviction intime. – ⟦j’attends que mon changement vienne⟧. Ces paroles et celles du verset suivant expriment encore clairement le dogme de la résurrection."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Voir Job, 31, 4 ; 34, 21 ; Proverbes, 5, 21."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Vous avez scellé⟧, etc. Vous avez mis comme en réserve mes offenses dans les trésors de votre justice ; mais la pénitence que j’en ai faite, et les maux dont vous m’avez accablé, me font espérer que mon iniquité est pardonnée."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Vous changerez sa face⟧ ; par la vieillesse. – ⟦Vous l’enverrez au loin⟧ ; c’est-à-dire vous le ferez sortir de ce monde par la mort."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/15": {
+   "1": [
+    [
+     "",
+     "* Deuxième discussion, du xv-xxi. – Caractère de la seconde discussion. Ce qui distingue la seconde discussion de la première, c’est que dans celle-ci les amis de Job ne l’ont pas pris directement à partie ; ils ont défendu Dieu lui-même, et ce n’est que par voie de conséquence et sans l’exprimer d’ordinaire formellement qu’ils ont déclaré Job coupable. Désormais, il n’en sera plus de même, ils n’useront plus de réticence. Les discours de Job les forcent en quelque sorte à se démasquer. Par sa dernière réponse, il les a mis dans l’impossibilité de continuer leur tactique, en leur montrant qu’il possédait aussi bien qu’eux la sagesse, et en répétant à Dieu ses plaintes, qui avaient été le point de départ de leurs attaques. – IIe discours d’Éliphaz, xv. Éliphaz rentre le premier en lice. Il essaie d’abord de réfuter Job, versets 2 à 19 ; puis il l’attaque, 20-35. – I. Réfutation de Job. 1o S’il était vraiment sage, il ne répondrait pas avec tant de passion et n’oublierait pas le respect dû à Dieu, 2-6. – 2o Sur quoi s’appuient donc ses prétentions à une si haute sagesse ? Versets 7-11. – 3o Et comment un homme pécheur peut-il oser discuter contre Dieu qui trouve des taches dans ses anges ? 12-16. – 4o Transition. Qu’il écoute donc ce qu’il va lui dire d’après la révélation et la tradition, 17-19. – II. Attaques contre Job. – 5o L’impie n’a pas de repos ; il doit craindre à tout moment la plus terrible ruine, 20-24, – 6o parce qu’il a été présomptueux dans la prospérité ; voilà pourquoi elle a un terme et finit d’une manière terrible, 25-30. – 7o Les mensonges sur lesquels il se confie ne le protégeront pas, mais lui seront un piège, 31-35."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Remplira-t-il⟧, etc. ; c’est-à-dire s’échauffera-t-il par des discours pleins d’une ardeur violente ?"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Qui n’est pas égal à toi⟧ ; qui est infiniment au-dessus de toi. – ⟦Tu dis ce qui⟧, etc., puisque tu soutiens que Dieu afflige également le juste et le coupable."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Tu as anéanti⟧, etc., en enseignant que ni le bien ni le mal ne reçoivent leur récompense en cette vie (voir Job, 9, 22). – ⟦Et tu as détruit les prières⟧ que l’on doit faire devant Dieu, puisque tu refuses toi-même de t’adresser à Dieu pour le prier."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Ecclésiastique, 18, 8."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Qu’il soit sans tache⟧ ; c’est-à-dire qu’il se croie sans tache."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir Job, 4, 18."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Son pain⟧ ; littér. en hébreu ⟦le pain⟧ ; mais comme nous l’avons déjà remarqué, l’article déterminatif se met souvent en hébreu pour le pronom possessif. – ⟦Est prêt en sa main⟧, ou ⟦à son côté⟧ ; hébraïsme, pour ⟦est proche⟧."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Cou inflexible⟧ ; littér. ⟦gras, épais⟧. Comparer à Deutéronome, 31, 27 ; 32, 15."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Des villes désolées, des maisons désertes⟧ ; l’hébreu porte : ⟦Des villes qui seront désolées, des maisons qui seront désertes⟧."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦De sa bouche⟧ ; c’est-à-dire de la bouche de Dieu, nommé au vers. 25. On a pu remarquer que dans plusieurs passages Job sous-entend le mot Dieu."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦Sa grappe⟧ ; sa postérité. Comparer à Job, 1, 18-19."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Voir Psaumes, 7, 15 ; Isaïe, 59, 4. – ⟦Son cœur⟧ ; littér. et selon l’hébreu ⟦son ventre, son intérieur⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/16": {
+   "1": [
+    [
+     "",
+     "Ve discours de Job : IIe réponse à Éliphaz, xvi-xvii. – Éliphaz n’a fait que répéter son premier discours. – 1o Job réfute ces vaines paroles qui ne sont que des répétitions, xvi, 2-5. – 2o Parler ou se taire lui est également inutile, il est vrai, mais il ne peut retenir ses plaintes, en voyant que Dieu et ses amis lui sont si hostiles, 6-11. – 3o Son sort est d’autant plus dur qu’il a été frappé en pleine prospérité, à l’improviste, sans avoir conscience d’aucune faute, 12-17. – 4o Mais son innocence lui cause en même temps un sentiment de joie, parce qu’alors même qu’il mourrait, son droit se fera jour et Dieu sera son témoin contre ses amis, xvi, 18-xvii, 2. – 5o Il invoque donc Dieu avec confiance, 3-9, et – 6o il repousse les consolations de ses amis, 10-16."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Et plût à Dieu⟧, etc. ; c’est-à-dire si vous étiez à ma place, je saurais trouver autre chose pour vous consoler : mes gestes et les mouvements de ma tête indiqueraient combien je serais touché de vos afflictions ; je tâcherais de vous encourager par des paroles pleines d’amitié et de compassion. – ⟦Mouvoir, ou secouer la tête sur quelqu’un⟧ signifie, tantôt ⟦se moquer⟧, tantôt ⟦avoir compassion de lui⟧. Voir Job, 42, 11 ; Nahum, 3, 7. Or c’est dans le dernier sens que cette expression doit se prendre ici."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Ils ont frappé ma joue⟧. Job, animé de l’esprit de prophétie, parle souvent au nom de Jésus-Christ qu’il représentait. C’est ainsi qu’à une autre époque, Isaïe, marquant cette même circonstance (voir Isaïe, 50, 6), parlait en apparence de lui-même, quoiqu’en réalité il parlât au nom de Jésus-Christ."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Il m’a saisi par le cou⟧ ; métaphore tirée de l’usage où sont les lutteurs de saisir ordinairement leur adversaire par le cou, en s’efforçant de le renverser. – ⟦Comme un but⟧ à ses traits."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Mes amis⟧, etc. ; c’est-à-dire tandis que mes amis m’attaquent par des discours diffus et importuns, je n’ai recours qu’à Dieu seul, et je ne trouve de consolation que dans les larmes que je répands devant lui."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/17": {
+   "1": [
+    [
+     "",
+     "⟦Mon esprit⟧ ; c’est-à-dire ma force vitale."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Mon œil vit⟧, etc. Mon œil nage dans les larmes les plus amères, ou bien, ne voit que les outrages les plus amers."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Il promet⟧, lui Éliphaz. – ⟦Les yeux de ses enfants s’éteindront⟧, c’est-à-dire ses enfants seront malheureux."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Exemple⟧ ; selon le grec, ⟦risée, sujet de risée⟧ ; selon l’hébreu, l’⟦action de tympaniser, raillerie⟧ ; mais beaucoup d’hébraïsants modernes, expliquant le terme hébreu par le chaldéen et l’arabe, le rendent par ⟦crachat⟧, et au figuré par⟦ abomination⟧."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Convertissez-vous⟧ ; c’est-à-dire changez de sentiment ; ne me condamnez plus, comme impie, par cela seul que je suis malheureux. – ⟦Et je ne trouverai⟧, etc. Et je vous montrerai qu’aucun de vous ne possède la véritable sagesse."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Comme nous l’avons déjà remarqué, par le mot ⟦enfer⟧ (hébreu ⟦scheôl⟧), il faut entendre, non ⟦le sépulcre, le tombeau⟧ (hébreu ⟦Kéber⟧), mais ce lieu souterrain que les Hébreux regardaient comme le séjour des âmes après la mort. Ainsi ce mot fournit une preuve sans réplique de la survivance des âmes aux corps."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/18": {
+   "1": [
+    [
+     "",
+     "* IIe discours de Baldad, xviii. Il reproche à Job d’être dur à l’égard de ses amis et de se plaindre injustement au sujet de ses souffrances. – 1o Combien de temps, méprisant ses amis, attaquera-t-il la Providence qui gouverne le monde et qui punit toujours à la fin les méchants ? 2-11 – 2o Oui, le méchant périt avec toute sa race, sa mémoire s’évanouit et il ne reste plus de lui que le souvenir confus de la catastrophe qui l’a englouti, versets 12-21."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Lancerez-vous… Comprenez⟧, etc. Baldad emploie ici le pluriel, probablement parce qu’il s’adresse à Job et à tous ceux qui pensent comme lui. Ce pluriel est aussi dans l’hébreu ; mais les Septante ont le singulier."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦La lumière⟧ chez les Hébreux était le symbole de la prospérité."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦La lampe⟧, etc. ; allusion à l’usage de tenir dans les maisons des lampes suspendues au-dessus de la tête."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Ses pas fermes et rapides⟧ ; littér. ⟦les pas de sa force⟧. – Seront resserrés. Comparer à Proverbes, 4, 12. Les pas sont resserrés, lorsque le chemin est très étroit ou embarrassé ; car dans ce cas on ne peut ni faire de grands pas, ni marcher vite. Les Arabes disent aussi ⟦grands pas, pas resserrés⟧, pour ⟦grande fortune, prospérité⟧, et ⟦adversité, état de misère⟧."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Les frayeurs⟧, etc. ; métaphore empruntée de la chasse, où l’on effraye la bête pour qu’elle aille se jeter dans le piège qu’on lui a tendu. Comparer à Isaïe, 24, 17 ; Jérémie, 48, 43-44."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦La mort la plus cruelle⟧ ; littér. et par hébraïsme ⟦la mort la première-née⟧. Le texte hébreu porte ⟦le premier-né de la mort⟧, c’est-à-dire la maladie la plus mortelle. – * ⟦La beauté de sa peau⟧. Allusion à la lèpre qui dévore Job et qui s’attaque d’abord à la peau."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Soit répandu du soufre⟧, et du feu tombant du ciel, comme à Sodome et à Gomorrhe (voir Genèse, 19, 24). Peut-être que Baldad fait allusion au feu céleste qui consuma les brebis et les serviteurs de Job (voir Job, 1, 16). Ou bien ⟦qu’on répande du soufre dans son tabernacle⟧ pour le purifier, parce qu’il a été souillé par la présence de son cadavre."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir Proverbes, 2, 22."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Il le chassera⟧. C’est probablement Dieu que représente ici le pronom ⟦il⟧. Nous avons déjà remarqué que Job sous-entend souvent le mot Dieu. D’autres traduisent : ⟦On le chassera⟧."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Son jour fatal⟧ ; le jour de sa mort. – ⟦Les derniers⟧ ; ceux qui viendront après lui. – ⟦Les premiers⟧ ; c’est-a-à-dire ses contemporains."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/19": {
+   "1": [
+    [
+     "",
+     "* VIe discours de Job : IIe réponse à Baldad, xix. C’est le discours le plus important de Job, et, à certains égards, du livre. Comme il ne peut plus compter sur ses amis, Job cherche à se consoler sans leur secours et se tourne plus que jamais vers Dieu. – 1o Reproches à ses amis, 2-5. – 2o Ils doivent songer que c’est Dieu lui-même qui le tourmente d’une manière si terrible, 6-12. – 3o C’est pourquoi il lui a retiré l’appui de tous ceux qui l’avaient autrefois soutenu, 13-20. – 4o Ils n’en devraient avoir que plus de compassion pour lui, car son droit demeure inébranlable ; aussi, il en est certain, il sera vengé dans une autre vie et le dernier jugement lui rendra justice, 21-29. C’est là le point culminant de la discussion. La vue de son Rédempteurattendrit le saint patriarche ; désormais sa fougue est tombée ; il n’a plus la même impétuosité et ne se plaint qu’avec calme ; mettant toute sa confiance en Dieu, il cherche moins à se défendre lui-même et se préoccupe plutôt de réfuter la thèse de ses adversaires."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Vous m’accusez⟧, etc. Vous prétendez que je suis coupable, parce que je souffre des opprobres."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ce n’est point en vertu d’un jugement de cette justice qui punit le crime et récompense la vertu que Dieu m’a affligé ; car je ne suis nullement coupable, comme vous l’entendez ; mais c’est en sa qualité de créateur tout-puissant et infiniment sage, qui traite ses créatures selon les desseins impénétrables de son infinie sagesse, et par conséquent sans qu’elles puissent comprendre ses desseins."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Ils se sont fait un chemin au travers de moi⟧ ; c’est le sens littéral de la Vulgate qu’on explique généralement par ⟦ils m’ont foulé aux pieds⟧, en disant que tel est le sens de l’hébreu et du grec ; mais on semble oublier que la préposition hébraïque et grecque qu’on traduit par ⟦sur, au-dessus de⟧, signifie également contre, et que ce dernier sens convient beaucoup mieux ici. Ainsi le sens de la phrase qui paraît le plus naturel est : ⟦Ils se sont frayé un chemin contre moi⟧."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Les enfants⟧, etc. La plupart des interprètes pensent, d’après les Septante, qu’il s’agit ici des enfants que Job avait eus de ses femmes du second rang."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Saint Grégoire dit que Job appelle encore ses amis ceux qui l’accablent par leurs injures, soit afin de les obliger par ce terme de tendresse à user d’une meilleure conduite à son égard ; soit pour s’exciter lui-même à regarder leurs injures comme utiles à son salut (Greg. Moral., LXIV, c. 23)."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "* ⟦Pourquoi… vous rassasiez-vous de ma chair ?⟧ Pourquoi me calomniez-vous ou dites-vous du mal de moi ? Cette image se retrouve, sous des formes plus ou moins différentes, dans toutes les langues, quoique nous ne soyons pas habitués à la forme hébraïque. Un passage d’une lettre de Machiavel à Julien de Médicis permet de se rendre bien compte de cette figure de langage. « Je vous envoie, Julien, quelques grives… Si vous avez autour de vous quelqu’un qui se plaise ⟦à me mordre⟧, vous pourrez lui en jeter une aux dents : en mangeant cet oiseau il oubliera de ⟦déchirer son prochain… De ma pauvre chair⟧, mes ennemis ⟦tirent de bonnes bouchées⟧. »"
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Un livre⟧. C’est ainsi que porte la version grecque. À la vérité, l’hébreu lit le livre dans ce passage ; mais dans un des endroits parallèles, comme Isaïe, 30, 8 ; Jérémie, 30, 2, il n’a pas l’article déterminatif."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "* On gravait des inscriptions sur le métal et sur la pierre dès une haute antiquité dans le pays que Job habitait."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Mon Rédempteur⟧. Ce Rédempteur est, selon le sentiment commun des Pères et des interprètes, le Fils de Dieu, qui doit juger tous les hommes à la fin du monde."
+    ],
+    [
+     "",
+     "* Presque tous les Pères ont reconnu dans ces paroles de Job une profession de foi très claire à la résurrection des corps, et dans les premiers siècles de l’église, après les persécutions, de pieux chrétiens ont fait graver sur leurs tombeaux cet acte de foi comme une expression de leur propre croyance."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Une parole fondamentale⟧ ; littér. ⟦une racine, un fondement de parole, une parole radicale⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/20": {
+   "1": [
+    [
+     "",
+     "IIe discours de Sophar, xx. Ce discours est en quelque sorte l’ultimatum de Sophar ; dans la troisième discussion, il ne prendra plus la parole ; aussi sa violence est-elle maintenant très grande. – 1o Les menaces de Job, qui les compare à des persécuteurs, obligent Sophar d’insister encore sur la thèse que ses amis et lui ont soutenue jusqu’à présent, 2-5. – 2o Le coupable périt, malgré sa puissance ; il est dépouillé de ses biens injustement acquis, malgré son avidité, 6-17. – 3o – Un juste châtiment vient ainsi le punir de ses rapines et de son insatiabilité ; il n’échappera pas, 18-29."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "C’est pour cela ; c’est-à-dire c’est parce qu’il y a un jugement. Voir Job, 19, 29. – * En d’autres termes, un sujet d’accusation contre Job."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Son lieu⟧. Voir Job, 7, 10."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Ses os seront⟧, etc. Les dérèglements de sa jeunesse pénétreront jusque dans ses os."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Il le ménagera⟧ ; c’est-à-dire il le savourera."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Fiel d’aspic⟧, venin de ce serpent qui est très dangereux."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦La tête des aspics⟧, leur venin."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Les torrents… de beurre⟧. Dans les pays chauds de l’Orient, le beurre est à l’état liquide et on le verse comme du lait des vases qui le contiennent."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Ses richesses acquises⟧ ; le grec porte le mot ⟦richesses⟧ ; l’hébreu lit ⟦travail⟧, qui signifie encore très souvent ⟦le fruit du travail, les richesses⟧ ce doit être aussi le sens d’⟦inventionum suarum⟧ de la Vulgate."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir Ecclésiaste, 5, 9."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Ses foudres⟧ ; littér. ⟦sa guerre⟧."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Dans son amertume⟧ ; c’est-à-dire pour porter son amertume, ou une mort amère, cruelle. – Au lieu de l’⟦horribiles⟧ de la Vulgate, l’hébreu porte ⟦terreurs⟧."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Toutes sortes⟧, etc. C’est en vain qu’il cherchera à se cacher dans les ténèbres, il ne trouvera pas de cache, où les ténèbres puissent pénétrer."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Les rejetons de sa maison⟧ sont ses enfants, sa progéniture."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/21": {
+   "1": [
+    [
+     "",
+     "* VIIe discours de Job ; IIe réponse à Sophar, xxi. Job s’est principalement attaché, dans ses discours précédents, à convaincre ses amis de son innocence ; ne pouvant y réussir, il se tourne maintenant contre eux, et, abandonnant le terrain de la justification personnelle pour se jeter sur celui des principes, il attaque leur thèse en elle-même ; il ne se borne plus à leur dire qu’ils la proposent d’une manière trop générale et qu’ils lui en font une fausse application, il la nie. – 1o Il va leur donner une réponse décisive ; ils cesseront ainsi de le railler, 2-4. – 2o C’est le contraire de ce qu’ils affirment qui est la vérité : beaucoup d’impies sont heureux sur la terre, 5-15. – 3o Toute leur argumentation contre ce fait d’expérience est sans force ; ce serait orgueil de leur part que de le nier et de vouloir tracer à Dieu la voie qu’il doit suivre, 16-26. – 4o Il sent bien les applications malignes que renferment leurs discours, mais leurs affirmations sont démenties par l’expérience, 27-34."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦faites pénitence⟧ ; c’est-à-dire, changez de sentiments."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "N’ai-je pas un juste sujet d’être contristé, quand je n’ai pas affaire à un homme, mais à Dieu, qui par les maux dont il m’accable semble autoriser les accusations de mes ennemis ?"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Soyez dans l’étonnement⟧. La chose étonnante dont va parler Job, c’est, selon la plupart des commentateurs modernes, la prospérité des méchants sur la terre. Saint Jérôme pense, et avec plus de raison, ce semble, qu’il s’agit du bonheur que Dieu accorde indistinctement aux méchants et aux bons, sans mettre entre eux aucune différence sensible et apparente."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Jérémie, 12, 1 ; Habacuc, 1, 3, 13."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Orgue⟧ ; instrument qui, chez les anciens Hébreux, était un composé de plusieurs tuyaux de flûte collés ensemble, et dont on jouait en faisant passer successivement ces divers tuyaux le long de la lèvre d’en bas. On considère assez généralement ici le mot ⟦Organum⟧ de la Vulgate comme un collectif et on le traduit par ⟦des instruments de musique⟧. – ⟦Une harpe⟧, en hébreu, ⟦kinnor⟧, instruments à cordes, sorte de harpe."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦En un moment ils descendent dans les enfers⟧. Ils sont heureux jusqu’à la fin de leur vie, mais la mort met brusquement un terme à leur félicité et les remplit d’épouvante en les précipitant dans le ⟦scheôl⟧."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir Malachie, 3, 14."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦En leur main⟧ ; c’est-à-dire en leur puissance. – * J’avoue que les méchants sont souvent heureux, mais leur bonheur n’est pas sûr, aussi à Dieu ne plaise que j’ai leurs sentiments."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Alors il comprendra⟧ qu’il y a une souveraine justice qui rendra à chacun selon ses mérites."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Ses yeux⟧, etc. Il verra de ses propres yeux sa ruine entière ; littér. ⟦son meurtre⟧."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Lors même⟧, ou bien et si, c’est-à-dire que lui importe encore, si le nombre, etc. Le verset est susceptible de cette double analyse."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Ceux qui sont élevés⟧ ; les grands de la terre, selon les uns, les habitants du ciel, selon les autres. Le terme hébreu est, comme celui de la Vulgate, susceptible de ces deux sens. Les Septante ont traduit ⟦phonous⟧, c’est-à-dire ⟦meurtres⟧ ; mais il y a des exemplaires qui portent ⟦sophous⟧ ou ⟦sages⟧."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Où est la maison⟧, etc. La maison d’un mauvais prince et les tabernacles des impies ne subsistent plus, parce que c’étaient des méchants que Dieu a fait périr. Ainsi, c’est parce que tu es méchant que Dieu t’a traité comme eux."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "* Ce verset renferme la réponse des passants, c’est-à-dire des voyageurs étrangers."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Il veillera⟧ ; il vivra encore en quelque sorte à la faveur d’un mausolée fastueux qui conservera sa mémoire parmi les hommes ; ou bien il vivra en enfer parmi les morts."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦Il a été agréable au gravier du Cocyte⟧, tant par la magnificence du tombeau qu’il s’y est fait élever que par la majesté de la pompe funèbre qui l’a accompagné. – ⟦Le Cocyte⟧, fleuve fabuleux, qui selon les poètes païens arrose l’enfer. Saint Jérôme a donc pu employer ce mot pour désigner le lieu où l’impie est précipité à sa mort, comme il a employé après saint Pierre le terme Tartare pour exprimer la même idée. Comparer à 2 Pierre, 2, 4. – * Le texte original porte : « Les pierres de la vallée (où il est enseveli) lui sont légères, et tous les hommes y vont à sa suite, comme de nombreuses générations l’y ont précédé. »"
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/22": {
+   "1": [
+    [
+     "",
+     "* Troisième discussion, du chapitre 22 au chapitre 31. – IIIe discours d’Éliphaz, xxii. – La troisième discussion est la plus courte par le nombre et l’étendue des discours. C’est encore Éliphaz qui l’ouvre. À la suite de ce que vient de dire Job, ses amis ne peuvent lui répondre logiquement que de deux manières, ou en niant le bonheur des méchants qu’il vient d’affirmer, ou en soutenant que ce bonheur ne prouve rien en sa faveur. Éliphaz ne fait directement ni l’un ni l’autre : il considère le discours de Job comme non avenu ; il déplace la question et prétend toujours avec la même assurance que les souffrances de son ami sont la punition de ses péchés. Devenant de plus en plus agressif, il accuse Job d’un grand nombre de crimes, 2-11 ; – 2o il l’avertit de ne pas s’attirer par son obstination et son impénitence un jugement sévère comme celui que Dieu porte contre les impies, 12-20 ; – 3o il lui promet, s’il s’amende, un retour de bonheur et une prospérité plus grande qu’autrefois, 21-30."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Est-ce en craignant⟧, etc. Est-ce parce qu’il a à craindre de toi ?"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Nus⟧ ; c’est-à-dire ceux qui n’avaient que l’habit de dessous. Comparer à 1 Rois, 19, 24 ; Isaïe, 20, 2."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Tu n’as pas donné⟧, etc. On verra plus bas (voir Job, 29, 15 et suiv. ; 31, 16 et suiv.), combien Job était éloigné de cette inhumanité. Éliphaz lui remet devant les yeux tous les excès où un homme de son rang avait pu tomber, lui reprochant facilement qu’il devait en avoir commis quelques-uns ; car il est difficile de se persuader qu’Éliphaz ait cru Job coupable de tous ces défauts."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Ta terre⟧, littér. en hébreu ⟦la terre⟧ ; mais dans cette langue, aussi bien que dans les autres langues sémitiques, l’article déterminatif se met quelquefois pour le pronom possessif, ce qui a évidemment lieu ici."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Tu as brisé les bras⟧ ; c’est-à-dire détruit l’appui."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* Allusion aux impies célèbres des temps antiques, probablement aux géants qui furent punis par le déluge."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Un fleuve⟧ ; le déluge."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir Psaumes, 106, 42."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "* ⟦Un rocher⟧. Dans le texte original betser, tranches ou morceaux de métal, soit or ou argent, qu’on coupait pour s’en servir dans les achats et les transactions, avant qu’on eût inventé la monnaie proprement dite."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Voir Proverbes, 29, 23."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/23": {
+   "1": [
+    [
+     "",
+     "VIIIe discours de Job : IIIe réponse à Éliphaz, xxiii-xxiv. – Malgré la vivacité des attaques d’Éliphaz, Job reste maintenant calme. – 1o Il réitère d’abord son souhait de se justifier devant Dieu. Ses plaintes sont regardées comme une révolte contre lui ; cependant il lui permettrait, lui, de s’exprimer librement en sa présence. Mais Job voit bien qu’il n’obtiendra pas la faveur d’être admis devant lui, xxiii, 2-9. – 2o Quoi qu’il en soit, il est certain d’avoir observé les commandements de Dieu. Pourquoi donc Dieu le châtie-t-il ? Il l’ignore, 10-17. – 3o Mais qui peut comprendre pourquoi tant d’innocents souffrent dans le monde, xxiv, 1-12, et – 4o pourquoi, au contraire, les méchants ne sont pas punis comme ils le méritent et vivent heureux jusqu’à leur mort ? 13-25."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦D’amertume⟧ ; c’est-à-dire de tristesse, de douleur. – ⟦La violence⟧ ; littér. ⟦la main⟧, c’est-à-dire la force, la puissance."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Que je sache trouver Dieu⟧ ; littér. et par hébraïsme : ⟦Que je sache et que je trouve⟧."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Je remplirai⟧, etc., pour repousser les fausses accusations dirigées contre moi."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦L’équité⟧ ; c’est-à-dire la justice ordinaire qui punit le crime et récompense la vertu. Comparer à Job, 19, 6. – ⟦Et ma cause obtiendra⟧ ; littér. et par hébraïsme : ⟦Et que ma cause obtienne⟧."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ces deux versets sont la réponse à ce qui a été dit au 3 : Qui m’accordera, etc."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦À gauche…, à droite⟧. La gauche, c’est le nord ; la droite, c’est le sud, parce que les Orientaux déterminaient les quatre points cardinaux en regardant l’est en face."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Son âme⟧. Nous avons déjà remarqué qu’en hébreu comme en arabe le mot âme se prend souvent pour personne, individu."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Un grand nombre de moyens semblables⟧ de m’affliger, sans que rien puisse s’y opposer."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦À amolli mon cœur⟧ ; lui a ôté toute sa force."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Car je n’ai pas péri⟧, quoique j’aie été éprouvé par beaucoup de maux. Les ténèbres signifient souvent dans l’Écriture, ⟦les maux, les calamités⟧. – ⟦L’obscurité n’a pas couvert ma face⟧, au point que je ne voie pas tous les malheurs qui m’accablent."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/24": {
+   "1": [
+    [
+     "",
+     "⟦Ceux qui le connaissent⟧ ; ses fidèles serviteurs eux-mêmes ⟦ignorent ses jours⟧ ; c’est-à-dire les jours où il doit rendre à chacun selon ses œuvres."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Transporter les bornes⟧ était chez les anciens un très grand crime. Ils regardaient les limites comme des choses sacrées et inviolables. – ⟦Les ont fait paître⟧ dans leur propres pâturages, comme s’ils avaient été maîtres des troupeaux."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Pour leur ouvrage⟧, qui est de piller et de voler."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Si tout d’un coup⟧, etc. Si l’aurore les surprend au milieu de leurs vols, ils en sont effrayés, comme on est effrayé naturellement, quand on se trouve subitement enveloppé d’une obscurité profonde."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Il est plus léger⟧, etc. Il est mis pour chacun d’eux. Cette sorte de changement de nombre a lieu très souvent en hébreu. Ainsi, dès que l’aurore paraît, il s’enfuit plus rapidement que l’eau qui s’écoule ; ou bien, selon d’autres, si rapidement qu’il semble qu’il pourrait marcher sur la surface de l’eau. – ⟦Par le chemin des vignes⟧. Les vignes sont ordinairement plantées dans les lieux d’un bel aspect."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Que la miséricorde l’oublie⟧. Le texte original porte : que le sein qui l’a porté l’oublie."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Il a nourri⟧, etc. L’hébreu peut signifier : ⟦Il a brisé⟧ ; sens qui a été donné dans la version chaldaïque. Les Septante ont rendu par : ⟦Il n’a pas fait de bien à la stérile⟧."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Il ne croira pas⟧, etc. Il ne se tiendra pas assuré de sa vie, il craindra continuellement pour ses jours."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Voir Apocalypse, 2, 21."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Ils se sont⟧. Job reprend le nombre pluriel qu’il avait abandonné depuis le verset 18."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Mettre⟧, etc., c’est-à-dire les accuser, pour les faire condamner."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/25": {
+   "1": [
+    [
+     "",
+     "* IIIe discours de Baldad, xxv. – Au lieu de répondre à Job, il parle comme s’il n’avait rien entendu et ajoute seulement au discours d’Éliphaz quelques mots courts et solennels sur l’incompréhensible majesté de Dieu et le néant de l’homme. Devant Dieu, les créatures les plus saintes ne sont point pures. Il veut faire entendre par là à Job qu’il ne peut être pur lui-même devant Dieu, 2-6. C’est le dernier mot de ses amis. Sophar n’intervient plus."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Qui établit⟧ ; qui entretient cette harmonie et cet ordre admirable qui paraît ⟦dans ses lieux élevés⟧, dans les cieux qui lui appartiennent."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Ses soldats⟧ ; c’est-à-dire tous les corps célestes, ou, selon d’autres, les anges."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Tout ce qu’il y a de plus saint, de plus beau dans le ciel, et de plus parfait sur la terre, n’est qu’imperfection, que faiblesse devant Dieu."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/26": {
+   "1": [
+    [
+     "",
+     "IXe discours de Job : IIIe réponse à Baldad, xxvi. – Job répond brièvement au dernier discours de Baldad. – 1o Il lui reproche ironiquement l’inutilité de ce qu’il vient de dire, 2-4, et il lui montre ensuite qu’il peut peindre, aussi bien que lui, la puissance de Dieu, ce qu’il fait en effet d’une manière supérieure. – 2o Il décrit la puissance divine dans l’enfer (le ⟦scheôl⟧), 5-7 ; – 3o dans les airs, 8-10 ; – 4o dans le ciel et sur les mers, 11-14."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Les géants gémissent sous les eaux⟧ ; c’est-à-dire dans l’enfer ; car c’est sous la mer que les anciens le plaçaient. Comparer à Genèse, 6, 4 ; 7, 21 ; Sagesse, 14, 6 ; 1 Pierre, 3, 20. Quelques interprètes entendent par ⟦géants⟧ les monstres marins ; mais cette opinion ne paraît nullement fondée."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦L’abîme⟧ ; littér. ⟦la perdition, le lieu de perdition⟧ ; c’est encore ⟦l’enfer⟧ sous un autre nom."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* Ces paroles sont des images et ne doivent pas être prises à la lettre, comme l’a fait observer saint Thomas."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦La face⟧ ; c’est-à-dire le devant. Il tient son trône inaccessible à nos regards."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Sa prudence⟧, etc. La Vulgate ne supporte pas d’autre sens. Cependant beaucoup d’interprètes font de ⟦superbum⟧ un mot neutre synonyme de ⟦superbia, ferocia⟧, qu’ils appliquent à maria, qui précède. Le texte hébreu porte : ⟦Dans son intelligence, il a frappé l’orgueil⟧, et le grec : ⟦Par sa science il a renversé le monstre marin⟧."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Sa main agissant⟧ ; littér. ⟦obstetricante⟧ ; c’est-à-dire que sa main a formé ⟦un serpent tortueux⟧ ; le dragon, constellation de l’hémisphère boréal."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦De ses voies⟧ ; de sa manière d’agir, de ses œuvres. – ⟦Un petit mot⟧ ; littér. ⟦une petite goutte⟧. La parole est souvent comparée dans l’Écriture à la pluie ou à la rosée. Voir Deutéronome, 32, 2 ; Isaïe, 55, 10-11. – De sa parole ; c’est-à-dire de la parole qui le concerne, dite à son sujet. – L’éclat. Ou ce mot est sous-entendu, ou l’antécédent du génitif ⟦de sa parole⟧ est ⟦une goutte⟧ (⟦parvam stillam⟧), qui précède ; car il faut nécessairement au verbe ⟦contempler⟧ (⟦intueri⟧) un accusatif pour complément. Job, ce nous semble, veut dire ici : Je ne vous ai rapporté qu’un bien faible partie des œuvres de la puissance de Dieu. Si donc vous n’avez entendu qu’avec peine le peu de paroles que j’ai dites de lui, comment me supporterez-vous, si je vous fais entendre la voix terrible de son tonnerre, et si je mets sous vos yeux les merveilles de sa grandeur infinie ?"
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/27": {
+   "1": [
+    [
+     "",
+     "⟦Job, prenant⟧, etc., littér. et par hébraïsme Job ajouta, reprenant. – ⟦Sa parabole⟧ ; c’est-à-dire ⟦l’oracle sacré que Dieu⟧ lui inspirait ; car tel est le sens qu’a ce mot dans le texte sacré. – * Xe discours de Job, xxvii-xxviii. – Les amis de Job ne lui répondant plus, il reste comme maître du champ de bataille. Il en profite pour compléter sa victoire dans deux discours. Dans le premier, en pensant à ses amis, dans le second, en ne songeant plus à eux, il ouvre toute son âme, il développe ses idées et ses croyances, il exprime ses craintes par rapport à son propre sort et fait connaître ses vues sur la Providence. Au commencement du premier discours, – 1o il atteste à ses amis que sa vie tout entière dément leur accusation ; il ne peut s’avouer coupable, car il ne l’est pas : s’il le faisait, il trahirait la vérité et mériterait ainsi ses souffrances, xxvii, 2-12. – 2o Il reconnaît d’ailleurs que la Providence punit souvent le pécheur, même en ce monde, mais cette loi souffre des exceptions, versets 13 à 23. – 3o Les voies de Dieu sont cachées ; l’homme peut bien sonder les profondeurs de la terre, xxviii, 1-11 ; – 4o mais non les profondeurs de Dieu ; l’enfer ou le ⟦scheôl⟧ lui-même ne le peut, 12-22. – 5o Seul Dieu connaît ses propres secrets ; à l’homme d’avoir la crainte de Dieu, versets 23 à 28."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Vive Dieu !⟧ littér. ⟦Dieu vit !⟧ formule de serment qui équivaut à : ⟦Je jure que⟧. – ⟦Qui a écarté mon jugement⟧ ; qui ne m’a pas permis de justifier mon innocence."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Un souffle de Dieu⟧ ; c’est-à-dire un souffle accordé par Dieu."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "C’est mon ennemi et mon adversaire qui doivent être regardés comme impies et injustes, puisque n’admettant pas que quelquefois Dieu punit les justes pour les éprouver, et qu’il laisse souvent les pécheurs impunis dans cette vie, ils accusent par là même Dieu de ne pas toujours observer les règles de la justice ; ce qui est une véritable impiété."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Avec le secours⟧ ; littér. et par hébraïsme, ⟦par la main, par le moyen⟧. – ⟦Ce que fait le Tout-Puissant⟧ ; c’est-à-dire la manière d’agir à l’égard des hommes. C’est un des sens dont le texte hébreu est susceptible, et qui est parfaitement conforme au texte."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Ils appartiendront au glaive⟧ ; ils périront par le glaive."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Ils seront ensevelis⟧, etc. ; c’est-à-dire selon l’opinion assez commune, qu’ils mourront privés de la sépulture."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Par ces comparaisons Job veut faire ressortir le peu de consistance de la maison de l’impie."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir Psaumes, 48, 18. – * ⟦Il ouvrira ses yeux et il ne trouvera rien⟧. Dans l’hébreu : ⟦il ouvrira ses yeux et il ne sera plus⟧, c’est-à-dire sa mort sera si prompte qu’elle lui laissera à peine le temps d’ouvrir les yeux avant qu’il expire."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Fera tous ses efforts⟧, etc. ; littér. : s⟦’enfuyant, il s’enfuira⟧ ; c’est un hébraïsme."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Frappera des mains⟧ ; littér. ⟦serrera ses mains⟧, c’est-à-dire ⟦applaudira⟧. – ⟦Son lieu⟧ ; le lieu de sa félicité, dont il est déchu. – * ⟦Et sifflera sur lui⟧, se moquera de lui."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/28": {
+   "1": [
+    [
+     "",
+     "⟦L’argent a des sources de ses veines⟧ dans la terre. – * Les exégètes modernes croient que Job nous a conservé dans ce chapitre le souvenir des travaux des Égyptiens dans les mines de la péninsule du Sinaï. D’après eux, l’auteur du livre de Job avait, selon toutes les vraisemblances, visité le Sinaï comme l’Égypte, et il nous a fait ici la description de l’exploitation des mines sinaïtiques. Le texte original dit dans le premier verset : « Il y a pour l’argent [une mine] d’où ils sont, pour l’or, un lieu où on le purifie. » Diodore de Sicile décrit ainsi la manière dont les Égyptiens purifiaient l’or : « À l’extrémité de l’Égypte, sur les confins de l’Arabie et de l’Éthiopie, est une contrée abondante en mines d’or d’où on retire ce métal à grands frais et par un pénible travail. La terre, de couleur noire, y est remplie de protubérances et de veines de marbre d’une blancheur remarquable… C’est dans cette terre que les préposés aux travaux des mines font recueillir l’or par un grand nombre d’ouvriers… Voici quels sont les procédés employés pour traiter la mine. On expose à un feu violent la partie la plus dure de la terre qui contient l’or, on la fait ainsi éclater, et on la travaille ensuite avec les mains… Les plus robustes sont occupés à fendre avec des masses de fer le marbre qu’on trouve dans la mine… Comme les travailleurs, au milieu des détours que forment les galeries, se trouvent dans l’obscurité, ils portent, attachés au front, des lanternes allumées… Les enfants ramassent… les fragments de pierre détachés et les portent en plein air, à l’ouverture extérieure de la galerie. D’autres ouvriers… prennent une certaine mesure de ces fragments et les broient dans des mortiers de pierre avec des pilons de fer, jusqu’à ce qu’ils soient réduits à la grosseur d’une lentille. Auprès d’eux sont le femmes et les vieillards, qui reçoivent ces petites pierres, les jettent sous des meules rangées plusieurs de suite, et deux ou trois d’entre eux, se plaçant à la manivelle de chaque meule, la font tourner jusqu’à ce qu’ils aient, par cette sorte de mouture, converti à la mesure de pierres qui leur a été livrée, en une poussière aussi fine que la farine… Enfin, des hommes instruits dans l’art de traiter les métaux s’emparent des pierres réduites en degré de finesse que nous avons indiqué, et mettent la dernière main au travail. Ils commencent par étendre sur une planche large et un peu en pente cette poussière de marbre, et la remuent ensuite, en versant de l’eau dessus. La partie terreuse, détrempée par l’eau, coule le long de la planche inclinée, et l’or plus pesant y reste. Ils répètent plusieurs fois cette opération, d’abord en frottant légèrement la matière entre les mains ; puis, en la pressant mollement avec des éponges très fines, ils enlèvent peu à peu la terre inutile, jusqu’à ce que la paillette d’or demeure seule et pure sur la planche. D’autres reçoivent une certaine mesure de ces paillettes qui leur sont livrées au poids, et les jettent dans des vases d’argile cuite, en les mélangeant avec un lingot de plomb, d’un poids proportionné à la quantité de paillettes que contient le vase, quelques grains de sel, une très petite quantité d’étain, et du son de farine d’orge. Après quoi ils ferment ces vases d’un couvercle parfaitement ajusté, enduit avec soin d’argile délayée, et les rangent dans un four où ils les font chauffer, pendant cinq jours et cinq nuits, sans discontinuation. Ils les retirent ensuite du feu, les laissent refroidir, et n’y trouvent plus, après les avoir ouverts, que l’or devenu parfaitement pur et qui a très peu perdu de son poids : toutes les autres matières ont disparu. »"
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* Dans l’original : « Le fer est extrait de la poussière [de la terre], et la pierre fondue [donne] l’airain. » Cette description s’applique à l’extraction du cuivre, non à celle de l’or, de l’argent ou du fer. Les Égyptiens exploitaient le cuivre dans les mines du Sinaï. Ils en extrayaient aussi la turquoise ou la malachite qui est un cuivre carbonaté vert."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Il a posé⟧, etc. Les uns donnent pour sujet à ce verbe Dieu, sous-entendu, les autres le mot ⟦homme⟧, qui se trouve exprimé au verset 13 ; ce que l’ensemble du récit semble insinuer. – ⟦Pierre⟧ peut signifier ici gravier métallifère. – ⟦L’ombre⟧ est grammaticalement complément du verbe ⟦il considère⟧ ; mais on le traduit généralement comme si ce mot était régime de ⟦cachée dans⟧. – * Dans l’original : « [L’homme] met une fin aux ténèbres, jusqu’aux plus grandes profondeurs il explore la pierre [cachée dans] l’obscurité et dans l’ombre de la mort. » L’homme pénètre dans les sombres profondeurs de la terre pour en extraire le minerai et il y triomphe des ténèbres."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Tous les interprètes conviennent que ce verset présente de grandes difficultés, tant dans l’hébreu et les Septante que dans la Vulgate. On ne peut donc avoir que de simples conjectures sur le sens. – ⟦Un peuple étranger⟧ ; c’est-à-dire éloigné et chez lequel se trouvent des mines d’or et d’argent. – ⟦Ceux que le pied⟧, etc. Comme les mineurs sont éloignés, l’homme indigent ne saurait faire les dépenses nécessaires pour arriver jusqu’à eux ; d’autant plus qu’il n’y a pas de chemin frayé qui y conduise. – * Hébreu : « Il creuse un puits [de mine], loin des voyageurs, [là, sont les ouvriers], oubliés sous les pieds [des passants] ; suspendus [à des cordes], loin [du regard] des hommes, ils se balancent. »"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Pain⟧ se prend souvent dans l’Écriture pour ⟦nourriture, aliment⟧ en général. Le sens du verset est donc : Une terre auparavant cultivée et fertile, depuis que les mineurs l’ont découverte, a été bouleversée à l’intérieur à cause des fourneaux qu’il a fallu y établir, pour faire fondre les métaux. – * Hébreu : « Et la terre, d’où sort le pain [l’homme] bouleverse ses entrailles comme le feu. »"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* Hébreu : « Ses pierres recèlent le lapis-lazuli, [elles contiennent] des paillettes d’or. »"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* Hébreu : « Le sentier [qui y conduit], l’oiseau de proie ne le connaît pas, l’œil du vautour ne l’a point vu ; les animaux féroces ne l’ont point foulé, le lion rugissant n’y a pas marché. »"
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* Hébreu : « [L’homme] a porté sa main sur le granit, il ébranle les montagnes [jusque dans leur racine] ; il creuse des canaux dans le roc, alors son œil voit tout ce qui est précieux : il ferme [les fissures des rochers pour empêcher] les eaux de filtrer, et il produit à la lumière [du jour] ce qui était caché. »"
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir Sagesse, 7, 9."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Aux tissus colorés de l’Inde⟧ ; en hébreu : ⟦à l’or d’Ophir⟧."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Comme l’époque reculée à laquelle vivait Job, le verre était très rare, il a pu le compter parmi les choses les plus précieux."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦La sagesse⟧, etc. Selon l’hébreu : ⟦La possession de la sagesse est plus que les coraux rouges, ou que des perles⟧."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Qui a fait un poids⟧, etc., c’est-à-dire qui a pesé les vents et mesuré les eaux, de manière à les contenir les uns et les autres dans de certaines limites."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/29": {
+   "1": [
+    [
+     "",
+     "⟦Job prenant encore⟧, etc. Voir Job, 27, 1. – * XIe discours de Job, du xxix-xxxi. – En décrivant d’une manière si éloquente l’impénétrabilité de la sagesse divine, Job a montré à ses amis combien il était téméraire de leur part de vouloir assigner les raisons pour lesquelles Dieu le faisait souffrir. Comme ils ne lui répondent rien, Job commence un long discours, divisé en trois parties : – I. il décrit sa félicité passée, qu’il ne peut se rappeler sans douleur dans son état présent ; – II. il décrit ensuite ses douleurs actuelles ; – III. enfin il dit combien elles sont pour lui inexplicables, parce qu’il n’a pas conscience de les avoir méritées par ses péchés. Ce discours est moins une continuation de la discussion qu’une récapitulation méthodique et complète de ce qu’il avait avancé déjà : – 1o qu’il n’a point mérité son malheur et – 2o qu’il en ignore la cause. – Ire partie : Félicite passée, xxix. – 1o Souvenirs mélancoliques du bonheur, des honneurs et de la considération dont il a autrefois joui, 2-11. – 2o La considération dont il jouissait était méritée par son zèle à défendre les droits de l’opprimé ; c’est pourquoi il croyait pouvoir compter sur la stabilité de son bonheur, 12-20. – 3o Il inspirait à tous confiance, et cette confiance était fondée sur la peine qu’il prenait pour l’intérêt du prochain, 21-25."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Job, voyant que ses amis ne répondaient pas à ses raisons, continue à parler dans ce chapitre et les deux suivants. C’est ici un discours nouveau, mais qui tend au même but que les précédents. Il y fait d’abord son apologie en réponse aux reproches injustes que lui avait faits Éliphaz (voir Job, 22, 5 et suiv.). Il termine par une peinture de ses maux, et soutient qu’ils ne sont pas la punition de ses crimes passés (xxix-xxxi)."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Sa lampe⟧, etc. dans un grand nombre de passages de la Bible, la lumière marque la prospérité, et les ténèbres l’adversité."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Je lavais mes pieds⟧, etc. Ces expressions hyperboliques indiquent une grande abondance. – * Le ⟦beurre⟧ est ordinairement à l’état liquide en Orient."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦L’équité de mes jugements⟧. La Vulgate dit simplement ⟦mon jugement⟧ ; mais le terme hébreu signifie aussi quelquefois ⟦jugement équitable⟧. Or le contexte exige qu’on lui donne ici ce sens."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Comme le palmier⟧. En hébreu : ⟦comme le sable⟧. Quelques modernes traduisent à tort : comme le phénix."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Dans ces contrées orientales, il ne pleut guère qu’en deux saisons de l’année, au printemps et en automne. Comme les pluies de l’automne succèdent aux grandes chaleurs de l’été, et lorsque la terre était toute desséchée, et comme altérée, les auteurs sacrés empruntent de là des images, pour marquer une grande avidité, un ardent désir."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "La lumière de mon visage ; c’est-à-dire un regard gracieux de ma part. – Ne tombait pas à terre ; n’était pas négligé, était au contraire très bien accueilli."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/30": {
+   "1": [
+    [
+     "",
+     "IIe partie du XIe discours de Job : Malheurs présents, xxx. – Ils sont décrits en trois tableaux qui commencent tous par le mot maintenant. – 1o Maintenant les hommes les plus méprisables s’élèvent contre lui, 1-8 ; – 2o maintenant il est pour eux un objet de moquerie ; ils l’attaquent de toutes leurs forces, 9-15 ; – 3o maintenant il a cependant assez à souffrir, sans cette peine de surcroît, de la part de ses propres maux et de la part de Dieu, 16-23. – 4o Combien moins ses amis devraient-ils se tourner contre lui, puisque sa félicité passée s’est changée en une douleur si cruelle ! 24-31."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Dont je comptais pour rien⟧, etc. ; la force de leur bras m’était entièrement inutile ; je n’avais nullement besoin de leur secours."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Ce qu’ils pouvaient y trouver⟧. Ces mots ou autres semblables sont sous-entendus ; à moins qu’on ne considère comme complément du verbe actif ⟦rongeaient (rodebant)⟧, les mots ⟦herbes (herbas)⟧ et ⟦écorces d’arbres (arborum cortices)⟧ ; genre de construction qui n’est pas rare dans la Vulgate."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Des herbes⟧, en hébreu ⟦malouakh⟧, kali des Arabes, espèce d’arroche, d’une saveur salée, dont les pauvres mangent les bourgeons et les feuilles jeunes. Quelques philosophes pythagoriciens s’en nourrissaient aussi, au rapport d’Athénée. – ⟦La racine des genévriers⟧. Le mot original ⟦rôthem⟧, a été rendu par genévrier dans les anciennes versions, mais on s’accorde généralement aujourd’hui à le traduire par genêt. L’abondance du genêt dans une partie du désert du Sinaï fit donner son nom, ⟦Rithmah⟧, à un des campements des Israélites dans la péninsule, voir Nombres, 33, 18. La racine de cette plante est très amère."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Dans les cavernes⟧. Il est question ici d’une espèce de Troglodytes ou d’un peuple semblable à celui que mentionnent Genèse, 14, 6, et Deutéronome, 2, 12, les ⟦Chorréens⟧ ou ⟦Horrhéens⟧. Ces derniers étaient les habitants aborigènes du mont Séir, probablement les alliés des Émim et des Réphaïm. Ils en furent chassés par les enfants d’Ésaü. On voit encore par centaines leurs habitations, taillées dans le grès, dans les montagnes d’Édom et surtout à Pétra. Les Troglodytes dont parle Job habitaient le Hauran, dont le nom signifie peut-être « terre des cavernes », parce que les cavernes y abondent. Elles sont encore aujourd’hui en partie habitées. M. Drake en a fait la description suivante, qui nous fait connaître en même temps la vie misérable des Troglodytes, semblable à celle des contemporains de Job. « Ils habitent les antiques cavernes, en commun avec leurs vaches, les brebis et les boucs. L’entrée est généralement un passage taillé dans le roc, d’environ un mètre de large, ouvert au-dessus, et descendant soit par un plan incliné, soit par de petites marches à la porte de la caverne, qui est d’un peu plus d’un mètre sur 0,75 centim. Les parois de la caverne sont rarement polies. Elle est de forme circulaire ou ovale et a rarement deux mètres de hauteur. Le milieu est occupé par le bétail ; la partie réservée pour la portion humaine des habitants est marquée et délimitée par une ligne de pierres. On porte chaque matin le fumier au dehors… Lorsqu’une pluie abondante amène dans la caverne quelques centimètres d’eau, cette eau, jointe à l’humidité des murs, aux moustiques, à la vermine, à la mauvaise odeur qu’exhalent hommes et bêtes, fait de cette habitation la plus affreuse des étables. Et cependant les hommes indolents, bien constitués, qui possèdent cette écurie, sont trop paresseux pour se construire une hutte. Ils préfèrent demeurer dans ces cavernes que leur ont léguées leurs ancêtres et ils errent sur les collines avec leurs troupeaux, ou bien enveloppés dans leurs haillons, ils sommeillent dans quelque coin abrité, sans autre désir que de remplir leur estomac d’herbes sauvages qu’ils mangent crues. Ces herbes sauvages, du pain de millet et le lait diversement préparé forment leur nourriture ordinaire. »"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦Sous des ronces⟧. Hébreu : ⟦les ronces⟧, ou plutôt ⟦les orties⟧ leur servent de couche."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Qui ne paraissent⟧, etc. ; c’est-à-dire qui n’osent point paraître, se montrer dans leur patrie, parmi leurs concitoyens. – * Hébreu : ⟦race insensée, gens sans aveu, ils sont le rebut de la terre⟧. La région que décrit Job a été de tout temps habitée par des pillards, vivant en partie de brigandage. La population actuelle de la Trachonitide orientale, qui porte aujourd’hui le nom arabe fort significatif de Ledjah, c’est-à-dire ⟦refuge⟧, parce que c’est là en effet que se réfugient comme dans un repaire inaccessible les aventuriers et les bandits, rappelle particulièrement ce trait de la description de Job."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Il m’a mis un frein à la bouche⟧. Les bas-reliefs assyriens représentent des hommes à qui l’on a mis réellement un frein à la bouche."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "* ⟦Ils ont renversé mes pieds⟧, effet de la maladie de Job."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Ceux qui⟧, etc., peut s’entendre de ses ennemis, ou mieux peut-être, des vers qui le rongeaient."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Comme d’un capuchon de tunique⟧. C’est le sens qui nous a paru le mieux concorder avec : ⟦ils m’ont couvert⟧, littér. ⟦entouré (succinxerunt)⟧. Ainsi cette phrase signifie, comme le remarque Ménochius, que les vers qui rampaient au-dessus du cou de Job formaient comme un capuchon qui entourait et couvrait sa tête."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Je suis devenu comme la boue⟧. Détails pathologiques, exprimés métaphoriquement, sur l’éléphantiasis dont souffre Job. Dans cette maladie, la peau se colore d’abord fortement en rouge ; elle devient ensuite noire et écailleuse et a l’apparence d’une croûte terreuse et sale."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Me posant comme sur le vent⟧, etc. Me tenant comme suspendu en l’air, c’est-à-dire après m’avoir élevé, vous m’avez laissé tomber, etc."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Tous les hommes vont à la mort ; mais vous ne voulez point leur perte entière ; vous les conservez dans cette vie. S’ils font quelques faux pas, vous les relevez. Voilà, Seigneur, la conduite que vous tenez envers le commun des hommes ; mais pour moi, il semble que vous vouliez en tenir une autre."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦N’a cessé de brûler⟧ ; c’est le vrai sens de l’hébreu, qui porte à la lettre : ⟦Elles⟧ (mes entrailles) ⟦ont brûlé et n’ont point cessé⟧. C’est aussi celui de la Vulgate, car l’expression ⟦absque ulla requie⟧, qu’on traduit par ⟦sans aucun repos⟧, et qui signifie ⟦sans aucune interruption, sans jamais cesser⟧, se rapporte à ⟦entrailles⟧, et non point à Job."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "* ⟦J’ai été frère des dragons⟧ (en hébreu : ⟦des chacals⟧) ⟦et compagnon des autruches⟧, c’est-à-dire je leur suis devenu semblable par les cris que m’arrache la douleur. Le glapissement du chacal fatigue tous ceux qui l’entendent, et le cri strident de l’autruche a quelque chose plaintif et de lugubre qui remplit d’effroi. « Lorsque les autruches, raconte un voyageur, se préparent à la course ou au combat, elles font sortir de leur grand cou tendu et de leur long bec béant un bruit sauvage, terrible, semblable à un sifflement. Dans le silence de la nuit, elles poussent des gémissements plaintifs et horribles qui ressemblent parfois de loin au rugissement de lion, mais plus souvent au beuglement enroué du taureau. Je les ai entendues souvent gémir, comme si elles étaient en proie aux plus affreuses tortures. » (Shaw.)"
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Orgue⟧. Voir, pour le sens de ce mot, Job, 21, 12."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/31": {
+   "1": [
+    [
+     "",
+     "IIIe partie du XIe discours de Job : Conscience de son innocence, xxxi. – Du moins sa conscience est-elle pour lui. – 1o Il ne s’est jamais abandonné à ses passions, 1-12 ; – 2o il ne s’est jamais servi de sa force pour traiter injustement les faibles, 13-23 ; – 3o il n’a jamais été arrogant, comme on le lui a reproché, ni envers Dieu ni envers les hommes, 24-40."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Ma simplicité⟧ ; c’est-à-dire ma droiture, mon innocence."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦La voie⟧ droite, juste."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦L’adultère⟧ ; littér. ⟦Cela (hoc)⟧, ce dont Job vient de parler. Or c’est l’⟦adultère⟧ qu’il a désigné dans les deux versets précédents."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Jusqu’à la perdition⟧. Le terme hébreu ⟦abaddôn⟧ signifie aussi ⟦le lieu de perdition, l’enfer⟧. Comparer à Job, 26, 6. – L’adultère est effectivement une vraie flamme qui dévore et les richesses, et la réputation, et les qualités les plus excellentes du corps et de l’âme. L’adultère extirpe encore ⟦toutes les productions⟧, c’est-à-dire toute la race ou les enfants légitimes."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Ici commence une suite de phrases conditionnelles entrecoupées de parenthèses que nous avons cru devoir marquer du signe ordinaire, comme on l’a fait dans le latin, au verset 18, pour faciliter l’intelligence du texte. C’est au vers. 22 que se trouve la conclusion de ces phrases. – ⟦Si j’ai dédaigné⟧, etc. Les esclaves régulièrement n’avaient pas d’action contre leur maître, en public devant les juges ; le maître avait sur eux un droit absolu ; mais en particulier, les esclaves pouvaient se plaindre ; et il était de l’équité de leur maître d’écouter leurs humbles remontrances et de leur faire justice."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦À la porte de la ville⟧ ; c’était là qu’étaient placés les tribunaux et que se tenaient les assemblées du peuple."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Ce verset et les suivants sont encore des phrases conditionnelles entremêlées de parenthèses, dont le sens est suspendu, jusqu’au verset 35, qui leur sert de conclusion."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Les peuples anciens qui adoraient les astres, étendaient ordinairement la main vers eux et la portaient ensuite à leur bouche pour la baiser."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Qui nous donnera…⟧ de sa chair ? Les uns entendent de la chair de l’ennemi de Job, les autres de la propre chair de Job, ou supposant que ses serviteurs étant très mécontents de lui, parce qu’il rendait leur service trop pénible et trop fatigant en pratiquant l’hospitalité envers tout le monde et en tenant dans sa maison une discipline trop sévère, exprimaient ainsi leur mécontentement, ou ne voyant dans ces mots que l’expression d’un sentiment si tendre et d’un si vif attachement pour leur maître, qu’ils auraient, pour ainsi dire, souhaité de le manger ; expression analogue à ⟦dévorer des yeux, manger de caresses⟧, etc. Quoi qu’il en soit de ces diverses interprétations, Job a voulu dire que, lorsqu’il était excité à la vengeance même par les gens de sa maison, il n’a pas cédé à ce sentiment."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦Comme homme⟧, est le texte même de la Vulgate : ⟦Quasi homo⟧. On prend généralement le mot homme pour un nom collectif, et on traduit : ⟦Comme le font ordinairement les hommes⟧. L’hébreu pouvant signifier ⟦Comme Adam⟧, le chaldéen ayant traduit ainsi, plusieurs habiles interprètes, soit catholiques, soit protestants, ont adopté ce sens, qui paraît d’ailleurs parfaitement conforme au texte."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "⟦Un livre⟧, contenant sa sentence. – ⟦Celui qui juge⟧ ; le juge par excellence, le juge suprême, Dieu. Après avoir exposé son innocence, Job demande à son souverain juge qu’il daigne prononcer et écrire sa sentence, parce que, loin de craindre qu’elle ne lui soit défavorable, il la portera au contraire comme un trophée et s’en parera comme d’un ornement précieux."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦Sur mon épaule⟧. Chez les Hébreux, comme chez plusieurs autres peuples de l’antiquité, les princes et les grands portaient sur leurs épaules les marques de leurs dignités. Voir Isaïe, 9, 6 ; 22, 22."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "⟦Comme à un prince⟧ ; comme un présent digne d’un prince ; selon d’autres : ⟦comme à mon prince⟧ ; ce qui est s’écarter du texte. L’hébreu porte littér. ⟦Comme un prince je le présenterai⟧ ; ce que l’on explique ainsi : Je donnerai ce livre à lire qui voudra, avec la même assurance, la même hardiesse qu’un prince qui présente les titres de sa qualité, qui prononce une sentence ou qui donne ses ordres."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "⟦Sans argent⟧, sans les payer."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦Les paroles de Job sont finies⟧ ; c’est-à-dire ses paroles à ses amis ; il ne leur parle plus, en effet, dans la suite, il répond seulement à Dieu, qui intervient pour terminer le différend."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/32": {
+   "2": [
+    [
+     "",
+     "* IIIe partie : Intervention d’Éliu, du xxxii-xxxvii. – La conclusion de Job, c’est qu’étant innocent il ne sait pas pourquoi Dieu l’afflige. Éliu intervient et veut lui apprendre la raison de ses souffrances. C’est un jeune homme, issu probablement d’une branche collatérale de la famille d’Abraham, voir Job, 32, 2, 6 ; Genèse, 22, 21. Il a écouté en silence, comme il convenait à sa jeunesse, mais non sans indignation, des hommes plus âgés que lui, voir Job, 32, 6-7, qui lui paraissent avoir avancé beaucoup d’erreurs. Poussé par une inspiration divine, il s’adresse maintenant aux deux partis. Ils se sont tous trompés, puisqu’ils n’ont vu ni les uns ni les autres un des principaux buts de la souffrance : c’est que Dieu parle à l’homme par la voix de la douleur et lui enseigne toutes les vertus. Tout en faisant ressortir ce caractère médicinal, préventif et didactique de la souffrance, Éliu redresse accessoirement ce qui lui a paru faux à un degré quelconque dans les paroles de Job et de ses amis. Ses discours sont au nombre de quatre. Les Pères les ont sévèrement jugés. Éliu est en effet présomptueux et avide de faire étalage de sa science, mais il n’en fait pas moins ressortir une vérité nouvelle, qui n’avait pas encore été présentée, celle de l’utilité de la souffrance pour purifier l’homme et l’instruire ; ce qui montre que le juste lui-même peut être affligé. Il prépare ainsi la manifestation de Dieu, en faisant cesser les plaintes de Job ; Dieu n’a plus, en paraissant, qu’à faire confesser à Job qu’il a eu tort de se plaindre."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ier discours d’Éliu : L’homme n’est point sans tache aux yeux de Dieu, xxxii-xxxiii. – Après l’introduction historique, en prose, xxxii, 1-6a, dans laquelle sont mentionnées l’indignation de Job contre ses amis, xxxiii 1-3, et les raisons qu’a eues Éliu de se taire d’abord et de parler maintenant, – 1o Éliu commence en disant qu’il a laissé parler les amis plus âgés de Job, dans l’espérance qu’ils le réfuteraient mais puisqu’il s’est trompé, il prend la parole, xxxii, 6b-14. – 2o Quand ils ont eu fini leurs discours, il s’est tu quelque temps encore ; l’esprit le pousse maintenant à exposer sans partialité ce qu’il pense, xxxiii, 15-22. – 3o Que Job l’écoute, car il sera sincère et clair ; Job n’a pas d’ailleurs à craindre devant lui comme devant Dieu, puisqu’il est son semblable, xxxiii, 1-7. – 4o Quand il a fini ce long exorde, il entre dans le cœur de son sujet. Job s’est déclaré innocent à l’encontre de Dieu, mais il est faux que Dieu ne manifeste pas à l’homme sa volonté, il la lui manifeste de plusieurs manières, d’abord par des visions de nuit, xxxiii, 8-18 ; – 5o ensuite par la souffrance et par la maladie, qui est un des langages de Dieu. Ces coups ne doivent pas décourager l’homme, mais plutôt, au moyen de l’intercession des saints, lui faire reconnaître ses péchés, xxxiii, 19-30. – 6o Péroraison : Job peut continuer à l’écouter tranquillement ou lui répondre, xxxiii, 31-33."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Qu’un âge aussi avancé… qu’une multitude d’années⟧, est dit par métonymie, pour ⟦des hommes d’un âge aussi avancé ; … des hommes qui ont une multitude d’années⟧."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦N’allez pas dire⟧, etc. Il ne suffit pas de dire que Dieu lui-même l’a rejeté, que ce qu’il souffre est une preuve plus manifeste de son péché, que tout ce que nous pourrions dire ; il faut le convaincre, et venger la justice de Dieu offensée par ses discours insolents."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Sans air⟧ ; littér. ⟦sans soupirail⟧, expression qui se rapporte en réalité à ⟦outres neuves⟧, mais que par une métonymie très familière aux écrivains sacrés le texte rapporte à ⟦vin nouveau⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/33": {
+   "2": [
+    [
+     "",
+     "⟦Que ma langue parle dans ma gorge⟧. Les Hébreux, dans les récits, exprimaient souvent l’action matérielle et physique. C’est ainsi qu’on lit dans 1 Rois, 10, 9 : ⟦Lorsqu’il eut détourné son épaule, pour s’en aller⟧. Ces sortes d’expressions sont de vrais archaïsmes, qui n’ont pas été compris par tous les hébraïsants, mais que nous avons dû conserver dans notre Traduction, sans nous inquiéter des sarcasmes de quelques Voltairiens ignorants."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Je suis pur⟧, etc. Job soutenait son innocence contre les calomnies de ses amis ; mais il ne prétendait pas être absolument pur de toute faute aux yeux de Dieu ; car il dit le contraire en plusieurs endroits, notamment à Job, 7, 20-21 ; 9, 2-3 ; 13, 23, 26 ; 14, 16-17."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Les chaînes⟧ ; littér. ⟦le nerf⟧, mot qui signifie proprement des liens faits avec des nerfs, mais qui s’applique aussi aux cordes, aux chaînes, aux menottes et aux colliers qu’on mettait aux criminels. Voir 2 Paralipomènes, 16, 10."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Durant sa vie⟧ de malade ; dans l’état où il est."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/34": {
+   "1": [
+    [
+     "",
+     "* IIe discours d’Éliu : Apologie de la justice divine, xxxiv. – Job ne lui répond rien. Éliu a consacré en partie son premier discours à montrer que Dieu n’est pas injuste envers l’homme ; il consacre le second tout entier à développer cette idée et à établir que Dieu gouverne le monde avec équité. – 1o Il prie les assistants de l’écouter et de prononcer. Job accuse Dieu de ne point le traiter avec justice, 2-9 ; – 2o mais comment Dieu pourrait-il être injuste, puisqu’il crée et gouverne le monde librement ? 10-18. – 3o La justice de Dieu envers ses créatures éclate de toutes parts : sa toute-puissance et sa science infinie lui permettent de juger avec pleine justice, versets 19 à 28. – 4o Comment pourrait-on calomnier les voies de Dieu, puisqu’il se propose comme but le bien des hommes ? On doit plutôt s’humilier devant lui, et c’est parce que Job ne le fait pas qu’il mérite le châtiment divin, 29-37."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Job, 12, 11."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Formons-nous⟧, etc. ; c’est-à-dire discutons, examinons ensemble, en commun, toute cette dispute, et voyons ce qui s’y trouve de plus vrai, de plus juste."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Mon bon droit⟧ ; littér. ⟦Mon jugement⟧. Le mot ⟦jugement (judicium)⟧ de la Vulgate, comme le terme hébreu dont il est la traduction, signifie aussi juste jugement, cause juste, justice, etc. Job veut donc dire ici que Dieu, en l’affligeant, fait que sa juste cause paraît injuste."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Une flèche ardente⟧, la maladie qui l’a blessé et couvert de plaies, comme s’il avait été frappé par une flèche qui produit des douleurs cuisantes."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Il aurait couru avec lui⟧, dans ses voies ; hébraïsme, pour, ⟦se conformer à ses désirs⟧, ne faire que sa volonté."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Le bon droit⟧. Voir le vers. 5."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Celui qui est juste⟧ par excellence, Dieu."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Apostat⟧, ellipse pour : ⟦Tu es un apostat⟧. – * Le mot traduit par ⟦apostat⟧ est en hébreu ⟦Bélial⟧, homme de rien, homme sans valeur, inutile."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Voir Deutéronome, 10, 17 ; 2 Paralipomènes, 19, 7 ; Sagesse, 6, 8 ; Ecclésiastique, 35, 15 ; Actes des Apôtres, 10, 34 ; Romains, 2, 11 ; Galates, 2, 6 ; Éphésiens, 6, 9 ; Colossiens, 3, 25 ; 1 Pierre, 1, 17."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Sans la main de l’homme⟧ ; sans que la main d’un homme le frappe, parce que Dieu lui-même l’enlève par la maladie, etc."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦Toutes ses voies⟧. C’est ainsi qu’on traduit généralement ; selon nous, il serait plus exact de dire : ⟦Nulle, aucune de ses voies⟧ ; parce que, comme nous en avons déjà fait la remarque, le mot tout en hébreu, étant joint à une négation, signifie ⟦nul, aucun⟧."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦J’ai parlé à Dieu⟧ ; c’est ainsi que porte la Vulgate, et le texte hébreu ; mais comme la particule hébraïque, traduite dans la Vulgate par ⟦ad⟧ ou ⟦à⟧, signifie quelquefois ⟦de, au sujet de⟧, surtout quand elle est jointe aux verbes ⟦parler, dire⟧, la plupart des traducteurs lui ont donné ce dernier sens. Dans son discours, en effet, Éliu a parlé de Dieu dont il a entrepris la défense contre les prétendus blasphèmes de Job, mais sans s’adresser directement à lui."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦N’est-ce pas à toi⟧, etc. ; selon d’autres : ⟦Est-ce à toi⟧, etc. ; mais ce qui suit immédiatement : ⟦Car c’est toi qui as commencé⟧, etc., s’oppose évidemment, selon nous, à cette dernière interprétation."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦Mon père⟧, c’est-à-dire, mon Dieu, selon la version chaldaïque et plusieurs interprètes. Sanchez pense qu’Éliu appelle ainsi Éliphaz à cause de son grand âge et du respect dont il était environné. Cette explication semble mieux s’accorder avec ce qui suit."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "⟦Ses⟧, omis dans la Vulgate, est exprimé en hébreu."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/35": {
+   "1": [
+    [
+     "",
+     "IIIe discours d’Éliu : réfutation de la seconde affirmation de Job sur l’inutilité de la confiance en Dieu, xxxv. – Il développe dans ce discours l’idée qu’il avait déjà exprimée contre Job, voir Job, 34, 9, et il affirme que, par la piété ou l’impiété, l’homme se rend utile ou nuisible à lui-même. – 1o Quand Job dit que la piété est inutile à l’homme, croit-il par là que l’homme puisse donner ou enlever quelque chose à Dieu ? 2-8. – 2o Ceux-là se plaignent en vain qui négligent, par présomption, de recourir à Dieu ; que Job prenne garde de leur devenir semblable 9-16 !."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Je suis plus juste que Dieu⟧. Job n’avait pas proféré un pareil blasphème ; mais il avait soutenu son innocence en des termes si forts, qu’il semblait en quelques endroits accuser Dieu d’injustice à son égard."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Lui⟧ représente ⟦Dieu⟧, qui est exprimé au vers. 2."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Fils d’un homme⟧ ; expression poétique, synonyme du mot homme."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Calomniateurs⟧. Ce mot et calomnie signifient souvent dans la Vulgate, ⟦oppresseurs injustes, injuste oppression⟧. – ⟦Ils crieront⟧ ; c’est-à-dire les méchants opprimés par d’autres méchants crieront, mais ils ne seront pas exaucés, parce qu’ils ne crieront pas à Dieu, comme il est dit au verset 2."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Aucun d’eux⟧, est sous-entendu ; c’est le sujet du verbe singulier a ⟦dit (dixit)⟧. Dans les récits de cette nature, les écrivains sacrés mettent très souvent le verbe au singulier en sous-entendant ⟦chacun⟧ ou ⟦nul, aucun⟧, suivant que la phrase est affirmative ou négative."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Même lorsque⟧, etc. Il y a dans ce verset une ellipse qui le rend tout à fait inintelligible. Or en insérant entre : ⟦Il ne considère point et juge-toi toi-même⟧, ces mots : ⟦Ta pensée était-elle équitable ?⟧ mots qu’on lit au vers. 2, dans une phrase semblable, on a un sens parfaitement clair et suivi."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Maintenant⟧ ; c’est-à-dire dans ce monde."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/36": {
+   "1": [
+    [
+     "",
+     "IVe discours d’Éliu : Dieu afflige l’homme pour le garder du péché et l’exciter au repentir, chapitres xxxvi-xxxvii. – Dans son dernier discours, Éliu expose encore plus complètement les motifs pour lesquels Dieu permet que le juste soit affligé : c’est pour le tenir en garde contre le péché, ou, s’il a péché, pour l’exciter au repentir. – 1o Son exorde annonce des raisons décisives en faveur de sa thèse, xxxvi, 2-4. – 2o Dieu est tout-puissant, mais il ne dédaigne personne, et c’est ce qu’il montre en éprouvant ceux qu’il aime, 5-12. – 3o C’est pour le plus grand bien de Job que Dieu l’afflige ; il doit donc veiller à ne pas perdre par sa faute la bénédiction que Dieu veut répandre sur lui, 13-22. – 4o L’homme doit louer humblement ce maître incomparable qui manifeste sa puissance et sa sagesse par ses œuvres merveilleuses et par les phénomènes atmosphériques, 23-33. – 5o Éliu décrit en détail l’orage, sa magnificence et ses suites, xxxvii, 1-13. – 6o En face de pareils spectacles, Job peut bien reconnaître sa faiblesse et son ignorance, comme Éliu reconnaît la sienne, xxxvii, 14-24. C’est la conclusion naturelle des discours d’Éliu et la préparation de l’apparition de Dieu qui se manifeste maintenant au sein d’une de ces tempêtes que l’orateur vient de décrire."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Écoute-moi⟧ ; littér. ⟦souffre-moi, supporte-moi⟧."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Il découvrira leur oreille⟧ ; c’est-à-dire il ouvrira. Comparer à Job, 33, 16. Le mot ⟦découvrir⟧ est aussi dans le texte hébreu ; il signifie proprement, écarter les cheveux ou toute autre chose qui couvre les oreilles."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Leur âme. On a dû déjà remarquer que les Hébreux, comme les Arabes, prennent souvent l’âme pour la personne, l’individu. – Dans la tempête d’une mort subite et violente."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Il découvrira⟧, etc. Comparer au vers. 10."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦La table… sera pleine de viandes grasses⟧ ; littér. et par ⟦hypallage⟧, figure grammaticale très familière aux écrivains sacrés : ⟦Le repas de ta table sera plein⟧, etc."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Tu recevras⟧, etc. Comme ta cause est très mauvaise, le jugement que tu subiras, sera proportionné à cette cause ; il sera très mauvais pour toi, très défavorable."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦N’allonge point⟧, etc. Ne prolonge pas le temps de ton sommeil ; lève-toi au contraire de bon matin, afin que les tribus de pasteurs puissent se présenter devant toi pour que tu leur rendes la justice, au lieu de ces dominateur insolents, (voir verset 19) dont tu aimes à t’environner."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Son œuvre⟧ ; c’est-à-dire l’œuvre de la création, ou bien ses ouvrages en général, en supposant que l’opus de la Vulgate soit un nom collectif. – ⟦Que les hommes ont chantée⟧. Les anciens ne conservaient guère la mémoire des grands événements que par des cantiques composés exprès."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Tous les hommes le voient⟧ dans ses œuvres. – ⟦Chacun le considère de loin⟧, et par conséquent d’une manière imparfaite, confuse et avec une certaine obscurité. Comparer à 1 Corinthiens, 13, 12."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦S’il veut étendre les nuées⟧ pour s’en servir ⟦comme d’une tente⟧. On supposait que Dieu habitait dans une tente ou pavillon composé de nuées qui l’environnaient de toutes parts et en dérobaient la vue aux hommes."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/37": {
+   "1": [
+    [
+     "",
+     "⟦C’est pour cela⟧ ; c’est à cause des merveilles dont je viens de parler, et surtout du tonnerre dont les effets sont si terribles et dont la cause est si inconnue. – * « Dans le xxxviie chapitre,… on sent que les accidents météorologiques qui se produisent dans la région des nuages, les vapeurs qui se condensent ou se dissipent, suivant la direction des vents, les jeux bizarres de la lumière, la formation de la grêle et du tonnerre, avaient été observés avant d’être décrits. Plusieurs questions aussi sont posées, que la physique moderne peut ramener sans doute à des formules plus scientifiques, mais pour lesquelles elle n’a pas trouvé encore de solution satisfaisante. On tient généralement le livre de Job pour l’œuvre la plus achevée de la poésie hébraïque. Il y a autant de charme pittoresque dans la peinture de chaque phénomène que d’art dans la composition didactique de l’ensemble. Chez tous les peuples qui possèdent une traduction du livre de Job, ces tableaux de la nature orientale ont produit une impression profonde : « Le Seigneur marche sur les sommets de la mer, sur le dos des vagues soulevées par la tempête. – L’aurore embrasse les contours de la terre et façonne diversement les nuages comme la main de l’homme pétrit l’argile docile. » Nous y voyons “ l’air pur, quand viennent à souffler les vents dévorants du sud, étendu comme un métal en fusion sur les déserts altérés. ” » (Alex. De Humboldt.)"
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Le tonnerre est souvent appelé dans l’Écriture ⟦la voix de Dieu⟧."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Il considère tout ce qui se passe sous le ciel. – ⟦Sa lumière⟧ ; c’est-à-dire les éclairs qui accompagnent le tonnerre."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Après lui⟧. Partout où il va, des bruits effrayants annoncent sa présence. Selon d’autres : ⟦Après l’éclair⟧, qui est représenté dans le verset précédent par le mot ⟦lumen⟧ ; mais ce mot étant du genre neutre, ⟦eum⟧ qui est du masculin ne saurait s’y rapporter. – ⟦On ne pourra la comprendre⟧ ; on ne pourra rien dire de certain et d’incontestable sur la cause, sur le lieu et sur les circonstances du tonnerre."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Ses fortes ondées⟧ ; littér. ⟦Les ondées de sa force⟧ ; ce genre de construction est assez usité dans le style biblique."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Qui met un sceau⟧, etc. Nous sommes tous comme les esclaves de Dieu, qui a gravé, pour ainsi dire, dans la main de chaque homme son emploi, sa qualité et son rang, son engagement. Cette coutume d’imprimer des marques aux esclaves, est connue dans toute l’antiquité, et on la pratique encore aujourd’hui dans l’Orient. Comparer à Isaïe, 44, 5 ; Ézéchiel, 9, 6 ; Apocalypse, 7, 3 ; 13, 16. Chez les Romains, on imprimait avec un fer chaud une certaine marque aux soldats qu’on enrôlait. Voir ⟦Veget⟧., liv. I, chap. VIII ; liv. II, chap. V. Éliu peut donc faire ici allusion à cet ancien usage, pour montrer notre dépendance du Seigneur. Cependant d’autres expliquent ce passage dans le sens que Dieu, pendant les orages, ferme la main des hommes et la scelle, en quelque sorte, pour les empêcher de travailler à la terre, et qu’ils reconnaissent que toutes leurs œuvres ne se font que par l’ordre du Seigneur."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦D’Arcturus⟧, la constellation de la grande Ourse."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Dans une tribu⟧ étrangère, où Dieu est inconnu. – ⟦Dans sa terre⟧, dans une terre qui est à lui, où il a ses adorateurs. Comparer à Psaumes, 68, 10. – ⟦Lieu de sa miséricorde⟧ ; c’est-à-dire lieu où il veut répandre sa miséricorde."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Les sciences parfaites⟧, qui sont nécessaires pour comprendre les phénomènes relatifs aux nuées."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Comme s’ils avaient été coulés en bronze⟧, c’est-à-dire comme des miroirs de bronze, car c’est le sens de l’original. Les miroirs ne sont mentionnés dans l’Écriture que dans ce passage et Exode, 38, 8. Tous les miroirs des anciens étaient en métal ; c’est ce qui explique la comparaison renfermée dans ce verset. On a trouvé en Égypte un grand nombre de miroirs antiques. Ils sont fabriqués avec un métal composé principalement de cuivre. L’habileté des Égyptiens à mélanger les métaux était telle qu’on a pu rendre leur pouvoir réflecteur à quelques-uns de ceux qui ont été découverts à Thèbes, quoiqu’ils fussent ensevelis dans la terre depuis des siècles."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Absorbé⟧ ; accablé par la grandeur du sujet et le poids de la majesté de Dieu."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Du temps de Job, de Moïse, de Salomon, et encore longtemps depuis, l’or venait du côté de la Colchide, de l’Arménie, du pays d’Ophir, qui sont tous au septentrion de la Judée et de l’Idumée, et qui sont ordinairement désignés dans l’Écriture sous le nom de ⟦pays du nord⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/38": {
+   "1": [
+    [
+     "",
+     "* IVe partie : Apparition et discours de Dieu, du xxxviii-xli. – Ce que Job avait si ardemment souhaité, voir Job, 13, 22, arrive enfin : Dieu apparaît. Le mystère de la souffrance n’a pas encore été complètement éclairci. Il est démontré que la thèse des trois premiers adversaires de Job est insoutenable ; il est établi que les idées de Job ne sont pas non plus toutes également justes ; cependant Éliu lui-même n’a pas dit le dernier mot. Les souffrances du saint patriarche ont eut pour but de manifester la sincérité de sa vertu et de démontrer que la fidélité au devoir peut subsister dans la mauvaise comme dans la bonne fortune, mais aucun des interlocuteurs ne l’a soupçonné, et, à vrai dire, ce but ne pouvait être connu que par une révélation. À Dieu seul il appartient de trancher le différend ; lui seul peut distribuer à chacun le blâme et l’éloge, déclarer Job innocent, tout en lui reprochant les excès de parole dans lesquels il s’est laissé entraîner ; faire sentir à ses trois amis leur dureté et leur opiniâtreté. Il semble que Dieu ne saurait intervenir sans s’abaisser, et cependant comme il apparaît en maître souverain ! Il ne se justifie pas, il ne dit pas un seul mot pour expliquer sa conduite, il dédaigne de parler des questions spéculatives qui ont été l’objet du débat ; il a fait résoudre le problème en tête du livre par l’écrivain inspiré, qui nous a découvert le secret divin dans le prologue. Maintenant les choses se passent tout autrement que Job ne l’avait imaginé, quand il réclamait la présence de Dieu. Surpris, accablé par les questions que son Seigneur lui adresse, il comprend quelle a été sa présomption et son imprudence, il s’humilie et se tait. Dieu veut nous rappeler notre ignorance, nous apprendre à nous abaisser devant lui et à reconnaître que la véritable sagesse consiste à ne pas tenter de pénétrer ce qui est impénétrable. Comment pourrions-nous sonder les plans du Seigneur et scruter ses desseins, puisqu’il est si grand et que nous sommes si petits ?"
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* Discours de Dieu, xxxviii-xli. – Il se divise en trois parties. La première renferme la description des phénomènes de l’ordre physique, la seconde la description du règne animal, la troisième celle de deux animaux particulièrement remarquables, l’hippopotame et le crocodile. La première et la seconde partie sont à peu près d’égale longueur, chapitre xxxvii, 1-38 ; xxxvii, 39-xxxix, 30 ; la troisième a près du double de longueur, xl-xli. – Ire partie, xxxvii, 1-38. – 1o Dieu interroge Job. Lui qui veut disputer avec le Tout-Puissant, a-t-il assisté à la création, à l’emprisonnement de l’océan et à l’asservissement de la lumière 2-15 ? – 2o A-t-il découvert le secret des mystères de la nature, 16-30, et – 3o, en particulier des lois qui régissent les astres 31-38 ?"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Ceins⟧, etc. Ceindre ses reins se disait chez les anciens Hébreux d’un homme qui entreprend un voyage, ou qui va au combat. – ⟦Et tu me répondras⟧ ; littér. et par hébraïsme : ⟦Et réponds-moi⟧."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Les fils de Dieu⟧ ; c’est-à-dire les anges. Comparer à Job, 1, 6."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Son lieu⟧ ; le lieu où elle doit naître."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦As-tu tenu, en les ébranlant, les extrémités de la terre⟧, comme on saisit les deux bords d’un manteau ou d’un tapis pour le secouer."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Elle ; c’est-à-dire la terre. Cette explication, donnée par beaucoup d’interprètes, paraît la plus simple, la plus naturelle et la mieux liée à ce qui précède ; mais alors il faut supposer que dans la Vulgate, le substantif ⟦signaculum⟧ est mis pour l’adjectif ⟦signatorium⟧, sorte d’hébraïsme qu’elle imite d’ailleurs assez souvent. Le sens de ce passage expliqué grammaticalement de cette manière sera donc que la terre, après que les méchants en auront disparu, reprendra son ancienne forme, comme une terre molle reprend la sienne, après qu’on y a appliqué un cachet, parce qu’elle n’a pas assez consistance pour conserver l’empreinte du cachet. – ⟦Un vêtement⟧ magnifique, splendide ; c’est le sens de l’hébreu. – * ⟦Une terre molle de cachet⟧. Les Orientaux se servent encore aujourd’hui, en guise de cire à sceller, d’une argile particulière."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Alors⟧ ; quand j’ai créé toutes ces choses."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Dieu tient la foudre, la neige, la grêle, les vents, la tempête, comme des armes toutes prêtes à agir contre ses ennemis. Comparer à Psaumes, 32, 7 ; 134, 7 ; Jérémie, 10, 13 ; 50, 25."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "⟦Empliras-tu l’âme⟧ ; c’est-à-dire rassasieras-tu la faim. – IIe partie du discours de Dieu, du xxxviii, 39-xxxix, 35. Description du règne animal. – 1o Nourriture du lion et du corbeau, enfantement de la biche, du chapitre xxxviii, 39-xxxix, 4. – 2o Comparaison des animaux domestiques avec les animaux sauvages, du buffle avec le bœuf, de l’onagre avec l’âne, xxxix, 5 à 12. – 3o Description de l’autruche, 13-18 ; – 4o du cheval, 19-25 ; – 5o de l’aigle, 26-30. – Après ce tableau de sa puissance, Dieu demande à Job s’il va lui répondre. Job confesse qu’il a parlé avec légèreté et qu’il aurait dû se taire, 31-35."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Voir Psaumes, 146, 9."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/39": {
+   "1": [
+    [
+     "",
+     "* Dans l’original, le premier animal est nommé littéralement grimpeur de rochers, c’est-à-dire chèvre sauvage, bouquetin, sorte de chamois semblable à celui de la Suisse et des Alpes Tyroliennes, qui habite les endroits les plus escarpés."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Les mois de leur conception ; c’est-à-dire les mois qui se sont écoulés depuis le moment où elles ont conçu leur fruit.⟧"
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦L’onagre⟧. Cet animal est très célèbre en Orient à cause de la rapidité de sa course, et c’est de cette qualité qu’il paraît tirer son nom oriental. On assure qu’aucun cavalier ne peut l’atteindre. Les poètes orientaux comparent à un troupeau d’onagres un escadron de cavaliers qui passent avec la rapidité de l’éclair. C’est un animal très sauvage, d’un roux cendré, à longues oreilles, qui vit en troupes dans les déserts."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Une terre de sel⟧ ; c’est un terrain rempli de nitre, inculte, stérile."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Un rhinocéros⟧. Dans l’original ⟦reem⟧. Le nom de cet animal est diversement traduit. Les Septante l’ont rendu par licorne ; Aquila et la Vulgate par rhinocéros ; d’autres par oryx, espèce d’antilope ; Schultens, Gesenius, par buffle. Les questions qui se rapportent au ⟦reem⟧, 9-12, et l’opposition qui est établie entre cet animal et le bœuf domestique prouvent qu’il s’agit du bœuf sauvage ou du buffle."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦À tes traits⟧ ; aux traits de ta charrue. – ⟦Après toi⟧ ; en labourant, les animaux vont devant le laboureur, et en hersant. – ⟦Vallons⟧ ; c’est-à-dire ⟦sillons⟧, comme ont traduit les Septante."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* Littéralement dans l’original : L’aile de l’autruche bat avec allégresse ; est-ce l’aile pieuse (de la cigogne qu’on appelle pieuse à cause de sa tendresse pour ses petits) ? Non ; est-ce l’aile prenant l’essor (ou l’aile de l’épervier) ? Non, car elle ne vole pas."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* Les naturalistes et les voyageurs rapportent sur ce point des choses contradictoires. Si l’autruche ne néglige pas entièrement ses œufs, il paraît du moins certain qu’elle en prend peu de soin, surtout dans les jours qui suivent la ponte, et qu’elle les abandonne toujours quand elle est poursuivie par les chasseurs."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* L’autruche fait son nid dans un trou qu’elle creuse dans le sable. Les œufs mal enterrés ou dispersés sont souvent la proie des chacals et des hyènes."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "L’autruche travaille en vain, en pondant des œufs, en les plaçant dans un nid, en les couvant même pour un temps, puisqu’après cela elle les abandonne sans y être forcée par aucun motif de crainte. Si quelquefois les autres oiseaux quittent leur nid, c’est ou parce que leurs œufs ont été refroidis, ou qu’on a dérangé leur nid, ou qu’on les en a chassés et qu’on les a effarouchés. Mais l’autruche abandonne ses œufs, sans y être obligée par aucune de ces raisons."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "On sait que l’autruche est un animal oublieux et stupide. C’est ainsi que la dépeignent les naturalistes. – Plus sot qu’une autruche, dit un proverbe arabe."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Elle se rit⟧ ; etc. Pline dit (liv. X, chap. I) que, lorsque l’autruche est poursuivie par les chasseurs, elle étend ses ailes dont elle s’aide, comme de voiles, pour courir, et qu’elle court ainsi avec une vitesse qui approche du vol le plus rapide. Diodore de Sicile ajoute (liv. II) qu’en courant elle lance des pierres avec ses pieds par derrière si violemment que souvent elle tue les chasseurs. – Les naturalistes confirment ces détails. « La course des autruches est très rapide, dit l’un d’eux. Les lévriers les plus agiles ne peuvent les atteindre. L’Arabe lui-même, monté sur son cheval, est obligé de recourir à la ruse pour les prendre, en leur jetant adroitement un bâton dans les jambes. Dans leur fuite, elles lancent derrière elles des cailloux comme des traits contre ceux qui les poursuivent. »"
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Environneras-tu⟧, etc. ; c’est-à-dire peux-tu donner au cheval le hennissement qu’il fait retentir autour de son cou ? – * Rollin dit de la description du cheval : « Chaque mot demanderait d’être développé, pour en faire sentir la beauté… Les armées sont longtemps à se mettre en ordre de bataille… Tous les mouvements sont marqués par des signaux particuliers. Cette lenteur importune le cheval. Comme il est prêt au premier son de trompette, il porte avec impatience qu’il faille avertir tant de fois l’armée. Il murmure en secret contre tous ces délais, et ne pouvant demeurer en place, ni aussi désobéir, il bat continuellement du pied et se plaint en sa manière qu’on perde inutilement le temps à se regarder sans rien faire. Dans son impatience, il compte pour rien tous les signaux qui ne sont point décisifs et qui ne font marquer que quelque détail dont il n’est point occupé. Mais quand c’est tout de bon, et que le dernier coup de trompette annonce la bataille, alors toute la contenance du cheval change. On dirait qu’il distingue, comme par l’odorat, que le combat va se donner, et qu’il a entendu distinctement l’ordre du général, et il répond aux cris confus de l’armée par un frissonnement qui marque son allégresse et son courage. Qu’on compare les admirables descriptions qu’Homère et Virgile ont faites du cheval, on verra combien celle-ci est supérieure. »"
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦La gloire de ses naseaux⟧, etc. Le souffle si fier de ses narines répand la terreur. Un cheval, animé et échauffé, montre une certaine audace par le souffle de ses narines, qui inspire de la crainte à ceux qui le voient."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦Étendant ses ailes vers le midi⟧. Ce mot fait allusion à l’habitude qu’a d’émigrer l’oiseau dont il est question, le ⟦net⟧. Le sens de ce mot n’est pas certain, mais il désigne incontestablement un oiseau de passage."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Partout où est un cadavre⟧. L’aigle ordinaire ne se nourrit pas de cadavres, mais il en existe une espèce qui les dévore volontiers. De plus, tous les aigles mangent les corps morts, avant qu’ils aient commencé à se corrompre."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/40": {
+   "1": [
+    [
+     "",
+     "* IIIe partie, xl-xli. – Pour lui faire reconnaître encore davantage son néant, Dieu continue : – 1o Que Job montre sa sagesse en maîtrisant ce qu’il y a de plus indomptable au monde. Mais il n’est pas même en état de dompter Béhémoth, c’est-à-dire l’hippopotame, qu’on rencontre dans les eaux du Nil, en Égypte, où on l’appelait ⟦péhémouth⟧, nom devenu, en hébreu, ⟦Béhémoth⟧, c’est-à-dire « les bêtes ou le grand animal », xl, 2-19. – 2o Il ne peut dompter non plus Léviathan, mot qui désigne le crocodile ; combien moins peut-il donc lutter contre Dieu, du chapitre 40, verset 20 au xli, 3. – 3o Puissance redoutable et beauté de Léviathan, xl, 4-13. – 4o Tableau de sa supériorité et de sa souveraineté incontestée dans son royaume, vers. 14-26. – Les chapitres xxxviii, et xxxix, avaient parlé des animaux de la terre et des animaux de l’air ; la description se termine ainsi par les animaux aquatiques ou amphibies, par les deux animaux les plus singuliers de l’Égypte."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Ceins tes reins⟧. Voir Job, 38, 3."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Semblable⟧ à celle de Dieu."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Béhémoth⟧ ; à la lettre, bêtes d’une énorme grosseur, est ici un pluriel d’excellence. Quant à l’animal particulier que ce mot désigne, c’est la ⟦baleine⟧, selon les anciens interprètes ; l’éléphant, selon quelques modernes ; mais Bochart semble avoir prouvé qu’on doit l’entendre de l’⟦hippopotame⟧. Les Pères de l’Église appliquent au démon ou aux méchants animés de son esprit ce qui est dit ici de Béhémoth. – * Le nom de Béhémoth est hébreu, mais il a été vraisemblablement choisi à cause de sa ressemblance avec le mot égyptien ⟦Pehemouth⟧, l’hippopotame, littéralement le bœuf d’eau, composé de ⟦p⟧, article, ⟦ehe⟧ bœuf, et ⟦mout⟧ eau. Il se nourrit d’herbe comme le bœuf. Ce trait est relevé parce qu’il est surprenant dans un animal qui vit dans l’eau. C’est parce qu’il est herbivore que cet animal est malfaisant. Il ravage pendant la nuit les récoltes sur les bords du Nil."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* Plusieurs commentateurs ont cru reconnaître l’éléphant dans Béhémoth. Le trait que nous avons ici : ⟦sa vertu dans le nombril de son ventre⟧ convient parfaitement à l’hippopotame, mais non point à l’éléphant dont la peau du ventre est assez tendre. À 1 Machabées, 6, 46, Éléazar, tue un éléphant en lui perçant le ventre."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "* La queue de l’hippopotame est petite mais forte."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* Les os de l’hippopotame sont d’une extrême dureté, quoiqu’ils soient minces comme doivent l’être ceux d’une bête destinée à nager dans l’eau."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Le commencement⟧, etc. ; un chef-d’œuvre de la puissance de Dieu. – ⟦Celui qui t’a fait⟧, etc. ; c’est-à-dire Dieu seul qui l’a fait est capable de l’attaquer, de le vaincre et de le tuer ; ou selon d’autres (qui traduisent par le passé le futur du texte hébreu et de la Vulgate) : Dieu son créateur lui a donné son glaive, c’est-à-dire des dents tranchantes. L’hippopotame a des dents de la forme d’un sabre recourbé, harpé ; et l’éléphant, outre ses dents, a une trompe pour défense. – * Tous les commentateurs reconnaissent aujourd’hui dans ce glaive les dents de l’hippopotame. « Avec ses dents, dit Wood, l’hippopotame peut couper l’herbe aussi régulièrement qu’avec une faux. » Ces dents, dit l’abbé Prévot, dans son ⟦Histoire des voyages⟧, « sont plus dures et plus blanches que l’ivoire. » Aussi les emploie-t-on volontiers comme dents artificielles."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Là⟧ ; près de lui, autour de lui. – * L’hippopotame va paître sur les collines qui bordent le Nil dans l’Égypte supérieure. Tous les animaux des champs se jouent autour de lui. Comme il est herbivore et non carnivore, les autres animaux n’ont point à le redouter."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Allusion aux crues du Nil. Le Jourdain désigne ici, non le Jourdain de Palestine, mais le Nil."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦On prendra, on percera⟧, littér. et par hébraïsme, ⟦il prendra, il percera⟧. On emploie souvent en hébreu un verbe actif d’une manière impersonnelle."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Léviathan⟧ ; c’est le crocodile, selon l’opinion commune. Voir Job, 3, 8. Les Pères expliquent allégoriquement du démon ce qui est dit dans ce récit de ⟦Léviathan⟧. – * Léviathan est moins un nom spécial qu’un nom générique. Étymologiquement, il signifie une chose qui se replie en guirlande, un serpent. Ici, il est appliqué au crocodile."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* Un passage du ⟦Voyage à la recherche des sources du Nil⟧, de J. Bruce, nous donne un excellent commentaire de ce verset. Ce voyageur raconte que les pêcheurs des bords du Nil, quand ils prennent un poisson, le tirent à terre, lui passent un anneau de fer dans les branchies et le rejettent dans le fleuve, après lui avoir fait passer dans l’anneau une corde qui est solidement attachée au rivage. « Ceux qui désirent du poisson l’achètent ainsi vivant. Nous en achetâmes deux et le pêcheur nous en montra dix ou douze autres qui étaient ainsi prisonniers dans l’eau. »"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Pour tes servantes⟧ ; c’est-à-dire pour amuser tes servantes. – * Dans l’Égypte supérieure, au rapport d’Hasselquist, les crocodiles dévorent très souvent les femmes qui viennent puiser de l’eau dans le Nil, et les enfants qui jouent sur le bord du fleuve."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Des amis⟧, etc. Tes amis découperont-ils le Léviathan sur ta table, ou des marchands en feront-ils trafic ? – * Ou plutôt, les associés, les pêcheurs qui s’unissent ensemble pour la pêche. – Quoique le crocodile fût sacré dans quelques parties de l’Égypte, à Éléphantine et à Apollinopolis, on le salait, et on le vendait par morceaux, mais on ne pouvait le faire souvent, parce que comme l’indique le verset 26, il était très difficile de le prendre. – ⟦Des marchands⟧, en hébreu ; les Chananéens ou Phéniciens qui étaient des marchands si fameux que leur nom étaient devenu synonyme de marchands."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* Dans le texte original : ⟦Transperceras-tu sa peau avec des dards, et lui enfonceras-tu le harpon dans la tête ?⟧ Harponnait-on déjà le crocodile au temps de Job ? Ce verset semble prouver le contraire, ou au moins l’inefficacité du procédé. D’ailleurs encore aujourd’hui le harpon est généralement sans résultat, à moins qu’il ne frappe l’animal juste entre le cou et la tête ou dans le ventre. Les balles glissent sur ses écailles sans les entamer."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦Mets sur lui⟧, etc. Si tu l’attaques, tu te souviendras du combat par les nombreuses et sanglantes blessures que tu y auras reçues et tu n’oseras pas en parler."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Son espoir le trompera⟧ ; c’est-à-dire l’espoir de celui qui voudra le prendre sera trompé ; Léviathan, furieux, se précipitera au fond de la mer, à la vue de tout le monde."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/41": {
+   "1": [
+    [
+     "",
+     "⟦Je ne suis⟧, etc. Pour moi (c’est toujours Dieu qui parle) qui connais la force extraordinaire de Léviathan, je ne le susciterai pas contre les hommes par un esprit de cruauté. Je le pourrais, si je voulais ; car qui oserait résister à mon simple regard ?"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Si cependant quelqu’un me résiste, ⟦je ne l’épargnerai pas, malgré⟧, etc."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Qui découvrira⟧, etc. Dieu reprend la description de Léviathan."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Les portes de son visage⟧ sont l’entrée de ses mâchoires. La gueule du crocodile est si vaste, qu’il dévore et avale aisément un homme. – * Della Valle raconte qu’un crocodile qui n’avait cependant que 25 palmes de long, coupa en deux une pelle de fer qu’on lui mit dans la mâchoire."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Ses yeux sont comme les paupières de l’aurore⟧. Les yeux du crocodile sont en égyptien le signe hiéroglyphique qui désigne l’aurore."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* Lorsque le crocodile, après un long séjour dans l’eau reparaît à sa surface, il semble vomir de la fumée et du feu. Bartram raconte dans ses ⟦Voyages⟧ (⟦Travels through North and South Carolina⟧, Philadelphie, 1791, p. 116), que pendant qu’il remontait l’Alatamaha dans la Floride occidentale, cherchant un soir à terre un endroit commode pour prendre son repas, il aperçut un crocodile qui sortait avec bruit du milieu des roseaux pour se jeter dans un petit lac. « Il enfla son corps monstrueux et agita sa queue dans les airs. Une épaisse fumée s’élança de ses naseaux largement ouverts avec un bruit qui fit presque trembler la terre. » Et plus loin : « D’abord il nage avec la rapidité de l’éclair, mais il ralentit peu à peu sa marche, jusqu’à ce qu’il atteigne le milieu du fleuve. Là il s’arrête, et aspirant tout à la fois l’air et l’eau par sa large gueule, son corps devient énorme et pendant un moment on entend un grand bruit dans son gosier. Puis, tout d’un coup il fait rejaillir avec fracas de sa bouche et de son nez une vapeur qui produit comme un nuage de fumée. »"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Et elles ne se porteront⟧, etc. Les foudres que Dieu lancera sur lui ne manqueront pas de l’atteindre. Tout fort, tout robuste, tout terrible qu’il est, le crocodile ne saurait résister à la main toute-puissante de Dieu."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Des anges⟧ ; ou plutôt ⟦des forts⟧, comme le porte le texte hébreu ; c’est-à-dire des grands, des hommes puissants. Ainsi, lorsque le crocodile paraîtra hors de l’eau, les hommes les plus puissants, les plus considérables du pays, seront saisis de frayeur et d’épouvante. – ⟦Ils se purifieront⟧ de leurs péchés, en faisant pénitence."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Lorsque le glaive⟧, etc. ; c’est-à-dire, si on veut le percer du glaive, le glaive, la lance, la cuirasse, ne pourront rien contre lui."
+    ],
+    [
+     "",
+     "* « La nature a pourvu à la sûreté des crocodiles en les revêtant d’une armure presque impénétrable ; tout leur corps est couvert d’écailles, excepté le sommet de la tête, où la peau est collée immédiatement sur l’os… Ces écailles carrées ont une très grande dureté et une flexibilité qui les empêche d’être cassantes ; le milieu de ces lames présente une sorte de crête dure qui ajoute à leur solidité. » (Lacèpède.) Thévenot, compare le dos du crocodile, à cause de ces pointes, à une porte qui serait toute garnie de clous de fer et si dure qu’aucune lance ne pourrait la percer. « Les écailles du crocodile sont à l’épreuve de la balle, à moins que le coup ne soit tiré de très près ou le fusil très chargé. Les nègres s’en font des bonnets, ou plutôt des casques, qui résistent à la hache. » (Labat.)"
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Sous lui⟧, etc. Il s’élèvera si fort au-dessus des eaux que les ⟦rayons du soleil seront au-dessous de lui⟧. – ⟦Il fera son lit⟧ ; c’est le seul sens que puisse comporter la Vulgate, et même le texte hébreu, qu’elle a rendu avec une rigoureuse fidélité. – ⟦Sur l’or comme la boue⟧. Le corps du crocodile étant couvert d’écailles carrées ou de boucliers osseux, cet animal peut se coucher sur un dur métal comme un sur une terre molle."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦La profonde mer⟧. Le crocodile se tient ordinairement dans les eaux douces ; mais il ne faut pas oublier que le Nil est appelé dans l’Écriture ⟦mer⟧, à cause de sa grandeur et de ses inondations réglées, et qui durent si longtemps, et que dans le style des Hébreux tous les grands amas d’eaux, les lacs, les étangs, portent le nom de ⟦mers⟧. – * Plusieurs voyageurs affirment que le crocodile communique aux eaux qu’il habite une forte odeur de musc, et quelques commentateurs pensent que c’est pour ce motif que le fleuve dans lequel il nage est comparé ici à un vase de parfums en ébullition. « Le crocodile, dit Rüppel, à quatre glandes à musc. Elles communiquent à sa chair une odeur désagréable qui a empêché beaucoup d’Européens qui l’ont goûtée d’en manger. Les Berbères se servent de ce musc comme pommade pour les cheveux."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Derrière lui⟧, etc. La rapidité et le mouvement du crocodile dans l’eau sont tels, qu’il laisse des traces de son passage par un long sillon d’écume et par la blancheur de l’eau semblable aux cheveux blancs d’un vieillard. – ⟦Paraîtra ; sera estimé, regardé⟧ ; littér. et par hébraïsme, ⟦estimera, regardera⟧. Voir, sur cet hébraïsme, Job, 40, 19."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Les fils de l’orgueil⟧ ; hébraïsme, pour ⟦les orgueilleux, les superbes⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jb/42": {
+   "1": [
+    [
+     "",
+     "* Réponse de Job, xlii, 1-6. – La seconde réponse de Job à Dieu est courte, mais complète, xlii, 1-6. Il savait que Dieu était grand et que sa conduite est incompréhensible, mais il ne le sentait pas assez ; il confesse qu’il a eu tort de vouloir se mesurer présomptueusement avec Dieu et il le prie de lui pardonner. La discussion se termine donc comme cela devait être, par la victoire complète de Dieu, victoire avouée et acceptée de l’homme qui ne peut en remporter lui-même d’autre que celle-là : reconnaître son néant en présence de son créateur."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* Ve partie : Épilogue, xlii, 7-16. – L’épreuve de Job est maintenant finie. Il a déjoué, sans le savoir, le plan de Satan : – 1o Dieu proclame son innocence devant ses amis, et leur injustice n’est pardonnée que par son intercession, 7-9. – 2o Job lui-même est récompensé : il saura que l’épreuve bien supportée devient une source de bonheur ; il reçoit le double des biens qu’il avait perdus, versets 10-15. – 3o Il en jouit 140 ans et meurt plein de jours, verset 16."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ce passage condamne formellement les hérétiques, qui s’élèvent contre l’intercession des saints reconnue par l’Église catholique, et qui prétendent qu’elle déroge à l’unique médiateur qui est Jésus-Christ. Car on voit ici Job établi de Dieu même, intercesseur, et en quelque sorte médiateur entre ses amis et Dieu irrité contre eux. On ne conçoit pas comment l’invocation ou l’intercession des saints, que l’Église catholique nous enseigne, déroge davantage à la médiation de Jésus-Christ. – ⟦J’accueillerai sa face⟧ ; hébraïsme pour : ⟦Je l’accueillerai, je l’écouterai favorablement⟧."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Job, en priant pour ses amis, selon l’ordre que Dieu lui en a donné, s’humilie lui-même en sa présence, et son humiliation, jointe à cette charité qui le portait à intercéder pour ceux qui l’avaient outragé, lui fit mériter pour récompense une grande augmentation dans tous ses biens. Mais, comme le remarque saint Augustin, (Epist. CXL §26), c’eût été peu de chose pour Job que de recevoir temporellement le double de ce qu’il avait possédé auparavant, pour récompense de cette admirable fermeté avec laquelle il avait souffert une si terrible épreuve de sa vertu. C’est donc principalement la béatitude de l’autre vie que le Saint-Esprit a voulu nous figurer par cette prospérité beaucoup plus grande que la première dont le Seigneur récompensa sa fidélité."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Le mot ⟦pain⟧, dans la langue des Hébreux, se prend très souvent pour ⟦nourriture, aliment⟧ en général, et l’expression ⟦manger du pain⟧, ou ⟦manger le pain⟧, signifie simplement ⟦manger, prendre de la nourriture, faire un repas⟧. – ⟦Secouèrent la tête sur lui⟧. Voir, pour le vrai sens de cette locution, Job, 16, 5."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Et leur père leur donna⟧, etc. ; c’est-à-dire que Job donna à ses filles leur part dans son héritage comme à ses fils. L’auteur du livre de Job, qui était Hébreu, fait cette remarque, parce que dans sa nation les filles n’héritaient pas, quand elles avaient des frères (voir Nombres, 27, 8). L’usage contraire était établi dans l’Arabie, nous le voyons confirmé par Mahomet dans le Coran. On voit la même chose parmi les Romains, dans les lois des douze Tables et dans leurs lois civiles."
+    ]
+   ]
+  }
+ }
+}

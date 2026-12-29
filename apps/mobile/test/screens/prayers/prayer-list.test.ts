@@ -40,5 +40,7 @@ test('listTextSources rend les passages de chaque prière, dans l’ordre où il
 test('chaque dévotion a son nom et son adresse', () => {
   const addresses = DEVOTION_LINKS.map(({ address }) => address);
   expect(new Set(addresses).size).toBe(addresses.length);
-  expect(DEVOTION_LINKS[0].title).toBe('Chapelet');
+  expect(DEVOTION_LINKS.map(({ title }) => title)).toEqual([
+    ...['Chapelet', 'Angélus et Regina cæli', 'Nouvelle neuvaine'],
+  ]);
 });

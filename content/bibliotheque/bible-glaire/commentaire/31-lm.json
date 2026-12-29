@@ -1,0 +1,472 @@
+{
+ "documents": {
+  "commentary/vigouroux/lm": {
+   "introduction": [
+    "Les Lamentations portent en hébreu le nom de ⟦’ékâh⟧, « comment », par lequel elles commencent, et qui semble avoir été comme une sorte de terme consacré pour le début d’une élégie. Les Septante substituèrent à ce mot initial, comme ils l’avaient fait pour le Pentateuque, un titre plus significatif, et les désignèrent sous le nom de ⟦threnoi⟧. Notre dénomination, les Lamentations, n’est que la traduction du grec. C’était un vieil usage de faire des élégies sur la mort des personnes aimées ; il fut étendu aux malheurs publics. Jérémie déplora dans ses Lamentations la ruine de Jérusalem et du temple, comme il avait déploré auparavant la mort de Josias.",
+    "Les Lamentations se composent de cinq petits poèmes ou élégies distinctes, correspondant aux cinq chapitres de la Vulgate.",
+    "Les quatre premiers chapitres sont des pièces alphabétiques, c’est-à-dire que chaque verset commence par une des lettres de l’alphabet hébreu dans le texte original. La troisième élégie a cela de particulier, que la lettre initiale caractéristique reparaît trois fois, ce qui a fait diviser le iiie chapitre en 66 versets au lieu de 22, qu’on compte dans les deux premiers. La cinquième élégie n’est pas alphabétique, mais elle se compose également de 22 versets.",
+    "Peu de livres ont obtenu aussi efficacement que les Lamentations de Jérémie le but que s’était proposé leur auteur. Que d’infortunés ont trouvé dans l’expression des douleurs du Prophète un adoucissement à leurs propres douleurs ! Elles séchèrent sans doute plus d’une fois les larmes des captifs, sur les bords des fleuves de Babylone, et quand ils furent de retour dans leur patrie, ce fut le livre des souvenirs, qui leur rappelait leurs maux passés. Chaque année, le 9 ab (juillet), on jeûna et on lut dans les synagogues, au milieu des larmes, les Lamentations de Jérémie, en mémoire de ces mauvais jours. Et plus tard, quand la grande victime, l’agneau de Dieu qui devait effacer les péchés du monde, eut été immolée sur le Calvaire, l’Église, pour célébrer les mystères de la passion et de la mort de Notre-Seigneur, adopta les chants lugubres du Prophète : pendant la Semaine-Sainte, on entend retentir dans toutes les églises du monde catholique les accents plaintifs de Jérémie, déplorant un malheur plus grand que celui de la ruine de Jérusalem et du temple, le supplice d’un Dieu, mis à mort par ceux qu’il était venu racheter."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Jérémie déplore la désolation de Jérusalem, et annonce les vengeances de Jérusalem contre ceux qui se réjouissent du malheur de cette ville.",
+    "2": "Jérémie continue de déplorer la désolation de Jérusalem. Il exhorte Sion à gémir sans cesse et à exposer au Seigneur son afflication.",
+    "3": "Jérémie déplore sa propre misère. Il exhorte les enfants de Juda à retourner au Seigneur. Il expose au Seigneur ses souffrances et annonce la ruine de ses enfants.",
+    "4": "Jérémie déplore de nouveau la désolation de Jérusalem. Il annonce les vengeances du Seigneur contre l’Idumée et le rétablissement de Sion.",
+    "5": "Jérémie expose au Seigneur la misère de son peuple, et le conjure de rappeler ce même peuple à lui."
+   }
+  },
+  "commentary/vigouroux/lm/1": {
+   "1": [
+    [
+     "",
+     "ALEPH."
+    ],
+    [
+     "",
+     "a Ce préambule, qu’on lit dans les Septante, ne se trouve ni dans l’hébreu, ni dans chaldéen, ni dans le syriaque, ni dans les plus anciens et les meilleurs manuscrits de la version de saint Jérôme. L’édition de Sixte V l’a joint à la fin du chapitre lii de Jérémie comme si elle en faisait partie. Saint Bonaventure, suivi du plus grand nombre d’interprètes, soutient que ce n’est pas une écriture canonique, mais une simple addition qui vient des Grecs et qui n’a jamais été dans le texte original. – Quant aux mots aleph, beth, etc., ce sont les noms des lettres de l’alphabet hébreu, qui sont au nombre de vingt-deux, rangés dans leur ordre naturel."
+    ],
+    [
+     "",
+     "* Le Ier verset donne le ton de tout le morceau. La pensée qui frappe l’esprit du prophète, c’est la solitude dans laquelle il se trouve. La princesse, ⟦la maîtresse des nations⟧, est maintenant assise ⟦solitaire⟧, comme la ⟦Judæa capta⟧ qu’on voit plus tard sur les médailles romaines (Voir l’Appendice). Ses enfants lui ont été enlevés et elle est plongée dans la plus profonde misère."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Voir Jérémie, 13, 17. – ⟦Pleurant, elle a pleuré⟧ ; hébraïsme, pour elle a beaucoup pleuré."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Devenus maîtres⟧ ; littéralement ⟦en tête (in capite⟧)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Sabbats⟧ ; nom que les Hébreux donnaient à toutes les fêtes en général, à cause du repos qu’on y observait ; le mot ⟦sabbat⟧ signifie en effet ⟦repos⟧. On sait que les païens reprochaient ordinairement aux Juifs de faire de cette inaction, de cette paresse, comme ils l’appelaient, une partie de leur religion."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦L’ennemi a porté⟧, etc. Jérémie parle ici de ce qui arriva à la prise de Jérusalem, lorsque les soldats chaldéens portèrent leurs mains sacrilèges jusque dans le sanctuaire (voir Lamentations de Jérémie, 2, 7)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Leur âme⟧ ; hébraïsme pour leur personne."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦M’a vendangée⟧ ; m’a traitée comme une vigne vendangée, où on n’a rien laissé. – ⟦La colère de sa fureur⟧. Voir Jérémie, 4, 8."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Mes élus⟧ ; mes soldats choisis, d’élite. – ⟦Le Seigneur a foulé le pressoir⟧ ; pour en faire couler le vin de sa colère. Comparer à Isaïe, 63, 2-3 ; Joël, 3, 13 ; Apocalypse, 14, 19-20 ; 19, 15. – ⟦Pour la vierge⟧, etc. ; pour enivrer la vierge, etc. C’est le peuple de Juda, dans ce passage comme dans bien d’autres, qui est désigné sous le nom d’une vierge et d’une fille."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Voir Jérémie, 14, 17. – ⟦Qui devait faire revenir mon âme (convertens animam meam)⟧ ; lorsque la tristesse lui faisait abandonner mon corps ; qui devait me redonner la vie."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Le Seigneur est juste⟧ ; dans les maux dont il m’a affligé. – ⟦Parce que j’ai provoqué⟧ ; dans l’hébreu, ⟦je me suis révoltée, j’ai été rebelle⟧. – ⟦Sa bouche⟧ ; pour ⟦ce qui est sorti de sa bouche, sa parole, ses ordres, son commandement⟧ ; métonymie dont on a déjà pu remarquer plus d’un exemple."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Au-dehors⟧, etc. Hors de la ville, dans le pays, les Juifs étaient tués par les Chaldéens ; dans la ville ils mouraient par la famine et la peste."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Vendangez-les⟧. Voir, pour le sens de cette expression, le verset 12."
+    ]
+   ]
+  },
+  "commentary/vigouroux/lm/2": {
+   "1": [
+    [
+     "",
+     "Aleph Pour ce mot et les autres semblables, qui sont en tête des versets suivant, voy. I, a"
+    ],
+    [
+     "",
+     "* La seconde élégie peint surtout la destruction de la cité sainte et du temple, comme la première avait peint sa solitude actuelle. Elle remonte de l’effet à la cause."
+    ],
+    [
+     "",
+     "⟦Les ténèbres⟧, l’obscurité ; signifient souvent, dans la Bible, les malheurs, les calamités, une grande affliction. – ⟦L’escabeau de ses pieds⟧ ; c’est-à-dire son arche d’alliance, sont temple."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Il n’a épargné aucune⟧ ; littér. et par hébraïsme, ⟦il n’a pas épargné toutes⟧."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦La colère de sa fureur⟧. Voir Jérémie, 4, 8. – ⟦La corne⟧ ; la force, la puissance."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Sa tente⟧ ; sa demeure, c’est-à-dire son tabernacle, son temple."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Sa sanctification⟧ ; le lieu qu’il s’est consacré, son sanctuaire."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦L’avant-mur a gémi⟧ ; la petite muraille qui était placée devant le rempart est tombée."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦N’ont pas trouvé⟧ ; n’ont pas reçu. – Vision prophétique."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "* Signes de deuil et de désolation."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Mon foie⟧, etc. ; hyperbole, pour marquer une grande douleur. Comparer à Job, 16, 14."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "* ⟦Où sont le blé et le vin⟧. Les enfants, pendant le siège, meurent de faim ; ils demandent à leurs mères de la nourriture et elles ne peuvent leur en donner."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Pour te consoler⟧ ; littér. et par hébraïsme, ⟦et je consolerai⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Ont vu pour toi⟧, etc. ; ont eu pour toi des visions, etc. – ⟦Prophéties du malheur⟧. C’est la vraie signification du terme hébreu ⟦masçôth⟧ que la Vulgate a rendu ici par ⟦assumptiones⟧, et ailleurs par ⟦onera⟧, littér., ⟦charges, fardeaux⟧, et au figuré malheurs accablants. Voir Isaïe, 13, 1. Le sens de ce passage est donc : Tes prophètes t’ont trompée en te présentant comme fausses les prophéties qui t’annonçaient des malheurs, en te prédisant que tes ennemis seraient chassés de la Judée."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Ce verset commence par Phé, et le suivant par Aïn, contrairement à l’ordre alphabétique. Cette inversion, qui se remarque aussi dans les deux chapitres suivants, vient probablement de ce que quelque écrivain, voyant que le verset Phé se liait mieux par le sens que le verset Aïn, à celui qui commence par Samech, a cru pouvoir se permettre ce déplacement."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir Lévitique, 26, 14 ; Deutéronome, 28, 15. – ⟦Adversaires, ennemis⟧ ; ces deux mots réunis expriment des ennemis de toute espèce. Rien n’est plus commun dans les langues orientales que l’agglomération de plusieurs termes qui ont à peu près la même signification, pour donner à l’expression plus de force et d’énergie."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Jérémie, 14,17 ; Lamentations de Jérémie, 1, 16."
+    ]
+   ]
+  },
+  "commentary/vigouroux/lm/3": {
+   "1": [
+    [
+     "",
+     "Le chapitre 3 s’occupe principalement, quoique non exclusivement, de la désolation du Prophète lui-même."
+    ],
+    [
+     "",
+     "⟦Son indignation⟧ ; l’indignation du Seigneur."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Il a bâti autour de moi⟧ comme pour m’assiéger, ⟦il m’a environné⟧ et abreuvé d’amertume."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Des lieux ténébreux⟧ ; la prison où il fut mis pendant le siège de Jérusalem (voir Jérémie, 38, 6-7). – ⟦Les morts éternels⟧ ; ceux qui sont réellement dans le tombeau. Comparer à Psaumes, 48, 11 ; 142, 3."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Il a fermé mes voies avec des pierres de taille⟧ ; il m’a barré le chemin par un mur et m’a ainsi empêché de fuir et de me mettre en sûreté."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Les filles de son carquois⟧ ; ses flèches."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Il m’a enivré d’absinthe⟧. Voir Proverbes, 5, 4."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Elle a péri, ma fin (periit finis meus)⟧ ; ma fin est consommée, c’en est fait de moi ; ou bien, la fin de mes maux n’aura jamais lieu."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦L’excès commis contre moi⟧ ; la persécution que je souffre ; c’est le vrai sens de l’expression de la Vulgate ⟦transgressionis meæ⟧, expliqué par le texte original, les pronoms possessifs ayant en hébreu la signification passive aussi bien que la signification active. Les Septante portent aussi, ma persécution."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦J’en conserverai toujours la mémoire⟧ ; littér. et par hébraïsme, ⟦par la mémoire, je me remémorerai⟧."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Elles⟧ ; les bontés du Seigneur, mentionnées au verset précédent. – ⟦Se renouvellent⟧ ; littéralement sont nouvelles. Le latin porte nouveaux (⟦novi⟧), parce qu’en hébreu le mot bonté (hésed) est du masculin, et que l’auteur de la Vulgate se conforme quelquefois à la concordance hébraïque. – ⟦Au point du jour (diluculo)⟧ ; c’est-à-dire avec promptitude, avec empressement. – ⟦Votre fidélité⟧ dans vos promesses ; c’est le sens du texte original."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Il mettra⟧, etc. ; il se prosternera le visage contre terre."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "⟦D’après son cœur⟧. Ce n’est pas de son gré que Dieu châtie les hommes ; il y est forcé par leurs péchés. Comparer à Ézéchiel, 18, 23, 32 ; 33, 11."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "Voir Amos, 3, 6. – ⟦Qui a dit⟧, etc. ; qui oserait dire qu’une chose est arrivée sans l’ordre du Seigneur ?"
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "⟦La punition⟧, etc. Souvent dans l’Écriture le péché est mis pour la peine, le châtiment du péché."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Contrairement à l’ordre alphabétique, le mot Phé est mis avant Aïn (voir verset 49). Voir Lamentations de Jérémie, 2, 16."
+    ]
+   ],
+   "51": [
+    [
+     "",
+     "⟦À tourmenté⟧ ; maltraité ; sens qui paraît être celui de l’hébreu, et auquel peut être ramené le ⟦deprædatus est⟧ de la Vulgate. – ⟦Les filles de ma ville⟧ ; c’est-à-dire les vierges de Jérusalem (voir Lamentations de Jérémie, 1, 4, 18 ; 2, 10, 21), ou bien les villes de Juda dont Jérusalem était comme la mère."
+    ]
+   ],
+   "53": [
+    [
+     "",
+     "* ⟦Ma vie⟧, etc. Je suis tombé tout vivant dans une fosse, et l’on a fermé l’orifice avec une pierre pour que ne puisse pas être sauvé."
+    ]
+   ]
+  },
+  "commentary/vigouroux/lm/4": {
+   "1": [
+    [
+     "",
+     "* Le chapitre 4e semble d’abord reproduire les tableaux du 1er et du 2e, mais c’est pour faire luire un rayon d’espérance, en montrant dans le châtiment divin la source même de la régénération."
+    ],
+    [
+     "",
+     "⟦L’or ; les pierres du sanctuaire⟧ ; c’est-à-dire l’or réel qui éclatait dans Jérusalem et les pierres dont était construit le sanctuaire ; ou bien, selon d’autres, cet or représente les princes d’Israël (voir le verset 2), et les pierres du sanctuaire, les prêtres."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Les lamies⟧ ; hébreu : ⟦les chacals⟧. – ⟦Comme une autruche⟧. On dit qu’elle abandonne une partie de ses œufs dans le désert, voir Job, 39, 16."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Genèse, 19, 4. – ⟦Les hommes⟧, etc. Sodome périt uniquement par le feu du ciel. Voir Genèse, 19, 24-25."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Ses Nazaréens⟧. Les Nazaréens étaient très considérés parmi les Juifs, tant par leur consécration au Seigneur que par leur manière de vivre plus pure et plus innocente. Jésus-Christ lui-même a voulu porter le nom de Nazaréen (voir Matthieu, 2, 23). Voir sur leur consécration, Nombres, 6."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦La colère de son indignation⟧. Voir Jérémie, 4, 8."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦L’ennemi et l’adversaire⟧. Voir Lamentations de Jérémie, 2, 17."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Phé. Voir, sur le déplacement de ce mot, Lamentations de Jérémie, 2, 16."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Nos persécuteurs⟧, etc. ; allusion aux Chaldéens, qui poursuivirent avec une vitesse et une rapidité incroyables le roi Sédécias, lorsqu’il fuyait devant eux. Comparer à 4 Rois, 25, 4-5 ; Jérémie, 39, 5 ; 52, 8-9."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦L’esprit de notre bouche⟧ ; le souffle qui nous anime. – ⟦Le Christ, le Seigneur (Christus Dominus)⟧ ; selon l’hébreu, le Christ du Seigneur ; ce qui s’entend à la lettre de Sédécias, roi du peuple de Dieu, mais ce qui, dans un sens plus élevé, doit s’entendre de Jésus-Christ, le vrai Christ, le Fils unique de Dieu, pris et livré à la mort à cause de nos péchés."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Fille d’Édom⟧ ; c’est la nation des Iduméens. – ⟦La terre de Hus⟧ ; c’est-à-dire l’Idumée."
+    ]
+   ]
+  },
+  "commentary/vigouroux/lm/5": {
+   "1": [
+    [
+     "",
+     "* Prière dans laquelle Jérémie implore le secours de Dieu pour qu’il mette fin à tant de maux."
+    ],
+    [
+     "",
+     "* Ce titre ne se lit ni dans l’hébreu, ni dans le chaldéen, ni dans l’édition romaine des Septantes."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Notre héritage⟧ ; c’est-à-dire la terre de promission que vous avez donné à nos pères, et que nous possédions par un droit héréditaire. – ⟦Des ennemis, des étrangers⟧ ; les Chaldéens et les peuples voisins."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Nous avons donné⟧, etc. Nous avons fait alliance, mais vainement, avec l’Égypte et les Assyriens dont nous attendions du secours. – ⟦Afin de nous⟧, etc. ; afin de pouvoir assurer notre existence. – ⟦Pain⟧ ; comme on a déjà pu le remarquer, ce mot se prend dans la Bible pour toute sorte de nourriture."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Des esclaves⟧, etc. ; selon quelques-uns, ce sont les Chaldéens et les Égyptiens, également descendus de Cham, dont la postérité avait été condamnée à être l’esclave de Sem (voir Genèse, 9, 26) ; selon d’autres, les Iduméens, les Moabites et les Ammonites, peuples autrefois soumis aux Juifs ; enfin, suivant d’autres, ce sont les esclaves mêmes des Chaldéens, parce que c’était la coutume dans les maisons où il y avait un certain nombre d’esclaves, que l’un d’eux commandât aux autres."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Nos âmes⟧ ; hébraïsme pour ⟦nos personnes, nous⟧. – ⟦Pain⟧. Voir le verset 6. – ⟦Désert⟧ ; s’applique aussi dans le langage biblique aux plaines, aux campagnes. Au lieu de ⟦dans le désert⟧, l’hébreu porte ⟦du désert⟧, comme régime du mot ⟦glaive (gladii)⟧. Le sens de ce verset paraît donc être : Nous courions risque d’être tués, si nous allions chercher dans les campagnes désertes des fruits ou des herbes sauvages pour nous sustenter, parce que le pays était rempli d’ennemis et de pillards."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Les ardeurs de la faim⟧ ; c’est le sens de l’hébreu. Les Arabes disent aussi ⟦le feu de la faim⟧, les Grecs, ⟦une faim brûlante⟧, les Latins : ⟦une faim ignée (ignea fames)⟧ ; la Vulgate a traduit comme les Septante, ⟦tempêtes de la faim⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Des princes⟧, etc. Les Chaldéens, après avoir décapité les princes de Juda, les pendaient par les mains à des poteaux."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Sous le bois⟧ dont on les chargeait, ou avec lequel on les frappait."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Les portes⟧ de la ville, où se tenaient les assemblées des juges."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦La couronne⟧, etc. Dans les fêtes, les noces et les festins, on se couronnait de fleurs."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Les renards⟧ ; proprement les chacals."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Toutes les générations⟧ ; littér. et par hébraïsme, ⟦génération et génération⟧."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Dans la longueur⟧ ; c’est-à-dire pour si longtemps."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Comme au commencement⟧ ; comme ils étaient au commencement, au temps de notre ancienne prospérité."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Nous rejetant, vous nous avez repoussés⟧ ; hébraïsme, pour ⟦vous nous avez entièrement rejetés⟧."
+    ]
+   ]
+  }
+ }
+}

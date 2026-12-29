@@ -20,6 +20,39 @@ describe('loadSettings', () => {
     expect(loadSettings(store)).toEqual({ ...DEFAULT_SETTINGS, theme: 'dark' });
   });
 
+  test('un réglage que l’app n’a plus, comme la lettre, s’ignore sans rien perdre des autres', () => {
+    const stored = { ...DEFAULT_SETTINGS, letter: 'cormorant', leading: 'wide', language: 'latin' };
+    const { store } = createMemoryStore({ 'settings.v1': JSON.stringify(stored) });
+    expect(loadSettings(store)).toEqual({ ...DEFAULT_SETTINGS, leading: 'wide', language: 'latin' });
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  describe('enregistrement d’une version sans le français de la messe', () => {
+    // L'app gardait alors tout l'enregistrement, valeurs de départ comprises, et n'avait pas `massForm`.
+    const { massForm: _massForm, ...former } = DEFAULT_SETTINGS;
+    const load = (patch: object) =>
+      loadSettings(createMemoryStore({ 'settings.v1': JSON.stringify({ ...former, ...patch }) }).store);
+
+    test('le latin seul et les notes masquées, que personne n’avait choisis, reprennent les valeurs d’aujourd’hui', () => {
+      expect(load({ language: 'latin', showExplanations: false, theme: 'dark' })).toEqual({
+        ...DEFAULT_SETTINGS,
+        theme: 'dark',
+      });
+    });
+
+    test('un choix, lui, reste', () => {
+      expect(load({ language: 'french' }).language).toBe('french');
+    });
+
+    test('une fois un réglage changé, le latin seul se garde comme les autres', () => {
+      const { store } = createMemoryStore({
+        'settings.v1': JSON.stringify({ ...former, language: 'latin' }),
+      });
+      createSettingsSession(store).update({ language: 'latin' });
+      expect(loadSettings(store).language).toBe('latin');
+    });
+  });
+
   test('un JSON coupé ou un stockage en panne n’arrête pas l’app', () => {
     expect(loadSettings(createMemoryStore({ 'settings.v1': '{"theme":' }).store)).toEqual(DEFAULT_SETTINGS);
     const { store } = createMemoryStore();
@@ -68,13 +101,53 @@ describe('createSettingsSession', () => {
     expect(session.getSettings()).toEqual(DEFAULT_SETTINGS);
   });
 
-  test('couper « Reprendre » oublie la page lue et la place du chapelet', () => {
-    const { store, values } = createMemoryStore({ 'reading-position.v1': '{}', 'rosary-place.v1': '{}' });
+  test('couper « Reprendre » oublie la place dans la messe, l’office et le chapelet', () => {
+    const places = { 'reading-position.v1': '{}', 'hour-place.v1': '{}', 'rosary-place.v1': '{}' };
+    const { store, values } = createMemoryStore(places);
     const session = createSettingsSession(store);
     session.update({ theme: 'dark' });
-    expect(values.size).toBe(3);
+    expect(values.size).toBe(4);
     session.update({ resumeReading: false });
     expect([...values.keys()]).toEqual(['settings.v1']);
+  });
+
+  test('changer la forme du chapelet oublie sa place, elle seule : les deux formes n’ont pas les mêmes pas', () => {
+    const places = { 'reading-position.v1': '{}', 'hour-place.v1': '{}', 'rosary-place.v1': '{}' };
+    const { store, values } = createMemoryStore(places);
+    const session = createSettingsSession(store);
+    session.update({ rosaryForm: 'simple', showRosaryText: false });
+    expect(values.has('rosary-place.v1')).toBe(true);
+    session.update({ rosaryForm: 'full' });
+    expect([...values.keys()].sort()).toEqual(['hour-place.v1', 'reading-position.v1', 'settings.v1']);
+    // Une restauration qui change la forme fait de même.
+    store.set('rosary-place.v1', '{}');
+    store.set(SETTINGS_KEY, JSON.stringify({ rosaryForm: 'simple' }));
+    session.reload();
+    expect(values.has('rosary-place.v1')).toBe(false);
+  });
+
+  test('éteindre les mystères lumineux oublie une place chez eux, et aucune autre', () => {
+    const { store, values } = createMemoryStore();
+    const keep = (series: string) =>
+      store.set(
+        'rosary-place.v1',
+        JSON.stringify({ rosary: 'rosaire', series, step: 9, savedAt: Date.now() }),
+      );
+    const session = createSettingsSession(store);
+    session.update({ showLuminousMysteries: true });
+    keep('joyful');
+    session.update({ showLuminousMysteries: false });
+    expect(values.has('rosary-place.v1')).toBe(true);
+    session.update({ showLuminousMysteries: true });
+    keep('luminous');
+    session.update({ hand: 'left' });
+    expect(values.has('rosary-place.v1')).toBe(true);
+    session.update({ showLuminousMysteries: false });
+    expect(values.has('rosary-place.v1')).toBe(false);
+    // Une restauration peut l'éteindre aussi.
+    keep('luminous');
+    session.reload();
+    expect(values.has('rosary-place.v1')).toBe(false);
   });
 
   test('après une restauration, les réglages relus remplacent ceux d’avant, et se disent', () => {

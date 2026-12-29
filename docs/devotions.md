@@ -4,16 +4,30 @@ Règles et adresses des textes : chapelet, Angélus, litanies, prières courante
 le code. Conception, lots et rappels : [ADR 0012](decisions/0012-devotions-et-rappels.md). Écrans :
 [parcours-utilisateur.md](parcours-utilisateur.md).
 
-État au 25 décembre 2026 : textes relevés ; les prières prêtes des sections 5 à 7 sont au catalogue de l'app
-(`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et l'onglet Prières les montre (lot D2). Le chapelet se dit
-(lot D4), avec ce que la section 2 atteste. L'écran Angélus dit que son texte manque, et donne le *Regina cæli* (lot D6).
-Les neuvaines suivent la section 8, sans rappel (lot D7).
+État au 26 décembre 2026 : textes relevés ; les prières prêtes des sections 5 à 7 sont au catalogue de l'app
+(`apps/mobile/src/devotions/prayer-catalogue.ts`, lot D1), et la liste des prières les montre (lot D2). Le chapelet se dit
+en entier, sous deux formes, avec ses méditations, et celui de la Miséricorde aussi : ces textes français viennent de
+documents du propriétaire, dont **les droits ne sont pas réglés** (section 2). Sans le texte de l'Angélus, sa page est celle du
+*Regina cæli*, et le choix entre les deux se masque (lot D6). Les neuvaines suivent la section 8, sans rappel (lot D7).
+
+État au 28 décembre 2026, après le choix du propriétaire entre les deux versions de l'app
+([ADR 0016](decisions/0016-le-melange-des-deux-versions.md)) :
+
+- **Écran Prières** : le matin et le soir, entourés de rouge selon l'heure ; « Dévotions » (neuvaines en cours, chapelet,
+  Angélus, nouvelle neuvaine) ; les prières par occasion de la bibliothèque ; puis celles du catalogue, par groupe.
+- **Prières de la bibliothèque** : section 5, « Prières de la bibliothèque ». Sept n'ont aucune source pour leur latin : l'app ne
+  montre que leur français.
+- **Chapelet** : une seule prière par page, et une page pour chaque mystère. Dans les Réglages : « Mystères lumineux », « Non » au
+  départ ; la forme, simplifiée ou complète, dès que la bibliothèque a le document `rosary`. Changer la forme fait repartir le
+  chapelet du début : les pas ne sont plus les mêmes.
+- **Aucune prière de la bibliothèque n'est dans le dépôt.** Sans elle, l'app garde le même dessin, avec les prières de la base, en latin.
 
 Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; **à fournir**, absent de la base.
 
 ## 1. Règles
 
-1. **Un texte vient de la base, par son adresse** : domaine, fichier, section. Aucun mot latin n'est écrit dans le code.
+1. **Un texte vient de la base, par son adresse** : domaine, fichier, section. Aucun mot latin n'est écrit dans le code. Le
+   français du chapelet vient de la bibliothèque, par sa clé ([modele-de-donnees.md](modele-de-donnees.md)).
 2. **Un texte absent est dit absent.** Il ne se complète pas de mémoire, même très connu.
 3. **On n'assemble pas une prière.** Des morceaux justes, mis dans un ordre que rien n'atteste, font un texte inventé.
 4. **Un morceau de section** se désigne par sa première ligne et son nombre de lignes. Un test garde l'empreinte
@@ -29,7 +43,7 @@ Marques : **vérifié**, lu dans la base ; **supposé**, déduit sans preuve ; *
 Base lue : 36 667 textes latins, empreinte `sha256:d29ade9c…`, commit de Divinum Officium `12159e71…`. Elle vient du
 constructeur de la phase 5 : ses six gabarits d'heures (`horas` `Ordinarium`) n'entrent pas dans une base construite depuis
 cette branche ou `main` (36 661 textes, autre empreinte). Aucune prière ci-dessous n'y a son texte. Droits : ceux de la fiche
-`do-latin`, provisoires ([ADR 0006](decisions/0006-divinum-officium-reference-latine.md)).
+`do-latin`, décidés le 28 décembre 2026 ([ADR 0006](decisions/0006-divinum-officium-reference-latine.md)).
 
 **Vérifié le 25 décembre 2026**, par des scripts jetables, puis par une relecture à part : les 67 adresses écrites avec leur
 section existent, avec une seule variante, et disent ce qui est annoncé. Sauf les deux gabarits cités (section 5), elles ont
@@ -69,39 +83,84 @@ depuis 1.
 | Prête | La prière |
 | En attente de l'office | Rien : elle n'est pas dans la liste avant le lot D11 |
 | À relire | Rien : texte abîmé ou de provenance douteuse (section 10) |
-| À fournir | Rien, sauf pour l'Angélus et les noms des mystères : l'app dit que le texte manque, car on l'y cherche |
+| À fournir | Rien. Sans le texte de l'Angélus, sa page montre le *Regina cæli*, sans choix. Un chapelet que l'app n'a pas n'est pas proposé ; un lien vers lui le dit absent, et propose celui du jour |
+| Latin sans source (bibliothèque) | Son français seul, sans choix de langue ; rien si elle n'a pas de français |
 
 ## 2. Chapelet
 
+Refait le 26 décembre 2026, puis le 28. Décisions : [ADR 0012](decisions/0012-devotions-et-rappels.md), section 1.1, et
+[ADR 0016](decisions/0016-le-melange-des-deux-versions.md). Code : `apps/mobile/src/devotions/rosary-forms.ts` (formes),
+`rosary-steps.ts` (pas et grains), `rosary-days.ts` (série du jour) ; `apps/mobile/src/companion/public-rosaries.ts` (réunion des
+textes).
+
+### D'où viennent les textes
+
+| Textes | Source | État |
+|---|---|---|
+| Latin : signe de croix, *Credo*, *Pater*, *Ave*, *Glória Patri* | Base de contenu, adresses ci-dessous | Prêts |
+| Français : ces cinq prières, celles des documents, les méditations | Document `rosary` de la bibliothèque, tiré de cinq documents du propriétaire | **Droits non réglés** : bibliothèque privée seulement |
+| Méditations et titres des mystères, versets cités d’après la Bible Glaire | Document `rosaries`, part `mysteries` (fiche `meditations-chapelet`) | CC BY-SA 4.0 : dans le dépôt et dans l'app publique |
+| Nom et fruit des mystères, autres chapelets | Document `rosaries` de la bibliothèque (fiche `chapelets`) | **Droits non réglés**, à relire par un prêtre : bibliothèque privée seulement |
+
+- **Rien n'est changé** dans les mots, fautes comprises. Seule la typographie l'est : guillemets, apostrophes, espaces, sauts de
+  ligne du *Credo*. Les consignes (« 3 fois », « 1 Gloire au Père ») sont ôtées, car elles ne se disent pas.
+- Le signe de croix et le Notre Père ne sont que nommés dans les documents : leur texte vient d'une page préparée par le
+  propriétaire.
+- La construction retrouve chaque mot des quatre formes simplifiées, dans l'ordre, ou s'arrête. Les différences des formes
+  complètes et de la Miséricorde sont affichées, sans arrêter (`packages/content-builder/src/library/rosary-check.ts`).
+- **Les deux documents se complètent**, et chacun peut manquer. `rosary` fait foi pour les formes, les prières, les passages et les
+  méditations ; `rosaries` ajoute le nom et le fruit des mystères, et d'autres chapelets.
+- **Dans la bibliothèque publique**, les méditations viennent de `rosaries` : les versets cités y sont de la Bible Glaire, et « […] » marque deux citations sans auteur nommé. Si
+  `rosary` est là, ses méditations entières passent devant.
+- **Sans les textes privés** : forme `latin`, les méditations publiées, sans passage ni fruit, et pas de Miséricorde. Le dessin est le même
+  (`apps/mobile/src/companion/public-rosaries.ts`). L'app ne propose alors ni la forme ni la langue.
+
+Adresses latines : *Pater* `CP [Pater noster]`, *Ave* `CP [Ave Maria]`, *Glória Patri* `CP [Gloria]`, Symbole des Apôtres
+`CP [Credo]`, signe de croix `missa` `Ordo/Ordo` `[__preamble]`, l. 5 (la section dépend du jour, pas cette ligne).
+
 ### Ce qui se récite
 
-| Pièce | Adresse | État |
-|---|---|---|
-| *Pater* | `CP [Pater noster]` | Prête |
-| *Ave* | `CP [Ave Maria]` | Prête |
-| *Glória Patri* | `CP [Gloria]` | Prête |
-| Symbole des Apôtres | `CP [Credo]` | Prête ; place dans le chapelet : question 5 |
-| *Salve Regína*, verset, oraison | `MA [Postpentecost]` | Prête ; place : question 5 |
-| Signe de croix | `missa` `Ordo/Ordo` `[__preamble]`, l. 5 | Prête ; place : question 5. La section dépend du jour, pas cette ligne |
-| Verset du Rosaire | `horas` `Sancti/10-07 [Versum 1]` | Prête ; place : question 5 |
-| Oraison du Rosaire | `horas` `Sancti/10-07 [Oratio]` | Prête ; place : question 5 |
-| « O mi Jesu » | — | À fournir, si l'édition choisie l'a |
+| Forme | Avant les dizaines | Chaque dizaine | Après |
+|---|---|---|---|
+| Simplifiée (`simple`), 82 pas | Signe de croix, *Credo*, *Pater*, trois *Ave*, *Glória Patri* | Page du mystère, *Pater*, dix *Ave*, *Glória Patri*, « O mon Jésus », « O Marie, conçue sans péché » | Rien |
+| Complète (`full`), 102 pas | Signe de croix, prière à l'Esprit Saint, contrition, offrande, Credo de Nicée, *Pater*, trois petits grains avec chacun sa prière et un *Ave*, *Glória Patri* | Comme la simplifiée, avec les grâces du mystère avant le *Glória Patri*, et « Jésus, Marie » en plus | Prière finale, versets, litanies de la Sainte Vierge, « Nous nous réfugions » |
+| Miséricorde (`mercy`), 61 pas | Signe de croix, prières d'ouverture, *Pater*, *Ave*, *Credo* | « Père Éternel » au gros grain, « Par sa douloureuse Passion » aux dix petits ; pas de mystère | Rien |
+| Latine (`latin`), 72 pas | Comme la simplifiée | Page du mystère, *Pater*, dix *Ave*, *Glória Patri* | Rien |
+
+- **Une prière par page, jamais deux.** Celles qui se suivent sur un même grain sont autant de pas : le grain reste allumé.
+- **La page du mystère** ouvre chaque dizaine : sa gravure, son nom, son fruit, le passage de l'Écriture, la méditation. En forme
+  `latin` : le nom et la gravure. Le thème « Église » n'a pas d'image.
+- **Reprise** : trois heures, au même pas. Changer la forme dans Réglages oublie la place. Si la forme a changé autrement (textes
+  arrivés entre-temps), l'app reprend au même grain.
+- **Langue des prières** : latin, français ou les deux. Une prière qui n'existe qu'en français se montre en français.
+- Au départ : forme simplifiée, les deux langues, texte montré, vibration.
+- Le *Salve Regína*, le verset et l'oraison du Rosaire (`MA [Postpentecost]`, `horas` `Sancti/10-07 [Versum 1]` et
+  `[Oratio]`) sont prêts dans la base, mais aucune forme ne les met dans le chapelet : les documents ne les y mettent pas, et la forme
+  latine s'arrête au dernier *Glória Patri*. Question 5.
+
+### Les mystères
+
+- **Noms** : ceux du document `rosaries`, s'il est là ; sinon ceux de la maquette acceptée le 26 décembre 2026, écrits dans
+  `apps/mobile/src/screens/rosary/rosary-words.ts`. Les cinq lumineux suivent le même style. À relire par le propriétaire.
+- **Trois séries au départ** : joyeux, douloureux, glorieux, celles des livres de 1962. Les mystères lumineux se demandent dans
+  Réglages, « Mystères lumineux ». Tant qu'il dit « Non », l'app n'en parle nulle part, et une adresse ou une place gardée qui les
+  demande est ignorée.
+- **Série du jour**, celle des quinze mystères (**à valider**, question 4). Avec « Mystères lumineux », le jeudi propose les lumineux :
+
+| Jour | Série |
+|---|---|
+| Lundi, jeudi | Joyeux |
+| Mardi, vendredi | Douloureux |
+| Mercredi, samedi | Glorieux |
+| Dimanche | Joyeux de l'Avent au Carême, douloureux en Carême, glorieux de Pâques à l'Avent |
+
+C'est l'usage courant (**supposé**) : ni la base ni les documents du propriétaire ne disent un jour. Le temps liturgique du
+dimanche vient du moteur.
 
 ### Ce qu'atteste la base
 
 `horas` `Sancti/10-07 [Lectio4]` dit quinze dizaines d'*Ave*, un *Pater* entre elles, un mystère par dizaine. Elle ne dit
-rien du *Glória Patri*, du début, de la fin, ni des jours. La maquette acceptée met un *Glória Patri* à la fin de chaque
-dizaine et le *Salve Regína* à la fin : ce second point y était marqué sans source.
-
-**En attendant une source** : cinq dizaines, chacune faite d'un *Pater*, de dix *Ave* et d'un *Glória Patri*. Rien avant,
-rien après. C'est la forme `decades-only` de l'app (`src/devotions/rosary-steps.ts`) : soixante pas. Une autre forme sera une
-donnée de plus.
-
-### Les mystères
-
-- **Noms : à fournir.** Le 7 octobre les chante sans les nommer. D'ici là, l'app dit « Mystères joyeux, première dizaine ».
-- **Répartition par jour : à fournir.** D'ici là, la personne choisit sa série.
-- Les quinze mystères seulement : les livres de 1962 n'en connaissent pas d'autres (**supposé** ; question 4).
+rien du *Glória Patri*, du début, de la fin, ni des jours. Le 7 octobre chante les mystères sans les nommer :
 
 | Série | Strophes (une par mystère, puis une doxologie) | Antiennes |
 |---|---|---|
@@ -109,8 +168,9 @@ donnée de plus.
 | Douloureux | `Sancti/10-07 [Hymnus Matutinum_]` | `[Ant Matutinum]`, l. 6-9 : quatre. **La crucifixion n'en a pas** |
 | Glorieux | `Sancti/10-07 [Hymnus Laudes]` | `[Ant Laudes]`, l. 1-5 |
 
-Le lien entre une strophe ou une antienne et un mystère est notre lecture : **supposé**, question 3. Les lignes de
-`[Ant Matutinum]` finissent par un numéro de psaume (« ;;8 »), qui ne se dit pas.
+Ces strophes ne sont pas dans l'app. Les lier à un mystère est notre lecture (**supposé**). Elles donneraient une méditation
+latine aux droits connus, pour quinze mystères, si les documents devaient être ôtés. Les lignes de `[Ant Matutinum]` finissent
+par un numéro de psaume (« ;;8 »), qui ne se dit pas.
 
 ## 3. Angélus et *Regina cæli*
 
@@ -126,6 +186,10 @@ Le lien entre une strophe ou une antienne et un mystère est notre lecture : **s
 | Verset final | `horas` `Commune/C11 [Versum 0]` |
 | Oraison | dans `MA [Advent]`, l. 12 |
 
+  La bibliothèque a un Angélus, en latin et en français. Son latin assemble ces morceaux dans un ordre qu'aucune source
+  n'atteste : l'app ne montre que son français. Une seule page, `/angelus`, les a tous les deux : celui du jour d'abord, l'autre à
+  une touche, toute l'année. Un seul favori pour les deux. Le *Regina cæli* vient toujours de la base.
+
 - **Quel jour l'un, quel jour l'autre** (`chooseAngelus`) : `computeLiturgicalSeason(jour).season`. `paschal` : *Regina cæli* ; sinon,
   Angélus. Soit du dimanche de Pâques au samedi après la Pentecôte. Les soirs du Samedi saint et de ce dernier samedi
   font la question 2. Cas gardé par un test : Pâques 2027 tombe le 28 mars, jour où l'heure change en France.
@@ -137,7 +201,7 @@ Le lien entre une strophe ou une antienne et un mystère est notre lecture : **s
 | Des saints (`litaniae-sanctorum`), avec psaume 69, versets et oraisons | `horas` `Appendix/Litaniae [Litaniae]` | En attente de l'office : `&psalm(69)`, `&Dominus_vobiscum1` |
 | De la Vigile pascale | `missa` `Tempora/Quad6-6r [Prelude]` | Reste à la messe |
 | Des agonisants | `horas` `Appendix/Ordo Commendationis Animae` | Hors de la phase : formes au masculin et au féminin mêlées, usage délicat |
-| De Lorette, du Saint Nom, du Sacré-Cœur, de S. Joseph, du Précieux Sang | — | À fournir (question 6) |
+| De Lorette, du Saint Nom, du Sacré-Cœur, de S. Joseph, du Précieux Sang | — | À fournir en latin (question 6). Des litanies de la Sainte Vierge, en français, sont dans la forme complète du chapelet (section 2) |
 
 **Nom du pape aux litanies des saints.** Deux places « N. » : l. 146, à l'ablatif (« pro Pontífice nostro ») ; l. 169, au
 **datif** (« Pontífici nostro »). L'app ne demande que l'accusatif et l'ablatif, et ne décline rien. D'ici la réponse
@@ -211,6 +275,27 @@ de la liste s'écrivent sans accents de lecture ; l'app dit « Prière à saint 
 aucune de ces prières. « Angele Dei » se lit seulement dans des antiennes et un verset (`horas` `Sancti/10-02 [Versum 0]`,
 `Sancti/03-25 [Ant 2]`) : ce n'est pas la prière. Un texte aux mots différents a pu échapper à la recherche.
 
+### Prières de la bibliothèque
+
+Fiche : `content/sources/prieres.json`. Trente prières, mises en forme et traduites par Claude, **jamais relues par une
+personne**. Leurs textes sont hors du dépôt. L'app les range par occasion.
+
+**Mesuré le 28 décembre 2026** : le latin de chaque prière, comparé par suites de cinq mots aux 5 075 fichiers latins de Divinum
+Officium.
+
+| Latin | Prières (clés) | Dans l'app |
+|---|---|---|
+| Retrouvé en entier | `croix`, `pater`, `ave`, `gloria`, `credo`, `salve`, `anima`, `subtuum`, `michel`, `repas` | Latin et français |
+| Retrouvé, sauf aux jointures de ses morceaux | `visita`, `veni`, `defunts` | Latin et français ; **ordre à relire** |
+| Presque rien, ou rien | `fatima`, `ange`, `memorare`, `suscipe`, `etude`, `adoro` | Français seul |
+| Des morceaux, dans un ordre sans source | `angelus` (section 3) | Français seul |
+| Aucun latin dans la bibliothèque | Les dix autres : matin, soir, actes, confession, action de grâces, S. Joseph | Français seul |
+
+- Être retrouvé ne dit pas que le texte est le bon : *Ánima Christi* (`anima`) garde la réserve de la section 10.
+- Un livre nommé pour l'une des sept : ôter sa clé de `LATIN_WITHOUT_SOURCE` (`apps/mobile/src/companion/public-devotions.ts`), et
+  l'écrire dans la fiche.
+- Une prière commune que la bibliothèque n'a pas vient de la base de contenu, en latin.
+
 ## 6. Autour de la messe
 
 | Prière | Clé | Adresse | État |
@@ -276,7 +361,7 @@ collective, 70 ans après la publication) : ce n'est pas un avis juridique. Une 
 
 | Édition | Donnerait | Droits (calcul) |
 |---|---|---|
-| Le livre de prières ou le missel du propriétaire, ancien | Angélus, noms et répartition des mystères | selon sa date |
+| Le livre de prières ou le missel du propriétaire, ancien | Angélus, répartition des mystères, un chapelet aux droits connus | selon sa date |
 | *Enchiridion Indulgentiarum. Preces et pia opera*, 2e éd., Typis Polyglottis Vaticanis, 1952 | Angélus, Rosaire, litanies sauf celles du Précieux Sang, *Memoráre*, *Ángele Dei*, actes | fin 2022, à confirmer |
 | *Rituale Romanum*, édition typique de 1952 | Litanies, contrôle de l'*Itinerarium* et de la table | fin 2022, à confirmer |
 | *Missale Romanum*, 1962 | Préparation à la messe | fin 2032 |
@@ -304,11 +389,13 @@ autres se lisent : ils paraissent tels quels. *Stabat Mater* est déjà ainsi à
 Options et recommandations : [ADR 0012](decisions/0012-devotions-et-rappels.md), section 11, mêmes numéros. Les points 12 à
 18 et 21 de l'ADR ne touchent aucun texte.
 
-1. Texte de l'Angélus.
+1. Texte de l'Angélus. Avec lui, un livre pour le latin des six autres prières de la bibliothèque qui n'ont pas de source
+   (section 5).
 2. Bornes du *Regina cæli*, les deux soirs qui les touchent.
-3. Noms des mystères.
+3. Noms des mystères : **tranché** le 26 décembre 2026 ; les noms des cinq lumineux restent à relire.
 4. Mystères du jour.
-5. Début et fin du chapelet.
+5. Début et fin du chapelet : **tranché** le 26 décembre 2026 pour les formes simplifiée et complète, par les documents du
+   propriétaire. Reste la fin de la forme latine : rien en attendant, ou le *Salve Regína*.
 6. Litanies à ajouter.
 7. Textes des neuvaines.
 8. Dernier jour d'une neuvaine.

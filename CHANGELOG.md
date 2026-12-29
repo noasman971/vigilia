@@ -22,6 +22,14 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Les Bibles Fillion et Crampon (1894) dans le dépôt public et dans l'app publique**, avec leurs commentaires et leurs introductions, par
+  décision du propriétaire (29 décembre 2026). Les mentions légales de Scriptura disent cette reprise bienvenue si on le cite avec
+  l'édition : c'est fait dans « Sources et licences », sur chaque verset partagé et dans chaque dossier (ADR 0016).
+- **Des textes français dans le dépôt public**, par décision du propriétaire (28 décembre 2026) : la Bible Glaire et ses notes, la Chaîne
+  d'or sur les quatre Évangiles, et ses méditations des vingt mystères du chapelet, sous CC BY-SA 4.0, avec les
+  versets de la Bible Glaire. Un clone construit donc une
+  app qui a une Bible française, les Pères et les méditations. `verifier-droits` refuse tout autre dossier (ADR 0016).
+
 - ADR 0009 : architecture de l'app, avec ce qui a été écarté et pourquoi. `docs/design-system.md` et
   `docs/parcours-utilisateur.md` décrivent l'app réelle.
 - Écran Aujourd'hui : la fête, la classe, la couleur et les mémoires sous la lampe, la messe, demain. Un dimanche ou une
@@ -64,6 +72,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Modifié
 
+- Thème clair : fond crème, `RGB(244, 239, 228)`, choisi par le propriétaire le 26 décembre 2026, à la place du gris vert. Les
+  blocs, les barres et les filets prennent les mêmes tons chauds. L'encre, le rouge des rubriques et les couleurs liturgiques
+  ne changent pas ; chaque texte y est au moins aussi lisible qu'avant.
 - Moteur : les sources d'un graduel ne citent plus que le texte rendu (trait ou graduel pascal), et celles d'une section ne
   citent plus la règle du jour, lue sans être montrée. Aucun texte ne change.
 - Icône et image de démarrage : la lampe sur son fil, dessin du projet. Les images du modèle Expo, qui montraient le logo
@@ -75,18 +86,208 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **Sécurité des dépendances** : `css-select` ^7 imposé à `react-native-svg`, pour une alerte « high » sur `domutils`.
   L'app n'emploie pas le module qui s'en sert (`react-native-svg/css`), et ESLint l'interdit.
 
+### Phase 8 : carnet de confession (proposé)
+
+Décision : ADR 0013. Le propriétaire a choisi le chiffrement du téléphone (point 1) ; les autres points l'attendent. Rien n'est essayé sur un
+vrai téléphone.
+
+- **Changer de téléphone Android ne doit plus emporter les données de l'app** : ses propres règles les excluent, en ligne et d'un téléphone à
+  l'autre. Codé, pas essayé entre deux téléphones. Pour garder ses réglages et ses neuvaines : la sauvegarde dans un fichier.
+- **Carnet, logique seule** : une page de notes, ouverte et fermée comme l'ADR le dit, et ses phrases, à valider.
+- **Coffre du carnet** : les notes chiffrées par le téléphone (AES-256-GCM) dans une base à part, et leur clé. Aucune
+  erreur n'efface rien. iPhone : la clé va dans le trousseau. Android : dans Expo Go, pour essayer ; un build n'écrit rien tant que
+  le module qui gardera la clé n'existe pas. Deux paquets de plus : `expo-crypto` et `expo-secure-store` (MIT). Essayé à l'émulateur Android,
+  dans Expo Go : écrire, arrêter l'app, relire. Ni verrou, ni écran.
+- **Coffre du carnet, corrigé après relecture** : une note n'est plus dite gardée si le téléphone a perdu la clé ; un téléphone muet ne
+  bloque plus le coffre, sauf pendant qu'il garde la clé ; un carnet écrit par une version plus récente n'est plus dit abîmé ; la
+  taille du fichier ne trahit plus la plus longue page jamais écrite ; clé et texte en clair mis à zéro dès qu'ils ne servent plus.
+  `docs/vie-privee.md` dit ce que voit quand même qui lit les fichiers du téléphone, et la limite de l'iPhone.
+
+### Corrigé
+
+- **Texte au plus grand réglage du téléphone (200 %)**, trente et un écrans vus sur l'émulateur Android le 28 décembre 2026 : les
+  cinq onglets gardent leur icône, la date garde sa marge à droite, les cartes « Prière du matin » et « Prière du soir » prennent
+  toute la largeur avec leur gravure, les choix en pastilles passent à la ligne au lieu de sortir de l'écran, « 25 » ne se coupe
+  plus en « 2 » et « 5 », ni « Contempler » en deux. Reste « Où se confesser », coupé (dossier `churches`, au collaborateur).
+
+Défauts vus à l'écran le 25 décembre 2026, revus après correction sur l'émulateur Android (Expo Go) seulement.
+
+- **Tourner le téléphone garde la ligne lue**, à la messe comme à Complies. Chaque tour en faisait perdre un peu, jusqu'à
+  plusieurs parties. Vérifié : 25 allers-retours à la messe et 45 à Complies, sans un écart. Un geste au bout de la page, qui ne la
+  fait pas défiler, ne la perd plus.
+- **Un lien touché pendant que l'app démarre** ouvre son écran. L'app s'ouvrait sur Aujourd'hui, et le lien se perdait. Dans la
+  toute première seconde, il se perd encore : React Native le jette avant que l'app n'existe.
+- **Messe ou office rouverts au lancement, sur Android** : « Retour » mène à l'accueil. Il n'y avait rien derrière eux. Vérifié par
+  les tests seulement, pas encore sur un téléphone.
+- **Sous le doigt** : plus rien ne change de couleur. Une touche pâlit un peu, et seulement si le doigt s'arrête : faire défiler la
+  page ne marque plus les tuiles, la barre du bas, les versets ni les titres de la messe.
+- **Livres** : les reliures de l'étagère gardent leur proportion. Elles étaient écrasées à 48 points de haut, et leur sous-titre
+  tombait dessous. Deux livres par rangée, et non trois, quand un mot d'un titre n'y tient pas (« Commentaire », grandes
+  lettres). À la taille normale, un petit téléphone garde trois livres : ses titres sont à peine plus petits.
+- **Carte des églises** : elle ne relit plus la place du geste à chaque rendu, ce qui pouvait la faire sauter sous le doigt. Le
+  lint refuse maintenant un `useMemo` qui ne rend rien.
+- **Chapelet couché** : le cadre et le compte allaient trop à gauche de la largeur de l'encoche, et « Touchez la page pour
+  avancer. » était coupé. Texte masqué, le compte tient sur une ligne.
+- **Textes courts coupés en deux** (« Répons / bref », « Lectio / brevis », « Veni / Creator ») : ils tiennent sur leur ligne. Un
+  jeudi, la date pouvait même perdre son année. À 200 %, un texte long passe toujours à la ligne.
+- **Tourner le téléphone ne fait plus qu'une mise en page**, au lieu de deux presque à chaque fois. Un court instant reste
+  visible sur l'émulateur, le temps de recouper le texte.
+- **Prières d'une neuvaine** : la feuille montait au premier choix, et le toucher suivant cochait une autre ligne. Elle ne bouge
+  plus. Le réglage du premier jour porte son nom.
+- **Flèches de l'office** : elles s'arrêtent à chaque psaume, comme la feuille des parties, et se nomment « Passage précédent » et
+  « Passage suivant ». Le cantique de Siméon ne se dit qu'une fois en français, dans le titre de sa partie ; le titre latin suit.
+- **Changer de thème pendant la lecture** ne coupe plus le bas des titres, ni un premier choix celui d'une feuille. Il ne se coupe
+  pas non plus quand les mots changent : « Janvier » après « Décembre », « Leçon brève » dans la rangée de lecture.
+- **Liens** : leur trait reste quand le téléphone tourne ou change de thème.
+- **Chapelet à 200 %** : après un tour, « Précédent » s'annonçait « Mystères ». Chaque commande garde son nom.
+- **Chapelet** : l'aide des trois premières touches s'en va sans rien déplacer. Plus de disque autour de la croix.
+- **Prières** : la carte « Chapelet » n'a plus de grand vide au-dessus de son titre.
+- **Titre d'une mémoire** : celui que le moteur complète (Quatre-Temps de septembre, semaine du mois). Il manquait une partie du
+  titre 27 jours de 2020 à 2050, à l'office et à la messe ; plus aucun.
+- **Messe** : une partie sans texte se dit manquante, au lieu de disparaître sans un mot. Aucune des 374 messes de 2026 n'en a.
+- « 1ᵉʳ janvier » avec un vrai exposant, en chiffres alignés : il se lisait « Iᵉʳ ». « Mémoire : » ne se coupe plus au milieu du
+  mot, et un titre trop long passe dessous, au milieu de la page ; à 200 %, le lien vers les Complies
+  du jour est centré ; les ronds de la feuille des parties sont en face de leur ligne.
+
+### Le mélange des deux versions (28 décembre 2026)
+
+Décidé par le propriétaire, écran par écran, entre sa maquette D et la version de Nadleycode. ADR 0016. Le code vient de Nadleycode,
+sans ses textes.
+
+**Accueil, Découvrir, calendrier**
+
+- La date s'écrit avec l'année et ouvre le calendrier. Un autre jour choisi porte sa date au lieu de « Aujourd'hui ».
+- La phrase de l'évangile et le lien vers lui sont ceux de la messe que l'app ouvre. Sans phrase choisie pour ce jour, c'est le
+  premier verset de l'évangile, dans une Bible de la bibliothèque, nommée.
+- « Grandes fêtes » reste à côté de la lectio, de la confession, des livres et des saints ; son bouton du calendrier est revenu.
+- Au temps pascal, l'app mène au Regina cæli.
+
+**Messe, office, évangile**
+
+- Messe : mémoires, préface et « Changer de date » de nouveau en tête. À minuit, la messe ouverte ne change plus.
+- Office : date soulignée, gravures revenues dans les heures.
+- Évangile : la date, la fête, l'annonce et la grande lettrine, en latin et en français.
+- L'interligne se règle aussi depuis la messe.
+- Une seule police pour tout ce qui se lit, EB Garamond, lettrines comprises. Le choix « Lettre » est ôté, et avec lui Cormorant et
+  Noto Sans 400.
+
+**Bible et lectio divina**
+
+- Dans les évangiles, une icône suit chaque passage commenté et ouvre la Chaîne d'or de saint Thomas d'Aquin, une carte par citation,
+  avec le nom du Père. Le nom de la version est de nouveau en haut.
+- Chaque commentaire suit les numéros de sa propre Bible : dans le psaume 23 de l'hébreu, celui du psaume 22. Sans correspondance sûre,
+  aucune icône.
+- Une citation coupée en plusieurs alinéas tient sur une seule carte. La note du lecteur a sa propre icône, une plume.
+- Une note commencée ne se perd plus au retour. À 3 000 marques, l'app le dit au lieu d'ôter la plus ancienne.
+- Lectio : le plan de la bibliothèque, gardé par le propriétaire ; sans lui, un plan de 260 jours calculé par l'app.
+
+**Prières et chapelet**
+
+- « Dévotions » et le chapelet de la Miséricorde en tête. Une prière à la fois dans le chapelet ; titre, fruit, verset et méditation
+  sur la page du mystère.
+- Mystères lumineux : un réglage, éteint au départ.
+- Une page pour l'Angélus et le Regina cæli, avec le choix toute l'année.
+- Le texte des prières suit la taille réglée sur le téléphone, jusqu'à 200 %.
+- Corrigé : les favoris de la prière du matin, du soir et des chapelets ne se perdent plus à la fermeture de l'app.
+- « Chercher » trouve aussi les prières du catalogue, l'Angélus, les neuvaines et le calendrier.
+
+**Confession**
+
+- Si le coffre ne s'ouvre pas, ce qui est coché reste à l'écran et y entre dès qu'il répond ; les écrans le disent.
+- Une faute cochée garde la question telle qu'elle était : l'examen peut changer sans qu'une autre faute la remplace.
+- Rappel discret au départ : aucun mot de confession sur l'écran verrouillé, sauf si la personne le choisit.
+- Correction et suggestions du clavier coupées dans l'examen et le cahier. Supprimer une note demande un second accord.
+- Là où le téléphone n'a pas encore de coffre (Android hors développement), l'app dit que l'examen et le cahier ne sont pas chiffrés.
+- La copie en clair d'une sauvegarde partagée s'ôte au retour dans l'app et après « Je me suis confessé ».
+
+**Églises**
+
+- La plus proche est proposée d'abord ; la position ne quitte pas le téléphone, et l'app ne propose pas la localisation
+  de Google. Sans position, l'app demande une ville.
+- Toutes les églises de Confessio, avec ou sans horaire connu. Les horaires de confession changés se demandent à confessio.fr, une fois
+  par jour ; une mise à jour coupée reprend à l'ouverture suivante. « Confession : » précède chaque heure.
+- Sans fond de carte dans la bibliothèque, l'écran n'a que la liste, rangée par distance.
+- Filtre « Messe traditionnelle » (OpenStreetMap). Aucun lieu de la FSSPX dans l'app, par une règle écrite et testée.
+- `npm run contenu:eglises` refait les relevés. Règles et nombres : `docs/eglises.md`.
+
+**Textes et droits**
+
+- Les autres textes de la bibliothèque restent hors du dépôt : `content/private/bibliotheque/`, que Git ignore. Une seule construction, publique ou
+  d'essai (`-- --prive`).
+- Les deux statuts ajoutés le 27 décembre sont ôtés : seuls `libre` et `licence_ouverte` se publient. La Bible de Tours et
+  le plan de lectio attendent un accord.
+- Le latin de Divinum Officium garde son statut : ses réponses publiques suffisent au propriétaire (ADR 0006).
+- Un export de l'app avec des textes privés est refusé. Les adresses électroniques des annuaires d'églises n'entrent plus dans la
+  bibliothèque.
+
+### Examen, cahier et date de confession, chiffrés (27 décembre 2026)
+
+Décidé par Nadleycode (ADR 0015). Les écrans ne changent pas.
+
+- Les trois vont dans le coffre chiffré de la phase 8. Ce qui était déjà gardé s'y déplace ; l'ancienne copie ne s'efface qu'une fois
+  relue dans le coffre.
+- « Effacer mes données » détruit aussi la clé et les fichiers du coffre.
+- Un build Android les garde encore en clair : le module qui gardera sa clé reste à faire.
+
+### Textes de la bibliothèque (27 décembre 2026)
+
+Décidé par Nadleycode (ADR 0015, « Textes »).
+
+- `content/bibliotheque/` : seize sources dans le dépôt, un dossier et une fiche chacune. Bibles Fillion, Tours, Crampon et Glaire, Chaîne
+  d'or, prières, saints, jours, chapelets, examen, lectio, églises.
+- `npm run contenu:bibliotheque` les assemble avec `content/private/bibliotheque`, et dit ce qui manque. Changer le statut d'une fiche
+  suffit à retirer sa source.
+- **Règle changée** : deux statuts de plus entrent dans la bibliothèque, `autorisation_accordee` et `retenu_par_nadleycode`.
+- Chaîne d'or de saint Matthieu, saint Luc et saint Jean : texte de l'abbé Péronne, repris du livre de 1868.
+- « Sources et licences » nomme chaque source, et dit où prendre les bases sous ODbL.
+- L'annuaire des églises, les prières et les chapelets s'affichent même si l'une de leurs sources est retirée.
+
+### Maquette finale, seul dessin de l'app (27 décembre 2026)
+
+Décidé par Nadleycode. ADR 0015.
+
+- Le même dessin avec ou sans les textes de la bibliothèque. Un texte absent laisse la place au texte public, latin compris ; sans lui,
+  son élément se masque.
+- « Chercher » trouve aussi les textes de la messe en latin. Les mystères lumineux ont leur ligne dans « Chapelets ».
+- D'où vient une partie de la messe ou de l'office : garder le doigt sur son titre, ou l'action « Voir la source » du lecteur d'écran.
+- Ôtés avec l'ancien dessin : le cœur d'une heure, « Heure suivante », les gravures dans le texte d'une heure, la feuille du chapelet.
+
+### Maquette D, quatre Bibles, chapelet entier (26 décembre 2026)
+
+Décisions : ADR 0014 (maquette), 0011 et 0012 (mises à jour). Essayé par le propriétaire sur son téléphone Android (Expo Go).
+
+- **Cinq onglets** : Accueil, Bible, Découvrir, Messe, Moi. L'office et les prières s'ouvrent depuis Accueil et Découvrir.
+  Titres et boutons en Noto Sans, textes en EB Garamond ; Cormorant est retirée. 71 gravures anciennes, du domaine public ou
+  CC0, aucune faite par IA.
+- **Bible entière** : quatre versions au choix (Fillion, Vulgate, Tours, néo-Crampon), une seule ou deux l'une sous l'autre.
+  Livres, chapitres, référence tapée, recherche de mots, surlignages, signets et notes gardés sur le téléphone, partage.
+- **Chapelet entier** : forme simplifiée ou complète, en latin, en français ou les deux, avec une page de méditation avant
+  chaque dizaine. Mystères lumineux et chapelet de la Miséricorde, au choix : l'app ne les propose pas d'elle-même.
+- **Bibliothèque** : ces textes sont dans une base à part, schéma version 1 (`library-schema.ts`), construite par
+  `npm run contenu:bibliotheque`. Aucun n'est dans le dépôt. Elle s'installe après la messe, qui ne l'attend pas.
+- **Droits** : la version publique n'a que la néo-Crampon (CC BY-SA 4.0). Fillion, Tours, la Vulgate et les méditations restent
+  dans la version privée tant que leurs droits ne sont pas établis. Cinq fiches de plus. `verifier-droits` contrôle la
+  bibliothèque publique.
+- `npm run contenu:app` copie aussi la bibliothèque ; `-- --prive` prend la version privée, `-- --publique` remet la publique. Un
+  lancement ordinaire refuse d'effacer la version privée ; `npm run start:prive -w @vigilia/mobile` la garde.
+- **À régler avant toute publication** : `docs/publication.md`, « Droits ». La sauvegarde ne porte pas encore les notes de la Bible.
+- **Couleurs lisibles** (28 décembre 2026) : au moins 4,5:1 partout où l'on lit. Au calendrier de l'accueil, le violet et le rouge du
+  thème Église s'éclaircissent un peu, et les jours du mois voisin gardent un quantième bien noir sur une pastille pâle. Dans la Bible,
+  le numéro d'un verset surligné et la seconde Bible passent à l'encre pleine. Un test refait le calcul pour chaque thème.
+- **Cœur d'une heure de l'office** : le lecteur d'écran le nomme « Favori », comme celui des prières et du chapelet.
+
 ### Phase 6 : prières, chapelet, neuvaines (en cours)
 
 Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 
 - **Prières** : quarante-deux prières en latin, par groupe, chacune avec sa source. Une prière que nos textes n'ont pas n'est pas dans la liste.
 - **Chapelet** : on touche la page pour avancer, on glisse pour reculer. Le téléphone vibre à chaque grain, autrement pour le *Pater* et le *Glória
-  Patri* : on peut prier sans regarder. Un réglage coupe la vibration. Les noms des mystères attendent un livre.
-- **Reprise** : l'app rouvre ce qu'on a quitté depuis moins de trois heures, la messe ou le chapelet. Passé ce temps, la place s'efface.
+  Patri* : on peut prier sans regarder. Un réglage coupe la vibration. Les noms des mystères sont venus avec la maquette D, plus haut.
+- **Reprise** : l'app rouvre ce qu'on a quitté depuis moins de trois heures, la messe, l'office ou le chapelet. Passé ce temps, la place s'efface.
 - **Angélus et *Regina cæli*** : celui du jour, l'autre à une touche. Le texte de l'Angélus manque encore : l'app le dit.
 - **Neuvaines** : une fête, un premier jour, des prières au choix. L'app dit quel jour on est, et ne dit jamais qu'un jour manque.
 - **Sauvegarde** : garder ses réglages et ses neuvaines dans un fichier, et les restaurer sur un autre téléphone. Le fichier n'est pas protégé par un
-  mot de passe : l'app le dit avant.
+  mot de passe : l'app le dit avant. Sur Android, il va dans un dossier choisi ; l'envoyer à une autre app vient en second.
 - **« Effacer mes données »** : tout part d'un coup, après confirmation.
 - **Pas de rappel pour l'instant** : l'app n'en propose aucun, car aucun ne sonnerait encore.
 - Android : la permission de vibrer est rétablie, pour le chapelet. Deux paquets de plus, `expo-haptics` et `expo-sharing` (licence MIT).
@@ -104,6 +305,23 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 
 ### Phase 5 : office divin (en cours)
 
+- **App : les huit heures dans l'onglet Office**, au fil, en latin, comme la messe : parties, source de chaque texte, taille du
+  texte, reprise pendant trois heures. Complies essayées sur l'émulateur Android ; les sept autres, pas encore vues à l'écran.
+- App : l'onglet s'ouvre à l'heure du moment, d'après l'horloge du téléphone ; Aujourd'hui la nomme aussi. Au bout d'une heure,
+  « Heure suivante : Laudes ». Une simple commodité, à valider.
+- App : à Matines, la feuille des parties range les psaumes et les leçons sous leur nocturne ; les flèches la suivent. Chaque
+  partie a un nom français, à valider, et son étiquette latine quand nos textes en ont une.
+- App : le soir, la tête dit « Premières Vêpres du vendredi 25 décembre » ou « Secondes Vêpres », même si les premières n'ont
+  été que rappelées en mémoire la veille.
+- App : une heure de l'office lue jusqu'au bout ne se reprend plus ; l'onglet et Aujourd'hui mènent à l'heure du moment. La nuit,
+  les Complies d'hier proposent « Matines d'aujourd'hui ».
+- App : à Matines, la flèche ne saute plus le verset, le « Pater » et l'absolution avant la première leçon d'un nocturne.
+- App : « Cantique de Siméon » ne paraît plus deux fois ; Benedictus et Magnificat de même.
+- App : passé minuit, les Complies commencées la veille se reprennent ; de minuit à 3 h, l'onglet propose celles d'hier. La
+  date est toujours écrite.
+- `@vigilia/text-markup` : l'ouvrage d'où vient une leçon de Matines se lit comme une référence.
+- App : un numéro de verset au milieu d'une ligne ne se colle plus au mot qui le suit.
+- `@vigilia/text-markup` : signes de l'office à l'affichage (`showOfficeSigns`), marque de reprise d'une antienne.
 - Règles de l'office de 1960 écrites avec leurs références (`docs/office.md`) et conception du moteur des heures
   (ADR 0010). Types de l'office dans le moteur. Onze questions de rubriques de plus, toutes ouvertes (82 entrées).
 - Outil de comparaison : `liturgie:oracle -- --hours` calcule les huit heures de chaque jour avec le Perl de Divinum
@@ -120,7 +338,7 @@ Décision : ADR 0012. Rien n'est encore essayé sur un vrai téléphone.
 - Office : assemblage d'une heure (`composeHour`), partie par partie. Ce qui manque se voit : une partie pas encore écrite, une
   section absente ou une omission n'est jamais un texte inventé, et une omission dit sa raison.
 - Office : petites heures (psaumes, antiennes, hymnes ; capitule et répons, sauf ceux de Prime) et Complies. **Complies sont la
-  première heure entière** : égales à Divinum Officium chaque jour de 2020 à 2050 (11 323). L'app ne les montre pas.
+  première heure entière** : égales à Divinum Officium chaque jour de 2020 à 2050 (11 323).
 - Office de chaque heure (`computeHourOffice`) : premières et secondes Vêpres, concurrence, et l'explication du choix.
   Office, rang, côté et commun égaux à Divinum Officium à chaque heure de 2020 à 2050 (90 584). Les mémoires de Laudes et de
   Vêpres n'y sont pas encore.

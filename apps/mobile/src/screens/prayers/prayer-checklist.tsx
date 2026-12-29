@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import type { Prayer, PrayerId } from '../../devotions/prayer-catalogue';
 import { useAppTheme } from '../../theme/app-theme';
-import { SPACE, STROKE } from '../../theme/tokens';
+import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { Touchable } from '../../ui/touchable';
@@ -21,7 +21,7 @@ export function PrayerChecklist({ chosen, onChange }: PrayerChecklistProps) {
     onChange(chosen.includes(id) ? chosen.filter((other) => other !== id) : [...chosen, id]);
   return listPrayerSections().map(({ group, title, prayers }) => (
     <View key={group} style={styles.group}>
-      <AppText type="ui" family={FONT.textSemiBold} heading>
+      <AppText type="label" heading>
         {title}
       </AppText>
       {prayers.map((prayer) => (
@@ -66,6 +66,7 @@ function CheckRow({ prayer, isChosen, onPress }: CheckRowProps) {
 const styles = StyleSheet.create({
   group: { paddingTop: SPACE[4] },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: SPACE[3] },
-  box: { borderWidth: STROKE.medium },
-  label: { flexShrink: 1 },
+  box: { borderWidth: STROKE.medium, borderRadius: RADIUS.small },
+  // Toute la ligne, et non une case à la mesure du titre (`AppText`).
+  label: { flexGrow: 1, flexShrink: 1 },
 });
