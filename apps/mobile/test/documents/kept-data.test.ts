@@ -22,6 +22,7 @@ const KEPT_DATA: Readonly<Record<string, string>> = {
   'reading-position.v1': 'Position de lecture',
   'hour-place.v1': "Place dans l'office",
   'rosary-place.v1': 'Chapelet',
+  'book-places.v1': 'Place dans les livres',
   'novenas.v1': 'Neuvaines',
   'reminders.v1': 'Rappels',
   'personal.v1': 'Moi',
@@ -39,6 +40,7 @@ const ERASED_WORDS: Readonly<Record<string, readonly string[]>> = {
   'reading-position.v1': ['votre place dans la messe'],
   'hour-place.v1': ['dans l’office'],
   'rosary-place.v1': ['dans le chapelet'],
+  'book-places.v1': ['dans vos livres'],
   'novenas.v1': ['vos neuvaines'],
   'reminders.v1': ['vos rappels'],
   'personal.v1': ['votre prénom', 'votre image', 'vos favoris', 'vos intentions', 'vos jours de prière'],
@@ -105,7 +107,7 @@ describe('la sauvegarde', () => {
     for (const words of ['réglages', 'rappels', 'neuvaines', '« Moi »', 'Bible', 'notes']) {
       expect(kept, words).toContain(words);
     }
-    expect(left).toMatch(/^la place dans la messe, dans l'office et dans le chapelet\./u);
+    expect(left).toMatch(/^la place dans la messe, dans l'office, dans le chapelet et dans les livres\./u);
   });
 });
 

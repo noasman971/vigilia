@@ -1,0 +1,89 @@
+import type { BookDocument } from '@vigilia/content-schema';
+import { Linking, StyleSheet, View } from 'react-native';
+import { nameHands, readBookRights } from '../../books/book-texts';
+import { useLibrary } from '../../library/library-context';
+import { SPACE } from '../../theme/tokens';
+import { FONT } from '../../theme/typography';
+import { AppText } from '../../ui/app-text';
+import { formatLongDate } from '../../ui/liturgical-words';
+import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
+import { Touchable } from '../../ui/touchable';
+import { MISSING, MissingBook } from './missing-book';
+import { useBook } from './use-book';
+
+/** « À propos de ce livre » : d'où vient le texte, sous quelle licence, et en quoi il n'est pas le livre imprimé. */
+export function BookAboutScreen({ id }: { readonly id: string }) {
+  const book = useBook(id);
+  return book === null ? <MissingBook>{MISSING.book}</MissingBook> : <BookAbout id={id} book={book} />;
+}
+
+const endSentence = (text: string): string => (/[.!?]$/u.test(text) ? text : `${text}.`);
+/** « 29 décembre 2026 » : le jour de la semaine n'apprend rien ici. */
+const nameDate = (date: string): string => formatLongDate(date).replace(/^\S+ /u, '');
+
+function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocument }) {
+  const rights = readBookRights(useLibrary(), id);
+  const { edition, date, url, leftOut, misprints } = book;
+  return (
+    <ScrollPage bottom="alone" header={<PageHeader title="À propos de ce livre" />}>
+      <SectionTitle>{book.title}</SectionTitle>
+      <View style={styles.lines}>
+        <PageText>{`${endSentence(nameHands(book))} ${endSentence(edition)}`}</PageText>
+        <PageText>{`Texte pris le ${nameDate(date)}.`}</PageText>
+        <Touchable
+          accessibilityRole="link"
+          onPress={() => void Linking.openURL(url).catch(() => undefined)}
+          style={styles.link}
+        >
+          <AppText type="ui" family={FONT.text} style={styles.underlined}>
+            Ouvrir la page de la source
+          </AppText>
+        </Touchable>
+      </View>
+      {rights !== null && (
+        <>
+          <SectionTitle>Licence</SectionTitle>
+          <View style={styles.lines}>
+            <PageText>{endSentence(rights.license)}</PageText>
+            {rights.toProve !== null && (
+              <PageText>{`Reste à vérifier : ${endSentence(rights.toProve)}`}</PageText>
+            )}
+          </View>
+        </>
+      )}
+      {leftOut.length > 0 && (
+        <>
+          <SectionTitle>Ce qui n’y est pas</SectionTitle>
+          <Lines lines={leftOut} />
+        </>
+      )}
+      {misprints.length > 0 && (
+        <>
+          <SectionTitle>Fautes d’impression corrigées</SectionTitle>
+          <View style={styles.lines}>
+            <PageText>
+              La source a corrigé ces mots du livre imprimé. L’app montre les mots corrigés.
+            </PageText>
+            <Lines lines={misprints.map(({ printed, shown }) => `« ${printed} », corrigé en « ${shown} »`)} />
+          </View>
+        </>
+      )}
+    </ScrollPage>
+  );
+}
+
+function Lines({ lines }: { readonly lines: readonly string[] }) {
+  return (
+    <View style={styles.lines}>
+      {lines.map((line, index) => (
+        <PageText key={index}>{line}</PageText>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  lines: { gap: SPACE[2] },
+  link: { alignSelf: 'flex-start', paddingHorizontal: SPACE[5] },
+  underlined: { textDecorationLine: 'underline' },
+});

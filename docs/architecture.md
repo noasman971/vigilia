@@ -145,7 +145,7 @@ content/build/bibliotheque.sqlite       bibliothèque publique : « libre » et 
 apps/mobile/assets/content/bibliotheque.db    ignorée par Git, livrée avec l'app
    │  installation sur le téléphone, contrôlée par MD5
    ▼
-src/library/ : useLibrary()             Bible, messe, prières, chapelets, églises
+src/library/ : useLibrary()             Bible, messe, prières, chapelets, églises, livres
 ```
 
 **Dix sources seulement sont dans le dépôt** (ADR 0016, notes du 28 et du 29 décembre 2026) : les Bibles Fillion, Crampon (1894) et
@@ -265,7 +265,7 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 |---|---|---|
 | Textes, et bibliothèque | Documents de l'app, dossier `contenu` | Quand une nouvelle version est ouverte, chacune la sienne |
 | Index de recherche | Cache de l'app, dossier `recherche` | À tout moment : il se refait |
-| Réglages, neuvaines, dernière place dans la messe, dans l'office et dans le chapelet | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
+| Réglages, neuvaines, dernière place dans la messe, dans l'office, dans le chapelet et dans chaque livre | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
 | Surlignages, signets et notes de la Bible (`bible-notes.v2`), écran « Moi » (`personal.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 26 décembre 2026 |
 | Lectio, commentaire choisi, rappel de confession, lieu d'où l'on cherche une église (`diary.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 28 décembre 2026 |
 | Examen, cahier, date de la dernière confession | Coffre chiffré, `vault/vault.db` dans les documents de l'app ; sa clé est dans le trousseau. Un build Android n'en a pas encore : tout reste dans `diary.v1`, en clair | La clé d'abord, puis les fichiers. Dans une sauvegarde seulement si la personne le demande |

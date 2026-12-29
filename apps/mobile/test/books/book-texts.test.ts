@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest';
+import {
+  findChapter,
+  listBooks,
+  nameChapter,
+  nameHands,
+  readBook,
+  readBookRights,
+  readChapterLines,
+} from '../../src/books/book-texts.ts';
+import { readBookDocument } from './fantasy-book.ts';
+
+const library = { readDocument: readBookDocument };
+const empty = { readDocument: () => null };
+
+describe('livres de la bibliothèque', () => {
+  it('liste ceux qui y sont ; aucun sans bibliothèque, ou dans une plus ancienne', () => {
+    expect(listBooks(library)).toEqual([
+      { id: 'bateau', title: 'Le Bateau', author: 'Un marin', translator: 'Une passagère' },
+    ]);
+    expect(listBooks(empty)).toEqual([]);
+    expect(listBooks(null)).toEqual([]);
+  });
+
+  it('nomme l’auteur, et le traducteur s’il y en a un', () => {
+    const summary = { title: 'Le Bateau', author: 'Un marin' };
+    expect(nameHands({ ...summary, translator: 'Une passagère' })).toBe(
+      'Un marin, traduit par Une passagère',
+    );
+    expect(nameHands({ ...summary, translator: null })).toBe('Un marin');
+  });
+
+  it('un livre ou un chapitre absent est dit absent', () => {
+    expect(readBook(library, 'bateau')?.parts).toHaveLength(2);
+    expect(readBook(library, 'autre')).toBeNull();
+    expect(readBook(null, 'bateau')).toBeNull();
+    expect(readChapterLines(library, 'bateau', '1.1')).toHaveLength(3);
+    expect(readChapterLines(library, 'bateau', '9.9')).toBeNull();
+  });
+});
+
+describe('droits d’un livre', () => {
+  it('ce que dit la fiche de sa source : la licence, et ce qui reste à vérifier', () => {
+    expect(readBookRights(library, 'bateau')).toEqual({
+      license: 'Licence inventée',
+      toProve: 'Le nom du port.',
+    });
+    expect(readBookRights(library, 'autre')).toBeNull();
+    expect(readBookRights(empty, 'bateau')).toBeNull();
+  });
+});
+
+describe('place d’un chapitre dans son livre', () => {
+  const book = readBook(library, 'bateau');
+  if (book === null) throw new Error('Livre inventé absent.');
+
+  it('le suivant et le précédent passent d’une partie à l’autre', () => {
+    expect(findChapter(book, '1.2')).toMatchObject({
+      part: { name: 'Partie une' },
+      entry: { title: 'Du vent.' },
+      previous: '1.1',
+      next: '2.0',
+    });
+    expect(findChapter(book, '1.1')?.previous).toBeNull();
+    expect(findChapter(book, '2.1')?.next).toBeNull();
+    expect(findChapter(book, '7.1')).toBeNull();
+  });
+
+  it('se nomme par sa partie et son numéro, ou par son titre s’il n’a pas de numéro', () => {
+    expect(nameChapter(book, '1.2')).toBe('Partie une, chapitre II');
+    expect(nameChapter(book, '2.0')).toBe('Partie deux, Appel à la terre');
+    expect(nameChapter(book, '7.1')).toBeNull();
+  });
+});

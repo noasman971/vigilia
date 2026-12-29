@@ -166,7 +166,7 @@ const nameErasedData = (hasReminders: boolean): string =>
     ...(hasReminders ? ['vos rappels'] : []),
     'vos neuvaines',
     'les horaires de confession mis à jour',
-    'votre place dans la messe, dans la Bible, dans l’office et dans le chapelet',
+    'votre place dans la messe, dans la Bible, dans l’office, dans le chapelet et dans vos livres',
   ]);
 
 /** Dit avant d'effacer. */

@@ -17,6 +17,7 @@
     "contenu:construire": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/build-content-database.ts",
     "contenu:bibliotheque": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/library/assemble-library.ts",
     "contenu:dioceses": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/dioceses/fetch-dioceses.ts",
+    "contenu:livres": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/books/fetch-books.ts",
     "contenu:eglises": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/churches/fetch-churches.ts",
     "verifier-droits": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/verify-rights.ts"
   },

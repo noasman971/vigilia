@@ -26,6 +26,10 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 - **Églises** : `docs/eglises.md`. Toutes celles de Confessio, même sans horaire, par morceaux (`churches/c<n>`). Un lieu d'OpenStreetMap sans communauté nommée reste dehors. La position ne quitte jamais le téléphone ; aucun lieu de la FSSPX dans l'app, ni carte ni liste (propriétaire, 28 décembre 2026).
 - **Diocèse et évêque du lieu** (propriétaire, 29 décembre 2026) : `docs/dioceses.md`. La France d'abord. `bishops.json` se tient à la main et se contrôle avant chaque version : une nomination n'est pas une prise de possession. Un prénom latin garde « N. » tant qu'il n'est pas relu par une personne (`review`). La Rochelle, sièges vacants, administrateurs : au propriétaire.
 
+- **Livres à lire** (issue 28, 29 décembre 2026) : `docs/livres.md`. *L'Imitation* seule, tirée de Wikisource par `contenu:livres`, hors de Git. Une recette par livre
+  (`content-builder/src/books/`), empreinte du texte contrôlée. Une quarantaine de fautes de la transcription restent, montrées telles quelles : à corriger sur
+  Wikisource, jamais ici. Écran recouvert : iOS lui envoie `onMomentumScrollEnd` ; ne garder une place que si la page est devant (`use-chapter-place.ts`).
+
 **Phase 8 préparée, carnet de confession** (25 décembre 2026), branche `feature/phase-8-carnet` : ADR 0013, proposé ; lots T (règles de transfert d'Android) et C1 (logique pure, `src/confession/`) codés, montrés nulle part, jamais essayés sur un
 téléphone. **Point 1 décidé par le propriétaire le 25 décembre 2026 : chiffrement du téléphone (AES-GCM, `expo-crypto`), plus SQLCipher.** Suite : C2, puis C3 et
 C4, puis C5. Attendent sa réponse : C0 (outils de compilation à télécharger), les textes (point 8).
@@ -409,6 +413,7 @@ npm start -w @vigilia/liturgy-cli -- hour 2026-10-07 compline    # heure de l'of
 npm run contenu:bibliotheque             # assemble la bibliothèque depuis content/bibliotheque et content/private/bibliotheque : sources publiables ; -- --prive : toutes. Dit ce qui manque
 npm run contenu:eglises                  # refait les relevés d'églises (Confessio, OpenStreetMap ; réseau) ; puis reconstruire la bibliothèque (docs/eglises.md)
 npm run contenu:dioceses                 # limites des diocèses (OpenStreetMap ; réseau), liste des évêques, différences avec Wikidata (docs/dioceses.md)
+npm run contenu:livres                   # livres à lire, depuis Wikisource (réseau, une requête par livre) ; s'arrête si le texte a changé ; puis reconstruire la bibliothèque (docs/livres.md)
 npm run contenu:app                      # copie la base publique dans l'app (assets/content/, ignoré) ; fait seul avant start et android
 npm run test:ui                          # tests des écrans de l'app (Jest ; exige la base copiée par contenu:app)
 npm run test:oracle                      # tests de l'oracle (Perl et copie exigés ; hors de npm test)

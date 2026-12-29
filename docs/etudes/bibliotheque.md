@@ -8,19 +8,26 @@ propriétaire à la fin. Elle suit `docs/etudes/bible.md` : mêmes marques (**lu
 
 1. **La liste des livres n'est pas fixée.** Celle-ci est une liste de travail : des livres connus, dont j'ai
    contrôlé les droits. Le choix des livres est une question d'Église : il revient au propriétaire.
-2. **Quatre livres sont prêts du côté des droits**, en français, sur Wikisource, relus et validés face au livre
-   imprimé (**lu**).
+2. **Quatre livres sont prêts du côté des droits**, en français, sur Wikisource, relus face au livre
+   imprimé (**lu**), le plus souvent par une seule personne.
 3. Wikisource est sous **CC BY-SA 4.0** : mêmes conditions que la néo-Crampon. Il faut citer, garder la licence et
    mettre ces livres dans leur propre fichier.
 4. Un livre se lit autrement qu'une Bible : ni versets, ni numérotation à accorder. L'écran est plus simple.
+
+**Depuis** (29 décembre 2026) : l'*Imitation* est lisible dans l'app, et les quatre livres sont accordés par le propriétaire (issue 28). Format, commande
+et fautes de la transcription : [livres.md](../livres.md).
 
 ## Les livres étudiés
 
 La spécification ne demande qu'une chose : « seulement des éditions et traductions aux droits établis »
 (section 6). « App » et « dépôt » ont ici toujours le même statut proposé. Aucun texte ne serait versionné.
 
-« Validé » : deux relecteurs de Wikisource ont comparé chaque page au fac-similé. « À corriger » : ce travail
-n'est pas fini. L'état est celui de la fiche du livre sur Wikisource (**lu**).
+« Validé » : la fiche du livre sur Wikisource le dit (**lu**). « À corriger » : ce travail n'est pas fini.
+
+**Corrigé le 29 décembre 2026.** Cette étude disait que deux relecteurs avaient comparé chaque page d'un livre validé au fac-similé. C'est faux :
+l'état des pages, lu une à une, dit le plus souvent une seule relecture. *Imitation* : 285 pages relues une fois, 61 deux fois.
+*Introduction à la vie dévote* : 405 et 1. *Combat spirituel* : 371 et 0. *Traité de la vraie dévotion* : 236 et 1. Des fautes de copie y
+restent sans doute ; celles de l'*Imitation* sont listées dans [livres.md](../livres.md).
 
 | Livre | Auteur, traducteur | Édition | État | Statut proposé |
 |---|---|---|---|---|

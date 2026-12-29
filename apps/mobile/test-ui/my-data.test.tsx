@@ -396,7 +396,7 @@ describe('« Effacer mes données »', () => {
     'leurs notes, votre lectio divina, le commentaire choisi, votre rappel de confession, le lieu d’où vous ' +
     'cherchez une église, votre examen, la date de votre dernière confession, votre cahier, votre diocèse, les ' +
     'noms saisis au canon, vos neuvaines, les horaires de confession mis à jour et votre place dans la messe, ' +
-    'dans la Bible, dans l’office et dans le chapelet sont effacés.';
+    'dans la Bible, dans l’office, dans le chapelet et dans vos livres sont effacés.';
 
   it('nomme avant tout ce qui part, puis vide tout, copie de sauvegarde comprise', async () => {
     keepLive({ ...PLACES, ...KEPT, 'theme-before-church.v1': '"dark"', [FORMER_NOTES_KEY]: '{}' });
@@ -416,7 +416,7 @@ describe('« Effacer mes données »', () => {
       /votre lectio divina, .*votre rappel de confession/,
       /votre examen, .*votre cahier/,
       /vos neuvaines/,
-      /votre place dans la messe, dans la Bible, dans l’office et dans le chapelet/,
+      /votre place dans la messe, dans la Bible, dans l’office, dans le chapelet et dans vos livres/,
     ]) {
       expect(question).toHaveTextContent(name);
     }
