@@ -18,7 +18,9 @@ const TEXTS = {
   prieres: { groupes: [[MARK, ['essai']]], textes: { essai: [MARK, null, MARK] } },
   chapelets: [['rosaire', MARK, MARK]],
 };
-const FILES = ['img/autel.webp', 'polices/EBGaramond_400Regular.ttf', 'gravures/a.png', 'missel/index.html'];
+const FILES = ['img/autel.webp', 'polices/essai.ttf', 'gravures/a.png', 'missel/index.html'];
+/** Police de l'app, déjà publiée : le site la prend avant celle du dossier privé. */
+const APP_FONT = 'polices/EBGaramond_400Regular.ttf';
 
 function build(output: string, environment: Readonly<Record<string, string>>): Promise<number | null> {
   const script = fileURLToPath(new URL('../scripts/astro.js', import.meta.url));
@@ -37,7 +39,7 @@ const findMarked = (output: string): string[] =>
     .filter((path) => readFileSync(path).includes(MARK));
 
 beforeAll(async () => {
-  for (const file of FILES) {
+  for (const file of [...FILES, APP_FONT]) {
     mkdirSync(join(privateDirectory, file, '..'), { recursive: true });
     writeFileSync(join(privateDirectory, file), MARK);
   }
@@ -59,5 +61,10 @@ describe('dossier privé du site', () => {
     expect(marked).toEqual(
       expect.arrayContaining([...FILES.map((file) => join('contenu', file)), join('donnees', 'site.json')]),
     );
+  });
+
+  it('ne remplace pas une police de l’app', () => {
+    const served = join(root, 'apercu', 'contenu', APP_FONT);
+    expect(readFileSync(served).includes(MARK)).toBe(false);
   });
 });
