@@ -60,7 +60,10 @@ const listEntries = (settings = DEFAULT_SETTINGS): readonly Entry[] =>
         heading: mass.heading,
         page: mass.page,
         keepsPreviousVersion: false,
-        companion: { anchors: mass.companionAnchors, words: NO_MASS_WORDS, settings },
+        companion: {
+          ...{ anchors: mass.companionAnchors, words: NO_MASS_WORDS },
+          settings: { ...settings, bishopFrench: null },
+        },
       };
       return {
         ...{ name: `${date}, messe ${massNumber}`, page: mass.page },

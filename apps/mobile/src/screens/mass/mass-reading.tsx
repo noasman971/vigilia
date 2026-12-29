@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useMassWords } from '../../companion/use-texts';
 import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
+import { useCanonPeople } from '../../dioceses/use-canon-people';
 import { useSettings } from '../../preferences/settings-context';
 import { ReadingPage } from '../../reading/reading-page';
 import { findMarkAt, findMarkBlocks } from '../../reading/reading-marks';
@@ -33,8 +34,8 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   const words = useMassWords();
   const { date, massNumber } = heading;
   const { settings } = useSettings();
-  const { language, massForm, showGestures, showExplanations, showServerCues, showRubrics, popeName } =
-    settings;
+  const { language, massForm, showGestures, showExplanations, showServerCues, showRubrics } = settings;
+  const { popeName, bishopFrench } = useCanonPeople();
   const { name: themeName } = useAppTheme();
   // « Église » n'a aucune image : une gravure y laisserait un blanc.
   const showEngravings = settings.showEngravings && themeName !== 'church';
@@ -47,7 +48,8 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
     () => ({
       ...{ anchors: companionAnchors, words },
       settings: {
-        ...{ language, massForm, showGestures, showExplanations, showServerCues, showRubrics, popeName },
+        ...{ language, massForm, showGestures, showExplanations, showServerCues, showRubrics },
+        ...{ popeName, bishopFrench },
       },
     }),
     [
@@ -60,6 +62,7 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
       showServerCues,
       showRubrics,
       popeName,
+      bishopFrench,
     ],
   );
   const whole = useMemo(

@@ -1,4 +1,4 @@
-/** Position du téléphone, pour l'écran des églises seulement. `position-permission.ts` lit la permission, sans la demander. */
+/** Position du téléphone, pour chercher les églises d'autour et le diocèse où l'on est. `position-permission.ts` lit la permission, sans la demander. */
 import {
   Accuracy,
   getCurrentPositionAsync,
@@ -11,7 +11,7 @@ export type PositionAnswer =
   | { readonly status: 'found'; readonly lat: number; readonly lon: number }
   | { readonly status: 'refused' | 'unavailable' };
 
-/** Une position de moins de cinq minutes, à un kilomètre près, suffit pour chercher une église. */
+/** Une position de moins de cinq minutes, à un kilomètre près, suffit pour chercher une église ou un diocèse. */
 const RECENT = { maxAge: 300_000, requiredAccuracy: 1000 } as const;
 const PATIENCE_MS = 9000;
 /**

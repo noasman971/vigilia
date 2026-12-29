@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useDeferredValue, useMemo } from 'react';
 import { ChosenPageProvider } from '../../accessibility/chosen-page';
 import { useContentState, type ContentState } from '../../content/content-context';
+import { useCanonPeople } from '../../dioceses/use-canon-people';
 import { useEngine } from '../../liturgy/engine-context';
 import { useSettings } from '../../preferences/settings-context';
 import { Screen } from '../../ui/screen';
@@ -81,7 +82,8 @@ function HourView({ address, hour, keepsPreviousVersion }: HourViewProps) {
  */
 function usePreparedHour({ content }: ReadyContent, { date, hour, book }: HourAddress): HourContent | null {
   const engine = useEngine();
-  const { showRubrics, showVerseNumbers, popeName, bishopName } = useSettings().settings;
+  const { showRubrics, showVerseNumbers } = useSettings().settings;
+  const { popeName, bishopName } = useCanonPeople();
   const isHeadShown = useDeferredValue(true, false);
   return useMemo(
     () =>

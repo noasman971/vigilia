@@ -34,14 +34,27 @@ export const readFrenchRuns = (text: string, base: RunStyle = RUN_STYLES.text): 
 /** Le même, sans ses marques : pour le lecteur d'écran. */
 export const readFrenchWords = (text: string): string => text.replace(/<[^>]+>|[{}]/gu, '');
 
+/** Personnes que le français peut nommer. */
+export type FrenchPeople = {
+  readonly popeName: NameForms;
+  /** Prénom français de l'évêque du lieu ; `null` : l'app ne le connaît pas. */
+  readonly bishopFrench: string | null;
+};
+
 /**
  * Le pape régnant nommé en français, là où le latin (`spoken`) le nomme : « notre Pape, N. ». Un autre nom n'a que ses formes
- * latines, l'app n'en tire aucune française : « N. » reste.
+ * latines, l'app n'en tire aucune française : « N. » reste. L'évêque du diocèse, lui, a son prénom français dans la bibliothèque,
+ * que son nom latin soit relu ou non : « notre Évêque, N. ».
  */
-export const nameFrenchPope = (text: string, spoken: string, popeName: NameForms): string =>
-  isReigningPope(popeName) && spoken.includes(popeName.ablative)
-    ? text.replace(/(?<=\bpape,? )N\./iu, REIGNING_POPE.french)
-    : text;
+export function nameFrenchPeople(text: string, spoken: string, people: FrenchPeople): string {
+  const { popeName, bishopFrench } = people;
+  const withPope =
+    isReigningPope(popeName) && spoken.includes(popeName.ablative)
+      ? text.replace(/(?<=\bpape,? )N\./iu, REIGNING_POPE.french)
+      : text;
+  // Pas de « \b » devant « É » : pour JavaScript, une lettre accentuée n'est pas une lettre.
+  return bishopFrench === null ? withPope : withPope.replace(/(?<=[ée]v[êe]que,? )N\./iu, () => bishopFrench);
+}
 
 /** Rang du premier caractère après un nombre de lettres, comptées comme `normalize` les compte. */
 function findCut(text: string, letters: number): number {

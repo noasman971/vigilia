@@ -144,7 +144,10 @@ it.each(CASES)(
     const { blocks } = buildMassBlocks({
       ...{ heading: mass.heading, page: mass.page, keepsPreviousVersion: false },
       showEngravings: chosen.theme !== 'church',
-      companion: { anchors: mass.companionAnchors, words: NO_MASS_WORDS, settings: chosen },
+      companion: {
+        ...{ anchors: mass.companionAnchors, words: NO_MASS_WORDS },
+        settings: { ...chosen, bishopFrench: null },
+      },
     });
 
     const drawn = listDrawnBlocks(blocks);

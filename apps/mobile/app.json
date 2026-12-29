@@ -71,7 +71,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Vigilia cherche les églises qui confessent autour de vous. Votre position reste sur ce téléphone.",
+          "locationWhenInUsePermission": "Vigilia cherche le diocèse où vous êtes, pour nommer son évêque au canon, et les églises qui confessent autour de vous. Votre position reste sur ce téléphone.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,

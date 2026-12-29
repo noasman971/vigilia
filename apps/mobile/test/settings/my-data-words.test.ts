@@ -44,7 +44,7 @@ describe('phrases de « Mes données »', () => {
 
   test('avant la création, l’app dit ce que contient le fichier, et que rien ne le protège', () => {
     expect(describeBackup(false)).toMatch(
-      /Il contient vos réglages, les noms saisis au canon, vos neuvaines, .*\. .*pas protégé par un mot de passe/,
+      /Il contient vos réglages, votre diocèse, les noms saisis au canon, vos neuvaines, .*\. .*pas protégé par un mot de passe/,
     );
   });
 
@@ -91,7 +91,8 @@ describe('phrases de « Mes données »', () => {
     for (const describeWith of [describeErasure, describeErased]) {
       const sentence = describeWith(false).toLowerCase();
       expect(sentence).toMatch(/votre place dans la messe, dans la bible, dans l’office et dans le chapelet/);
-      for (const words of [...SECRETS, 'les noms saisis au canon']) expect(sentence, words).toContain(words);
+      for (const words of [...SECRETS, 'votre diocèse', 'les noms saisis au canon'])
+        expect(sentence, words).toContain(words);
     }
   });
 

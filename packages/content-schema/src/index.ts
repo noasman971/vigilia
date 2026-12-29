@@ -44,6 +44,15 @@ export type {
   RosaryTexts,
 } from './library-schema.ts';
 
+export type {
+  DioceseBishops,
+  DioceseDocumentName,
+  DioceseLimits,
+  DioceseOutline,
+  StoredBishop,
+  StoredDiocese,
+} from './diocese-documents.ts';
+
 export { CALENDAR_SECTION_PATTERN } from './engine-data.ts';
 export type {
   CalendarData,

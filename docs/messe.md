@@ -297,7 +297,9 @@ pape du Vendredi saint ont « N. » sans marque dans la base : ils le gardent, n
 
 Dans l'app, le pape régnant est nommé d'office (propriétaire, 29 décembre 2026) : Léon XIV, « Leonem » et « Leone », les formes que DO
 donne à ce nom, et « Léon » en français (`REIGNING_POPE`, `apps/mobile/src/preferences/settings.ts`). Un nom effacé le remet ; un autre
-nom saisi prend sa place. À changer là au prochain pape. L'évêque se saisit ; le remplir selon la position est à l'étude.
+nom saisi prend sa place. À changer là au prochain pape. L'évêque est celui du
+diocèse où l'on est, trouvé sur le téléphone ou choisi dans une liste ; un nom saisi prend sa place. Son prénom latin attend une relecture :
+d'ici là, le latin garde « N. » ([dioceses.md](dioceses.md)).
 
 ## Mémoires
 
@@ -657,7 +659,9 @@ L'app change l'affichage, jamais un texte ni une règle. Le choix du propriétai
 - **Il manque** aussi les fêtes d'après 1882 : Christ-Roi, Sainte Famille, saint Joseph artisan, messe de l'Assomption de 1950, rites de
   1955.
 - **Noms du pape et de l'évêque** : ils ne changent pas la clé du *Te ígitur* (`CANON_NAMES`, `companion-keys.ts`). Le français dit « notre
-  Pape, Léon » pour le pape régnant, là où le latin le nomme ; pour un autre nom saisi, et pour l'évêque, il garde le « N. » du livre.
+  Pape, Léon » pour le pape régnant, là où le latin le nomme ; « notre
+  Évêque, Benoît » pour l'évêque du diocèse, même quand son prénom latin attend sa relecture. Pour un nom saisi à la main, il garde le
+  « N. » du livre.
 - **Part des textes dits qui ont leur français**, messes de 2020 à 2050, chaque texte compté une fois par messe :
 
   | Partie | Toutes les messes | Le dimanche |

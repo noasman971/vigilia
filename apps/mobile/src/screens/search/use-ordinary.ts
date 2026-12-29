@@ -1,10 +1,10 @@
 import type { TextLookup } from '@vigilia/content-reader';
 import { useEffect, useMemo, useState } from 'react';
 import { useContentState } from '../../content/content-context';
+import { useCanonPeople } from '../../dioceses/use-canon-people';
 import type { AppEngine } from '../../liturgy/engine';
 import { useEngine } from '../../liturgy/engine-context';
 import { useToday } from '../../liturgy/use-today';
-import { useSettings } from '../../preferences/settings-context';
 import type { OrdinaryIndex } from '../../search/ordinary';
 import { findFollowedMassNumber } from '../mass/followed-mass';
 import { findTodayMass, prepareOrdinary, type TodayMass } from './prepare-ordinary';
@@ -29,7 +29,7 @@ export function useOrdinary(): OrdinaryIndex | null {
   // La recherche couvre l'écran de la messe : la messe suivie ne change pas sous elle.
   const mass = useMemo(() => findTodayMass(engine, today, findFollowedMassNumber(today)), [engine, today]);
   const { state } = useContentState();
-  const { popeName, bishopName } = useSettings().settings;
+  const { popeName, bishopName } = useCanonPeople();
   const texts: TextLookup | null = state.status === 'ready' ? state.content.texts : null;
   const [prepared, setPrepared] = useState(known);
   const isPrepared =

@@ -96,6 +96,7 @@ const capitalize = (sentence: string): string => sentence.charAt(0).toUpperCase(
 const nameSavedData = (hasReminders: boolean, parts: SavedParts): string =>
   joinWords([
     'vos réglages',
+    'votre diocèse',
     'les noms saisis au canon',
     ...(hasReminders ? ['vos rappels'] : []),
     'vos neuvaines',
@@ -160,6 +161,7 @@ export function describeLeftAside(lost: LeftAsideCount): string | null {
 const nameErasedData = (hasReminders: boolean): string =>
   joinWords([
     ...nameParts({ hasPersonal: true, hasBibleNotes: true, hasDiary: true, hasSecrets: true }),
+    'votre diocèse',
     'les noms saisis au canon',
     ...(hasReminders ? ['vos rappels'] : []),
     'vos neuvaines',

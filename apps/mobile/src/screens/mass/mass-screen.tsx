@@ -2,6 +2,8 @@ import { useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { ChosenPageProvider } from '../../accessibility/chosen-page';
 import { useContentState, type ContentState } from '../../content/content-context';
+import { useCanonPeople } from '../../dioceses/use-canon-people';
+import { useFollowedDiocese } from '../../dioceses/use-followed-diocese';
 import { useEngine } from '../../liturgy/engine-context';
 import { useSettings } from '../../preferences/settings-context';
 import { Screen } from '../../ui/screen';
@@ -34,6 +36,7 @@ export function MassScreen() {
 
 function FollowedMassPage({ state }: { readonly state: ReadyContent }) {
   const { date: askedDate, messe, partie, ligne } = useLocalSearchParams<MassParams>();
+  useFollowedDiocese();
   const followed = useFollowedMass(readMassRequest({ date: askedDate, messe }));
   // La même demande garde son identité d'un rendu à l'autre : la page n'y va qu'une fois.
   const placeRequest = useMemo(() => readPlaceRequest({ partie, ligne }), [partie, ligne]);
@@ -54,7 +57,8 @@ function FollowedMassPage({ state }: { readonly state: ReadyContent }) {
 function usePreparedMass({ content }: ReadyContent, followed: FollowedMass): MassContent {
   const engine = useEngine();
   const { settings } = useSettings();
-  const { showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName } = settings;
+  const { showRubrics, showVerseNumbers, showLowMassPrayers } = settings;
+  const { popeName, bishopName } = useCanonPeople();
   return useMemo(
     () =>
       readMassContent({ engine, data: content.data, texts: content.texts }, followed, {

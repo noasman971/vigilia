@@ -34,7 +34,7 @@ const KEPT_DATA: Readonly<Record<string, string>> = {
 
 /** Mots de « Effacer mes données » pour chaque clé : effacer une donnée sans la nommer la ferait perdre par surprise. */
 const ERASED_WORDS: Readonly<Record<string, readonly string[]>> = {
-  'settings.v1': ['Vos réglages', 'les noms saisis au canon'],
+  'settings.v1': ['Vos réglages', 'votre diocèse', 'les noms saisis au canon'],
   'theme-before-church.v1': ['Vos réglages'],
   'reading-position.v1': ['votre place dans la messe'],
   'hour-place.v1': ['dans l’office'],

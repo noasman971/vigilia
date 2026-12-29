@@ -35,7 +35,7 @@ function listExplanations(date: string, massForm: 'low' | 'sung', showRubrics = 
   const composed = engine.ordinary(date, massNumber);
   const readPage = (rubrics: boolean) =>
     buildMassPage(composed, content.texts, { ...DEFAULT_SETTINGS, showRubrics: rubrics }, true).blocks;
-  const settings = { ...DEFAULT_SETTINGS, massForm, showRubrics };
+  const settings = { ...DEFAULT_SETTINGS, bishopFrench: null, massForm, showRubrics };
   const { blocks } = accompany(readPage(true), readPage(showRubrics), words, settings, 'white');
   return blocks.flatMap((block) =>
     block.kind === 'explanation' ? [{ partId: block.partId, text: JSON.stringify(block) }] : [],
@@ -76,7 +76,7 @@ describe('les explications publiques de la messe', () => {
     const [first] = engine.plan('2026-12-08').masses;
     const composed = engine.ordinary('2026-12-08', first?.massNumber ?? 1);
     const page = buildMassPage(composed, content.texts, DEFAULT_SETTINGS, true).blocks;
-    const settings = { ...DEFAULT_SETTINGS, massForm: 'sung' } as const;
+    const settings = { ...DEFAULT_SETTINGS, bishopFrench: null, massForm: 'sung' } as const;
     const { blocks } = accompany(page, page, words, settings, 'white');
     const early = blocks.filter(
       (block, rank) => block.kind === 'explanation' && blocks[rank + 1]?.isPartTitle,

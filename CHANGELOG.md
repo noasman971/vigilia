@@ -26,6 +26,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   le propre du *Missel des fidèles* de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3320 textes. Restent en
   latin saint Joseph au canon, ajouté en 1962, le *Communicántes* et le *Hanc ígitur* des grandes fêtes et de leurs octaves, et les fêtes
   créées après 1882 (ADR 0016 ; `docs/messe.md`).
+- **L'évêque du lieu est nommé au canon** (29 décembre 2026) : l'app trouve le diocèse de France où l'on est, sur le téléphone, sans rien envoyer.
+  Le français dit son prénom ; le latin garde « N. » tant qu'une personne n'a pas relu son prénom latin. Le diocèse se choisit aussi dans une
+  liste, et un nom saisi l'emporte. `npm run contenu:dioceses` refait les données (`docs/dioceses.md`).
 - **Léon XIV est nommé d'office au canon** (29 décembre 2026), en latin et en français. Un autre nom se saisit toujours dans Réglages.
 - **Un passage de l'Écriture à chaque mystère du chapelet**, d'après la Bible Glaire, et « Méditer ce mystère » sous chaque prière de la
   dizaine (29 décembre 2026 ; `docs/devotions.md`).

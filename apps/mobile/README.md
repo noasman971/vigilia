@@ -24,7 +24,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Confession | L'examen de conscience (avec la bibliothèque), « Se confesser pas à pas », le cahier, le rappel. L'examen, le cahier et la date de la dernière confession sont chiffrés ([vie-privee.md](../../docs/vie-privee.md)) |
 | Où se confesser | Les églises proches et leurs horaires, un filtre pour la messe traditionnelle ([eglises.md](../../docs/eglises.md)). Avec la bibliothèque ; sans fond de carte aujourd'hui, donc la liste seule |
 | Livres, Les saints | L'étagère des livres et les vies de saints. Avec la bibliothèque |
-| Réglages | Lumière, texte, langue, messe, chapelet, confort, noms du pape et de l'évêque, sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer. Un réglage dont les textes manquent ne se montre pas |
+| Réglages | Lumière, texte, langue, messe, chapelet, confort, noms du pape et de l'évêque, diocèse ([dioceses.md](../../docs/dioceses.md)), sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer. Un réglage dont les textes manquent ne se montre pas |
 
 « Avec la bibliothèque » : ces textes ne sont pas dans le dépôt (« La bibliothèque », plus bas). Sans eux, le dessin reste le même.
 
@@ -127,6 +127,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `library/` | La bibliothèque, seconde base : l'installer, l'ouvrir, y lire Bibles et documents ([architecture.md](../../docs/architecture.md), « La bibliothèque ») |
 | `companion/` | Les textes que les écrans montrent : ceux de la bibliothèque, sinon ceux de la base publique (`use-texts.ts`, `public-devotions.ts`, `public-rosaries.ts`) ; plan de la lectio (`lectio-plan.ts`) ; examen, cahier, lectio et rappel gardés sur le téléphone (`diary.ts`, `diary-store.ts`, `diary-vault.ts`) |
 | `churches/` | Églises : lecture de l'annuaire, distance, prochaine confession, carte, horaires demandés à Confessio (`confessio-update.ts`), lieux écartés (`excluded-places.ts`) ([eglises.md](../../docs/eglises.md)) |
+| `dioceses/` | Diocèse où l'on est, son évêque, et les noms que le canon dit ([dioceses.md](../../docs/dioceses.md)) |
 | `personal/` | Prénom, image, favoris, intentions, jours de prière : gardés avec les réglages, et dans la sauvegarde |
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
@@ -295,7 +296,7 @@ gravure : [ASSETS.md](ASSETS.md).
   domaine de l'association.
 - **Permissions Android** : `blockedPermissions` retire `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`,
   et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut, et celles de Firebase et des pastilles d'icône. Restent
-  `VIBRATE`, pour le chapelet ; la position (`expo-location`), pour « Où se confesser » ; les notifications (`expo-notifications`), pour
+  `VIBRATE`, pour le chapelet ; la position (`expo-location`), pour « Où se confesser » et pour trouver le diocèse à l'ouverture d'une messe ; les notifications (`expo-notifications`), pour
   le rappel de confession ; `INTERNET`, pour les horaires de Confessio, et pour Metro en développement.
 - **Sauvegarde Android coupée** : `android.allowBackup` vaut `false`. Sans ce réglage, Expo le met à `true`, et
   Android peut copier les données de l'app vers Google Drive ([vie-privee.md](../../docs/vie-privee.md)).

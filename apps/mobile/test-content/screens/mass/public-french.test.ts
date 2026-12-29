@@ -8,6 +8,7 @@ import { DEFAULT_ENGINE_SETTINGS } from '@vigilia/liturgy-engine';
 import { afterAll, describe, expect, test } from 'vitest';
 import { hasMassNotes, hasNotesOfKind, readMassWords } from '../../../src/companion/mass-words.ts';
 import { createOpenContent } from '../../../src/content/open-content.ts';
+import type { CanonPeople } from '../../../src/dioceses/canon-people.ts';
 import type { Library } from '../../../src/library/library-types.ts';
 import { createAppEngine, selectEngineSettings } from '../../../src/liturgy/engine.ts';
 import { DEFAULT_SETTINGS, type AppSettings } from '../../../src/preferences/settings.ts';
@@ -59,9 +60,9 @@ function readMass(
   date: string,
   massNumber = engine.plan(date).masses[0]?.massNumber ?? 1,
   language: 'both' | 'french' = 'both',
-  names: Partial<Pick<AppSettings, 'popeName' | 'bishopName'>> | null = null,
+  names: Partial<CanonPeople> | null = null,
 ) {
-  const named = { ...DEFAULT_SETTINGS, ...names };
+  const named = { ...DEFAULT_SETTINGS, bishopFrench: null, ...names };
   const namedEngine =
     names === null ? engine : createAppEngine(content.data, content.texts, selectEngineSettings(named));
   const composed = namedEngine.ordinary(date, massNumber);
@@ -93,7 +94,7 @@ function readScreen(date: string, settings: Partial<AppSettings>) {
   const mass = readMassContent({ ...content, engine }, request, own);
   if (mass.status !== 'ready') throw new Error(`${date} : page non prête.`);
   const { heading, page, companionAnchors: anchors } = mass;
-  const companion = { anchors, words, settings: own };
+  const companion = { anchors, words, settings: { ...own, bishopFrench: null } };
   return {
     page,
     ...buildMassBlocks({ heading, page, keepsPreviousVersion: false, showEngravings: true, companion }),
@@ -187,7 +188,7 @@ describe('le français public de la messe', () => {
     '%s : le pape et l’évêque nommés, le canon garde son français',
     (date) => {
       const bishopName = { accusative: 'Nomen', ablative: 'Nómine' };
-      const read = (names: Partial<Pick<AppSettings, 'popeName' | 'bishopName'>>) =>
+      const read = (names: Partial<CanonPeople>) =>
         readMass(date, undefined, 'both', names).french.filter(({ text }) => text.includes('notre Pape'));
       const [named, ...others] = read({ bishopName });
       expect(others).toEqual([]);
@@ -198,6 +199,8 @@ describe('le français public de la messe', () => {
       expect(latin).toMatch(/Papa nostro.{0,120}Leone.{0,200}Antístite nostro.{0,120}Nómine/u);
       // Un autre nom que celui du pape régnant : l'app n'en tire aucun nom français.
       expect(read({ popeName: bishopName })[0]?.text).toMatch(/notre Pape, N\.,/u);
+      // L'évêque du diocèse a son prénom français, même quand son nom latin attend d'être relu.
+      expect(read({ bishopFrench: 'Prénom' })[0]?.text).toMatch(/notre Pape, Léon,.*notre Évêque, Prénom,/u);
     },
   );
 

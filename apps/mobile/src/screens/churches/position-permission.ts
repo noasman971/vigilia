@@ -5,7 +5,7 @@ export type PositionPermission = 'unasked' | 'granted' | 'refused';
 
 export async function readPositionPermission(): Promise<PositionPermission> {
   try {
-    // À la demande : rien ne charge la position tant que l'écran des églises n'est pas ouvert.
+    // À la demande : rien ne charge la position tant qu'on n'en a pas besoin.
     const { getForegroundPermissionsAsync } = await import('expo-location');
     const { granted, status } = await getForegroundPermissionsAsync();
     if (granted) return 'granted';

@@ -10,7 +10,7 @@ const DAY_MS = 86_400_000;
 const DATE_NUMBERS = 3;
 
 /** « 28 décembre 2026 ». */
-const writeDate = (instant: number): string =>
+export const writeDate = (instant: number): string =>
   new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(instant);
 /** « 36 783 », avec une espace ordinaire. */
 const writeCount = (count: number): string => String(count).replace(/\B(?=(?:\d{3})+$)/gu, ' ');

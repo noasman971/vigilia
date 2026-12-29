@@ -56,6 +56,7 @@ it.each([
   ['/calendrier', 'Décembre 2026', null],
   ['/chapelet', 'Le chapelet', null],
   ['/chapelets', 'Chapelets', null],
+  ['/diocese', 'Diocèse', null],
   ['/evangile', 'L’évangile du jour', null],
   ['/fetes', 'Grandes fêtes', null],
   ['/neuvaine/nouvelle', 'Nouvelle neuvaine', null],

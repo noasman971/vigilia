@@ -161,6 +161,8 @@ export const OTHER_GROUPS: readonly SettingGroup[] = SETTING_GROUPS.map((group) 
 /** Réglages que l'écran ne montre pas : sans effet aujourd'hui, ou choisis ailleurs. */
 export const HIDDEN_SETTINGS = {
   rosaryLanguage: 'Sans effet : le chapelet suit la langue des prières (`language`).',
+  dioceseId: 'Choisi sur l’écran « Diocèse », ou trouvé par la position : la ligne « Diocèse » le montre.',
+  followsPosition: 'Suit ce même écran : « Selon ma position » l’allume, un diocèse choisi l’éteint.',
 } as const satisfies Partial<Record<keyof AppSettings, string>>;
 
 /** Personne nommée au canon, avec un exemple des deux formes quand la documentation en donne un. */

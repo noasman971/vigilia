@@ -6,7 +6,7 @@ import { keyOf, normalize } from '../../../src/screens/mass/companion-keys.ts';
 import {
   cutRuns,
   cutSpoken,
-  nameFrenchPope,
+  nameFrenchPeople,
   readFrenchWords,
 } from '../../../src/screens/mass/companion-text.ts';
 import type { MassPageBlock } from '../../../src/screens/mass/mass-page.ts';
@@ -41,7 +41,7 @@ const WORDS: MassWords = {
 const SETTINGS: AccompanySettings = {
   ...{ language: 'both', massForm: 'low', showGestures: true, showExplanations: true },
   ...{ showServerCues: false, showRubrics: false, showEngravings: false },
-  popeName: DEFAULT_SETTINGS.popeName,
+  ...{ popeName: DEFAULT_SETTINGS.popeName, bishopFrench: null },
 };
 const run = (settings: Partial<AccompanySettings> = {}, words = WORDS) =>
   accompany(BLOCKS, BLOCKS, words, { ...SETTINGS, ...settings }, 'white');
@@ -397,17 +397,29 @@ describe('ce que dit le lecteur d’écran, coupé comme le latin', () => {
   });
 });
 
-describe('le pape nommé en français', () => {
-  const { latin } = REIGNING_POPE;
-  it('à la place de « N. », là où le latin le nomme ; l’évêque garde « N. »', () => {
-    expect(nameFrenchPope('Pour notre Pape, N., et notre Évêque, N.', 'Lorem Leone', latin)).toBe(
-      'Pour notre Pape, Léon, et notre Évêque, N.',
+describe('le pape et l’évêque nommés en français', () => {
+  const popeName = REIGNING_POPE.latin;
+  const CANON = 'Pour notre Pape, N., et notre Évêque, N., et tous';
+  it('à la place de « N. », là où le latin nomme le pape ; l’évêque inconnu garde « N. »', () => {
+    expect(nameFrenchPeople(CANON, 'Lorem Leone', { popeName, bishopFrench: null })).toBe(
+      'Pour notre Pape, Léon, et notre Évêque, N., et tous',
+    );
+  });
+  it('l’évêque du diocèse, que le latin le nomme ou non', () => {
+    expect(nameFrenchPeople(CANON, 'Lorem Leone et N.', { popeName, bishopFrench: 'Éric $& Test' })).toBe(
+      'Pour notre Pape, Léon, et notre Évêque, Éric $& Test, et tous',
+    );
+    expect(nameFrenchPeople('L’évêque dit : N. est là.', '', { popeName, bishopFrench: 'Éric' })).toBe(
+      'L’évêque dit : N. est là.',
     );
   });
   it('« N. » reste sans lui dans le latin, ou avec un autre nom saisi', () => {
-    expect(nameFrenchPope('notre Pape, N.,', 'Lorem N.', latin)).toBe('notre Pape, N.,');
     const typed = { accusative: 'Nomen', ablative: 'Nomine' };
-    expect(nameFrenchPope('notre Pape, N.,', 'Lorem Nomine', typed)).toBe('notre Pape, N.,');
+    const none = { bishopFrench: null };
+    expect(nameFrenchPeople('notre Pape, N.,', 'Lorem N.', { popeName, ...none })).toBe('notre Pape, N.,');
+    expect(nameFrenchPeople('notre Pape, N.,', 'Lorem Nomine', { popeName: typed, ...none })).toBe(
+      'notre Pape, N.,',
+    );
   });
 });
 

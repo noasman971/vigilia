@@ -341,6 +341,10 @@ messe ; Moi ; les heures ; le chapelet ; le confort ; mes données ; à propos.
 - **Une seule police de lecture** : aucun choix de lettre.
 - Un réglage qui ne changerait rien ne se montre pas : la langue sans texte français, les gestes et les notes sans le missel, la forme du
   chapelet sans ses textes.
+- **Diocèse** : à la première ouverture d'une messe, l'app dit qu'elle cherche l'évêque du lieu, puis le téléphone demande si elle peut lire la
+  position. « Non merci », ou un refus : elle ne redemande plus d'elle-même. Réglages
+  montre le diocèse et son évêque ; la liste le change, « Selon ma position » le retrouve. Un nom écrit à la main l'emporte
+  ([dioceses.md](dioceses.md)).
 - « Mystères lumineux », sur « Non » au départ. Tant qu'il y reste, l'app n'en parle nulle part ailleurs.
 
 ## États

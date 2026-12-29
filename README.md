@@ -118,6 +118,7 @@ Essayer l'app sur son propre téléphone, pas à pas : [docs/essai-sur-telephone
 | `npm run test:ui` | Tests des écrans de l'app (Jest ; base publique exigée) |
 | `npm run contenu:bibliotheque` | Assemble la bibliothèque (Bibles, prières, églises…) depuis `content/bibliotheque` et `content/private/bibliotheque` (hors de Git), et dit ce qui manque |
 | `npm run contenu:eglises` | Relève les horaires de Confessio et les messes traditionnelles d'OpenStreetMap (réseau), pour la bibliothèque : [docs/eglises.md](docs/eglises.md) |
+| `npm run contenu:dioceses` | Relève les limites des diocèses de France dans OpenStreetMap et compare nos évêques à Wikidata (réseau) : [docs/dioceses.md](docs/dioceses.md) |
 | `npm run contenu:app` | Copie la base et la bibliothèque dans l'app ; `start` et `android` de l'app le font déjà |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium |
 | `npm run contenu:non-regression` | Compare deux bases texte par texte |

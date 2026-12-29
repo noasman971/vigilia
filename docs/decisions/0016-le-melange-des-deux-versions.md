@@ -145,8 +145,8 @@ Demande du propriétaire : prendre les anciens missels et paroissiens du domaine
 - **Saint Joseph** n'est au canon que depuis 1962. Le livre s'interrompt là : le document donne alors des morceaux (`pieces`), et l'app laisse
   « sed et beáti Joseph, ejúsdem Vírginis Sponsi » en latin, sans rien inventer.
 - **Nom du pape** (propriétaire, 29 décembre 2026) : Léon XIV est nommé d'office au canon, en latin et en français, à la place du « N. » du
-  livre : la place d'un nom, pas un mot du texte. Un autre nom saisi, ou celui de l'évêque, ne paraît qu'en latin : l'app n'en tire aucun
-  nom français.
+  livre : la place d'un nom, pas un mot du texte. Un autre nom saisi ne paraît qu'en latin : l'app n'en tire aucun nom français. L'évêque
+  du diocèse où l'on est a, lui, son prénom français ([dioceses.md](../dioceses.md)).
 - **Ce qui manque encore** et les nombres : [messe.md](../messe.md).
 - **Écartées** : une traduction de Claude pour combler les manques (aucun texte liturgique inventé) ; la correction des fautes d'impression.
 

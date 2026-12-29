@@ -264,6 +264,8 @@ dans la bibliothèque d'essai seulement (`-- --prive`).
 | `eglises-confessio` | Horaires de Confessio | `licence_ouverte` |  |
 | `eglises-localmass` | Horaires de LocalMass | `licence_ouverte` |  |
 | `eglises-openstreetmap` | Églises de la messe traditionnelle, OpenStreetMap ([eglises.md](eglises.md)) | `licence_ouverte` |  |
+| `dioceses-openstreetmap` | Limites des diocèses de France, OpenStreetMap ([dioceses.md](dioceses.md)) | `licence_ouverte` |  |
+| `eveques` | Évêques de France, et leur prénom latin d'après les *Acta Apostolicae Sedis* ([dioceses.md](dioceses.md)) | `libre` | La relecture des prénoms latins |
 | `fond-de-carte` | Fond de la carte des églises | `licence_ouverte` |  |
 | `bible-tours` | La Sainte Bible, dite Grande Bible de Tours, d'après Scriptura et La Porte Latine | `a_clarifier` | L'accord de La Porte Latine, dont c'est l'édition numérique |
 | `lectio` | Plan de lectio divina, d'après Scriptura | `a_clarifier` | Que la phrase de Scriptura sur « les textes » vaut aussi pour ce plan. Sans lui, l'app calcule le sien |

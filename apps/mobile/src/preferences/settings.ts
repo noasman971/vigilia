@@ -75,7 +75,12 @@ export type AppSettings = {
   readonly showLuminousMysteries: boolean;
   readonly resumeReading: boolean;
   readonly popeName: NameForms;
+  /** Nom saisi à la main : il passe avant celui du diocèse. */
   readonly bishopName: NameForms;
+  /** Diocèse où l'on est, ou choisi dans la liste ; `null` : aucun. Jamais une position. */
+  readonly dioceseId: string | null;
+  /** Vrai : le diocèse suit la position du téléphone, si elle est permise. */
+  readonly followsPosition: boolean;
 };
 
 /**
@@ -121,7 +126,12 @@ export const DEFAULT_SETTINGS: AppSettings = {
   resumeReading: true,
   popeName: REIGNING_POPE.latin,
   bishopName: { accusative: '', ablative: '' },
+  dioceseId: null,
+  followsPosition: true,
 };
+
+/** Clé d'un diocèse, telle que l'écrit la bibliothèque : « la-rochelle ». */
+const DIOCESE_ID = /^[a-z][a-z-]{1,40}$/u;
 
 const readNameForms = (value: unknown): NameForms => {
   const forms = isRecord(value) ? value : {};
@@ -133,6 +143,7 @@ const readNameForms = (value: unknown): NameForms => {
 function readField(key: keyof AppSettings, value: unknown): AppSettings[keyof AppSettings] {
   if (key === 'popeName') return orReigningPope(readNameForms(value));
   if (key === 'bishopName') return readNameForms(value);
+  if (key === 'dioceseId') return typeof value === 'string' && DIOCESE_ID.test(value) ? value : null;
   const initial = DEFAULT_SETTINGS[key];
   if (typeof initial === 'boolean') return typeof value === 'boolean' ? value : initial;
   const choices: readonly unknown[] = SETTING_CHOICES[key as keyof typeof SETTING_CHOICES];

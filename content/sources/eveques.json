@@ -1,0 +1,12 @@
+{
+  "id": "eveques",
+  "name": "Évêques des diocèses de France",
+  "authors": ["Vigilia", "Contributeurs de Wikidata"],
+  "edition": "98 évêques pour 101 diocèses de France, contrôlés le 29 décembre 2026 ; aucun prénom latin relu.",
+  "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "license": "CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/deed.fr)",
+  "rightsStatus": "libre",
+  "proof": "https://www.wikidata.org/wiki/Wikidata:Licensing : les données de Wikidata sont sous CC0 1.0. Le reste est un relevé de faits, fait pour Vigilia : qui gouverne un diocèse, et le prénom latin que les Acta Apostolicae Sedis lui donnent, numéro et page cités.",
+  "digitalFile": "packages/content-builder/src/dioceses/bishops.json, tenu à la main et versionné ; « npm run contenu:dioceses » en tire content/private/bibliotheque/eveques/.",
+  "note": "Un évêque nommé n'est nommé au canon qu'une fois en possession de son siège. Un siège vacant garde « N. ». Un prénom latin n'entre dans l'app qu'une fois relu par une personne qui sait le latin ; d'ici là, le latin garde « N. » et le français dit le prénom."
+}

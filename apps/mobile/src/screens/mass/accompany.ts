@@ -16,7 +16,8 @@ import { isGravureName } from '../../gravures/gravure-names.ts';
 import type { AppSettings } from '../../preferences/settings.ts';
 import type { ReadingBlock } from '../../reading/reading-types.ts';
 import { keyOf } from './companion-keys.ts';
-import { cutRuns, cutSpoken, nameFrenchPope, readFrenchWords } from './companion-text.ts';
+import type { CanonPeople } from '../../dioceses/canon-people.ts';
+import { cutRuns, cutSpoken, nameFrenchPeople, readFrenchWords } from './companion-text.ts';
 import type { EngravingBlock } from './mass-engravings.ts';
 import type { MassPageBlock } from './mass-page.ts';
 
@@ -57,7 +58,8 @@ export type AccompanySettings = Pick<
   | 'showServerCues'
   | 'showRubrics'
   | 'popeName'
-> & { readonly showEngravings: boolean };
+> &
+  Pick<CanonPeople, 'bishopFrench'> & { readonly showEngravings: boolean };
 
 /** Blancs de la maquette, en corps du texte prié. */
 const SPACE_EM = {
@@ -186,7 +188,7 @@ export function accompany(
   };
   const addFrench = (id: string, latin: MassPageBlock, printed: readonly string[]) => {
     if (language === 'latin') return;
-    const paragraphs = printed.map((text) => nameFrenchPope(text, latin.spoken, settings.popeName));
+    const paragraphs = printed.map((text) => nameFrenchPeople(text, latin.spoken, settings));
     if (isLatinRubric(latin)) {
       const text = paragraphs.join(' ');
       const place = { id: `${id}-fr`, partId: latin.partId, isPartTitle: false };

@@ -6,6 +6,7 @@ import { PrayerWords } from '../../companion/prayer-words';
 import { hasFrenchMass, hasMassNotes, hasNotesOfKind } from '../../companion/mass-words';
 import { hasTwoTongues } from '../../companion/texts';
 import { useDevotions, useMassWords } from '../../companion/use-texts';
+import { readDioceses } from '../../dioceses/diocese-library';
 import { useLibrary } from '../../library/library-context';
 import { usePersonal } from '../../personal/use-personal';
 import { useSettings } from '../../preferences/settings-context';
@@ -17,6 +18,7 @@ import { Row, RowGroup } from '../../ui/rows';
 import { useReminderWords } from '../confession/use-reminder-words';
 import { AboutGroup } from './about-group';
 import { CanonNamesRow } from './canon-names-row';
+import { DioceseRow } from './diocese-row';
 import { MyDataGroup } from './my-data-group';
 import { SettingGroupView } from './setting-group-view';
 import { FIRST_GROUPS, OTHER_GROUPS, type SettingTexts } from './setting-groups';
@@ -26,6 +28,12 @@ export function SettingsScreen() {
   // Effacer ou restaurer remonte la ligne des noms : ses champs repartent des réglages, pas de ce qui était tapé.
   const [replacedCount, setReplacedCount] = useState(0);
   const texts = useSettingTexts();
+  const hasDioceses = readDioceses(useLibrary()).length > 0;
+  // Une liste, et pas un fragment : la carte met un filet entre ses enfants, qu'elle compte.
+  const canonRows = [
+    ...(hasDioceses ? [<DioceseRow key="diocese" />] : []),
+    <CanonNamesRow key={`names-${replacedCount}`} />,
+  ];
   return (
     <KeyboardRoom>
       <ScrollPage bottom="alone" header={<PageHeader title="Réglages" />}>
@@ -35,7 +43,7 @@ export function SettingsScreen() {
         {FIRST_GROUPS.map((group) => (
           <Fragment key={group.id}>
             <SettingGroupView group={group} texts={texts}>
-              {group.id === 'mass' ? <CanonNamesRow key={replacedCount} /> : undefined}
+              {group.id === 'mass' ? canonRows : undefined}
             </SettingGroupView>
             {group.id === 'reading' && <ReadingSample />}
           </Fragment>

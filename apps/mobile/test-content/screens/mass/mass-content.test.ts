@@ -41,7 +41,7 @@ const buildBlocks = (
 ) =>
   buildMassBlocks({
     ...{ heading, page, keepsPreviousVersion: false },
-    companion: { anchors, words, settings: { ...DEFAULT_SETTINGS, ...settings } },
+    companion: { anchors, words, settings: { ...DEFAULT_SETTINGS, bishopFrench: null, ...settings } },
   });
 
 test('« aujourd’hui » ne se dit que du jour du téléphone', () => {

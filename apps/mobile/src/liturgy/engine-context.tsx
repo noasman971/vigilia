@@ -1,7 +1,7 @@
-/** Moteur en cours pour les écrans : suit la base ouverte et les noms saisis dans les réglages. */
+/** Moteur en cours pour les écrans : suit la base ouverte, et les noms du pape et de l'évêque. */
 import { useContentState, type OpenContent } from '../content/content-context';
-import type { AppSettings } from '../preferences/settings';
-import { useSettings } from '../preferences/settings-context';
+import type { CanonPeople } from '../dioceses/canon-people';
+import { useCanonPeople } from '../dioceses/use-canon-people';
 import { createAppEngine, selectEngineSettings, type AppEngine } from './engine';
 
 type CurrentEngine = { readonly content: OpenContent; readonly names: string; readonly engine: AppEngine };
@@ -9,10 +9,10 @@ type CurrentEngine = { readonly content: OpenContent; readonly names: string; re
 let current: CurrentEngine | null = null;
 
 /** Un seul moteur pour toute l'app : ses résultats gardés servent d'un écran à l'autre. */
-function getEngine(content: OpenContent, settings: AppSettings): AppEngine {
-  const names = JSON.stringify([settings.popeName, settings.bishopName]);
+function getEngine(content: OpenContent, people: CanonPeople): AppEngine {
+  const names = JSON.stringify([people.popeName, people.bishopName]);
   if (current === null || current.content !== content || current.names !== names) {
-    const engine = createAppEngine(content.data, content.texts, selectEngineSettings(settings));
+    const engine = createAppEngine(content.data, content.texts, selectEngineSettings(people));
     current = { content, names, engine };
   }
   return current.engine;
@@ -21,7 +21,7 @@ function getEngine(content: OpenContent, settings: AppSettings): AppEngine {
 /** Moteur en cours. À n'appeler que sous une base prête. */
 export function useEngine(): AppEngine {
   const { state } = useContentState();
-  const { settings } = useSettings();
+  const people = useCanonPeople();
   if (state.status !== 'ready') throw new Error('useEngine : la base de contenu n’est pas prête.');
-  return getEngine(state.content, settings);
+  return getEngine(state.content, people);
 }

@@ -20,7 +20,7 @@ const listTexts = () =>
 const ADDRESSES = [
   ...['/', '/decouvrir', '/saison', '/fetes', '/evangile', '/prieres', '/moment/matin', '/moment/soir'],
   ...['/oraison/pater', '/angelus', '/chapelets', '/chapelet', '/confession', '/examen/guide', '/cahier'],
-  ...['/rappel', '/reglages', '/recherche', '/messe', '/office', '/moi'],
+  ...['/rappel', '/reglages', '/diocese', '/recherche', '/messe', '/office', '/moi'],
 ];
 
 it.each(ADDRESSES)(

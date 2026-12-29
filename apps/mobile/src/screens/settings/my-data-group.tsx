@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { findSecrets } from '../../companion/diary-secrets';
 import { isDiaryClosed } from '../../companion/diary-store';
 import { reloadDiary, useDiary, useDiaryTrouble } from '../../companion/use-diary';
+import { forgetDioceseSearch } from '../../dioceses/use-followed-diocese';
 import { reloadPersonal } from '../../personal/use-personal';
 import { preferences } from '../../preferences/store';
 import { loadReminders } from '../../reminders/stored-reminders';
@@ -39,6 +40,7 @@ export function MyDataGroup({ onReplaced }: { readonly onReplaced: () => void })
   const addedSecrets = isAddingSecrets ? secrets : null;
   const refresh = () => {
     setHasReminders(hasKeptReminders());
+    forgetDioceseSearch();
     setAddingSecrets(false);
     reloadPersonal();
     reloadBibleNotes();

@@ -278,7 +278,7 @@ describe('« Restaurer une sauvegarde »', () => {
       formatBackup({ ...BACKUP, novenas: [], personal: null, bibleNotes: null, diary: null }, '2026-12-20'),
     );
     expect(
-      screen.getByText(/^Elle remplacera vos réglages, les noms .* et vos neuvaines\./),
+      screen.getByText(/^Elle remplacera vos réglages, votre diocèse, les noms .* et vos neuvaines\./),
     ).toBeOnTheScreen();
     expect(
       screen.getByText(/^Ce fichier est plus ancien : votre prénom, .* n’y sont pas, et restent/),
@@ -394,9 +394,9 @@ describe('« Effacer mes données »', () => {
   const DONE =
     'Vos réglages, votre prénom, votre image, vos favoris, vos intentions, vos jours de prière, vos versets, ' +
     'leurs notes, votre lectio divina, le commentaire choisi, votre rappel de confession, le lieu d’où vous ' +
-    'cherchez une église, votre examen, la date de votre dernière confession, votre cahier, les noms saisis au ' +
-    'canon, vos neuvaines, les horaires de confession mis à jour et votre place dans la messe, dans la Bible, dans ' +
-    'l’office et dans le chapelet sont effacés.';
+    'cherchez une église, votre examen, la date de votre dernière confession, votre cahier, votre diocèse, les ' +
+    'noms saisis au canon, vos neuvaines, les horaires de confession mis à jour et votre place dans la messe, ' +
+    'dans la Bible, dans l’office et dans le chapelet sont effacés.';
 
   it('nomme avant tout ce qui part, puis vide tout, copie de sauvegarde comprise', async () => {
     keepLive({ ...PLACES, ...KEPT, 'theme-before-church.v1': '"dark"', [FORMER_NOTES_KEY]: '{}' });

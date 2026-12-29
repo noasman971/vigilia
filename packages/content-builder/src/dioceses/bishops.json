@@ -1,0 +1,1118 @@
+{
+  "checkedOn": "2026-12-29",
+  "latinNames": {
+    "Alanum": {
+      "ablative": "Alano",
+      "attested": "Gallia Christiana, t. 1 (1715), vue 64 du djvu (Wikisource latin ; église d'Albi) : « ab Alano cardinali tituli sanctæ Praxedis »",
+      "review": null
+    },
+    "Alexandrum": {
+      "ablative": "Alexandro",
+      "attested": "AAS 2022-06 p. 685 : « Ab Alexandro Valsecchi, eius spiritali moderatore »",
+      "review": null
+    },
+    "Antonium": {
+      "ablative": "Antonio",
+      "attested": "AAS 2017-05 p. 532 : « ab Excellentissimo Domino Antonio Santin, Episcopo Tergestino »",
+      "review": null
+    },
+    "Benedictum": {
+      "ablative": "Benedicto",
+      "attested": "AAS 2010-09 p. 592 : « a Summo Pontifice Benedicto XVI concessa »",
+      "review": null
+    },
+    "Bertrandum": {
+      "ablative": "Bertrando",
+      "attested": "Gallia Christiana, t. 1 (1715), vue 426 du djvu (Wikisource latin ; Orange) : « consecratur a Bertrando Maleferrato »",
+      "review": null
+    },
+    "Brunonem": {
+      "ablative": "Brunone",
+      "attested": "missa/Latin/Sancti/07-15pl.txt [Secreta] : « intercedente beato Brunone Martyre tuo atque Pontifice »",
+      "review": null
+    },
+    "Christianum": {
+      "ablative": "Christiano",
+      "attested": "Laus arbitralis Henrici II regis, liste des témoins (Wikisource latin) : « Testibus his: […] et Christiano episcopo Candidae Casae »",
+      "review": null
+    },
+    "Davidem": {
+      "ablative": "Davide",
+      "attested": "horas/Latin/Sancti/08-16.txt [Lectio7] : « Matthaeus ex Davide per Salomonem »",
+      "review": null
+    },
+    "Desiderium": {
+      "ablative": "Desiderio",
+      "attested": "horas/Latin/Sancti/09-19.txt [Lectio94] : « una cum Festo ejus diacono et Desiderio lectore »",
+      "review": null
+    },
+    "Dionysium": {
+      "ablative": "Dionysio",
+      "attested": "horas/Latin/Martyrologium/01-24.txt [Zamae] : « a sancto Dionysio, Romano Pontifice »",
+      "review": null
+    },
+    "Dominicum": {
+      "ablative": "Dominico",
+      "attested": "AAS 2008-04 p. 210 : « a Beato Dominico Barberi est suscepta »",
+      "review": null
+    },
+    "Emmanuelem": {
+      "ablative": "Emmanuele",
+      "attested": "AAS 1997 p. 523 : « a beato Emmanuele Domingo y Sol conditi »",
+      "review": null
+    },
+    "Ericum": {
+      "ablative": "Erico",
+      "attested": "Gesta Danorum, livre XIII (Wikisource latin) : « ab Erico, Falstriae praefecturae viro, domi exceptum »",
+      "review": null
+    },
+    "Franciscum": {
+      "ablative": "Francisco",
+      "attested": "AAS 2014-07 p. 597 : « ab Episcopo Principe Francisco Egger ordinatus »",
+      "review": null
+    },
+    "Gerardum": {
+      "ablative": "Gerardo",
+      "attested": "AAS 2021-06 p. 525 : « postulantibus Magistro Ordinis fratre Gerardo Francisco Timoner III »",
+      "review": null
+    },
+    "Gregorium": {
+      "ablative": "Gregorio",
+      "attested": "AAS 2012-06 p. 479 : « comprobationem a Gregorio XVI obtineret »",
+      "review": null
+    },
+    "Hervinum": {
+      "ablative": "Hervino",
+      "attested": "AAS 2010-03 p. 140 : « Rectore eiusdem petente Reverendissimo Domino Hervino Gatz »",
+      "review": null
+    },
+    "Hieronymum": {
+      "ablative": "Hieronymo",
+      "attested": "AAS 2020-10 p. 862 : « mirabiliter oblata a sancto Hieronymo »",
+      "review": null
+    },
+    "Iacobum": {
+      "ablative": "Iacobo",
+      "attested": "AAS 2013-08 p. 751 : « ab Archiepiscopo Bambergensi Iacobo von Hauck »",
+      "review": null
+    },
+    "Ioannem": {
+      "ablative": "Ioanne",
+      "attested": "AAS 1997 p. 706 : « a Summo Pontifice Ioanne Paulo II »",
+      "review": null
+    },
+    "Iosephum": {
+      "ablative": "Iosepho",
+      "attested": "AAS 2012-06 p. 472 : « a Cardinale Iosepho Glemp »",
+      "review": null
+    },
+    "Iustinum": {
+      "ablative": "Iustino",
+      "attested": "horas/Latin/Martyrologium/11-30.txt [Zosimi] : « sub Justino Imperatore »",
+      "review": null
+    },
+    "Ivonem": {
+      "ablative": "Ivone",
+      "attested": "Pie VI, « Quod aliquantum », Recueil des allocutions consistoriales, encycliques…, vue 80 du djvu (Wikisource latin) : « habita est ab Ivone Carnotensi »",
+      "review": null
+    },
+    "Laurentium": {
+      "ablative": "Laurentio",
+      "attested": "AAS 2006-02 p. 184 : « Ponente Causae Exc.mo D. Laurentio Chiarinelli, Episcopo Viterbiensi »",
+      "review": null
+    },
+    "Lucam": {
+      "ablative": "Luca",
+      "attested": "missa/Latin/Sancti/10-18.txt [Secreta] : « interveniente beato Evangelista tuo Luca »",
+      "review": null
+    },
+    "Ludovicum": {
+      "ablative": "Ludovico",
+      "attested": "AAS 2020-11 p. 1114 : « a Sancto Ludovico a Casauria »",
+      "review": null
+    },
+    "Marcum": {
+      "ablative": "Marco",
+      "attested": "horas/Latin/Martyrologium/10-22.txt [Abercii] : « sub Marco Antonino Imperatore »",
+      "review": null
+    },
+    "Matthaeum": {
+      "ablative": "Matthaeo",
+      "attested": "AAS 2022-08 p. 989 : « a Cardinale Andrea Matthaeo Palmieri fulta »",
+      "review": null
+    },
+    "Michaëlem": {
+      "ablative": "Michaële",
+      "attested": "AAS 1997 p. 446 : « intercedentibus sanctis Michaele et Floriano » (sans tréma)",
+      "review": null
+    },
+    "Nicolaum": {
+      "ablative": "Nicolao",
+      "attested": "AAS 2015-12 p. 1240 : « a fratre Nicolao, Minimo, discerent »",
+      "review": null
+    },
+    "Norbertum": {
+      "ablative": "Norberto",
+      "attested": "missa/Latin/Sancti/06-06.txt [Name], pour la postcommunion du commun C4 : « Postcommunio=Norberto »",
+      "review": null
+    },
+    "Olivarium": {
+      "ablative": "Olivario",
+      "attested": "Gallia Christiana, t. 2 (1720), vue 321 du djvu (Wikisource latin ; Limoges) : « ab Olivario de Bosco domino »",
+      "review": null
+    },
+    "Paschalem": {
+      "ablative": "Paschali",
+      "attested": "horas/Latin/Sancti/11-22.txt [Lectio6] (bréviaire romain, sainte Cécile) : « a Paschali primo Pontifice » ; mais AAS 2007-03 p. 178 : « a sancto Paschale Baylon » ; AAS 2007-05 p. 373 : « a Servo Dei Paschale Attardi Sacerdote manuductus »",
+      "review": null
+    },
+    "Paulum": {
+      "ablative": "Paulo",
+      "attested": "AAS 1997 p. 706 : « a Summo Pontifice Ioanne Paulo II »",
+      "review": null
+    },
+    "Petrum": {
+      "ablative": "Petro",
+      "attested": "AAS 1997 p. 503 : « Causae Ponente Excellentissimo domino Petro Georgio Silvano Nesti »",
+      "review": null
+    },
+    "Philippum": {
+      "ablative": "Philippo",
+      "attested": "AAS 2024-10 p. 1203 : « a Venerabili Fratre Philippo Jourdan, Episcopo »",
+      "review": null
+    },
+    "Raimundum": {
+      "ablative": "Raimundo",
+      "attested": "AAS 2018-02 p. 182 : « simul cum sodali suo Patre Raimundo Castano »",
+      "review": null
+    },
+    "Rinaldum": {
+      "ablative": "Rinaldo",
+      "attested": "AAS 1997 p. 528 : « e Rinaldo et Antonia Adorni »",
+      "review": null
+    },
+    "Silvanum": {
+      "ablative": "Silvano",
+      "attested": "AAS 1997 p. 503 : « Causae Ponente Excellentissimo domino Petro Georgio Silvano Nesti »",
+      "review": null
+    },
+    "Stephanum": {
+      "ablative": "Stephano",
+      "attested": "AAS 2012-06 p. 472 : « a Cardinale Stephano Wyszyński »",
+      "review": null
+    },
+    "Theobaldum": {
+      "ablative": "Theobaldo",
+      "attested": "horas/Latin/Sancti/11-20.txt [Lectio4] : « Ab avunculo Theobaldo, Xamphanae et Blesii comite »",
+      "review": null
+    },
+    "Theodoricum": {
+      "ablative": "Theodorico",
+      "attested": "horas/Latin/Martyrologium/05-18.txt [Joannis-Primi] : « a Theodorico, Italiae Rege Ariano »",
+      "review": null
+    },
+    "Vidonem": {
+      "ablative": "Vidone",
+      "attested": "AAS 2008-09 p. 596 : « audito etiam Venerabili Fratre Iacobo Vidone Ottonello, Archiepiscopo »",
+      "review": null
+    },
+    "Vincentium": {
+      "ablative": "Vincentio",
+      "attested": "AAS 2007-06 p. 409 : « a Domino Vincentio Sarnelli sustentata »",
+      "review": null
+    },
+    "Xaverium": {
+      "ablative": "Xaverio",
+      "attested": "AAS 2006-07 p. 547 : « Exc.mo D.no Xaverio Echevarría Rodríguez, Episcopo tit. Cilibiensi, Causae Ponente »",
+      "review": null
+    }
+  },
+  "bishops": {
+    "agen": {
+      "name": "Alexandre de Bucy",
+      "french": "Alexandre",
+      "wikidata": "Q126030674",
+      "latin": {
+        "accusative": "Alexandrum",
+        "source": "AAS 116 (2024), p. 798"
+      }
+    },
+    "aire": {
+      "name": "Nicolas Souchu",
+      "french": "Nicolas",
+      "wikidata": "Q1986714",
+      "latin": {
+        "accusative": "Nicolaum",
+        "source": "AAS 109 (2017), p. 1409"
+      }
+    },
+    "aix": {
+      "name": "Christian Delarbre",
+      "french": "Christian",
+      "wikidata": "Q93237962",
+      "latin": {
+        "accusative": "Christianum",
+        "source": "AAS 114 (2022), p. 1088"
+      }
+    },
+    "ajaccio": {
+      "name": "François-Xavier Bustillo",
+      "french": "François-Xavier",
+      "wikidata": "Q106800926",
+      "latin": {
+        "accusative": "Franciscum Xaverium",
+        "source": "AAS 113 (2021), p. 611"
+      }
+    },
+    "albi": {
+      "name": "Jean-Louis Balsa",
+      "french": "Jean-Louis",
+      "wikidata": "Q19961553",
+      "latin": {
+        "accusative": "Ioannem Ludovicum",
+        "source": "AAS 115 (2023), p. 1033"
+      }
+    },
+    "amiens": {
+      "name": "Gérard Le Stang",
+      "french": "Gérard",
+      "wikidata": "Q106078281",
+      "latin": {
+        "accusative": "Gerardum",
+        "source": "AAS 113 (2021), p. 435"
+      }
+    },
+    "angers": {
+      "name": "Emmanuel Delmas",
+      "french": "Emmanuel",
+      "wikidata": "Q1338344",
+      "latin": {
+        "accusative": "Emmanuelem",
+        "source": "AAS 100 (2008), p. 508"
+      }
+    },
+    "angouleme": {
+      "name": "Hervé Gosselin",
+      "french": "Hervé",
+      "wikidata": "Q21416569",
+      "latin": {
+        "accusative": "Hervinum",
+        "source": "AAS 107 (2015), p. 1333"
+      }
+    },
+    "annecy": {
+      "name": "Yves Le Saux",
+      "french": "Yves",
+      "wikidata": "Q2602253",
+      "latin": {
+        "accusative": "Ivonem",
+        "source": "AAS 114 (2022), p. 956"
+      }
+    },
+    "arras": {
+      "name": "Olivier Leborgne",
+      "french": "Olivier",
+      "wikidata": "Q15743118",
+      "latin": {
+        "accusative": "Olivarium",
+        "source": "AAS 112 (2020), p. 849"
+      }
+    },
+    "auch": {
+      "name": "Bertrand Lacombe",
+      "french": "Bertrand",
+      "wikidata": "Q23816886",
+      "latin": {
+        "accusative": "Bertrandum",
+        "source": "AAS 112 (2020), p. 1133"
+      }
+    },
+    "autun": {
+      "name": "Benoît Rivière",
+      "french": "Benoît",
+      "wikidata": "Q818129",
+      "latin": {
+        "accusative": "Benedictum",
+        "source": "AAS 98 (2006), p. 404"
+      }
+    },
+    "avignon": {
+      "name": "François Fonlupt",
+      "french": "François",
+      "wikidata": "Q556310",
+      "latin": {
+        "accusative": "Franciscum",
+        "source": "AAS 113 (2021), p. 712"
+      }
+    },
+    "bayeux": {
+      "name": "Jacques Habert",
+      "french": "Jacques",
+      "wikidata": "Q1677995",
+      "latin": {
+        "accusative": "Iacobum",
+        "source": "AAS 112 (2020), p. 1221"
+      }
+    },
+    "bayonne": {
+      "name": "Marc Aillet",
+      "french": "Marc",
+      "wikidata": "Q1353396",
+      "latin": {
+        "accusative": "Marcum",
+        "source": "AAS 100 (2008), p. 813"
+      }
+    },
+    "beauvais": {
+      "name": "Jacques Benoit-Gonnin",
+      "french": "Jacques",
+      "wikidata": "Q1677896",
+      "latin": {
+        "accusative": "Iacobum",
+        "source": "AAS 102 (2010), p. 260"
+      }
+    },
+    "belfort": {
+      "name": "Denis Jachiet",
+      "french": "Denis",
+      "wikidata": "Q24807686",
+      "latin": {
+        "accusative": "Dionysium",
+        "source": "AAS 113 (2021), p. 1207"
+      }
+    },
+    "belley": {
+      "name": "Pascal Roland",
+      "french": "Pascal",
+      "wikidata": "Q1248526",
+      "latin": {
+        "accusative": "Paschalem",
+        "source": "AAS 104 (2012), p. 612"
+      }
+    },
+    "besancon": {
+      "name": "Jean-Luc Bouilleret",
+      "french": "Jean-Luc",
+      "wikidata": "Q648372",
+      "latin": {
+        "accusative": "Ioannem Lucam",
+        "source": "AAS 105 (2013), p. 985"
+      }
+    },
+    "blois": {
+      "name": "Francis Bestion",
+      "french": "Francis",
+      "wikidata": "Q15302530",
+      "latin": {
+        "accusative": "Franciscum",
+        "source": "AAS 116 (2024), p. 1362"
+      }
+    },
+    "bordeaux": {
+      "name": "Jean-Paul James",
+      "french": "Jean-Paul",
+      "wikidata": "Q1639872",
+      "latin": {
+        "accusative": "Ioannem Paulum",
+        "source": "AAS 111 (2019), p. 2048"
+      }
+    },
+    "bourges": {
+      "name": "Sylvain Bataille",
+      "french": "Sylvain",
+      "wikidata": "Q24089081",
+      "latin": {
+        "accusative": "Silvanum",
+        "source": "AAS 117 (2025), p. 1471"
+      }
+    },
+    "cahors": {
+      "name": "Laurent Camiade",
+      "french": "Laurent",
+      "wikidata": "Q20668789",
+      "latin": {
+        "accusative": "Laurentium",
+        "source": "AAS 107 (2015), p. 843"
+      }
+    },
+    "cambrai": {
+      "name": "Vincent Dollmann",
+      "french": "Vincent",
+      "wikidata": "Q2485096",
+      "latin": {
+        "accusative": "Vincentium",
+        "source": "AAS 110 (2018), p. 806"
+      }
+    },
+    "carcassonne": {
+      "name": "Bruno Valentin",
+      "french": "Bruno",
+      "wikidata": "Q59712923",
+      "latin": {
+        "accusative": "Brunonem",
+        "source": "AAS 114 (2022), p. 1089"
+      }
+    },
+    "chalons": {
+      "name": "Franck Javary",
+      "french": "Franck",
+      "wikidata": "Q131716613",
+      "latin": {
+        "accusative": "Franciscum",
+        "source": "AAS 117 (2025), p. 213"
+      }
+    },
+    "chambery": {
+      "name": "Thibault Verny",
+      "french": "Thibault",
+      "wikidata": "Q24803035",
+      "latin": {
+        "accusative": "Theobaldum",
+        "source": "AAS 115 (2023), p. 711"
+      }
+    },
+    "chartres": {
+      "name": "Philippe Christory",
+      "french": "Philippe",
+      "wikidata": "Q47537352",
+      "latin": {
+        "accusative": "Philippum",
+        "source": "AAS 110 (2018), p. 371"
+      }
+    },
+    "clermont": {
+      "name": "François Kalist",
+      "french": "François",
+      "wikidata": "Q143959",
+      "latin": {
+        "accusative": "Franciscum",
+        "source": "AAS 108 (2016), p. 1184"
+      }
+    },
+    "coutances": {
+      "name": "Grégoire Cador",
+      "french": "Grégoire",
+      "wikidata": "Q117202457",
+      "latin": {
+        "accusative": "Gregorium",
+        "source": "AAS 115 (2023), p. 1033"
+      }
+    },
+    "creteil": {
+      "name": "Dominique Blanchet",
+      "french": "Dominique",
+      "wikidata": "Q19960432",
+      "latin": {
+        "accusative": "Dominicum",
+        "source": "AAS 117 (2025), p. 790"
+      }
+    },
+    "digne": {
+      "name": "Emmanuel Gobilliard",
+      "french": "Emmanuel",
+      "wikidata": "Q24642182",
+      "latin": {
+        "accusative": "Emmanuelem",
+        "source": "AAS 114 (2022), p. 1454"
+      }
+    },
+    "dijon": {
+      "name": "Antoine Hérouard",
+      "french": "Antoine",
+      "wikidata": "Q18578096",
+      "latin": {
+        "accusative": "Antonium",
+        "source": "AAS 114 (2022), p. 369"
+      }
+    },
+    "evreux": {
+      "name": "Olivier de Cagny",
+      "french": "Olivier",
+      "wikidata": "Q101139475",
+      "latin": {
+        "accusative": "Olivarium",
+        "source": "AAS 115 (2023), p. 713"
+      }
+    },
+    "evry": {
+      "name": "Michel Pansard",
+      "french": "Michel",
+      "wikidata": "Q1930638",
+      "latin": {
+        "accusative": "Michaëlem",
+        "source": "AAS 109 (2017), p. 887"
+      }
+    },
+    "frejus": {
+      "name": "François Touvet",
+      "french": "François",
+      "wikidata": "Q21820025",
+      "latin": {
+        "accusative": "Franciscum",
+        "source": "AAS 115 (2023), p. 1443"
+      }
+    },
+    "gap": {
+      "name": "Xavier Malle",
+      "french": "Xavier",
+      "wikidata": "Q29253262",
+      "latin": {
+        "accusative": "Xaverium",
+        "source": "AAS 109 (2017), p. 547"
+      }
+    },
+    "grenoble": {
+      "name": "Jean-Marc Eychenne",
+      "french": "Jean-Marc",
+      "wikidata": "Q18646539",
+      "latin": {
+        "accusative": "Ioannem Marcum",
+        "source": "AAS 114 (2022), p. 1317"
+      }
+    },
+    "la-rochelle": {
+      "nobody": "À trancher par le propriétaire : Mgr Colomb a le titre, sans le gouvernement depuis juin 2023 ; Mgr Bozo, coadjuteur, gouverne depuis le 19 octobre 2025."
+    },
+    "langres": {
+      "nobody": "Siège vacant : Mgr de Metz-Noblat est à Verdun depuis le 6 juin 2026."
+    },
+    "laval": {
+      "name": "Matthieu Dupont",
+      "french": "Matthieu",
+      "wikidata": "Q101140083",
+      "latin": {
+        "accusative": "Matthaeum",
+        "source": "AAS 116 (2024), p. 295"
+      }
+    },
+    "le-havre": {
+      "name": "Jean-Luc Brunin",
+      "french": "Jean-Luc",
+      "wikidata": "Q556340",
+      "latin": {
+        "accusative": "Ioannem Lucam",
+        "source": "AAS 103 (2011), p. 492"
+      }
+    },
+    "le-mans": {
+      "name": "Jean-Pierre Vuillemin",
+      "french": "Jean-Pierre",
+      "wikidata": "Q60494947",
+      "latin": {
+        "accusative": "Ioannem Petrum",
+        "source": "AAS 115 (2023), p. 472"
+      }
+    },
+    "le-puy": {
+      "name": "Yves Baumgarten",
+      "french": "Yves",
+      "wikidata": "Q110934603",
+      "latin": {
+        "accusative": "Ivonem",
+        "source": "AAS 114 (2022), p. 369"
+      }
+    },
+    "lille": {
+      "name": "Laurent Le Boulc’h",
+      "french": "Laurent",
+      "wikidata": "Q14828798",
+      "latin": {
+        "accusative": "Laurentium",
+        "source": "AAS 115 (2023), p. 472"
+      }
+    },
+    "limoges": {
+      "name": "Benoît Aubert",
+      "french": "Benoît",
+      "wikidata": "Q134444824",
+      "latin": {
+        "accusative": "Benedictum",
+        "source": "AAS 118 (2026), p. 723"
+      }
+    },
+    "lucon": {
+      "name": "Renauld de Dinechin",
+      "french": "Renauld",
+      "wikidata": "Q2143683",
+      "latin": {
+        "accusative": "Rinaldum",
+        "source": "AAS 117 (2025), p. 1219"
+      }
+    },
+    "lyon": {
+      "name": "Olivier de Germay",
+      "french": "Olivier",
+      "wikidata": "Q554385",
+      "latin": {
+        "accusative": "Olivarium",
+        "source": "AAS 112 (2020), p. 1133"
+      }
+    },
+    "marseille": {
+      "name": "Jean-Marc Aveline",
+      "french": "Jean-Marc",
+      "wikidata": "Q15377078",
+      "latin": {
+        "accusative": "Ioannem Marcum",
+        "source": "AAS 111 (2019), p. 1489"
+      }
+    },
+    "meaux": {
+      "name": "Jean-Yves Nahmias",
+      "french": "Jean-Yves",
+      "wikidata": "Q556136",
+      "latin": {
+        "accusative": "Ioannem Ivonem",
+        "source": "AAS 104 (2012), p. 745"
+      }
+    },
+    "mende": {
+      "name": "Jean Pelletier",
+      "french": "Jean",
+      "wikidata": "Q134520176",
+      "latin": {
+        "accusative": "Ioannem",
+        "source": "AAS 117 (2025), p. 790"
+      }
+    },
+    "metz": {
+      "name": "Philippe Ballot",
+      "french": "Philippe",
+      "wikidata": "Q433533",
+      "latin": {
+        "accusative": "Philippum",
+        "source": "AAS 114 (2022), p. 1090"
+      }
+    },
+    "montauban": {
+      "name": "Alain Guellec",
+      "french": "Alain",
+      "wikidata": "Q63191245",
+      "latin": {
+        "accusative": "Alanum",
+        "source": "AAS 114 (2022), p. 1456"
+      }
+    },
+    "montpellier": {
+      "name": "Norbert Turini",
+      "french": "Norbert",
+      "wikidata": "Q556319",
+      "latin": {
+        "accusative": "Norbertum",
+        "source": "AAS 114 (2022), p. 1088"
+      }
+    },
+    "moulins": {
+      "name": "Marc Beaumont",
+      "french": "Marc",
+      "wikidata": "Q106254810",
+      "latin": {
+        "accusative": "Marcum",
+        "source": "AAS 113 (2021), p. 436"
+      }
+    },
+    "nancy": {
+      "name": "Pierre-Yves Michel",
+      "french": "Pierre-Yves",
+      "wikidata": "Q16031881",
+      "latin": {
+        "accusative": "Petrum Ivonem",
+        "source": "AAS 115 (2023), p. 472"
+      }
+    },
+    "nanterre": {
+      "name": "Matthieu Rougé",
+      "french": "Matthieu",
+      "wikidata": "Q25312397",
+      "latin": {
+        "accusative": "Matthaeum",
+        "source": "AAS 110 (2018), p. 1039"
+      }
+    },
+    "nantes": {
+      "name": "Laurent Percerou",
+      "french": "Laurent",
+      "wikidata": "Q4669000",
+      "latin": {
+        "accusative": "Laurentium",
+        "source": "AAS 112 (2020), p. 849"
+      }
+    },
+    "nevers": {
+      "name": "Grégoire Drouot",
+      "french": "Grégoire",
+      "wikidata": "Q117205554",
+      "latin": {
+        "accusative": "Gregorium",
+        "source": "AAS 116 (2024), p. 525"
+      }
+    },
+    "nice": {
+      "name": "Jean-Philippe Nault",
+      "french": "Jean-Philippe",
+      "wikidata": "Q18511025",
+      "latin": {
+        "accusative": "Ioannem Philippum",
+        "source": "AAS 114 (2022), p. 506"
+      }
+    },
+    "nimes": {
+      "name": "Nicolas Brouwet",
+      "french": "Nicolas",
+      "wikidata": "Q1223288",
+      "latin": {
+        "accusative": "Nicolaum",
+        "source": "AAS 113 (2021), p. 925"
+      }
+    },
+    "orleans": {
+      "name": "Jacques Blaquart",
+      "french": "Jacques",
+      "wikidata": "Q556357",
+      "latin": {
+        "accusative": "Iacobum",
+        "source": "AAS 102 (2010), p. 504"
+      }
+    },
+    "pamiers": {
+      "name": "Benoît Gschwind",
+      "french": "Benoît",
+      "wikidata": "Q123222752",
+      "latin": {
+        "accusative": "Benedictum",
+        "source": "AAS 115 (2023), p. 1339"
+      }
+    },
+    "paris": {
+      "name": "Laurent Ulrich",
+      "french": "Laurent",
+      "wikidata": "Q734875",
+      "latin": {
+        "accusative": "Laurentium",
+        "source": "AAS 114 (2022), p. 673"
+      }
+    },
+    "perigueux": {
+      "name": "Philippe Mousset",
+      "french": "Philippe",
+      "wikidata": "Q556354",
+      "latin": {
+        "accusative": "Philippum",
+        "source": "AAS 106 (2014), p. 591"
+      }
+    },
+    "perpignan": {
+      "name": "Thierry Scherrer",
+      "french": "Thierry",
+      "wikidata": "Q654671",
+      "latin": {
+        "accusative": "Theodoricum",
+        "source": "AAS 115 (2023), p. 616"
+      }
+    },
+    "poitiers": {
+      "name": "Jérôme Beau",
+      "french": "Jérôme",
+      "wikidata": "Q1410526",
+      "latin": {
+        "accusative": "Hieronymum",
+        "source": "AAS 117 (2025), p. 214"
+      }
+    },
+    "pontoise": {
+      "name": "Benoît Bertrand",
+      "french": "Benoît",
+      "wikidata": "Q60658993",
+      "latin": {
+        "accusative": "Benedictum",
+        "source": "AAS 116 (2024), p. 799"
+      }
+    },
+    "quimper": {
+      "name": "Laurent Dognin",
+      "french": "Laurent",
+      "wikidata": "Q1808086",
+      "latin": {
+        "accusative": "Laurentium",
+        "source": "AAS 107 (2015), p. 582"
+      }
+    },
+    "reims": {
+      "name": "Éric de Moulins-Beaufort",
+      "french": "Éric",
+      "wikidata": "Q288470",
+      "latin": {
+        "accusative": "Ericum",
+        "source": "AAS 110 (2018), p. 1355"
+      }
+    },
+    "rennes": {
+      "name": "Pierre d’Ornellas",
+      "french": "Pierre",
+      "wikidata": "Q556331",
+      "latin": {
+        "accusative": "Petrum",
+        "source": "AAS 98 (2006), p. 876"
+      }
+    },
+    "rodez": {
+      "name": "Luc Meyer",
+      "french": "Luc",
+      "wikidata": "Q112960178",
+      "latin": {
+        "accusative": "Lucam",
+        "source": "AAS 114 (2022), p. 1088"
+      }
+    },
+    "rouen": {
+      "name": "Dominique Lebrun",
+      "french": "Dominique",
+      "wikidata": "Q1238246",
+      "latin": {
+        "accusative": "Dominicum",
+        "source": "AAS 107 (2015), p. 842"
+      }
+    },
+    "saint-brieuc": {
+      "name": "Denis Moutel",
+      "french": "Denis",
+      "wikidata": "Q1187539",
+      "latin": {
+        "accusative": "Dionysium",
+        "source": "AAS 102 (2010), p. 593"
+      }
+    },
+    "saint-claude": {
+      "name": "Jean-Luc Garin",
+      "french": "Jean-Luc",
+      "wikidata": "Q101141609",
+      "latin": {
+        "accusative": "Ioannem Lucam",
+        "source": "AAS 113 (2021), p. 116"
+      }
+    },
+    "saint-denis": {
+      "name": "Étienne Guillet",
+      "french": "Étienne",
+      "wikidata": "Q112942239",
+      "latin": {
+        "accusative": "Stephanum",
+        "source": "AAS 116 (2024), p. 1689"
+      }
+    },
+    "saint-die": {
+      "name": "François Gourdon",
+      "french": "François",
+      "wikidata": "Q132562636",
+      "latin": {
+        "accusative": "Franciscum",
+        "source": "AAS 117 (2025), p. 280"
+      }
+    },
+    "saint-etienne": {
+      "name": "Stéphane Duteurtre",
+      "french": "Stéphane",
+      "wikidata": "Q101146185",
+      "latin": null,
+      "from": "2027-02-20"
+    },
+    "saint-flour": {
+      "name": "Didier Noblot",
+      "french": "Didier",
+      "wikidata": "Q107186163",
+      "latin": {
+        "accusative": "Desiderium",
+        "source": "AAS 113 (2021), p. 712"
+      }
+    },
+    "seez": {
+      "name": "Bruno Feillet",
+      "french": "Bruno",
+      "wikidata": "Q13566816",
+      "latin": {
+        "accusative": "Brunonem",
+        "source": "AAS 113 (2021), p. 860"
+      }
+    },
+    "sens": {
+      "name": "Pascal Wintzer",
+      "french": "Pascal",
+      "wikidata": "Q556363",
+      "latin": {
+        "accusative": "Paschalem",
+        "source": "AAS 116 (2024), p. 1187"
+      }
+    },
+    "soissons": {
+      "name": "Martial Bernard",
+      "french": "Martial",
+      "wikidata": null,
+      "latin": null
+    },
+    "strasbourg": {
+      "name": "Pascal Delannoy",
+      "french": "Pascal",
+      "wikidata": "Q555522",
+      "latin": {
+        "accusative": "Paschalem",
+        "source": "AAS 116 (2024), p. 398"
+      }
+    },
+    "tarbes": {
+      "name": "Jean-Marc Micas",
+      "french": "Jean-Marc",
+      "wikidata": "Q106413654",
+      "latin": {
+        "accusative": "Ioannem Marcum",
+        "source": "AAS 114 (2022), p. 508"
+      }
+    },
+    "toulouse": {
+      "name": "Guy de Kerimel",
+      "french": "Guy",
+      "wikidata": "Q450185",
+      "latin": {
+        "accusative": "Vidonem",
+        "source": "AAS 114 (2022), p. 150"
+      }
+    },
+    "tours": {
+      "name": "Vincent Jordy",
+      "french": "Vincent",
+      "wikidata": "Q1256801",
+      "latin": {
+        "accusative": "Vincentium",
+        "source": "AAS 111 (2019), p. 2047"
+      }
+    },
+    "troyes": {
+      "name": "Alexandre Joly",
+      "french": "Alexandre",
+      "wikidata": "Q59712855",
+      "latin": {
+        "accusative": "Alexandrum",
+        "source": "AAS 114 (2022), p. 151"
+      }
+    },
+    "tulle": {
+      "name": "Éric Bidot",
+      "french": "Éric",
+      "wikidata": "Q133877619",
+      "latin": {
+        "accusative": "Ericum",
+        "source": "AAS 117 (2025), p. 402"
+      }
+    },
+    "valence": {
+      "name": "François Durand",
+      "french": "François",
+      "wikidata": "Q117202219",
+      "latin": {
+        "accusative": "Franciscum",
+        "source": "AAS 116 (2024), p. 117"
+      }
+    },
+    "vannes": {
+      "name": "Raymond Centène",
+      "french": "Raymond",
+      "wikidata": "Q1557076",
+      "latin": {
+        "accusative": "Raimundum",
+        "source": "AAS 97 (2005), p. 837"
+      }
+    },
+    "verdun": {
+      "name": "Joseph de Metz-Noblat",
+      "french": "Joseph",
+      "wikidata": "Q15634738",
+      "latin": {
+        "accusative": "Iosephum",
+        "source": "AAS 118 (2026), p. 723"
+      }
+    },
+    "versailles": {
+      "name": "Luc Crepy",
+      "french": "Luc",
+      "wikidata": "Q19192381",
+      "latin": {
+        "accusative": "Lucam",
+        "source": "AAS 113 (2021), p. 324"
+      }
+    },
+    "viviers": {
+      "name": "Hervé Giraud",
+      "french": "Hervé",
+      "wikidata": "Q1614839",
+      "latin": {
+        "accusative": "Hervinum",
+        "source": "AAS 116 (2024), p. 525"
+      }
+    },
+    "basse-terre": {
+      "name": "Philippe Guiougou",
+      "french": "Philippe",
+      "wikidata": "Q117201694",
+      "latin": {
+        "accusative": "Philippum",
+        "source": "AAS 115 (2023), p. 811"
+      }
+    },
+    "fort-de-france": {
+      "name": "David Macaire",
+      "french": "David",
+      "wikidata": "Q19502150",
+      "latin": {
+        "accusative": "Davidem",
+        "source": "AAS 107 (2015), p. 585"
+      }
+    },
+    "cayenne": {
+      "name": "Alain Ransay",
+      "french": "Alain",
+      "wikidata": "Q110037755",
+      "latin": {
+        "accusative": "Alanum",
+        "source": "AAS 114 (2022), p. 155"
+      }
+    },
+    "la-reunion": {
+      "name": "Pascal Chane-Teng",
+      "french": "Pascal",
+      "wikidata": "Q117406566",
+      "latin": {
+        "accusative": "Paschalem",
+        "source": "AAS 116 (2024), p. 80"
+      }
+    },
+    "noumea": {
+      "name": "Susitino Sionepoe",
+      "french": "Susitino",
+      "wikidata": "Q60072593",
+      "latin": {
+        "accusative": "Iustinum",
+        "source": "AAS 117 (2025), p. 390"
+      }
+    },
+    "taiohae": {
+      "name": "Pascal Chang-Soi",
+      "french": "Pascal",
+      "wikidata": "Q782130",
+      "latin": {
+        "accusative": "Paschalem",
+        "source": "AAS 105 (2013), p. 936"
+      }
+    },
+    "papeete": {
+      "name": "Jean-Pierre Cottanceau",
+      "french": "Jean-Pierre",
+      "wikidata": "Q28016742",
+      "latin": {
+        "accusative": "Ioannem Petrum",
+        "source": "AAS 109 (2017), p. 94"
+      }
+    },
+    "wallis": {
+      "nobody": "Siège vacant depuis le 14 janvier 2025."
+    }
+  }
+}

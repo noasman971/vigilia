@@ -107,6 +107,7 @@ mention ou gardent leur licence :
 | `eglises-localmass` | Data from LocalMass.org contributors and © OpenStreetMap contributors | ODbL 1.0 |
 | `eglises-confessio` | Confessio, https://confessio.fr | ODbL 1.0 |
 | `eglises-openstreetmap` | © les contributeurs d'OpenStreetMap, https://www.openstreetmap.org/copyright | ODbL 1.0 |
+| `dioceses-openstreetmap` | © les contributeurs d'OpenStreetMap, https://www.openstreetmap.org/copyright | ODbL 1.0. Changé : lignes simplifiées à cent mètres près |
 | `fond-de-carte` | OpenFreeMap © OpenMapTiles, Data from OpenStreetMap | ODbL 1.0 |
 
 Les trois Bibles de ce tableau et `meditations-chapelet` sont dans le dépôt, `content/bibliotheque/<id>/`, avec leur licence ou leurs

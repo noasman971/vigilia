@@ -26,7 +26,7 @@ const page = buildMassPage(
 const accompanyInLatin = (anchors: MassPage['blocks']) => ({
   anchors,
   words: NO_MASS_WORDS,
-  settings: DEFAULT_SETTINGS,
+  settings: { ...DEFAULT_SETTINGS, bishopFrench: null },
 });
 
 const build = (options: Partial<MassBlocksOptions> = {}) =>
@@ -58,7 +58,7 @@ describe('buildMassBlocks', () => {
   test('sans les notes, messe chantée réglée ou non, aucune prière ne part', () => {
     const companion = {
       ...accompanyInLatin(page.blocks),
-      settings: { ...DEFAULT_SETTINGS, massForm: 'sung' },
+      settings: { ...DEFAULT_SETTINGS, bishopFrench: null, massForm: 'sung' },
     };
     expect(listKinds({ companion } as Partial<MassBlocksOptions>)).toEqual(listKinds());
   });
@@ -100,7 +100,11 @@ describe('buildMassBlocks', () => {
 describe('listShownParts', () => {
   const listFor = (massForm: 'low' | 'sung') => {
     const words = { ...NO_MASS_WORDS, notes: [{ kind: 'n', text: 'Note inventée.' }] } as const;
-    const companion = { anchors: page.blocks, words, settings: { ...DEFAULT_SETTINGS, massForm } };
+    const companion = {
+      anchors: page.blocks,
+      words,
+      settings: { ...DEFAULT_SETTINGS, bishopFrench: null, massForm },
+    };
     return listShownParts(page, build({ companion })).map(({ id }) => id);
   };
 
