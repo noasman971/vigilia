@@ -19,10 +19,9 @@ import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
-import { WIDE_BUTTON } from '../../ui/button-line';
 import { Icon } from '../../ui/icon';
-import { PillButton } from '../../ui/pills';
 import { Touchable } from '../../ui/touchable';
+import { ChurchButton, ChurchButtons, SeeButton } from './church-buttons';
 import { ASK_THERE } from './church-list';
 import { writeAddress } from './church-screen';
 import { writeNear } from './place-words';
@@ -103,7 +102,9 @@ function ProposalCard({ place, proposal, directory, children }: CardProps) {
           <ProposalWords proposal={proposal} directory={directory} />
         </>
       )}
-      <View style={styles.buttons}>{children}</View>
+      <View style={styles.buttons}>
+        <ChurchButtons>{children}</ChurchButtons>
+      </View>
       {proposal !== null && proposal.nearer !== null && <NearerChurch {...proposal.nearer} />}
     </View>
   );
@@ -204,17 +205,6 @@ function SlotNotes({
   );
 }
 
-function SeeButton({ church }: { readonly church: Church }) {
-  const router = useRouter();
-  return (
-    <PillButton
-      label="Voir"
-      onPress={() => router.navigate({ pathname: '/eglise/[id]', params: { id: church.id } })}
-      style={WIDE_BUTTON}
-    />
-  );
-}
-
 /** En tête de l'écran des églises : la plus proche, et comment y aller. */
 export function NearestChurchCard({ directory, place }: Pick<CardProps, 'directory' | 'place'>) {
   const proposal = useProposal(directory, place);
@@ -237,21 +227,16 @@ export function NextConfessionCard() {
   const place = useChurchPlace();
   const proposal = useProposal(directory, place);
   if (directory === null) return null;
-  const search = (
-    <PillButton
-      isMain
-      label="Où se confesser"
-      onPress={() => router.navigate('/eglises')}
-      style={WIDE_BUTTON}
-    />
-  );
+  const search = <ChurchButton isMain label="Où se confesser" onPress={() => router.navigate('/eglises')} />;
   if (place === null) {
     return (
       <View style={styles.card}>
         <AppText type="ui" family={FONT.text}>
           Trouvez l’église la plus proche où l’on confesse.
         </AppText>
-        <View style={styles.buttons}>{search}</View>
+        <View style={styles.buttons}>
+          <ChurchButtons>{search}</ChurchButtons>
+        </View>
       </View>
     );
   }
@@ -265,7 +250,7 @@ export function NextConfessionCard() {
 
 const styles = StyleSheet.create({
   card: { gap: 2, paddingHorizontal: SPACE[5], paddingTop: SPACE[5], paddingBottom: SPACE[3] },
-  buttons: { flexDirection: 'row', gap: SPACE[3], paddingTop: SPACE[3] },
+  buttons: { paddingTop: SPACE[3] },
   nearer: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -45,7 +45,8 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 - [ ] **Glaire (CC BY-SA 4.0)** : compatibilité de la licence avec les conditions de l'App Store
       ([ADR 0011](decisions/0011-choix-de-la-bible-francaise.md), section 8).
 - [ ] **Bases sous ODbL** : pouvoir envoyer la base dérivée à qui la demande par une « issue », comme le dit « Sources et licences ».
-- [ ] **Poids** : la bibliothèque publique fait 29 Mo le 28 décembre 2026, sans le fond de carte (45 Mo). L'App Store prévient au-delà de 200 Mo sur le réseau mobile (**supposé**, à vérifier).
+- [ ] **Poids** : la bibliothèque publique fait 29 Mo le 28 décembre 2026, sans le fond de carte (3,3 Mo pour le monde de loin et la France, estimé : [eglises.md](eglises.md)). L'App Store prévient au-delà de 200 Mo sur le réseau mobile (**supposé**, à vérifier).
+- [ ] **Fond de carte** : refait par `npm run contenu:fond-de-carte`. Celui de l'app d'essai ne se diffuse pas ([eglises.md](eglises.md)).
 - [ ] L'app essayée avec toute la bibliothèque, puis avec une bibliothèque vide.
 - [x] Conditions des numérisations du latin : les réponses publiques de Divinum Officium suffisent au propriétaire (28 décembre 2026,
       [ADR 0006](decisions/0006-divinum-officium-reference-latine.md)). Aucun courrier.
@@ -90,7 +91,7 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 
 - [ ] Ouverture à froid en moins de 2 s sur un Android modeste (mesure rapportée).
 - [ ] Taille de l'app relevée. Plafond des bases : 99,5 Mo dans `apps/mobile/export-budget.json`, pour 90,4 Mo mesurés le 29 décembre
-      2026 (textes et bibliothèque publique) ; les Bibles Fillion et Crampon en font 42. À relever si le fond de carte entre. Code et autres actifs : à remesurer sur un export.
+      2026 (textes et bibliothèque publique) ; les Bibles Fillion et Crampon en font 42. Le fond de carte proposé y tient (3,3 Mo). Code et autres actifs : à remesurer sur un export.
       La bibliothèque privée, avec tous les textes, fait 102 Mo le même jour.
 - [ ] Mode avion, très grand texte, lecteur d'écran, thèmes clair, sombre et « église ».
 - [ ] Manifeste Android final relu, celui du build : permissions bloquées bien retirées, `allowBackup` à `false`,

@@ -17,7 +17,8 @@ export type MapSize = { readonly width: number; readonly height: number };
 /** De quoi placer un point : centre projeté, et dp par unité projetée. */
 export type MapScale = MapSize & { readonly x: number; readonly y: number; readonly scale: number };
 
-const LIMITS = { closest: 0.5, farthest: 9000, south: -60, north: 70 } as const;
+/** Demi-largeurs en km, et latitudes, entre lesquelles la carte se promène. */
+export const LIMITS = { closest: 0.5, farthest: 9000, south: -60, north: 70 } as const;
 
 export function describeScale(camera: Camera, size: MapSize): MapScale {
   const { lat, lon, reach } = camera;
@@ -54,15 +55,56 @@ export const zoomCamera = (camera: Camera, factor: number): Camera => ({
   reach: limit(camera.reach * factor, LIMITS.closest, LIMITS.farthest),
 });
 
-/** Carte après un geste : glissée de `dx` et `dy`, agrandie de `zoom` autour de son centre. */
+/**
+ * Carte après un geste : glissée de `dx` et `dy`, agrandie de `zoom` autour de son centre. L'échelle ne change qu'avec `zoom` :
+ * plus près de l'équateur, le même écran montre plus de kilomètres.
+ */
 export function moveCamera(camera: Camera, size: MapSize, dx: number, dy: number, zoom: number): Camera {
   const map = describeScale(camera, size);
   const center = readPoint(map, size.width / 2 - dx / zoom, size.height / 2 - dy / zoom);
-  return zoomCamera(
-    { lat: limit(center.lat, LIMITS.south, LIMITS.north), lon: center.lon, reach: camera.reach },
-    1 / zoom,
-  );
+  const lat = limit(center.lat, LIMITS.south, LIMITS.north);
+  const reach = ((size.width / 2) * EARTH_RADIUS * Math.cos((lat * Math.PI) / 180)) / (map.scale * zoom);
+  return { lat, lon: center.lon, reach: limit(reach, LIMITS.closest, LIMITS.farthest) };
 }
+
+/** Bords de la carte que d'autres vues couvrent, en dp : le champ en haut, le panneau en bas. */
+export type MapCover = {
+  readonly top: number;
+  readonly bottom: number;
+  readonly left: number;
+  readonly right: number;
+};
+export const NO_COVER: MapCover = { top: 0, bottom: 0, left: 0, right: 0 };
+
+const findSeenMiddle = ({ width, height }: MapSize, { top, bottom, left, right }: MapCover) => ({
+  x: (left + width - right) / 2,
+  y: (top + height - bottom) / 2,
+});
+
+/** Lieu au milieu de ce qui se voit de la carte. */
+export function readSeenCenter(camera: Camera, size: MapSize, cover: MapCover): Point {
+  const { x, y } = findSeenMiddle(size, cover);
+  return readPoint(describeScale(camera, size), x, y);
+}
+
+/** Vue qui met un lieu au milieu de ce qui se voit de la carte. */
+export function centerOn({ lat, lon }: Point, reach: number, size: MapSize, cover: MapCover): Camera {
+  const { x, y } = findSeenMiddle(size, cover);
+  return moveCamera({ lat, lon, reach }, size, x - size.width / 2, y - size.height / 2, 1);
+}
+
+/** Taille de ce qui se voit de la carte. */
+export const describeSeen = (
+  { width, height }: MapSize,
+  { top, bottom, left, right }: MapCover,
+): MapSize => ({
+  width: Math.max(1, width - left - right),
+  height: Math.max(1, height - top - bottom),
+});
+
+/** Une vue faite pour ce qui se voit (`reach` : la moitié de cette largeur), rendue à la carte entière. */
+export const fitCamera = (camera: Camera, size: MapSize, cover: MapCover): Camera =>
+  centerOn(camera, (camera.reach * size.width) / describeSeen(size, cover).width, size, cover);
 
 /** Église la plus proche comptée dans le cadre de départ, et marge autour. */
 const START = { few: 2, many: 13, lonely: 55, widest: 240, wide: 60, close: 1.6, unknown: 240 } as const;

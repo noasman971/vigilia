@@ -7,6 +7,12 @@ export const COMMUNITY_NAMES: Readonly<Record<Community, string>> = {
   ICRSP: 'Institut du Christ-Roi (ICRSP)',
   IBP: 'Institut du Bon-Pasteur (IBP)',
 };
+/** Les mêmes, sur une pastille. */
+export const COMMUNITY_SHORT_NAMES: Readonly<Record<Community, string>> = {
+  FSSP: 'Saint-Pierre',
+  ICRSP: 'Christ-Roi',
+  IBP: 'Bon-Pasteur',
+};
 const UNKNOWN_COMMUNITY = 'communauté non indiquée';
 
 /** Sigles et adresses qui n'appartiennent qu'à une communauté. */

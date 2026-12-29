@@ -51,10 +51,11 @@ describe('le fond de carte', () => {
     ({ readDocument: (name: string) => (names.includes(name) ? {} : null) }) as unknown as Library;
 
   it('manque : pas de carte ; ses morceaux sont là : elle revient d’elle-même', () => {
-    // Paris et Montréal, au premier niveau du fond.
-    const library = makeLibrary(['map/4/8/5']);
+    // Le monde de loin, et la région de Paris.
+    const library = makeLibrary(['map/4/8/5', 'map/4/4/5', 'map/8/129/88']);
     expect(hasMapGround(makeLibrary([]), PARIS)).toBe(false);
     expect(hasMapGround(library, PARIS)).toBe(true);
+    // Le monde de loin ne suffit pas : de près, il n'a ni route ni ville.
     expect(hasMapGround(library, MONTREAL)).toBe(false);
   });
 });

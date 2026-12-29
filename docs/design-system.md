@@ -189,6 +189,14 @@ reproche rien.
 **Point ouvert** : compter des jours de suite est ce que la spécification écarte. Question au propriétaire dans
 [parcours-utilisateur.md](parcours-utilisateur.md).
 
+## Carte des églises
+
+- **Plein écran**, sans titre : le champ de recherche et les pastilles flottent en haut, trois boutons ronds à droite, le panneau en bas. Une ombre
+  légère les détache du fond (`MAP_SHADOW`). L'eau, les jardins et les routes ont leurs couleurs dans chacun des trois thèmes (`MAP_COLORS`).
+- **Le rouge est aux églises**, le noir aux groupes, le bleu à la position. Chaque signe a aussi sa forme : disque plein, cercle creux, anneau,
+  rond avec un nombre ([eglises.md](eglises.md)).
+- **À 200 %**, les boutons se rangent l'un sous l'autre ; ceux que le panneau pousserait sous le champ se cachent. Couché, la liste est à côté.
+
 ## Accessibilité
 
 | Règle | Comment |

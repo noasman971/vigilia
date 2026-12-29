@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { StyleSheet, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE, TARGET } from '../../theme/tokens';
 import { FONT, resolveTypeSize } from '../../theme/typography';
@@ -9,49 +9,78 @@ import { RoundButton } from '../../ui/pills';
 
 const MAX_LENGTH = 80;
 
-type PlaceFieldProps = {
+type PlaceInputProps = {
   /** Lieu d'où l'on cherche, écrit tant qu'on ne tape rien ; sans lieu, ce qu'on peut taper. */
   readonly placeName: string;
   readonly value: string;
   readonly onChange: (typed: string) => void;
+  /** Dit quand la personne commence à écrire, et quand elle s'arrête. */
+  readonly onFocusChange?: (isFocused: boolean) => void;
+  /** Avant les mots : une loupe, ou « Retour » sur la carte. */
+  readonly before: ReactNode;
+  /** Après les mots, tant que rien n'est tapé. */
+  readonly after?: ReactNode;
+  readonly style?: StyleProp<ViewStyle>;
+};
+
+/** Saisie d'une ville, d'un code postal ou d'une église. */
+export function PlaceInput(props: PlaceInputProps) {
+  const { placeName, value, onChange, onFocusChange, before, after = null, style } = props;
+  const { colors, name, shape } = useAppTheme();
+  const [isFocused, setFocused] = useState(false);
+  const { fontSize } = resolveTypeSize('ui', shape.fontScale, shape.width);
+  const change = (isNowFocused: boolean) => {
+    setFocused(isNowFocused);
+    onFocusChange?.(isNowFocused);
+  };
+  const frame = { backgroundColor: colors.block, borderColor: colors.block };
+  return (
+    <View style={[styles.frame, frame, style, isFocused && { borderColor: colors.rubric }]}>
+      {before}
+      <TextInput
+        accessibilityLabel="Ville, code postal ou église"
+        value={value}
+        onChangeText={onChange}
+        placeholder={placeName}
+        placeholderTextColor={isFocused ? colors.inkSoft : colors.ink}
+        allowFontScaling={false}
+        autoComplete="off"
+        autoCorrect={false}
+        disableFullscreenUI
+        enterKeyHint="search"
+        importantForAutofill="no"
+        keyboardAppearance={name === 'light' ? 'light' : 'dark'}
+        maxLength={MAX_LENGTH}
+        selectionColor={colors.focus}
+        spellCheck={false}
+        onFocus={() => change(true)}
+        onBlur={() => change(false)}
+        style={[styles.input, { fontSize, color: colors.ink }]}
+      />
+      {value === '' ? (
+        after
+      ) : (
+        <RoundButton icon="close" label="Effacer" color={colors.inkSoft} onPress={() => onChange('')} />
+      )}
+    </View>
+  );
+}
+
+type PlaceFieldProps = Pick<PlaceInputProps, 'placeName' | 'value' | 'onChange'> & {
   /** « Autour de moi » : cherche depuis la position du téléphone. */
   readonly onLocate: () => void;
 };
 
-/** Champ du lieu : une ville, un code postal, une église. */
-export function PlaceField({ placeName, value, onChange, onLocate }: PlaceFieldProps) {
-  const { colors, name, shape } = useAppTheme();
-  const [isFocused, setFocused] = useState(false);
-  const { fontSize } = resolveTypeSize('ui', shape.fontScale, shape.width);
-  const frame = { backgroundColor: colors.block, borderColor: isFocused ? colors.rubric : colors.block };
+/** Champ du lieu, sur une page sans carte. */
+export function PlaceField({ onLocate, ...input }: PlaceFieldProps) {
+  const { colors } = useAppTheme();
   return (
     <View style={styles.line}>
-      <View style={[styles.frame, frame]}>
-        <Icon name="search" color={colors.inkSoft} />
-        <TextInput
-          accessibilityLabel="Ville, code postal ou église"
-          value={value}
-          onChangeText={onChange}
-          placeholder={placeName}
-          placeholderTextColor={isFocused ? colors.inkSoft : colors.ink}
-          allowFontScaling={false}
-          autoComplete="off"
-          autoCorrect={false}
-          disableFullscreenUI
-          enterKeyHint="search"
-          importantForAutofill="no"
-          keyboardAppearance={name === 'light' ? 'light' : 'dark'}
-          maxLength={MAX_LENGTH}
-          selectionColor={colors.focus}
-          spellCheck={false}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
-          style={[styles.input, { fontSize, color: colors.ink }]}
-        />
-        {value !== '' && (
-          <RoundButton icon="close" label="Effacer" color={colors.inkSoft} onPress={() => onChange('')} />
-        )}
-      </View>
+      <PlaceInput
+        {...input}
+        before={<Icon name="search" color={colors.inkSoft} />}
+        style={styles.searching}
+      />
       <RoundButton icon="target" label="Autour de moi" isOnBlock onPress={onLocate} />
     </View>
   );
@@ -69,11 +98,11 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingLeft: SPACE[4],
     borderWidth: STROKE.medium,
     borderRadius: RADIUS.round,
     overflow: 'hidden',
   },
+  searching: { paddingLeft: SPACE[4] },
   input: {
     flex: 1,
     minHeight: TARGET.normal,

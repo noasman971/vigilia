@@ -1,36 +1,36 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
-import { Keyboard, StyleSheet, type ScrollViewInstance } from 'react-native';
+import { useMemo, useState } from 'react';
+import { Keyboard, StyleSheet } from 'react-native';
 import { SpokenStatus } from '../../accessibility/spoken-status';
 import type { ChurchDirectory } from '../../churches/church-directory';
 import type { Place } from '../../churches/church-types';
+import { hasMapGround } from '../../churches/map-tiles';
 import { searchPlaces } from '../../churches/town-search';
 import { changeDiary } from '../../companion/use-diary';
 import { useLibrary } from '../../library/library-context';
 import type { Library } from '../../library/library-types';
 import { SPACE } from '../../theme/tokens';
-import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
-import { Row, RowGroup } from '../../ui/rows';
+import { PageHeader, PageText, ScrollPage } from '../../ui/page';
+import { ChurchAnswers } from './church-answers';
+import { ChurchesInList } from './churches-in-list';
+import { ChurchesOnMap, type MapSearch } from './churches-on-map';
 import { useConfessioRefresh } from './confessio-updates';
 import { locateMe } from './locate-me';
-import { MapAndList } from './map-and-list';
 import { NearestChurchCard } from './next-confession-card';
 import { PlaceField } from './place-field';
 import { useChurchDirectory, useChurchPlace } from './use-churches';
 import { useOpeningPosition, type PositionSearch } from './use-opening-position';
 
-/** « Où se confesser » : l'église la plus proche, puis celles d'autour, sur une carte si la bibliothèque en a une. */
+/** « Où se confesser » : les églises d'autour sur une carte, ou dans une liste si la bibliothèque n'a pas ce fond. */
 export function ChurchesScreen() {
   const library = useLibrary();
   const directory = useChurchDirectory();
-  const scrollRef = useRef<ScrollViewInstance>(null);
+  if (library !== null && directory !== null) {
+    return <Churches library={library} directory={directory} />;
+  }
   return (
-    <ScrollPage bottom="alone" scrollRef={scrollRef} header={<PageHeader title="Où se confesser" />}>
-      {library === null || directory === null ? (
-        <PageText>Cette version de l’app n’a pas la liste des églises.</PageText>
-      ) : (
-        <Churches library={library} directory={directory} />
-      )}
+    <ScrollPage bottom="alone" header={<PageHeader title="Où se confesser" />}>
+      <PageText>Cette version de l’app n’a pas la liste des églises.</PageText>
     </ScrollPage>
   );
 }
@@ -39,43 +39,67 @@ type ChurchesProps = { readonly library: Library; readonly directory: ChurchDire
 
 function Churches({ library, directory }: ChurchesProps) {
   const place = useChurchPlace();
-  const search = useOpeningPosition(place);
+  const position = useOpeningPosition(place);
   useConfessioRefresh(library);
   const [typed, setTyped] = useState('');
   const answers = useMemo(
     () => searchPlaces(library, directory, typed, place),
     [library, directory, typed, place],
   );
+  const search = { typed, answers, onType: setTyped };
+  const hasMap = useMemo(() => place !== null && hasMapGround(library, place), [library, place]);
+  return place !== null && hasMap ? (
+    <ChurchesOnMap {...{ library, directory, place, search }} />
+  ) : (
+    <ChurchesPage {...{ directory, place, position, search }} />
+  );
+}
+
+type ChurchesPageProps = {
+  readonly directory: ChurchDirectory;
+  readonly place: Place | null;
+  readonly position: PositionSearch;
+  readonly search: MapSearch;
+};
+
+/** Page sans carte : le lieu à choisir, puis l'église la plus proche et la liste. */
+function ChurchesPage({ directory, place, position, search }: ChurchesPageProps) {
+  const router = useRouter();
+  const { typed, answers, onType } = search;
   const choose = (chosen: Place) => {
     // Le champ garde la main : sans cela, le clavier couvrirait la réponse.
     Keyboard.dismiss();
     changeDiary((diary) => ({ ...diary, place: chosen }));
-    setTyped('');
+    onType('');
   };
   const locate = () => {
-    setTyped('');
+    onType('');
     void locateMe();
   };
   return (
-    <>
-      {place === null && <PlaceRequest search={search} />}
+    <ScrollPage bottom="alone" header={<PageHeader title="Où se confesser" />}>
+      {place === null && <PlaceRequest search={position} />}
       <PlaceField
         placeName={place?.name ?? 'Votre ville ou code postal'}
         value={typed}
-        onChange={setTyped}
+        onChange={onType}
         onLocate={locate}
       />
       {answers !== null ? (
-        <Answers {...answers} onChoose={choose} />
+        <ChurchAnswers
+          {...answers}
+          onPlace={choose}
+          onChurch={({ id }) => router.navigate({ pathname: '/eglise/[id]', params: { id } })}
+        />
       ) : (
         place !== null && (
           <>
             <NearestChurchCard directory={directory} place={place} />
-            <MapAndList key={`${place.lat} ${place.lon}`} {...{ library, directory, place }} />
+            <ChurchesInList key={`${place.lat} ${place.lon}`} {...{ directory, place }} />
           </>
         )
       )}
-    </>
+    </ScrollPage>
   );
 }
 
@@ -93,52 +117,6 @@ function PlaceRequest({ search }: { readonly search: PositionSearch }) {
     <SpokenStatus sentence={sentence} style={styles.request}>
       <PageText>{sentence}</PageText>
     </SpokenStatus>
-  );
-}
-
-type AnswersProps = NonNullable<ReturnType<typeof searchPlaces>> & {
-  readonly onChoose: (place: Place) => void;
-};
-
-function Answers({ towns, churches, onChoose }: AnswersProps) {
-  const router = useRouter();
-  if (towns.length + churches.length === 0) {
-    return (
-      <PageText isSoft>
-        Rien trouvé. Essayez un code postal, ou le nom d’une plus grande ville près de chez vous.
-      </PageText>
-    );
-  }
-  return (
-    <>
-      {towns.length > 0 && (
-        <RowGroup>
-          {towns.map(({ place, title, detail }) => (
-            <Row
-              key={`${title} ${place.lat} ${place.lon}`}
-              title={title}
-              text={detail}
-              onPress={() => onChoose(place)}
-            />
-          ))}
-        </RowGroup>
-      )}
-      {churches.length > 0 && (
-        <>
-          <SectionTitle>Églises</SectionTitle>
-          <RowGroup>
-            {churches.map(({ id, name, town }) => (
-              <Row
-                key={id}
-                title={name}
-                text={town}
-                onPress={() => router.navigate({ pathname: '/eglise/[id]', params: { id } })}
-              />
-            ))}
-          </RowGroup>
-        </>
-      )}
-    </>
   );
 }
 

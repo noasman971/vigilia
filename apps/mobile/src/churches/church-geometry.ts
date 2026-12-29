@@ -14,10 +14,14 @@ export function measureDistance(one: Point, other: Point): number {
   return 2 * EARTH_RADIUS * Math.asin(Math.sqrt(half));
 }
 
-/** « 800 m », « 2,3 km », « 45 km ». */
+const NO_BREAK_SPACE = String.fromCharCode(0xa0);
+
+/** « 800 m », « 2,3 km », « 45 km » : le nombre et son unité restent sur la même ligne. */
 export function writeDistance(distance: number): string {
-  if (distance < 1) return `${Math.round(distance * 10) * 100} m`;
-  return `${distance < 10 ? distance.toFixed(1).replace('.', ',') : Math.round(distance)} km`;
+  const hundreds = Math.round(distance * 10);
+  if (hundreds < 10) return `${hundreds * 100}${NO_BREAK_SPACE}m`;
+  const count = distance < 10 ? distance.toFixed(1).replace('.', ',') : Math.round(distance);
+  return `${count}${NO_BREAK_SPACE}km`;
 }
 
 /** Nom sans accents ni capitales, pour chercher et comparer. */

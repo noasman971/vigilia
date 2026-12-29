@@ -313,9 +313,12 @@ Si l'app a les églises. Règles et sources : [eglises.md](eglises.md).
   sous les boutons, avec son heure ou « Heures de confession à demander sur place ». Puis les autres, pour un jour au choix.
 - **Toutes les églises de Confessio**, même sans horaire connu. « Confession : » précède chaque heure de la liste, et la date du relevé
   est écrite.
-- **Sans fond de carte dans la bibliothèque** (c'est le cas aujourd'hui), l'écran n'a que la liste, avec « Chercher plus loin ». La
-  carte revient avec le fond.
-- **« Messe traditionnelle »** ne garde que les églises connues pour elle.
+- **Avec le fond de carte**, la carte prend tout l'écran : on s'y promène du doigt, et la liste est un panneau qu'on tire du bas, à trois
+  hauteurs. Toucher une église fait monter sa fiche : « Voir », « Itinéraire ».
+- **Des pastilles filtrent** la carte et la liste, et se combinent : « Maintenant », « Jour », « Heure connue », « Messe traditionnelle »,
+  « Communauté ». Le nombre trouvé s'affiche ; « Tout effacer » les ôte ; si rien ne répond, « Élargir la carte ».
+- **Sans fond de carte dans la bibliothèque** (c'est le cas de l'app publique aujourd'hui), l'écran n'a que la liste, avec « Chercher plus
+  loin ». La carte revient avec le fond.
 - **Aucun lieu de la FSSPX** : ni liste, ni carte, ni recherche, ni proposition (choix du propriétaire).
 - La page d'une église : l'itinéraire, son site, les prochaines confessions, les horaires habituels, d'où ils viennent, et
   « Vérifiez avant de partir ».

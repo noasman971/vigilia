@@ -115,17 +115,49 @@ carte compte des points sans nom : les quinze y sont encore, et disparaissent d�
 
 ## La carte et la liste
 
-La carte se montre si la bibliothèque a le fond du lieu choisi (`hasMapGround`, `map-tiles.ts`). **Elle ne l'a pas aujourd'hui** :
-l'écran n'a que la liste, sans carte ni mention d'un fond. Le fond remis dans la bibliothèque, la carte revient d'elle-même.
+La carte prend tout l'écran ; la liste est un panneau posé dessus. Elle se montre si la bibliothèque a le fond de la **région** du lieu
+choisi (`hasMapGround`, `map-tiles.ts`). **L'app publique ne l'a pas aujourd'hui** : son écran n'a que la liste, sans carte ni mention
+d'un fond. Le fond remis dans la bibliothèque, la carte revient d'elle-même (« Le fond de la carte », plus bas).
 
-- **Sans carte** : les églises à moins de tant de kilomètres, de la plus proche à la plus loin ; « Chercher plus loin » double la
-  distance. « Sources des horaires » est sous le choix de la messe, en tête de la liste.
-- **Avec la carte** : un rond numéroté par église qui a une heure, un rond creux par autre. Trop serrées, elles se comptent dans des
-  ronds. À plus de 250 km, ou au-delà de 2 500 églises, seuls des ronds se montrent.
-- **La liste** : d'abord les églises avec une heure connue, puis « sans heure connue », vingt à la fois. Un jour choisi ne garde que
-  celles où l'on confesse ce jour-là.
-- **Les jours** : huit cases sur une, deux ou quatre lignes, selon la largeur et la taille du texte ; 44 points au moins
-  (`day-columns.ts`).
+**Se promener** (`map-motion.ts`, `use-map-board.ts`)
+
+- Glisser, avec un élan ; zoomer à deux doigts, par un double toucher ou par « + » et « − » ; « Autour de moi » ramène à sa position.
+- Chercher une ville ou une église y amène la carte.
+- Téléphone tourné : le même lieu reste au milieu, et la liste passe à côté de la carte.
+- Rien ne se charge en ligne : la carte ne lit que la bibliothèque. Un serveur saurait où la personne regarde.
+
+**Les signes** (`map-marks.ts`, `church-mark.tsx`) : aucun ne se distingue par sa seule couleur.
+
+| Signe | Sens |
+|---|---|
+| Disque plein, croix claire | Une église dont une heure est connue |
+| Cercle creux, croix pleine | Une église sans heure connue |
+| Disque plein dans un anneau | On y confesse en ce moment |
+| Rond noir avec un nombre | Plusieurs églises trop serrées. Le toucher les ouvre |
+
+À plus de 250 km, ou au-delà de 2 500 églises, seuls des ronds se montrent.
+
+**Le panneau** (`map-panel.tsx`, `panel-heights.ts`) a trois hauteurs : le nombre d'églises ; quelques-unes ; toute la liste. Il montre les
+églises de la partie visible de la carte, celles qui ont une heure d'abord, chaque groupe de la plus proche à la plus loin. Tout ce que dit la
+carte s'y lit aussi, avec un lecteur d'écran. Sa poignée se règle alors comme un curseur : haut, milieu, bas.
+
+**Toucher une église** : son signe grandit, et une fiche monte, avec le nom, la distance, la prochaine confession, « Voir » et « Itinéraire ».
+
+**Les filtres** (`church-filter.ts`) se combinent : une église répond à tous.
+
+| Pastille | Garde |
+|---|---|
+| Maintenant | Les confessions commencées et pas finies. Sans heure de fin connue, rien ne dit que cela dure : l'église n'y est pas |
+| Jour | Les confessions de ce jour-là, sur huit jours |
+| Heure connue | Les églises dont une heure est connue |
+| Messe traditionnelle | Celles connues pour elle |
+| Communauté | Saint-Pierre, Christ-Roi ou Bon-Pasteur |
+
+Le nombre trouvé s'affiche, « Tout effacer » les ôte. Rien ne répond : l'app le dit, et « Élargir la carte » va jusqu'à la plus proche qui répond.
+**Le rite n'y est pas encore** : aucun relevé ne le donne ; il viendra avec les églises du monde
+([proposition](https://github.com/noasman971/vigilia/pull/35)).
+
+**Sans fond de carte** : les mêmes filtres au-dessus de la liste ; « Chercher plus loin » double la distance ; « Sources des horaires » est en tête.
 
 ### Rester rapide
 
@@ -145,6 +177,71 @@ Temps de processeur sous `node --jitless`, mesuré le 28 décembre 2026 sur un p
 | Recherche par nom, ensuite | 99 ms | 63 ms |
 
 « Après » compte 35 564 églises de plus.
+
+La carte, mesurée le 29 décembre 2026 dans l'iPhone 17e **simulé** d'un Mac, app sans mode développement. **Aucun vrai téléphone n'a été
+mesuré** :
+
+| Geste | Temps |
+|---|---|
+| Glisser : dessiner les carreaux qui entrent | 28 à 130 ms, sans bord vide de Paris à Dijon et Lausanne |
+| Zoomer à deux doigts : redessiner une fois le geste fini | 60 à 230 ms |
+| Aller de Rome à Paris | 0,28 s pour le premier dessin, 0,83 s pour le dernier |
+| Première recherche d'un nom (la liste des noms s'ouvre) | 0,83 s ; ensuite 39 ms par mot |
+
+## Le fond de la carte : `npm run contenu:fond-de-carte`
+
+Eau, routes, frontières, jardins et noms, en tracés légers, à trois niveaux : le monde, les régions, les villes. Données d'OpenStreetMap
+(ODbL 1.0), au schéma OpenMapTiles. Code : `packages/content-builder/src/map-ground/`. **Ces données n'entrent jamais dans le dépôt.**
+
+| Commande | Effet |
+|---|---|
+| `npm run contenu:fond-de-carte` | Compte les tuiles à prendre pour l'app publique. Ne télécharge rien |
+| `… -- --telecharger` | Les télécharge, les dessine, et écrit un fichier par pays dans `content/private/bibliotheque/fond-de-carte/` |
+| `… -- --pays=fr,it` | Le monde de loin, et ces pays seulement |
+| `… -- --prive` | D'après les églises de la bibliothèque d'essai |
+| `… -- --essai=4 --dossier=.cache/essai` | Quatre tuiles de chaque niveau, écrites ailleurs |
+
+La bibliothèque doit être assemblée d'abord : le fond se fait autour de ses églises. Elle se refait ensuite. Une commande arrêtée reprend où elle
+en était (`.cache/fond-de-carte/`). Un dossier qui garde un autre fond est refusé, jamais effacé.
+
+**D'où viennent les tuiles.** Du fichier de la planète qu'OpenFreeMap refait chaque semaine et offre au téléchargement (88 Go). La commande n'en
+lit que les morceaux utiles, un à la fois. **Jamais leur service de tuiles** : leurs [conditions](https://openfreemap.org/tos/) (lues le 29 décembre
+2026) interdisent d'y ramasser des données par un programme.
+
+**Le fond de l'app d'essai est à refaire.** Il date du 27 décembre 2026, et l'outil qui l'a fait n'a pas été gardé. Il a sans doute lu les
+tuiles une à une. Ne pas diffuser celui-là.
+
+**Quelles tuiles** (`wanted-tiles.ts`) : le monde entier de loin ; une région dès qu'elle a une église ; le plan des rues là où trois églises ont un
+horaire. Une tuile vide entre deux autres se prend aussi. **Ce qu'on y garde** : `ground-recipe.ts`. Les bouts d'une même route sont réunis ;
+l'ancien fond les laissait en pointillé.
+
+### Ce que pèse le fond
+
+L'ancien fait 45,3 Mo (18,3 compressé) : 0,5 pour le monde, 18,1 pour les régions, 26,7 pour les villes. Les États-Unis en prennent 16,2, le
+Brésil 4,2, le Canada 3,2, la France 1,3.
+
+Le nouveau, **estimé** d'après 126 tuiles de quatre pays (29 décembre 2026) et les églises de la bibliothèque d'essai. Il a plus de villes :
+
+| | Tuiles | Dans la base | Compressé |
+|---|---|---|---|
+| Le monde de loin | 256 | 0,5 Mo | 0,2 Mo |
+| France | 82 régions, 146 villes | 2,8 Mo | 1,3 Mo |
+| Italie | 59, 97 | 2,0 Mo | 0,9 Mo |
+| Brésil | 289, 405 | 5,0 Mo | 2,2 Mo |
+| États-Unis | 668, 2 016 | 31 Mo | 13 Mo |
+| Tout, 146 pays | 2 706, 4 945 | environ 80 Mo | environ 35 Mo |
+
+### Proposition au propriétaire
+
+Le plafond des bases est de 99,5 Mo (`export-budget.json`), pour 92,2 pris.
+
+1. **Dans l'app : le monde de loin et la France**, 3,3 Mo. Le plafond tient, et la carte marche hors ligne dès le premier jour en France.
+2. **Au choix : les autres pays, un par un**, depuis l'écran des églises, avec le poids annoncé et un bouton pour l'ôter. Le serveur saurait quel
+   pays est demandé, jamais où l'on regarde. **Rien de cela n'est codé** : ce serait un second appel au réseau, donc à lui d'en décider,
+   avec le lieu où ranger les fichiers.
+3. **À autoriser** : le téléchargement, environ 50 Mo pour la France, 450 pour tout (**estimé**).
+
+D'ici là, hors de France, l'app garderait la liste seule.
 
 ## L'église proposée
 
@@ -207,4 +304,7 @@ la sienne, avec un lien pour corriger. Aucune mention au pied des écrans.
 
 ## Pas essayé
 
-Sur un téléphone ou l'émulateur : la question de la permission, les liens `geo:` et `maps:`, la mise à jour par le réseau.
+- Sur un téléphone ou l'émulateur : la question de la permission, les liens `geo:` et `maps:`, la mise à jour par le réseau.
+- La carte sur un vrai iPhone, et sur Android. Elle a été essayée dans l'iPhone simulé : gestes, filtres, fiche, trois thèmes, texte à 200 %,
+  écran couché, arbre lu par VoiceOver.
+- `contenu:fond-de-carte` en entier : seulement des essais de 12 à 42 tuiles. Trois de ses tuiles ont été vues dans l'app.
