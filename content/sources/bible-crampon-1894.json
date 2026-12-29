@@ -1,0 +1,12 @@
+{
+  "id": "bible-crampon-1894",
+  "name": "La Sainte Bible, traduction du chanoine Crampon, d'après Scriptura",
+  "authors": ["Augustin Crampon, chanoine d'Amiens (mort en 1894)"],
+  "edition": "Texte : La Sainte Bible, traduction Crampon (Desclée, 1894-1904), 73 livres, traduite sur les textes originaux, avec ses notes et ses introductions. Édition numérique : Scriptura, scriptura.fsspx.org, d'après les exemplaires d'archive.org, EPUB en version 1.63, 27 décembre 2026.",
+  "url": "https://scriptura.fsspx.org/",
+  "license": "Œuvre du domaine public. Édition numérique reprise d'un EPUB, en citant Scriptura et la source de l'édition, comme ses mentions légales le demandent. Changé ici : la forme du fichier, pas les mots",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Œuvre : l'auteur est mort en 1894, elle est libre. Fichier : mentions légales de Scriptura, https://scriptura.fsspx.org/fr/mentions-legales (page mise à jour le 6 décembre 2026, relue le 29 décembre 2026). « Sources des textes » : les éditions imprimées reproduites sont du domaine public, et celle-ci est numérisée par Scriptura. « Propriété intellectuelle » : « Reprendre les textes, par les EPUB, l’API publique ou le lecteur à intégrer, est bienvenu en citant Scriptura et la source de l’édition ». Cette phrase suffit au propriétaire (29 décembre 2026), dépôt public compris. Ce n'est pas une licence type, et la page réserve à l'éditeur la mise en forme, les corrections, la structure des textes et le code du site : rien n'en est repris que le texte des EPUB.",
+  "digitalFile": "EPUB de Scriptura, version 1.63, sha256:beb6bb9c88bb2abf6a3515048c7244528708293c5319c5e7ebcca6cb90e89db7. Textes : content/bibliotheque/bible-crampon-1894/.",
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026. Ce n'est pas la Néo-Crampon Libre de 2022 (fiche bible-crampon). Texte comparé à l'EPUB le 27 décembre 2026 : 3 versets sur 35 730 diffèrent. Trois livres apocryphes de l'EPUB ne sont pas repris. Texte non comparé à l'imprimé. Admis dans le dépôt public par le propriétaire le 29 décembre 2026. Mentions : content/bibliotheque/bible-crampon-1894/LICENCE.md."
+}

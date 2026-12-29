@@ -5,14 +5,20 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { computeSha256Label } from '../../src/liturgy/oracle-fingerprints.ts';
-import type { MassDayLine, OfficeDayLine, ProperLine } from '../../src/liturgy/oracle-line.ts';
+import type {
+  MassDayLine,
+  OfficeDayLine,
+  OracleOutputKind,
+  OrdinaryOutputLine,
+  ProperLine,
+} from '../../src/liturgy/oracle-line.ts';
 import {
   ORACLE_MANIFEST_SCHEMA_VERSION,
   type OracleManifest,
   type OracleManifestOutput,
 } from '../../src/liturgy/oracle-manifest.ts';
 import type { LiturgyExpectedCounts } from '../../src/liturgy/liturgy-expected-counts.ts';
-import { ZERO_DIAGNOSTICS } from '../../src/liturgy/run-oracle.ts';
+import { ORDINARY_ZERO_DIAGNOSTICS } from '../../src/liturgy/run-oracle.ts';
 import { toCanonicalJson } from './oracle-fixtures.ts';
 
 /** Commit factice de Divinum Officium. */
@@ -30,6 +36,8 @@ export type FixtureYear = {
   office: OfficeDayLine[];
   masses: MassDayLine[];
   propers: ProperLine[];
+  /** Lignes de l'ordinaire (`createOrdinaryLines`) ; sans elles, la sortie n'est pas écrite. */
+  ordinary?: OrdinaryOutputLine[];
 };
 
 /** Dossiers d'un essai. */
@@ -73,12 +81,16 @@ function writeAnnualOutput(
 ): [string, OracleManifestOutput] {
   const content = lines.map((line) => `${toCanonicalJson(line)}\n`).join('');
   writeFileSync(join(directory, fileName), content);
-  const [kind, year] = fileName.replace('.jsonl', '').split('-') as ['horas' | 'missa' | 'propers', string];
-  const diagnostics: Record<string, number> = Object.fromEntries(ZERO_DIAGNOSTICS.map((name) => [name, 0]));
-  diagnostics.units = lines.length;
+  const [kind, year] = fileName.replace('.jsonl', '').split('-') as [OracleOutputKind, string];
+  const diagnostics: Record<string, number> = Object.fromEntries(
+    ORDINARY_ZERO_DIAGNOSTICS.map((name) => [name, 0]),
+  );
+  // Ordinaire : une unité par messe, ni les définitions ni les prières.
+  const units = kind === 'ordinary' ? lines.filter((line) => 'date' in (line as object)) : lines;
+  diagnostics.units = units.length;
   return [
     fileName,
-    { kind, year: Number(year), sha256: computeSha256Label(content), unitCount: lines.length, diagnostics },
+    { kind, year: Number(year), sha256: computeSha256Label(content), unitCount: units.length, diagnostics },
   ];
 }
 
@@ -106,6 +118,9 @@ export function writeFixtureOracle(directory: string, years: readonly FixtureYea
     writeAnnualOutput(directory, `horas-${data.year}.jsonl`, data.office),
     writeAnnualOutput(directory, `missa-${data.year}.jsonl`, data.masses),
     writeAnnualOutput(directory, `propers-${data.year}.jsonl`, data.propers),
+    ...(data.ordinary === undefined
+      ? []
+      : [writeAnnualOutput(directory, `ordinary-${data.year}.jsonl`, data.ordinary)]),
   ]);
   writeSideFiles(directory);
   const manifest: OracleManifest = {

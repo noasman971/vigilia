@@ -6,7 +6,13 @@ import {
   parseOracleLine,
   parseTransferTables,
 } from '../../src/liturgy/oracle-line.ts';
-import { createMassLine, createOfficeLine, createProperLine, toCanonicalJson } from './oracle-fixtures.ts';
+import {
+  createMassLine,
+  createOfficeLine,
+  createOrdinaryLines,
+  createProperLine,
+  toCanonicalJson,
+} from './oracle-fixtures.ts';
 
 describe('parseOracleLine', () => {
   test('une ligne de chaque sortie est acceptée telle quelle', () => {
@@ -16,6 +22,20 @@ describe('parseOracleLine', () => {
     expect(parseOracleLine(toCanonicalJson(office), 'horas')).toEqual(office);
     expect(parseOracleLine(toCanonicalJson(mass), 'missa')).toEqual(mass);
     expect(parseOracleLine(toCanonicalJson(proper), 'propers')).toEqual(proper);
+  });
+
+  test('ordinaire : définition, prières et messe acceptées ; empreinte ou appel mal formés refusés', () => {
+    const lines = createOrdinaryLines({ '$Oratio ficta': 'Textus.' }, [
+      { date: '2026-10-07', script: '&collect', calls: { '&Ficta': 'Alter.' }, finalText: ['Textus.'] },
+    ]);
+    for (const line of lines) expect(parseOracleLine(toCanonicalJson(line), 'ordinary')).toEqual(line);
+    const mass = lines.at(-1)!;
+    const refuse = (changes: Record<string, unknown>) =>
+      expect(() => parseOracleLine(JSON.stringify({ ...mass, ...changes }), 'ordinary')).toThrow(/invalide/u);
+    refuse({ script: 'Textus' });
+    refuse({ calls: { Ficta: '0'.repeat(16) } });
+    refuse({ schema: 2 });
+    refuse({ text: 'Textus.' });
   });
 
   test('valeurs nulles admises : rang, titre, préface, renvoi, dernier Évangile, texte', () => {

@@ -4,7 +4,9 @@
  * 1. Chaque fiche de content/sources est valide et complète.
  * 2. Aucun fichier suivi ou ajoutable par Git n'est une base (nom ou en-tête SQLite),
  *    ni sous content/private/, content/build/ ou .cache/.
- * 3. Sous content/, seules les fiches content/sources/*.json (et les README.md) sont admises.
+ * 3. Sous content/, seules sont admises les fiches content/sources/*.json, les README.md, et les textes de la bibliothèque que
+ *    le propriétaire a admis, dossier par dossier, chacun avec une fiche au statut publiable
+ *    (library/versioned-texts.ts ; ADR 0016).
  * 4. Chaque média suivi ou ajoutable (extension connue, ou fichier binaire) est déclaré dans
  *    content/sources/assets.json, avec un statut publiable et la bonne empreinte SHA-256.
  * 5. Si content/build/public.sqlite existe : schéma courant (CONTENT_DATABASE_SCHEMA_VERSION) ; objets
@@ -16,7 +18,10 @@
  *    contenu intacte ; aucune ligne visée par une règle d'exclusion ; contrôle de langue sans texte
  *    ni titre du calendrier déclenché, sauf exception notée dans language-check-exceptions.json
  *    (ADR 0007, section 4.4).
- * 6. Si package-lock.json existe : aucune dépendance sous GPL, AGPL ou LGPL sans autre option.
+ * 6. Si content/build/bibliotheque.sqlite existe : genre public ; chaque Bible et chaque document a une
+ *    fiche au statut publiable, citée telle qu'elle est ; chaque verset est d'une de ces Bibles ; les tables du schéma,
+ *    et aucun octet de plus (library/library-rights.ts).
+ * 7. Si package-lock.json existe : aucune dépendance sous GPL, AGPL ou LGPL sans autre option.
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -40,9 +45,12 @@ import {
 } from '@vigilia/content-schema';
 import { matchExclusionRule, type ExclusionKind } from './content-exclusions.ts';
 import { computeContentFingerprint } from './content-fingerprint.ts';
+import { checkSchemaObjects, checkStorageLayout, readPragmaNumber } from './database-layout.ts';
 import { checkDependencyLicenses } from './dependency-licenses.ts';
 import { readDivinumOfficiumConfig, type ContentExclusions } from './divinum-officium.ts';
 import { describeError } from './errors.ts';
+import { checkPublicLibrary, type LibraryRightsReport } from './library/library-rights.ts';
+import { checkVersionedTexts, findVersionedSource } from './library/versioned-texts.ts';
 import {
   checkTextLanguage,
   countSuspectedLanguageMarkers,
@@ -76,14 +84,6 @@ const LANGUAGE_CHECKED = 'la';
 /** Genre attendu dans `metadata.database_kind` de content/build/public.sqlite. */
 const PUBLIC_DATABASE_KIND: ContentDatabaseKind = 'public';
 
-/** Noms français des types d'objets de sqlite_master, pour les messages. */
-const SCHEMA_OBJECT_TYPE_LABELS: Record<string, string> = {
-  table: 'table',
-  index: 'index',
-  view: 'vue',
-  trigger: 'déclencheur',
-};
-
 /** Bases SQLite et leurs fichiers annexes : base.sqlite, base.sqlite3, base.db-wal, base.s3db… */
 const DATABASE_FILE_PATTERN = /\.(?:sqlite3?|db3?|s3db|sl3)(?:-[a-z]+)?$/i;
 
@@ -93,7 +93,7 @@ const SQLITE_HEADER = Buffer.from('SQLite format 3\0', 'latin1');
 /** Comme Git : un octet nul dans les 8 000 premiers octets signale un fichier binaire. */
 const BINARY_DETECTION_LENGTH = 8000;
 
-/** Seuls fichiers admis sous content/ : les fiches de sources, et les README. */
+/** Admis sous content/ : les fiches de sources, et les README. Les textes admis : `findVersionedSource`. */
 const ALLOWED_CONTENT_FILE_PATTERN = /^content\/(?:sources\/[^/]+\.json|(?:.+\/)?README\.md)$/;
 
 const FORBIDDEN_DIRECTORIES = [PRIVATE_CONTENT_DIRECTORY, BUILD_CONTENT_DIRECTORY, CACHE_DIRECTORY];
@@ -112,6 +112,8 @@ export type RightsVerificationReport = {
   languageCheckedTitleCount: number | null;
   /** Remplacements du temporal contrôlés, ou `null` sans base publique lisible. */
   temporalSubstitutionCount: number | null;
+  /** Bibliothèque publique, ou `null` si elle n'est pas construite. */
+  publicLibrary: LibraryRightsReport | null;
   /** Nombre de paquets npm contrôlés, ou `null` sans package-lock.json. */
   dependencyCount: number | null;
 };
@@ -189,8 +191,9 @@ function describeVersionableFileProblem(
   if (DATABASE_FILE_PATTERN.test(file) || head?.isSqliteDatabase) {
     return `${file} : base de données suivie ou ajoutable par Git. Les bases restent hors du dépôt.`;
   }
-  if (file.startsWith('content/') && !ALLOWED_CONTENT_FILE_PATTERN.test(file)) {
-    return `${file} : fichier de contenu sans fiche. Sous content/, seules les fiches content/sources/*.json sont admises pour l'instant.`;
+  const isAllowedContent = ALLOWED_CONTENT_FILE_PATTERN.test(file) || findVersionedSource(file) !== null;
+  if (file.startsWith('content/') && !isAllowedContent) {
+    return `${file} : fichier de contenu non admis. Sous content/, seules les fiches content/sources/*.json et, en JSON, les sources « isVersioned » de library-sources.ts sont admises : le reste va dans content/private.`;
   }
   if ((hasMediaExtension(file) || head?.isBinary) && !declaredAssets.has(file)) {
     return `${file} : média ou fichier binaire absent de ${MANIFEST_LABEL} (path, origin, license, rightsStatus, proof, sha256).`;
@@ -416,15 +419,6 @@ function checkContentFingerprint(database: DatabaseSync): string[] {
   ];
 }
 
-/**
- * Valeur numérique d'un PRAGMA en lecture (« user_version », « page_count »…).
- * @param database Base ouverte.
- * @param name Nom du PRAGMA, sans argument.
- */
-function readPragmaNumber(database: DatabaseSync, name: string): number {
-  return Number(database.prepare(`PRAGMA ${name}`).get()?.[name]);
-}
-
 function readUserVersion(database: DatabaseSync): number {
   return readPragmaNumber(database, 'user_version');
 }
@@ -614,99 +608,6 @@ function checkCalendarTitleLanguages(
   return problems;
 }
 
-/** Un objet de sqlite_master : table, index, vue ou déclencheur. */
-type SchemaObject = { type: string; name: string; tableName: string; sql: string | null };
-
-/** Espaces ramenés à un seul : seule une différence de sens compte. `null` pour un index implicite. */
-function normalizeSchemaSql(sql: unknown): string | null {
-  return typeof sql === 'string' ? sql.replace(/\s+/g, ' ').trim() : null;
-}
-
-/** Objets d'une base, rangés par « type, nom ». */
-function readSchemaObjects(database: DatabaseSync): Map<string, SchemaObject> {
-  const objects = new Map<string, SchemaObject>();
-  for (const row of database.prepare('SELECT type, name, tbl_name, sql FROM sqlite_master').all()) {
-    const object: SchemaObject = {
-      type: String(row.type),
-      name: String(row.name),
-      tableName: String(row.tbl_name),
-      sql: normalizeSchemaSql(row.sql),
-    };
-    objects.set(`${object.type}\u0000${object.name}`, object);
-  }
-  return objects;
-}
-
-/** Objets d'une base vide au schéma attendu, créée en mémoire par CONTENT_DATABASE_SCHEMA_SQL. */
-function readExpectedSchemaObjects(): Map<string, SchemaObject> {
-  const reference = new DatabaseSync(':memory:');
-  try {
-    reference.exec(CONTENT_DATABASE_SCHEMA_SQL);
-    return readSchemaObjects(reference);
-  } finally {
-    reference.close();
-  }
-}
-
-function describeSchemaObject(object: SchemaObject): string {
-  return `${SCHEMA_OBJECT_TYPE_LABELS[object.type] ?? object.type} « ${object.name} »`;
-}
-
-/** Le problème d'un objet présent dans l'une des deux bases au moins, ou `null`. */
-function describeSchemaObjectProblem(
-  actual: SchemaObject | undefined,
-  expected: SchemaObject | undefined,
-): string | null {
-  const schema = `schéma version ${CONTENT_DATABASE_SCHEMA_VERSION}`;
-  if (actual === undefined && expected !== undefined) {
-    return `${PUBLIC_DATABASE_LABEL} : objet du ${schema} absent : ${describeSchemaObject(expected)}. ${REBUILD_REMEDY}`;
-  }
-  if (actual !== undefined && expected === undefined) {
-    return `${PUBLIC_DATABASE_LABEL} : objet hors du ${schema} : ${describeSchemaObject(actual)}. ${REBUILD_REMEDY}`;
-  }
-  if (actual === undefined || expected === undefined) return null;
-  if (actual.tableName === expected.tableName && actual.sql === expected.sql) return null;
-  return `${PUBLIC_DATABASE_LABEL} : objet différent du ${schema} : ${describeSchemaObject(actual)}. ${REBUILD_REMEDY}`;
-}
-
-/**
- * Objets de la base face à ceux du schéma attendu. Une table ajoutée, une vue remplacée ou un
- * déclencheur n'entrent pas dans l'empreinte du contenu, mais ils partiraient avec la base.
- */
-function checkSchemaObjects(database: DatabaseSync): string[] {
-  const actual = readSchemaObjects(database);
-  const expected = readExpectedSchemaObjects();
-  const keys = [...new Set([...actual.keys(), ...expected.keys()])].sort();
-  return keys
-    .map((key) => describeSchemaObjectProblem(actual.get(key), expected.get(key)))
-    .filter((problem) => problem !== null);
-}
-
-/**
- * Octets hors du contenu logique, qui partiraient avec le fichier sans qu'aucun objet ne les montre :
- * pages libres (données supprimées sans VACUUM, par exemple une table française créée puis supprimée)
- * et octets après la dernière page. La construction finit par VACUUM : il ne doit y en avoir aucun.
- * @param database Base ouverte, aux objets du schéma attendu.
- * @param databasePath Chemin du fichier de la base.
- */
-function checkStorageLayout(database: DatabaseSync, databasePath: string): string[] {
-  const problems: string[] = [];
-  const freePageCount = readPragmaNumber(database, 'freelist_count');
-  if (freePageCount !== 0) {
-    problems.push(
-      `${PUBLIC_DATABASE_LABEL} : ${freePageCount} page(s) libre(s), où des données supprimées peuvent rester. ${REBUILD_REMEDY}`,
-    );
-  }
-  const expectedSize = readPragmaNumber(database, 'page_count') * readPragmaNumber(database, 'page_size');
-  const fileSize = statSync(databasePath).size;
-  if (fileSize !== expectedSize) {
-    problems.push(
-      `${PUBLIC_DATABASE_LABEL} : fichier de ${fileSize} octets pour ${expectedSize} octets de pages : octets hors de la base. ${REBUILD_REMEDY}`,
-    );
-  }
-  return problems;
-}
-
 /**
  * Schéma de la base : version courante attendue (une base d'une phase précédente doit être
  * reconstruite), puis les mêmes objets qu'une base vide au schéma courant, puis aucun octet hors du
@@ -721,8 +622,12 @@ function listSchemaProblems(database: DatabaseSync, databasePath: string): strin
       `${PUBLIC_DATABASE_LABEL} : schéma version ${version}, attendu ${CONTENT_DATABASE_SCHEMA_VERSION} (base d'une phase précédente ?). ${REBUILD_REMEDY}`,
     ];
   }
-  const objectProblems = checkSchemaObjects(database);
-  return objectProblems.length > 0 ? objectProblems : checkStorageLayout(database, databasePath);
+  const checked = { database, path: databasePath, label: PUBLIC_DATABASE_LABEL, remedy: REBUILD_REMEDY };
+  const objectProblems = checkSchemaObjects(checked, {
+    sql: CONTENT_DATABASE_SCHEMA_SQL,
+    version: CONTENT_DATABASE_SCHEMA_VERSION,
+  });
+  return objectProblems.length > 0 ? objectProblems : checkStorageLayout(checked);
 }
 
 type PublicDatabaseCheck = {
@@ -808,14 +713,19 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
   const publicDatabase = existsSync(paths.publicDatabase)
     ? checkPublicDatabase(paths.publicDatabase, sourceReading.sources, readPublicDatabaseRules(paths))
     : null;
+  const publicLibrary = existsSync(paths.publicLibrary)
+    ? checkPublicLibrary(paths.publicLibrary, sourceReading.sources)
+    : null;
   const dependencies = checkDependencyLicenses(paths.npmLockfile);
   return {
     problems: [
       ...sourceReading.problems,
       ...manifest.problems,
       ...checkVersionableFiles(repositoryRoot, files, manifest.assets),
+      ...checkVersionedTexts(files, sourceReading.sources),
       ...checkDeclaredAssets(repositoryRoot, manifest.assets),
       ...(publicDatabase?.problems ?? []),
+      ...(publicLibrary?.problems ?? []),
       ...dependencies.problems,
     ],
     sourceCount: sourceReading.sources.length,
@@ -825,6 +735,7 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
     languageCheckedTextCount: publicDatabase?.languageCheckedTextCount ?? null,
     languageCheckedTitleCount: publicDatabase?.languageCheckedTitleCount ?? null,
     temporalSubstitutionCount: publicDatabase?.temporalSubstitutionCount ?? null,
+    publicLibrary,
     dependencyCount: dependencies.checkedPackageCount,
   };
 }

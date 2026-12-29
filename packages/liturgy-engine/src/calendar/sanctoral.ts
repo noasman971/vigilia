@@ -7,9 +7,9 @@
  * lecture (l. 239-251), octaves ôtées en Carême (l. 253-267).
  *
  * Non porté : transferts permanents (`$permTransfer`) ; fête mobile du propre placée par le temporal
- * (l. 269-291 : aucune cible de `Generale.txt` n'est du sanctoral en 1960) ; Vêpres et Complies
- * (l. 294-362, phase 5 : `$svesp = 2` pour Laudes et la messe). Les retraits de l'occurrence (l. 364-405)
- * sont au lot P10.
+ * (l. 269-291 : aucune cible de `Generale.txt` n'est du sanctoral en 1960). Les restrictions du soir
+ * (l. 294-362) sont au lot L6 (`precedence/evening-restrictions.ts`), les retraits de l'occurrence
+ * (l. 364-405) au lot P10.
  */
 import type { CalendarData, FileId } from '@vigilia/content-schema';
 import { isLeapYear, type CivilDate } from '../dates/civil-date.ts';
@@ -19,7 +19,12 @@ import type { AppliedDecision } from '../rubric-decisions/decision-types.ts';
 import { confirmWithTrace } from './calendar-decisions.ts';
 import { findDayTransferDestination, type DayTransfer, type TransferDestination } from './day-transfers.ts';
 import { REMOVAL_TRANSFER_VALUES } from './special-files.ts';
-import { readOfficeHeaders, type OfficeHeaders, type OfficeStringInput } from './office-string.ts';
+import {
+  readCivilDate,
+  readOfficeHeaders,
+  type OfficeHeaders,
+  type OfficeStringInput,
+} from './office-string.ts';
 import type { TemporalCandidate } from './temporal.ts';
 
 /** Candidat du sanctoral. */
@@ -113,7 +118,10 @@ function chooseSanctoral(
   return { ...none, file: first, commemorations: rest };
 }
 
-/** Garde de S. Matthias (l. 233-237) : les 22 et 23 février bissextiles, `02-23o` ôté, `02-23` → `02-23r`. */
+/**
+ * Garde de S. Matthias (l. 233-237) : les 22 et 23 février bissextiles, `02-23o` ôté, `02-23` → `02-23r`. DO
+ * regarde le jour où l'on est : vu de la veille, le lendemain des 22 et 23 février.
+ */
 function applyLeapYearGuard(choice: SanctoralChoice, date: CivilDate) {
   if (date.month !== 2 || (date.day !== 22 && date.day !== 23) || !isLeapYear(date.year)) {
     return { file: choice.file, commemorations: choice.commemorations, isApplied: false };
@@ -161,7 +169,7 @@ export function computeSanctoralCandidate(
   const { key, decision } = computeKey(input.date, input);
   const calendarFiles = listCalendarFiles(input.data, key);
   const choice = chooseSanctoral(calendarFiles, transfer, input);
-  const guarded = applyLeapYearGuard(choice, input.date);
+  const guarded = applyLeapYearGuard(choice, readCivilDate(input));
   const office = readSaint(guarded.file, input);
   const lent = removeLentOctave({ ...guarded, office }, temporal, input);
   return {

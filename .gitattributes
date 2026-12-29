@@ -17,5 +17,8 @@
 *.pdf binary
 *.db binary
 
+# Textes repris tels quels : Git n'en change pas un octet.
+content/bibliotheque/**/*.json -text
+
 # Fichier généré par npm : replié dans les diffs de GitHub.
 package-lock.json linguist-generated=true

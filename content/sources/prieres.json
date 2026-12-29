@@ -1,0 +1,13 @@
+{
+  "id": "prieres",
+  "name": "Prières en français et en latin",
+  "authors": ["Prières traditionnelles de l'Église", "Claude (mise en forme, traductions)"],
+  "edition": "Trente prières, du matin, du soir et des moments de la journée, décembre 2026.",
+  "url": "https://github.com/noasman971/vigilia",
+  "license": "Prières traditionnelles ; textes écrits par Claude à la demande de Nadleycode",
+  "rightsStatus": "a_clarifier",
+  "proof": "Écrit ou traduit par Claude (Anthropic) à la demande de Nadleycode, pour sa maquette. Contrôle du 28 décembre 2026 : sept prières françaises sont, en entier ou presque, dans le français de la messe et de l'office de la maquette (signe de la croix, Notre Père, Je vous salue Marie, Gloire au Père, Salve Regina, saint Michel, Visita quæsumus). Le latin de sept prières n'est pas dans Divinum Officium, ou n'y est qu'en partie.",
+  "digitalFile": "Textes : content/private/bibliotheque/prieres/, hors du dépôt.",
+  "toProve": "Relecture par un prêtre, l'origine de chaque traduction française, et un livre pour le latin de sept prières : Fatima, ange gardien, Memorare, Suscipe, avant l'étude, Adoro te, Angélus.",
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026."
+}

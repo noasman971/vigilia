@@ -19,8 +19,10 @@ import {
   describeError,
   formatBuiltAt,
   inspectDivinumOfficiumCache,
+  listLanguageIndependentFolders,
   readDivinumOfficiumConfig,
   type DivinumOfficiumConfig,
+  type LanguageIndependentFolder,
 } from '@vigilia/content-builder';
 import {
   applyClassifications,
@@ -36,7 +38,7 @@ import {
   writeExpectedCounts,
   type ExpectedCounts,
 } from './expected-counts.ts';
-import { compareWithReference, type FidelityEntry } from './fidelity-comparison.ts';
+import { COMPARED_LANGUAGE, compareWithReference, type FidelityEntry } from './fidelity-comparison.ts';
 import {
   buildFidelityDifferences,
   buildFidelitySummary,
@@ -183,6 +185,8 @@ function printSummary(summary: FidelitySummary, options: Options): void {
 /** Ce que la comparaison lit avant de lancer Perl. */
 type ComparisonInputs = {
   config: DivinumOfficiumConfig;
+  /** Dossiers hors langue du corpus latin (gabarits des heures). */
+  languageIndependentFolders: LanguageIndependentFolder[];
   cacheDirectory: string;
   database: VigiliaDatabase;
   classifications: Classification[];
@@ -232,7 +236,18 @@ function checkComparisonInputs(options: Options): ComparisonInputs {
   const expectedCounts = options.isUpdatingExpectedCounts ? null : readExpectedCounts(EXPECTED_COUNTS_PATH);
   const perl = locatePerl();
   if (perl === null) throw new Error(PERL_NOT_FOUND_MESSAGE);
-  return { config, cacheDirectory, database, classifications, expectedCounts, perl };
+  const languageIndependentFolders = config.corpora
+    .filter((corpus) => corpus.language === COMPARED_LANGUAGE)
+    .flatMap(listLanguageIndependentFolders);
+  return {
+    config,
+    languageIndependentFolders,
+    cacheDirectory,
+    database,
+    classifications,
+    expectedCounts,
+    perl,
+  };
 }
 
 /** Sortie du moteur Perl, lue et contrôlée. */
@@ -252,7 +267,7 @@ async function runReferenceDump(inputs: ComparisonInputs): Promise<ReferenceDump
     perlExecutable: inputs.perl.executable,
     scriptPath: DUMP_SECTIONS_SCRIPT_PATH,
     cacheDirectory: inputs.cacheDirectory,
-    folderArguments: listFolderArguments(inputs.config.includedFolders),
+    folderArguments: listFolderArguments(inputs.config.includedFolders, inputs.languageIndependentFolders),
   });
   const { diagnostics, referenceSections } = readDumpSectionsRun(run);
   for (const message of diagnostics.otherMessages) console.error(`Perl : ${message}`);
@@ -262,11 +277,15 @@ async function runReferenceDump(inputs: ComparisonInputs): Promise<ReferenceDump
 /**
  * Compare chaque préambule de la base au fichier brut de la copie de Divinum Officium (do_read).
  * @param entries Résultat de la comparaison, clé par clé.
- * @param cacheDirectory Racine de la copie de Divinum Officium.
+ * @param inputs Copie de Divinum Officium et dossiers hors langue.
  */
-function checkRawPreambles(entries: FidelityEntry[], cacheDirectory: string): RawPreambleResult[] {
+function checkRawPreambles(entries: FidelityEntry[], inputs: ComparisonInputs): RawPreambleResult[] {
   return checkPreamblesAgainstRawFiles(entries, (domain, file) => {
-    const path = join(cacheDirectory, 'web', 'www', domain, 'Latin', `${file}.txt`);
+    const isLanguageIndependent = inputs.languageIndependentFolders.some(
+      (entry) => entry.domain === domain && file.startsWith(`${entry.folder}/`),
+    );
+    const domainDirectory = join(inputs.cacheDirectory, 'web', 'www', domain);
+    const path = join(domainDirectory, isLanguageIndependent ? '' : 'Latin', `${file}.txt`);
     return existsSync(path) ? readFileSync(path, 'utf8') : null;
   });
 }
@@ -330,7 +349,7 @@ function buildSummary(
     },
     result.entries,
     result.outcome,
-    checkRawPreambles(result.entries, inputs.cacheDirectory),
+    checkRawPreambles(result.entries, inputs),
     result.expectedCounts,
   );
 }
@@ -364,6 +383,7 @@ async function compare(options: Options): Promise<FidelitySummary> {
     referenceSections: dump.referenceSections,
     vigiliaTexts: inputs.database.texts,
     exclusions: inputs.config.exclusions,
+    languageIndependentFolders: inputs.languageIndependentFolders,
   });
   const outcome = applyClassifications(entries, inputs.classifications);
   const expectedCounts = settleExpectedCounts(inputs, entries);

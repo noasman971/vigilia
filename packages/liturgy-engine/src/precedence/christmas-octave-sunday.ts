@@ -18,7 +18,7 @@
  * 2026 : aucun cas en semaine. La voie de semaine suit DO (la l. 457 n'exige pas le dimanche) ; gardée
  * par prudence, sans cas connu, elle ne consulte pas la décision.
  */
-import { readOfficeHeaders } from '../calendar/office-string.ts';
+import { readCivilDate, readOfficeHeaders } from '../calendar/office-string.ts';
 import { decideWithTrace } from '../calendar/calendar-decisions.ts';
 import { recordStep } from '../explanation/explanation-step.ts';
 import {
@@ -31,12 +31,12 @@ import {
 
 /**
  * Vrai si la branche s'applique (l. 457) : fichier du temporal avec `Nat1`, jour après le 28 (CR n. 69, à
- * vérifier).
+ * vérifier). DO regarde le jour où l'on est : le 28 au soir, elle ne joue pas pour le dimanche 29.
  * @param state État de l'occurrence.
  * @param input Contexte de l'occurrence.
  */
 export function isChristmasOctaveSundayBranch(state: OccurrenceState, input: OccurrenceInput): boolean {
-  return /Nat1/i.test(state.temporal.file ?? '') && input.date.day > 28;
+  return /Nat1/i.test(state.temporal.file ?? '') && readCivilDate(input).day > 28;
 }
 
 /** Sanctoral de chaque option : fichier vide (DO), ou jour dans l'octave lu. */
@@ -45,7 +45,9 @@ function readOctaveDay(input: OccurrenceInput, file: string): OccurrenceSide {
 }
 
 /**
- * Remplacement du sanctoral (l. 457-463). Les commémoraisons restent. Règles : CR n. 69, 108c, 111b, 112c
+ * Remplacement du sanctoral (l. 457-463). Les commémoraisons restent. Vu de la veille, DO nomme le fichier
+ * d'après la veille (`Nat30` pour le 31) ; sans effet, ce fichier n'étant jamais trouvé : le moteur garde le
+ * jour de l'office, que l'option `octave-day` lit. Règles : CR n. 69, 108c, 111b, 112c
  * (à vérifier).
  * @param state État de l'occurrence (branche vérifiée par `isChristmasOctaveSundayBranch`).
  * @param input Contexte de l'occurrence.

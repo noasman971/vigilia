@@ -12,6 +12,7 @@
  * Une année est lue à la fois ; seuls les écarts sont gardés en mémoire.
  */
 import {
+  isOrdinaryFamily,
   isTextFamily,
   toComparableMass,
   toComparableOffice,
@@ -20,9 +21,10 @@ import {
   type KeyFamily,
 } from './comparable-day.ts';
 import { collectReferenceValues, compareSideValues, type UnitOutcome } from './compare-days.ts';
+import { toComparableOrdinary, type ComparableOrdinary } from './compare-ordinary.ts';
 import type { UnitStatus } from './compare-propers.ts';
 import { listImpactEntries, type ImpactEntry } from './impact-report.ts';
-import type { MassDayLine, OfficeDayLine, ProperLine } from './oracle-line.ts';
+import type { MassDayLine, OfficeDayLine } from './oracle-line.ts';
 import { isLaudesEqualToFirstMass } from './oracle-consistency.ts';
 import { readOracleYear, type OracleYear } from './oracle-outputs.ts';
 import { listCitedSubstitutions } from './r1-pending.ts';
@@ -91,12 +93,31 @@ function createPassResult(pass: ComparisonPass): PassResult {
   return { pass, countsByFamily: new Map(), differences: [], tracesByDate: new Map() };
 }
 
+/** Ordinaire de chaque messe d'un jour ; vide s'il n'est pas lu. */
+function buildComparableOrdinary(
+  date: string,
+  masses: readonly MassDayLine[],
+  year: OracleYear,
+): Map<number, ComparableOrdinary> {
+  const { ordinary, propers } = year;
+  if (ordinary === null) return new Map();
+  return new Map(
+    masses.map(({ massNumber }) => {
+      const unit = `${date}|${massNumber}`;
+      const mass = ordinary.masses.get(unit);
+      if (mass === undefined) throw new Error(`Oracle : aucun ordinaire le ${date}, messe ${massNumber}.`);
+      return [massNumber, toComparableOrdinary(mass, ordinary.prayers, propers?.get(unit) ?? [])];
+    }),
+  );
+}
+
 function buildComparableDay(
   date: string,
   office: OfficeDayLine,
   masses: readonly MassDayLine[],
-  propers: Map<string, ProperLine[]> | null,
+  year: OracleYear,
 ): ComparableDay {
+  const { propers } = year;
   return {
     date,
     office: toComparableOffice(office),
@@ -109,6 +130,7 @@ function buildComparableDay(
             toComparableProperTexts(propers.get(`${date}|${line.massNumber}`) ?? []),
           ]),
     ),
+    ordinary: buildComparableOrdinary(date, masses, year),
   };
 }
 
@@ -157,7 +179,7 @@ type ComparisonState = { input: LiturgyComparisonInput; result: LiturgyCompariso
 function compareDate(state: ComparisonState, date: string, office: OfficeDayLine, year: OracleYear): void {
   const masses = year.masses.get(date);
   if (masses === undefined || masses.length === 0) throw new Error(`Oracle : aucune messe le ${date}.`);
-  const day = buildComparableDay(date, office, masses, year.propers);
+  const day = buildComparableDay(date, office, masses, year);
   if (isLaudesEqualToFirstMass(day.office, day.masses.get(1))) state.result.laudesEqualsMass++;
   const { input, result } = state;
   const reference = collectReferenceValues(day, input.activeFamilies);
@@ -181,9 +203,11 @@ function recordImpact(state: ComparisonState, sides: readonly VigiliaDayValues[]
 
 function compareYear(state: ComparisonState, year: number): void {
   const { input, result } = state;
-  const shouldParsePropers = [...input.activeFamilies].some(isTextFamily);
+  const families = [...input.activeFamilies];
   const data = readOracleYear(input.oracleDirectory, year, {
-    shouldParsePropers,
+    // Le texte entier de l'ordinaire est refait avec les propres.
+    shouldParsePropers: families.some(isTextFamily),
+    shouldReadOrdinary: families.some(isOrdinaryFamily),
     fingerprintExcludedDates: input.fingerprintExcludedDates,
     excludedDates: input.excludedDates,
   });

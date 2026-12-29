@@ -1,7 +1,7 @@
 /**
- * Jour liturgique (lot P10 ; ADR 0008, sections 3.4 et 3.5) : candidats du calendrier (lot P09),
- * occurrence, préséance, classe, numéro du tableau n. 91, mémoires de Laudes (lot P11), couleur de
- * l'office (lot P14, `color/liturgical-color.ts`), explication. Mémoires d'une messe :
+ * Jour liturgique (lot P10 ; ADR 0008, sections 3.4 et 3.5) : temps liturgique (phase 4), candidats du
+ * calendrier (lot P09), occurrence, préséance, classe, numéro du tableau n. 91, mémoires de Laudes (lot
+ * P11), couleur de l'office (lot P14, `color/liturgical-color.ts`), explication. Mémoires d'une messe :
  * `computeMassCommemorations` (lot P11) ; plan de la messe : `planMass` (lot P12, `mass/mass-plan.ts`).
  */
 import type { CalendarData, TextDomain } from '@vigilia/content-schema';
@@ -10,6 +10,7 @@ import { computeOfficeColor, type ColorAssignment } from './color/liturgical-col
 import type { Commemoration } from './commemorations/commemoration.ts';
 import { computeLaudesCommemorations } from './commemorations/laudes-commemorations.ts';
 import { computeDayOfWeek, type CivilDate, type DayOfWeek } from './dates/civil-date.ts';
+import { computeLiturgicalSeason, type LiturgicalSeason } from './dates/liturgical-season.ts';
 import { computeTemporalKey } from './dates/liturgical-week.ts';
 import {
   createExplanationRecorder,
@@ -83,6 +84,8 @@ export type LiturgicalDay = {
   readonly dayOfWeek: DayOfWeek;
   /** Clé du temporal (`Pent19-3`, `Nat2`). */
   readonly temporalKey: string;
+  /** Temps liturgique, à Laudes (CR n. 71-77). La clé du temporal ne suit pas ses bornes. */
+  readonly season: LiturgicalSeason;
   /** Politique employée. */
   readonly policy: RubricPolicyId;
   /** Calcul de l'office (Laudes). */
@@ -112,6 +115,8 @@ export function computeLiturgicalDay(
   settings: EngineSettings,
 ): LiturgicalDay {
   const recorder = createExplanationRecorder();
+  const season = computeLiturgicalSeason(date);
+  recordStep(recorder, `season.${season.period}`, {});
   const office = computeDayInDomain(date, 'horas', data, { settings, recorder });
   const laudesCommemorations = computeLaudesCommemorations(office, data, { settings, recorder });
   const color = computeOfficeColor(office, { settings, recorder });
@@ -120,6 +125,7 @@ export function computeLiturgicalDay(
     date,
     dayOfWeek: computeDayOfWeek(date),
     temporalKey: computeTemporalKey(date, 'horas'),
+    season,
     policy: settings.policy,
     office,
     laudesCommemorations,

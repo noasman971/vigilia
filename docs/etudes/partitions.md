@@ -2,7 +2,7 @@
 
 Étude pour la phase 9, écrite le 24 décembre 2026. **Aucune partition téléchargée.** Deux questions pour le
 propriétaire à la fin. L'outil de conversion fait l'objet de
-l'[ADR 0010](../decisions/0010-partitions-du-gabc-au-svg.md) ; les enregistrements, d'une étude à part
+l'[ADR 0017](../decisions/0017-partitions-du-gabc-au-svg.md) ; les enregistrements, d'une étude à part
 (`noasman971/vigilia#17`).
 
 Marques : **lu** (sur la page citée), **supposé** (probable, sans preuve), **pas testé**. Je ne suis pas juriste.

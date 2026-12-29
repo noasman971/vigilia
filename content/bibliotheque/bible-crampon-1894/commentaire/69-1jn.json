@@ -1,0 +1,525 @@
+{
+ "documents": {
+  "commentary/crampon/1jn": {
+   "introduction": [
+    "L’AUTEUR de cette épître se présente, dès le début, comme le témoin oculaire et auriculaire de la vie et des enseignements de Jésus-Christ, sans donner expressément son nom. Mais cette omission ne doit pas étonner : c’est de la même manière, indirectement et par circonlocution, que S. Jean parle de lui-même dans son Évangile. Il ne faut, d’ailleurs, que confronter les deux écrits pour y reconnaître une seule et même main : c’est le même genre d’exposition, les mêmes particularités de style, par exemple, celle qui consiste à exprimer une vérité par son affirmation et sa négation ; c’est la même simplicité dans la diction, unie à la même profondeur dans la pensée ; ce sont enfin les mêmes accents de la charité la plus tendre, alternant avec les graves avertissements d’un père, le mâle langage d’un apôtre. Papias invoquait souvent l’autorité de notre épître⸨1⸩. Un disciple immédiat de S. Jean, S. Polycarpe, la cite clairement dans sa lettre aux Philippiens⸨2⸩. Le canon dit de Muratori, S. Irénée, Clément d’Alexandrie, Tertullien et Origène⸨3⸩ lui rendent témoignage comme à une lettre de l’apôtre Jean. Les Aloges et Marcion, au IIᵉ siècle, ne refusèrent de l’admettre que dans un intérêt dogmatique. Aussi Eusèbe⸨4⸩ la met-il au nombre des écrits reçus partout sans contestation. Les raisons alléguées contre son authenticité par les rationalistes de nos jours sont purement subjectives et souvent contradictoires.",
+    "La première épître de S. Jean manque absolument de formes épistolaires : point de nom d’auteur, point de formule d’adresse au commencement, aucune salutation à la fin. D’où l’on a conjecturé, avec beaucoup de vraisemblance, qu’elle n’est pas un ouvrage indépendant, mais la préface ou la lettre d’envoi du quatrième Évangile.",
+    "Ce qui est hors de doute, c’est qu’elle a été composée pour combattre les mêmes erreurs, et par conséquent à peu près à la même date, c’est-à-dire vers la fin du Iᵉʳ siècle. Nous voulons parler des fausses doctrines de Cérinthe et des gnostiques connus sous le nom de Docètes. Ces hérétiques soutenaient que l’incarnation du Fils de Dieu n’avait été qu’apparente, un ange d’un rang supérieur ayant pris dans le Christ la forme humaine. En outre, fiers de leur prétendue science, ils rejetaient toute loi morale comme inutile aux âmes vraiment rachetées, lesquelles ne pouvaient plus ni pécher ni démériter. Comme ces erreurs prirent naissance au sein des grandes Églises de l’Asie Mineure dont le centre était la ville d’Éphèse, et dont S. Jean avait alors la direction, on est en droit de présumer, à défaut d’indication précise dans l’épître elle-même, que c’est à ces Églises qu’il l’adressa⸨5⸩.",
+    "Elle abonde en recommandations morales qu’il est difficile d’analyser, non qu’elle manque d’ordre, mais parce qu’elle est comme la variation d’une pure et sublime harmonie qui revient sans cesse à son motif fondamental : communion de sainteté avec le Dieu qui est lumière, communion d’amour avec le Dieu qui est amour, et que l’on ne saurait aimer sans aimer aussi tout ce qui est né de lui. – On peut y distinguer trois parties :",
+    "1. ⟦Dieu est lumière⟧ : le chrétien doit donc marcher dans la lumière, observer la loi divine, et se garder du monde et de sa triple concupiscence.",
+    "2. ⟦Dieu est père⟧ : le chrétien doit donc pratiquer la justice, comme il sied à un véritable enfant de Dieu, et s’éloigner des faux docteurs qui nient la réalité de l’incarnation du Verbe.",
+    "3. ⟦Dieu est amour⟧ : le chrétien doit donc aimer Dieu et ses frères."
+   ],
+   "notes": [
+    "Eusèbe, Hist. eccl. iii, 39, M. xx, 300.",
+    "Ch. vii : comp. I Jean, iv, 3.",
+    "Can. Mur., ligne 28 ; S. Irénée, C. Hær. iii, 16, M. vii, 924-927 ; Tertulli, C. Prax., 15 ; M. ii, 173 ; Clém. d’Alex. Strom. ii, 15 ; M. viii, 1004 ; Orig. in Jos. Hom. 7, 1, M. xii, 857, etc.",
+    "Eusèbe, Ibid. iii, 24.",
+    "S. Augustin, on ne sait trop pourquoi, a donné à cette lettre le titre d’epistola ad Parthos, c.-à-d. aux Perses. S. Jean connaît très bien les destinataires de sa lettre ; or, il n’a jamais été parmi les Perses. Peut-être le S. Docteur a-t-il été trompé par une lecture fautive du titre donné autrefois à la deuxième épître de l’Apôtre : au lieu de : πρὸς παρθένους (πάρθενους) il aurait lu πάρθους."
+   ],
+   "titles": {
+    "1": "Comment les chrétiens doivent être unis avec le Père et son Fils Jésus-Christ [CHAP. I, 5 – V, 12]. 1° – CHAP. I, 5–II, 11. – Les devoirs du chrétien qui marche dans la lumière. Énoncé de la proposition [vers. 5–7]. – A. Devoirs positifs : a) Confesser ses péchés et s’en purifier [7–II, 2] ; b) Observer les commandements [II, 3–6], spécialement le commandement de la charité [7–11]. Joannes quod de Christo vidit et audivit aliis annuntiat, ut una cum ipso socientur Deo et Christo ejus Filio, cujus sanguine hominum peccata mundantur : porro qui se peccasse negat, Deum mendacem facit.",
+    "2": "2° – CHAP. II, 12–28. – B. Devoirs négatifs : a) Ne pas aimer le monde [vers. 12–17] ; b) Se garder des fauteurs d’hérésie qui sont des antéchrists [18–23], c) mais rester attachés aux enseignements du St-Esprit [24–28]. 1° – CHAP. II, 29–III, 10. – Les enfants de Dieu doivent être saints. Le fait de l’adoption et la haute dignité des enfants de Dieu [II, 29–III, 2]. La sainteté, caractéristique des enfants de Dieu [vers. 3–7], et le péché, celle des enfants du diable [8–10]. Jesus Christus advocatus noster est apud Patrem, et propitiatio pro peccatis totius mundi : observatione autem mandatorum Dei comprobatur vera Dei notitia ac dilectio : quod sit vetus ac novum mandatum : quis sit in luce et in tenebris : variis scribit ætatibus, revocans a mundi dilectione et ab hæreticis, ac monens ut semel acceptæ fidei adhæreant, sequentes ductum Spiritus sancti.",
+    "3": "2° – CHAP. III, 11–24. – Les enfants de Dieu doivent s’aimer entre eux. La charité fraternelle, signe et gage de la vie divine [vers. 11–15]. Elle se reconnaît aux œuvres [16–18], et a pour fruit la confiance filiale à l’égard de Dieu [19–24]. De Dei erga nos caritate, et quomodo distinguantur qui ex Deo sunt et qui ex diabolo; de dilectione et odio fratrum : qui mentis puritate et fide in Christum quippiam a Deo petit, impetrat.",
+    "4": "3° – CHAP. IV, 1–6. – Les enfants de Dieu sont dociles aux enseignements de l’Église. 1° – CHAP. IV, 7–21. – Motif, fruits précieux et signes de la charité. – a) Motif : Dieu nous a aimés le premier [vers. 7–11]. – b) Fruits : la demeure de Dieu en nous [12–16] ; plus aucune crainte [17–19]. – c) Signe : l’amour de nos frères [20–21]. Qui spiritus ex Deo sint, et qui non : cum Deus sua nos dilectione prævenerit, dato pro nobis Filio suo, debemus et nos Deum ac proximum diligere : perfecta autem caritas foras mittit timorem.",
+    "5": "2° – CHAP. V, 1–12. – La foi en Jésus-Christ, racine de la charité. – a) La foi en Jésus-Christ, condition de la filiation adoptive [vers. 1–5]. – Jésus est vraiment le Christ : les trois témoins célestes [6–12]. Ceux qui aiment Dieu ont tout pouvoir sur lui [vers. 13–15], spécialement pour la conversion des pécheurs [16–17]. Dernières recommandations [18–21]. De natis ex Deo, veraque erga ipsum caritate : fides mundum vincit : tres in terra testantur Christum verum hominem, et tres in cœlo verum Dei Filium, in quem credens habet vitam æternam : de peccato ad mortem, et non ad mortem."
+   }
+  },
+  "commentary/crampon/1jn/1": {
+   "1": [
+    [
+     "",
+     "Les vers. 1-4 forment l’exorde de l’épître et en exposent le but. Mais, au souvenir de ce qu’il a contemplé de merveilleux et de divin dans la personne de Jésus-Christ, le disciple de l’amour ressent une si vive émotion que sa pensée s’épanche en une phrase trop pleine, irrégulière, comme les eaux d’un torrent débordé. ⟦Ce qui était dès le commencement⟧, de toute éternité dans le sein du Père, savoir le Fils de Dieu, que S. Jean appelle tour à tour Verbe ou Parole, Vie, Lumière : pour le sens de ces mots, voyez Jean, i, 1 sv. – Entendu… vu, etc. : de ces quatre verbes, les deux premiers se rapportent à la doctrine et aux miracles de Jésus-Christ, les deux autres à Luc, xxiv, 39 : comp. Jean, xx, 27. Ils sont au pluriel, parce que S. Jean, pour donner encore plus de force à son témoignage, y joint en quelque sorte celui des autres Apôtres. – Le Verbe de la vie, c’est-à-dire qui est la Vie substantielle, et la source pour nous de la vie spirituelle et divine (Jean, i, 4)."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Entre ce qui était au commencement et ce que nous avons entendu, vu, etc., il manque logiquement une idée, savoir, que le Verbe éternel s’est incarné et manifesté aux hommes dans la personne de Jésus-Christ : telle est la pensée exprimée dans le vers. 2, qui forme une parenthèse. – La Vie, et un peu plus loin la Vie éternelle désignent le Fils de Dieu, le Verbe."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La parenthèse fermée, S. Jean reprend la phrase commencée au verset 1, dont il répète deux mots essentiels, ce que nous avons, dis-je, vu et entendu. – En communion de foi, de grâce, de biens spirituels, en un mot, de vie divine. – Et que cette communion soit, etc. Le Sauveur, après la Cène, adresse à son Père une prière semblable pour ses disciples, Jean, xvii, 21. D’après une autre leçon : Et notre communion est avec le Père, etc."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Votre joie : la joie qui résulte de la communion de la vie divine entre les fidèles d’une Église ou d’une communauté. Comp. Jean, xv, 11 ; xvi, 22."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "De lui, de Jésus-Christ. – Dieu est lumière, c’est-à-dire sainteté, vérité, perfection absolue, et la source de tous ces biens pour ses créatures : c’est là le fond de l’Évangile et de la prédication de S. Jean. La lumière qui brille dans la nature est le symbole de cette lumière incréée ; son contraire, ce sont les ténèbres, c’est-à-dire le péché, l’erreur, le mensonge."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "La vie chrétienne consiste essentiellement dans cette communion avec Dieu, laquelle commence dans la foi et s’achève dans la charité. L’homme ainsi uni à Dieu est éclairé de sa lumière ; il ne marche donc plus dans les ténèbres du péché, ce qui veut dire, non qu’il soit exempt de toute faute et de tout défaut, mais qu’il ne reste pas sciemment et volontairement dans l’état de péché."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Si la lumière de la vérité et de la sainteté est la sphère où se meut notre vie, nous tous, apôtres, pasteurs et fidèles, nous sommes en communion les uns avec les autres, et le sang de Jésus, qui nous a purifiés une première fois des fautes antérieures à notre entrée dans le christianisme, continue de nous purifier de celles que nous pouvons commettre encore. a Joann. 8, 12."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Sans péché⟧ actuel. L’Église catholique enseigne d’une part, que l’homme justifié ne peut, sans un privilège spécial qui n’a été accordé qu’à la sainte Vierge, éviter durant sa vie entière tout péché au moins véniel (⟦Concile de Trente, Sess. VI⟧ can. 23) ; mais qu’il peut, d’autre part, dans chaque cas particulier, avec le secours de la grâce, vaincre la tentation et éviter le péché (ii, 1)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Si nous confessons⟧, d’abord devant Dieu et devant notre propre conscience ; mais si cette confession intérieure est animée d’un véritable repentir, elle se produira d’elle-même à l’extérieur, devant le prêtre qui tient la place de Dieu. – ⟦Fidèle⟧ : il a promis le pardon au repentir ; ⟦juste⟧, il communiquera sa justice à ceux qu’il pardonne."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Menteur⟧, car Dieu a dit expressément que tous les hommes sont pécheurs (⟦Rom. iii⟧ 10-18 : comp. ⟦Jean⟧, ix, 41 ; ⟦Luc⟧, v, 31). – ⟦Sa parole⟧ : la foi vivante nous manque ; ou bien, ⟦sa Parole⟧, son Fils, ne vit pas en nous."
+    ]
+   ]
+  },
+  "commentary/crampon/1jn/2": {
+   "1": [
+    [
+     "",
+     "⟦Ces choses⟧, chapitre i, 7-10. – ⟦Avocat⟧ : voyez ⟦Jean⟧, xiv, 16."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Victime de propitiation⟧, qui nous a rendu Dieu propice, en mourant sur la croix pour nos péchés."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Connaître Dieu⟧, dans S. Jean (⟦Jean⟧, i, 10 ; viii, 54 ; xiv, 7), se dit d’une connaissance vivante et pratique, qui fait, en quelque sorte, entrer Dieu dans notre vie morale, et le prend pour règle de nos sentiments et de nos actions ; c’est ⟦demeurer en lui, être en communion avec lui, l’aimer⟧."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Comp. ce verset avec i, 6, et le verset suivant avec i, 7."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Nous sommes en lui⟧ : comp. ⟦Jean⟧, xiv, 23 ; xvii, 21, 23."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Marcher⟧, se conduire : hébraïsme. Imiter Jésus-Christ et observer la loi de Dieu, c’est tout un : car toute la personne et toute la vie de Jésus sont comme la forme extérieure de la volonté divine."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Le commandement dont parle ici saint Jean est le grand précepte de la charité (⟦Jean⟧, xiii, 34). Il n’est pas nouveau, mais ancien, car Dieu, en créant l’homme, l’a gravé dans son cœur ; c’est lui qui constitue l’élément principal et le fond de la prédication des Apôtres."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Considéré surtout au point de vue de ses prescriptions positives, ce commandement peut être appelé nouveau à cause de son étendue et de sa rigueur."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Son frère, un chrétien, dans le sens de ⟦Jean⟧, iii, 11, 16 ; v, 1 ; mais par raisonnement on peut étendre la signification du mot ⟦frère⟧ à tous les hommes (comp. ii, 2)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Il suit ses désirs égoïstes, sans savoir où ils le conduisent, car le péché a obscurci l’œil intérieur de son âme."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "12-14. Dans ces versets, S. Jean adresse deux fois la parole tour à tour aux ⟦petits enfants⟧, aux ⟦pères⟧ et aux ⟦jeunes gens⟧, en disant la première fois : ⟦Je vous écris⟧, savoir cette lettre ; la seconde fois : ⟦Je vous ai écrit⟧, savoir mon évangile, qui était joint à la lettre. Les ⟦petits enfants⟧ sont les fidèles en général ; les ⟦pères⟧, les vieillards, peut-être les prêtres ; les ⟦jeunes gens⟧, les plus jeunes de la communauté, peut-être les laïques. Ce qu’il dit à chacun de ces groupes convient à leur situation respective. Ainsi il loue les ⟦petits enfants⟧ de ce que leurs péchés ont été pardonnés dans le baptême par les mérites du sacrifice de Jésus-Christ, et de ce qu’ils connaissent le Père, étant devenus ses enfants : ils doivent donc marcher dans la lumière ; – les ⟦pères⟧, de ce qu’ils ont connu Jésus-Christ comme le Fils éternel de Dieu, plein de grâce et de vérité, et se tiennent en communion avec lui, sans se laisser séduire par les faux docteurs ; – les ⟦jeunes gens⟧, enfin, de ce que, fortement attachés à la parole de Dieu, ils ont combattu avec courage et vaincu le démon. La Vulgate met, ⟦je vous écris⟧, aussi bien au verset 14 qu’aux versets 12 et 13, et nous serions porté à croire qu’en effet S. Jean, qui parle sans la moindre recherche, a tout simplement varié ici les expressions sans aucune intention de diversifier le sens."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Le monde⟧ en dehors de Jésus-Christ, royaume des ténèbres, de l’erreur et du péché, soumis à la domination du diable, par opposition au ⟦royaume de Dieu⟧. L’amour du monde est incompatible avec l’amour de Dieu en tant que notre Père."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Vulg. ⟦Tout ce qui est dans le monde est convoitise de la chair… de la vie : cela ne vient point⟧, etc. – ⟦Tout ce qui est dans le monde⟧, ce qui est le fond et comme l’essence. – ⟦La convoitise de la chair⟧, ce que convoite la ⟦chair⟧, la nature sensible de l’homme déchu (I ⟦Pier.⟧ ii, 11 ; ⟦Gal.⟧ v, 17), savoir les plaisirs des sens, les jouissances matérielles. – ⟦La convoitise des yeux⟧ : l’amour de la richesse et du luxe. – ⟦L’orgueil de la vie⟧, l’appétit désordonné de la domination et de ses dignités. Ces trois convoitises, sources principales de tous les péchés, sont déjà nommées par Pythagore. Elles correspondent à la triple tentation du Sauveur (⟦Matth.⟧ iv, 1-11). On les combat par le jeûne, l’aumône et la prière. Enfin on leur oppose les trois vœux de religion : de chasteté, de pauvreté et d’obéissance."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Le monde⟧ et les mondains avec (les objets de) leurs convoitises ⟦passent⟧, vont à la seconde mort, à l’éternel malheur, à la damnation."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦La dernière heure⟧, la dernière période du monde, laquelle a commencé avec le premier avènement de Jésus-Christ et doit se terminer au second. Combien devait-elle durer ? Les Apôtres n’en savaient rien. Déjà, dit S. Jean, apparaissent les signes annoncés par le Sauveur (⟦Matth. xxiv, 5 sv.⟧). – ⟦Un antéchrist⟧, qui, réunissant dans sa personne tous les mensonges et toute la méchanceté du monde, sera d’une manière plus éclatante l’adversaire de Jésus-Christ et de son Église. S. Paul l’appelle l’homme d’iniquité, l’ennemi, le fils de perdition (II Thess. ii, 3 sv.). – ⟦Plusieurs antéchrists⟧, faux docteurs, qui sont comme les avant-coureurs du véritable antéchrist."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Ils sont sortis⟧, grec ἐξῆλθον, se séparant de nous. – ⟦Ils n’étaient pas des nôtres⟧ : chrétiens seulement par le baptême, infidèles par la perversité de leur doctrine et de leur conduite. – ⟦Que tous⟧, etc. : qu’il y a, au sein même de l’Église, de l’ivraie mêlée au froment."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦L’onction⟧, symbole de l’Esprit-Saint : vous êtes remplis de l’Esprit de Dieu. – ⟦Du Saint⟧, de Jésus-Christ (⟦Act. iii, 4⟧). Vous êtes donc rendus semblables à Jésus-Christ, l’Oint ou Christ par excellence ; vous êtes vous-mêmes des ⟦Christs⟧ (par opposition aux ⟦antéchrists⟧ du vers. 18). – ⟦Vous savez toutes choses⟧, non pas absolument, mais toutes les vérités chrétiennes que vous avez besoin de savoir. Vous ne vous laisserez pas séduire, vous ne passerez pas dans le camp des ennemis du Christ. Comp. ⟦Jean⟧, xiv, 26 ; xvi, 13."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Vous la connaissez⟧ : je n’ai qu’à vous la rappeler pour vous mettre en garde contre les mensonges des faux docteurs."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Le menteur⟧ par excellence. Le dogme fondamental du christianisme est que ⟦Jésus⟧ de Nazareth est ⟦le Christ⟧, le Messie, le Sauveur du monde, c’est-à-dire, dans le sens de S. Jean, qu’en Jésus le Verbe éternel, le Fils unique de Dieu, s’est fait homme (⟦Jean⟧, xx, 31). Nier la divinité de Jésus-Christ, comme l’avaient fait les Ébionites, ou la réalité de son humanité, comme le faisaient alors les Docètes, c’est donc saper par la base toute la religion chrétienne, c’est faire œuvre d’antéchrist. D’autre part, comme le Fils de Dieu est le Dieu de la révélation, ce n’est que dans le Fils que nous pouvons connaître et confesser le vrai Dieu, ce n’est que par le Fils que nous pouvons avoir le Père, c’est-à-dire être avec lui en communion de vie spirituelle, être ses enfants (verset 23)."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Ce que vous avez entendu⟧ : l’Évangile, et spécialement ceci, que Jésus est le Fils unique de Dieu, le Verbe incarné."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Qu’il a faite⟧ à ceux qui demeurent en lui."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "⟦L’onction⟧, l’Esprit-Saint qui conserve la foi dans leurs cœurs (verset 20). – ⟦Vous enseigne⟧ : pourquoi m’arrêter plus longtemps à vous prémunir contre les antéchrists ? Écoutez au fond de votre conscience éclairée par l’Esprit-Saint le témoignage de votre foi ; ce témoignage est vrai, il ne saurait vous tromper ; il ne vous dira pas autre chose que ceci : ⟦Demeurez en Jésus-Christ⟧. On peut aussi traduire : ⟦Mais comme son onction vous enseigne toute chose, et qu’elle est véritable,⟧ ⟦et qu’elle n’est point un mensonge, demeurez en lui, selon qu’elle vous a enseignés.⟧"
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Si, puisque. – Qu’il, Dieu : le Père et le Fils étant un, S. Jean passe facilement de l’un à l’autre. Ce verset, qui appartiendrait plutôt au chapitre suivant, ouvre la seconde série d’exhortations."
+    ]
+   ]
+  },
+  "commentary/crampon/1jn/3": {
+   "1": [
+    [
+     "",
+     "⟦Ne vous connaît pas⟧ comme enfants de Dieu : n’ayant point connu Dieu et sa merveilleuse charité pour les hommes, le monde ne saurait connaître ses enfants qui, nés de lui, portent son image."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Semblables⟧ : comp. II ⟦Pier.⟧ i, 4."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦En lui⟧, en Dieu. – ⟦Lui-même⟧ ne désignerait-il pas le Christ ? Comp. verset 5. Vulgate, ⟦se sanctifie… saint⟧."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Transgresse la loi divine⟧, fait un acte de rébellion contre Dieu. S. Jean prémunit ses lecteurs contre les fausses doctrines du gnosticisme naissant, qui enseigne que, pour le chrétien initié à la véritable connaissance de Jésus-Christ, il n’y avait plus ni péché, ni loi, ni offense de Dieu."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Les péchés⟧ ; Vulgate, ⟦nos péchés⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "S. Jean se place au point de vue idéal ; il considère la vie chrétienne telle qu’elle est dans sa nature intime, et telle qu’elle devrait être en réalité (comp. II ⟦Cor.⟧ v, 17). Sa pensée est donc, non pas que le chrétien régénéré est impeccable, qu’il ne peut commettre par faiblesse, par surprise, quelque acte contraire à la loi de Dieu : il a dit plus haut le contraire (i, 8-10 ; ii, 1 sv ; iii, 3) ; mais que le péché est pour lui quelque chose d’étranger, d’incompatible avec sa dignité d’enfant de Dieu, qu’il ne peut y vivre. – ⟦Quiconque pèche⟧, fait le péché comme un fruit de sa volonté perverse, ⟦ne l’a pas vu⟧ des yeux de l’esprit et de la foi comme son Sauveur, etc."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Est un enfant du diable⟧, animé de son esprit."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦La semence de Dieu⟧, la grâce sanctifiante, et par suite l’Esprit-Saint qui met dans nos cœurs la foi, l’espérance et la charité, et nous fait enfants de Dieu. Pour la pensée, voyez verset 6. Quoique le péché s’attache encore aux enfants de Dieu, néanmoins la vie divine finira par triompher en eux de toute la puissance de la mort et des ténèbres. L’Apôtre les considère ici comme arrivés déjà à ce sommet, vers lequel ils tendent, et le péché lui paraît comme n’existant plus."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦À cela⟧, à ce qui est dit versets 8 et 9. Ou bien, à ⟦ceci⟧, savoir : quiconque ne ⟦pratique pas⟧."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Dès le commencement de la prédication de J.-C.⟧ – Vulg., ⟦vous vous aimiez⟧, etc."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Gen.⟧ iv, 5."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Le monde⟧, dont Caïn jaloux est le type. – ⟦Vous hait⟧, vous, les enfants de Dieu, figurés par Abel. Comp. ⟦Jean⟧, v, 24."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Nous savons… parce que.⟧ – ⟦À la vie spirituelle et divine.⟧"
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Un meurtrier⟧ : la haine, de sa nature, pousse au meurtre (⟦Matth.⟧ v, 21 sv.)."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦L’amour⟧ (la Vulgate ajoute, ⟦de Dieu⟧) : il s’agit de l’amour, de la charité en général ; l’exemple de Jésus-Christ nous montre en quoi elle consiste."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Comp. ⟦Jacq.⟧ ii, 15 sv."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Par là⟧, si nous aimons nos frères ⟦en action et en vérité⟧. – ⟦Nous sommes⟧ enfants de Dieu, qui est la vérité. – ⟦Nos cœurs⟧, notre conscience."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Nous condamne⟧ pour quelque défaut ou manquement. – ⟦Plus grand⟧, sous le rapport du pardon et de la miséricorde. – ⟦Connaît toutes choses⟧ : il sait que nous aimons véritablement nos frères, et que cet amour a sa source dans l’amour que nous avons pour lui. D’autres expliquent tout autrement le verset 20. Saint Jean, selon son habitude, après avoir exprimé sa pensée positivement (verset 19), l’exprimerait négativement : ⟦Si notre cœur nous condamne⟧, nous reprend comme n’ayant pas encore le véritable amour de Dieu, que sera-ce du jugement de Dieu, de ce ⟦Dieu plus grand⟧, plus saint, plus juste que ⟦notre cœur⟧ ?"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Par l’Esprit⟧-Saint, qui opère en nous le bien, et en particulier répand la charité dans nos cœurs. S. Augustin : « Si tu as conscience d’aimer véritablement tes frères, par là même tu as l’Esprit de Dieu, et par l’Esprit de Dieu, la Trinité habite en toi. » (Tract. vi, n. 10)."
+    ]
+   ]
+  },
+  "commentary/crampon/1jn/4": {
+   "1": [
+    [
+     "",
+     "Chaque docteur ou prophète a son esprit qui l’inspire et lui dicte ses paroles ; pour les uns, c’est l’Esprit de Dieu, pour les autres l’esprit de Satan ou de mensonge. Beaucoup de faux docteurs parcouraient alors les provinces en missionnaires, semant l’erreur parmi les fidèles ; quelques-uns même, avec l’aide du démon, opéraient des prodiges. Le danger de perversion était si grand, que Dieu avait accordé à la première Église chrétienne un don spécial pour discerner les esprits (I Cor. xii, 10). Mais bientôt, le christianisme s’étant répandu par toute la terre, et les principaux dogmes ayant trouvé leur formule dans les écrits des Apôtres et des Pères, ce don cessa d’être commun, et le magistère infaillible de l’Église suffit à tous les besoins."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Est déjà dans le monde⟧, par ses précurseurs : comp. ii, 18. Vulgate : ⟦Tout esprit qui divise Jésus⟧, en mettant en lui deux personnes, ⟦c’est l’antéchrist⟧."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Vous les avez vaincus⟧, ces faux prophètes. Vulgate, ⟦vous l’avez vaincu⟧, l’antéchrist. – ⟦Parce que Dieu est plus grand que le prince du monde⟧, Satan."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦L’amour⟧ a sa source en Dieu : c’est l’Esprit-Saint qui le répand dans les âmes (⟦Rom. v. 5⟧)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "⟦Dieu est amour⟧. Ailleurs il dit : ⟦Dieu est lumière⟧, afin de faire sentir que quiconque marche dans les ténèbres (le péché) ne peut avoir aucune communion avec lui ; il en est de même de celui qui n’aime pas, ⟦car⟧, etc."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Qui avons aimé Dieu⟧ les premiers. Comp. pour la pensée ⟦Rom. v. 6-10⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Son amour⟧ : ce n’est précisément ni l’amour de Dieu pour nous, ni notre amour pour Dieu, mais l’amour inhérent à Dieu et qui constitue sa nature (versets 7-8). Dieu que nous ne voyons pas, nous est alors très présent."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Jésus-Christ avait reçu la plénitude de l’Esprit-Saint (⟦Jean⟧, iii, 34) ; ses disciples reçoivent une part, une certaine mesure de ses dons : voyez I Cor. xii, 4."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Notre assurance en face du jugement à venir a sa source dans ce témoignage de la conscience, que la même charité qui remplit Jésus-Christ vit aussi dans nos cœurs, et qu’elle produit une ressemblance morale entre lui et nous."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "La crainte servile, qui se résout dans l’égoïsme ou amour de soi, n’a rien de commun avec la charité ; à mesure que l’une s’accroît, dit S. Augustin, l’autre diminue, et quand l’amour est arrivé à sa perfection, il n’y a plus, dans l’âme où il règne, de place pour la crainte servile. Cette crainte, loin d’échapper au châtiment qu’elle redoute l’a déjà, elle le porte en quelque sorte en elle-même. Ajoutons que S. Jean décrit ici un état idéal, que les âmes les plus saintes peuvent bien entrevoir, auquel elles peuvent même toucher un moment, mais où elles ne sauraient, dans ce monde de péché, s’établir d’une manière définitive. En plaçant sous nos yeux ce but magnifique, il ne veut qu’une chose, nous animer à servir Dieu par le motif le plus élevé et le plus doux."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Quelques manuscrits suppriment le premier ⟦Dieu⟧, d’autres donc, ce qui amène ce sens : ⟦Nous⟧, chrétiens, ⟦nous aimons⟧, ⟦parce que⟧, etc."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦De lui⟧, de Dieu. S. Jean énonce sous la forme d’un précepte particulier ce qui constitue, en effet, l’essence de la morale chrétienne."
+    ]
+   ]
+  },
+  "commentary/crampon/1jn/5": {
+   "1": [
+    [
+     "",
+     "⟦Le Christ⟧, le Rédempteur promis. – ⟦Qui l’a engendré⟧ : Dieu le Père. – ⟦Celui qui est né de lui⟧, de Dieu, tous les chrétiens. L’amour que l’on a pour un père s’étend à tous ses enfants."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "L’amour de Dieu et l’amour du prochain étant inséparables, chacun d’eux peut être donné comme la marque de l’autre."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦À vaincu⟧ : le combat se continue, mais la victoire est certaine. Dieu lui-même, auquel le chrétien est intimement uni par la foi vivante, combat et triomphe avec lui."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Saint Jean s’adresse à la propre expérience de ses lecteurs. Comp. ⟦Hébr.⟧ xi, 33 sv. Dans les versets 6-12, il établit par un triple témoignage divin que Jésus est le Fils de Dieu."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ce passage difficile a reçu diverses interprétations ; voici les deux principales : 1° L’eau fait allusion au baptême de Jésus, le sang à son immolation sur la croix, deux faits qui marquent le commencement et la fin de son activité messianique. Par le baptême, espèce de consécration préparatoire, il inaugure ses fonctions de rédempteur ; par sa mort sur la croix, il accomplit ces mêmes fonctions. L’Apôtre désigne donc Jésus comme le Rédempteur du monde, en le nommant ⟦celui qui est venu par l’eau et par le sang⟧. Ce n’est pas tout, Jésus continue de vivre dans son Église par le Saint-Esprit, qui communique à chaque fidèle la grâce et la vérité. Ainsi les trois principaux stades de la vie de Jésus seraient ici décrits : son inauguration en qualité du Messie, sa mort, la permanence de sa vie dans l’Église. 2° Allusion à l’eau et au sang que la lance d’un soldat fit jaillir du côté de Jésus sur la croix. S. Jean raconte ce fait dans son évangile, et l’on voit bien qu’il y attache une certaine importance (⟦Jean⟧, xix, 34 sv.). L’eau, matière du sacrement de notre régénération en J.-C. (⟦Jean⟧, iii, 5), est d’une manière générale le symbole des grâces divines (comp. ⟦Jean⟧, iv, 10 sv. ; vii, 38 etc.) ; et le sang, sans lequel aucun péché n’est remis devant Dieu (⟦Hébr.⟧ ix, 22), celui de l’expiation. Ainsi en venant par (⟦avec ou dans⟧) l’eau et le sang, Jésus nous a apporté une vie nouvelle, fruit de son immolation sur la croix, et par là il s’est montré en fait Messie et Sauveur. ⟦Non par l’eau seulement⟧, etc. Saint Jean veut ici écarter l’erreur des Docètes, d’après lesquels Jésus était le Christ au moment où il reçut le baptême des mains de Jean-Baptiste, – ainsi il était venu par l’eau ; mais il avait cessé de l’être au moment de sa passion, l’esprit céleste qui lui était uni l’ayant alors quitté, – ainsi il n’était pas venu par le sang. – ⟦L’Esprit-Saint⟧, témoin particulièrement autorisé, puisqu’il est ⟦la vérité⟧ même (⟦Jean⟧, xiv, 17 ; xvi, 13), atteste que le Christ est vraiment le Messie, Fils de Dieu : il lui a rendu ce témoignage soit au moment de son Baptême par le précurseur (⟦Matth. iii⟧, 16) ; soit dans la résurrection et au jour de la Pentecôte, confirmant par l’effusion de ses dons et l’éclat des miracles la prédication des Apôtres. Il continue à rendre témoignage à la divinité du Christ dans l’âme régénérée par l’illumination intérieure de la grâce qui les a conduits à la foi et les y affermit. Comp. xiv, 16, 17 ; xvi, 13 et dans cette épître même ii, 27. – La Vulg. : ⟦C’est l’Esprit qui atteste que le Christ est la vérité⟧ (comp. ⟦Jean⟧, xiv, 6 ; xviii, 37)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Il y en a trois⟧, etc. C’était chez les Juifs un principe de droit qu’aucun litige ne pouvait se décider que sur le témoignage concordant de deux ou trois témoins (⟦Deut.⟧ xvii, 6 ; xix, 15. Comp. ⟦Matth.⟧ xviii, 16). S. Jean fait observer qu’il s’y conforme, en produisant trois témoins qui proclament d’une voix unanime que Jésus est le Messie. – ⟦Dans le ciel⟧ : l’authenticité des mots mis entre crochets est contestée ; on ne les trouve dans aucun manuscrit grec antérieur au XVᵉ siècle, et dans aucun manuscrit de la Vulgate antérieur au VIIIᵉ. – ⟦Le Père⟧, au jour du Baptême et de la Transfiguration a solennellement attesté que Jésus était ⟦son Fils bien-aimé⟧ (⟦Matth.⟧ iii, 17 ; xvii, 5), témoignage renouvelé en une autre circonstance racontée par ⟦S. Jean⟧, xii, 28. – ⟦Le Fils⟧ a produit en faveur de sa propre divinité le témoignage indiscutable du miracle. Le ⟦Saint-Esprit⟧ a joint son attestation à celles du Père et du Fils de la manière et dans les circonstances indiquées plus haut. Ce triple témoignage est donné ⟦dans le ciel⟧, c’est-à-dire du haut du ciel, par des témoins célestes d’origine et de nature. Distincts l’un de l’autre comme personnes, ⟦ils sont cependant un⟧, c.-à-d. une seule et même essence divine. – Quant aux trois témoins terrestres, ce sont suivant l’interprétation commune ⟦l’eau et le sang⟧, sortis du côté entr’ouvert du Sauveur sur la croix (⟦Jean⟧, xix, 32-36), et l’⟦esprit⟧ que Jésus remit avec un grand cri entre les mains du Père, se faisant par là reconnaître pour Fils de Dieu (⟦Marc.⟧ xv, 39. Comp. ⟦Jean⟧, ix, 18). Suivant d’autres interprètes, ⟦l’Esprit-Saint⟧, – ⟦sont d’accord⟧ : rendent un même témoignage à la divinité de Jésus."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Plus grand⟧, d’un plus grand poids : nous devons donc mieux encore les recevoir. – ⟦C’est là⟧, etc. : le triple témoignage dont on vient de parler est bien ⟦le témoignage de Dieu, qui a⟧ (litt. ⟦puisqu’il a⟧) ⟦rendu⟧, etc."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦En lui-même⟧ : ce témoignage lui est devenu intérieur, il pénètre et vivifie son intelligence et sa volonté. – ⟦Le fait⟧, déclare, en quelque sorte, ⟦Dieu menteur⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Le fond, le résumé de ce que disent les trois témoins, ⟦c’est que⟧, etc."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Ces choses⟧, versets 9-12."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Selon sa volonté⟧, de la manière qu’il veut, c.-à-d. au nom de J.-C. (⟦Jean⟧, xiv, 23)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Pensée : puisque Dieu écoute, il donne. D’autres : ⟦Nous le savons⟧ par expérience, Dieu nous ayant, si souvent déjà, accordé ce que nous lui avons demandé."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Le péché qui va à la mort⟧, qui éloigne tellement de Dieu qu’il ne laisse guère d’espoir de retour : c’est l’apostasie avec l’endurcissement qui en est la suite. – ⟦Ce n’est point pour ce péché-là⟧, etc. S. Jean ne défend pas de prier pour les apostats ; il ne dit pas non plus que ces prières ne seraient jamais exaucées. Mais il fait observer que la recommandation qui précède concerne d’autres pécheurs, et il insinue que la prière pour les apostats obtiendrait plus difficilement son effet, sans doute à cause de l’endurcissement de ceux pour qui elle serait faite."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Toute iniquité⟧, toute injustice ou violation de la loi, ⟦est un péché⟧, doit être évitée ; cependant tout péché ne va pas à la mort. La Vulgate n’a pas lu la négation dans le second membre. Les trois versets qui suivent résument la doctrine de l’épître et en forment la conclusion."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Ne pèche point⟧, ce qui ne doit pas s’entendre dans un sens absolu (verset 16). La pensée de S. Jean, exprimée avec son énergie et sa concision habituelles, est que, entre le chrétien régénéré, vivant de la vie divine, et le péché, il existe une sorte de répugnance et de contradiction. – ⟦Se garde lui-même⟧ ; Vulgate, ⟦la naissance qu’il a reçue de Dieu le garde⟧. Ces deux sens se complètent : pour que le chrétien se conserve dans la foi et la vertu, il faut le concours de la grâce divine et du libre arbitre. – ⟦Ne le touche pas⟧ : le juste, revêtu d’une armure divine (Éphés. vi, 11 sv.), se défend si bien, que le démon ne peut lui faire la moindre blessure."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Le vrai Dieu⟧, Dieu le Père. – ⟦En son Fils Jésus-Christ⟧ : l’union entre Dieu et nous a son fondement et sa raison d’être en Jésus-Christ, qui nous l’a procurée par ses mérites. Vulgate : ⟦Afin que nous connaissions le vrai Dieu, et que nous soyons en son vrai Fils⟧. – ⟦C’est lui⟧, son Fils J.-C. D’autres : Dieu le Père."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Des idoles⟧, des rêveries, des gnostiques sur Dieu et sur J.-C., ainsi désignées à cause des mots qui précèdent, ⟦le Dieu véritable⟧."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "parts": {
+  "mass/french": {
+   "postcommunion|oremus": {
+    "page": "vue 223",
+    "text": "Prions"
+   },
+   "postcommunion|signed:amen": {
+    "page": "vue 209",
+    "text": "Ainsi soit-il."
+   },
+   "postcommunion|signed:dominusvobiscum": {
+    "page": "vue 231",
+    "text": "Le Seigneur soit avec vous."
+   },
+   "postcommunion|signed:etcumspiritutuo": {
+    "page": "vue 231",
+    "text": "Et avec votre esprit."
+   },
+   "postcommunion|signed:oremus": {
+    "page": "vue 223",
+    "text": "Prions"
+   }
+  }
+ }
+}

@@ -79,7 +79,7 @@ export type DumpSectionsOptions = {
   scriptPath: string;
   /** Racine de la copie de Divinum Officium : dossier courant de Perl. */
   cacheDirectory: string;
-  /** Un argument `domaine:dossier` par dossier lu. */
+  /** Un argument `domaine:dossier` par dossier lu, ou `raw:domaine:dossier` (`listFolderArguments`). */
   folderArguments: string[];
 };
 

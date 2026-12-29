@@ -49,7 +49,10 @@
     "missa.propers.Prefatio": "active",
     "missa.propers.Communio": "active",
     "missa.propers.Postcommunio": "active",
-    "missa.propers.PostMissam": "active"
+    "missa.propers.PostMissam": "active",
+    "missa.ordinary.script": "active",
+    "missa.ordinary.calls": "active",
+    "missa.ordinary.text": "active"
   },
   "keys": {
     "horas.temporal": {
@@ -285,6 +288,24 @@
       "identicalModuloBlankLines": 0,
       "different": 0,
       "classified": 0
+    },
+    "missa.ordinary.script": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.ordinary.calls": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
+    },
+    "missa.ordinary.text": {
+      "identical": 11592,
+      "identicalModuloBlankLines": 0,
+      "different": 0,
+      "classified": 0
     }
   },
   "oracleConsistency": {
@@ -293,7 +314,7 @@
   "decisionDisagreements": {
     "adventPreface": {
       "optionsDisagreeDays": 708,
-      "attributedDifferences": 1532
+      "attributedDifferences": 2267
     },
     "annunciationAndJosephAfterEaster": {
       "optionsDisagreeDays": 8,
@@ -321,11 +342,11 @@
     },
     "credoSecondClassFeasts": {
       "optionsDisagreeDays": 27,
-      "attributedDifferences": 27
+      "attributedDifferences": 81
     },
     "credoThirdClassMarianFeasts": {
       "optionsDisagreeDays": 50,
-      "attributedDifferences": 50
+      "attributedDifferences": 150
     },
     "dataPrefaces": {
       "optionsDisagreeDays": 120,
@@ -355,6 +376,10 @@
       "optionsDisagreeDays": 0,
       "attributedDifferences": 0
     },
+    "lowMassIncensation": {
+      "optionsDisagreeDays": 93,
+      "attributedDifferences": 0
+    },
     "massCommemorationLimitChoice": {
       "optionsDisagreeDays": 0,
       "attributedDifferences": 0
@@ -365,11 +390,11 @@
     },
     "massPrecedenceRanks": {
       "optionsDisagreeDays": 1,
-      "attributedDifferences": 18
+      "attributedDifferences": 20
     },
     "missionSundayCollect": {
       "optionsDisagreeDays": 31,
-      "attributedDifferences": 97
+      "attributedDifferences": 128
     },
     "palmSundayLastGospel": {
       "optionsDisagreeDays": 31,
@@ -377,7 +402,7 @@
     },
     "papalCoronationAnniversary": {
       "optionsDisagreeDays": 34,
-      "attributedDifferences": 125
+      "attributedDifferences": 156
     },
     "pentecostVigilHancIgitur": {
       "optionsDisagreeDays": 31,
@@ -385,19 +410,19 @@
     },
     "pentecostVigilOfficeColor": {
       "optionsDisagreeDays": 31,
-      "attributedDifferences": 35
+      "attributedDifferences": 36
     },
     "prefaceFromCommemoration": {
       "optionsDisagreeDays": 56,
-      "attributedDifferences": 134
+      "attributedDifferences": 195
     },
     "rogationsGreaterLitanies": {
       "optionsDisagreeDays": 8,
-      "attributedDifferences": 38
+      "attributedDifferences": 46
     },
     "roseVestments": {
       "optionsDisagreeDays": 62,
-      "attributedDifferences": 186
+      "attributedDifferences": 217
     },
     "sacredHeartColor": {
       "optionsDisagreeDays": 31,
@@ -405,7 +430,7 @@
     },
     "saturdayJanuary12Office": {
       "optionsDisagreeDays": 4,
-      "attributedDifferences": 80
+      "attributedDifferences": 84
     },
     "saturdayOfOurLadyChristmastidePreface": {
       "optionsDisagreeDays": 18,
@@ -495,6 +520,37 @@
       "missa-2048.jsonl": "sha256:3eb748d9792ada1e5857dc208bf63a11288a699012fc8bf25ab5c15289c8bc53",
       "missa-2049.jsonl": "sha256:a62424bb890f428da0191750e2febb1a8e09372e86e4ae634ad086a0db0fbbf4",
       "missa-2050.jsonl": "sha256:6c833aea5b8c793d094edc4b50fab43fc0508f02803a07fe517ed7aba74361d1",
+      "ordinary-2020.jsonl": "sha256:63389f857fcee1ab1c5e736e0990fac8b53254b2a22bce267fff8aae92980cbc",
+      "ordinary-2021.jsonl": "sha256:6553a548b491853adbc3d6f1c3a2eb10349baf1ab768b62e6a9a19244c23e173",
+      "ordinary-2022.jsonl": "sha256:21d0f052cbb7326edaacfdfd916568276f8e7bb10b8d394d329453c925e3722f",
+      "ordinary-2023.jsonl": "sha256:da275bfba03b026775080d3b73bdfff5c8319043b921df93088c901b7b437b0c",
+      "ordinary-2024.jsonl": "sha256:5cfd502d2d4365ecb21f3634c5b8eef5f1497fe19bef7d3f83876c7a5116921f",
+      "ordinary-2025.jsonl": "sha256:9d007dd8ead83d878d4839bb656c714bcf0d2d5c22ecf8093021c6c3ad9e4456",
+      "ordinary-2026.jsonl": "sha256:a30300ff59a928d24e055af6329569036db694a8e8930862e402a05b1951935c",
+      "ordinary-2027.jsonl": "sha256:f9ed22023c0d07ee6dbde5c1caea68f91462a7e2f7f08bd03196d79416346a35",
+      "ordinary-2028.jsonl": "sha256:89c3bf8b4263461866f6aadb2f818c80d1c7ab5c29d3e21222e14dbe217a9505",
+      "ordinary-2029.jsonl": "sha256:fd128f4cd7abb8a53981f48f67015a643da1c4b4a45b5205dfb4d4d0d60f82ba",
+      "ordinary-2030.jsonl": "sha256:ae8bdc3be363ee275e1026fb0cc2ca8a7270b8dea4966f5bb7b1f2e78871807d",
+      "ordinary-2031.jsonl": "sha256:7979705a80bb512cabb8df58d19b2b4c85fea4de6c2b32facbdd37681c441ed2",
+      "ordinary-2032.jsonl": "sha256:399117b6c82d572b22081b490fbf77424cf41fb3b7b682a13e2776a6a2bf51e7",
+      "ordinary-2033.jsonl": "sha256:515c003c78845f448ed29c6f7e2ac469a4e4a2ef5e8f251e881e7bd264f511b8",
+      "ordinary-2034.jsonl": "sha256:5899a995aa161424d55b8d7520d53abade77ac361945b8dd49a2c0722152687b",
+      "ordinary-2035.jsonl": "sha256:6d54926e97e324568beaa386bc1667e4a5e5e06ce2621e8d0389d6a23f140b24",
+      "ordinary-2036.jsonl": "sha256:0aa8510940d506bd4aec30160db5a84942c16faa49288081bb95a48e159d7bd8",
+      "ordinary-2037.jsonl": "sha256:17d161ef0942be798705867d9c2d511c5347196045c820ce24f0bb4e2487a02f",
+      "ordinary-2038.jsonl": "sha256:39efccc9785cbe8139da679f2d1865c9ac705224a972eb80d9c67d2f4c08d2bd",
+      "ordinary-2039.jsonl": "sha256:c9033942c1461d6ffea04577e79a9537b58d690ca22fee59c45d1d2cde686492",
+      "ordinary-2040.jsonl": "sha256:437fce122422f39b87d0692e2c67b2b3c672f4e0fa8196d24bd242b498c8c17a",
+      "ordinary-2041.jsonl": "sha256:fd8c55c1bcc5312dbb5322c73893f8fbe08773f74023a8478a8459cee4b7b4aa",
+      "ordinary-2042.jsonl": "sha256:5f021cc8b9eb7082367283c593bc75d6d994621e9aed7c399d9e287045398b68",
+      "ordinary-2043.jsonl": "sha256:73c011ac43f4024d969f01889f162de8c2510e3aaa5d6756f32ccb5b8e86d7a4",
+      "ordinary-2044.jsonl": "sha256:39b15f3b245ff3bf69b8f990514d14e2e50b4cecbe5a6e36b38f4c86cbe1a331",
+      "ordinary-2045.jsonl": "sha256:6645f45d83c029707fa9a169840553d4eca9b8b9d36b4d0b1c1505feb3da84e9",
+      "ordinary-2046.jsonl": "sha256:f8ba0138ac01e28cfdc6f2b52c032e01934c5d5681ae1cd3796ac30f179bbcc9",
+      "ordinary-2047.jsonl": "sha256:c13ad419f1325d4afb14536d1b99768b0b44de3b31060a078b525d915641e85c",
+      "ordinary-2048.jsonl": "sha256:863a3874a1fa0b7da392a52f34b704c7eeb401901e12e736b2eb7c9932973d63",
+      "ordinary-2049.jsonl": "sha256:848609aa722c56e8ed8cccfeb24310d2976c71c83a45e7a4db041e773d9e4302",
+      "ordinary-2050.jsonl": "sha256:31716a17d177bfecfb855c82b00938a26093f43a22fe62da4a98125e91ebb931",
       "propers-2020.jsonl": "sha256:097313e5fd65b8473229e88c6b894a754f3c4d301f1b8e3ea23ec696c61222cc",
       "propers-2021.jsonl": "sha256:eab1d87b4b09e021b96b2277763ee1a1421573efe1744cab20de4c12a441aaa4",
       "propers-2022.jsonl": "sha256:0e82e6727213ef1c432fedaa123ddd695aeb69053eef84829ba6a9e97ed51af5",

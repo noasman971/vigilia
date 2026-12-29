@@ -70,10 +70,18 @@ describe('validateTextSource', () => {
     ).toMatch(/^review\.reviewedOn : /);
   });
 
-  test('statut du dépôt facultatif, mais contrôlé', () => {
-    expect(validateTextSource({ ...VALID_SOURCE, repositoryRightsStatus: 'a_clarifier' }).success).toBe(true);
-    expect(problemsOf({ ...VALID_SOURCE, repositoryRightsStatus: 'peut_etre' })[0]).toMatch(
-      /^repositoryRightsStatus : /,
+  test('ce qui reste à prouver : facultatif à tout statut, jamais vide', () => {
+    expect(problemsOf({ ...VALID_SOURCE, toProve: 'L’accord de l’éditeur.' })).toEqual([]);
+    expect(problemsOf({ ...VALID_SOURCE, rightsStatus: 'a_clarifier' })).toEqual([]);
+    expect(problemsOf({ ...VALID_SOURCE, toProve: ' ' })[0]).toMatch(/^toProve : /);
+  });
+
+  test('aucun statut décidé par un collaborateur, ni statut à part pour le dépôt', () => {
+    for (const rightsStatus of ['autorisation_accordee', 'retenu_par_nadleycode']) {
+      expect(problemsOf({ ...VALID_SOURCE, rightsStatus })[0], rightsStatus).toMatch(/^rightsStatus : /);
+    }
+    expect(problemsOf({ ...VALID_SOURCE, repositoryRightsStatus: 'libre' })[0]).toMatch(
+      /repositoryRightsStatus/,
     );
   });
 
@@ -91,6 +99,8 @@ describe('isPublishableRightsStatus', () => {
   test('liste blanche : libre et licence_ouverte seulement', () => {
     const publishable = RIGHTS_STATUSES.filter((status) => isPublishableRightsStatus(status));
     expect(publishable).toEqual(['libre', 'licence_ouverte']);
-    expect(isPublishableRightsStatus('statut_futur')).toBe(false);
+    for (const status of ['statut_futur', 'autorisation_accordee', '']) {
+      expect(isPublishableRightsStatus(status), status).toBe(false);
+    }
   });
 });

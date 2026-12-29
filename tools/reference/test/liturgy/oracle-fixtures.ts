@@ -1,5 +1,11 @@
 // Lignes factices de l'oracle : aucun texte liturgique, des noms de fichiers et des titres inventés.
-import type { MassDayLine, OfficeDayLine, ProperLine } from '../../src/liturgy/oracle-line.ts';
+import type {
+  MassDayLine,
+  OfficeDayLine,
+  OrdinaryOutputLine,
+  ProperLine,
+} from '../../src/liturgy/oracle-line.ts';
+import { computeShortFingerprint } from '../../src/liturgy/ordinary-output.ts';
 
 /** Champs communs, inventés. */
 function createDayFields(date: string) {
@@ -72,6 +78,50 @@ export function createProperLine(date: string, overrides: Partial<ProperLine> = 
     error: null,
     ...overrides,
   };
+}
+
+/** Ordinaire factice d'une messe, en clair. */
+export type FixtureOrdinary = {
+  date: string;
+  massNumber?: number;
+  script: string;
+  calls: Record<string, string>;
+  finalText?: string[];
+};
+
+/**
+ * Lignes de la sortie `ordinary`, dans l'ordre de Perl : définitions avant la première ligne qui les cite,
+ * prières, puis messes.
+ */
+export function createOrdinaryLines(
+  prayers: Record<string, string>,
+  masses: readonly FixtureOrdinary[],
+): OrdinaryOutputLine[] {
+  const lines: OrdinaryOutputLine[] = [];
+  const known = new Set<string>();
+  const define = (text: string): string => {
+    const fingerprint = computeShortFingerprint(text);
+    if (!known.has(fingerprint)) lines.push({ schema: 3, define: fingerprint, text });
+    known.add(fingerprint);
+    return fingerprint;
+  };
+  const defineAll = (texts: Record<string, string>) =>
+    Object.fromEntries(Object.entries(texts).map(([name, text]) => [name, define(text)]));
+  const defined = defineAll(prayers);
+  lines.push({ schema: 3, prayers: defined });
+  for (const { date, massNumber = 1, script, calls, finalText } of masses) {
+    const line = {
+      schema: 3 as const,
+      date,
+      domain: 'missa' as const,
+      massNumber,
+      winner: 'Sancti/99-01.txt',
+    };
+    const texts = { script: define(script), calls: defineAll(calls) };
+    const units = finalText === undefined ? {} : { finalText: finalText.map(define) };
+    lines.push({ ...line, ...texts, ...units, error: null });
+  }
+  return lines;
 }
 
 /** Une ligne JSON, clés triées comme JSON::PP canonique. */

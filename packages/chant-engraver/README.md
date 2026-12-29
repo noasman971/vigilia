@@ -1,7 +1,7 @@
 # @vigilia/chant-engraver
 
 Convertit une partition grégorienne écrite en GABC en image SVG, à la construction. Décision et comparaison des
-outils : [ADR 0010](../../docs/decisions/0010-partitions-du-gabc-au-svg.md).
+outils : [ADR 0017](../../docs/decisions/0017-partitions-du-gabc-au-svg.md).
 
 **Aucun chant n'est dans ce paquet.** Les tests se servent d'une gamme écrite pour eux
 (`test/support/test-scale.ts`), qui n'est pas un chant et ne doit jamais être livrée.

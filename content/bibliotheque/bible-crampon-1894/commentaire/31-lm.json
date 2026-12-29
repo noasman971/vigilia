@@ -1,0 +1,704 @@
+{
+ "documents": {
+  "commentary/crampon/lm": {
+   "introduction": [
+    "# I.",
+    "La Vulgate a donné ce titre, emprunté des LXX (θρῆνοι) à un recueil de cinq élégies qui nous sont parvenues sous le nom de Jérémie. Dans nos bibles hébraïques modernes on les désigne par le premier mot du livre, qui est l’interjection ⟦'Eikah⟧, hélas ! Au témoignage de S. Jérôme les anciens hébreux les connaissaient sous le nom de ⟦Qînôth⟧.",
+    "Les ⟦qînôth⟧, sorte de chants funèbres, fort en usage chez les nations orientales, ne l’étaient pas moins chez le peuple israélite. David composa un chant funèbre pour pleurer la mort de Saül et celle de son ami Jonathas (II ⟦Sam.⟧ i, 17 sv.). Il fit de même pour la mort d’Abner, l’un de ses plus vaillants capitaines (II ⟦Sam.⟧ iii, 33). Plus tard, trente ans avant la destruction de la ville sainte, tout Juda et Jérusalem, surtout Jérémie avec les chantres et les chanteuses, redirent des lamentations sur la mort tragique du roi Josias à Mageddo (II ⟦Par.⟧ xxxv, 24, 25). Ce que l’on faisait dans les deuils privés, on le pratiquait donc aussi, semble-t-il, à l’occasion des grandes calamités publiques, chute d’une ville, désastre ou catastrophe qui emportait un royaume (Voy. ⟦Amos⟧, v, 1-16 ; ⟦Ezech.⟧ xix, 1 ; ⟦Jér.⟧ ix, 10, 17-22).",
+    "Nos ⟦Qînôth⟧ ont pour objet de pleurer la calamité suprême qui renversa sous les coups des armées de Nabuchodonosor la cité sainte, le temple de Jéhovah et la théocratie, et plaça tout un peuple sous le joug de Babylone.⸨1⸩",
+    "Tout en exprimant dans ses chants pathétiques la douleur inconsolable des vrais Israélites, le poète fait œuvre de prédicateur. Amener ses concitoyens cruellement affligés à reconnaître dans le malheur qui les frappe, le juste châtiment de leurs péchés, en particulier de leur longue infidélité à l’alliance et de leur idolâtrie ; décider les volontés à une conversion sincère, totale : voilà son but.",
+    "Chacun de ces petits poèmes embrasse dans son ensemble le sujet tout entier (Voy. II ⟦Rois⟧, xxv.). Toutefois, il n’y a ni monotonie, ni confusion. Une pensée dominante, fortement accusée, marque le point de vue spécial sous lequel l’auteur sacré envisage chaque fois la catastrophe ; elle précise le sujet, commande le choix des détails, et fait de chaque composition un tout parfaitement homogène.",
+    "⟦Première Lamentation⟧ : Désolation de la cité sainte. – Abandon et humiliation. – Description générale, mais très vive.",
+    "⟦Deuxième Lamentation⟧ : Le principal et véritable auteur de cette désolation sans exemple est Dieu lui-même. Les Chaldéens n’ont été que des instruments. Le Seigneur a été juste ; il faut penser à le fléchir.",
+    "⟦Troisième Lamentation⟧ : Grandeur des calamités. – Tout est-il donc désespéré ? – Dans l’excès de sa douleur le peuple, représenté par le poète, le dit un instant (iii, 8) ; il se reprend aussitôt : non, rien n’est désespéré. Dieu ne châtie que pour sauver (iii, 32-39) ; donc humble aveu de ses fautes et prière confiante.",
+    "⟦Quatrième Lamentation⟧ : L’iniquité du peuple, plus grande que celle de Sodome (iv, 6 ; comp. ⟦Jérém⟧. iii, 1 sv.) : voilà qui explique pourquoi Dieu l’a frappé si durement. – Tous sont châtiés ; car tous sont coupables. Mais surtout les grands, les prêtres, les faux prophètes, les chefs du peuple.",
+    "⟦Cinquième Lamentation⟧ : « Prière de Jérémie le prophète » au nom de tout le peuple. Il fait l’humble et repentant aveu des fautes commises. Dieu ramènera les exilés ; il leur « rendra des jours nouveaux, comme dans les commencements » v. 21.",
+    "Les quatre premiers poèmes sont alphabétiques.⸨2⸩ Une lettre par strophe. La strophe est de trois vers dans les trois premières Lamentations.⸨3⸩ Dans la troisième, la lettre de l’alphabet qui est propre à la strophe commence chacun des vers du tercet. La strophe n’est plus que de deux vers dans la quatrième Lamentation. Il en est de même dans la cinquième, avec l’alphabétisme en moins. Les vers sont de douze syllabes, suivant G. Bickell ; de onze seulement d’après le P. Gietmann.⸨4⸩ Une césure les partage en deux hémistiches dans la première et dans la deuxième Lamentation.",
+    "II.",
+    "L’auteur est certainement Jérémie. Il est vrai, nous n’avons dans l’Écriture aucun témoignage précis qui l’affirme. Mais la tradition tant juive que chrétienne est formelle.",
+    "Pour les anciens Juifs, les Lamentations ne faisaient qu’un avec le livre de la Prophétie de Jérémie. Nous le savons à n’en pouvoir douter par le témoignage d’Origène, de S. Hilaire, de S. Épiphane et de S. Jérôme.⸨5⸩ On s’explique par là comment le recueil des Thrènes ne figure pas dans certaines listes du canon palestinien, par ex. dans celui de Méliton de Sardes.",
+    "Plus tard, à une époque déjà récente, probablement après le quatrième siècle, les Lamentations furent séparées de la prophétie. Pour des raisons liturgiques sans doute, elles furent rangées parmi les cinq ⟦Megillôth⟧, dans le livre des Kethoubîm (Hagiographes). C’est là qu’on les trouve dans nos bibles hébraïques ; elles ont la troisième place, ⟦après⟧ le Cantique (lu pendant les fêtes pascales) et Ruth, (lu pendant la solennité de la Pentecôte), et ⟦avant⟧ l’Ecclésiaste (fête des Tabernacles) et Esther (fête des Pûrim).",
+    "Nous devons aux Alexandrins une petite préface, accueillie par notre Vulgate. Elle n’est pas canonique et ne l’a jamais été. Le texte massorétique l’a toujours ignorée. Saint Jérôme, fidèle à la ⟦vérité hébraïque⟧, l’avait omise dans sa version. Les plus anciens interprètes n’en ont pas eu connaissance. On ne la trouve ni dans de bons manuscrits, comme l’⟦Amiatinus⟧, ni dans les correctoires. Elle n’est donc en aucune manière écriture inspirée. Mais elle n’est pas dépourvue d’autorité historique : elle témoigne en faveur d’une tradition ancienne. Or il y est affirmé que Jérémie est l’auteur des Thrènes.",
+    "C’est aussi la conclusion qui se dégage de l’étude attentive de ces courts poèmes. L’auteur a vu la catastrophe qu’il décrit, il en a été victime ; il le déclare. À défaut de son affirmation, on le devinerait assez aux cris de douleur que ce souvenir lui arrache, à la vivacité de ses descriptions, à la flamme de son discours. Nous entendons un témoin, un acteur du sombre drame.",
+    "Ce témoin, auteur des Lamentations, est le même que l’auteur de la Prophétie de Jérémie. C’est la même pensée qui l’inspire, c’est la même manière de concevoir, c’est la même langue.⸨6⸩",
+    "# III.",
+    "Pour infirmer cette conclusion, il ne suffit pas de signaler quelques expressions particulières à ce recueil et que l’on ne trouve pas dans la Prophétie. Une telle particularité n’a rien qui doive surprendre, pour peu que l’on tienne compte de la différence des genres. D’une part, des discours prononcés devant un auditoire mêlé, difficile, qu’il fallait gagner, convaincre, émouvoir. D’autre part, au contraire, des chants poétiques, épanchement d’une douleur partagée par le grand nombre, et – tout le monde le reconnaît – d’une composition littéraire très recherchée. La poésie a toujours eu le privilège d’employer certains mots et certaines formes de langage dont le prosateur n’a pas coutume de se servir.",
+    "Il est vrai encore que l’on peut relever quelques expressions employées aussi par l’auteur de la prophétie d’Ézéchiel. Cela prouve-t-il que les Lamentations sont de ce prophète et non pas de Jérémie ? La conclusion serait pour le moins singulière. D’ailleurs ces rencontres sont rares ; dans la plupart des cas la ressemblance est plus apparente que réelle. La solution la plus obvie et la mieux fondée ne serait-ce pas de reconnaître qu’Ézéchiel, plus jeune que Jérémie et très familier avec les écrits des prophètes antérieurs, a emprunté à son prédécesseur les quelques expressions qui leur sont communes, ou qui paraissent telles ? Ou bien, que Jérémie a pu connaître et par conséquent utiliser dans ses Thrènes, composés après la ruine de Jérusalem, celle des prophéties d’Ézéchiel qui sont antérieures à cet événement ?",
+    "Aussi bien la tradition chrétienne n’a jamais hésité. Pour elle les Thrènes sont l’œuvre de Jérémie. Dans la plupart des catalogues des livres sacrés et canoniques on ne les trouve pas mentionnés à part. C’est qu’ils font corps avec la prophétie. Il suffit aux auteurs de ces canons de nommer Jérémie. Le Concile de Trente ne fait pas exception. Il admettait sans aucun doute possible, la canonicité des Lamentations. Or il ne les nomme pas. Énumérant les prophètes, entre Isaïe et Ézéchiel, il mentionne Jérémie avec Baruch. Sous le nom de Jérémie il comprenait donc la prophétie et les Lamentations. Les Pères de Trente constataient et sanctionnaient la foi des siècles précédents.",
+    "Jérémie composa sans doute ces élégies peu de temps après les tragiques événements qu’elles déplorent, alors que l’impression de morne stupeur ressentie par les Juifs était récente. Il était peut-être alors en Égypte, peut-être même encore sur la terre de Palestine (⟦Jér.⟧ xli, 17-18).",
+    "De nos jours encore les Juifs chantent les Thrènes dans leurs synagogues le 9ᵉ jour du mois d’⟦ab⟧ (juillet-août), époque à laquelle ils rappellent la destruction des deux temples. L’Église catholique les lit dans l’office des trois derniers jours de la Semaine sainte. Elle aussi éprouve une sorte de stupeur en présence du sévère jugement de Dieu qui substitue aux hommes coupables l’innocente Victime du Calvaire. Elle adopte les chants lugubres de Jérémie pour exprimer sa douleur, et pour rappeler à ses fils pécheurs la nécessité de faire pénitence et de revenir à Dieu !"
+   ],
+   "notes": [
+    "En deux endroits de ses écrits, saint Jérôme semble croire, avec Fl. Josèphe (⟦Antiq.⟧ x, vi), et la paraphrase chaldaïque (iv, 20) que les Thrènes ont pour objet de pleurer la mort de Josias (Cfr. ⟦S. Hier.⟧ in Zachar. xii, 11, M. xxv, 1515 ; et Contr. Pelag. ii, 23, M. xxiii, 560). Cette opinion a été reçue par la Glose interlinéaire, d’où elle a passé dans les œuvres de quelques exégètes du Moyen-âge. On objecte, avec raison, ce semble, que ni le contenu, ni le ton des Lamentations ne conviennent à la situation créée par le désastre de Josias à Mageddo. Quant à S. Jérôme, il suffira de faire remarquer qu’il n’a pas toujours tenu le même langage. Dans la préface de Jérémie, où il parle du sujet ⟦ex professo⟧, il est explicite en faveur de l’opinion commune : « Dans son quadruple alphabet Jérémie déplore la ruine de la cité sainte. » Il s’exprime en termes presque identiques dans son Commentaire d’Isaïe, lxiii, 3 (M. xxiv, 612) : « ⟦Jeremias in Lamentationibus plangit eversionem Jerusalem.⟧ »",
+    "S. Jérôme, dans son ⟦Prolog. galeatus⟧ : « quadruplex diversis metris redit alphabetum. »",
+    "Excepté, dans l’état actuel du texte, i, 7 et ii, 19 où la strophe est de quatre versets.",
+    "G. Bickell, ⟦Carmina V. T. metrice⟧, p. 112-120. Gietmann, S. J. ⟦De re metrica Hebræorum⟧, p. 58.",
+    "⟦Origen⟧, in Psalm. i, M. xii, 1084. S. ⟦Hilar⟧. Prolog. in Psalm. n° 15 M. ix, 241. S. ⟦Épiphan⟧. Hær. viii, 6. M. xli, 213. S. ⟦Melito⟧ Sard. apud. Euseb. H. E. iv, 26. M. xx, 397. S. ⟦Hier⟧. Prolog. Galeatus.",
+    "Voyez, pour le détail, le P. Knabenbauer, S. J. ⟦Commentarius in Danielem Prophetam, Lamentations et Baruch⟧, p. 370-372."
+   ],
+   "titles": {
+    "1": "CHAP. I. – Première élégie : Plainte du prophète et de Jérusalem.",
+    "2": "CHAP. II. – Deuxième élégie. Tableau de la catastrophe.",
+    "3": "CHAP. III. – Troisième élégie. Plainte, espoir et consolation. Plainte [vers. 1–18]. Espoir et résignation [19–39]. Confession des fautes commises [40–54]. Prière pour la délivrance [55–66]. – C’est le prophète qui parle au nom des pieux Israélites.",
+    "4": "CHAP. IV. – Quatrième élégie. Calamités des derniers jours du siège.",
+    "5": "CHAP. V. – Cinquième élégie. Prière du prophète, au nom du peuple, après la ruine de Jérusalem."
+   }
+  },
+  "commentary/crampon/lm/1": {
+   "1": [
+    [
+     "",
+     "Après que, etc. Ce prologue, emprunté par la Vulgate aux LXX, ne se trouve ni dans l’hébreu, ni dans le Chaldéen, ni dans le Syriaque ; les traducteurs alexandrins l’ont ajouté pour indiquer le temps de la composition des Lamentations. Au jugement de S. Bonaventure, de Corn. de Lapierre et de la plupart des interprètes, il ne fait pas partie des Écritures canoniques. – Le peuple d’Israël : toute la suite prouve qu’il ne s’agit que du royaume de Juda. – Soupirant … des cris : ces mots manquent dans les LXX."
+    ],
+    [
+     "",
+     "Jérusalem est représentée comme une princesse devenue pauvre et veuve, assise dans un endroit retiré pour se livrer à son deuil. – Reine des provinces : allusion aux conquêtes de David et de Salomon : comp. Eccle. ii, 8."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Durant la nuit : le sommeil a fait place aux larmes. – Ses amants, les peuples dont Juda avait brigué l’alliance, particulièrement l’Égypte (Jér. ii, 36 ; Ezéch. xxix. 6-16). – Ses compagnons, probablement les petits États voisins avec lesquels Sédécias avait conspiré contre le roi de Babylone. – L’ont trahie, se sont tournés contre elle ; Vulg., l’ont méprisée."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Misérable, etc. Le sens précis de l’hébr. n’apparaît pas clairement. Keil : au sortir de la misère et d’une grande peine, c.-à-d. après avoir beaucoup souffert, d’abord pour payer le tribut au roi de Babylone, puis pendant l’invasion chaldéenne. D’autres : sous le poids, ou victime de l’oppression et d’une dure servitude. – Étroits défilés, d’où il est impossible de s’échapper : image de la situation inextricable de Juda devant l’invasion chaldéenne."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Ses prêtres, ses vierges, c.-à-d. les personnes qui avaient le rôle principal dans les fêtes religieuses et nationales : les premiers comme ministres du culte, les deuxièmes comme faisant partie des joyeux cortèges : comp. Exod. xv, 20 ; Jug. xi, 34 ; xxi, 19 sv. ; Ps. lxviii, 26, etc."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "L’a affligée ; Vulg., a parlé contre elle. – Devant l’oppresseur, qui les chasse devant lui, comme un troupeau."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Comme des cerfs, hébr. ke’ayiâlîm ; LXX et Vulg., comme des béliers, comme s’il y avait en hébr. ka’êlim. – Qui n’ont pas trouvé de pâture, affamés et sans vigueur, même pour fuir : comp. Jér. xxxix, 4 sv. ; lii, 8."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "La voient, repaissent leurs yeux du spectacle de ses malheurs. – Son chômage. (hébr. mischbath, mot employé en ce seul endroit) ; son repos forcé : allusion au repos du sabbat et aux menaces de Lév. xxvi, 34 sv., qui représente sous l’image d’un sabbat les années d’exil durant lesquelles la terre d’Israël restera inculte : comp. II Par. xxxvi, 21."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Une chose souillée, comme une femme en état de souillure, que la loi défendait de toucher (Lév. xv, 19 sv.). Keil, un objet d’horreur, qu’on évite d’approcher ; ce qui revient au même, car cet objet d’horreur, c’est précisément la femme en état de souillure. Vulg., est devenue instable, sans demeure fixe, errante en exil. – Sa nudité, allusion à l’état de honteuse nudité auquel on réduisait les captifs ; d’autres : ses péchés et ses vices cachés sont maintenant découverts. – Détourne la face, n’osant plus regarder droit devant elle."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Sa souillure : sanguis profluvii menstrui. – À sa fin, au résultat final de son impiété : comp. Is. xlvii, 7."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Ses trésors, ici probablement les vases sacrés et le trésor du temple (II Rois, xxiv, 13 ; II. Par. xxxvi, 7, 10 ; Jer. lii, 17 sv.). – Les nations païennes, les Chaldéens. – Tu avais dit : la défense de Deut. xxiii, 3, est ici généralisée : comp. II Esdr. xiii, 1-3."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Son peuple, probablement ceux qui avaient survécu au siège. – Vois, Jéhovah : Jérusalem interrompt de nouveau (vers. 9) le prophète, et elle gardera la parole jusqu’à la fin du chapitre, sauf au vers. 17."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Seriez-vous insensibles ; litt. est-ce que cela, ma misère, à vous ? N’en êtes-vous pas touchés ; ou bien : ne l’apercevez-vous pas ? Vulg., ⟦ô vous tous qui passez⟧, etc."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Qui les dévore⟧ ; du verbe ⟦râdâh⟧. Les LXX : et il l’a conduit. Ils ont pensé à ⟦iârad⟧. La leçon : ⟦il m’instruit⟧, qui est aussi celle de S. Jérôme, de Symmaque, d’Aquila, semble due à ce que ces interprètes ont dérivé la forme ⟦irdênu⟧ de l’araméen ⟦radî⟧ ou ⟦rada'⟧. Vulg., ⟦et il m’a instruit⟧, il m’a appris par ce châtiment à renoncer pour toujours aux idoles. – ⟦Il m’a fait reculer⟧, il m’a empêché de fuir et m’a fait tomber entre les mains des Chaldéens."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Les iniquités⟧ de Jérusalem, liées en un faisceau par la main du Seigneur, sont un ⟦joug⟧ accablant sur son cou, comp. Is. v, 18. La Vulgate, après les LXX, a lu ⟦Schakad⟧, veiller, au lieu de ⟦sakad⟧, lier, qui ne se lit pas ailleurs ; le sens est alors : le moment, longtemps différé, du châtiment est enfin venu."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Une armée⟧ ; ou mieux peut-être : ⟦le Seigneur a proclamé une fête⟧ contre Jérusalem, fête pour les Chaldéens, consistant dans la ruine de cette ville et la destruction du royaume de Juda. Cette fête est présentée sous l’image de la vendange, et cette destruction sous celle de raisins foulés dans le pressoir ; le raisin, ce sont les jeunes guerriers de Juda, écrasés par les Chaldéens ; Dieu lui-même prend part à l’opération pour le compte de la fille de Sion : ironie. Comp. ⟦Jer. xxv⟧, 30 ; ⟦Is. xvi⟧, 9 ; ⟦lxiii⟧, 3."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Dans la désolation⟧ ; Vulg. ⟦détruits⟧."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Dieu a étendu les mains tout le jour vers ce peuple incrédule et rebelle, ⟦Is. lxv⟧, 2 ; comp. ⟦Jer. xxv⟧, 2 sv ; Sion n’a pas voulu se convertir ; aujourd’hui elle tend les mains, sans trouver de consolation. – ⟦Une chose souillée⟧, une femme en état de souillure ; ou bien un objet d’horreur : voy. la note du vers. 8."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Mes amants : voy. vers. 2. – Ont péri dans la ville pendant le siège."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Quelle est mon angoisse ; ou bien, car je suis dans l’angoisse. – J’ai été bien rebelle ; Vulg., je suis remplie d’amertume. – C’est la mort (litt. comme la mort) sous toutes ses formes, famine, peste, etc. Comp. Jér. xiv, 18 ; Ezech. vii, 15."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Se réjouissent de ce que, après avoir menacé, tu as agi ; d’autres, de ce que tu as fait cela. – Vienne le jour du châtiment des peuples ennemis d’Israël (Jér. xxv.) : tu as fait venir, c.-à-d. tu feras certainement venir le jour du châtiment. Vulg., le jour de la consolation, où les justes seront consolés à la vue du châtiment des méchants : comp. Ps. lviii, 11."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Car, pourrait aussi se rattacher, non à ce qui précède immédiatement, mais à regarde du vers. 20. – Malade, ou avec la Vulg., triste, au souvenir de mes fautes."
+    ]
+   ]
+  },
+  "commentary/crampon/lm/2": {
+   "1": [
+    [
+     "",
+     "Couvert d’un nuage, symbole du malheur ; Sion est privée de toute lumière et de toute joie. – Du ciel sur la terre : image d’une chute profonde après la plus glorieuse élévation. Comp. Is. xiv, 12 ; Matth. xi, 23. – La magnificence d’Israël, décrite dans ce qui suit : l’arche, les palais et les remparts (vers. 2), etc. – Son marchepied, l’arche d’alliance (I Par. xxviii, 2 ; Ps. xcix, 5)."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les demeures ; Vulg., les beautés."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Toute force, litt. toute corne, probablement les forteresses de Juda, successivement occupées par l’ennemi. – Il a retiré à son peuple le secours de son bras. – Un feu, symbole de la destruction qui s’étend de proche en proche."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Ce qui charmait les yeux : femmes et enfants, jeunes hommes et jeunes filles. – La tente, etc. : Jérusalem."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Il a forcé son enclos (litt. arraché violemment sa haie), la terrasse sacrée sur laquelle s’élevait le temple ; après l’avoir protégé jusque là contre toute profanation, il a permis aux Chaldéens d’y entrer et de le ravager. – Son sanctuaire, litt. son lieu de réunion, où Dieu se rencontrait avec son peuple. Le même mot môʿêd (lieu de réunion) reçoit dans le vers. suivant le sens de réunions solennelles. De part et d’autre, c’est le temple qui est signifié principalement."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Palais de Sion : tout le contexte exige que l’on entende par là le temple et les édifices environnants, comp. I Rois, vi, 5 ; Jer. xxxv, 4 ; xxxvi, 10 ; Ezech. xli, 5 ; xlii, 1 sv. ; Vulg., des tours. – Des cris : cris de détresse poussés par les habitants, de triomphe par l’ennemi. Quel contraste avec les accents joyeux des saints cantiques ! II Par. v, 13 ; vii, 3. – Ainsi s’accomplit la prophétie de Jérémie : Dieu traiterait le temple de Jérusalem comme il avait traité le sanctuaire de Silo : xxvi, 6."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Le cordeau, pour tout mettre au ras du sol (Is. xxxiv, 11 ; II Rois xxi, 13)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Portes enfoncées en terre, démolies et enfouies sous les décombres. Loi… prophètes ; le temple détruit, il n’y a plus de culte national ; la vie civile elle-même est incomplète ; Dieu ne donne plus, par ses prophètes, de témoignage de sa présence et de sa faveur. Comp. Ezéch. vii, 26 sv."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les anciens, dont l’autorité à toutes les époques de l’histoire juive a toujours été considérable, sont assis par terre, ne trouvant pas un conseil à donner, tant la situation est désespérée. Comp. Job, ii, 8, 13."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Le prophète se reporte aux derniers jours du siège, et exprime sa propre douleur. Mon foie, dans la psychologie des Hébreux, siège et organe des émotions violentes."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Que puis-je te dire qui soit pour toi un LAMED. encouragement et une espérance ? D’autres : quel exemple te citerai-je ? La Vulg. peut s’entendre ainsi. – Pour te consoler : c’est une consolation pour les malheureux de savoir que d’autres ont souffert des calamités semblables."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Tes faux prophètes : comp. Jér. ii, 8 ; v, 12 ; vi, 13 sv. ; xiv, 14, etc. – Oracles de bannissement, litt. de rejet loin du pays, qui ont eu pour effet d’amener ton exil. Comp. Jér. xxiii, 30 sv. ; xxvii, 10, 15."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Comp. Jér. l, 13. – La joie de toute la terre, expression tirée de Ps. xlviii, 3. Comp. l, 2."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Comp. Ps. xxxv, 16, 21. Ouvrent la bouche, pour te railler."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "La corne, la puissance (vers. 3)."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Le cœur des Israélites qui ont échappé. Ô muraille … image hardie et pathétique, comme au verset 8. Vulg. à cause des murs de la fille de Sion maintenant détruits."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Pousse des cris, comme font les sentinelles lorsqu’elles se relèvent au commencement de chaque veille, la nuit étant divisée en trois veilles, de quatre heures chacune. Comp. Jug. vii, 19 « la veille du milieu ; » Exod, xiv, 24 et I Sam. xi, 11 « la veille du matin. » La division de la nuit en quatre veilles de trois heures (Math. xiv, 25) ne fut empruntée que plus tard aux usages de la milice romaine."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "C’est le cri que Sion est invitée à faire monter vers le ciel. – Les petits enfants qu’elles portent dans leurs bras ; Vulg., qui ne mesurent encore qu’un palme. – Se peut-il : allusion à des faits qui s’étaient passés pendant le siège : comp. Lév. xxvi, 29 ; Deut. xxviii, 53, 56 ; II Rois, vi, 28. Voy. Jer. xix, 9. Aux yeux du prophète, le second de ces faits n’est pas moins étrange, et pour ainsi dire contre nature, que le premier."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Mes terreurs de toutes parts⟧ : tous les fléaux, épée, famine et peste ; cette locution est familière à Jérémie (vi, 25 ; xx, 3, 10 ; xlvi, 5, etc.)."
+    ]
+   ]
+  },
+  "commentary/crampon/lm/3": {
+   "1": [
+    [
+     "",
+     "Sens : Si jamais homme a connu l’affliction, c’est bien moi."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Marcher dans les ténèbres⟧, image de l’adversité. Comp. ⟦Job⟧, xii, 25 ; ⟦Amos⟧, v, 18."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Il a usé⟧, par la souffrance, ⟦ma chair⟧, comme s’use un vêtement."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Il a bâti contre moi⟧ ; Vulg. ⟦autour de moi⟧ : autre image empruntée à une ville assiégée, autour de laquelle on fait des travaux de circonvallation. – ⟦Fiel⟧, hébr. ⟦ro’sch⟧, poison qui étourdit (⟦Jér.⟧ viii, 14 ; ix, 15) ; ⟦et d’ennui⟧, d’une sorte de marasme."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Morts depuis longtemps⟧, litt. ⟦morts de l’éternité⟧, qui sont morts pour toujours, en ce sens qu’ils ne reviennent plus sur la terre."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "L’image est empruntée à une prison, litt. il a appesanti ma chaîne."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Toute issue⟧, tout chemin par où j’aurais pu m’échapper. D’autres, il m’a fait sortir du chemin : j’ai essayé, mais en vain, d’échapper par une voie détournée."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Les fils de son carquois, ses flèches."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "La risée de mon peuple, hébr. 'ammi, ou bien d’après une autre leçon avec le syriaque, 'ammim de la masse du peuple incrédule (Jér. xx, 7), et cela, même après la catastrophe (Jér. xliii, 1. Comp. Ezéch. xii, 22)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "D’amertume, d’herbes amères (Job. ix, 18 ; voyez Jér. ix, 15."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Du gravier à mes dents, pour les user ; sens : il m’a donné des cailloux au lieu de pain. Vulg., il a brisé mes dents les unes après les autres. – Enfoncé dans la cendre, ce qui est plus que d’en mettre sur la tête, comme on le fait dans les deuils ordinaires (Job, ii, 8). Vulg., il m’a nourri de cendre."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Mon âme est dégoûtée, litt. a des nausées."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "De ma souffrance, litt. de ma persécution ; Vulg., de ce que j’ai souffert à cause de mes transgressions."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voilà : ce qui précède, savoir que Dieu est miséricordieux ; ou bien, voici : ce qui suit, ce qui est énoncé dans les vers. 22-23."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Car tes miséricordes ; ou bien, et que tes miséricordes ne soient pas épuisées. Misericordiæ dans la Vulg. est un nominatif pluriel."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Au lieu de novi, dans la Vulg., il faudrait novæ, qu’on trouve dans plusieurs manuscrits."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Ce verset corrige la parole de désespoir du vers. 18."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Le joug de la souffrance et de l’épreuve, et par suite de la soumission à la volonté de Dieu et du sacrifice de la volonté propre."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Qu’il s’asseye ; ou bien, avec la Vulg., il s’assiéra ; de même pour les verbes suivants."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Qu’il mette sa bouche, etc. : qu’il s’humilie profondément devant Dieu, comme on le fait en Orient devant un supérieur. – Peut-être, etc. : cette humiliation est accompagnée d’un sentiment d’espérance."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "L’homme parfaitement soumis à Dieu ne se contente pas de subir l’épreuve, il l’accepte avec une sorte de satisfaction ; il tend la joue à Dieu qui le frappe. Chez Matth. v, 39, l’application est un peu différente. Comp. Is. l, 6. Suit un nouveau motif de résignation et de patience pour les Israélites fidèles."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "La Vulg. rattache grammaticalement cette strophe à la précédente : Dieu n’afflige pas les hommes pour les perdre entièrement ; il ne sait pas agir ainsi (vers. 36)."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "Réponse à l’interrogation qui précède : aucun dessein humain ne se réalise sans la volonté de Dieu. Qui a parlé, etc. : allusion à la parole créatrice Gen. i, 3 sv. Comp. Ps. xxxiii, 9."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "Pourquoi l’homme, pendant qu’il est en vie, s’il est châtié pour ses fautes, murmurerait-il ? La Vulg. traduit les derniers mots : L’homme qui porte la peine de son péché."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "Avec nos mains, litt. vers nos mains ; que le cœur se joigne aux mains levées pour prier : la prière intérieure avec l’attitude extérieure de la supplication."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "Enveloppé de la colère, comme d’une nuée impénétrable à nos prières."
+    ]
+   ],
+   "45": [
+    [
+     "",
+     "Des balayures : comp. I Cor. iv, 13. Vulg., une plante déracinée, jouet des vents."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Les trois versets commençant par la lettre phé viennent avant les versets commençant par aïn, ce qui est contraire à l’ordre des lettres dans l’alphabet hébreu. Comme on trouve des interversions semblables dans d’autres compositions alphabétiques, on en conclut que les écrivains hébreux, dans ce genre de poésie, ne se croyaient pas obligés à suivre rigoureusement l’ordre des lettres."
+    ]
+   ],
+   "47": [
+    [
+     "",
+     "La frayeur, etc. Sens : on nous a effrayés et fait tomber dans la fosse, comme fait le chasseur pour s’emparer d’une bête sauvage. Comp. Jér. xlviii, 43."
+    ]
+   ],
+   "49": [
+    [
+     "",
+     "Mon œil pleure ; Vulg. est malade à force de pleurer. – De répit à mes maux."
+    ]
+   ],
+   "51": [
+    [
+     "",
+     "Fait mal à mon âme, me fait mal, à force de pleurer ; ou bien, selon Keil, ajoute encore à la douleur de mon âme. – À cause des souffrances de toutes les filles et femmes de Jérusalem pendant et après le siège."
+    ]
+   ],
+   "52": [
+    [
+     "",
+     "Cette strophe et les suivantes semblent se rapporter plus spécialement aux souffrances du prophète dans les jours qui précédèrent la prise de Jérusalem. Comp. Jér. xxxviii. Toutefois nous avons ici un tableau poétique dont tous les détails ne doivent pas être pris à la lettre."
+    ]
+   ],
+   "53": [
+    [
+     "",
+     "Anéantir ma vie en me jetant dans une basse fosse. – Une pierre sur moi, pour fermer l’ouverture de la fosse : la citerne boueuse dans laquelle on le jeta quand les Chaldéens allaient livrer l’assaut suprême ?"
+    ]
+   ],
+   "54": [
+    [
+     "",
+     "Les eaux, peut-être dans le sens littéral : les eaux de la fosse ou du puits où l’on m’avait descendu."
+    ]
+   ],
+   "63": [
+    [
+     "",
+     "De leurs chansons : comp. vers. 14."
+    ]
+   ],
+   "65": [
+    [
+     "",
+     "Comp. Rom. xi, 8-10. L’aveuglement (litt. un voile, une couverture) du cœur : tu les abandonneras à l’esprit de mensonge, en punition de ce qu’ils ont volontairement repoussé la lumière de tes avertissements."
+    ]
+   ],
+   "66": [
+    [
+     "",
+     "Les cieux de Jéhovah, qui ne doivent abriter rien d’impur ; ou bien : les cieux de Jéhovah, les cieux qui s’étendent au-dessus de toute la terre ; sens : tu les extermineras de toute la face du globe."
+    ]
+   ]
+  },
+  "commentary/crampon/lm/4": {
+   "1": [
+    [
+     "",
+     "L’or, le peuple choisi de Dieu, la nation sainte ; l’or pur, ses prêtres et ses chefs ; les pierres sacrées : même sens. Comp. Exod. XIX, 5 sv."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Les chacals ; Vulg. lamiæ, nom des harpies chez les Grecs et les Romains, d’un monstre marin dans Pline. – Cruelle : les femmes juives, pendant le siège, ne pouvaient plus nourrir leurs enfants ; affamées elles-mêmes, elles mangeaient les rares aliments qu’elles auraient pu leur donner. – L’autruche est appelée par les Arabes « l’oiseau impie, » sans doute parce qu’elle se contente de déposer ses œufs dans le sable et les abandonne souvent. Job. xxxix, 14, 15."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ceux qu’on portait sur la pourpre, les enfants des classes riches et d’un âge plus avancé. – Embrassent, n’ont d’autre couche que le fumier."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Sodome eut un châtiment moins sévère que Jérusalem : elle fut renversée en un instant, par la main de Dieu, sans avoir à souffrir les horreurs d’un long siège."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "7-8. Contraste entre la splendeur des grands de la nation au temps de leur prospérité, et leur misère, résultant de la famine, pendant le siège. Ses princes, hébr. nazir, couronné, séparé. Gen. xlix, 26. Joseph est déclaré nazir entre ses frères, c.-à-d. élu, pour être particulièrement honoré. De même Deut. xxxiii, 16. Donc, les princes et les nobles, et par suite aussi les prêtres. C’est également dans ce sens qu’il faut entendre le Nazaræi de la Vulgate. Il n’y a pas ici d’allusion aux Israélites pieux voués aux pratiques du naziréat. – Le corail ; Vulg., l’ivoire antique. – Leur figure, litt. leur forme, toute leur personne. – Le saphir, poli et brillant."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Blessés, non par l’épée, mais par la disette."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Des femmes compatissantes, ordinairement pleines de tendresse ; cette épithète a pour but de faire ressortir l’horreur de cette situation. Comp. ii, 20."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Ils ne croyaient pas, soit parce que la ville passait pour imprenable depuis qu’elle avait été restaurée par les soins des rois précédents (II Par. xxvi, 9 ; xxvii, 3 ; xxxiii, 14) ; soit parce qu’ils pensaient que Dieu la délivrerait encore, comme il l’avait fait au temps de Sennachérib (II Rois, xix, 35 sv. ; II Par. xx, 22 sv.)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "De ses faux prophètes… de ses prêtres : voy. Jér. vi, 13-15 ; xxiii, 9 sv. Comp. xxvi, 7 sv. – Ezech. xiii, 2 sv. – Le sang des justes : voy. Jér. ii, 34 ; xix, 4 ; xxii, 17 ; xxvi, 15. Sans doute le prophète pense aussi aux cruautés de Manassès II Rois, xxi, 16."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "14-15. Ils erraient, dans les derniers temps du siège et après la prise de la ville, les faux prophètes et les prêtres, pris de remords, maudits du peuple et rejetés de Dieu. – Écartez-vous : d’après Lév. xiii, 45, le lépreux devait crier à ceux qu’il rencontrait : « Voici un impur ; » détournez vous pour ne pas me toucher, de peur de devenir vous-mêmes impurs ! De même, en voyant s’avancer un de ces prêtres ou de ces prophètes prévaricateurs, les passants se criaient les uns aux autres : Écartez-vous, c’est un impur ; mais en même temps c’était à ces coupables que s’adressait l’injure de cet avertissement. – Parmi les nations : les païens eux-mêmes ne pouvaient souffrir parmi eux le séjour de ces hommes néfastes. La Vulg. traduit d’une manière assez obscure le 2e membre du vers. 14 : et quand ils ne le pouvaient pas, ils tenaient leurs vêtements ; de même pour le 2e membre du v. 15 : car ils se sont querellés, et tout émus ils ont dit : Le Seigneur n’habitera plus parmi eux."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Et nous, après les crimes qui rendaient le châtiment inévitable, etc. – Un vain secours, particulièrement celui de l’Égypte (Jér. xxxvii, 5). Vulg., lorsque nous subsistions encore dans notre ancien état, dans notre patrie. – Du haut de nos tours ; la Vulg. : dans notre attente, étant attentifs. Après la réflexion de ce verset, le prophète revient à la description du siège."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Ils : les Chaldéens, qui avaient élevé des terrasses assez rapprochées de la ville pour pouvoir lancer des flèches ou des pierres jusque dans les rues et les places. Vulg., nos pas ont glissé, n’étaient pas en sûreté, quand nous traversions nos places. – Notre fin, s’écriaient les assiégés dans leur désespoir."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Ceux même qui avaient pu s’échapper de la ville sont tombés entre les mains des Chaldéens. Ainsi Sédécias, dans le désert de Jéricho. Voy. Jér. xxxix, 5 ; lii, 8 ; II Rois, xxv, 5. Comp. Deut. xxviii, 49."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Le souffle de nos narines, le roi Sédécias, descendant de David et porteur des promesses divines, celui dont dépendait l’existence même de la nation, qui était comme le souffle de sa vie. Comp. une expression semblable dans Sénèque, de Clem. i, 4. – Leurs fosses, les pièges qu’on lui avait tendus : expression empruntée à la chasse."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Édom, le rival et l’ennemi acharné du peuple de Dieu. Comp. Jér. xlix, 7 sv. Ps. cxxxvii, 7. – Hus : voy. Jér. xxv, 20. note. – La coupe de la colère divine et du châtiment. – Tu te mettras à nu, tu seras couverte d’opprobre, comme un homme ivre qui découvre sa nudité."
+    ]
+   ]
+  },
+  "commentary/crampon/lm/5": {
+   "1": [
+    [
+     "",
+     "Ce qui nous est arrivé, nos malheurs."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Orphelins, abandonnés, privés de tout appui, de toute protection."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Nos persécuteurs, etc. ; litt. nous sommes persécutés sur nos cous, mis sous le joug, pressés comme des bêtes de somme, le bâton à la main."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Le pays a été tellement dévasté par l’armée chaldéenne, que les habitants qui y sont restés doivent s’adresser (ou, selon d’autres, se soumettre) aux contrées voisines pour se procurer des aliments. L’Assyrie paraît figurer ici pour les pays orientaux en général."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "La peine, le fardeau accumulé de cette longue chaîne d’iniquités, ce qui suppose, comme ils le confessent plus loin (vers. 16), qu’eux-mêmes en ont continué la série. Comp. Exod. xx, 5 ; Luc. xi 50 sv."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Des esclaves, de misérables subalternes chaldéens."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Comp. Deut. xxviii, 48. Quand nous essayons de récolter ou d’introduire dans notre pays ravagé quelques maigres produits des champs, nous avons à nous défendre contre les Arabes pillards, les Bédouins, qui habitent le désert."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Notre peau⟧, etc. : une fièvre causée par la faim nous consume."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Des chefs⟧, après avoir été mis à mort, ont été ⟦par leurs mains⟧, celles des Chaldéens, suspendus à des poteaux par ignominie."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Porté⟧ d’un endroit dans un autre, et tourné la meule à moudre le blé pour le compte des Chaldéens, ce qui était l’office des esclaves (⟦Exode⟧, xi, 5 ; ⟦Is.⟧ xlvii, 2). S. Jérôme a pris cette expression dans le sens obscène qu’elle a quelquefois dans les auteurs grecs et latins : ⟦ils⟧ (les Chaldéens) ⟦ont abusé des jeunes gens⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦À la porte⟧ de la ville, où l’on se rassemblait autrefois pour traiter les affaires et se distraire par de joyeux entretiens."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦La montagne de Sion⟧ sur laquelle s’élevaient le temple et le palais des rois. – ⟦Les chacals⟧ ; ou avec la Vulg., ⟦les renards⟧."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Ton trône⟧ du ciel, bien que ta demeure terrestre soit détruite, ⟦subsiste⟧."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Fais-nous revenir⟧, ce qui comprend le retour spirituel et moral par une sincère conversion, et le retour matériel, le rétablissement dans la patrie (⟦Jer.⟧ xxxi, 18)."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Aurais-tu⟧, etc. : cette supposition, dans la pensée de ceux qui prient, énonce une impossibilité, et par là même une espérance : comp. ⟦Jer.⟧ xiv, 19 ; ⟦Is.⟧ lxiv, 12. La Vulg. supprime à tort l’interrogation."
+    ]
+   ]
+  }
+ }
+}

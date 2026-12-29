@@ -1,0 +1,5 @@
+{
+  // Pas de types Node : le moteur tourne aussi dans l'app et le site.
+  "extends": "../../tsconfig.base.json",
+  "include": ["src", "test"]
+}

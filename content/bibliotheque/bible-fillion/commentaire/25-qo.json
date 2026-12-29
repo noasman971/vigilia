@@ -1,0 +1,786 @@
+{
+ "documents": {
+  "commentary/fillion/qo": {
+   "introduction": [
+    "# L'Ecclésiaste",
+    "1° ⟦Le titre.⟧ – Dans la Vulgate, nous lisons en tête de ce livre les mots suivants : ⟦Ecclesiastes, qui ab Hebræis Coheleth appellatur⟧. En effet, les Juifs l’ont toujours appelé ⟦Qohélef⟧, nom très exactement traduit par la locution 'Ἐκκλησιαστής' des Septante. Notre Bible latine a adopté la dénomination grecque, qui signifie : Celui qui parle à l’assemblée. Saint Jérôme en développe très bien le sens : « Ecclesiastes græco nomine appellatur qui cœtum, id est ecclesiam congregat ; quem nos nuncupare possumus ⟦concionatorem⟧, eo quod loquatur ad populum, et ejus sermo non specialiter ad unum, sed ad universos generaliter dirigatur. » Ce nom, qui n’apparaît pas ailleurs dans la Bible, est employé ici d’une manière symbolique, pour marquer le rôle que remplit l’auteur du livre : il y est « considéré en quelque sorte comme prédicateur et docteur de foules assemblées⸨1⸩ ».",
+    "Dans la Bible hébraïque, le livre de l’Ecclésiaste est rangé parmi les ⟦Kʿfūbim⟧ ou Hagiographes, dans la catégorie des ⟦Mʿgillōf⟧, entre les Thrènes et Esdras⸨2⸩. Les LXX et la Vulgate l’ont placé entre les Proverbes et le Cantique.",
+    "2° ⟦L’auteur du livre.⟧ – D’après la croyance unanime des anciens commentateurs juifs et chrétiens, c’est le roi Salomon qui a composé le livre de l’Ecclésiaste. Même lorsqu’ils se demandent avec anxiété, à propos de certains passages : « Ô Salomon, où est ta sagesse ? où est ta sottise ? Non seulement les paroles contredisent celles de David, ton père, mais elles se contredisent elles-mêmes⸨3⸩, » les rabbins s’ingénient « à mainte combinaison pour justifier les contradictions dont il s’agit, au lieu de conclure de ces contradictions mêmes que Salomon… n’est pas l’auteur du livre⸨4⸩ ». Quant à la tradition chrétienne, Pineda la résume fort bien dans ces quelques mots : « Constans et perpetua fuit Ecclesiæ de tribus Salomonis libris persuasio. » Or ces trois livres sont les Proverbes, le Cantique et l’Ecclésiaste.",
+    "Luther lança contre cette tradition antique quelques objections superficielles, qui ne trouvèrent pas d’écho. C’est Grotius qui fut, en réalité, le premier à Ébranler, au XVIIe siècle, en essayant de démontrer scientifiquement que Salomon ne saurait être l’auteur de l’Ecclésiaste. Il a entraîné à sa suite la plupart des interprètes les plus récents, non seulement parmi les rationalistes, mais aussi parmi les protestants qui croient encore à l’inspiration des saints Livres. Il est même quelques exégètes catholiques qui se sont laissé séduire par leurs raisonnements⸨5⸩.",
+    "Pour rejeter l’ancienne croyance et « le seul argument véritable qui soit concluant en pareille matière, l’autorité du témoignage⸨6⸩ », on allègue des preuves purement intrinsèques, tirées du livre lui-même, et se rapportant les unes au style, les autres à la doctrine, et aussi à l’état de la société dépeinte par l’Ecclésiaste. Mais, avant de citer plus longuement ces objections et d’y répondre, il est bon de répéter que le livre se donne ouvertement et formellement, dès l’abord (cf. 1, 1 et 12), comme étant l’œuvre « du fils de David, roi de Jérusalem », – expressions qui ne peuvent convenir qu’à Salomon, – et que le caractère général de l’écrit, comme aussi d’assez nombreux détails personnels qui concernent l’auteur, s’accordent parfaitement avec tout ce que l’histoire sainte nous apprend du règne de Salomon⸨7⸩.",
+    "1. Le style, a-t-on dit, diffère beaucoup de celui des Proverbes, et ne saurait être du même auteur ; bien plus, on assure qu’il diffère en général de celui des parties de la Bible composées avant l’exil. Par sa prolixité, ses néologismes, ses nombreux aramaïsmes (mots ou tournures empruntés aux idiomes araméens), l’Ecclésiaste rappelle les livres d’Esther, de Néhémie, d’Esdras et des trois derniers prophètes, dont il doit être le contemporain. – Réponse. Il est certain que le style du livre de l’Ecclésiaste est par moments inférieur à celui des Proverbes ; mais « la différence d’âge de l’auteur, le changement des circonstances, et aussi la différence du genre littéraire⸨8⸩, expliquent sans peine » ce fait. « D’ailleurs, malgré des différences considérables, il y a aussi des ressemblances, et elles sont telles, surtout dans les passages sentencieux, que les adversaires eux-mêmes les ont reconnues⸨9⸩. » Les néologismes que l’on signale sont en très petit nombre, et ils s’expliquent suffisamment par le caractère philosophique de l’écrit ; au surplus, il n’est pas sûr que ce soient de vrais néologismes et qu’ils aient été inconnus et inusités avant Salomon. Quant aux aramaïsmes, après en avoir cité d’abord une longue liste (on est allé jusqu’au chiffre de 90), nos contradicteurs ont été contraints d’en réduire singulièrement le nombre (20 environ), et encore plusieurs de ces expressions sont-elles communes à tous les dialectes sémitiques, de sorte qu’elles peuvent très bien remonter beaucoup plus haut que Salomon⸨10⸩ ; enfin les relations commerciales ou autres que ce prince eut avec les Syriens et les Chaldéens justifieraient amplement l’insertion de locutions araméennes dans l’hébreu de son temps.",
+    "2. Seconde objection : le contenu doctrinal du livre de ⟦Qohélet⟧ serait tout à fait incompatible avec sa composition par Salomon. – Réponse. Sans doute le contenu est bien différent de celui des Proverbes et du Cantique ; mais il ne pouvait pas en être autrement, puisque le genre et le but ne sont pas les mêmes. Inutile d’insister sur la divergence de doctrine qui existe entre le Cantique et l’Ecclésiaste, puisqu’il n’y a pas le moindre rapport entre les sujets traités : c’est donc de la dissemblance, et point une vraie divergence. « Le livre des Proverbes, à partir surtout du chap. x, est un recueil de pensées détachées, une collection de sentences la plupart du temps sans rapport entre elles, et dont la relation ne s’étend pas au delà de deux ou trois versets. L’Ecclésiaste, au contraire, a pour but de faire accepter une idée, d’en poursuivre sans trêve la démonstration à travers une série de raisonnements et de pensées toujours logiquement enchaînées, soit qu’il expose, soit qu’il discute, soit qu’il exhorte. Sans cesse il est retenu par son sujet, et toute digression que le besoin de sa cause ne demande pas serait une faute. Dans les Proverbes, rien ne l’arrête ; il lâche la bride à sa pensée ; il la laisse aller librement, sans préoccupation d’ordre ou d’enchaînement quelconque. Bien plus, autant l’intérêt du ⟦Qohélet⟧ est de restreindre sa pensée, autant celui de l’auteur des Proverbes est de la varier, d’en multiplier les objets⸨11⸩. » Au reste, on a souvent exagéré les différences qui existent entre l’Ecclésiaste et les Proverbes. « Les idées favorites de Salomon, la sagesse opposée à la folie, se rencontrent dans les deux écrits. Il y a près de trois cents versets des Proverbes dont la doctrine concorde avec celle de l’Ecclésiaste, et est exprimée presque dans les mêmes termes⸨12⸩. D’ailleurs la situation de l’auteur avait beaucoup changé quand il écrivit l’Ecclésiaste. Cet ouvrage date probablement de sa vieillesse, lorsqu’il sentait tout le néant de la vie, tandis que la plupart des Proverbes appartiennent à l’époque glorieuse » de sa maturité⸨13⸩.",
+    "3. Le tableau que l’auteur de l’Ecclésiaste trace de la société au milieu de laquelle il vivait ne saurait se concilier non plus, dit-on, avec l’époque de Salomon, et dénoterait une composition très tardive. ⟦Qohélet⟧ parle comme un homme entouré de juges iniques et de ministres ambitieux, vivant au milieu d’un peuple dont la religion n’est souvent qu’un pur formalisme, exposé à des révolutions soudaines, etc. ; or comment Salomon aurait-il pu tenir un tel langage, lui dont le règne fut toujours si florissant ? – Réponse. Salomon ne s’est pas proposé de décrire uniquement ce qui se passait sous ses yeux en Palestine ; ses peintures de mœurs vont plus loin, et conviennent à ce qui a lieu plus ou moins dans tous les temps et dans toutes les contrées, surtout dans les États de l’Orient. Même sous son règne il y eut, spécialement vers la fin, de nombreuses misères. D’autre part, « les nombreux détails relatifs à la puissance, aux entreprises luxueuses et aux méditations philosophiques de l’auteur…, ne peuvent guère convenir qu’à Salomon. » Ici encore, le fond même du livre parle donc en faveur de ce prince.",
+    "Au surplus, les critiques qui formulent ces diverses objections se réfutent mutuellement lorsqu’il s’agit de bâtir après avoir détruit, c’est-à-dire de fixer une époque pour la composition du livre de l’Ecclésiaste. Toutes les périodes de l’histoire juive comprises entre la mort de Salomon (975 avant J.-C.) et le règne d’Hérode le Grand ont été indiquées tour à tour comme témoins de la naissance de cet écrit⸨14⸩. On voit par là « combien sont peu certains et concluants les signes intrinsèques sur lesquels on prétend s’appuyer pour déterminer l’auteur et la date, puisque l’examen d’un livre si court amène à des résultats si divergents et si contradictoires⸨15⸩ ».",
+    "3° ⟦Le sujet et le but du livre de l’Ecclésiaste.⟧ – Les mots ⟦omnia vanitas⟧, qui retentissent jusqu’à vingt-cinq fois dans ce petit livre, comme un douloureux refrain, expriment assez bien la pensée dominante, quoiqu’ils n’embrassent qu’une partie du sujet. « Ostendit (Ecclesiastes), disait Hugues de Saint-Victor, omnia esse vanitati subjecta : in his quæ propter homines facta sunt, vanitas est mutabilitatis ; in his quæ in hominibus facta sunt, vanitas mortalitatis⸨16⸩. » Bossuet est plus complet : « Totus hic liber unica velut argumentatione concluditur ; cum vana omnia sub sole sint, vapor sint, umbra sint, ipsumque nihilum, id unum in homine magnum verumque esse, si Deum timeat, præceptis ejus pareat, ac futuro judicio purum atque integrum se servet⸨17⸩. » Ou, plus brièvement avec l’auteur de l’⟦Imitation⟧ (I, 1, 4) : « Vanitas vanitatum, et omnia vanitas, præter amare Deum et illi soli servire. »",
+    "En d’autres termes, l’expérience nous apprend que toutes les aspirations, tous les efforts de l’homme sont « vanité des vanités » ; qu’il ne trouve rien de réel, de solide parmi les biens terrestres ; qu’ici-bas toutes les situations sont marquées au sceau de l’imperfection, du dégoût, du souci, d’une inégalité dénuée de cause apparente, du malaise universel. Heureusement la foi aussi nous transmet ses leçons. Elle nous enseigne que le monde est gouverné jusque dans les plus petits détails par un Dieu saint, juste et bon. Voilà deux faits opposés, contradictoires, qui créent pour l’homme un douloureux problème. Ce problème de la vie humaine, l’Ecclésiaste renonce à le résoudre d’une manière théorique ; il préfère le trancher plus facilement, en allant droit aux conclusions pratiques. Voulez-vous être heureux ? demande-t-il. Attachez-vous à Dieu comme à un rémunérateur juste et sage ; puis, en attendant la rémunération parfaite, jouissez des rares éclaircies de bonheur qui illuminent votre vie, car c’est là un don du Seigneur lui-même. Ainsi donc, « au milieu du néant et des misères de la vie, il faut espérer dans la justice de Jéhovah, et s’en rapporter à la sagesse incompréhensible et absolument mystérieuse de ses conseils. Jéhovah semble sommeiller ; mais Jéhovah aura son jour et ses grandes assises (xii, 14), où il redressera le monde, où il jugera le juste et l’injuste⸨18⸩. »",
+    "Il est aisé, d’après cela, d’indiquer le but que se proposa Salomon en composant ce livre. Ce but n’est ni simplement théorique, comme on l’a souvent affirmé (montrer la vanité de tous les biens terrestres ; indiquer la nature du souverain bien ; prouver l’immortalité de l’âme, etc.), ni simplement pratique (nous apprendre à vivre dans la paix et dans un bonheur relatif, malgré les vicissitudes et les misères de l’existence humaine, etc.). C’est un heureux mélange de théorie et de pratique : élever l’homme au-dessus de tous les objets sensibles, même de ceux qui lui paraissent les plus magnifiques, exciter ainsi en lui une vigoureuse aspiration vers des biens d’un ordre supérieur⸨19⸩, et lui montrer comment il doit régler sa vie pour parvenir à la félicité dont Dieu lui laisse la jouissance ici-bas. Or régler sa vie, c’est éviter l’usage coupable et immodéré des biens terrestres ; c’est, en toutes choses, se souvenir du compte qu’il faudra rendre un jour à Dieu ; c’est, en un mot, craindre le Seigneur et pratiquer sa loi sainte. Tous les détails du livre convergent vers cette fin⸨20⸩.",
+    "4° ⟦Le caractère général de l’Ecclésiaste.⟧ – C’est faute d’avoir bien compris le sujet et le but de cet écrit qu’on l’a souvent apprécié, de nos jours surtout, d’une manière si étrange et si fausse. On y a découvert toutes les erreurs anciennes et modernes, plus particulièrement le scepticisme, le fatalisme, le pessimisme, les doctrines d’Épicure, des contradictions perpétuelles⸨21⸩. Ce n’est point ici le lieu de réfuter en détail ces fausses assertions, que le commentaire sapera, du reste, par la base, en établissant le véritable sens de chaque verset ou série de versets, et par là même de l’ensemble⸨22⸩. Il sera bon cependant d’indiquer en quelques mots le genre, la « manière » de l’auteur ; plus d’une difficulté disparaîtra ainsi de prime abord.",
+    "L’Ecclésiaste n’est ni un moraliste qui écrit une homélie sur la vertu, ni un philosophe qui compose un traité sur la vanité de la vie, ni un prophète qui délivre un divin message à un peuple coupable ; c’est un homme qui a vécu, qui « a tout vu, tout connu : la puissance, la science, le plaisir, la société des hommes à tous ses degrés, les mystères du cœur humain et ses entraînements », et qui raconte très simplement les résultats de son expérience et de ses réflexions, en vue d’instruire les autres hommes, et de les aider à surmonter les tentations et les embarras par lesquels il avait passé lui-même. Il le fait, pour ainsi dire, dans un dialogue intime avec son âme, dont les deux « parties », comme les nomment les auteurs mystiques, la supérieure et l’inférieure, mais cette dernière surtout, proposent tour à tour leurs sentiments et font entendre des voix bien différentes⸨23⸩. De là ce va-et-vient si mouvementé de pensées. « C’est comme la lutte entre les deux principes dont parle l’épître aux Romains (chap. VII) ; c’est comme le retour perpétuel de la strophe et de l’antistrophe dans les Pensées de Pascal… Chaque spéculation et chaque impression du cœur humain est exposée et entendue successivement, » souvent sans la moindre transition, ce qui produit parfois ces apparences de contradictions, de scepticisme, de pessimisme, dont les hommes irréligieux ont abusé à maintes reprises, bien que l’auteur traite son sujet avec un grand respect et un profond esprit de religion. Il « semble noter ses pensées dans l’ordre même où elles s’offraient à lui, sans s’arrêter pour les arranger et les organiser. Il signale les difficultés d’une manière très sincère, telles qu’il les voyait ; s’il est incapable de les résoudre, il n’essaye point de cacher sa propre ignorance, mais il les abandonne à Dieu, dont la puissance et la justice sont pour lui une réponse à toutes les objections ». Voilà pourquoi le pour et le contre se succèdent par moments sans interruption. Qohélet est rond et franc dans ses appréciations, et il ne cache pas son désenchantement des choses humaines ; mais il n’est pas moins loyal dans ses nobles élans de sagesse et de résignation, dans ses exhortations au fidèle accomplissement du devoir, et dans le sursum corda qu’il redit à toutes ses pages.",
+    "5° Plan et division. – « L’allure du livre n’est donc ni régulière, ni méthodique ; il suffit à Salomon, pour l’unité du plan conçu par lui, que l’examen des choses ramène à la thèse principale, comme à un refrain : Tout ici-bas est vanité et affliction d’esprit⸨24⸩. » Néanmoins, quoique l’Ecclésiaste n’ait pas été écrit avec la rigoureuse méthode d’un traité philosophique, il est aisé d’y reconnaître un plan et un ordre très réels.",
+    "On a dit avec assez de justesse que l’ordre général de notre livre est le même que celui de l’épître aux Hébreux, c’est-à-dire qu’il consiste en une succession continuelle de morceaux didactiques et d’exhortations. Mais nous pouvons préciser beaucoup mieux encore, et partager les douze chapitres de Qorélet en quatre parties, précédées d’un court prologue et suivies d’un court épilogue. Le prologue, I, 2-11, contient en abrégé le sujet du livre : Vanitas vanitatum et omnia vanitas ! Si l’on envisage la vie humaine en dehors de Dieu, on n’y rencontre que « changements et oubli ». La première partie, I, 12-II, 26, expose, sous forme de confession, les expériences multiples de Salomon, et leur résultat relativement au problème du bonheur humain, cherché seulement parmi les choses de la terre. Dans la seconde partie, III, 1-v, 19, l’auteur démontre que l’homme, cet être si dépendant et si peu maître de sa propre destinée, est absolument impuissant à acquérir le bonheur par ses propres efforts. La troisième partie, VI, 1-VIII, 15, fournit quelques excellentes règles pratiques pour arriver au bonheur. La quatrième partie, VIII, 16-XII, 7, démontre que la vraie félicité consiste ici-bas dans la possession de la sagesse. L’épilogue, XII, 8-14, résume le livre entier, et donne comme solution complète du problème la crainte de Dieu et la fidélité à garder ses commandements⸨25⸩.",
+    "Cette division « rend compte du plan de l’auteur sacré, au moins dans ses traits principaux. La suite des pensées n’est pas toujours rigoureuse, la liaison des idées surtout n’est pas partout apparente… ; il y a des oscillations dans l’exposition, quelques répétitions et quelques parenthèses ; mais il est impossible néanmoins de méconnaître l’idée dominante de chacune des parties⸨26⸩ ».",
+    "6° ⟦La forme littéraire de l’Ecclésiaste.⟧ – Sous le rapport littéraire, ce livre appartient au genre poétique dit ⟦māṣal⟧, ou didactique⸨27⸩, aussi bien que les Proverbes. Cependant le plus souvent il est écrit en simple prose, mais en prose oratoire, munie d’un certain rythme ; tel est habituellement le cas lorsque Salomon expose les résultats de sa propre expérience et ses réflexions personnelles. Ce n’est que par moments, surtout lorsqu’il passe à l’exhortation, qu’il emploie le vrai langage de la poésie, et qu’il a recours au parallélisme. Voyez, entre autres passages, V, 2, 5 ; VII, 2-10, 12 ; VIII, 8 ; IX, 8, 11, et la fin du chap. XII. Sa diction reçoit de là un caractère bigarré, qu’on trouve quelquefois chez les écrivains arabes.",
+    "Certaines formules, qui retentissent fréquemment à travers le livre, comme des refrains mélancoliques, produisent un effet saisissant et témoignent d’un art très réel dans la composition. « Notre poète a du délicat, du gracieux dans l’expression, beaucoup de finesse dans l’association des pensées et des sentences. » Il y a de la vigueur dans le coloris, « malgré quelques négligences et un peu de diffusion. » En plusieurs endroits, « l’Ecclésiaste se manifeste comme un vrai maître de la parole : » par exemple, « quand il représente, I, 4-11, l’éternel va-et-vient du cours des choses, et quand il peint, XII, 2-7, la vie humaine qui touche à son terme, et enfin se brise. »",
+    "7° ⟦L’importance du livre de l’Ecclésiaste est avant tout morale.⟧ Il dissipe les illusions et décrit avec une rare vigueur le néant de tous les biens terrestres, la fragilité de toutes les joies humaines. Par là même il élève et fortifie l’âme dans les situations heureuses, et la console dans le malheur. Saint Jérôme raconte qu’il le lut avec Blæssilla, pour exciter sa sainte amie au mépris des choses de la terre. Saint Augustin est plus complet lorsqu’il dit que si ce gracieux petit volume démontre la vanité de cette vie, c’est uniquement pour nous faire désirer une autre vie dans laquelle, au lieu de « la vanité qui est sous le soleil », il y a la vérité sous Celui qui a créé le soleil. Et cent assertions semblables des moralistes anciens et modernes.",
+    "Le philosophe aussi trouve à gagner dans la lecture de cet écrit, qui résout un problème si important et agite de si graves pensées. Il y trouve la clef d’un profond mystère, et apprend à connaître le moyen de réduire ses doutes au silence.",
+    "Enfin, d’une manière muette et indirecte, le livre de l’Ecclésiaste a un certain cachet messianique, puisque, en décrivant avec tant d’énergie les souffrances endurées par l’humanité sous le régime de la nature pure, et même de l’Ancien Testament, il fait naître en elle le désir du vrai bonheur, que Jésus-Christ seul devait apporter sur la terre.",
+    "8° ⟦Auteurs à consulter.⟧ – Saint Jérôme, ⟦Commentarius in librum Ecclesiasten ad Paulam et Eustochiam⟧ ; Hugues de Saint-Victor, ⟦In Ecclesiasten Homiliæ⟧ XIX (au XIIᵉ siècle) ; Pineda, ⟦Commentarium in Ecclesiasten⟧, Anvers, 1620 (ouvrage aussi complet que solide) ; Bossuet, ⟦Liber Ecclesiastes⟧ ; les commentaires de Corneille de la Pierre, de Maldonat et de D. Calmet ; Vegni, ⟦L’Ecclesiaste secondo il testo ebraico, doppia traduzione con proemio e note⟧, Florence, 1871 ; A. Motais, ⟦Salomon et l’Ecclésiaste, Étude critique sur le texte, les doctrines, l’âge et l’auteur de ce livre⟧, Paris, 1876 ; du même, ⟦L’Ecclésiaste⟧, Paris, 1877 (résumé du précédent) ; Mgr Meignan, ⟦Salomon, son règne, ses écrits⟧, Paris, 1890 ; G. Gietmann, ⟦Commentarius in Ecclesiasten et Canticum canticorum⟧, Paris, 1870 (le meilleur de tous les commentaires catholiques)."
+   ],
+   "notes": [
+    "Les autres traductions que l’on a parfois données du mot ⟦Qohélef⟧ sont inexactes.",
+    "Voyez le tome I, p. 13.",
+    "Talmud, traité ⟦Schabbáth⟧, 30, c.",
+    "L. Wogue, ⟦Hist. de la Bible⟧, Paris, 1881, p. 61.",
+    "« L’origine salomonienne de ce livre n’est pas de foi » (⟦Mon. bibl.⟧, t. II, n. 844), quoiqu’elle ait de très sûrs garants.",
+    "⟦Man. bibl.⟧, I. c.",
+    "« Des trois ouvrages de ce roi, aucun ne porte aussi manifestement le cachet royal et personnel de l’investigateur de la nature, et du monarque qui avait tout connu, le saint et le profane. » ⟦Mor Meignan, Salomon, son règne, ses écrits⟧. Paris, 1890, p. 272.",
+    "Voyez plus bas, p. 550, au 4ᵉ.",
+    "⟦Man. biblique⟧, t. II, n. 846.",
+    "« Les chaldaïsmes (ou aramaïsmes) sont, quand il s’agit de l’âge des livres hébreux, un criterium fort dangereux. On prend souvent pour des chaldaïsmes certaines particularités des dialectes du nord de la Palestine, ou des traits du langage populaire. » ⟦Renan, le Cantique⟧, p. 108.",
+    "Motais, ⟦L’Ecclésiaste⟧, Paris, 1877, p. 43.",
+    "Voyez Motais, ⟦Salomon et l’Ecclésiaste⟧, Paris, 1876, t. II, pp. 253 et suiv.",
+    "⟦Man. bibl.⟧, t. II, n. 845.",
+    "Cf. Gletmann, ⟦Commentarius in Ecclesiasten⟧, Paris, 1890, pp. 22-29.",
+    "⟦Man. bibl.⟧, t. II, p. 844, note.",
+    "⟦In Ecclesiast. hom.⟧ I.",
+    "Au début de la préface placée en avant de son commentaire sur l’Ecclésiaste.",
+    "Mgr Meignan, ⟦Salomon, son règne, ses écrits⟧, p. 282.",
+    "Ce sont là les paroles de S. Grégoire de Nysse, ⟦In Eccles., hom. I.⟧",
+    "Voyez Cornely, ⟦Introductio in utriusque⟧ ⟦Testamenti libros sacros⟧, t. II, 2ᵉ partie, pages 165-166.",
+    "Voyez sur ces points l’ouvrage magistral de M. l’abbé Motais, ⟦Salomon et l’Ecclésiaste⟧, t. I, pp. 151-507, ou son abrégé, ⟦l’Ecclésiaste⟧, pages 70-118.",
+    "Voyez aussi le Man. biblique, t. II, nn. 852-859, et Mer Melgman, l. c., pp. 259 et ss.",
+    "Mais ce n’est pas un entretien proprement dit, entre deux personnes distinctes, dont l’une ferait les objections et l’autre les réponses, comme on l’a quelquefois pensé.",
+    "Mer Melgman, Salomon, p. 287.",
+    "Pour les détails de l’analyse, voyez le commentaire, et aussi notre ⟦Biblia sacra⟧, pages 698-705.",
+    "⟦Man. bibl.⟧, t. II, n. 851.",
+    "Voyez le tome III, p. 483."
+   ],
+   "titles": {}
+  },
+  "commentary/fillion/qo/1": {
+   "1": [
+    [
+     "",
+     "PROLOGUE. – I, 1-11."
+    ],
+    [
+     "",
+     "1° Le titre du livre. I, 1."
+    ],
+    [
+     "",
+     "CHAP. I. – 1. ⟦Ecclesiastæ⟧. Sur ce nom, qui traduit très exactement le mot hébreu ⟦Qohélej⟧, voyez l’introduction, p. 547. L’épithète ⟦regis⟧… retombe sur ⟦filii⟧, et non sur ⟦David⟧. L’Ecclésiaste ne diffère donc pas de Salomon, puisque ce prince fut le seul des fils de David qui régna sur Jérusalem."
+    ],
+    [
+     "",
+     "SECTION I. – LES EXPÉRIENCES DE SALOMON ET LEURS RÉ-ULTATS RELATIVEMENT AU PROBLÈME DU BONHEUR HUMAIN. I, 12 – II, 26."
+    ],
+    [
+     "",
+     "Dans le prologue, Salomon « a déclaré, en un langage hautement poétique, la vanité de toutes choses en général » ; il passe maintenant à son expérience personnelle, qu’il raconte sous forme de confession, pour démontrer sa thèse tragique."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "2° Le thème général du livre. I, 2-3."
+    ],
+    [
+     "",
+     "⟦Vanitas⟧. En hébreu, ⟦hébel⟧, c.-à-d. souffle ; ce qui passe aussi rapidement qu’un souffle et ne laisse aucune trace, la vanité. Ce mot, qui contient la note dominante du livre, est répété jusqu’à trente-neuf fois dans les quelques pages dont se compose l’Ecclésiaste ; répétition dont l’effet est vraiment « tragique », comme on l’a dit souvent. – ⟦Vanitas vanitatum⟧ est un superlatif à la façon hébraïque, pour signifier vanité complète, suprême. Comparez les locutions analogues : serviteur des serviteurs (Gen IX, 25), Saint des saints, Cantique des cantiques. – ⟦Omnia⟧ (mot très fortement accentué). Tout dans la nature et dans l’homme, tout, « si ce n’est aimer Dieu et ne servir que lui seul » (⟦Imit.⟧, I, 1, 3), ainsi qu’il ressort de la suite du livre ; « tout ce qui se passe sur la terre, le plaisir, la grandeur, la sagesse (purement humaine), la vie de l’homme, l’enfance, la jeunesse, une longue existence, l’oubli produit par la mort, les désirs multiples qui ne peuvent être satisfaits, les possessions dont on ne peut jouir, les anomalies du gouvernement moral du monde. » Comp. Rom. VIII, 22, où saint Paul affirme également que la nature entière est soumise à la « vanité ». « On ne saurait imaginer une entrée en matière plus brusque ni plus énergique. Salomon a longtemps contenu au fond de son cœur le chagrin qui le renge, mais enfin il éclate soudainement ; (l’Ecclésiaste) répète sa pensée, et ses pléonasmes mêmes sont éloquents. C’est un coup de tonnerre qui retentit, et que l’écho répercute sourdement et longuement comme pour le rendre plus terrible. Jamais écrivain n’a trouvé une formule plus concise et plus forte pour exprimer sa pensée. » (⟦Man. bibl.⟧, t. II, n. 850.) – ⟦Quid… amplius⟧. Hébr. : Quel profit ? Ce mot (⟦itró⟧ !) revient souvent dans l’Ecclésiaste ; cette question aussi, toujours posée de telle sorte, qu’elle exige une réponse négative. Cf. II, 3, 22 ; III, 9 ; V, 16 ; VI, 11, etc. « C’est la grande question pratique du livre. » – Emphase visible dans les mots ⟦universo labore… quo laborat⟧ (hébreu : ⟦'āmai⟧, expression fréquente dans le livre). – La formule ⟦sub sole⟧ est employée environ trente fois par l’Ecclésiaste."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "3° Les vicissitudes et la vanité de toutes choses sur la terre. I, 4-11."
+    ],
+    [
+     "",
+     "Résumé des observations du ⟦Qohélej⟧ : le monde, avec ses divers phénomènes, est un cercle monotone, que l’homme est incapable de rompre ou de modifier."
+    ],
+    [
+     "",
+     "Le changement incessant des générations humaines. « C’est là, pour ainsi dire, la première note de la vanité. » – ⟦Generatio præterit… advenit⟧. Perpétuelle instabilité. Cf. Ps. LXXXIX, 3-6. Le mot d’Homère est bien connu (⟦II.⟧, VI, 146) : « Telles les générations des feuilles, telles les générations des hommes. » – ⟦Terra autem⟧… stat. Contraste douloureux. « Quid hac vanius vanitate, quam terram manere, quæ hominum causa facta est, et hominem ipsum, terræ dominum, tam repente in pulverem dissolvi ? » S. Jérôme, h. l. – La locution in æternum marque ici, comme l’hébreu l’ôlâm, non pas l’éternité proprement dite, mais une très longue durée ; aussi longtemps que durera le monde actuel."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Le soleil et ses mouvements sans fin. – Oritur… et occidit. Comme maint autre passage de la Bible, l’Ecclésiste emploie le langage populaire et parle du soleil, selon les apparences extérieures, comme d’un astre entièrement mobile. – Ad locum… renascens. L’hébreu est beaucoup plus expressif : Et il soupire après le lieu d’où il se lève. Très belle métaphore, pour décrire l’empressement avec lequel le soleil paraît s’élance du couchant à l’orient ; il est comme un voyageur auquel il tarde d’arriver au terme de sa route, et qui se presse tout haletant. Cf. Ps. XVIII, 6-7. Il faudrait un point à la fin du vers. 5, car le vers. 6 se rapporte tout entier à un autre phénomène, celui du vent."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Le vent. – Gyrat… Description tout à fait pittoresque, qui peint à merveille les méandres si capricieux du plus mobile des êtres. Littéralement dans l’hébreu : Allant vers le sud, puis tournant au nord, tournant, tournant, s’en va le vent, et sur ses circuits revient le vent. Le voilà bien, « roulant sans cesse dans le même cercle. » Les vents d’est et d’ouest ne sont pas mentionnés, soit parce que l’écrivain sacré n’a pas voulu tracer un tableau complet, soit parce que le vent du nord et celui du sud sont les plus fréquents en Palestine. Cf. Cant. IV, 16 ; Eccl. XLIII, 20 ; Luc. XII, 55. – Il ne devrait y avoir qu’une simple virgule après les mots ad aquilonem."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les fleuves. – Intrant… Eux aussi, ils se meuvent dans un cercle sans fin. – La proposition incidente et mare non redundat exprime un fait qui excite à bon droit l’étonnement, et que les anciens littérateurs ont plus d’une fois relevé. Comp. Lucrèce, VI, 608, etc. La ligne qui suit en donne l’explication : ad locum… revertuntur. Les cours d’eau reviennent à leur origine par l’évaporation de l’Océan et par les pluies qui en résultent. Le Talmud suppose naïvement qu’ils remontent à leur source au moyen de canaux souterrains."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Retour constant des mêmes choses ; il n’y a rien d’ancien, rien de nouveau. – Les mots cunctæ res… sont assez diversement interprétés. Les LXX, le syriaque, Aquila, Symmaque et d’assez nombreux commentateurs modernes donnent au substantif hébreu d’ôlâm sa signification fréquente et primitive de « paroles ». Toutes les paroles par lesquelles l’homme essaye d’expliquer tous ces phénomènes sont insuffisantes, superficielles. Mais la traduction de la Vulgate nous semble préférable. Au lieu de difficiles l’hébreu dit, à la lettre : fatigués ; métaphore qui convient très bien pour représenter la perpétuelle agitation de la nature. – Non potest… explicare. Hébr. : L’homme ne peut pas le dire (savoir, à quel point tout s’agite et se fatigue). Ignorance prodigieuse de l’homme sur un grand nombre de phénomènes naturels, malgré les progrès considérables qu’il a faits dans la science des choses du monde. – Non satiatur oculus… C.-à-d. que, partout où nous portons nos regards et notre attention, nous retrouvons toujours les mêmes événements monotones, que nous ne saurions changer. Les vers. 9 et 10 développent davantage cette pensée. – Quod fuit : ce qui se passe dans le domaine de la nature. Quod factum est : ce qui a été fait par l’homme. De part et d’autre, c’est ipsum quod futurum ou faciendum. « Il faut que les savants en conviennent : si les effets des lois qui régissent le monde physique et le monde moral peuvent être modifiés, à quelques égards, par l’intervention de l’action humaine, la nature et la matière demeurent les mêmes avec leurs inexorables lois. Ce que l’homme appelle de grands changements n’est que de petits changements. L’homme fait un travail de fourmi : il remue la motte de terre où il abrite sa petitesse, et il laisse la nature et les conditions générales de l’existence absolument dans le même état. » (Mgr Meignan, Salomon, son règne…, p. 292.) – Nihil sub sole novum. Les moralistes de l’antiquité aimaient aussi à signaler ce fait. Comp. Marc-Aurèle, VII, 1, 26 ; XI, 1 ; Sénèque, Epist., XXIV. – Nec valet quisquam… La pensée est encore plus dramatique dans l’hébreu : Y a-t-il une chose dont on pu se dire : Vols ceci, c’est nouveau ?"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "L’oubli universel, autre grande vanité sur la terre. – Non est… memoria. Circonstance douloureuse, qui n’a pas manqué non plus d’attirer l’attention des écrivains païens. Tout vient se perdre et en quelque sorte s’anéantir dans l’oubli. – Priorum : ce qui s’est passé autrefois. – In novissimo : plus tard, dans la suite des temps."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "1° Vanité de la sagesse humaine et de la science. I, 12-15."
+    ],
+    [
+     "",
+     "La science n’apporte que souffrance. – Le pronom ego est très solennel. – La formule fui rex n’indique nullement que Salomon avait cessé d’être roi lorsque ce livre fut composé. En hébreu, comme le disent les grammairiens les plus autorisés, « le prétérit est souvent employé pour décrire un passé qui se continue dans le présent. » Cf. VII, 16 ; XII, 11. « Quand j’étais roi, » répétait souvent Louis XIV, devenu vieux et détaché des choses de ce monde, quoique toujours monarque absolu. – Proposui in animo…"
+    ],
+    [
+     "",
+     "Hébr. : J’ai livré (appliqué) mon cœur. Cf. vers. 17 ; VII, 25 ; VIII, 9, 16. Les Hébreux regardaient le cœur comme le siège tout ensemble de l’intelligence et de l’affection. – Quærere et investigare. Dans l’hébreu, le premier de ces verbes (dâraš) signifie : scruter, approfondir ; le second (ṭûr) concerne plutôt l’étendue, l’expansion des recherches. Donc, des études sérieuses et multiples. – Quæ… sub sole. L’hébreu emploie ici la locution synonyme « sous le ciel ». – Résultat de ce travail : Hanc occupationem… Telle est l’impression que Salomon a gardée de ses recherches : elles n’ont abouti à rien de satisfaisant ; le souvenir qui lui en reste est celui d’une occupation pénible (ʿinyân, expression fréquente dans cet écrit). Au lieu du superlatif pessimam, l’hébreu n’a que le positif : ra', mauvaise. – Dedit Deus… Et ce travail fatigant, c’est Dieu lui-même qui l’a imposé à l’homme, comme tous ses autres labeurs. Circonstance à noter : Dieu, qui est mentionné si fréquemment par l’Ecclésiaste (trente-neuf fois), l’est toujours sous le nom général de 'Élohim, jamais sous le nom sacré de Yᵉhovah : c’est que ce livre ne traite pas des choses religieuses en tant qu’objet d’une révélation spéciale, propre à la nation privilégiée de Jéhovah, mais en tant qu’elles sont l’apanage commun de tous les peuples. – Vidi cuncta… (vers. 14). Les spéculations de Salomon avaient donc réellement tout embrassé. – Afflictio spiritus… Encore une de ses formules favorites dans cet écrit. L’hébreu, rᵉʿûṭ rûaḥ, est différemment traduit. Les uns admettent l’interprétation de la Vulgate ; d’autres préfèrent celle des LXX : προαίρεσις πνεύματος, poursuite du vent, c-à-d. poursuite stérile ; d’autres, celle d’Aquila et de Symmaque, qui nous paraît la meilleure : pâture de vent. – Perversi difficile… (vers. 15). Désordres moraux que l’Ecclésiaste a remarqués dans le cours de ses recherches et qui l’ont profondément attristé, soit par leur nombre, soit par son impuissance à les corriger. La science et la sagesse de l’homme sont incapables, à elles seules, de guérir les misères de l’humanité. L’hébreu dit avec une légère nuance : Ce qui est courbé ne peut se redresser, et ce qui est incomplet ne peut être complété. C’est la même pensée, exprimée avec une métaphore et d’une manière plus générale, proverbiale."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Encore les ennuis de la science. Simple variation sur le thème qui précède. – Locutus sum… Dans l’hébreu, avec une répétition très emphatique : J’ai dit, moi, dans mon cœur, en disant : Moi, voici que… – Ecce magnus effectus… Littéralement dans l’hébreu : J’ai agrandi et multiplié la sagesse plus que tous ceux… Constatation très véridique, que Salomon fait ici en toute simplicité, sans orgueil. – Qui fuerunt… in Jérusalem (hébr. : sur Jérusalem). Ces mots conviennent à tous les princes qui avaient régné à Jérusalem depuis les temps antiques, tels que Melchisédech (Gen. xiv, 18) et Adonisédec (Jos. x, 1), et ainsi tombe l’objection de ceux qui prétendent que Salomon n’a pas écrit ce passage, puisque David seul l’avait précédé comme roi dans cette ville. – Mens mea contemplata… Hébr. : Mon cœur a vu beaucoup de sagesse et de science. – Dedique cor… Répétition qui dénote une grande concentration intellectuelle. – Erroresque et stultitiam. D’après l’hébreu : la sottise et la folie. L’opposé de prudentiam atque doctrinam. Études qui se complètent mutuellement : la folie aide à comprendre la sagesse, et vice versa. – Labor et afflictio spiritus. L’hébreu omet la première de ces expressions : pour la seconde, il dit avec une petite variante : ra’pon rda. Voyez la note du vers. 14. – Eo quod… (vers. 19). Motif de ces tristes déboires. Au lieu de multa indignatio, l’hébreu porte : beaucoup de chagrin. Plus on acquiert de connaissances, plus on voit combien l’on est ignorant sur une foule de points, et plus on rencontre de problèmes insolubles : de là de pénibles désappointements. S’il s’agit d’études religieuses et morales, la désillusion est plus triste encore, parce qu’elles mettent en un relief très saillant la différence qui existe entre la réalité et l’idéal, la théorie et la pratique. – Laborem : la douleur, d’après l’hébreu."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/2": {
+   "1": [
+    [
+     "",
+     "2° Vanité des plaisirs et des richesses. II, 1-11."
+    ],
+    [
+     "",
+     "Le Seigneur avait accordé tout ensemble à Salomon, dans une circonstance célèbre, la sagesse et les richesses. Cf. III Reg. III, 4 et ss. Nous venons de voir l’usage que le fils de David avait fait du premier de ces dons, et le résultat qu’il avait obtenu. Il passe maintenant aux richesses, pour signaler une déception semblable."
+    ],
+    [
+     "",
+     "CHAP. II. – 1-3. Vanité des plaisirs sensuels. – Dixi ego… Autre résolution de l’Ecclésiaste, après que la première (cf. 1, 13) eut amené un désenchantement si douloureux. – Vadam, et affluam… L’hébreu est plus énergique : Va donc ! je t’éprouverai par la joie, et vois (c.-à-d. goûte) le bonheur. Comme le riche de la parabole évangélique (Luc. xii, 18-19), Salomon se parle à lui-même, annonçant à son âme ce qu’il a en vue pour elle. – Ainsi dit, ainsi fait : le résultat ne se fit pas attendre : et vidi quod hoc quoque… Vanité autrement grande que celle de la science. – Risum reputavi… Ici encore, l’hébreu dramatisse les paroles : J’ai dit au rire : Insensé ! et à la joie : À quoi sert celle-ci ? Personnifications saisissantes. – Cogitavi in corde… Plutôt, d’après l’hébreu : Je cherchai (le verbe tur, comme plus haut, 1, 13) dans mon cœur : c.à-d., je résolus. Ce vers. 2 concerne les plaisirs de la table, représentés par le vin. – La traduction des mots suivants dans la Vulgate, ⟦abstrahere a vino⟧, ne peut guère s’harmoniser avec le contexte, qui exprime une idée tout opposée. Quelque le verbe hébreu ⟦mâiak⟧ ait souvent le sens de tirer, écarter, il a aussi celui de livrer, m’attacher à la folie. L’Ecclésiaste nomme ainsi ce qu’il appelait, à la ligne précédente, livrer sa chair au vin. – ⟦Viderem quid… utile⟧. Hébr. : ce qui est bon. – ⟦Quo facto opus est…⟧ Plus clairement dans le texte original : (ce qu’il est bon aux hommes) de faire sous les cieux pendant le nombre des jours de leur vie."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Vanité des grandeurs et des richesses. Ce passage est commenté d’une manière excellente par divers traits de l’histoire sainte relatifs aux constructions importantes et à la magnificence de Salomon ; comp. I Reg. VII, 1-12 ; IX, 15-19 ; X, 14-27 ; II Par. V, 3-6. Les vers. 4-6 concernent les grands travaux extérieurs du monarque ; les vers. 7-10, l’usage personnel qu’il fit de ses immenses richesses. – ⟦Magnificavi opera⟧. C.-h.-d., j’exécutai des travaux considérables. – ⟦Ædificavi… domos⟧ : des palais princiers. – ⟦Plantavi vineas⟧ : ces vignes sont aussi mentionnées au 'antique, VIII, 11. – ⟦Pomaria⟧. D’après l’hébreu : des ⟦pardésim⟧, ou des ⟦paradis⟧. La signification probable du mot ⟦pardés⟧ est parc, verger : son origine semble aryenne. On le trouve encore Neh. II, 8 (voyez la note) et Cant. IV, 13. Plusieurs autres endroits des saints livres signalent les jardins et les parcs de Salomon (voyez le abandonner, qui convient seul dans ce passage : Je résolus de livrer ma chair au vin (d’après le syriaque : de réjouir ma chair par le vin). – ⟦Ut animum… transferrem…⟧ Hébr. : tandis que mon cœur me conduirait avec sagesse. Salomon se proposait donc de chercher le bonheur dans les festins joyeux et somptueux, mais à la condition, nettement formulée et arrêtée énergiquement, de laisser, même alors, une entière hégémonie à l’esprit sur les sens, pour empêcher le plaisir de dégénérer en orgie. – ⟦Devitaremque…⟧ L’hébreu dit au contraire : Et de vers. 6 ; Neh. III, 15 ; Cant. IV, 8 et VIII, 11 ; Jer. III, 7). Il en avait non seulement tout à côté de Jérusalem, près de la fontaine de Siloé, mais jusque dans le Liban et sur l’Hermion. – ⟦Cuncti generis arboribus⟧. Hébr. : des arbres de tout (genre de) fruit. Voyez, Cant. IV, 13-15, et XVI, 2 ; Eccl. XXIV, 17-23, l’énumération des principaux de ces arbres. – ⟦Extruxi… piscinas⟧ (vers. 6). Il est bien probable que trois d’entre elles subsistent encore, sous le nom de réservoirs ou vasques de Salomon, au lieu dit El Bouraq, dans la vallée d’Urtés, au sud-ouest de Bethléem (Atlas géogr. de la Bible, pl. XVI). Une colline voisine est nommée Petit-Paradis. Comp. Josèphe, Ant., VII, 7, 3. – Silvam lignorum… Hébr. : la forêt produisant (à la lettre : faisant germer) des arbres. – Possedi servos… (vers. 7). D’après l’hébreu : J’achetai. Par opposition aux esclaves nés dans la maison de leur maître, qui formaient une catégorie à part (Gen. XIV, 14 ; XV, 3, etc. : les « vernæ » des Latins, les οἰκογενεί ; des Grecs) et que l’hébreu mentionne très expressément (J’eus des enfants de la maison ; Vulg. : multamque familiam habui). Après l’exil de Babylone, les descendants des « serviteurs de Salomon » formaient encore une classe spéciale au milieu du peuple juif. Cf. Esdr. II, 57-58. – Armenta… greges. C.-à-d. des troupeaux de gros et de menu bétail (bœufs et chameaux, moutons et chèvres). – Ultra omnes qui… ante me. Sur cette formule, voyez I, 16 et la note. Le troisième livre des Rois, IV, 22 (comp. V, 3), nous donne quelque idée du grand nombre des troupeaux de Salomon. – Coacervavi… argentum… Comp. III Reg. IX, 28 ; X, 15 et ss. – Substantias regum : le tribut des rois vassaux et les présents d’autres monarques. Cf. III Reg. V, 1 ; IX, 14 ; X, 2, 15 ; Ps. LXXI, 10. – Proviensarum. Probablement les douze districts de l’empire de Salomon. Cf. III Reg. IV, 7 et ss. – Cantatores et cantatrices. Il ne s’agit pas ici des chœurs de la musique sacrée, mais de chanteurs et de chanteuses ordinaires, qui jouaient dès lors un rôle important, souvent très profane, dans les fêtes et les festins. Cf. Is. V, 11-12 ; XXIII, 6 ; Am. VI, 5 ; Eccl. IX, 4 ; XXXII, 5-6 ; XLIX, 9. David avait déjà connu ce grand luxe (cf. II Reg. XIX, 35). – Delicias filiorum hominum. « Euphémisme (probable) pour désigner les plaisirs sensuels. » – Scyphos et urceos… ad… fundenda. L’hébreu n’a que deux mots pour représenter cette ligne entière : iiddah v’iddōf ; c.-à-d. un substantif employé d’abord au singulier et répété au pluriel. Malheureusement, ce nom n’est employé qu’en ce seul endroit de la Bible, et il est impossible d’en déterminer le véritable sens, car déjà les anciennes versions diffèrent notablement les unes des autres à son sujet. Les LXX et le syriaque : des échansons des deux sexes. Aquila : une coupe et des coupes (à peu près comme la Vulgate, qui paraphrase), c.-à-d. des coupes en grand nombre. Le Targum : des bains et des maisons de bains. Selon d’autres : des instruments de musique ; ou bien, des monceaux (de richesses). D’après la plupart des interprètes modernes : des concubines. Suivant d’autres : une multitude et des multitudes (de délices). Il est moralement impossible de choisir parmi tant d’avis divergents ; le dernier sentiment a pourtant nos préférences. – Supergressus sum… omnes… (vers. 9). Comp. le vers. 7 et 1, 16. Supériorité universelle de Salomon sur ses prédécesseurs. Le mot opibus manque dans l’hébreu, où on lit : Je devins grand et toujours plus grand. – Sapientia quoque… L’Ecclésiaste avait donc tenu sa résolution de ne se livrer aux joies terrestres qu’avec une certaine modération ; il ne s’était jamais laissé asservir par ses passions. Les jouissances avaient été pour lui des expériences qu’il s’il s’était avec une sorte d’impartialité intellectuelle. Voyez le vers. 3, et le commentaire. – Omnia quæ desideraverunt… (vers. 10). Résumé euphatique de tout cet alinéa. Pas le moindre sacrifice, pas le moindre renoncement. Nous saurons dans un instant quel fut le résultat ; du moins, l’expérience avait été aussi complète que possible. – Oblectaret se in his… Hébr. : Car mon cœur prenait plaisir à tout mon travail ('amōl ; voyez I, 3 et la note). Le « travail » de l’Ecclésiaste est celui qui a été mentionné aux vers. 4-6, et I, 13a, 16-17 ; le plaisir qu’il en retirait était donc très honnête et légitime, mais tellement insuffisant, qu’il ne pouvait procurer le vrai bonheur. Cette joie spéciale sera plusieurs fois signalée dans la suite du livre (cf. vers 26 ; III, 22 ; v, 18-19 ; IX, 9). – Et hunc ratus sum… Plus brièvement dans le texte primitif : Car c’est là la part qui m’en est revenue. L’équivalent hébreu de partem est héleu, mot que nous retrouverons au vers. 21, et III, 22 ; v, 18 ; IX, 9, etc."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Le résultat final : Il y a encore moins de satisfaction à poursuivre les jouissances terrestres qu’à rechercher la science. – Cumque me convertissem… Hébr. : Et j’ai considéré, moi, toutes mes œuvres… Coup d’œil rétrospectif, quand l’expérience fut jugée complète, afin de recueillir les résultats. – Et ad labores in quibus frustrat… L’hébreu est moins explicite : Et le travail (ámâti) que j’avais accompli (âmalti) pour les exécuter. – Vidi. Et voici dit l’hébreu d’une manière pittoresque. C’est le total, la balance de ses comptes, que Salomon annonce solennellement ainsi. – Nihil permanere… Hébr. : Et il n’y a pas de profit sous le soleil."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "2° Vanité de la sagesse, puisque le sage et l’insensé ont une fin identique. II, 12-17."
+    ],
+    [
+     "",
+     "Transiet. Hébr. : Je me suis tourné. Nouvelle phase d’études et d’expériences. – Errôres. D’après l’hébreu, la sottise (comme plus haut, I, 17). – Quid est (le verbe inquam n’est pas dans l’hébreu) homo ut… regem… ? Selon la Vulgate, ce roi qui a créé l’homme et que l’homme est incapable de suivre, ne peut être que Dieu lui-même, dont nous ignorons les secrets et les volontés, « s’il ne daigne lui-même nous les révéler. » L’hébreu exprime vraisemblablement une autre pensée : Car que (fera) l’homme qui viendra après le roi ? Ce qu’on a déjà fait. « Le roi, » c’est Salomon lui-même. Or si ce prince, placé dans des conditions si favorables pour étudier la sagesse et la folie, n’a pu obtenir que des résultats négatifs, très incomplets, il est peu probable que d’autres réussissent après lui à mieux trancher le problème. – Et vidi quod tantum… Voici du moins un avantage réel et positif de la sagesse. Hébr. : Il y a profit dans la sagesse plus que dans la folie. – Quantum… lux a tenebris. Belle comparaison, qui dit beaucoup. Elle est aussitôt développée. – Sapientis oculi… (vers. 14). Locution proverbiale, très pittoresque, pour signifier que le sage sait user de ses yeux, et qu’il regarde ce qui a lieu autour de lui, et non pas, comme l’insensé, ce qui se passe au bout du monde (cf. Prov. XVII, 24b) ; aussi marche-t-il en pleine lumière, tandis que l’insensé est dans les ténèbres. – Et didici… Hébr. : Et j’ai vu ; ce qui dit plus. – Unus utriusque… interitus. Littéralement dans l’hébreu : Un sort unique arrive à eux tous. Mais la Vulgate donne bien le sens du mot miqreh, que nous retrouverons au vers. 15 (occasus de notre version latine), et plus loin, III, 19 ; IX, 2, 3 : Il s’agit vraiment de la mort. L’Ecclésiaste, qui avait découvert un fait consolant (vers. 13), en voit un autre qui le désolé : « la sagesse vaut mieux que la folie ; oui, mais pour combien de temps ! » – Et dixi in corde… (vers. 15). Conclusion qu’il a tirée du second fait. – Si unus et stulti et meus… Lui, qui était alors le sage par excellence, mis par la mort sur le même rang que le dernier des insensés ! – Quid mihi prodest quod… ? Dans l’hébreu, avec beaucoup de force : Pourquoi donc ai-je été trop sage ? C. à-d. quel profit ai-je retiré de ma grande sagesse ? – Locutusque… animadverti… La Vulgate a souvent, dans ce livre, une tendance à paraphraser. Hébr. : Et j’ai dit en mon cœur que cela aussi est vanité. – Non enim memoria… (vers. 16). Autre aspect de la question : le sage est oublié aussi bien que le sot. Sans doute le souvenir de quelques hommes particulièrement illustres surnage dans cet océan de l’oubli ; mais cette rare exception ne fait que confirmer la règle. – Et futura tempora… Cf. I, 11. Traduction probable de l’hébreu : Comme autrefois (aux temps passés), ainsi dans les jours à venir, tout est oublié. Selon d’autres : Parce que dans les jours à venir tout aura été depuis longtemps oublié. – Moritur… Dans l’hébreu, exclamation douloureuse qui met la pensée en relief : (Oh !) comme le sage (au lieu de doctus) meurt aussi bien que l’insensé (au lieu de indoctus) ! – Idcirco tæduit me, l’hébreu dit plus fortement encore : C’est pourquoi j’ai haï la vie. – Videntem mala… Hébr. : Car l’œuvre qui est exécutée sous le soleil est mauvaise pour moi. C.-à-d. : Tout ce qui se passe ici-bas me déplaît souverainement."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "3° Autre vanité des richesses : on acquiert péniblement des biens qu’on doit laisser à un héritier inconnu. II, 18-23."
+    ],
+    [
+     "",
+     "Omnem industriam… laboravi. Nouvelle amplification de la Vulgate. Suivant l’hébreu : Tout mon travail ('ámát) que j’ai accompli sous le soleil. Travail pénible, comme le marque toujours cette expression. – Après ce trait général, l’Ecclésiaste passe au point spécial qu’il veut maintenant examiner : habiturus heredem… Dans l’hébreu : (Le fruit de mon travail) que je dois laisser à l’homme qui sera après moi (qui me succédera). – Quem ignoro utrum… Mieux, avec une interrogation énergique : Et qui sait s’il sera sage ou insensé ? Salomon pensait sans doute avec quelque appréhension à son fils Roboam, dont les défauts causèrent plus tard tant de mal à Israël. – Dominabitur laboribus meis. Un héritier est maître absolu de ce qu’on lui a légué ; il peut en user et en abuser à sa guise. Cette réflexion préoccupe et assombrit souvent les riches ; cf. Ps. xxxviii, 7 ; Luc. xii, 20, etc. – In laboribus… quibus desudavi… Hébr. : Tout mon travail (encore 'ámát) que j’ai accompli et où je me suis montré sage. Comp. les vers. 4-6. – Unde cessavi, renuntiavitque… Dans l’hébreu : Et je me suis tourné à faire désespérer mon cœur au sujet de tout le travail ('ámát) que j’avais accompli sous le soleil. Salomon ne dissimule pas ses regrets très douloureux. – Nam cum alius… (vers. 21). Dans sa tristesse, il revient une autre fois sur le fait qui l’avait causée. Hébr. : Tel homme (c’est lui-même dans le cas présent) a travaillé avec sagesse, avec science et avec succès (Vulg. : in sollicitudine), et il doit laisser sa part (sa fortune) à un homme qui n’y a pas travaillé. – Là-dessus, le refrain lugubre : Et hoc… vanitas… – Quid enim proderit… (vers. 22). Toujours le développement de la même pensée. L’Ecclésiaste ne craint pas les répétitions de ce genre. – Cuncti dies ejus… (vers. 23). Remarquable portrait de ceux qui travaillent perpétuellement et péniblement, en vue de s’enrichir ; leurs préoccupations sont incessantes (nec per noctem…)."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "5° En quoi consiste le bonheur pour l’homme. II, 24-26."
+    ],
+    [
+     "",
+     "Nonne melius est… ? L’hébreu n’a pas ici d’interrogation : il n’y a de bonheur pour l’homme qu’à manger et à boire… Les mots ostendere bona… de laboribus suis, et surtout hoc de manu Dei…, déterminent nettement le sens de cette assertion, et montrent qu’elle n’a rien que d’honnête et de noble, puisqu’elle se rapporte à des joies qui, d’une part, sont le fruit d’un rude labeur, et qui, d’autre part, proviennent de Dieu lui-même, puisque c’est de sa main aimable que l’homme laborieux les reçoit. – Quis ista devorabit… ? Comme au vers. 12 (voyez la note), appel de l’Ecclésiaste à sa propre expérience. Mieux que personne il est en droit d’affirmer que telle est l’essence du bonheur humain, puisque, plus que personne, il sait ce qu’il en est. Suivant les LXX et le syriaque : Qui peut manger et avoir du plaisir sans lui (sans Dieu) ? – Homini bono… (vers. 26). Par conséquent, à l’homme qui lui plaît par sa conduite fidèle. – Dedit Deus… lætitiam. C’est le développement de la parole « hoc de manu Dei » (vers. 24). – Peccatori autem… Contraste, pour mieux faire ressortir le gouvernement moral de Dieu et sa parfaite justice. – Curam superfluam… Cet adjectif n’est pas dans l’hébreu, où on lit : le souci d’amasser et d’entasser (ut addat…). – Et tradat ei… Grande punition du pécheur : il croit travailler et s’enrichir pour lui-même et pour ses descendants ; mais Dieu livre son héritage aux bons. Cf. Job, xxvii, 16-17 ; Prov. xiii, 22 ; xxviii, 8, etc. – Et hoc… : non seulement 1- dernier trait, relatif aux pécheurs, mais tout l’ensemble du vers. 26, puisque, d’après l’enseignement de ces deux premiers chapitres, pour les bons eux-mêmes la sagesse, le succès et la joie ne sont que vanité. – Cassa sollicitudo… Hébr. : pâture de vent."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/3": {
+   "1": [
+    [
+     "",
+     "SECTION II. – L’HOMME EST IMPUISSANT À ACQUÉRIR LE BONHEUR PAR SES PROPRES EFFORTS. III, 1-V, 19."
+    ],
+    [
+     "",
+     "1° Limites que la dépendance perpétuelle dans laquelle l’homme vit met à son bonheur. III, 1-9."
+    ],
+    [
+     "",
+     "CHAP. III. – 1. Le thème. – Omnia. Quoique cette expression soit très générale, elle désigne surtout ici les événements de la vie humaine, comme on le voit par les vers. 2-8. – Tempus. L’hébreu emploie le mot rare s’mân, saison, période (χρόνος des Grecs). – Et suis spatiis transeunt… Paraphrase. Dans l’hébreu : Et un temps (si) : temps déterminé ; occasion, le xxi-pô ; des Grecs) pour toute chose sous le ciel. Ainsi, partout dans les choses humaines, un ordre établi par Dieu, et qui gêne nécessairement les aspirations de l’homme vers le bonheur."
+    ],
+    [
+     "",
+     "La première, c’est que l’injustice règne partout ici-bas ; la seconde, c’est que l’homme finit comme la brute. Objections que l’Ecclésiaste se pose à lui-même, et qu’il résout partiellement en cet endroit, et plus loin d’une manière complète."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Développement du thème par quelques exemples. Toutes les actions de l’homme sont soumises aux lois du temps et de ses mutations perpétuelles. Ce passage entier est aligné en vers dans l’hébreu, sur deux colonnes distinctes. Voyez aussi notre Biblia sacra, p. 699 et 700."
+    ],
+    [
+     "",
+     "Les exemples sont au nombre de vingt-quatre, et groupés deux à deux, le premier étant d’ordinaire en opposition directe avec le second. On a vainement cherché, pensons-nous, un ordre logique dans le tableau qui nous est ainsi présenté. Les faits sont jetés un peu pêle-mêle. « L’auteur s’ingénie, semble-t-il, à mélanger dans son énumération les faits importants et insignifiants de la vie humaine, comme naître et mourir, coudre et découdre ; les actions libres et les accidents involontaires, comme danser et perdre son bien ; les sentiments individuels et intimes, les actions sociales et publiques, comme aimer et haïr, faire la guerre et la paix ; comme pour montrer que la direction divine atteint la vie humaine dans sa totalité absolue, les détails les plus minimes aussi bien que les événements les plus importants. » (Motais, h. l.) – Premier groupe : la vie de l’homme dans son début et dans sa fin : tempus nascendi… (hébreu : d’enfanter), moriendi ; par conséquent, l’existence humaine tout entière. – Second groupe : tempus plantandi,… evellendi… Les deux points extrêmes de la vie des plantes auxquelles l’homme s’intéresse. – Troisième groupe : encore la vie humaine, violemment brisée, ou habilement préservée (tempus occidendi, … sanandi). – Quatrième groupe : deux exemples analogues, empruntés aux œuvres de l’homme (destruendi, ædificandi). – Cinquième et sixième groupe : la douleur (flendi) et la joie (ridendi), avec leurs manifestations extérieures (plangendi, saltandi). – Septième groupe. Les mots spargendi lapides sont un peu vagues et ont été diversement interprétés ; il s’agit probablement des pierres nuisibles qui encombrent parfois les vignes ou les champs, et que l’on a soin d’enlever. D’autres fois, on les réunit pour en faire des murailles (colligendi). – Huitième groupe : jouir de la douce présence de ceux que l’on aime (tempus amplexandi) ; la cruelle absence (longe fieri…). – Neuvième groupe, relatif aux biens de ce monde, que l’on acquiert ou que l’on perd (acquirendi…). – Dixième groupe, qui se rattache étroitement au précédent : tempus custodiendi,… abjiciendi. – Onzième groupe. Scindendi : probablement, déchirer ses vêtements en signe de deuil (cf. Gen. xxxvii, 29, 34, etc. ; II Reg. 1, 2, 11, etc.). – Douzième groupe : tacendi, loquendi. – Treizième groupe : deux sentiments intimes (dilections, et odit). – Quatorzième groupe : ces mêmes sentiments, manifestés en grand (belli, pacis)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Conclusion. – Quid… amplius… ? Quel profit y a-t-il pour l’homme en tout cela ? Cette question désolée (cf. I, 3) est très bien placée à la suite de cette longue nomenclature, qui montre jusqu’à quel point l’homme est, pour ainsi dire, enchaîné par le plan divin. « Est-ce que cette pensée même, qu’il y a un temps propice pour chaque action, n’accroît pas la difficulté de ses actes ? Qui donc peut être sûr d’avoir rencontré le temps propice ? »"
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "2° Notre bonheur dépend donc beaucoup plus de Dieu que de nous-mêmes. III, 10-15."
+    ],
+    [
+     "",
+     "Les desseins de Dieu sont insondables. – Vidi afflictionem. Plutôt le travail, l’occupation pénible (’inyân ; cf. I, 13). – Cuncta fecit bona… Hébr. : Il a tout fait bien en son temps. Allusion à l’histoire de la création, et à la beauté parfaite des œuvres de Dieu (Gen. I, 31). – Mundum… disputationi… D’après la Vulgate, « le Seigneur a livré le monde aux recherches et à la dispute des hommes ; il se joue de leurs efforts, il leur cache ses secrets, il leur dérobe la connaissance de ses vues et de ses desseins. » (Calmet, h. I.) L’hébreu exprime un autre sens, encore plus relevé : Il a aussi mis l’éternité (l’ôlâm) dans leur cœur ; c.-à-d. que Dieu a donné à l’homme, comme horizon suprême, la grande pensée de l’éternité, pour lui servir de frein et l’aider à pratiquer la vertu. Ainsi comprise, « cette sentence relative au désir de l’éternité, placé au cœur de l’homme, est une des paroles les plus profondes de l’Ecclésiaste. » Cependant divers exégètes anciens et modernes traduisent le mot l’ôlâm par « monde », comme la Vulgate, et de là une modification importante dans le sens de l’hébreu : Dieu a rendu l’homme sensible aux beautés de l’univers, pour qu’elles le conduisent au Créateur. Cette interprétation nous plaît moins. – Ut non inveniat… L’hébreu signifie probablement : Bien que l’homme ne puisse comprendre toute l’œuvre de Dieu."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Idée du bonheur humain (vers. 12-13) : mais ce bonheur dépend du plan divin, qui est immuable, et qui inspire plutôt la crainte (vers. 14-15). – Quod non esset melius… Hébr. : (J’ai vu) qu’il n’y a pas de bonheur pour eux (les hommes). – Facere bene… Bien faire, au sens moral de cette expression. La vertu est un des premiers éléments du bonheur. Selon quelques commentateurs, dont nous n’adopterions pas aussi volontiers le sentiment : se procurer du bien-être. – Omnis… qui comedit… Comp. II, 10ᵇ et surtout 24 (voyez la note). – Didici quod… (vers. 14). Cette sage modération dans le bonheur est recommandée à l’homme par l’immutabilité de l’ordre que Dieu a établi dans les choses humaines. Les œuvres divines sont perpétuelles (perseverent…), et parfaites (non possumus… addere…) ; mais cela même gêne notre liberté, puisque nous sommes forcés d’obéir, et que nous ne pouvons pas chercher notre bonheur en dehors des plans de Dieu. – Quæ fecit. Mieux : il a fait cela (il agit ainsi) pour qu’on le craigne. Effet moral d’une très haute importance. Ce sera la leçon finale du livre (cf. XII, 13). – Quod factum est… (vers. 15). Hébr. : Ce qui a été existait auparavant (au lieu de permanet). – Deus instaurat… Littéralement dans l’hébreu : Dieu recherche (pour le juger) ce qui a été mis en fuite (ce qui est passé). C.-à-d. qu’« il y a une connexion entre les événements passés, présents et futurs, et qu’elle consiste dans la justice de Dieu, qui contrôle tout ». D’après la Vulgate, nous n’aurions guère ici qu’une répétition de 1, 9."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "3° Deux anomalies très graves du gouvernement divin. III, 16-22."
+    ],
+    [
+     "",
+     "Le règne universel de l’injustice. – ⟦Vidi sub sole…⟧ Autre expérience personnelle et douloureuse. Comp. le vers. 10. – ⟦In loco judicii… justitiæ…⟧ C.-à-d. sur le siège même des juges, dans les tribunaux. – ⟦Dixi in corde meo…⟧ Explication de ce désordre moral, qui occasionne tant de souffrances. – ⟦Justum et impium judicabit…⟧ Dieu rectifiera un jour, en tant que juge suprême, ce qu’il y a de choquant dans ce fait. Il s’agit évidemment du jugement qui attend l’homme après sa mort ; ce qui implique que l’âme est immortelle. – ⟦Tempus omnis rei tunc…⟧ Hébr. : Car il y a là (c.-à-d. auprès de Dieu, dans l’autre vie) un temps pour toute chose et pour toute œuvre."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "L’homme a la même fin que l’animal. Cela signifie, d’après le contexte, non pas que l’homme périt comme la bête, mais qu’il partage avec elle sur bien des points « les conditions de l’animalité ». – ⟦Ut probaret illos…⟧ Dieu met à dessein de longs délais à l’exécution de ses jugements (vers. 16-17) et ne redresse pas sur-le-champ tous les désordres moraux, afin d’éprouver ainsi les hommes. – ⟦Ostenderet similes… bestiis.⟧ Et pour (qu’ils puissent) voir qu’ils sont des bêtes, eux, pour eux-mêmes, dit l’hébreu avec une grande vigueur. Des misères de tout genre montrent à l’homme sa faiblesse tout animale. – ⟦Ideirco.⟧ La particule « etenim » rendrait mieux le sens de l’hébreu ; Salomon poursuit sa démonstration. – ⟦Unus interitus.⟧ Hébr. : une seule destinée (⟦miqreh⟧). Cf. II, 14 et la note. Toutefois c’est bien de la mort qu’il est ici question. – ⟦Æqua… conditio.⟧ L’hébreu répète le mot ⟦miqreh⟧ : une même destinée pour eux. – ⟦Similiter spirant.⟧ Hébr. : Ils ont tous un même souffle (le souffle vital). – ⟦Cuncta subjacent…⟧ L’hébreu dit simplement : Car tout est vanité. – ⟦Omnia… ad unum locum⟧ (vers. 20). Dans la poussière du tombeau, ainsi qu’il est immédiatement ajouté : ⟦de terra… in terram…⟧ Allusion évidente à l’origine des animaux et de l’homme (Gen. I, 24-25 ; II, 7), comme aussi à la sentence prononcée contre Adam après sa faute (Gen. III, 19). – ⟦Quis novit…⟧ Ces mots n’expriment pas une ignorance absolue, mais seulement une science imparfaite. Il est tout à fait certain, d’après le vers. 17, et beaucoup plus encore d’après xii, 7, que Salomon admettait une âme immortelle. La conjonction si manque d’ailleurs dans l’hébreu, où nous lisons : Qui connaît le souffle des fils de l’homme, qui monte en haut, et le souffle de la bête, qui descend en bas, lui, vers la terre ? Un tel langage établit plutôt une très grande différence entre l’âme de l’homme et celle des bêtes, et semble même affirmer nettement la permanence de la première. Cependant nous devons tenir compte des principales versions anciennes (les LXX, le chaldéen, le syriaque), qui traduisent comme la Vulgate. En toute hypothèse, le doute de l’Ecclésiaste, s’il existait, ne porte que sur « le mode de survivance », dont on ignorait alors les conditions."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Conclusion : un certain bonheur est possible pour l’homme, malgré tant de maux et d’ignorances. – Nihil esse melius… Hébr. : Et j’ai vu qu’il n’y a rien de bon pour l’homme, si ce n’est… – Lætari… in opere suo : trouver ce bonheur dans son travail et dans ses œuvres. Comp. le vers. 13 et II, 24. – Post se futura… C.-à-d. ce que deviendra, après la mort de chaque individu, le fruit péniblement acquis par ses travaux. Cf. II, 19 ; VI, 12."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/4": {
+   "1": [
+    [
+     "",
+     "4° Autre observation douloureuse de l’Ecclésiaste : l’oppression règne partout. IV, 1-3."
+    ],
+    [
+     "",
+     "CHAP. IV. – 1-3. Circonstance qui nuit considérablement au bonheur de l’homme. Cf. III, 16. Grand et terrible mystère. – Calumnias. D’après l’hébreu : les oppressions. Il n’est point dit en termes exprès que ces violences avaient lieu dans le royaume de Salomon ; ce que décrit l’Ecclésiaste convient à son temps d’une manière générale, et s’applique tout aussi bien aux contrées païennes qu’aux terres israélites. D’ailleurs, quoique le monarque ait été, dans l’ensemble, bon pour ses sujets, il n’était pas possible que ses nombreux officiers fussent parfaits, d’autant plus qu’ils eurent à lever d’énormes impôts afin de subvenir aux immenses dépenses du prince, et l’abus dut se glisser là facilement. Cf. III Reg. XII, 4 ; II Par. II, 17-18, et VIII, 7-15. – Lacrymas innocentium. Détail tragique. Le suivant, neminem consolatorem, répété deux fois de suite (auxilio destitutos), l’est encore davantage. Ce manque de toute consolation dans leurs souffrances est, pour les malheureux, « la goutte la plus amère de leur calice. » Cf. Ps. LXVIII, 21 ; Jer. XVI, 7 ; Thron. I, 2. – Laudavi magis mortuos… C’est la pensée qui animait Job dans son désespoir (III, 11 et ss.). – Et feliciorem… qui nondum… Comp. Job, III, 16, et x, 18 ; Jer. XX, 14, etc."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "5° Le succès, jalousé, produisant la paresse : autre grande vanité. IV, 4-6."
+    ],
+    [
+     "",
+     "Envie que l’on porte souvent au succès. – Rursum contemplatus… D’après l’hébreu : Et j’ai vu que tout travail et tout succès dans l’activité (Vulg. : industrias). – Patere invidiæ. Hébr. : n’est que jalousie de l’homme envers son prochain ; c.-à-d. se résume dans la jalousie. Le succès de l’un produit l’envie de l’autre ; de là, souffrances des deux parts, et, finalement, vanité d’une chose qui, quoique excellente en soi, produit des résultats si fâcheux."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La paresse, folle conséquence de cette basse envie. – Stultus : l’homme sans principes et sans but, qui mène une vie à moitié animale. – Complicat manus… Attitude caractéristique du paresseux dans la Bible ; cf. Prov. VI, 10, et XXIV, 33. – Comedit carnes… Plusieurs commentateurs prennent cette locution au figuré, et supposent qu’elle signifie « être réduit à une extrême indigence », réduit, pour ainsi dire, à manger sa propre chair ; mais il semble préférable de lui laisser son sens littéral. Le paresseux en question, qui, du reste, se contente de peu, satisfait pleinement ses désirs, puisqu’« il mange sa viande », tandis que le sage dont on a tracé le portrait (vers. 4) a une existence très amère. – Dicens manque dans l’hébreu. C’est une excellente introduction aux paroles par lesquelles l’insensé excuse sa paresse ; peut-être aux paroles de Salomon lui-même, qui recommanderait ainsi le repos, une vie tranquille dans la médiocrité, de préférence aux tristesses du succès jalousé. – ⟦Melior… pugillus⟧. Littéralement dans l’hébreu : une paume, c.-à-d. ce qui remplit le creux de la main. Expression proverbiale, qui signifie : peu de chose. – ⟦Cum requie⟧. Hébr. : (Une main pleine) de repos. – ⟦Plena utraque manus…⟧ Hébr. : Les deux poings pleins de travail et de pâture de vent."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "6° Vanité et tristesse de la vie pour l’homme solitaire. IV, 7-12."
+    ],
+    [
+     "",
+     "Transition. – ⟦Reperi… aliam vanitatem⟧. Autre tableau dramatiquement tracé, et autre vanité des efforts humains : un homme riche qui est seul au monde."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Le fait : tristesse de l’isolement, fût-il accompagné d’une grande fortune. – ⟦Unus est⟧. L’homme en question est absolument seul. – ⟦Secundum non habet⟧. On suppose qu’il n’a ni ami, ni proche parent (⟦non filium, non fratrem⟧). – ⟦Et tamen laborare…⟧ C’est donc uniquement l’amour du lucre qui le pousse à augmenter constamment ses richesses. – ⟦Nec satiantur…⟧ Trait caractéristique de la cupidité. « Crescit amor nummi quantum ipsa pecunia crescit. » – ⟦Nec recogitat dicens⟧. Ces mots manquent dans l’hébreu, qui cite brusquement, sans transition, le petit monologue de l’avare : ⟦Cui laboro, et fraudo…⟧ Réflexion aussi juste que douloureuse. Cf. II, 18-19."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Les avantages de l’union : elle produit la force et le bonheur. – ⟦Melius… duos esse…⟧ Principe général (vers. 9), qui est ensuite commenté par de frappants exemples (vers. 10-12). Les auteurs classiques insistent pareillement sur cette idée. Comparez, entre autres, Homère, II, x, 224-226. – ⟦Emolumentum societatis…⟧ Plutôt, d’après l’hébreu : profit de leur travail. – ⟦Si unus ceciderit…⟧ Premier exemple, qui paraît emprunté, ainsi que les deux autres, à la vie des voyageurs. – ⟦Fulcietur⟧. Hébr. : il sera relevé. – ⟦Et si dormierint…⟧ (vers. 16). Second exemple. « Dormant ensemble en plein air par une nuit froide, sous la même couverture, ou dans une maison dont les fenêtres, non vitrées, laissent passer les courants d’air, deux amis se tiennent chaud mutuellement, tandis que l’un d’eux, reposant seul, aurait grélotté tout misérable. » – ⟦Si quispiam prævaluerit…⟧ (vers. 12). C’est un voleur en embuscade : il triompherait peut-être aisément d’un seul voyageur ; mais il ne pourra rien contre deux. Le Talmud résume ces trois exemples en disant : Un homme sans compagnon est comme la main droite sans la gauche. – ⟦Funiculus…⟧ Beau proverbe, souvent cité pour démontrer les avantages de l’union. – ⟦Triplex⟧ : un cordon formé de trois fils tissés ensemble. Trois est un chiffre rond pour signifier « plusieurs »."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "7° Une grande misère de la vie sociale, ou vanité de la prospérité, même sur le trône. IV, 13-16."
+    ],
+    [
+     "",
+     "Les deux rois. Sorte de parabole, pour exprimer l’idée avec plus de force. – Puer. L’hébreu yéled peut désigner un jeune homme (cf. Gen. XXXVII, 30), et c’est ici le cas. – Rege sene et stulto. Antithèse : des deux rois, l’un est jeune et pauvre, l’autre âgé et insensé. – Qui nescit prævidere. Hébr. : qui ne sait pas être averti, c.-à-d. qui refuse de se laisser conseiller. – Quod de carcere… Plus clairement dans l’hébreu : Car il sort (il peut arriver que le jeune homme sorte) de la prison pour régner. Allusion probable à l’histoire de Joseph. Cf. Gen. XLI, 14 et ss. – Et alius, natus… D’après l’hébreu, qui n’a pas le mot alius, il s’agit toujours du jeune roi, dont on raconte la remarquable destinée. Littéralement : Quoique dans son royaume il soit né pauvre. C.-à-d. qu’il devient roi dans le pays même où il était né pauvre et misérable."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Conduite des sujets de ces deux rois. – Vidi cunctos viventes… Hyperbole, pour désigner toute la population du royaume. – Cum ad lessonie secundo : second, relativement au vieux roi dont le jeune homme est le successeur. Ce n’est pas un troisième personnage qui est mis au scène, comme on l’a parfois pensé. Les sujets de ce nouveau roi l’accueillent avec un joyeux amour au début de son règne ; l’Ecclésiaste nous les montre saluant d’une manière empressée le « soleil levant ». – Infinitus numerus… D’après l’hébreu, c’est encore la longue procession du peuple qui défile, accompagnant son jeune monarque : Il n’y avait pas de fin à tout ce peuple, à la tête desquels il était. – Mais il n’en sera pas toujours ainsi : qui postea futuri… non latabuntur… ; la génération suivante aura déjà oublié, ou du moins n’aimera point ce prince, accueilli et fêté d’abord avec tant d’enthousiasme. D’où la conclusion trop légitime : sed et hoc vanitas…"
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "8° Vanité de la religion que ne règle pas la crainte de Dieu. IV, 17-V, 6."
+    ],
+    [
+     "",
+     "Introduction. – Custodi pedem… C.-à-d. : prends garde à ce que tu vas faire ; étudie tes moindres démarches, car elles ont alors une gravité exceptionnelle. – Ingrediens domum Dei. Lorsqu’on va au temple pour y immoler un sacrifice ou pour y prier, se bien rappeler, en y entrant, qu’il est « la maison de Dieu ». – Appropinqua ut audias. Comme en d’autres passages, le verbe « écouter » a ici le sens d’obéir. L’hébreu coupe autrement la phrase, de manière à rendre la pensée plus claire et plus coulante : Approche-toi (du temple) plutôt pour écouter que pour offrir le sacrifice des insensés. – Melior… obedientia… Sentence tout évidente, et répétée plusieurs fois dans les saints Livres. Cf. I Reg. XV, 22 ; Os. VI, 6, etc. – Stultorum victimæ. Dieu a nécessairement en horreur les sacrifices qui lui sont offerts avec de mauvaises dispositions. Comp. le Ps. XLIX, et Prov. XXI, 27. – Nesciunt quid… Mieux, peut-être : Ils ne se soucient pas de mal faire. Ou bien : Leur ignorance les conduit à mal faire."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/5": {
+   "1": [
+    [
+     "",
+     "La division des chapitres est très imparfaite ici. Le chap. v aurait dû commencer en cet endroit ; la forme du langage ne le demande pas moins que le fond des choses. Le soliloque des premières pages est momentanément interrompu : pendant quelques versets (jusqu’à v, 8), l’Ecclésiaste s’adresse directement à chacun de ses auditeurs."
+    ],
+    [
+     "",
+     "CHAP. V. – 1-2. Ce n’est pas la longueur des prières qui les rend agréables à Dieu. – ⟦Ne temere quid…⟧ L’Ecclésiaste accompagne dans le vestibule du temple le personnage qu’il a mis en scène, et il lui fait d’importantes recommandations, relatives d’abord à ses prières (les mots ⟦loquaris⟧ et ⟦sermonem⟧, ont ici cette signification spéciale), qui doivent demeurer graves et calmes. – ⟦Deus… in cælo…⟧ Le suppliant ne doit oublier ni la grandeur de Celui qu’il invoque, ni sa propre petitesse (⟦tu super terram⟧). Antithèse présentée d’une manière saisissante. – ⟦Sint pauci sermones…⟧ par respect pour le Seigneur. Voyez le conseil analogue de Jésus-Christ, Matth. VI, 7. « Les paroles de l’homme devraient toujours être peu nombreuses en présence de Dieu, » dit semblablement le Talmud. – ⟦Multas curas sequuntur…⟧ Comparaison pour expliquer la pensée. Nuance dans l’hébreu : Le songe naît de la multitude des affaires. C’est là un phénomène psychologique très exact : les préoccupations, les soucis troublent le sommeil et engendrent les songes pénibles. « Peinture fidèle de l’adorateur qui déverse une multitude de désirs dans une multitude de paroles ; ses prières sont celles d’un homme qui rêve. »"
+    ],
+    [
+     "",
+     "Tableau remarquable et l’un des plus beaux qui existent sur ce sujet si souvent traité."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Prudence et loyauté dans les vœux. Règles pleines de sagesse, déjà formulées par Moïse, Deut. XXIII, 22-24. – ⟦Si… vovisti Deo. Pieux et antique usage. Cf. Gen. XXVIII, 20 ; Jud. XI, 30 ; 1 Reg. XIV, 24, etc. – Displicet… promissio.⟧ L’hébreu est plus concis : Car il n’aime pas les insensés. – ⟦Melius… non vovere quam…⟧ En effet, d’une part, on est parfaitement libre de ne pas faire de vœux ; de l’autre, c’est se moquer de Dieu que d’en faire sans les tenir. – ⟦Ut peccare facias…⟧ par des promesses inconsidérées. Tels les vœux de Jcipité, de Saül, etc. – ⟦Carnem⟧ représente ici tout l’être humain, gâté par la faute originelle. Comp. Gen. VI, 3, et les épîtres de saint Paul. – ⟦Coram angelo.⟧ Selon les interprètes juifs : l’ange du temple, ou de l’autel. Plutôt le prêtre, d’après l’opinion la plus commune et la plus probable. – ⟦Non est providentia.⟧ C.-à-d. : Je n’avais pas prévu. Plus clairement dans l’hébreu : C’est une erreur. On s’est engagé par vœu à offrir tel genre de sacrifice ; puis, le moment venu de tenir la promesse faite à Dieu, on s’excuse devant le prêtre, en disant que le vœu était le résultat de l’inadvertance, ou d’une erreur. Cf. Num. XV, 25. – ⟦Ne forte iratus.⟧ Juste châtiment d’une telle conduite. Dans l’hébreu, avec un tour interrogatif qui est gros de menaces : Pourquoi Dieu s’irriterait-il… et dissiperait-il… ? C.-à-d. : Est-ce que Dieu n’agira pas certainement ainsi ?"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les songes. – ⟦Ubi multa… somnia.⟧ Là encore pénètre aisément la vanité, quand on attache sans motif aux songes une importance superstitieuse. – ⟦Et sermones innumeri.⟧ L’hébreu paraît signifier : Dans la multitude des songes il y a des vanités (comme dans) la multitude des paroles (c.-à-d. des prières plus longues que ferventes ; cf. vers. 1 et 2). – ⟦Tu… Deum time.⟧ Salomon conclut cette matière en opposant à la fausse religion la crainte de Dieu, qui est le commencement de la sagesse et le résumé de tout vrai culte."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "2° Les violences du despotisme. V, 7-8."
+    ],
+    [
+     "",
+     "⟦Calumnias egenorum.⟧ Hébr. : le pauvre, opprimé. Cf. V, 7-8. « Des folies de la vie religieuse nous passons aux désordres de la vie politique. » – ⟦Non mireris.⟧ Ne pas s’étonner et se scandaliser de cette anomalie, pourtant si grave – Excelsio excelsior… À la lettre dans l’hébreu : « Quia excelsus (g’bôah) super excelsum custodiens, et excelsi (g’bôhim) super eos. » Une longue série d’officiers et de dignitaires, les uns plus puissants, les autres moins, se jalousant et se surveillant mutuellement, mais s’entendant pour faire souffrir leurs administrés : voilà bien, de tout temps, le portrait d’une administration orientale. Du moins, il est une autorité suprême, celle de Dieu, qui réparera tôt ou tard le mal commis par les gouvernants injustes et cruels. Telle est la signification que les anciens exégètes juifs et plusieurs commentateurs modernes donnent au mot g’bôhim, le tenant pour un pluriel d’excellence, comme Élohim, G’dôhim, etc. Ce sentiment cadre fort bien avec le contexte. La Vulgate semble l’adopter aussi dans les mots suivants : et insuper… rex… ; le roi universel par excellence, Dieu lui-même, auquel tout est soumis en fin de compte. Mais elle ne traduit pas exactement l’hébreu, qui est d’ailleurs obscur et très diversement interprété ; il paraît signifier : Un avantage du pays à tous égards, c’est un roi soumis aux champs ; c.-à-d. que le roi lui-même dépend de la culture des champs, et que, s’il opprime ou laisse opprimer les petits et les faibles, dont le travail les féconde, il perdra bientôt le meilleur de ses revenus."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "10° Encore la vanité des richesses. V, 9-16."
+    ],
+    [
+     "",
+     "Plusieurs inconvénients des richesses. – Avarus non implebitur… Hébr. : Celui qui aime l’argent n’est pas rassasié par l’argent. Fait très frappant, et cent fois signalé par les moralistes de tous les âges. Comparez ce mot de Juvénal, Sat., xiv, 139 : « Semper avarus eget ; hunc nulla pecunia replet. » – Fructum non capiet : pas de profit réel, qui satisfasse pleinement ; par conséquent, et hoc… vanitas. – Ubi multæ… opes. Autre ennui des gros revenus : multi… qui comedunt eas (trait pittoresque) ; ils créent des obligations multiples, nécessitent un grand train de vie, de sorte qu’ils disparaissent aussi vite qu’ils arrivent. – Quid prodest… nisi quod cernit… ? Avantage qui laisse l’âme bien creuse. – Dulcis… somnus operanti. Bel éloge tacite du travail. Horace a dit de même, Od., III, 1, 21 : « Somnus agrestium lenis virorum. » – Sive parum, sive… La fatigue du jour favorise le repos de la nuit ; par contre, et c’est là aussi un inconvénient de la richesse, saturitas… non sinit… Il y a quelque chose de très piquant dans ce détail."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Inconvénients plus considérables encore. – Est et alia… Ces mots servent de transition. Au lieu de infirmitas pessima, l’hébreu dit : un mal grave. – Divitiæ… in malum : ce que les hommes désirent comme un très grand bien devenant, au contraire, une source de malheurs. – Pereunt enim… Hébr. : Et cette richesse péris par une adversité fâcheuse ; c.-à-d. par quelque événement imprévu, qui cause une ruine soudaine. – Generavit filium… Circonstance aggravante, car un revers de fortune est doublement écrasant pour un père de famille, qui devra laisser ses enfants dans la gêne, après qu’ils auront été élevés dans l’aisance. – Sicut egressus est… (vers. 14). Encore un autre inconvénient : en toute hypothèse, à la mort il faudra laisser là tous ces biens. On croirait entendre un écho de Job, 1, 21, tant la ressemblance des paroles est frappante. Voyez aussi Eccli. XL, 1. – ⟦Nihil auferet…⟧ L’hébreu est encore plus expressif : Et il ne pourra prendre quoi que ce soit (du fruit de son travail) qu’il puisse emporter dans sa main. – ⟦Miserabilis prorsus…⟧ (vers. 15). Salomon insiste sur cette pensée tragique. Travailler en de telles conditions, c’est travailler pour rien, ⟦in ventum⟧. – ⟦Quid ergo prodest…⟧ La perpétuelle question du livre ; cf. I, 3 ; II, 22 ; III, 9, etc. – ⟦Comedit in tenebris⟧. Au figuré, pour représenter une vie non seulement sans joie réelle, mais remplie de misères sans fin : ⟦in curis multis⟧."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "11° C’est de Dieu que vient le bonheur de l’homme. V, 17-19."
+    ],
+    [
+     "",
+     "⟦Hoc itaque…⟧ Une consolation parmi tant de vanités. – ⟦Visum… mihi bonum⟧. Il est un bonheur pour l’homme, et ce bonheur consiste, ainsi qu’il a été déjà dit à trois reprises (II, 24 ; III, 13, 22), dans les jouissances honnêtes dont Dieu lui-même a daigné parsemer la vie humaine : ⟦ut comedat quis… et fruatur… ex labore…⟧ C’est ce dernier détail qui porte la pensée principale. Comp. Deut. XII, 7, 18, où nous voyons la loi même approuver cette jouissance reconnaissante. – ⟦Et omni homini…⟧ Le vers. 18 répète la pensée, selon la fréquente coutume de l’Ecclésiaste. – ⟦Non… satis recordabitur…⟧ D’après l’hébreu : Il ne se souviendra pas beaucoup des joies de sa vie… Manière délicate de dire que les jours de l’homme heureux s’écoulent doux et paisibles. Les heures de tristesse passent lentement et laissent dans la mémoire des traces douloureuses ; les heures de joie fuient très rapides, et on les oublie plus facilement."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/6": {
+   "1": [
+    [
+     "",
+     "SECTION III. – RÈGLES PRATIQUES POUR AIDER À ACQUÉRIR LE BONHEUR. VI, 1-VIII, 15."
+    ],
+    [
+     "",
+     "1° Vanité de la richesse dont on ne jouit pas. VI, 1-6."
+    ],
+    [
+     "",
+     "CHAP. VI. – 1-6. ⟦Est… aliud malum⟧. Le vers. 1 sert d’introduction à ce nouveau tableau. – ⟦Frequens⟧. D’après l’hébreu : considérable. – ⟦Apud homines⟧. Hébr. : sur les hommes. Le mal en question pèse donc lourdement sur l’humanité. – ⟦Vir cui… divitias⟧. Le vers. 2 contient le trait principal, qui rappelle un des tableaux précédents, IV, 7-8. – ⟦Nec tribuit… ut comedat…⟧ « Combien d’hommes… qui ne demanderaient, s’ils le pouvaient, qu’à jouir de leur opulence, et que Dieu, par mille moyens divers, empêche même de le tenter, en les mettant, par la peine physique ou morale, dans l’impossibilité d’y songer, et dont la fortune profite à tout autre qu’à eux-mêmes ? » (Motais, h. l.) – Homo extraneus… : un homme qui n’est rien au premier, à aucun titre, en aura la jouissance (vorabit…). – Si genuerit… liberos. Autre hypothèse. L’homme en question n’est pas seulement comblé de richesses et d’honneurs ; il a des fils en grand nombre (centum : hyperbole évidente), bonheur si apprécié en Orient, et il lui est donné de vivre de longs jours, ce qui est aussi une bénédiction (multos annos, et plures…) : toutefois, même incapacité pour lui de jouir de tant de biens (anima illius non utatur…). En outre, sa longue carrière se termine par une grande honte : sepultura… careat. Cf. Ps. LXXVIII, 2-3 ; Is. XIV, 19-20 ; Jer. VIII, 2, etc. À coup sûr, un tel sort n’a rien d’enviable, tout au contraire : melior… abortivus, conclut énergiquement Salomon. Cette comparaison, déjà employée plus haut (IV, 3 ; voyez la note), est développée ici d’une manière plus complète (vers. 4 et 5). – Frustra… venit : à savoir, l’avorton informe. – Oblivione delebitur. Hébr. : Son nom demeure couvert de ténèbres. C’est la même pensée. – Non vidit solem. Expression figurée, pour dire qu’il n’a pas vécu. (Cf. VII, 12 ; XI, 7 ; Job, III, 16, etc. – Neque cognovit… D’après l’hébreu : Et il n’a pas connu (le soleil) ; il a plus de repos que cet homme ; c.-à-d. que le riche dont les vers. 2-3 ont décrit l’étrange condition, et auquel nous ramène le vers. 6. – Etiam si duobus millibus… Chiffre exhorbitant pour une existence humaine, mais d’autant plus expressif. – Et non fuerit perfruitus. C’est toujours la même hypothèse. – Nonne ad unum locum… : au tombeau. Le sort de ce Crésus ne vaut donc pas mieux que celui des autres hommes ; d’où il suit que les richesses sont incapables de procurer le bonheur par elles-mêmes."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "2° Vanité du bonheur présent et incertitude du bonheur futur. VI, 7-VII, 11."
+    ],
+    [
+     "",
+     "Se contenter du nécessaire, et modérer les désirs de l’âme. – Omnis labor… in ore. Mieux vaudrait l’accusatif : « in os ejus » (LXX. εἰς στόμα αὐτοῦ), pour sa bouche, c.-à-d. pour sa subsistance, et par conséquent pour son bonheur. – Anima… non implebitur. L’homme a beau travailler à acquérir le bonheur, il ne parvient jamais à être complètement heureux ; sa chair eût-elle tout ce qu’elle désire, l’âme ne saurait être rassasiée. – Quid… amplius sapiens… ? Cf. II, 12 et ss. Pas d’autre avantage que la sagesse, laquelle, souvent, est vanité. – Quid pauper, nisi ut pergat… Le pauvre se dirige naturellement du côté où il sait qu’il pourra sustenter sa vie. Mais l’hébreu exprime un autre sens : Quel (avantage sur l’insensé) a le pauvre qui sait marcher (se conduire honnêtement) devant les vivants ? C’est donc une autre forme de la question qui précède. – Melius… videre… La Vulgate paraphrase. On lit dans l’hébreu : Ce que voient les yeux (la jouissance des biens que l’on possède) vaut mieux que l’agitation (c.-à-d. les désirs troublés) de l’âme. Un tien vaut mieux que deux tu l’auras, dit plus simplement notre proverbe populaire. Donc, pour être heureux, nécessité de modérer les désirs de l’âme."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Dieu est le maître absolu de tout ; d’où il résulte encore que l’homme doit modérer ses désirs. – Qui futurus est… Ce vers 10 est assez obscur. Il semble signifier que l’homme, ne pouvant résister à sa destinée, est contraint de se soumettre bon gré mal gré. Cf. Rom. IX, 20. C’est là encore une des conditions de son maigre bonheur terrestre. L’hébreu porte littéralement : Ce qui a été (les événements passés et présents) son nom a été appelé depuis longtemps (c.-à-d. décrété de toute éternité par Dieu), et on a su que c’était un homme. En d’autres termes, l’homme dépend entièrement du plan divin ; ses désirs demeurent vains et stériles, parce que ce n’est point sa volonté, mais celle de Dieu, qui règle le cours de sa vie. – Contra fortiorem se. Ce « plus fort » n’est autre que Dieu. – Verba… plurima… Les discussions prolongées n’aboutissent qu’à la logomachie et à la vanité. L’hébreu a plutôt cet autre sens : S’il y a beaucoup de choses (toutes celles dont l’Ecclésiaste a parlé depuis le début du livre), il y a beaucoup de vanités."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/7": {
+   "1": [
+    [
+     "",
+     "CHAP. VII. – 1. Dans l’hébreu, ce verset est rattaché, d’une façon beaucoup plus heureuse, au chap. VI, qu’il termine. En outre, la phrase y est autrement coupée : « Quel avantage en revient-il à l’homme (savoir, des choses nombreuses parmi lesquelles se glissent tant de vanités) ? Car qui sait ce qui est bon pour l’homme dans sa vie, durant les jours de sa vanité (de son existence si vaine) qu’il passe comme une ombre ? Qui indiquera à l’homme ce qui doit arriver après lui sous le soleil ? » La pensée quid necesse… quærere, cum ignoret, n’est donc pas dans le texte primitif. – Velut umbra. Comparaison saisissante, qu’on retrouve souvent ailleurs ; cf. Job. VIII, 9 ; I Par. XXIX, 15, etc. – Post eum. Après sa mort ; ou simplement : plus tard, dans la suite des temps. Sur cette ignorance complète de l’avenir, comp. II, 18-19. Il est donc nécessaire pour l’homme « d’acquiescer à la volonté divine, d’agir modestement, et de ne pas chercher des choses plus grandes que lui »."
+    ],
+    [
+     "",
+     "Ce passage aussi est important pour l’intelligence complète du livre de l’Ecclésisme, car il montre que l’auteur condamne et rejette les joies mauvaises."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "3° Vanité de la vie de plaisirs. VII, 2-7."
+    ],
+    [
+     "",
+     "Ici, nouveau changement dans le style (cf. IV, 17, et la note). Durant tout ce chapitre, le genre est sentencieux, comme au livre des Proverbes ; l’écrivain sacré continue pourtant de mêler à ses graves maximes les faits de son expérience personnelle. Comp. les vers. 16, 24 et ss."
+    ],
+    [
+     "",
+     "Préférer une vie grave et sérieuse à la légèreté des mondains. – Nomen bonum. Cet adjectif est omis dans l’hébreu, le mot ⟦sem⟧ désignant par lui-même un nom honorable, une renommée parfaite. Cf. Prov. XXII, 1, et la note. – Quam unguenta. Paronomase dans l’hébreu : les mots ⟦sem⟧ et ⟦sêmen⟧ (huile) jouent ensemble. Cf. Cant. 1, 3. Une bonne réputation est très justement comparée à ces parfums exquis dont les Orientaux ont de tout temps fait leurs délices. La leçon du proverbe est celle-ci : agir avec sagesse, de manière à jouir d’une excellente renommée. – Dies mortis die nativitatis. Mieux vaut mourir que naître, parce que la mort, outre qu’elle nous délivre des misères de la vie présente (cf. II, 17 ; IV, 2 ; VI, 5), nous ouvre une vie meilleure et nous conduit à Dieu (cf. XII, 8). – Melius… ad domum luctus. Pensée analogue à celle du vers. 2°. Certain deuil et certaine tristesse ne sont nullement incompatibles avec le vrai bonheur. – In illa enim… Explication de ces dires, qui sont si étonnants, à première vue, pour les esprits superficiels. – Finis cunctorum… L’hébreu dit avec plus de simplicité : Car c’est là (ce qu’on voit dans une maison mortuaire) la fin de tout homme, et celui qui vit prend les choses à cœur (les considère avec attention). – Melior… ira risu (vers. 4). C.-à-d. « Mieux vaut la colère qui reprend (un coupable) que le rire qui approuve. » – Per tristitiam vultus… Hébr. : Car avec la tristesse du visage le cœur deviendra bon. Le chagrin, peint sur les traits de l’ami qui le reprend, contribuera à améliorer le coupable, en le faisant réfléchir davantage. – Cor sapientium ubi… (vers. 5). D’après l’hébreu : Le cœur des sages est dans la maison de deuil, et le cœur des insensés dans la maison de joie (Vulg. : ubi lætitia). Pensée analogue à celle du vers. 3. Les cérémonies funèbres revêtent en Orient un caractère particulier de tristesse, et se prolongent pendant des jours entiers. Cf. Gen. L, 10 ; Jud. XIV, 17 ; Eccl. XXII, 10, etc. On voit de nouveau, par tout ce passage, que, pour l’Ecclésiaste, il y a loin du bonheur à la licence ; la joie dans laquelle il fait consister le bonheur est sobre et modérée. – Melius… corripi (verset 6). Sentence que l’on rencontre plusieurs fois au livre des Proverbes (XIII, 18 ; XV, 31-32 ; XVII, 10, etc.). – Sonitus spinarum… (vers. 7). Feu ardent et pétillant, mais de courte durée, qui représente fort bien le rire bruyant de l’insensé. Il y a dans l’hébreu un jeu de mots formé par la juxtaposition des substantifs sirim (épines) et sir (pot)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "4° Être patient dans l’épreuve, et se soumettre aux desseins de la Providence. VII, 8-14."
+    ],
+    [
+     "",
+     "Patience et confiance en Dieu. – Calumnia conturbat… D’après l’hébreu : l’oppression rend le sage insensé. C.-à-d. que l’homme qui abuse de sa puissance, de son autorité pour opprimer les faibles, montre par là qu’il a perdu toute sagesse. – Perdet robur… Hébr. : Les présents perdent le cœur. En effet, il exercent facilement une influence démoralisatrice. Cf. Deut. XVI, 19. – Melior… finis… Orationis a ici le sens de « sermonis » (chose), comme le montre l’hébreu : Mieux vaut la fin d’une chose que le commencement. Cela revient à dire qu’il faut persévérer jusqu’au bout et avec courage dans l’action, puisqu’elle n’atteint son but qu’après avoir été achevée. – Arrogante : celui que l’orgueil rend impatient. – Ne… velox ad irascendum. Ce serait faire preuve de folie, comme l’ajoute la suite du verset, en termes pittoresques : ira in siuu stulti… – Ne dicas : Quid… causæ… ? Ainsi font ces esprits chagrins qui « jettent leurs regards en arrière sur le temps passé comme sur un âge héroïque, idéalisent les temps lointains par une admiration stérile… demeurent apathiques et mécontents au sujet du temps présent, et désespèrent sous le rapport de l’avenir. » – Stulta enim… À la lettre dans l’hébreu : Car ce n’est point avec sagesse que tu demandes cela. – Utilior est… Vers. 12-13, court éloge de la sagesse. – Cum divitiis… Hébr. : La sagesse vaut mieux qu’un héritage, et est profitable à ceux qui voient le soleil. Sur la locution videntibus solem, voyez la note de VI, 5. – Sicut enim… (vers. 13). Dans l’hébreu : Car à l’ombre de la sagesse (on est) comme à l’ombre de l’argent. Pour cette métaphore, comp. les Ps. xc., 1, et cxx, 5. – Hoc autem plus habet… Avantage très grand de la sagesse : elle procure à l’homme une vie supérieure. Cf. Prov. III, 18, etc. – Considera opera Dei (vers. 14) : le plan divin, l’action de la Providence dans les événements journaliers. – Nemo… corrigere… Hébr. : Qui pourra redresser ce qu’il a courbé ? Cf. I, 15, et la note. Par conséquent, acquiescer pleinement à la volonté de Dieu."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "5° Le juste milieu en toutes choses. VII, 15-18."
+    ],
+    [
+     "",
+     "La sagesse consiste souvent à tenir le juste milieu, à éviter tout genre d’excès. – In die bona. C.-à-d. au temps de la prospérité. – Fruere bonis : prendre en chaque action la joie que Dieu lui-même y a placée. – Diem malam præcave. D’après l’hébreu : Au jour du malheur, considère. C.-à-d., vois d’où vient l’adversité et quel usage tu en peux faire. – Sicut enim hanc : le jour du malheur. Sic et illam : le jour de la prospérité. – Fecit Deus. Grande et encourageante pensée : tout nous vient de la main de Dieu. Cf. Eccl. xxxiii, 13-15. – Ut non inveniat… Hébr. : Afin que l’homme ne découvre pas ce qui doit arriver après lui. Cf. vers. 1, et la note. « Dieu a établi de telle sorte les vicissitudes de la prospérité et de l’adversité, qu’aucun homme ne peut prévoir ce qui arrivera lorsque son état actuel aura pris fin. » De la sorte nous pouvons attendre l’avenir dans un calme relatif. Nous n’avons donc aucune raison de nous plaindre de Dieu (justas querimonias de la Vulgate). – Hæc quoque vidi. Hébr. : J’ai vu tout cela. Tous les faits mentionnés ci-dessus. – In diebus vanitatis meæ. Au temps de sa vie pleine de vanité. Mais il ne suit nullement de cette expression que l’Ecclésiste eût cessé de vivre lorsqu’elle fut écrite. Voyez I, 19, et la note. – Justus perit… L’hébreu dit, avec une nuance délicate, qui particularise la pensée : Il est tel juste qui périt dans sa justice, et il est tel méchant qui prolonge (sa vie) dans sa méchanceté. Excellent principe pour envisager sagement, sans se laisser scandaliser, « ce qu’il y a de courbe » dans la conduite de Dieu (note du vers. 14) : par exemple, l’adversité temporaire des bons et la prospérité fréquente des méchants. Cf. Ps. Lxxii, 3 et ss. ; I Cor. xv, 19, etc. S’en remettre entièrement au Seigneur et à sa volonté. – Noli esse justus multum (vers. 17). Un extrême à éviter. C’est le « Ne quid nimis » des Latins, le Μηδεν ἄγου des Grecs. – Ne obstupescas : ne pas se choquer des problèmes de la vie humaine, ne point accuser Dieu. – Ne impie… multum (vers. 18). L’autre extrême à éviter. Le conseil (Tiens le juste milieu) est présenté sous une forme paradoxale qui le rend plus saillant. – Ne moriaris… : sous le coup des châtiments divins. Dans l’hébreu, avec un tour interrogatif : Pourquoi mourrais-tu avant ton temps ?"
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "6° Modestie qui convient au sage, s’il a conscience de sa propre faiblesse. VII, 19-23."
+    ],
+    [
+     "",
+     "Bonum… sustentare… La Vulgate semble signifier : Faites du bien à tout le monde, au juste et à celui qui ne l’est pas (et ab illo ; on sous-entend « qui non est ») ; car celui qui craint Dieu ne néglige aucune occasion de se montrer parfait. L’hébreu est beaucoup plus simple et se rattache très directement à ce qui précède : Il est bon que tu retiennes ceci et que tu ne retires pas sa main de cela (c.-à-d. que tu n’omettes point cela), car celui qui craint Dieu échappe à toutes ces choses (à tous ces excès). « Soyez juste autant qu’il le faut être, et évitez le mal autant qu’il faut l’éviter, car la vraie justice, la sagesse, la crainte de Dieu ne va pas sans cela. Elle ne peut se rencontrer ni avec l’excès du bien, ni avec l’excès du mal… Demeurez donc soumis à Dieu, également éloigné des deux extrémités. » (Calmet, à. l.) – Sapientia confortavit… Éloge de cette sagesse pratique. Cf. Prov. xxi, 22 ; xxiv, 5, etc. – Super decem principes : plus que ne pourraient le faire dix chefs puissants. Nombre rond, qui équivaut à « beaucoup ». « La sagesse qui craint Dieu vaut mieux que la seule force, car la force morale est à la longue plus puissante que la force matérielle. » – Non est… qui… non peccet. Saint Jacques, III, 2, signale ce même fait, que l’expérience démontre si tristement. Personne, pas même l’homme juste, ne peut « se fatter d’être impeccable », de tenir toujours le juste milieu dont il vient d’être question. – Cunctis sermonibus… (vers. 22). Autre règle de sagesse pratique (ne accommodes cor est un hébraïsme qui signifie : Ne fais point attention) : nous serions constamment malheureux si nous attachions trop d’importance à tout ce que l’on dit de nous et contre nous. « Dans notre maison même, nos domestiques s’entretiennent de nos défauts ; ils nous observent, ils ne nous pardonnent rien. On ne peut ôter au monde la liberté de penser et de parler. » – Scit… conscientia tua… (vers. 23). Appel à la conscience de l’auditeur : Toi aussi, tu blâmes et tu censures, pourquoi les autres n’en feraient-ils pas autant ?"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "7° Ne pas se laisser séduire par les femmes. VII, 24-30."
+    ],
+    [
+     "",
+     "Introduction solennelle. – Cuncta tentavi… Hébr. : J’ai éprouvé tout cela par la sagesse. – Dixi : Sapiens efficiar. Noble résolution, mais dont l’effet fut immédiatement frustré. – Et ipsa (la sagesse) longius recessit… Il vit bientôt que la sagesse était au delà de sa portée. – Multo magis quam… (vers. 25). L’hébreu coupe autrement la phrase ; il met un point après la vers. 24, et commence ici une nouvelle proposition : Ce qui est bon, et ce qui est profond, profond (répétition pleine de force), qui le trouvera ? C.-à-d. : Qui donc est assez sage pour comprendre les secrets desseins de Dieu dans les événements de la vie humaine ?"
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Perversité de la femme et les dangers qu’elle fait courir à l’homme. – Lustravi universa… Encore une petite introduction (vers. 26), avant de passer directement au sujet. L’hébreu est encore plus expressif que la Vulgate ; littéralement : Je me suis tourné, moi et mon cœur, pour savoir, et pour sonder, et pour rechercher la sagesse. Cette formule emphatique marque un haut degré d’attention. – Rationem : la raison générale des choses, et surtout, d’après les paroles qui suivent, le motif pour lequel le nombre des insensés est si considérable ici-bas. – Impietatem… et errorem… Hébr. : la folie de la méchanceté et la démence de la sottise. – Inveni amariorem morte… Salomon, qui possédait sur ce point une expérience rare (cf. II, 2 et ss. ; III Reg. XI, 1-8 ; Prov. II, 16 et ss. ; VII, 1 et ss. ; Cant. VI, 8), avoue franchement que la corruption de la femme est une des causes principales des misères humaines. Assertion qui paraît tout d’abord étonnante de la part de l’écrivain sacré auquel on attribue le magnifique portrait de la femme forte (Prov. XXXI, 10 et ss.), et qui composa certainement les pages du Cantique, si élogieuses pour la Sulamite. Mais l’Ecclésiaste ne condamne pas ici la femme en général ; il relate ce qu’il a éprouvé dans le cercle où il a vécu. C’est aux femmes mauvaises qu’il pensait avant tout en écrivant ces lignes célèbres, dont on trouve d’ailleurs l’équivalent dans les traités des moralistes païens. Comp. aussi Eccli. XXV, 15-26, et XXVI, 6-12. – Laqueus, sagena, vincula. Métaphores aussi vraies qu’énergiques. – Qui placet Deo effugiet."
+    ],
+    [
+     "",
+     "Il faut un secours particulier de Dieu pour éviter ce grave et perpétuel péril. Quiconque en est privé succombera infailliblement : peccator… capietur… – Ecce hoc inveni. Développement du vers. 27, en termes de plus en plus forts (vers. 28-30). – Unum et alterum ut… L’hébreu est plus clair : (Voici ce que j’ai trouvé en examinant les choses) une à une pour en trouver la raison. – Virum de mille unum. C.-à-d. un homme digne de ce nom. Sur l’expression, comp. Job, IX, 3 ; XXXIII, 23. – Mulierem ex omnibus… Pas une seule parmi toutes ! Hyperbole évidente, ainsi qu’il a été dit plus haut ; mais l’idée que Salomon voulait exprimer n’en ressort que davantage, comme le montrent les anciens interprètes par leurs commentaires vigoureux. – Solummodo hoc… (vers. 30). Ce grand désordre n’est nullement imputable au Créateur, qui a créé l’homme juste et droit ; il provient de l’homme lui-même, qui a corrompu sa nature première, ainsi qu’il est raconté au chap. III de la Genèse. – Ipse se… miscuerit… L’homme, par sa curiosité, s’est mêlé à toute sorte de « subtilités artificieuses » (c’est le sens de l’hébreu), qui lui ont fait perdre sa rectitude originelle. – Quis talis… et quis… Ces deux questions abruptement posées commencent le chapitre VIII dans le texte hébreu. Elles relèvent les grands avantages de la sagesse, et n’ont aucun rapport avec ce qui précède. – Solutionem verbi : l’explication des choses."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/8": {
+   "1": [
+    [
+     "",
+     "8° Respecter le roi et lui obéir. VIII, 1-5."
+    ],
+    [
+     "",
+     "CHAP. VIII. – 1. Transition. – Sapientia… lucet… Trait aussi délicat que pittoresque : les effets de la sagesse brillent noblement sur le visage de l’homme qui la possède. – Potentissimus faciem… Dieu donne lui-même au sage cet air distingué qui contribue à le faire respecter et aimer des autres hommes. Variante notable dans l’hébreu : Et la face de son visage sera changée ; c.-à-d. que la sagesse enlève de la physionomie toute expression trop sévère et trop rude."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Devoirs envers le roi. Autre règle de sagesse pratique pour trouver le bonheur sur la terre. – Ego os regis… D’après l’hébreu : Moi (sous-entendu, je dis) : Observe la bouche du roi. Métonymie pour désigner les ordres qui émanent de la bouche du roi. Cf. Gen. XLV, 21. – Præcepta juramenti Dei. Plus exactement dans l’hébreu : Et (cela) à cause du serment de Dieu (pour : fait à Dieu). Allusion au serment de fidélité que les Israélites prêtaient à leur roi, au nom de Jéhovah. Cf. I Par. XXIX, 24. – Ne festines… a facis ejus. Ne pas se séparer du monarque, en cessant de lui être soumis. – Cette rébellion serait une faute énorme, dans laquelle on doit bien prendre garde de persister, si on l’avait commise (ne… permaneas… ; cf. Prov. XXIV, 21) ; de plus, on courrait de grands risques à ne pas se soumettre, car le roi est tout-puissant (omme quod voluerit… ; le despotisme oriental décrit en peu de mots). – Nec dicere… quisquam… Comp. Job, XXXIV, 13, où ce même trait est mentionné à propos de la souveraineté divine. – Qui custodit… (vers. 5). Contraste : précieux avantages que l’on s’attire en obéissant aux ordres du roi (præceptum est ainsi limité par le contexte). – Tempus et responsionem… Le sage sait ce qu’il doit répondre à son prince, et le temps où il d.-ra le faire. D’après l’hébreu : le temps et le jugement ; c.-à-d. les châtiments réservés tôt ou tard aux rebelles."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "9° Comment le sage se comporte parmi les anomalies multiples de la vie. VIII, 6-15."
+    ],
+    [
+     "",
+     "« Il y a un temps où Dieu laisse faire mais il y aura un jugement pour tous. » (Motais, h. 1.) L’Ecclésiaste exhorte le sage à accepter avec docilité les événements pénibles de la vie, attendu qu’ils se ramènent, eux aussi, à la conduite mystérieuse de la Providence. – Tempus… et opportunitas. D’après l’hébreu : Un temps et un jugement. Salomon reprend les derniers mots du vers. 5 comme une transition pour passer à une autre pensée. – Multa hominis… Hébr. : Car le malheur de l’homme est multiple sur lui. C.-à-d. que des maux nombreux pèsent sur lui. – Ignorat præterita, et futura… D’après l’hébreu : Car il ignore ce qui arrivera, et qui lui dira comment cela arrivera ? Cf. VI, 12. – Non est… prohibere… L’hébreu dit avec une grande vigueur : L’homme n’est pas maître du souffle (de son souffle vital, de sa vie), pour retenir le souffle. – In die mortis. Il faudrait l’accusatif : « In diem. » L’homme n’a aucune puissance sur le jour de sa mort, pour le retarder ou l’arrêter. – Nec dicitur… Hébr. : Il n’y a pas de licenciement dans cette guerre. Pensée très forte : il n’y a pas possibilité pour l’homme d’échapper à la lutte finale de la mort ; c’est un service militaire dont personne n’est exempté. – ⟦Neque salvabit impietas…⟧ Parfois il arrive que les méchants sont heureux (cf. VII, 16), mais ce n’est point en vertu de leur malice, laquelle ne saurait les arracher aux châtiments de Dieu."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Quelques anomalies apparentes du gouvernement divin. – ⟦Omnia hæc consideravi.⟧ Formule emphatique, qui marque très bien la vaste étendue des expériences de l’Ecclésiaste. Cf. v, 18 ; VII, 23, etc. – ⟦Interdum… in malum suum.⟧ D’après la Vulgate, au détriment de l’oppresseur. Plutôt, d’après le contexte, au détriment de l’opprimé (la phrase hébraïque est ambiguë) : impunité temporaire des tyrans iniques. – ⟦Impios sepultos⟧ : ensevelis avec honneur. – ⟦In loco sancto.⟧ Salomon nomme peut-être ainsi, par respect, le lieu où ces impies, revêtus de hautes fonctions, exerçaient leur autorité. Cf. Deut. XIX, 17 ; II Par. XIX, 6 ; Éccl. v, 1, etc. – L’hébreu a différentes nuances de détail, qui permettraient de le traduire comme il suit : J’ai vu les impies (glorieusement) ensevelis, et (d’autres) venir et s’en aller du lieu saint, et être oubliés dans la ville où ils avaient agi avec droiture. L’Ecclésiaste opposerait donc aux impies, comblés d’honneurs pendant leur vie et après leur mort, les bons, humiliés, expulsés, oubliés. Il est mieux, cependant, de n’admettre qu’une seule catégorie d’individus, celle des méchants, comme le font, avec la Vulgate, plusieurs versions anciennes. Il existe d’ailleurs plus d’une divergence parmi les exégètes pour la traduction de ce passage. – ⟦Quia…⟧ Les vers. 11-13 contiennent une pensée importante : le délai que Dieu apporte au châtiment des grands pécheurs les encourage à se livrer davantage encore à leurs mauvais instincts ; néanmoins sa justice demeure, soit pour les méchants, soit pour les bons, comme les faits se chargeront plus tard de le démontrer. – ⟦Non profertur cito…⟧ Hébr. : Parce qu’une sentence… n’est pas promptement exécutée. Dieu, en effet, ne s’est pas obligé à punir immédiatement le crime. L’équivalent hébreu du mot ⟦sententia⟧ (⟦fitgam⟧) n’est employé qu’ici et Esth. 1, 20 ; on le croit d’origine étrangère. – ⟦Absque timore ullo…⟧ Le texte original est un peu moins formel : Pour ce motif, le cœur des fils de l’homme se remplit encore (du désir) de faire le mal. – ⟦Centies facit malum⟧ (vers. 12). Chiffre rond pour représenter des fautes sans nombre. – ⟦Per patientiam⟧ : la patience divine, qui épargne pendant quelque temps l’impie. – ⟦Ego⟧ (pronom très accentué) ⟦cognovi.⟧ À ce qu’il a vu et qu’il constate avec douleur, Salomon oppose ce qu’il sait de science certaine, et qui aura lieu malgré tout : les bons seront finalement heureux (vers. 12b), et les méchants finalement punis (vers. 13). – ⟦Quasi umbra…⟧ Cf. VI, 12. a Le pécheur, quand même Il vivrait cent ans, est comme un homme maudit. » Is. LXV, 20."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Encore le grand problème de la vie : les méchants souvent heureux, les bons souvent malheureux ici-bas. La Bible y revient sans cesse : dans le livre de Job, dans les psaumes, ici même. – ⟦Hoc vanissimum⟧. L’hébreu emploie la formule ordinaire : Cela aussi est vanité. – ⟦Laudavi… lætitiam⟧ (vers. 15) : la joie honnête, accordée par Dieu et goûtée en Dieu. C’est pour la cinquième fois que l’Ecclésiaste tire cette conclusion à la fin de ses descriptions tragiques : cf. II, 24 ; III, 12-13, 22 ; v, 18. Voyez aussi IX, 7, et XI, 9."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "SECTION IV. – LE BONHEUR DE L’HOMME CONSISTE DANS LA POSSESSION DE LA SAGESSE. VIII, 16-XII, 7."
+    ],
+    [
+     "",
+     "1° La conduite de Dieu envers les hommes est insondable. VIII, 16-17."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/9": {
+   "1": [
+    [
+     "",
+     "2° Incertitude au sujet de notre destinée finale. IX, 1-3."
+    ],
+    [
+     "",
+     "CHAP. IX. – 1-3. Les mêmes choses arrivent aux bons et aux méchants. – ⟦Omnia hæc tractavi…⟧ Hébr. : À tout cela (aux énigmes de la vie humaine) j’ai appliqué mon cœur, pour sonder tout cela. Toujours le grand et tragique problème : Dieu paraît traiter de la même manière les bons et les méchants ; sa justice à leur égard est très mystérieuse en ce monde. – Sunt justi… in manu Dei. C.-à-d. sous sa protection et sa direction. Cf. Deut. xxxiii, 3 ; Prov. xxi, 1, etc. Sans doute, il fait d’eux tout ce qu’il lui plaît, mais ses desseins sont dignes de sa bonté : par conséquent, confiance en lui, quoi qu’il advienne. Cf. viii, 12. – Et tamen nescit… À la lettre dans l’hébreu : Aussi l’amour, aussi la haine l’homme ne connaît point. La Vulgate exprime assez bien le sens. L’homme ignore si les événements de sa vie sont des récompenses ou des châtiments. En d’autres termes, « des peines et des joies que nous envoie la Providence, nous n’avons pas le droit de conclure que Dieu est content ou mécontent de nous, par la raison qu’il n’est point obligé de traiter, dès ce monde, chacun selon son mérite. Les justes et les sages sont dans sa main, il agit avec eux à sa guise, et les accidents qui atteignent les autres les atteignent eux-mêmes suivant sa volonté mystérieuse. » (Motais, h. l.) C’est seulement d’une manière « accommodatrice » et indirecte que cette ligne célèbre peut démontrer l’incertitude où nous sommes au sujet de notre état de grâce. Voyez Gietmann, Commentarius in Ecclesiasten, p. 275 et s. – Omnia in futurum… incerta. L’hébreu est beaucoup plus concis : Tout est devant eux (les hommes). C.-à-d. que l’homme contemple l’avenir, mais sans prévoir ce qu’il lui apporte, car tout peut arriver. – Eo quod universa… Hébr. : Tout arrive à tous. Ce qui signifie : même sort absolument pour tous. En effet, « les tremblements de terre, les épidémies, les tempêtes, ne font aucune distinction entre les bons et les méchants. » – Développement de cette idée au moyen de quelques antithèses : bono et malo, mundo… L’expression immolanti victimas représente aussi les justes : sacrificia contemnenti (crime de lèse-majesté divine), les impies. – Perjurus, ita et… qui… Hébr. : Celui qui jure (à la légère, d’une manière profane et coupable) et celui qui craint de jurer (par respect pour le saint nom de Dieu). – Eadem cunctis… Hébr. : Il y a pour tous un même sort. – Unde et corda… Même constatation qu’au chap. viii, vers. 11 : les méchants abusent de la patience de Dieu pour s’enhardir et s’endurcir dans le mal. – Contemptu. Hébr. : de folie (morale). – Ad inferos… Au séjour des morts (hébr. : au 2ᵉᵐᵉ)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "3ᵉ La mort et l’oubli sont les seules choses certaines, qui arrivent indistinctement à tous, et pourtant la vie est préférable à la mort. IX, 4-6."
+    ],
+    [
+     "",
+     "– Nemo… qui semper vivat. Telle paraît bien être la signification de l’hébreu : Car qui est excepté (à savoir, de la mort, dont il vient d’être fait mention) ? – Et qui hujus rei… Hébr. : Pour tous ceux qui vivent, il y a de l’espérance. – Melior… canis vivens… Locution proverbiale, qui souligne la pensée. Elle a d’autant plus de force que, pour les Orientaux, le chien est l’un des plus vils et le lion le plus noble des animaux. Cf. I Reg. xvii, 43 ; IV Reg. viii, 13 ; Matth. vii, 16, etc. La vie est donc un bien, malgré toutes ses misères. C’est ce que l’Ecclésiaste va prouver aux vers. 5 et 6. Plus haut, il est vrai (vii, 1-4), il a affirmé que la mort est préférable à l’existence ; mais il se plaçait alors à un autre point de vue. – Mortui… nihil noverunt…, nec habent… Ces locutions n’expriment nullement un doute relativement à l’immortalité de l’âme et à la rétribution future ; elles comparent seulement l’état des morts avec celui des vivants, et signalent des différences très réelles. Les psaumes aussi nous ont montré les trépassés à demi inconscients dans le sombre séjour qu’ils habitaient avant la venue de Jésus-Christ et ne s’inquiétant plus des choses de la terre. Cf. Ps. VI, 6 ; XXIX, 10 ; LXXXVII, 5 et ss., etc. – Mercedem ne désigne en aucune façon la récompense des bons et la punition des méchants dans l’autre monde, mais le fruit que l’homme recueille ici-bas de son travail ; les morts, évidemment, n’y peuvent plus prétendre. – Oblivioni tradita… Fait si frappant ! Le souvenir, c’est l’exception, et elle est extrêmement rare. – Amor quoque… Le calme le plus parfait règne dans le 8°6i : les passions, figurées ici par celles d’entre elles qui agitent le plus violemment l’humanité, ont entièrement pris fin. – Au lieu de la hoc sacculo l’hébreu dit : à jamais."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "4° L’unique partage des hommes consiste donc à jouir des biens que Dieu leur accorde durant cette vie. IX, 7-10."
+    ],
+    [
+     "",
+     "Vade ergo… Corollaire naturel des idées qui précèdent. Même théorie, du reste, qu’au chap. II, vers. 24-26, et qu’en plusieurs autres endroits du livre (v, 17-19 ; VIII, 15) : que l’homme mette à profit d’une manière noble toutes les joies que Dieu lui accorde sur cette terre, et qu’il prenne la vie par ses côtés heureux. Il faut, ici encore, n’avoir rien compris à l’ensemble du livre, pour oser affirmer que l’Ecclésiaste exhorte ses auditeurs à mener une vie luxurieuse et sans frein. – Quia Deo placent opera. Cette parole est significative. « La joie est regardée, ici et ailleurs (cf. II, 26 ; v, 19, etc.), comme un signe de l’approbation et de la faveur de Dieu. » – Omni tempore (mots accentués) …vestimenta… candida. C’était un signe de bonheur et de prospérité ; de même les onctions d’huile parfumée (oleum de capite…). Cf. Ps. XXII, 5 ; XLIV, 8 ; Esp. II, 7 ; Is. III, 24, et LXI, 3. – Cum uxore quam diligis. Le saint bonheur du foyer domestique, que Salomon a déjà si bien décrit dans son volume des Proverbes (v, 15 et ss.). Cf. Ps. CXXVII, 3. – Instabilitatis tuæ. Hébr. : « de ta vanité, » comme il est encore répété à la ligne suivante. – Hæc est enim pars… Cf. II, 24 ; III, 13 ; v, 18. – Instanter operare. Hébr. : Fais-le avec ta force, c.-à-d. « avec les énergies combinées du corps et de l’âme ». Les joies, très grandes aussi, de l’action. À la mort, elles disparaîtront comme toutes les autres : quia nec opus, nec ratio (hébr. : ni la pensée, ni le projet)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "5° Le succès ne correspond pas toujours au travail. IX, 11-12."
+    ],
+    [
+     "",
+     "Dans son va-et-vient perpétuel, qui ressemble à une « oscillation de pensées », l’Ecclésiaste s’arrête encore à une anomalie de notre existence terrestre, pour la signaler avec force. – Nec velocium… cursum. Ce ne sont pas toujours les plus agiles qui arrivent les premiers. – Nec fortium bellum. La guerre est nommée pour la victoire. – Doctorum. Hébr. : les hommes intelligents. – Artificum gratiam. Hébr. : ni la faveur aux savants. – Sed tempus casumque… Tout dépend donc, non pas de notre volonté et de nos efforts, mais de diverses circonstances contre lesquelles nous demeurons impuissants. Cf. III, 1 et ss. – Nescit homo finem… Hébr. : son temps. Le temps opportun pour agir et pour réussir. – Sed sicut… Deux exemples frappants pour relever notre humble dépendance : pisces… hamo (hébr. : avec le filet mauvais, c.-à-d. fatal), aves laqueo. Comparaisons très naturelles, assez fréquemment employées par les écrivains sacrés ; cf. Prov. I, 17 ; VI, 5 ; VII, 23 ; Ex. XII, 13 ; Os. VII, 12, etc. – Extemplo : sans qu’il soit possible de résister ou d’échapper."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "6° Précieux avantages de la sagesse. IX, 13-18."
+    ],
+    [
+     "",
+     "Cessant de contempler avec tristesse l’ignorance de l’homme, sa faiblesse, ses déceptions, ses misères, l’Ecclésiaste s’arrête avec amour à la sagesse humaine, dont il décrit les avantages, en les opposant aux graves inconvénients de la folie. – Hanc quoque… Entrée en matière très solennelle, digne du sujet. – Civit-tas… Petite parabole (vers. 14-15) pour montrer l’admirable puissance de la sagesse. – Parva, et pauci in ea… Cette ville était donc, en apparence, facile à prendre, surtout dans les conditions où elle fut attaquée : venit… rex magnus… – Vallavit… extruxitque… Siège en règle. Ces sortes d’ouvrages avancés que dressaient les assiégeants apparaissent fréquemment sur les monuments assyriens. Voyez l’Atlas arch., pl. XCII, fig. 10, et Deut. xx, 20 ; II Reg. xx, 15 ; II Par. XXVI, 15, etc. – Inventusque est… La ville fut sauvée par la sagesse d’un des plus modestes de ses habitants (vir pauper). – Et nullus deinceps… Trait de mordante ironie, digne de l’Ecclésiaste. – Et dicebam… (vers. 16). La morale de l’histoire : meliorem… sapientiam… Cf. VII, 20 ; Prov. XXI, 22. – Quomodo ergo… Il n’y a pas d’interrogation dans l’hébreu : Cependant la sagesse du pauvre est méprisée, et ses paroles ne sont pas écoutées. Cette réflexion n’est pas en contradiction avec le vers. 15. Là, les citoyens furent sauvés parce qu’ils suivirent les conseils d’un sage ; ici, il s’agit des hommes en général, qui dédaignent si fréquemment les avis de la sagesse lorsqu’elle se manifeste sans éclat (sapientia pauperis). « L’inconséquence est dans l’humanité, qui parfois profite d’un bon conseil pour son propre avantage et le néglige en d’autres cas. » – Verba sapientium… Vers. 17 et 18, proverbes qui réitèrent la leçon contenue dans la parabole. – Audiuntur in silentio. Hébr. : écoutées en paix, c.-à-d. tranquillement, avec calme. – ⟦Plus quam clamor…⟧ Trait pittoresque. Le prince a beau crier pour donner ses ordres ; c’est peine perdue, si ses sujets ne l’écoutent pas. – ⟦Melior… quam arma…⟧ La sagesse protège beaucoup mieux que le matériel de guerre le plus perfectionné. – ⟦Qui in uno peccaverit…⟧ D’après l’hébreu : Un seul pécheur (c.-à-d. un seul homme dépourvu de sagesse) détruit beaucoup de bien. L’histoire en contient maint exemple : souvent un seul homme, par une seule faute, peut amener une grande ruine. Cf. Jos. VII, 1-12."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Apposui cor…⟧ Toujours l’expérience personnelle et l’étude très intime des choses. Cf. I, 13, etc. – ⟦Et intelligerem distentionem…⟧ Hébr. : Et à voir l’occupation qui a lieu (c.-à-d., tout ce qui se passe) sur la terre. – ⟦Est homo⟧ ⟦qui diebus…⟧ Sorte de parenthèse. Il s’agirait de l’homme en général, d’après de nombreux interprètes ; de Salomon lui-même, selon d’autres. La première hypothèse est plus vraisemblable. – Résultat de cette application : ⟦et intellexi quod omnium…⟧ Cf. III, 11 ; VII, 24-26 ; Rom. XI, 33. Quoi qu’il fasse, l’homme demeure complètement incapable de comprendre la raison dernière des choses et la conduite mystérieuse du Seigneur. Cf. Prov. XXV, 2. – ⟦Quanto plus laboraverit⟧. Répétition de l’idée, selon la coutume du ⟦Qohélet⟧. – ⟦Etiam si… sapiens…⟧ Cela étant, le sage n’a qu’un parti à prendre en face de l’œuvre divine, quelque incompréhensible qu’elle soit pour lui : « s’incliner avec respect, en confessant qu’elle est hors de sa portée car le fini ne saurait saisir l’infini. »"
+    ]
+   ]
+  },
+  "commentary/fillion/qo/10": {
+   "1": [
+    [
+     "",
+     "7° Contraste entre le sage et l’insensé. X, 1-3."
+    ],
+    [
+     "",
+     "CHAP. X. – 1. ⟦Muscæ morientes.⟧ Plutôt : les mouches mortes. C’est encore un adage ; du reste, ce chapitre en est rempli presque dans son entier ; on croirait lire une page du livre des Proverbes. – ⟦Perdunt suavitatem…⟧ Hébr. : infectent et font fermenter l’huile du parfumeur. « En Orient, les essaims de mouches corrompent et détruisent promptement tout parfum humide qui n’est pas soigneusement couvert, et ils souillent en quelques minutes un plat d’aliments. » – ⟦Pretiosior… sapientia…⟧ L’hébreu est plus concis et plus net : Un peu de folie l’emporte sur la sagesse et sur la gloire. L’idée exprimée dans ce verset a beaucoup d’analogie avec celle de IX, 18 : un insensé peut gâter en un instant les plus belles œuvres."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Cor sapientis in dextera…⟧ son intelligence et sa volonté sont toujours à sa disposition. – ⟦Stulti in sinistra…⟧ il ne peut s’en servir lorsqu’il en a besoin. L’adresse du sage, opposée à la gaucherie de l’insensé."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Sed et in via…⟧ Partout où il va… – ⟦Cum ipse insipiens…⟧ Hébr. : le cœur lui manque."
+    ],
+    [
+     "",
+     "C.-à-d. : il se conduit en insensé. – ⟦Omnes stultos.⟧ Hébr. : Et il dit de chacun (de tous ceux qu’il rencontre sur la route) : Voilà un fou ! Passage dramatique. Les fous ne voient en tout lieu que des fous, et c’est là un des symptômes les plus caractéristiques de leur mal."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "8° La circonspection et la prudente réserve du sage, l’imprudence perpétuelle de l’insensé. X, 4-20."
+    ],
+    [
+     "",
+     "Le sage obéit à l’autorité, « même quand son exercice est accompagné de grands abus. » – ⟦Si spiritus… ascenderit…⟧ Par souffle il faut entendre ici la colère, qui « monte » lorsqu’elle est excitée. – ⟦Locum… ne dimiseris.⟧ Garder alors tout son sang-froid, et ne pas s’éloigner brusquement, car l’irritation du prince deviendrait plus vive encore, et de grands malheurs pourraient en résulter (⟦peccata multa⟧). ⟦Curatio⟧ doit se prendre dans le sens de calme. – ⟦Quasi per errorem…⟧ (vers. 5). Mieux, d’après l’hébreu : Comme une erreur provenant de celui qui gouverne. On suppose donc que l’abus signalé aux vers. 6 et 7 est imputable aux caprices du supérieur. – ⟦Stultum in dignitate⟧ (littéralement dans l’hébreu : sur de grandes hauteurs). Et ce qui revient au même, ⟦servos in equis⟧ (marque de l’autorité) cf. Gen. xli, 43 ; Esth. vi, 11). D’indignes favoris élevés au rôle de premiers ministres, tandis que les personnages les plus considérables du royaume (⟦divites, principes⟧) sont laissés de côté, humiliés même."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Prendre garde aux nombreux obstacles dont la vie est remplie. Cette pensée est présentée au moyen de métaphores très expressives. – ⟦Qui fodit… incidet…⟧ Écho d’autres passages bibliques. Cf. Ps. vii, 16 ; Prov. xxvi, 27, etc. – ⟦Qui dissipat sepem…⟧ Hébr. : Celui qui renverse une muraille. – ⟦Mordebit eum…⟧ Les reptiles se cachent volontiers dans les fissures des vieux murs. Cf. Is. xxxiv, 15 ; Am. v, 19. – ⟦Qui transfert lapides…⟧ Hébr. : Celui qui remue des pierres sera blessé par elles. – ⟦Qui scindit ligna…⟧ Cette image est développée au vers. 8. – ⟦Hoc non ut prius.⟧ C.-à-d. bien aiguisé, comme le dit l’hébreu en propres termes. – ⟦Multo labore exacuetur.⟧ D’après l’hébreu : Il (le fendeur de bois) devra redoubler de forces (le fil de sa hache étant émoussé). – ⟦Post industriam…⟧ Plus clairement dans le texte : Mais la sagesse a l’avantage du succès."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Parier avec prudence, et non avec la légèreté des insensés. – ⟦Si mordeat… in silentio.⟧ Hébr. : Si le serpent mord faute d’enchantement, c.-à-d. parce qu’il n’a pas été charmé. – ⟦Nihil eo minus…⟧ Voici le sens de la Vulgate : le serpent mord et répand son venin sans bruit ; ainsi fait le médisant. Mais l’hébreu continue la comparaison : Il n’y a pas d’avantage pour le charmeur. C.-à-d. que si le charmeur de serpents n’est pas très attentif dans l’exercice de son art, il pourra bien payer de sa vie un moment d’inadvertance. Sur ces enchanteurs. qui sont encore nombreux en Orient, voyez le Ps. LVII, 5-6, et la note. – ⟦Verba… sapientis gratia⟧. Cf. Prov. x, 32 ; XII, 13, etc. Au contraire, l’insensé sera précipité dans la ruine (⟦præcipitabunt…⟧) par son langage imprudent. – ⟦Initium verborum…⟧ (vers. 13). Pensée très mordante, qui montre fort bien le progrès sinistre du mal qu’occasionnent les paroles de l’insensé. – ⟦Error pessimus⟧. Hébr. : une méchante folie. Simple folie au début, folie furieuse à la fin. – ⟦Stultus… multiplicat⟧ (vers. 14). Bavardage soi-disant prophétique, comme il résulte du contexte. L’insensé ne doute de rien et prétend lire dans l’avenir, lorsque les hommes les plus sages ignorent ce qui doit arriver plus tard. Cf. III, 22 ; VI, 12. Au lieu de ⟦ignorat… quid ante se…⟧, l’hébreu dit : l’homme ignore ce qui arrivera. – ⟦Labor… affliget eos⟧ (vers. 15). Hébr. : les fatigue. L’insensé a plus de goût pour parler que pour travailler. – ⟦Qui nesciunt in urbem…⟧ Avec ironie, comme dans l’adage analogue : « Il n’y a qu’un fou qui puisse s’égarer sur le grand chemin. » L’insensé est incapable de se tirer d’affaire, même pour les choses les plus simples."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Tout pays est solidarisé avec ses chefs ; ne pas dire de mal du roi. Autres règles de sagesse, soit pour ceux qui gouvernent, soit pour les sujets. – ⟦Væ tibi, terra…⟧ Les régnes sont souvent fatales à une contrée, et tout particulièrement en Orient (cf. Is. III, 4-5) ; un des principaux abus qu’elles engendrent, la corruption à la cour, est immédiatement signalé. – ⟦Principes mane comedunt.⟧ Les orgies matinales ont toujours été regardées comme la marque d’une intempérance extraordinaire. Cf. Is. v, 11. – ⟦Beata terra…⟧ Antithèse consolante. – ⟦Rex nobilis⟧. Dans l’hébreu : fils de nobles ; par conséquent, de race illustre et animé de sentiments généreux. – ⟦Vescuntur in tempore…⟧ par nécessité, lorsque la nature le demande, et point par plaisir, ainsi qu’il est ajouté aussitôt. – ⟦In pigritiis… contignatio⟧ (vers. 18). Hébr. : Par la paresse des deux mains (c.-à-d., quand un homme demeure totalement inactif) la charpente s’affaissera (⟦humiliabitur⟧). – ⟦In infirmitate…⟧ Hébr. : par la lâcheté. – ⟦Perstillabit domus⟧. Des gouttières intérieures ne tardent pas à se former. Ces deux exemples, fournis par les maisons que l’on néglige d’entretenir, représentent ici d’une manière figurée les États mal gouvernés. Cf. Is. III, 6 ; Am. IX, 10. – ⟦In risum… panem…⟧ (vers. 19). Tableau d’une orgie à la cour (comp. le vers. 16). L’hébreu est plus clair : Pour se divertir ils font des repas (littéralement, du pain), et le vin rend la vie joyeuse (cf. I. VIII, 15), et l’argent répond à tout. La « regina pecunia », comme la nomme Horace, fournit de quoi suffire à toutes ces folles dépenses. – Vers. 20 : malgré tous ces désordres, que les sujets prennent garde de se plaindre trop haut, car ils s’exposeraient à de graves périls. Les mots ⟦in cogitatione tua⟧ sont mis en avant par emphase : pas même au fond de l’âme, dans la pensée la plus intime ; point au dehors, à fortiori. Les gouvernements despotiques de l’Orient ont toujours eu à leur service de nombreux délateurs et une police bien organisée. – ⟦Aves cæli portabunt…⟧ Détail pittoresque, qui rappelle notre proverbe : Les murs ont des oreilles. – ⟦Annuntiabit sententiam⟧. Hébr. : publiera la chose."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/11": {
+   "1": [
+    [
+     "",
+     "9° Multiplier les bienfaits. XI, 1-2."
+    ],
+    [
+     "",
+     "CHAP. XI. – 1-2. Mite… Contraste frappant avec la vie luxueuse et égoïste qui vient d’être décrite. – Panem… super transeuntes… Hébr. : Jette ton pain sur la face des eaux. Les pains de l’Orient biblique, minces et plats, peuvent flotter facilement sur l’eau. Cette locution signifie : Montre-toi généreux et hospitalier, même lorsqu’il te semble que tu n’as rien à attendre en retour. C’est l’équivalent du proverbe grec : Ἐπείραιν ἐπὶ πόντῳ, semer sur l’océan. – Post tempora… invenies… On recueille le fruit de ses bienfaits au moment où l’on s’y attend le moins. – Da… septem… Donne une part de tes largesses à autant d’hommes que tu le pourras. – Quia ignoras… En multipliant ses actes de générosité, on se crée des amis qui porteront secours si des revers survenaient."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "10° Travailler avec énergie, en comptant sur Dieu pour le résultat du labeur. XI, 3-8."
+    ],
+    [
+     "",
+     "Travail actif, qui ne se laisse pas décourager par des calculs trop anxieux au sujet des fruits à recueillir. L’Ecclésiaste cite d’abord (vers. 3) deux axiomes généraux, empruntés à la vie agricole, et il les applique ensuite à son sujet (vers. 5-6). – Si repletæ… nubes… : si ceciderit lignum (un arbre renversé par le vent)… Deux faits qui sont entièrement en dehors du contrôle de l’homme ; ni les pluies ni le vent ne dépendent de lui. Le second de ces phénomènes a été souvent expliqué dans un sens accommodative, pour montrer que « nous demeurerons toujours dans l’état où la mort nous trouvera ». Comp. saint Bernard, Serm. de diversis, LXXXV. – Qui observat… non seminat… On n’agirait jamais, si l’on voulait peser trop minutieusement les chances bonnes ou mauvaises de ses actes. – Quomodo… (vers. 5). Aller de l’avant, en comptant sur Dieu. – Ignoras quæ… via spiritus. Notre-Seigneur Jésus-Christ a proféré une parole toute semblable. Cf. Joan. III, 8. – Qua ratione… ossa (les os, pour désigner tout le corps). Profond mystère, sur lequel les écrivains sacrés reviennent plusieurs fois. Cf. Job. x, 11 ; Ps. cxxxviii, 13-16. – Dei, qui fabricator… omnium. Mots très importants dans ce passage : Dieu a tout créé, et sa providence continue de s’occuper de tous les êtres ; on peut donc compter sur lui. – Mane semina… et ve-pere… (vers. 6). Ne négliger aucune occasion d’agir, puisqu’on ne connaît pas celle qui récompensera l’action par des fruits abondants. – Quid magis oriatur… : si c’est le blé semé le matin, ou celui du soir, qui germera et rapportera."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Autre motif de travailler avec énergie : l’homme n’a qu’un temps pour l’action, et il doit savoir en profiter. – Dulce lumen… Ligne toute gracieuse, placée en avant comme une sorte de principe ; elle exprime très bien la douceur et les joies de la vie. Or, continue l’Ecclésiaste, l’homme ne doit pas oublier, tandis qu’il jouit de cette lumière, l’époque si prochaine où une existence bien différente sera son partage : tenebrosi temporis, la métaphore qui marque le temps généralement si triste de la vieillesse (selon d’autres, mais moins bien, les ténèbres du tombeau). – Qui cum venerint, vanitatis… L’hébreu dit brièvement : Tout ce qui vient (l’avenir) est vanité. Par conséquent, mettre à profit le temps de la jeunesse et de la maturité, pour agir courageusement ; plus tard l’activité prendra fin, comme les forces."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "11° Parmi les jouissances de la vie, se souvenir des jugements de Dieu. XI, 9-10."
+    ]
+   ]
+  },
+  "commentary/fillion/qo/12": {
+   "1": [
+    [
+     "",
+     "12° Avoir Dieu constamment sous les yeux avant la vieillesse et la mort. XII, 1-7."
+    ],
+    [
+     "",
+     "Beau développement poétique de l’alinéa précédent, auquel ce passage est rattaché dans l’hébreu par la conjonction « et » (Et souviens-toi)."
+    ],
+    [
+     "",
+     "CHAP. XII. – 1-7. Memento Creatoris… Gratitude perpétuelle envers le Dieu créateur, de qui l’on tient tous les biens. – In diebus juventutis… Prendre, alors que tout est riant dans la vie, des habitudes de piété, qui persisteront durant les jours plus tristes de la vieillesse et contribueront à les embellir. – Anni de quibus dicas… Trait dramatique et tragique tout ensemble. Les vers. 2 et ss. tracent un portrait admirable de ces « jours mauvais », c.-à-d. de la vieillesse et de ses infirmités ; la réalité et les métaphores s’y mélangent harmonieusement, de manière à faire de ces lignes l’un des tableaux les plus saisissants qui aient été composés sur ce sujet. – Tenebrescat sol, et lumen… Symbole de tristesse et d’affliction. Cf. Job, III, 9 ; Is. v, 30 ; Es. xxxii, 7-8, etc. – Quando… Les images des vers. 3-6 sont empruntées pour la plupart à l’état d’une maison qui menace ruine. – Commonwealthur… L’hébreu porte : Lorsque tremblent… Les custodes domus sont les mains, qui défendent et protègent le corps, comme le disait déjà Galien. Les vieillards les ont presque toujours tremblantes. – Nutabunt (hébr. : se courbent) viri fortissimi : les jambes, emblème de vigueur dans l’homme. Cf. Ps. CXLVII, 10 ; Cf. Ex. XI, 5 ; Matth. XXIV, 21 (Atl. arch., pl. XXI, fig. 1-3). – Videntes per foramina. Hébr. : Celles qui regardent par les fenêtres, c.-à-d. les yeux, comparés aux femmes de l’Orient qui, sortant peu, aiment à voir, par les treillis des fenêtres, ce qui se passe au dehors. Cf. Jud. v, 28 ; II Reg. vi, 16 ; IV Reg. ix, 30 ; Prov. vii, 1 ; Cant. ii, 9 ; l’Atl. arch., pl. xv, fig. 3, 4, 6, 9, 11-13. – Claudent ostia… (vers. 4). Hébr. : Quand les deux battants (de la porte) se referment sur la rue. Ce détail figurerait, suivant quelques interprètes, la rupture des relations avec le monde, la vie retirée des vieillards. Il vaut mieux y voir, comme dans les traits qui précèdent, l’expression d’un fait matériel et réel : la porte représente la bouche, les lèvres forment les deux battants ; « elles rentrent à l’intérieur de la bouche quand les dents tombent. » – In humilitate vocis… Hébr. : Quand s’abaisse (s’affaiblit) le son de la meule. La disparition des dents rend la voix plus sourde. – Consurgent ad vocem. Les vieillards ont le sommeil très léger ; il s’éveillent et se lèvent de grand matin, au premier gazouillement des oiseaux. – Obsurdescent… Leurs oreilles deviennent dures, et la voix des chanteuses (filiæ carminis) ne retentit pour eux que faiblement. – Excelsa… timebunt (vers. 5). Leur marche devient pénible, et ils redoutent surtout les montées. – Formidabunt in via. La timidité des personnes âgées est proCant. v, 15. – Otiosæ… molentes : les dents, dont la fonction est de moudre les aliments. Elles n’existent, pour les vieillards, que in minuto numero. Allusion à l’usage oriental, d’après lequel la fonction pénible de moudre chaque jour le blé nécessaire au ménage est réservée aux femmes, et d’ordinaire aux esclaves. verbiale ; un rien les émeut et les terrifié. – Florebit amygdalus. L’amandier est un type parfait de la tête chenue des vieillards ; « les fleurs blanches recouvrent l’arbre entier ; les feuilles vertes n’apparaissent qu’un peu plus tard. » – Impinguabitur locusta. Plutôt : La sauterelle devient lourde. Allusion à la raideur des membres, qui remplace la souplesse des jeunes gens, agiles comme une sauterelle. – Dissipabitur capparis. Cette petite baie, produite par la Capparis spinosa (Atlas d’hist. nat., pl. XLII, fig. 2) a la propriété bien connue d’exciter l’appétit lorsqu’elle a été macérée dans le vinaigre ; mais ses effets stimulants cessent en grande partie pour les vieillards. Plusieurs commentateurs, à la suite de saint Jérôme, élargissent la pensée et regardent ici la câpre comme le symbole des « ardeurs de la compiscence », qui ont moins de prise sur la vieillesse. – Ibit… in domum æternitatis… C.-à-d. dans l’autre monde (comp. le vers. 7). D’après quelques interprètes : dans le tombeau, d’où l’on ne revient pas. – Circuibunt… plangentes. Allusion aux cérémonies des funérailles et aux pleureurs à gages. Cf. II Par. xxxv, 25 ; Jer. ix, 17, etc. ; Atl. arch., pl. xxvi, fig. 6, 7, 9, 11 ; pl. xxvii, fig. 1, 5, 7 ; pl. xxviii, fig. 1, 3, 7 ; pl. xxix, fig. 1. – Rumpatur funiculus… (verset 6). Comparaisons très expressives pour décrire la séparation violente du corps et de l’âme. L’hébreu suppose une lampe d’or (au lieu de vitta aurea) suspendue au plafond d’un appartement par une chaîne d’argent ; celle-ci se rompt, et la lampe tombe à terre et « se brise » (au lieu de recurrat). – Conteratur hydria. Hébr. : le seau. – Rota. La roue au moyen de laquelle le seau descend dans le puits et en remonte. – Et revertatur pulvis… Écho manifeste de la Genèse, ii, 7. – Spiritus redeat ad Deum : pour être jugé (cf. vers. 14, et xi, 9), puis pour vivre à jamais auprès de Dieu, ou pour être à jamais rejeté dans l’abîme. Admirable parole, qui aide à comprendre la vraie pensée de l’Ecclésiaste."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "ÉPILOGUE. XII, 8-14."
+    ],
+    [
+     "",
+     "Vanitas vanitatum. Thème par où le livre a débuté (1, 2), refrain qui a retenti si souvent à travers ses pages, excellent résumé de sa doctrine."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Lætare… in adolescentia… Cf. II, 1, 24 ; v, 17 ; vi, 6. – In bono : dans le bonheur. – Ambula in viis cordis… in intuitu cædorum… Le tout en bonne part et d’une manière honnête, ainsi qu’il a été si souvent indiqué. Les mots qui suivent le redisent plus fortement que jamais : pro omnibus his (c.-à-d. pour l’usage qui aura été fait du bonheur) adducet te… in judicium. Le verbe scito est très fortement accentué. – Aufer iram… Hébr. : le chagrin. – Malitiam : le mal, la souffrance. « Le sens paraît être : Que le souvenir opportun du jugement de Dieu et du caractère fugitif de la jeunesse (adolescentia enim…) influent de telle sorte sur ta conduite que tu t’abstiennes d’actes qui produraient plus tard le remords et la peine. » – Adolescentia… et voluptas. Hébr. : la jeunesse et l’aurore. Expressions synonymes, car la jeunesse est l’aurore de la vie."
+    ],
+    [
+     "",
+     "La valeur des conseils de l’Ecclésiaste. Parlant de lui-même à la troisième personne, comme en avant de ce traité (cf. 1, 1-2), le Qohélej vante son autorité comme docteur et l’utilité de ses leçons. – Cumque esset… Hébr. : Outre que l’Ecclésiaste fut un sage. – Docuit populum. Hébr. : de plus, il a enseigné. Deux faits distincts : l’Ecclésiaste était rempli de sagesse, et il a instruit le peuple. – Et enarravit… Dans l’hébreu, avec plus de force : Et il a fait attention, et il a sondé, et il a mis en ordre de nombreuses sentences. Sur le mot ⟦parabolas⟧ (hébr., ⟦m’sâlim⟧), comp. Prov. I, 1 et le commentaire. Le troisième livre des Rols, IV, 32-33, signale formellement les nombreuses paraboles composées par Salomon. – ⟦Quæsivit verba uililia⟧ (vers. 10). Avec emphase dans l’hébreu : L’Ecclésiaste a cherché pour trouver des paroles agréables. « Le vers. 9 s’applique aux autres livres de l’Ecclésiaste ; celui-ci au présent écrit. » – ⟦Conscripsit sermones…⟧ Hébr. : Et ce qu’il a écrit est droit ; (ce sont) des paroles de vérité. – ⟦Verba sapientium…⟧ (vers. 11). Salomon généralise la pensée, en faisant l’éloge de tous les autres sages. – ⟦Sicut stimuli⟧. Comparaison très exacte, car les sages excitent les hommes à bien faire. – ⟦Quasi clavi…⟧ Autre métaphore, qui met en relief la solidité, le caractère permanent de leurs leçons. – ⟦Per magistrorum consilium⟧. Hébr. : par les maîtres des assemblées. Ce nom désigne les prédicateurs et les docteurs, qui enseignent les foules, réunies pour les écouter. – ⟦Data… a pastore uno⟧ : Dieu, le Pasteur suprême des peuples (Jer. XXIX, 1-4), et le grand Docteur de la sagesse (Prov. II, 6). – ⟦His amplius⟧ : au delà des enseignements des sages. Hébr. : En outre, mon fils, tire instruction de ces choses. – ⟦Fili mi⟧. Appellation de tendresse, employée cette seule fois par l’Ecclésiaste ; elle revient souvent dans la première partie des Proverbes (cf. I, 8, 10, 13 ; II, 1 ; III, 1, 11, 21, etc.). – ⟦Faciendi…⟧ ⟦libros…⟧ On n’en finirait plus, si l’on voulait tout dire ou tout écrire. – ⟦Frequens… meditatio… afflictio…⟧ Beaucoup d’étude et de réflexion fatigue l’esprit. Cf. I, 13, 18."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Divers rationalistes ont vainement prétendu, depuis la fin du dernier siècle, que ces lignes ne seraient pas de la même main que le reste de l’ouvrage."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Conclusion pratique. – ⟦Finem loquendi…⟧ Hébr. : Écoutons la fin de tout le discours (littéralement : de toute la chose, ⟦dâbar⟧). C.-à-d. : Concluons, cela suffit ! – Et cette conclusion finale, qui résume et couronne le livre, la voici : ⟦Deum time, et mandata…⟧ Deux graves recommandations qui embrassent, d’une part, tout l’ensemble du culte divin (cf. V, 6), et de l’autre, toute la vie humaine. – ⟦Hoc… enim⟧. C.-à-d. craindre Dieu et observer sa loi. Ce pronom est fortement accentué. – ⟦Omnis homo⟧. En cela consiste sa nature intime et vraie ; tout le reste n’est que « vanité et pâture de vent ». Magnifique langage, que devraient méditer les lecteurs frivoles, ou aveugles, ou de mauvaise foi, qui font tour à tour de l’Ecclésiaste un sceptique, un épicurien, un pessimiste absolu : ils remarquent tout, excepté ce qui manifeste sa vraie pensée. – ⟦Et cuncta quæ fiunt…⟧ C’est la sanction, qui portera sur « toute œuvre », comme s’exprime l’hébreu, sur toute action humaine sans exception aucune. – ⟦Adducet Deus in judicium⟧ : dans l’autre vie, ainsi qu’il ressort du vers. 7. – ⟦Pro omni errato⟧. Hébr. : au sujet de tout ce qui est caché. Le jugement divin atteindra jusqu’aux faits les plus secrets. – De tout cela il résulte que « la vraie religion est le seul chemin qui conduise au vrai bonheur »."
+    ]
+   ]
+  }
+ }
+}

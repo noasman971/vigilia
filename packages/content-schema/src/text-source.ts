@@ -24,7 +24,7 @@ export const sourceReviewSchema = z.strictObject({
 /**
  * Fiche de droits d'une source de textes (content/sources/<id>.json).
  *
- * Tous les champs sont obligatoires et non vides, sauf `repositoryRightsStatus` et `review`.
+ * Tous les champs sont obligatoires et non vides, sauf `toProve` et `review`.
  * Un champ inconnu est refusé, pour attraper les fautes de frappe (et les anciens noms français).
  */
 export const textSourceSchema = z.strictObject({
@@ -49,17 +49,14 @@ export const textSourceSchema = z.strictObject({
   license: nonEmptyText(),
   /** Statut de droits pour l'application : seul un statut publiable entre dans la base publique. */
   rightsStatus: z.enum(RIGHTS_STATUSES),
-  /**
-   * Statut de droits pour le dépôt public, noté à part (spécification, section 5).
-   * Absent : rien de cette source ne peut être versionné. Contrôlé à partir de la phase 7.
-   */
-  repositoryRightsStatus: z.enum(RIGHTS_STATUSES).optional(),
   /** Où et comment le statut a été établi : fichier de licence, crédits, date de décès… */
   proof: nonEmptyText(),
   /** Fichier numérique utilisé (numérisation, OCR, saisie) : origine, conditions, preuve. */
   digitalFile: nonEmptyText(),
   /** Remarques utiles : réserves, contrôles restants. */
   note: nonEmptyText(),
+  /** Ce qui reste à prouver, à demander ou à faire relire. L'app le montre dans « Sources et licences ». */
+  toProve: nonEmptyText().optional(),
   /** Relecture humaine de la fiche, si elle a eu lieu. */
   review: sourceReviewSchema.optional(),
 });
