@@ -1,5 +1,5 @@
 /**
- * Morceaux communs du rendu en texte (`day`, `mass`) : date en français, réglages, ligne des années non
+ * Morceaux communs du rendu en texte (`day`, `mass`, `hour`) : date en français, réglages, ligne des années non
  * comparées, titres lus dans la base, mémoires. Aucun texte liturgique n'est écrit ici : un titre vient
  * de l'en-tête [Rank] (ou [Officium]) du fichier, tel que la base le garde.
  */
@@ -12,8 +12,10 @@ import {
   readRankLine,
   type CivilDate,
   type Commemoration,
+  type ComposedHour,
   type DayOfWeek,
   type EngineSettings,
+  type TextSource,
 } from '@vigilia/liturgy-engine';
 
 /**
@@ -22,7 +24,10 @@ import {
  */
 export const COMPARED_YEARS = { first: 2020, last: 2050 } as const;
 
-/** Ligne écrite pour une date hors de `COMPARED_YEARS` (ADR 0008, section 9). */
+/** Années où le Petit Office a été comparé à Divinum Officium (`docs/office.md`, section 12) : celles-là seulement. */
+export const LITTLE_OFFICE_COMPARED_YEARS: readonly number[] = [2024, 2026, 2028, 2035, 2038];
+
+/** Ligne écrite pour une année qui n'a pas été comparée (ADR 0008, section 9). */
 export const NOT_COMPARED_LINE = 'Non comparé à Divinum Officium pour cette année.';
 
 /** Note des numéros du Code (décision du propriétaire du 4 décembre 2026, Q-E1). */
@@ -87,11 +92,17 @@ export function describeSettings(settings: EngineSettings): string[] {
 }
 
 /**
- * Ligne « Non comparé… » si l'année est hors de la plage comparée, sinon rien.
+ * Ligne « Non comparé… » si l'année n'a pas été comparée, sinon rien.
  * @param date Date du calcul.
+ * @param book Livre rendu : le Petit Office a ses propres années.
  */
-export function describeComparison(date: CivilDate): string[] {
-  return date.year < COMPARED_YEARS.first || date.year > COMPARED_YEARS.last ? [NOT_COMPARED_LINE] : [];
+export function describeComparison(date: CivilDate, book: ComposedHour['office']['kind'] = 'day'): string[] {
+  const { year } = date;
+  const isCompared =
+    book === 'little-office'
+      ? LITTLE_OFFICE_COMPARED_YEARS.includes(year)
+      : year >= COMPARED_YEARS.first && year <= COMPARED_YEARS.last;
+  return isCompared ? [] : [NOT_COMPARED_LINE];
 }
 
 /**
@@ -116,9 +127,26 @@ export function readOfficeTitle(
 }
 
 /**
- * Mémoires, séparées par « ; », ou « aucune ». Le titre n'est ajouté que si l'identifiant est le
+ * Une mémoire, avec son titre. Le titre n'est ajouté que si l'identifiant est le
  * fichier lui-même : un texte inclus ou une mémoire renommée (grandes litanies, Propagation de la foi)
  * garde son seul identifiant, pour ne pas lui prêter le titre d'un autre office.
+ * @param item Mémoire du jour, de la messe ou d'une heure.
+ * @param data Instantané du calendrier.
+ * @param domain Domaine du lecteur.
+ * @param date Jour dont l'en-tête est lu.
+ */
+export function describeCommemoration(
+  item: Pick<Commemoration, 'id' | 'file'>,
+  data: CalendarData,
+  domain: TextDomain,
+  date: CivilDate,
+): string {
+  const title = item.id === item.file ? readOfficeTitle(data, domain, item.file, date) : null;
+  return title === null ? item.id : `${item.id} (${title})`;
+}
+
+/**
+ * Mémoires, séparées par « ; », ou « aucune ».
  * @param items Mémoires, dans l'ordre où elles sont dites.
  * @param data Instantané du calendrier.
  * @param domain Domaine du lecteur.
@@ -131,11 +159,16 @@ export function describeCommemorations(
   date: CivilDate,
 ): string {
   if (items.length === 0) return 'aucune';
-  const describe = (item: Commemoration) => {
-    const title = item.id === item.file ? readOfficeTitle(data, domain, item.file, date) : null;
-    return title === null ? item.id : `${item.id} (${title})`;
-  };
-  return items.map(describe).join(' ; ');
+  return items.map((item) => describeCommemoration(item, data, domain, date)).join(' ; ');
+}
+
+/**
+ * Source d'un texte : « missa/Sancti/10-07 [Introitus] », avec sa condition s'il en a une.
+ * @param source Source rendue par le moteur.
+ */
+export function formatTextSource(source: TextSource): string {
+  const condition = source.variantCondition === '' ? '' : ` (${source.variantCondition})`;
+  return `${source.domain}/${source.file} [${source.section}]${condition}`;
 }
 
 /**

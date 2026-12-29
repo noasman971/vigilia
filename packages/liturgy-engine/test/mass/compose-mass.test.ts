@@ -3,7 +3,12 @@
 // temps, graduel du temps pascal et trait du Carême, Évangile et Passion, oraison sur le peuple,
 // préface propre, messe « Full text ». Textes de remplissage, aucun texte liturgique.
 import { describe, expect, it } from 'vitest';
-import { composeTestMass, missaSections, readComposedSection } from '../support/mass-texts.ts';
+import {
+  composeTestMass,
+  missaSections,
+  readComposedSection,
+  type TestComposedMass,
+} from '../support/mass-texts.ts';
 import { officeHeaders } from '../support/liturgical-day.ts';
 
 const FEAST = 'S. Ficti;;Duplex;;3';
@@ -33,6 +38,12 @@ const PROPERS = {
   Postcommunio: 'Postcommunio ficta.\n$Per Dominum',
 };
 
+/** Textes notés par le graduel : « fichier [section] ». */
+const listGradualeSources = ({ mass }: TestComposedMass) =>
+  mass.sections
+    .filter(({ section }) => section === 'Graduale')
+    .flatMap(({ sources }) => sources.map((source) => `${source.file} [${source.section}]`));
+
 describe('composeMass : sections', () => {
   const composed = composeTestMass('2026-07-07', feast(PROPERS));
 
@@ -53,6 +64,11 @@ describe('composeMass : sections', () => {
     expect(introitus.sources).toEqual([
       { domain: 'missa', file: 'Sancti/07-07', section: 'Introitus', variantCondition: '' },
     ]);
+  });
+
+  it('aucune section ne cite la règle : elle choisit le texte, elle n’est pas dite', () => {
+    const cited = composed.mass.sections.flatMap(({ sources }) => sources.map(({ section }) => section));
+    expect(cited).not.toContain('Rule');
   });
 
   it('introït : Alléluia ôté hors du temps pascal, ligne vide de fin', () => {
@@ -92,6 +108,27 @@ describe('composeMass : temps et règles', () => {
   it('Carême : trait à la place du graduel', () => {
     const composed = composeTestMass('2026-03-10', feast(PROPERS, undefined, '03-10'));
     expect(readComposedSection(composed, 'Graduale')).toBe('Tractus fictus\n\n');
+  });
+
+  it.each([
+    ['2026-07-07', 'Graduale'],
+    ['2026-04-14', 'GradualeP'],
+    ['2026-03-10', 'Tractus'],
+  ])('%s : le graduel ne note que la section rendue, [%s]', (date, section) => {
+    const monthDay = date.slice(5);
+    const file = `Sancti/${monthDay}`;
+    const own = composeTestMass(date, feast(PROPERS, undefined, monthDay));
+    expect(listGradualeSources(own)).toEqual([`${file} [${section}]`]);
+    // Le même choix dans le commun, quand le formulaire n'a pas de graduel.
+    const { Graduale, GradualeP, Tractus } = PROPERS;
+    const commune = Object.entries({ Graduale, GradualeP, Tractus }).map(
+      ([name, text]) => ({ domain: 'horas', file: 'Commune/C5', section: name, text }) as const,
+    );
+    const borrowed = composeTestMass(date, {
+      headers: [...officeHeaders(file, `${FEAST};;ex C5`), ...commune],
+      fixedEntries: [{ monthDay, file }],
+    });
+    expect(listGradualeSources(borrowed)).toEqual([`Commune/C5 [${section}]`]);
   });
 
   it('Passion : ni « Gloria tibi » ni « Laus tibi »', () => {

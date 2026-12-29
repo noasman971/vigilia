@@ -1,0 +1,996 @@
+{
+ "documents": {
+  "commentary/crampon/esd": {
+   "introduction": [
+    "# I.",
+    "ESDRAS et Néhémie, c’est-à-dire le ⟦Secours⟧ et la ⟦Consolation du Seigneur⟧, sont réunis en un seul volume ; ils relèvent le temple et rebâtissent les murs de la cité. » Ainsi s’exprime S. Jérôme dans sa lettre à Paulin, nous rapportant l’usage des rabbins de son temps, qui ne comptaient ces deux livres que pour un seul. Nous les trouvons effectivement réunis dans quelques manuscrits hébreux et dans un grand nombre de Bibles grecques.",
+    "Depuis longtemps toutefois l’usage de les séparer a prévalu. Les Bibles hébraïques appellent le premier livre ⟦Esdras⟧, le second ⟦Néhémie⟧ ; les éditions grecques en font deux ⟦livres d’Esdras⟧ ; dans notre Vulgate, le second a pour titre : ⟦Livre de Néhémie, dit aussi second d’Esdras⟧.",
+    "Ce titre répond exactement à la nature de l’ouvrage. Intimement relié au premier par son objet et son origine, comme nous allons le dire, le livre de Néhémie possède pourtant son indépendance. Non seulement il est précédé d’un titre spécial (i, 1), mais il répète littéralement plus de soixante versets (vii, 6 – viii, 1) qui se lisent déjà dans le premier livre (ii, 1-iii, 1), et par conséquent il ne peut être regardé comme faisant partie de celui-ci.",
+    "Les ⟦Paralipomènes⟧ avaient pour but de nous remettre devant les yeux l’histoire du royaume de Juda, surtout au point de vue des institutions religieuses ; leur récit se termine avec le décret de Cyrus, mettant fin à la captivité ; les livres d’Esdras, reprenant les choses au même point, nous racontent la restauration du culte et de la nationalité d’Israël après l’exil.",
+    "Mais ce n’est plus une histoire suivie ; on ne nous signale que certains faits principaux, divisés en trois groupes, que sépare un laps de temps plus ou moins considérable.",
+    "LE PREMIER GROUPE DE FAITS (⟦Esdras⟧, I-VI) contient les actes de Cyrus mettant fin à la captivité (536 av. J.-C.), le catalogue des familles qui revinrent en Judée avec Zorobabel, la restauration de l’autel et du culte, enfin les difficultés surmontées pour la reconstruction du temple, dont la dédicace ne put avoir lieu que l’an 6 de Darius, fils d’Hystaspe (516 av. J.-C.). Divers renseignements sur les menées des ennemis d’Israël, pour empêcher la reconstruction de Jérusalem, semblent y avoir été insérés par anticipation (iv, 6-23) et se rapporter aux règnes d’Assuérus (Xerxès) et d’Artaxerxès son successeur (485 et suiv.).",
+    "UN DEUXIÈME GROUPE DE FAITS, séparé du premier par cette formule de transition : ⟦Après ces événements⟧ (vii-x), se rapporte à la mission que le fameux scribe Esdras, muni des lettres patentes du roi Artaxerxès, vint accomplir à Jérusalem. Après avoir reproduit en araméen la lettre royale, nommé ses principaux compagnons, raconté son voyage, énuméré les dons et les sacrifices qu’il offrit dans le temple de Jérusalem, Esdras, dans les deux derniers chapitres, nous dépeint les efforts de son zèle pour aboutir au renvoi des femmes étrangères qu’un certain nombre de Juifs avaient épousées. Tous ces événements se rapportent à la 7ᵉ année d’un roi Artaxerxès (vii, 8). Selon l’opinion commune, qui voit ici Artaxerxès I, il y aurait, entre la première et la seconde partie du livre d’Esdras, un intervalle de 57 ans.⸨1⸩ Cette lacune atteindrait même 118 ans, si, comme l’ont soutenu plusieurs exégètes modernes, Esdras n’avait accompli sa mission que sous Artaxerxès II, l’an 398 av. J.-C.",
+    "LE TROISIÈME GROUPE DE FAITS forme le livre de Néhémie. Il s’étend de la vingtième année d’Artaxerxès Longuemain (445 ou 454 av. J.-C., note 1), lorsque Néhémie, échanson du roi, en obtint l’autorisation de rebâtir les murailles de Jérusalem, jusqu’après la trente-deuxième année de ce prince ; en laquelle Néhémie retourna auprès du roi (v, 14 ; xiii, 6), pour revenir encore une fois à Jérusalem, et réformer certains abus introduits au sein de la communauté juive. Outre le récit des événements : reconstruction des murailles, fêtes du 7ᵉ mois et rénovation de l’alliance avec Dieu, dédicace des murs de Jérusalem, répression des abus, notre livre contient divers documents généalogiques, entre autres le catalogue des familles sacerdotales et lévitiques (xii) et de celles qui se fixèrent à Jérusalem et dans les localités environnantes (xi).",
+    "# II.",
+    "Ces trois groupes de faits sont-ils bien rangés dans la Bible suivant l’ordre chronologique ? Oui, si l’Artaxerxès dont la 7ᵉ année correspond au retour d’Esdras, est le même prince qui, la 20ᵉ année de son règne, autorise le retour de Néhémie. Mais la Sainte Écriture ne l’affirme nulle part ; et, bien que la presque unanimité des exégètes l’ait admis jusqu’ici, un examen plus minutieux des textes incline plusieurs savants contemporains⸨2⸩ à placer le rôle de Néhémie avant la mission d’Esdras, renvoyant celle-ci à la 7ᵉ année d’Artaxerxès II.",
+    "1. Néhémie, disent-ils, trouve Jérusalem démantelée, presque déserte (ii, 12-17 ; vii, 4), exposée aux attaques des peuplades ennemies ; la communauté juive n’est pas encore réorganisée au point de vue civil et religieux : l’alliance avec Jéhovah n’est pas renouvelée, les services du temple et la perception des redevances lévitiques sont encore à régler. Néhémie consacre plusieurs années à cette œuvre de restauration nationale. Esdras, au contraire, trouve tout en bon ordre ; il n’a qu’à remettre ses offrandes aux employés du temple et à offrir de grands sacrifices (viii, 32-36) ; il peut même remercier le Seigneur d’avoir rendu à son peuple une demeure close (une clôture ix, 9) dans la Judée, à Jérusalem.",
+    "2. Sous Néhémie, on décide de ne plus contracter à l’avenir de mariages mixtes (x, 31) ; ceux qui l’ont fait sont sévèrement réprimandés (xiii, 25), mais il n’est pas question de rompre ces mariages ; cette mesure de rigueur, réclamée par la persistance de l’abus, est prise sous l’inspiration d’Esdras et solennellement exécutée (x, 3 sv.).",
+    "3. Nous voyons vivre, au temps de la mission d’Esdras, plusieurs personnages qui semblent postérieurs à ceux que nous trouvons auprès de Néhémie. Ainsi, Josué et Bennui⸨3⸩ (Bani, Bonni) sont alors les deux principaux lévites (Néh. viii, 7 ; ix, 4 ; x, 9, 10 ; xii, 8), mais Esdras, à son arrivée, remet les offrandes aux mains des lévites Jozabad, ⟦fils de Josué⟧, et Noadias, ⟦fils de Bennui⟧ (⟦Esdr.⟧ viii, 35). À l’arrivée de Néhémie, le grand prêtre est ⟦Éliasib⟧ (iii, 1) ; mais Esdras, après avoir prié devant le temple, se retire dans la chambre de Johanan, ⟦fils d’Éliasib⟧ (x, 6), qui semble bien avoir dû être la chambre principale, celle du grand prêtre, petit-fils d’Éliasib (⟦Néh.⟧ xii, 10, 11, 22).",
+    "4. Enfin, Néhémie est toujours mentionné immédiatement après Zorobabel et Josué fils de Josédec : ⟦Néh.⟧ xii, 26 ; ⟦Eccli.⟧ xlix, 13-15. De plus, à l’occasion du recensement projeté par Néhémie, il n’est fait aucune mention des familles qui revinrent avec Esdras (⟦Néh.⟧ vii, 5 sv. ; comp. ⟦Esdr.⟧ viii) ; il semble difficile aussi de comprendre le pieux Scribe parmi les gouverneurs avares que blâme Néhémie (v, 15).",
+    "Cette nouvelle manière de voir peut, sans grande difficulté, se concilier avec la disposition traditionnelle de nos Bibles. Le rédacteur des deux livres qui nous occupent, ayant trouvé les « ⟦Mémoires de Néhémie⟧, » et jugeant à propos de les faire entrer dans son grand travail historique, voulut sans doute respecter leur caractère d’ouvrage indépendant. Il en fit donc un supplément du Iᵉʳ livre, garantissant par là l’autorité divine du récit, mais laissant aux érudits le soin de lui assigner sa place chronologique.",
+    "# III.",
+    "La question de l’origine de nos deux livres est complexe. Notons d’abord ce qui ressort avec certitude du texte lui-même. Esdras a écrit les parties du Iᵉʳ livre où il parle à la première personne (vii, 27 – ix, 15), et l’emploi de la troisième personne au commencement et à la fin de cette section (vii, 1-26 ; x) ne saurait nous obliger à leur supposer un auteur différent.",
+    "Par contre, Esdras ne paraît pas avoir composé le passage araméen de la Iʳᵉ partie, car l’emploi de la première personne (v, 4 ; les lxx ont la troisième) indique un écrivain contemporain de Zorobabel.",
+    "Néhémie se donne lui-même pour l’auteur de la plus grande partie du IIᵉ livre ; mais les chapitres VIII-XII, 26 semblent dus à une autre main. Outre le changement de personne, on y remarque des analogies frappantes avec les Paralipomènes (catalogues généalogiques, importance donnée aux cérémonies, au rôle des lévites) et avec l’ensemble du Iᵉʳ livre d’Esdras.",
+    "Nous serons donc parfaitement d’accord avec les caractères intrinsèques de ces livres et avec le sentiment traditionnel, si nous admettons qu’Esdras, après avoir composé les Paralipomènes, compléta son œuvre, peu avant sa mort, en rédigeant nos deux livres. Il y employa, avec ses souvenirs personnels, plusieurs documents provenant des premières années qui suivirent le retour de l’exil et les « ⟦Mémoires de Néhémie⟧. »",
+    "Si, comme le rapporte Josèphe, Esdras mourut à un âge très avancé, il n’y aura rien, dans cette longue suite de récits, qui ne puisse lui être attribué, sauf la parenthèse (⟦Néh.⟧ xii, 22, 23) qui vient interrompre le tableau de la tribu sainte au temps de Joakim (v. 12, 26). Cette remarque se vérifie surtout dans l’opinion de ceux qui retardent la mission d’Esdras jusqu’en 398.",
+    "Les livres d’Esdras nous font admirer la piété profonde et le patriotisme sincère des hommes choisis de Dieu pour relever les ruines d’Israël. Nous y constatons aussi l’accomplissement de plusieurs prophéties relatives à la fin de l’exil (⟦Jér.⟧ xxv, 11 ; ⟦Dan.⟧ ix, 25), accomplissement destiné à préparer l’avènement du Roi-Messie, par qui seul Jérusalem renouvelée verra briller les jours de gloire et de bonheur si souvent annoncés par les prophètes."
+   ],
+   "notes": [
+    "Il faut mentionner aussi le sentiment de plusieurs chronologistes distingués, d’après lesquels Xerxès aurait associé Artaxerxès à la royauté dès l’année 473 av. J.-C. ; la 7ᵉ année de ce prince correspondrait ainsi à l’an 467, la 20ᵉ, à l’an 454.",
+    "M. l’abbé van Hoonacker, professeur à Louvain, dont les travaux sur la question ont obtenu l’assentiment du Cardinal Meignan, du P. Corluy S. J., de M. l’abbé Pannier, professeur à Lille, et de plusieurs autres exégètes catholiques.",
+    "Notre Vulgate varie beaucoup dans la manière de rendre un même nom propre ; ainsi l’hébreu Binnoui devient Bennui, Bennoi et Bannui. Nous avons choisi, pour l’employer constamment, la forme la plus usuelle."
+   ],
+   "titles": {
+    "1": "CHAP. I. – Édit de Cyrus. Retour de la captivité de Babylone et restitution des vases du temple.",
+    "2": "CHAP. II. – Dénombrement des Israélites qui revinrent avec Zorobabel au pays de Juda.",
+    "3": "CHAP. III. – L’autel des holocaustes rétabli. Les fondements du temple posés. Convocato populo in Jerusalem, exstruitur altare super quo victimæ offeruntur ; celebratur quoque septem diebus festum tabernaculorum ; et secundo reversionis anno templum fundatur, populo vociferante partim ex gaudio, partim ex fletu.",
+    "4": "CHAP. IV. – Les ennemis des Juifs entravent leurs travaux de reconstruction.",
+    "5": "CHAP. V. – Reprise des travaux pour la construction du temple.",
+    "6": "CHAP. VI. – Édit de Darius. Achèvement du temple ; sa dédicace et célébration de la Pâque.",
+    "7": "CHAP. VII. – Retour d’Esdras, et lettre d’Artaxerxès lui conférant de pleins pouvoirs.",
+    "8": "CHAP. VIII. – Les compagnons d’Esdras ; récit de leur voyage. Recensentur qui de Babylone ascenderunt cum Esdra : qui indicto jejunio pro directione itineris Deum precantes, prospere perveniunt in Jerusalem, ac vasa, quæ secum attulerunt, in templum afferunt cum victimis.",
+    "9": "CHAP. IX. – Mariages entre Israélites et femmes étrangères. Désolation et prière d’Esdras à cette occasion.",
+    "10": "CHAP. X. – Renvoi des femmes étrangères. Esdras, convocatis universis filiis transmigrationis, præcepit repudiati uxores alienigenas, quod cum se facturos spondissent, recensentur qui huic operi præsint, et qui hujusmodi matrimonia contraxerant."
+   }
+  },
+  "commentary/crampon/esd/1": {
+   "1": [
+    [
+     "",
+     "Comp. II Par. xxxvi, 22-23. – Cyrus, hébr. Koresch, dans les inscriptions Kurus, devint maître de l’empire des Perses et des Mèdes l’an 549 av. J.-C., puis de Babylone en 536. C’est de la première année de son règne à Babylone qu’il s’agit ici, voy. v, 13. – De vive voix, par la voix des hérauts."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Jéhovah. Quelques interprètes ont soupçonné que l’original de l’édit portait Ormuzd (Ahura-Mazda), le dieu suprême des Perses, et que les Hébreux transcrivirent à la place le nom de leur Dieu national. Mais cette supposition est toute gratuite. Une inscription trouvée en 1879 dans les ruines de Babylone nous apprend que Cyrus, non content de renoncer au cruel système de déportation longtemps pratiqué par les Assyriens, se montra très respectueux pour les divinités des nations vaincues. D’ailleurs ce monarque, au dire de Josèphe (Antiq. jud. xi, 1, 1 sv.), avait eu connaissance des prophéties d’Isaïe qui le concernaient (Is. xliv, 28 ; xlv, 1 sv.), et cette tradition peut s’autoriser de ce que Daniel occupait une haute position auprès de son beau-père(?) Darius ou Cyazare (Dan. viii, 2 : comp. i, 21 ; vi, 29). Cyrus a donc pu s’exprimer ainsi dans un édit en faveur des Juifs."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Effets, litt. biens, objets mobiliers en général."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Les chefs … prêtres, etc. Une partie seulement des Israélites eurent assez de foi et de patriotisme pour quitter leurs établissements en Babylonie et retourner dans un pays ravagé (Josèphe)."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Que Nabuchodonosor avait emportés, la quatrième année de Joakim, et quand il fit emmener Jéchonias II Par. xxxvi, 7, 10 ; Dan, i, 2. Comp. II Rois xxiv, 13. – Dans la maison de Mérodach, son dieu."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Mithridate, c.-à-d. donné par Mithra, ou consacré à Mithra : ce nom indique que le culte du soleil chez les Perses remontait au moins à l’époque de Cyrus. – Le trésorier, hébr. haggizebar, qui répond au zend gaza-bara ; comp. Godabrin (Dan. iii, 2 sv.), modification dialectale du même mot. Vulg., fils de Gazabar. – Les remit, litt. les compta, à Sassabasar, nom chald. de Zorobabel (comp. v, 16 avec iii, 8 sv. et v, 2)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Bassins ou grands plats ; Vulg., fioles ; Keil, corbeilles : l’origine et la signification du nom hébr., qui ne se rencontre pas ailleurs, sont incertaines."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "De second ordre : on ne sait trop ce que signifient ces mots."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Cinq mille quatre cents : si l’énumération qui précède est complète, ce nombre est trop élevé ; il y a d’un côté ou de l’autre, une altération."
+    ]
+   ]
+  },
+  "commentary/crampon/esd/2": {
+   "1": [
+    [
+     "",
+     "De la province : la Judée n’était plus qu’une province de l’empire des Perses. – Chacun, en général et autant que cela fut possible, dans la ville habitée par ses pères. Deux autres copies de la liste suivante sont arrivées jusqu’à nous, l’une Néh. vii, 6-69 ; l’autre III Esdr. v, 7-45. Elles paraissent toutes trois empruntées à un même document original : mais les copistes y ont introduit quelques différences dans les noms et surtout dans les nombres ; néanmoins le total général est le même dans les trois textes."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Avec, sous la conduite de Zorobabel (c.-à-d. né à Babylone), fils de Salathiel, et par conséquent descendant du roi Joachin (I Par. iii, 17). C’est sans doute en considération de sa naissance qu’il fut désigné par Cyrus pour ramener les exilés dans leur patrie. – Josué, le premier des grands prêtres après la captivité (iii, 2 ; v, 2), était fils de Josédec et petit-fils du grand prêtre Saraïas (Agg. i, 1), mis à mort par Nabuchodonosor (I Par. vi, 14 ; II Rois, xxv, 18 sv.) La Vulg. le nomme Jesus dans les prophéties d’Aggée et de Zacharie ; la transcription exacte de son nom serait plutôt : Jesua (Vulg. Néh. xii, 8) hébr. Jêschouà, forme plus moderne du nom Jehoschouà, Josué. – Néhémie, autre que le fils de Hacalias (Néh. i, 1). – Mardochée, autre que le Mardochée du livre d’Esther. – Baana : en ajoutant, comme le font le livre de Néhémie et le 3e d’Esdras, Nahamani après Rahélaïas, nous avons ici 12 chefs, sans doute pour indiquer que la nouvelle communauté représente tout Israël et ses 12 tribus. – Du peuple d’Israël, au lieu du peuple de Juda : ceux qui reviennent représentent tout le peuple de Dieu. Voy. pourtant la note du vers. 70."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Jusqu’à ce verset inclusivement, tous les noms désignent des familles ou des groupes de familles. Les noms des vers. 20-35 désignent des villes, à l’exception de ceux des vers. 30-32 qui, plus probablement, sont encore des noms de familles. Si quelques-uns de ces noms de familles se retrouvent dans les autres listes des époques d’Esdras et de Néhémie, c’est que ces familles revinrent en deux fois, une portion avec Zorobabel, l’autre portion avec Néhémie."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Gebbar, dans Néhémie Gabaon : voy. Jos. ix, 3."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Nétupha : voy. II Sam., xxiii, 28."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Anathoth : voy. Jos. xxi, 18."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Azmaveth, entre Gabaa et Anathoth."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Voy. Jos. ix, 17."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Voy. Jos. xviii, 24 sv."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Machmas : voy. I Sam., xiii, 2."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Voy. Jos. vii, 2."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Nébo : incertain."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Lod, Ono : voy. I Par. viii, 12. – Hadid, la même que Adiada (I Mach. xii, 38) et Addida (dans Josèphe), auj. el-Hadithé, à une lieue de Lod (Lydda) dans la Séphéla."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Voy. Jos. ii, 1."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "Sénaa : incertain. Après ce premier retour, d’autres familles d’exilés revinrent encore dans leur patrie : comp. Néh. xi, 25-35."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Voy. ⟦Néh.⟧ vii, 39-42."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "⟦Phashur⟧ : ce nom ne figure pas dans la liste des classes des prêtres (I ⟦Par.⟧ xxiv, 7 sv.) ; la famille sacerdotale qu’il désigne a peut-être remplacé, dans le cours des temps, une classe éteinte."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "sv. ⟦Lévites⟧ proprement dits, qui aidaient les prêtres dans les cérémonies du culte ; puis les lévites ⟦chantres⟧, qui formaient le chœur d’Asaph ; enfin les lévites ⟦portiers⟧, dont il revint six classes (I ⟦Par.⟧ ix, 17 ; xxiv, 20-31 ; xxvi, 1-19)."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "⟦Nathinéens⟧, serviteurs ou esclaves du sanctuaire, donnés aux lévites pour les aider dans leur tâche ; la plupart descendaient des Gabaonites (⟦Jos.⟧ ix, 21, 27). ⟦Siha⟧ était leur chef (⟦Néh.⟧ xi, 21)."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "⟦Les fils des Munim⟧ (hébr. ⟦Mehunim⟧), probablement les descendants des prisonniers Maonites (Vulg. ⟦Ammonites⟧) que le roi Ozias avait attachés au service du temple (II ⟦Par.⟧ xxvi, 7). – ⟦Les fils des Néphusim⟧, peut-être les descendants de la tribu ismaélite des Naphis (⟦Gen.⟧ xxv, 15)."
+    ]
+   ],
+   "55": [
+    [
+     "",
+     "⟦Serviteurs de Salomon⟧, probablement des prisonniers de guerre attachés au service du temple, comme les Nathinéens, avec lesquels ils sont ordinairement confondus sous une dénomination commune. Comp. ⟦Néh.⟧ xi, 3."
+    ]
+   ],
+   "57": [
+    [
+     "",
+     "⟦Phochéreth-Asebaïm⟧, c.-à-d. preneur de gazelles. Vulg., ⟦les fils de Phochereth, qui étaient d’Asebaïm⟧."
+    ]
+   ],
+   "59": [
+    [
+     "",
+     "Thel-Méla, c.-à-d. colline du Sel ; Thel-Harsa, c.-à-d. colline du Bois : localités inconnues de la Babylonie. Les trois noms suivants, qu’aucune particule copulative ne réunit en hébreu, désignent-ils trois localités voisines (Vulg.), ou une seule ? On l’ignore. – Leur race, ou leur généalogie."
+    ]
+   ],
+   "61": [
+    [
+     "",
+     "Les fils des prêtres : comp. Néh. vii, 63 sv. – Berzellaï le Galaadite, personnage qui joue un rôle dans l’histoire de David : voir II Sam., xvii, 27 ; xix, 32 ; I Rois, ii, 7."
+    ]
+   ],
+   "63": [
+    [
+     "",
+     "Le gouverneur ; hébr. le thirschatha, mot de la langue perse qui signifie gouverneur ; il s’agit ici de Zorobabel (Néh. vii, 65 comp. à 70). – Choses très saintes, parties des victimes que les prêtres seuls pouvaient manger, et cela dans l’enceinte même du sanctuaire (Lév. ii, 3). Cette défense renfermait celle d’exercer aucune fonction strictement sacerdotale ; mais elle n’excluait pas la participation aux divers revenus affectés à l’entretien des prêtres. – Jusqu’à ce qu’un prêtre, etc. : pourquoi le grand prêtre Josué ne consulta-t-il pas ainsi le Seigneur (Exod. xxviii, 30) ? Il n’y avait plus à cette époque ni temple ni arche, et Jéhovah n’avait pas encore manifesté sa présence au milieu de son peuple. On espérait que, le temple une fois rebâti, Dieu viendrait y faire sa demeure et révéler sa présence par des signes extérieurs et visibles. Cet espoir fut déçu ; d’après la tradition des rabbins, cette gloire manqua toujours au second temple."
+    ]
+   ],
+   "64": [
+    [
+     "",
+     "Quarante-deux mille, etc : les nombres partiels additionnés ensemble sont loin de donner un total aussi élevé. Comme ils offrent des différences dans les trois listes, on est en droit de supposer qu’il s’y est glissé des erreurs de copiste. Peut-être, d’ailleurs, le total comprend-il des Israélites non énumérés à part."
+    ]
+   ],
+   "65": [
+    [
+     "",
+     "Chanteurs et chanteuses, probablement de race étrangère, ce qui explique qu’ils soient mentionnés à la suite des serviteurs et des servantes ; on les payait pour chanter dans les festins et dans les cérémonies funèbres (Ecclé. ii, 8 ; II Par. xxxv, 25)."
+    ]
+   ],
+   "69": [
+    [
+     "",
+     "Dariques : voy. I Par. xxix, 7. – La mine d’argent valait environ 140 fr. Comp. Néh. vii, 70 sv."
+    ]
+   ],
+   "70": [
+    [
+     "",
+     "Tout Israël : qu’un certain nombre d’Israélites du royaume des 10 tribus soient revenus en Palestine avec Zorobabel, c’est ce qui semble résulter de I Par. ix, 3 ; de la mention de douze chefs III Esdr. v, 8 ; Néh. vii, 7, et de diverses expressions de notre livre (ii, 2, 59 ; iii, 1)."
+    ]
+   ]
+  },
+  "commentary/crampon/esd/3": {
+   "1": [
+    [
+     "",
+     "Le septième mois (de l’année du retour) ou mois de tisri, à peu près notre septembre ; c’était le plus saint de l’année juive (Exod. xxiii, 16 ; Lév. xxiii, 24-41). – Comme un seul homme, tous animés du même zèle religieux."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Josédec : voir I Par. vi, 15. – Les frères de Zorobabel sont les laïques. – Et bâtirent, etc. : tous les matériaux avaient sans doute été préparés d’avance. (Comp. vers. 6)."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Sur les anciens fondements, afin que, l’œuvre étant promptement achevée, ils pussent offrir des holocaustes et attirer sur eux le secours de Dieu, car les peuples voisins, les Samaritains, par ex., les menaçaient. La Vulg. omet le mot car et traduit, les peuples des contrées d’alentour cherchant à les effrayer."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Comp. Nombr. xxix, 12 sv."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Après cela, après la fête des Tabernacles, le service de l’autel fut constitué régulièrement : on continua d’offrir l’holocauste perpétuel, ou de chaque jour, qui avait commencé d’être offert le 1er jour du 7e mois (vers. 6), et l’on offrit désormais tous les holocaustes prescrits par la loi pour les jours de néoménie, et pour toutes les solennités religieuses de l’année."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Sur ce verset, comp. I Rois, v, 9 sv. I Par. xxii, 4 ; II Par. ii, 7 sv. – L’autorisation de rebâtir le temple."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Alors trois classes de lévites se disposèrent à remplir la mission de présider les travaux, que la communauté leur avait confiée : d’abord les deux classes qui avaient pour chefs Josué et Cedmiel, tous deux fils d’Oduias (l’hébr., les LXX et la Vulg. ont par erreur fils de Juda : comp. ii, 40), puis celle de Henadad."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les trompettes avaient été confiées aux prêtres par Moïse (Nombr. x, 10) ; leur rôle n’était pas d’accompagner le chant."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Ils chantaient des hymnes, telles que Ps. cvi, cvii ou cxviii (h.), qui commencent par une invitation à louer Jéhovah, car il est bon, etc."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Pleuraient, en voyant que les dimensions du second temple étaient moindres que celles du premier."
+    ]
+   ]
+  },
+  "commentary/crampon/esd/4": {
+   "1": [
+    [
+     "",
+     "Les ennemis de Juda : les Samaritains, mélange des quelques Israélites laissés dans le pays lors de la destruction du royaume d’Israël, et des étrangers qu’y envoyèrent successivement, pour le repeupler, d’abord Sargon (II Rois, xvii, 24, note), puis Asarhaddon (II Rois, xix, 37). – Les fils de la captivité, les Juifs revenus de l’exil."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Bâtir avec vous : les Samaritains voulaient-ils sérieusement attirer sur eux les bénédictions de Jéhovah ? Étaient-ils jaloux de Juda, à qui dans leur pensée, la possession du temple donnerait la supériorité sur eux ?"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Il ne vous appartient pas, à vous qui mêlez des rites idolâtriques au culte de Jéhovah (II Rois, xvii, 29-41)."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Des conseillers, des ministres du roi de Perse. – Cyrus vécut encore 5 ans ; ajoutez 7 ans ½ pour Cambyse, 7 mois pour le faux Smerdis et 1 an pour Darius, vous aurez 14 ans"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Assuérus, hébr. ⟦Achaschvérosch⟧, le même (?) que Cambyse, fils et successeur de Cyrus."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Artaxerxès⟧, le même (?) que Gaumata ou le faux Smerdis, qui fut détrôné et mis à mort par Darius, fils d’Hystaspe (521 av. J.-C.) ; voy. pourtant le vers. 24. – ⟦Leurs compagnons⟧, ou collègues, officiers d’un rang inférieur. Vulg., ⟦ceux qui étaient dans leur conseil⟧. – ⟦Et traduite⟧, c.-à-d ici ⟦composée en araméen⟧ ; cette langue était comme un moyen de communication entre les Juifs et leurs voisins du côté de l’orient. Voy. II ⟦Rois⟧, xviii, 26, note."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Avec le vers. 8 commence un fragment en araméen (dit syro-chaldaique) qui s’étend jusqu’à vi, 18. – ⟦Gouverneur⟧ : il y a en araméen : ⟦beel teem⟧ (que les versions anciennes ont pris pour un nom propre), litt. ⟦seigneur du jugement⟧ ; c’était sans doute le titre du gouverneur perse de la province de Samarie. À côté de lui était un scribe royal ou secrétaire, qui avait dans la province une autorité distincte et indépendante. – ⟦La lettre suivante⟧, citée, après un préambule (vers. 9-10), dans les vers. 11-16. Keil conjecture que cette lettre est la même que celle dont il est fait mention au vers. 7, au moins en ce sens que Réhum et Samsaï n’auraient fait que reproduire dans leur lettre les griefs allégués dans l’écrit des Samaritains, écrit qui devait arriver jusqu’au roi par leur intermédiaire."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Ceux de Din⟧, etc. : les colons transportés en Samarie par Asnaphar (probablement un grand officier d’Asarhaddon, vers 2, ou mieux encore son successeur Asurbanipal) de diverses contrées de l’empire assyrien, savoir de ⟦Din⟧, ⟦Dayan⟧ dans les inscriptions, pays limitrophe de la Cilicie et de la Cappadoce ; – d’Apharsathach, de ⟦Terphal⟧ : incertains ; – d’Apharsa, peut-être la Perse ; – d’Erchua, d’Érech (⟦Gen.⟧ x. 10), dans les inscriptions ⟦Arku⟧, auj. ruines de ⟦Warka⟧, au S. E. de Babylone ; – de ⟦Déha⟧, peut-être les ⟦Daoi⟧ d’Hérodote (i, 125) ; – d’Élam, l’Élymaïde, dont la cap. était ⟦Suse⟧."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦De ce côté du fleuve⟧, litt. de l’autre côté du fleuve. à l’occident de l’Euphrate : l’expression est prise du point de départ des colons."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Etc.⟧ remplace peut-être la formule de salut, ⟦salutem dicunt⟧, ajoutée par S. Jérôme. La Vulg. coupe ainsi la phrase : ⟦Au roi Artaxerxès tes serviteurs, les gens de ce côté du fleuve, salut⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦De chez toi⟧, du pays où tu demeures."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Impôt⟧, la taxe en argent imposée à chaque province, et répartie par tête entre les habitants. – ⟦Tribut⟧, redevances en nature. – ⟦Droit de passage⟧, de circulation sur les grandes routes. – ⟦Il en résultera⟧, etc. Le mot ⟦aphthom⟧ ne se rencontre pas ailleurs ; la plupart le traduisent par à la fin : ⟦il en résultera à la fin⟧, etc. ; d’autres par revenu : ⟦et cela causera un dommage aux revenus des rois⟧."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Manger le sel de quelqu’un⟧ (locution encore en usage en Orient), c’est être à sa solde, recevoir de lui un ⟦salaire⟧, ou, d’une manière plus générale, tenir de lui sa subsistance. Les satrapes perses ne recevaient pas de traitement, mais ils taxaient la province pour subvenir à leur entretien et à celui de leur maison."
+    ],
+    [
+     "",
+     "sv. Voir i, 7-11."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le livre des annales : comp. Esth. ii, 23 ; vi, 1 ; x, 2. L’existence d’un pareil livre chez les Perses est aussi attestée par Ctésias. – De tes pères, de tes prédécesseurs."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Un commandement à ce sujet, l’ordre de la rebâtir ; ou bien, un autre commandement."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Il fut interrompu pendant 14 ans, jusqu’à la 2ᵈᵉ année de Darius, c.-à-d. jusqu’à l’an 520 av. J.-C. Comp. vers. 5. Selon l’interprétation ordinaire des vers. 6-23, ce morceau aurait trait aux obstacles apportés à la reconstruction du temple. Keil et d’autres exégètes modernes font valoir contre cette interprétation des difficultés sérieuses, par ex., qu’il n’est pas dit un mot du temple dans ces versets, qu’Assuérus et Artaxerxès sont identifiés bien plus naturellement avec Xerxès et Artaxerxès-Longuemain qu’avec Cambyse et Smerdis le Mage, etc. Les vers. 6-23 formeraient donc un épisode intercalé ici à propos de la construction du temple, et ayant pour but de faire connaître les intrigues par lesquelles, sous des rois postérieurs, les ennemis des Juifs s’efforcèrent d’empêcher la reconstruction des murs de Jérusalem. Le mot alors, au vers. 24, n’aurait qu’un sens vague, et se rapporterait au récit des vers. 1-5."
+    ]
+   ]
+  },
+  "commentary/crampon/esd/5": {
+   "1": [
+    [
+     "",
+     "Zacharie, fils de Barachie et petit-fils d’Addo. – Prophétisèrent, parlèrent aux Juifs de la part de Dieu, pour ranimer leur foi et leur zèle religieux. Comp. Agg. i, 1, 3, 12 sv. ii, 1, 2, 18 ; Zach. i, 1. – Au nom du Dieu d’Israël : l’araméen ajoute, (qui était) sur eux, sur les Juifs en tant que peuple de Dieu ; ou bien, sur eux, les prophètes, que Dieu inspirait."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Thathanaï, satrape de la Syrie et de la Phénicie (comme l’explique le 3e livre d’Esdras vi, 7), auquel Zorobabel était subordonné dans une certaine mesure. – Stharbuzanaï, son secrétaire probablement, et leurs compagnons, d’autres fonctionnaires inférieurs."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "La réponse ne s’adapte pas exactement à la question ; mais cela peut tenir à la concision du récit. – Nous leur répondîmes, l’historien, ou au moins l’auteur de ce fragment, aurait donc été témoin oculaire. Mais les LXX et les versions Syriaque et Arabe ont lu autrement : Ils leur dirent encore : Quels sont les noms des hommes qui construisent cet édifice ? Ce doit être la véritable leçon. Comp. vers. 10."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "D’Arphasach (?) : les colons venus de ce pays étaient peut-être particulièrement dévoués au roi de Perse."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Salut parfait ! paix et prospérité en toutes choses."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Du grand Dieu : ils conforment leur langage à celui du décret de Cyrus, dont on avait dû leur parler à Jérusalem (i, 2). ⟦Pierres énormes⟧, litt. ⟦pierres qu’on roule⟧, parce qu’on ne peut ni les soulever ni les porter. D’autres, ⟦pierres de taille⟧ ou ⟦polies⟧ ; LXX, ⟦pierres choisies⟧ ; Vulg., ⟦pierres non polies⟧, brutes. – ⟦Le bois se pose dans les murs⟧ : il s’agit sans doute des poutres des planchers inférieurs, dont les extrémités étaient encastrées dans les murs."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Un grand roi d’Israël⟧, Salomon (I Rois, vi, 1)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Un décret⟧ : voir i, 3."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Elle se construit⟧, elle est en construction ; voir iv, 24."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Dans la maison des trésors⟧ (LXX ; comp. vi, 1) ; Vulg., ⟦dans la bibliothèque⟧. Les archives ou annales se conservaient dans les mêmes appartements que les trésors du roi. On a découvert en 1850, à Koyoundjik (Ninive) une maison des archives, c.-à-d. un palais exclusivement destiné au dépôt des documents publics. Une maison du même genre se trouvait à Babylone."
+    ]
+   ]
+  },
+  "commentary/crampon/esd/6": {
+   "1": [
+    [
+     "",
+     "Comp. v, 17 et la note."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Ecbatane, aram. Achmétha, dans l’inscription de Béhistoun Hagmatana ; c’était l’ancienne capitale de la Médie et la résidence d’été des rois perses. – Capitale, litt. forteresse, ville forte. D’autres traduisent : à Ecbatane, dans le palais, laquelle Ecbatane est dans la Médie. L’édit n’ayant pas été trouvé à Babylone, il était naturel qu’on le recherchât dans le dépôt d’archives d’Ecbatane."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Que la maison, etc. ; ou bien, que soit rebâtie cette maison où l’on offrait des sacrifices et dont les fondements sont solides (litt. sont capables de porter un grand édifice). – Soixante coudées : ces dimensions semblent peu d’accord avec le langage des prophètes (Zach. iv, 10 ; Agg. ii, 3 : comp. Esdr. iii, 12) qui suppose que le second temple était moins grand que le premier (voy. I Rois, vi, 2). Quelques interprètes pensent que l’édit fixait un maximum qu’on ne devait pas dépasser, mais qui, en réalité, ne fut pas atteint. D’autre part, Josèphe (Antiq. XV, xi, 1) dit positivement que le temple de Zorobabel avait les dimensions marquées ici. S’il en est ainsi, on doit admettre que les soixante coudées de large sont prises à l’extérieur et comprennent les bâtiments adjacents aux murs du temple proprement dit. Pour la hauteur, voy. II Par. iii, 4. Enfin la longueur, dont il n’est rien dit ici, devait être la même que celle du premier temple (100 coudées)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Trois rangées, etc. Ce passage est diversement interprété : s’agit-il d’assises, dont trois de pierres devaient alterner avec une de bois (voy. I Rois, vi, 36) ; ou d’étages, dont 3 de pierres, surmontés d’un de bois (voy. I Rois, vi, 5 sv.) ; ou bien de l’épaisseur des murs, qui ne devait pas dépasser la largeur de 3 pierres avec un revêtement de bois à l’intérieur ? – Un appareil, vulg. de bois neufs : les LXX ont probablement la vraie leçon, une seule rangée de bois (aram. Chadah, une, au lieu de Chadath, nouveau. – Par la maison du roi, sur les revenus publics du royaume."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "sv. À la suite de l’édit de Cyrus, l’auteur nous donne sans autre avertissement celui de Darius, qui s’appuyait sur le premier et en contenait peut-être une copie. – Tenez-vous loin, retirez-vous de là, de Jérusalem, sans vous occuper de ce qui s’y passe."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Au Dieu du ciel, à Jéhovah : un roi de Perse pouvait s’exprimer ainsi sans renoncer à ses dieux (comp. i, 2 ; Jér. xxix, 7)."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Qu’il y soit suspendu, litt. élevé ; ou bien, qu’on la dresse, et qu’il y soit attaché : il s’agit du supplice de la croix, en usage chez les Perses et dans la haute Asie, mais diversement appliquée. – Un tas d’immondices ; Vulg., que sa maison soit mise à l’encan, confisquée."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Qui fait résider son nom, phrase tout hébraïque : l’auteur du fragment araméen l’a-t-il insérée dans l’édit ? ou bien Darius se serait-il servi d’une main Israélite pour le rédiger ?"
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Soutenus par les prophéties, litt. à cause des prophéties, des encouragements et des exhortations qu’elles renferment. – Artaxerxès-Longuemain, nommé ici sans doute à cause des dons qu’il fit au temple (vii, 15, 19)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Le mois d’Adar, le 12ᵉ et dernier de l’année juive, correspondait en grande partie à notre mois de mars. – La 6ᵉ année de Darius, l’an 516-515 av. J.-C."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Selon le nombre des 12 tribus d’Israël, représentées par la communauté nouvelle."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Classes … divisions (voy. I Par. xxiv sv.) : chaque classe et chaque division faisait le service du temple à son tour, pendant une semaine. – Comme il est écrit Nombr. iii, 6 sv ; viii, 6 sv."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Comp. Exod. xii, 6. – L’auteur reprend ici l’usage de la langue hébraïque ; il n’y aura plus, jusqu’à la fin du livre, que la lettre d’Artaxerxès (vii, 12-26) rédigée en araméen."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "S’étaient purifiés : ils devaient être purs, les lévites pour égorger les victimes pascales, les prêtres pour en répandre le sang autour de l’autel. À l’origine, chaque chef de famille égorgeait son agneau ; mais plus tard les lévites remplirent cet office : pour les prêtres, qui étaient occupés à d’autres fonctions, et pour les laïques, de peur que quelqu’un d’entre eux ne se trouvât impur."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Avec tous les Israélites descendants de ceux qui, n’ayant pas été emmenés en captivité, étaient restés dans le pays, mais qui s’étaient séparés des colons idolâtres."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Du roi d’Assyrie, de Darius : l’Assyrie avait été si longtemps la grande monarchie de l’Asie occidentale, que les écrivains sacrés continuent de la voir encore dans tous les peuples qui avaient hérité de sa domination. Hérodote commet une inexactitude du même genre lorsqu’il appelle Cyrus roi des Mèdes."
+    ]
+   ]
+  },
+  "commentary/crampon/esd/7": {
+   "1": [
+    [
+     "",
+     "Après ces événements : ces mots marquent un intervalle de 57 ans, si, comme on l’admet généralement, Artaxerxès est le premier des trois rois de ce nom, c.-à-d. Artaxerxès-Longuemain, (fils de Xerxès et petit-fils de Darius, fils d’Hystaspe), qui monta sur le trône l’an 465 av. J.-C. selon l’opinion commune. Voir l’introduction. – Fils de Saraias : cette généalogie est incomplète ; seize noms ne suffisent pas pour remplir l’intervalle de mille ans qui sépare Esdras de l’Exode. Une première lacune se rencontre entre Saraias et Esdras lui-même ; car ce Saraias paraît bien être le grand prêtre du temps de Sédécias, père du grand prêtre Josédec (I Par. vi, 15), et mis à mort à Rébla par ordre de Nabuchodonosor (II Rois, xxv, 18-21) ; il vivait donc 130 ans avant Esdras et ne peut être que son arrière-grand-père. Ensuite, entre Sadoc et Achitob (vers. 2) doit se placer un autre nom, celui de Maraïoth, d’après I Par. ix, 11. Enfin une troisième lacune peut être comblée en ajoutant entre Azarias et Maraïoth (vers. 3) six noms qui se trouvent I Par. vi, 7-10."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Aaron, le grand prêtre ; LXX, le premier prêtre ; Vulg., prêtre dès le commencement."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Un scribe, hébr. sopher. La profession de scribe était connue en Égypte dès les temps les plus anciens. Sous David et ses successeurs des scribes étaient attachés à la cour comme secrétaires du roi (II Sam. viii, 17 ; xx, 25 ; II Rois, xii, 10, al.). Mais à partir de la captivité, ce mot désigna une classe d’hommes qui, ayant fait une étude spéciale de la loi, en donnaient l’interprétation au peuple et en faisaient des copies (vers. 11, 12, 21 ; Jér. viii, 8) ; ils conservaient aussi la connaissance de la vieille langue hébraïque, qui se transformait rapidement en un nouveau dialecte. L’emphatique appellation de scribe appliquée à Esdras indique en quel honneur on tenait cette fonction, qui éclipsait même le ministère sacerdotal. – La main de Jéhovah était sur lui : l’usage de cette locution dans un sens favorable est rare ailleurs (comp. I Rois. xviii, 46), mais fréquent dans les livres d’Esdras et de Néhémie."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Nathinéens : voy. ii, 43. – Montèrent avec Esdras (vers. 13, 28 ; viii, 1)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Il avait commencé à monter de Babylone ; litt., il avait établi (lisez iasad), fixé le départ de Babylone au 1er jour, etc. Le lieu du rendez-vous général était à Ahava, où l’on arriva le 9e jour du mois et où l’on campa pendant 3 jours ; puis on partit le 12e jour (viii, 15, 31). De Babylone à Jérusalem il y a environ 200 lieues par la voie directe, 340 par Carchémis et la vallée de l’Oronte qui était la route ordinaire des armées et des grands rassemblements d’hommes. Le voyage, ralenti par des difficultés de divers genres (viii, 22, 31), dura 4 mois."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "viri."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Roi des rois : ce titre figure dans les inscriptions de presque tous les rois de Perse. – Avant etc. se trouve le mot ghemir, dont le sens est incertain. Keil en fait un adverbe parfaitement, et le joint au mot ⟦sâphar⟧ : ⟦scribe accompli, très versé⟧ (Vulg., ⟦doctissimo⟧). D’autres, sous-entendant le mot ⟦salut⟧, traduisent, ⟦salut parfait⟧ : comp. v, 7."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Ses sept conseillers⟧, grands dignitaires de l’État : comp. ⟦Esth.⟧ i, 14. – ⟦Inspecter⟧ l’état de la communauté juive au point de vue religieux et civil, réformer les abus, etc. – Laquelle est dans ta main, que tu as en ta possession et que tu sais comprendre, expliquer."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Que tu pourras obtenir⟧ par des collectes faites auprès de la population païenne."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦C’est pourquoi⟧, puisque tu auras reçu ces offrandes."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Tes frères⟧, les prêtres probablement."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Les ustensiles⟧ d’or et d’argent : voir viii, 25 sv."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "⟦Le surplus⟧, ce qui serait encore nécessaire après que tu auras dépensé les dons mentionnés précédemment."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Exactement, ou, avec la Vulgate, sans retard⟧."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Talents⟧ : voir II ⟦Rois⟧, xxiii, 33. – ⟦Cors⟧ : voir II ⟦Par⟧. xxvii, 5. – ⟦Le bath⟧ contenait un peu plus de 38 litres."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦À la loi⟧ concernant le service du culte (Vulg.). – ⟦Afin que sa colère⟧ : comp. vi, 10. – ⟦Sur le royaume⟧, etc. ; ⟦litt. sur la royauté⟧ ou ⟦le royaume du roi et (de) ses fils⟧."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Serviteurs quelconques, attachés au service du temple à n’importe quel titre. Antiochus le Grand accordera plus tard une faveur semblable aux prêtres et aux lévites (Josèphe, Antiq. XII, iii, 3)."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Dans ta main : comp. vers. 14. – À tout le peuple israélite. – À ceux, aux Israélites (et non aux païens) qui l’ignorent ou la négligent."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "La loi du roi, probablement le présent édit. – Exactement : d’autres, avec la Vulgate, joignent ce mot à n’observera pas. – Bannissement, ou mieux, ici, séparation de la communauté du peuple de Dieu."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Qui a tourné sur moi la bienveillance du roi ; Vulg., qui a incliné sur moi sa miséricorde devant le roi, etc."
+    ]
+   ]
+  },
+  "commentary/crampon/esd/8": {
+   "1": [
+    [
+     "",
+     "La généalogie très sommaire."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Des fils, des descendants. Un grand nombre des noms qui suivent se rencontrent aussi dans la liste des chefs de famille qui étaient revenus avec Zorobabel (ii, 3 sv.) : cela s’explique par l’hypothèse très vraisemblable que tous les membres de ces familles ne revinrent pas en une seule fois."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Qui descendait en même temps de Séchénias, dont il était le petit-fils (I Par. iii, 22)."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Ézéchiel, hébr. Jachaziel. Ici, et au vers. 10, les LXX et la version syriaque suppléent des noms omis ; nous les renfermons entre crochets."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Les derniers, probablement par opposition aux 666 fils d’Adonicam qui étaient déjà revenus dans leur patrie avec Zorobabel, sous le règne de Cyrus (ii, 13)."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Zachur ; hébr. et LXX, Zabboud."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Ahava, nom d’une rivière (quelque affluent de l’Euphrate) et d’une ville, auj. Hit, célèbre par ses sources de bitume, et située à environ 32 lieues au N.-O. de Babylone. – Aucun des fils de Lévi : les lévites paraissent avoir mis peu d’empressement à retourner à Jérusalem."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Chasphia, localité inconnue, sans doute dans le voisinage d’Ahava et de Babylone. – Eddo n’était sans doute pas Nathinéen ; ses frères, en ce sens qu’ils étaient, comme lui, attachés au service du temple. – Des ministres, des lévites et des Nathinéens. Sur ces derniers, voir I Par. ix, 2, note."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Savoir Sarabias (comp. Néh. viii, 7 ; ix, 4 sv. etc.), litt. et Sarabias : ou bien le mot et a été inséré par une faute de copiste, ou bien un nom propre a été omis devant un homme d’intelligence."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Hasabias : comp. vers. 24 ; Néh. x, 12 ; xii, 24. – Leurs fils (LXX) ; hébr. et Vulg., ses fils."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Pour nous affliger : comp. Lév. xvi, 29."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Contre l’ennemi, probablement des tribus pillardes d’Arabes ou de Syriens."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Douze chefs des prêtres et douze lévites (vers. 30), savoir Sarabias, etc. Le lamed devant Sarabias est sans doute pour un vav."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Je pesai devant eux, litt. je pesai à ou pour eux, pour le leur remettre ensuite. – Qui se trouvaient là, à Babylone, et ne retournèrent pas avec leurs frères."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Je remis, litt. je pesai. – Talents : voy. II Rois, xxiii, 33."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "La darique valait environ 27 fr. – Bel airain brillant, probablement l’aurichalcum des anciens, mélange d’or, d’argent ou d’airain, rare à cette époque en Babylonie, où les archéologues ne l’ont pas encore rencontré. Voir Ezéch. i, 4, note."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Mérimuth : voir Néh. iii, 4, 21 ; xii, 3."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Livré ou vérifié."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "Satrapes (dans l’inscript. de Béhistoun K’schatrapava, c.-à-d. protecteurs du pays), les gouverneurs des grandes provinces de l’empire ; gouverneurs, à la tête des districts moindres. D’après Keil, les satrapes seraient ici les grands chefs militaires, et les gouverneurs les chefs civils, chargés de l’administration. – Protégèrent, assistèrent. Vulg., élevèrent, probablement dans le sens de honorèrent (LXX)."
+    ]
+   ]
+  },
+  "commentary/crampon/esd/9": {
+   "1": [
+    [
+     "",
+     "Quand ces choses, etc : quelques mois après le retour d’Esdras : comp. x, 9. – Les chefs, quelques-uns d’entre eux, ceux qui étaient fidèles à la loi. – Des peuples de ces pays : reste, non seulement des peuplades chananéennes, mais encore des Ammonites et des Moabites qui avaient échappé à la déportation. La loi (Exod. xxxiv, 16 ; Deut. vii, 3) n’interdisait formellement que les mariages avec des femmes chananéennes ; mais son esprit étendait cette défense à toute femme païenne."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Je m’arrachai les cheveux : cet acte, si souvent mentionné dans les auteurs classiques de la Grèce et de Rome, est relativement rare chez les Asiatiques. – Consterné, litt. frappé de stupeur."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Avec mes vêtements… déchirés ; Keil, je déchirai de nouveau mes vêtements, pour manifester encore une fois ma douleur."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Comp. Néh. ix, 29-35 ; Dan. ix, 5 sv."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Un moment, depuis l’édit de Cyrus permettant le retour dans la patrie. D’autres, nous a depuis peu témoigné, etc. – Quelques réchappés : la nouvelle communauté n’est pas autre chose, si on la compare à l’ancienne. – Un abri, litt. une cheville : l’image est empruntée soit à une cheville solidement fixée dans la muraille et à laquelle on suspend différents objets (Is. xxii, 23 sv.), soit plutôt à une cheville ou piquet de tente, qu’on enfonce dans la terre, pour assurer la solidité de la tente. – Faire briller nos yeux obscurcis par le malheur. – Notre servitude : la Judée n’était plus qu’une province de l’empire des Perses."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Une demeure close : l’hébreu gader désigne un mur élevé autour d’une vigne pour la protéger."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Car ; Keil : nous ne pouvons dire qu’une chose, savoir, que nous avons abandonné, etc."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦En disant⟧ : ce qui suit n’est pas une citation d’un endroit déterminé de quelque livre antérieur, mais donne le sens général d’un grand nombre de passages : comp. ⟦Deut.⟧ vii, 1-3 ; xxiii, 7 ; ⟦Jug.⟧ iii, 6 ; II ⟦Rois⟧, xvii, 23 ; xxi, 10 ; xxiv, 2."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Ces réchappés⟧, le petit nombre d’Israélites revenus de l’exil. Dans la Vulg., les vers. 13-14 offriraient un sens peu différent de l’hébreu, si l’on mettait entre parenthèses les mots ⟦quia tu … istarum⟧, avec une simple virgule devant ⟦numquid⟧."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Vous êtes juste⟧, et vous nous avez châtiés à cause de nos crimes, au point que nous ne sommes plus qu’un petit ⟦reste⟧ d’un grand peuple. – D’autres : ⟦vous êtes juste⟧, dans le sens de ⟦bon⟧ et ⟦miséricordieux⟧, et c’est pour cela qu’un ⟦reste⟧ d’Israël subsiste encore. – ⟦Ainsi⟧ chargés de péchés."
+    ]
+   ]
+  },
+  "commentary/crampon/esd/10": {
+   "1": [
+    [
+     "",
+     "⟦Prosterné⟧ dans le parvis des prêtres, en face du temple proprement dit, et par conséquent en vue du peuple rassemblé dans le parvis extérieur. – ⟦Car le peuple⟧, en général, n’était pas moins affligé qu’Esdras de la situation morale d’Israël."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Séchénias, autre que celui du chap. viii, 5. – Jéhiel, n’est sans doute pas le même que celui du vers. 26, qui avait pris une femme idolâtre."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Selon le conseil de mon seigneur (Esdras) : cette leçon, appuyée par les LXX, paraît préférable à celle de la Vulg. : selon la volonté du Seigneur."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "La chambre, une des chambres adossées aux murs formant l’enceinte du temple (I Rois, vi, 5 sv.) ; le grand prêtre (Éliasib, petit-fils de Josué, remplit cette fonction sous Néhémie, Néh. iii, 1 sv.) en assignait une à chaque prêtre de service, voir Néh. x, 39. – Johanan, voir Néh. xii, 23 hébr. et l’introduction. – Il ne mangea pas de pain : il jeûna (Exod. xxxiv, 28 ; Deut. ix, 9). On doit lire sans doute, (d’après III Esdr. ix, 1) au lieu de vayélek, quand il fut entré, vayalen, et il y passa la nuit, sans avoir mangé etc."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Confisqués, litt. voués par anathème, voir Lév. 27, 28, note. – Exclus de l’assemblée, excommuniés (Exod. xii, 19 ; Nombr. xix, 20) : comp. vii, 25 sv."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Neuvième mois, correspondant en grande partie à notre décembre ; ce mois est très pluvieux en Palestine. – La place située probablement entre la porte orientale du temple et la porte de l’Eau dans le mur de la Cité de David (comp. II Par. xxix, 4 ; Néh. viii, 1, 3, 16). – À cause de la circonstance (litt. de la chose ; Vulg., du péché), que cette convocation extraordinaire faisait juger grave."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "À nous d’agir ; Vulg., qu’il soit fait selon la parole que tu nous as dite."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Le peuple ici rassemblé. – Ce n’est pas l’affaire d’un jour : il faudra du temps pour statuer sur tous les cas particuliers."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Que nos chefs forment ici une espèce de tribunal pour juger les cas particuliers de toute cette assemblée ; mais chaque communauté locale viendra s’y présenter à son tour. – Cette affaire ; Vulg., ce péché : bien pour la pensée."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Du premier mois de l’année suivante, après avoir siégé trois mois pleins."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Josué, grand prêtre, fils de Josédec, qui était revenu avec Zorobabel. – Ses frères, les frères ou parents plus ou moins proches de Josué. Comp. les listes du chap. ii."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Un bélier : voy. Lév. v, 15 ; vi, 6. Les prêtres, lévites et laïques dont les noms suivent, prirent sans doute les mêmes engagements."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Célita était le nom le plus ordinaire (Néh. viii, 7 ; x, 11)."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Bani⟧ : c’est le même nom qu’au vers. 29 ; en outre la descendance de ce Bani est représentée par 27 noms : on soupçonne des erreurs de transcription."
+    ]
+   ],
+   "44": [
+    [
+     "",
+     "⟦Plusieurs d’entre eux en avaient eu des enfants.⟧ D’autres traduisent : ⟦plusieurs d’entre eux les renvoyèrent avec leurs enfants.⟧ Texte et sens douteux. Il faut lire sans doute, avec III ⟦Esdr.⟧ ix, 36 ; et ⟦ils (tous) les renvoyèrent avec leurs enfants⟧. Le peuple ne tarda pas à retomber dans la même infidélité (voir ⟦Néh.⟧ x, 31 ; xiii, 23) : un long contact avec les populations païennes, soit de la Chaldée, soit de la Palestine, lui avait fait perdre sur ce point la notion exacte de ses devoirs."
+    ]
+   ]
+  }
+ }
+}

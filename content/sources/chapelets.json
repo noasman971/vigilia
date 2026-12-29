@@ -1,0 +1,13 @@
+{
+  "id": "chapelets",
+  "name": "Chapelets, pas à pas",
+  "authors": ["Prières traditionnelles de l'Église", "Claude (mise en pas)"],
+  "edition": "Quatre chapelets : grains, prières et leur ordre, décembre 2026. Sans les méditations des mystères (fiche chapelet-documents).",
+  "url": "https://github.com/noasman971/vigilia",
+  "license": "Prières traditionnelles ; textes écrits par Claude à la demande de Nadleycode",
+  "rightsStatus": "a_clarifier",
+  "proof": "Mise en pas : écrit ou traduit par Claude (Anthropic) à la demande de Nadleycode, pour sa maquette. Chapelet de la Miséricorde : ses deux prières d'ouverture et ses grains sont, mot pour mot ou presque, ceux des documents du propriétaire (fiche chapelet-documents ; comparaison du 28 décembre 2026).",
+  "digitalFile": "Bibliothèque d'essai, document « rosaries ». Textes : content/private/bibliotheque/chapelets/, hors du dépôt.",
+  "toProve": "Relecture par un prêtre, et l'origine de chaque traduction française, dont celle des prières du chapelet de la Miséricorde.",
+  "note": "Repris de la version de Nadleycode, le 28 décembre 2026."
+}

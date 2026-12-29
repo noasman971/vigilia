@@ -7,11 +7,16 @@
  * `DECISION_POINTS_PENDING` (lot P08, étape 4). Avant, elle n'entre pas dans `decisionDisagreements`
  * (« non mesurée » si son `disagreesOn` n'est pas nul), et une trace d'elle est une erreur (retirer
  * l'entrée de la liste).
+ *
+ * Les décisions des heures de l'office (`DECISION_POINTS_OF_THE_HOURS`, phase 5) ont leur point, mais le calendrier et la
+ * messe ne les consultent jamais : pour cette vue, il n'est pas écrit. Leurs écarts sont ceux de `--hours`, et leurs jours
+ * sont vérifiés avec la base (`packages/liturgy-cli/test-content/hour-decision-days.test.ts`).
  */
 import {
   RUBRIC_DECISIONS,
   describeCurrentOption,
   hasDecisionPoint,
+  isDecisionOfTheHours,
   type RubricDecision,
   type RubricDecisionId,
 } from '@vigilia/liturgy-engine';
@@ -67,15 +72,22 @@ export function createDecisionRegisterView(
   );
 }
 
-/** Le registre du moteur (`decision-register.ts`, `decision-points-pending.ts`). */
+/** Une décision des heures n'a ni point ni jours à mesurer pour le calendrier et la messe. */
+function hideDaysOfTheHours(decision: RubricDecision): RubricDecision {
+  return isDecisionOfTheHours(decision.id as RubricDecisionId)
+    ? { ...decision, disagreesOn: null }
+    : decision;
+}
+
+/** Le registre du moteur (`decision-register.ts`, `decision-points-pending.ts`), vu du calendrier et de la messe. */
 export const ENGINE_DECISION_REGISTER: DecisionRegisterView = createDecisionRegisterView(
-  RUBRIC_DECISIONS,
-  (decision) => hasDecisionPoint(decision.id as RubricDecisionId),
+  RUBRIC_DECISIONS.map(hideDaysOfTheHours),
+  ({ id }) => hasDecisionPoint(id as RubricDecisionId) && !isDecisionOfTheHours(id as RubricDecisionId),
 );
 
 /**
  * Problème d'une option imposée par `--decision id=option`, ou `null` : décision inconnue, option
- * inconnue, ou point de décision pas encore écrit (l'option n'aurait aucun effet).
+ * inconnue, décision des heures seules, ou point pas encore écrit (l'option n'aurait aucun effet).
  * @param view Registre.
  * @param decisionId Décision demandée.
  * @param option Option demandée.
@@ -89,6 +101,9 @@ export function describeDecisionOptionProblem(
   if (decision === undefined) return `décision inconnue : « ${decisionId} » (docs/decisions-rubriques.md)`;
   if (!decision.options.includes(option)) {
     return `option inconnue pour ${decisionId} : « ${option} » (options : ${decision.options.join(', ')})`;
+  }
+  if (isDecisionOfTheHours(decisionId as RubricDecisionId)) {
+    return `${decisionId} ne joue que dans les heures de l'office : l'option ne changerait ni le calendrier ni la messe`;
   }
   if (!decision.hasDecisionPoint) {
     return `${decisionId} n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet`;

@@ -1,0 +1,2090 @@
+{
+ "documents": {
+  "commentary/fillion/1ch": {
+   "introduction": [
+    "# Les Paralipomènes – Livre I",
+    "# Les livres des Paralipomènes",
+    "1° ⟦Leur unité.⟧ – Comme les livres de Samuel⸨1⸩ et les livres des Rois⸨2⸩, les livres des Paralipomènes ne formaient à l’origine qu’un seul et même écrit : nous en avons pour garants les auteurs du Talmud⸨3⸩, l’historien Josèphe⸨4⸩, Manéthon⸨5⸩, Origène⸨6⸩, saint Jérôme⸨7⸩, tous les manuscrits hébreux de la Bible. La division, qui est toute factice, n’est nullement exigée par le sujet : ce sont encore les Septante qui l’ont introduite⸨8⸩.",
+    "2° ⟦Leur nom.⟧ – Dans la Bible hébraïque notre double écrit est appelé ⟦Dibré hayyâmim⟧, ou « Verba dierum », ainsi que traduit fort bien saint Jérôme⸨9⸩, c’est-à-dire, « Acta diurna », titre qui désigne, d’une manière générale, un journal politique analogue à ceux qui étaient régulièrement tenus dans certaines cours d’Orient. Comp. Esth. II, 23 ; VI, 1 ; X, 2. Toutefois il faut le prendre ici dans un sens large, car les Paralipomènes ne contiennent pas des annales suivies et complètes.",
+    "Saint Jérôme avait d’abord adopté cette appellation hébraïque, se contentant de lui substituer le nom équivalent de « Chronique »⸨10⸩ : de là les mots ⟦Liber chronicorum⟧, ⟦Chronica⟧, qu’on trouve dans plusieurs éditions anciennes de la Vulgate, et aussi dans la plupart des traductions protestantes de la Bible. Mais le titre de Παραλειπομένα, ou ⟦Paralipomènes⟧, placé en tête du livre par les traducteurs alexandrins, a prévalu de très bonne heure. Il est pourtant moins exact, car il signifie littéralement : « les choses omises ; » il tendrait par conséquent à faire regarder l’œuvre entière comme un simple supplément, destiné à combler les lacunes des livres des Rois⸨11⸩, et nous verrons bientôt qu’il faut chercher plus que cela dans les ⟦Dibré hayyâmim⟧.",
+    "3° ⟦Le sujet et le but.⟧ – Le livre des Paralipomènes s’ouvre par une rapide esquisse de l’histoire du peuple de Dieu depuis Adam jusqu’à David, sous la forme de tables généalogiques (I Par. I-IX). Après avoir raconté la mort de Saül par manière de transition (I Par. X), l’auteur expose avec assez d’ampleur les événements du règne de David (I Par. XI-XXIX), puis il décrit plus ou moins longuement, selon que le demandait son plan, les règnes de Salomon, de Roboam, et de tous les rois de Juda jusqu’à Sédécias (II Par. I-XXXVI, 1-21) ; il conclut brusquement, par une citation abrégée de l’édit qui mit fin à la captivité babylonienne (II Par. XXXVI, 22-23). Rien du royaume schismatique d’Israël, au moins directement.",
+    "On voit, par ce sommaire, que les Paralipomènes occupent une situation unique dans l’Ancien Testament, puisque, dans l’ensemble, ils ne présentent pas un récit nouveau, mais qu’ils se contentent de reproduire une partie notable de l’histoire des Juifs, telle que l’avaient déjà relatée les quatre livres des Rois. Souvent il y a, de part et d’autre, répétition presque pure et simple des mêmes faits, avec des différences seulement verbales⸨12⸩. Toutefois les divergences ne sont pas moins considérables que les ressemblances, car souvent aussi les Paralipomènes omettent certains incidents, en abrégent ou en ajoutent d’autres⸨13⸩, prouvant par là qu’ils ne forment pas seulement un écrit supplémentaire, destiné à compléter les narrations plus anciennes, mais qu’ils sont en réalité une œuvre entièrement personnelle et indépendante, composée dans un but spécial, qu’il est facile de découvrir.",
+    "Ce but, c’est de grouper, en les condensant, les principaux événements de l’histoire de la maison royale de David, afin de les présenter à Israël, au moment où l’exil de Babylone s’achevait, comme une précieuse instruction, comme un miroir révélateur où serait indiquée d’avance la conduite religieuse et morale de la nation théocratique, si éprouvée pour ses anciens péchés. Tout se ramène aisément à cette fin, qui n’est autre, on le voit, que de tracer le portrait idéal des Israélites régénérés, pour les aider à mener dans toute sa perfection, malgré les difficultés de l’heure présente, la vie sainte que Jéhovah leur avait prescrite et qui attirerait sur eux ses plus paternelles bénédictions.",
+    "De là les généalogies du début, pour leur montrer leur vraie place, si glo-",
+    "I Par. X, 1-12. · I Reg. XXXI. · II Par. XVI, 1-6, 11-14. · III Reg. XV, 17-24.",
+    "– XI, 1-9. · II Reg. V, 1-3, 6-10. · – XVIII, 2-34. · – XXII, 2-35.",
+    "– XI, 10-47. · – XXIII, 8-39. · – XX, 31-XXI, 1. · – XXII, 41-51.",
+    "– XIII, 1-14. · – VI, 1-11. · – XXI, 5-10, 20. · IV Reg. VIII, 17-24.",
+    "– XIV, 1-17. · – V, 11-25. · – XXII, 1-9. · – VIII, 25-29 ; IX, 16-28.",
+    "– XV-XVI. · – VI, 12-23. · – XXII, 10-XXIII, 21. · – XI.",
+    "– XVII-XVIII. · – VII-VIII. · – XXIV, 1-14, 23, 27. · – XII, 1-22.",
+    "– XIX. · – X. · – XXV, 1-4, 17-28. · – XIV, 1-14, 17-20.",
+    "– XX, 1-3. · – XI, 1 ; XII, 28-31. · – XXVI, 1-4, 21-23. · – XIV, 21-22 ; XV, 2-7.",
+    "– XX, 4-8. · – XXI, 15-22. · – XXVII, 1-3, 7-9. · – XV, 33-38.",
+    "– XXI. · – XXIV. · – XXVIII, 1-4, 26-27. · – XVI, 2-4, 19-20.",
+    "II Par. I, 2-13. · III Reg. III, 4-15. · – XXIX, 1-2. · – XVIII, 2-3.",
+    "– I, 14-17. · – X, 26-29. · – XXXII, 1-21. · – XVIII, 13-XIX, 37.",
+    "– II. · – V, 15-32. · – XXXII, 24-25, 32-33. · – XX, 1-2, 20-21.",
+    "– III, 1-6. · – VI, 1-7. · – XXXIII, 1-10, 20-25. · – XXI, 1-9, 18-24.",
+    "– V, 2-7, 10. · – VIII. · – XXXIV, 1-2, 8-32. · – XXII, 1-XXIII, 3.",
+    "– VII, 11-22. · – IX, 1-9. · – XXXV, 1, 18-24, 26-27 ; XXXVI, 1-4. · – XXIII, 21-23, 28-34.",
+    "– VIII. · – IX, 10-28. · – XXXVI, 5-6, 8-12. · – XXIII, 36-37 ; XXIV, 8-19.",
+    "– IX, 1-28. · – X, 1-25. · ·",
+    "– IX, 29-31. · – XI, 41-43. · ·",
+    "– X, 1-11. · – XII, 1-24. · ·",
+    "– XII, 2-3, 9-16. · – XIV, 21-31. · ·",
+    "– XIII, 1-2, 22-23. · – XV, 1-2, 6-8. · ·",
+    "– XIV, 1-2 ; XV, 16-19. · – XV, 11-16. · ·",
+    "rieuse, dans l’histoire du monde⸨14⸩. De là, les nombreux détails relatifs à la construction et à l’ornementation du temple, à l’organisation du culte, au service des Lévites ; car la religion était pour Israël le foyer de sa vie⸨15⸩. De là, l’histoire du royaume schismatique des dix tribus passée sous silence, ce royaume ayant pris dès l’origine une attitude antithéocratique. De là, la part du lion faite à la biographie de David, le roi modèle, et de plusieurs autres bons rois, tels que Josaphat, Ézéchias et Josias. De là, enfin, les réflexions fréquentes par lesquelles l’historien souligne en quelque sorte les événements, pour en tirer des conclusions sous le rapport moral et pour montrer la main du Seigneur partout visible, en vue soit de châtier les crimes soit de récompenser les actes de vertu⸨16⸩.",
+    "Ce but établit très bien l’unité entre les différentes parties de l’ouvrage, reliant ensemble les généalogies et les récits.",
+    "4° La division. – Les deux livres, envisagés collectivement, se divisent en deux parties d’étendue très piégale : 1° les tables généalogiques, I Par. I-IX ; 2° l’histoire de David, de Salomon, et des rois de Juda jusqu’à la captivité de Babylone, I Par. X-II Par. XXXVI. La seconde partie comprend trois sections : le règne de David, I Par. X-XXIX ; le règne de Salomon, II Par. I-IX ; les rois de Juda depuis Roboam jusqu’à Sédécias, II Par. X-XXXVI.",
+    "Si l’on considère à part chacun des deux livres tels que les contient la Vulgate, on peut admettre les divisions suivantes :",
+    "Premier livre des Paralipomènes. – Deux parties : 1° les listes généalogiques, I, I-IX, 44 ; 2° l’histoire du roi David, X, I-XXXIX, 30 (deux sections : les principaux événements du règne de David, X, I-XXI, 30 ; la fin du règne, XXII, I-XXXIX, 30).",
+    "Second livre des Paralipomènes. – Deux parties aussi : 1° Histoire du règne de Salomon, I, I-IX, 31 (trois sections : le Seigneur bénit le jeune monarque au début de son règne, I, I-17 ; construction et dédicace du temple, II, I-VII, 22 ; principaux événements politiques du règne de Salomon, VIII, I-IX, 31) ; 2° Histoire des rois de Juda depuis le schisme des dix tribus jusqu’à la captivité de Babylone, X, I-XXXVI, 23 (sept sections : règne de Roboam, X, I-XII, 16 ; règnes d’Abias et d’Asa, XIII, I-XVI, 14 ; règne de Josaphat, XVII, I-XX, 37 ; règnes de Joram, d’Ochozias et de Joas, XXI, I-XXIV, 27 ; règnes d’Amasias, d’Ozias, de Joatham et d’Achaz, XXV, I-XXVIII, 27 ; règne d’Ézéchias, XXIX, I-XXXII, 33 ; les derniers rois de Juda, XXXIII, I-XXXVI, 23)⸨17⸩.",
+    "5° La date de composition et l’auteur. – Les Paralipomènes ne furent certainement pas composés avant la fin de l’exil babylonien. En effet, 1° ils se terminent par une citation abrégée de l’édit de Cyrus, qui mit fin à la captivité des Juifs (II Par. XXXVI, 22-23) ; 2° ils donnent, au moins jusqu’à la troisième génération, la généalogie des descendants du saint et célèbre Zorobabel, qui ramena les premiers colons juifs sur le sol sacré dès la cessation de l’exil (I Par. III, 19-24⸨18⸩) ; 3° les dariques, mentionnées I Par. XXIX, 7, comme monnaie courante, n’ont existé que sous la domination persane, par conséquent sous le règne de Cyrus ; 4° le style est tout à fait semblable à celui des livres d’Esdras, de Néhémie et d’Esther, postérieurs à l’exil. La composition ne saurait donc remonter au delà de l’année 536 avant J.-C., et elle eut même lieu probablement un peu plus tard⸨19⸩ ; non toutefois aux dates tardives admises de nos jours par l’école rationaliste⸨20⸩.",
+    "La tradition juive désigne unanimement Esdras comme l’auteur du livre des Paralipomènes, et la plupart des exégètes croyants, soit dans l’antiquité, soit de nos jours, ont adopté ce sentiment. Une comparaison établie entre le livre que nous étudions et les pages qui nous restent d’Esdras confirme étonnamment le témoignage traditionnel, car elle démontre de part et d’autre un même esprit⸨21⸩, une même méthode de composition, un trésor identique de locutions employées avec une signification qui est propre aux deux écrits⸨22⸩.",
+    "6° Les sources des Paralipomènes. – Il faut distinguer. Pour les généalogies placées en avant du récit ou qui lui sont entremêlées, l’auteur a employé comme sources : 1° les livres historiques composés avant le sien ; 2° des documents spéciaux, qui n’avaient pas été utilisés par les écrivains sacrés, car plusieurs de ses listes sont entièrement nouvelles⸨23⸩.",
+    "Pour le reste de l’ouvrage, ou pour l’histoire proprement dite, il a soin de signaler fréquemment les écrits auxquels il a puisé davantage. 1° Le « Livre des rois d’Israël et de Juda »⸨24⸩, appelé parfois « Livre des rois de Juda et d’Israël », ou, par abréviation, « Annales des rois d’Israël⸨25⸩ ; » compilation probable des deux documents si souvent cités dans les troisième et quatrième livres des Rois sous ces titres : « Livre des annales des rois de Juda, Livre des annales des rois d’Israël⸨26⸩. » 2° Divers ouvrages historiques, composés presque tous par des prophètes et relatant l’histoire de tel ou tel règne distinct. Ce sont les fastes du roi David (I Par. xxvii, 24) ; les actes du Voyant Samuel, les actes du prophète Nathan, les actes de Gad le Voyant (I Par. xxix, 29) ; le livre d’Ahias le Silonite, la vision du Voyant Addo (II Par. ix, 29) ; les actes du prophète Séméias, le livre du Voyant Addo sur les généalogies (II Par. xii, 15) ; le commentaire du prophète Addo (II Par. xiii, 22) ; les actes de Jéhu, fils d’Hanani (I Par. xx, 34) ; le commentaire du livre des Rois (II Par. xxiv, 27) ; les actes d’Isaïe sur Ozias (II Par. xxvi, 22) ; la vision d’Isaïe (II Par. xxxii, 32) ; les actes d’Hozaï (II Par. xxxiii, 19). Nous ne saurions décrire au juste la nature et l’étendue de ces différentes compositions ; on voit du moins qu’elles étaient contemporaines des faits qu’elles racontaient et qu’elles provenaient des hommes les plus autorisés. Leur emploi démontre les consciencieuses recherches de l’auteur des Paralipomènes. 3° Sans doute aussi, les quatre livres canoniques des Rois, bien qu’ils ne soient cités nulle part.",
+    "7° Valeur historique des Paralipomènes ; leur importance. – Malgré les garanties sérieuses que nous offre ce livre, sa véracité a été de nos jours l’objet d’attaques aussi injustes que violentes. Ce serait un écrit de tendance, qui colore l’histoire et dénature les faits ; bien plus, qui est en contradiction avec lui-même ou avec les autres livres historiques de la Bible. Justice sera faite, dans le commentaire, de ces accusations que des exégètes protestants ont eux-mêmes pris la peine de réfuter. « La valeur historique des Chroniques, dit l’un d’eux, a été vengée de ces soupçons injustes ; on reconnaît maintenant que l’auteur a travaillé partout d’après les sources, et qu’il n’est pas possible de lui attribuer des fictions ou des falsifications volontaires. »",
+    "Restent, il est vrai, un certain nombre d’erreurs dans les chiffres ou les noms propres⸨27⸩, qui ne manquent pas de créer quelque embarras à l’interprète. Toutefois elles ne sont pas le fait de l’auteur, mais des copistes ; et si elles abondent plus qu’ailleurs dans les Paralipomènes, cela tient à leur matière même, puisqu’ils contiennent tant de noms propres ou de chiffres, et que rien ne prête davantage aux fautes de transcription.",
+    "L’importance de nos deux livres ne saurait être mieux décrite que par les paroles suivantes de saint Jérôme⸨28⸩ : « Paralipomenon liber, id est Instrumenti Veteris epitome, tantus et talis est, ut absque illo, si quis scientiam Scripturarum sibi voluerit arrogare, seipsum irrideat ; per singula quippe nomina juncturasque verborum et prætermissæ in Regum libris tanguntur historiæ, et innumerabiles explicantur evangelii quæstiones. » Donc, tout ensemble, importance historique en ce qui concerne les Israélites, et importance dogmatique en ce qui regarde le Messie, promis solennellement à David et figuré par plusieurs de ses nobles ancêtres.",
+    "8° Les auteurs à consulter sont peu nombreux, car les Paralipomènes ont été moins étudiés que les autres parties de la Bible. Pour les questions d’introduction, voyez Cornely, ⟦Historica et critica introductio in utriusque Testamenti libros sacros⟧, t. II, p. 311-350 ; pour l’explication détaillée, les ⟦Quæstiones⟧ de Théodoret, et les œuvres de Sèrarius, Cornelius a Lapide, Calmet, Clair (⟦Les Paralipomènes⟧, Paris, 1880) ; pour la partie généalogique, P. de Broglie, ⟦Étude sur les généalogies bibliques⟧, Paris, 1888."
+   ],
+   "notes": [
+    "Voyez le tome II, p. 205.",
+    "⟦Ibid.⟧, p. 437.",
+    "⟦Baba bathra⟧, f. 14.",
+    "⟦O. Apion.⟧, I, 8.",
+    "Ap. Euseb., ⟦Hist. eccles.⟧, IV, 26.",
+    "⟦Ibid.⟧, VI, 25.",
+    "⟦Præf. ad Domin. et Rogat.⟧ : « Hoc primum sciendum, quod apud Hebræos liber Paralipomenon unus sit, … qui apud nos propter magnitudinem divisus est. »",
+    "Παραλειπομένων πρώτη, δευτέρα. Le partage n’a pas été mal fait sous le rapport logique (entre les règnes de David et de Salomon).",
+    "⟦Loc. cit.⟧",
+    "« Verba dierum, quod significantius ⟦Chronicon totius divinæ historiæ possumus appellare.⟧ » ⟦Prolog. galent.⟧",
+    "Cette opinion semble avoir été assez générale chez les anciens écrivains ecclésiastiques. « ⟦Paralipomenon græce dicitur, quod prætermissorum vel reliquorum nos dicere possumus.⟧ » S. Isid. de Séville, ⟦Origin.⟧, VI, 1. Cf. Théodore, ⟦Præf. in libr. Reg.⟧, etc.",
+    "Liste des passages communs aux livres des Paralipomènes et des Rois :",
+    "Voyez quatre tableaux comparatifs dans le Man 24bl., t. IV, n. 515.",
+    "Autres listes généalogiques fréquentes dans le cours du récit. Cf. I Par. XI, 26-47 ; XII, 1-14 ; XIV, 4-7 ; XV, 5-11, 17-24 ; XIX, 15-17 ; XXIV, 7, 18, etc., etc.",
+    "On a dit à juste titre que le récit est « ecclésiastique » dans les livres des Paralipomènes, « politique » dans ceux des Rois.",
+    "Voyez, par exemple, I Par. X, 13 ; XI, 9 ; XII, 2 ; XIII, 18 ; XIV, 11-12 ; XVI, 7 ; XVII, 3, 5 ; XVIII, 31 ; XX, 30 ; XXI, 10 ; XXII, 7 ; XXIV, 18, 24 ; XXV, 20 ; XXVI, 5, 7, 20 ; XXVII, 6, etc., etc.",
+    "Pour les détails, voyez le commentaire, et notre Biblia sacra, pp. 379-443.",
+    "Voyez le commentaire.",
+    "Vers le milieu du ve siècle.",
+    "La fin de la domination persane, l’ère des Séleucides, le règne d’Alexandre le Grand.",
+    "Notamment, « le même goût pour les généalogies, pour tout ce qui tient au culte et à la tribu de Lévi. » Man. bibl., t. IV, n. 504.",
+    "La plus célèbre est kammišpāt, pour signifier : « selon la loi de Moïa. »",
+    "Cf. I Par. ii, 18-24, 25-41, 42-45 ; iii, 17-24 ; vi ; vii, 1-3, 6-12, 14-19, 20-29, 30-39 ; viii, 1-32, 33-39 ; ix, 35-44.",
+    "Cf. II Par. xvi, 11 ; xxv, 26 ; xxvii, 7 ; xxviii, 26 ; xxxv, 27 ; xxxvi, 8.",
+    "II Par. xxxiii, 18-19.",
+    "Voyes le tome II, p. 439.",
+    "Le commentaire signalera aussi les principales. Voyez le ⟦Man. bibl.⟧, t. IV, nn. 507-508 ; F. Vigouroux, ⟦les Livres saints et la critique⟧ rationaliste, t. IV, pp. 60 et ss.",
+    "⟦Epist. ad Paulin⟧"
+   ],
+   "titles": {}
+  },
+  "commentary/fillion/1ch/1": {
+   "1": [
+    [
+     "",
+     "PREMIÈRE PARTIE Les listes généalogiques. I, 1 – IX, 44."
+    ],
+    [
+     "",
+     "« Les généalogies des premiers chapitres du livre des Paralipomènes… forment comme un grand arbre généalogique commençant à Adam et descendant jusqu’au retour de la captivité. » De Broglie, I. c., p. 3."
+    ],
+    [
+     "",
+     "§ I. – Généalogie des patriarches. I, 1-54."
+    ],
+    [
+     "",
+     "Trois groupes de noms : vers. 1-23, le premier âge de l’humanité, d’Adam à Noé et aux fils de Noé ; vers. 24-42, second âge de l’humanité, de Sem à Jacob ; vers. 43-54, énumération des rois et chefs énumérés antérieurs à l’institution de la monarchie juive. Sans aucun préambule, l’auteur des Paralipomènes se met à citer cette longue suite de noms, par lesquels il se proposait de fixer, dès le début de son œuvre, la place d’Israël dans l’histoire du monde."
+    ],
+    [
+     "",
+     "1° D’Adam à Noé. I, 1-23."
+    ],
+    [
+     "",
+     "CHAP. I. –, 1-4. Adam, Seth… Comp. Gen. v, 1-30."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Générations des fils de Noé. – Veyez, pour ce passage, Gen. x et les commentaires. La liste est la même de part et d’autre ; mais nous avons ici une forme légèrement abrégée (comp. le vers. 10 et Gen. x, 8-12). – Vers. 5-7, les descendants de Japheth, au nombre de quatorze : sept fils et sept petits-fils. – Vers. 8-16, les descendants de Cham, au nombre de trente : quatre fils, vingt-quatre petits-fils, deux arrière-petits-fils. À partir du vers. 11, la liste devient en partie ethnographique, sans cesser de désigner les individualités dont ces peuples étaient issus. D’ailleurs, ici comme aux passages parallèles de la Genèse, l’écrivain sacré « a toujours en vue le groupe ayant pour chef l’aïeul commun qui contenait en lui-même le peuple ». – Vers. 17-23, les descendants de Sem, au nombre de vingt-six : cinq fils, cinq petits-fils (car Hus, Hul, Gether et Mosoch étaient fils d’Aram, d’après Gen. x, 22-23) et seize autres descendants."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "L’Horrhéen Séir, qui représente les habitants aborigènes de l’Idumée, n’avait rien de commun avec la postérité d’Abraham ; mais ses descendants se fondirent en un seul peuple avec ceux d’Ésaü, après que celui-ci eut conquis le pays ; voilà pourquoi la Bible s’intéresse à leur histoire. La ⟦Thamna⟧ du vers. 39 est sans doute identique à celle du vers. 36. Ça et là quelques variantes dans les noms, si on les compare à ceux de la Genèse."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "2° De Sem à Jacob. I, 24-42."
+    ],
+    [
+     "",
+     "Les descendants de Sem dans la branche aînée, jusqu’à Abraham. – Sem, Arphaxad… Comp. Gen. xi, 10-26. Notre auteur cite encore en abrégeant : il se contente de mentionner les noms, et supprime les notices historiques. – Abram, iste… Abraham. Voyez Gen. xvii, 5, et le commentaire."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Les descendants d’Abraham. – Ils se partagent en trois branches, comme ceux de Noé. Vers. 29-31, Ismaël et ses onze fils (comp. Gen. xxv, 12-16 ; nous lisons ici Hadad au lieu de « Hadar »). Vers. 32-33, six fils et sept petits-fils d’Abraham par Cétura (comp. Gen. xxv, 1-4)."
+    ],
+    [
+     "",
+     "Vers. 34, les deux fils d’Isaac (comp. Gen. xxv, 25 ; ⟦Israel⟧, l’appellation la plus glorieuse, au lieu du nom ordinaire, « Jacob »)."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "La postérité d’Ésaü et de Séir. – Vers. 35-37 : cinq fils et dix petits-fils d’Ésaü. Comp. Gen. xxxvi, 10-14. Nous trouvons ici une divergence importante, car, d’après Gen. xxxvi, 12, ⟦Thamna⟧ était la femme et non le fils d’⟦Éliphaz⟧ ; on résout la difficulté par le système d’abréviations, qui est si apparent dans toutes les listes : l’auteur place l’un près de l’autre, sans détail ⟦exp⟧ icatif, les noms de Thamna et de son fils ⟦Amalec⟧, sachant bien que ses lecteurs compléteraient dans leur pensée. – Vers. 38-42 : les sept fils de Séir et leurs descendants. Comp. Gen. xxxvi,"
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "3° Rois et chefs de l’Idumée avant l’institution de la royauté chez les Hébreux. I, 43-54."
+    ],
+    [
+     "",
+     "43-50. Les rois iduméens. Comp. le passage Gen. xxxvi, 31-39, dont cette liste est une reproduction assez fidèle, à part les abréviations et les variantes légères signalées plusieurs fois déjà."
+    ]
+   ],
+   "51": [
+    [
+     "",
+     "Les chefs iduméens et leurs centres géographiques. Comp. Gen. XXXVI, 40-43, et le commentaire."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/2": {
+   "1": [
+    [
+     "",
+     "§ II. – Généalogies de la tribu de Juda. II, 1 – IV, 23."
+    ],
+    [
+     "",
+     "Après cette vue d’ensemble, l’écrivain sacré passe aux détails, et il signale dans sept chapitres consécutifs (II-VIII) les principaux traits généalogiques qui concernaient chacune des tribus d’Israël."
+    ],
+    [
+     "",
+     "1° Énumération des douze fils de Jacob. II, 1-2."
+    ],
+    [
+     "",
+     "CHAP. II. – 1-2. Cette liste sert de point de départ naturel à toutes celles qui vont suivre. Comp. Gen. XXXV, 23-26. – Ruben… Zabulon, les six fils de Lia ; Dan, premier fils de Bala, occupe ici la même place que dans la prophétie de son père (Gen. XLIX, 16), quoique ce ne fût pas celle de sa naissance ; Joseph…, les deux fils de Rachel ; Nephthali, le second fils de Bala ; Gad et Aser, les deux fils de Zelpha."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "2° Les cinq fils de Juda. II, 3-4."
+    ],
+    [
+     "",
+     "Filii Juda. Comp. Gen. XXXVIII. – Her et Onan moururent sans postérité ; les descendants de Phares, de Zara et de Sela formèrent dans la tribu de Juda trois branches dont on va indiquer les ramifications (vers. 5 et ss.)."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "3° Les fils de Pharès et de Zara. II, 5-8."
+    ],
+    [
+     "",
+     "Deux fils de Pharès. Comp. Gen. XLVI, 12. L’auteur reviendra plus bas, vers. 9 et ss., sur la postérité d’Hesron."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Cinq fils et deux petits-fils de Zara. Cette liste ne se trouve en aucun autre endroit de la Bible. – Zamri. Probablement le « Zabdi » de Jos. VII, 1. – Suivant quelques interprètes, Éthan, Éman, Chalchal et Dara seraient identiques aux quatre personnages « Éthan, Héman, Chalcol, et Dorda » dont la sagesse était si célèbre (cf. III Reg. IV, 31). La ressemblance des noms est, en réalité, assez frappante ; mais elle ne forme pas une preuve suffisante, surtout si l’on réfléchit que d’une part il est question des fils de Zara ; de l’autre, des fils de « Mahol ». – Achar. Il est nommé Achan au livre de Josué, VII, 1 et ss. passage où l’histoire de son crime est racontée avec détails. ⟦Qui turbavit…⟧ ; en hébr. 'oker, paronomase analogue à celle de Jos. VII, 25 (voyez la note)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "4° La postérité d’Hesron. II, 9-41."
+    ],
+    [
+     "",
+     "Les fils d’Hesron et ses descendants par Ram. Comp. Ruth, IV, 19-22 ; Matth. I, 3-5. – Vers. 9, les trois fils d’Hesron. ⟦Ram⟧ est nommé « Aram » dans la généalogie de Jésus-Christ d’après saint Matthieu. – Vers. 10-12, la postérité de Ram jusqu’à Isaï, père de David. ⟦Nahasson, principem…⟧ : sur ce titre, voyez Num. II, 3 et VII, 12. C’est au moment de la sortie d’Égypte que Nahasson était chef de sa tribu. ⟦Salma⟧, ou Salmon d’après Matth. I, 4, et Luc, III, 32. – Vers. 13-15, les enfants d’Isaï (sept fils et deux filles). Les trois aînés sont aussi mentionnés I Reg. XVI, 6-9, et XVII, 13 ; les trois suivants (vers. 14-15) ne sont nommés qu’en ce seul endroit. ⟦Septimum David⟧ : et pourtant David avait sept frères (cf. I Reg. XVI, 10-11) ; mais l’un d’eux mourut sans doute avant de parvenir à l’âge mûr, c’est pourquoi il n’en est pas question ici. Sur ⟦Sarvia, Abigail⟧, et leurs fils si célèbres, voyez I Reg. XXVI, 6 ; II Reg. II, 18 ; III, 39 ; XVII, 25 ; XIX, 14, etc."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Les descendants d’Hesron par Caleb. Détails puisés pour la plupart à une source spéciale, perdue depuis. – ⟦Caleb⟧ : « Calubi » du vers. 9. Les vers. 18-20 signalent les fils qu’il eut d’Azuba, sa première femme (vers. 18), et de la seconde, ⟦Éphrata⟧ (19-20). ⟦De qua… Jerioth⟧ : l’hébreu est assez obscur en cet endroit ; la Vulgate donne un sens très clair. ⟦Fitii ejus⟧ : les fils de Jérioth. ⟦Bezeleel⟧ : l’habile artiste qui prépara le tabernacle et son mobilier. Cf. Ex. XXXI, 2. – Vers. 21-23, postérité d’Hesron par la fille de Machir. C’est là une sorte de parenthèse, destinée à montrer comment le sang de Juda fut infusé à une partie notable de la tribu de Manassé. D’après VII, 14, et Jos. XVII, 1, ⟦Machir⟧ était le fils aîné de Manassé. ⟦Viginti tres civitates⟧ : cette conquête eut lieu du vivant de Moïse, et les cités tombées au pouvoir de Jair furent nommées « Havoth-Jair », c.-à-d. bourgs de Jair. Cf. Num. XXXII, 39-42 ; Deut. III, 14-15, et l’Ali. géogr., pl. VII. Leur nombre n’est pas identiquement le même dans les divers récits. Cf. Jos. XIII, 30 ; Jud. X, 4. Gessur : les habitants d’un petit royaume situé au sud de l’Hermon et au nord-ouest de Basan (Deut. III, 14 ; voyez la note, et l’Atl. géogr., l.c.). Aram : les Araméens, ou Syriens de Damas. Canath n’est autre que la Kenaouât moderne, sur le versant occidental du Djébel Haourân. Viculos ejus : hébr. : ses filles, c.-à-d. les villages placés sous la juridiction de Canath. Cf. Num. XXI, 25, et la note. – Vers. 24, un fils posthume d’Hesron. Dans l’hébreu, la première partie de ce verset diffère beaucoup de la Vulgate : « Après la mort d’Hesron à Caleb-Ephratha, Abia, femme d’Hesron, lui enfanta Ashur, père de Thékoa. » Caleb-Ephratha serait une localité du sud-est de la Palestine cisjordanienne, peut-être Bethléem, dont le nom primitif fut Ephratha. Abia, une troisième femme de Caleb. Patrem Thecuæ. Dans cette formule, que nos listes généalogiques répètent souvent, le nom propre ajouté au mot père semble désigner tout à la fois un homme et une ville. Thécua était située à environ deux heures au sud de Bethléem (Atl. géogr., pl. V, VII)."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Les descendants d’Hesron par Jérameel. Détails entièrement nouveaux. – Vers. 25-26, les fils de Jérameel par ses deux femmes. Et Achia : la conjonction n’existe pas dans l’hébreu, et ce nom n’est autre que celui de la première femme de Jérameel (Ram, et Buna… nés d’Achia). – Vers. 27, les fils de Ram, qui était le premier-né de Jérameel. – Vers. 28-33, postérité d’Onam (cf. vers. 26). Sésan… Oholai (vers. 31) : ce fils de Sésan dut mourir en bas âge, puisque nous lisons trois lignes plus bas (vers. 34) : Sesan non habuit filios. – Vers. 34-41, postérité de Sésan par sa fille. Servum ægyptium : il est étrange de voir qu’une branche importante de la tribu de Juda ne fut conservée que grâce à cette union avec un étranger ; mais les descendants d’un Égyptien pouvaient devenir membres effectifs du peuple de Dieu dès la troisième génération (cf. Deut. xxiii, 7-8). ⟦Élisama⟧ (vers. 41) marquerait la vingt-quatrième génération depuis Juda, si aucun anneau intermédiaire n’a été omis."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "5° Autres descendants de Caleb. II, 42-55."
+    ],
+    [
+     "",
+     "Postérité de Caleb par Mésa. – ⟦Ziph, Hebron, Thaphua, Recem, Maon, Bethsur⟧, furent les fondateurs des villes de même nom, lesquelles se trouvaient toutes dans la tribu de Juda. Cf. Jos. xv, 34, 55, 58 ; xviii, 27, et le commentaire. Voyez aussi l’Atl. géogr., pl. vii."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "Postérité de Caleb par deux femmes de second rang. ⟦Épha⟧ (vers. 46-47) et ⟦Maacha⟧ (vers. 48-49). Sur ⟦Madména⟧ et ⟦Gabaa⟧, voyez Jos. xv, 31, 57 et les notes ; la ville de ⟦Machbèna⟧ n’a pas été identifiée. – ⟦Filia Caleb… Achsa⟧. D’après l’opinion la plus commune et la plus vraisemblable, cette Achsa ne doit pas être confondue avec celle dont les livres de Josué, xv, 16 et ss., et des Juges, I, 12, racontent un trait intéressant. Les deux pères, il est vrai, portent aussi le même nom de Caleb ; mais l’un est fils de Jéphoné, et contemporain de Moïse, tandis que l’autre est fils d’Hébron, arrière-petit-fils de Juda, et vivait à une époque bien antérieure."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "Postérité de Caleb par Hur. – ⟦Hur, primogeniti…⟧ Cf. vers. 19. – Sur les villes de ⟦Cariathiarim⟧ et de ⟦Bethlehem⟧, voyez Gen. xxxv, 19 ; Jos. ix, 17, et les notes. ⟦Bethgader⟧ équivaut peut-être à Gader (Jos. xii, 13), peut-être à Gédol. (Jos. xv, 58). – Qui videbat dimidium… D’après l’hébr. : (les fils de Sobai, père de Cariathiarim, furent) Haro’eh, Haşi Hamm’nuhôt. Noms propres que la Vulgate a traduits comme des noms communs. – Les Jethrei sont mentionnés II Reg. XXIII, 38. Quant aux trois familles suivantes, Aphuthei…, Maserei, on ne les nomme pas ailleurs. Les Saraitæ sont les habitants de Zaréa, la patrie de Samson (cf. Jos. XIX, 41, et la note) ; les Esthaolitæ, ceux d’Esthaol (Jos. xv, 33). – Netophathi. Habitants de Nétophah, autre ville de Juda, près de Bethléem (II Reg. XXIII, 28-29 ; Esdr. II, 21-22). – Coronæ domus Joab. Les mots hébreux, Atrôt-beit-Yo’ab, forment un nom propre qui désigne, selon toute vraisemblance, une localité des environs de Bethléem. – Dimidium requietionis. Voyez la note du vers. 52. – Sarai. Hébr. : les Sorites, famille inconnue. – Jabès : ville de Juda, non identifiée. – Canentes… commorantes. Encore des noms propres dans le texte original : les Tir’aṭim, les Sim’aṭim, les Šukaṭim. – Hi sunt : c.-à-d. les trois classes mentionnées en dernier lieu. – Cinæi. Branche de la race madianite, que l’on est d’abord surpris de rencontrer ici ; mais tout s’explique si l’on se souvient que les Cinéens accompagnèrent les Hébreux en Palestine, qu’ils se fixèrent après la conquête au sud du territoire de Juda, et qu’ils demeurèrent toujours très étroitement unis aux Juifs. Cf. Num. x, 29 et le commentaire ; Jud. I, 16, etc. – De Calore. Le mot Hammat est certainement un nom propre. – Domus Rechab. Sur ces Réchabites si célèbres, voyez IV Reg. x, 15 ; Jer. xxxv, 10, et les notes."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/3": {
+   "1": [
+    [
+     "",
+     "6° Les fils de David. III, 1-9."
+    ],
+    [
+     "",
+     "CHAP. III. – 1-4. Les six fils de David nés à Hébron. Comp. II Reg. III, 2-5. – David vero… L’écrivain sacré nous ramène à II, 15, c.-à-d. à la branche principale de la tribu de Juda, et spécialement à la maison de David, qui joua un rôle prépondérant dans l’histoire juive. – Secundum, Daniel. II Reg. III, 13, il est appelé « Chéléab ». Le texte a dû subir une altération en quelque endroit. – Septem annis…, triginta… Sur ces dates, voyez II Reg. II, 11 ; v, 5 ; III Reg. II, 11."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Les treize fils de David nés à Jérusalem. Comp. II Par. XIV, 4-7, et II Reg. V, 14-16. Il existe de légères variantes entre les trois listes. L’auteur des livres des Rois omet les noms du septième et du huitième fils, qui moururent probablement en bas âge. – Bethsabée est nommée ici Baṭṭa' dans l’hébreu, par contraction. Son père est appelé tantôt Ammiel, tantôt « Éliam » (II Reg. XI, 3, etc.), par une transposition qui n’est pas rare chez les Juifs."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Conclusion. – Concubinarum : les femmes légitimes, mais de second rang. – Sororem Thamar. Ce ne fut pas l’unique fille le David ; on la mentionne à part à cause de sa douloureuse célébrité. Cf. II Reg. XIII."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "7° La dynastie royale jusqu’à l’exil. III, 10-16."
+    ],
+    [
+     "",
+     "Roboam…, Abia… Tous ces noms sont bien connus par les trois derniers livres des Rois. Celui de l’usurpatrice Athalie est omis entre Ochozias et Joas. – Azariam (vers. 12). Les Paralipomènes le nomment habituellement Ozias (cf. II Par. XXVI, 1, 3, 9, etc.) ; le quatrième livre des Rois lui donne les deux appellations (cf. XIV, 24 ; XV, 1, 6, 13, 17, 32, etc.) dans le texte hébreu. – Filii… Josiæ (vers. 15). Le premier Johanan n’est mentionné nulle part ailleurs ; il dut mourir avant son père. – Sellum, ou Joachaz. Cf. Jer. XXII, 11. – Quartus. Et pourtant, d’après II Par. XXXVI, 2, 11 et IV Reg. XXIII, 31 ; XXIV, 18, Sellum était plus âgé que son frère Sédécias. On a conjecturé qu’il est rejeté au dernier rang à cause de la très courte durée de son règne."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "8° La famille de David après l’exil. III, 17-24."
+    ],
+    [
+     "",
+     "Si l’on excepte un ou deux personnages, cette liste fournit des détails complètement neufs. Zorobabel seul est célèbre ; c’est dans le sens large d’héritier et de fils adoptif, légal, que les passages parallèles, Agg. I, 1 ; Esdr. III, 2, et Matth. I, 12, le disent fils de Salathiel, dont il n’était que le neveu. – Descendants de Zorobabel, vers. 19-24. Au verset 22, malgré la note ⟦sex numero⟧, on ne signale que cinq fils de Séméia : un des noms a disparu du texte. – ⟦Filii Élioenai⟧, vers. 24. C’est la sixième génération depuis Zorobabel ; on ne pense pas qu’elle descende au delà de l’an 400 avant J.-C."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/4": {
+   "1": [
+    [
+     "",
+     "Passage très obscur, propre aux Paralipomènes. Ce sont des notes fragmentaires, relatives à quelques familles de la tribu de Juda, et destinées à compléter les détails contenus aux chapitres II et III."
+    ],
+    [
+     "",
+     "CHAP. IV. – 1. Sorte d’introduction : liste de quelques descendants de Juda qui devinrent fondateurs de familles. – ⟦Filii⟧ : de nouveau dans le sens large ; car, des cinq noms mentionnés, celui de ⟦Phares⟧ désigne seul un fils proprement dit. ⟦Hesron⟧ était fils de Pharès (II, 8) ; ⟦Charmi⟧, fils de Zaré (II, 6-7) ; ⟦Hur⟧, fils de Caleb (II, 19) ; ⟦Sobal⟧, fils de Hur (II, 50)."
+    ],
+    [
+     "",
+     "Trois données assez courtes : la première est généalogique ; la seconde, géographique ; la troisième, historique."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Descendants de Sobal. – ⟦Raïa⟧. C’est lui, croit-on, qui est nommé ⟦Re’eh⟧ au chap. II, vers. 52 (voyez la note). – ⟦Sarathi⟧ : les habitants de Zaré."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Descendants de Hur. – ⟦Hosa⟧ : localité inconnue, qui sera encore nommée plus bas, XI, 29. Cf. II Reg. XXIII, 27. – ⟦Sur Gédor⟧, voyez Jos. XV, 58, et la note."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Descendants d’Assur. – ⟦Assur⟧ : le fils posthume d’Hesron (II, 24)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Descendants de Cos. – ⟦Cos autem⟧. L’auteur n’indique en aucune façon à quelle famille spéciale se rattachait ce personnage. – ⟦Jabes⟧ (hébr. ⟦Ya’bès⟧) était sans doute un descendant de Cos. On cite à son sujet (fait très rare dans ces listes) un petit épisode relatif à son nom et à une prière qu’il adressa au Seigneur en des circonstances difficiles. – ⟦Vocavit… Jabes⟧. Nom qui signifie : « il est dans la peine », et qui reposait, comme ceux de Caïn, de Seth, et de tant d’autres, sur un jeu de mots du père ou de la mère. Comp. Gen. IV, 1, 25 ; v, 29, etc. ⟦Peperi…⟧ in dolore : hébr. ⟦b’ôšeb⟧. – La prière roule sur un jeu de mots identique. ⟦Non opprimi⟧ : hébr. : ⟦l’bilfi 'ošbi⟧. Elle revient donc à dire : Faites que la triste signification de mon nom ne soit pas réalisée. La phrase demeure suspendue à la manière hébraïque dans mainte prière. C.-à-d. : Si vous exaucez ma demande, je vous promets tel ou tel acte de reconnaissance."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Généalogie des hommes de Récha. – ⟦Caleb⟧ n’a rien de commun ni avec le fils de Jéphoné, vers. 15 et ss., ni avec le fils d’Hesrou, II, 18 et ss."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Postérité de Cénez. – ⟦Othoniel⟧ : le premier des juges d’Israël. Cf. Jud. III, 9 et ss. Il n’était pas fils de ⟦Cenez⟧ dans le sens strict, puisqu’il avait pour frère Caleb, fils de Jéphoné. Cf. Jos. xv, 17. – ⟦Vallis artifleum⟧ est un nom propre dans l’hébreu : ⟦Gé Harâtim⟧, localité des environs de Jérusalem, dans la direction du nord (cf. Neh. xi, 35). – ⟦Caleb⟧ (vers. 16) : l’ami de Josué."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Descendants de divers autres chefs de familles, inconnus pour la plupart (de ⟦Jaleleel⟧, vers. 16 ; d’⟦Ezra⟧, vers. 17-18 ; de la femme d’Odaïa, vers. 19 ; de ⟦Simon⟧, vers. 20). – Quelques villes sont mentionnées : ⟦Esthamo⟧ (note de Jos. xv, 50), ⟦Gedor⟧ (voyez le vers. 4), ⟦Socho⟧ (note de Jos. xv, 35), ⟦Zanoe⟧ (ibid., 34, 36), ⟦Cella⟧ (ibid., 41)."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Descendants de Séla, troisième fils de Juda. – La ville de Lecha n’a pas été identifiée. Sur Marèsa, voyez la note de Jos. xv, 44. – ⟦Operantium byssum⟧ : la culture du coton en Syrie et en Palestine remonte à une époque très reculée (⟦Atlas d’hist. nat.⟧, pl. xxv, fig. 1, 2). – ⟦Domus juramenti⟧. Hébr. ⟦Beij-Ašbéa⟧ ; bourgade ignorée. – Au verset 22, la Vulgate prend un aspect étrange, parce que les noms propres ont été traduits comme des noms communs. Lisez : « Et ⟦Yokim⟧, et les hommes de ⟦Kozèba⟧ », et ⟦Joas⟧, et ⟦Šaraf⟧, qui dominèrent sur Moab, et ⟦Yašubi Lahem⟧. » La note ⟦hæc… verba vetera⟧ accuse une haute antiquité pour tous ces détails. – ⟦Hi sunt figuli⟧ : savoir, les hommes énumérés au vers. 22. Il est possible que les mots ⟦n’d’im⟧ (Vulg. : in plantationibus) et ⟦g’dèrah⟧ (Vulg. : in sepibus) soient encore des noms propres. – ⟦In operibus ejus⟧ : au service spécial du roi."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "§ III. – ⟦La généalogie de la tribu de Siméon et ses habitations⟧. IV, 24-43."
+    ],
+    [
+     "",
+     "1° La postérité de Siméon. IV, 24-27."
+    ],
+    [
+     "",
+     "Les passages parallèles, Gen. XLVI, 10 ; Ex. VI, 15 ; Num. XXVI, 12-13, présentent quelques variantes. – ⟦Non… filios multos…⟧ (vers. 27). Les chiffres cités au livre des Nombres, I, 22-23, 26-27, confirment la justesse de cette réflexion."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "2° Les séjours de la tribu de Siméon jusqu’à l’époque de David. IV, 28-33."
+    ],
+    [
+     "",
+     "Nomenclature des villes assignées à Siméon. – ⟦Habituverunt…⟧ À part les variantes habituelles, cette liste est identique à celle de Jos. XIX, 2-8 (voyez les notes, et l’⟦Atl. géogr.⟧, pl. VII). Les villes sont rangées en deux groupes : ver."
+    ],
+    [
+     "",
+     "28-31, vers. 32-33. – Au lieu de sedium distributio (vers. 33b), l’hébreu dit : leur généalogie."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "3° Les migrations de la tribu de Siméon. IV, 34-43."
+    ],
+    [
+     "",
+     "Première migration. – Aux vers. 34-38, liste de treize chefs siméonites qui jouèrent un rôle important dans cette expédition. – Multiplicati vehementer (vers. 38b) : ce fut l’occasion de l’entreprise. La tribu, resserrée entre les Philistins et Juda, se trouvait trop à l’étroit. – Et profecti. – Aux vers. 39-41, court récit de la conquête, qui rappelle la campagne analogue des Danites (Jud. XVIII). – In Gador. Les LXX (et in Gérar, variante que divers exégètes contemporains croient authentique. Du moins, si Gador est la vraie leçon, la ville en question diffère évidemment des bourgades homonymes, qui appartenaient à Juda (cf. IV, 4, 18, et Jos. XII, 7 ; XV, 18), tandis qu’elle était elle-même une cité chamite, c.-à-d. chananéenne (vers. 40b). – Pascuas uberes… Belle description. Les convoltées des Siméonites furent vivement excitées. – In diebus Ezechiæ (vers. 41) : date de la campagne. – Habitatores. Hébr. : les M’unim (LXX : Μιναῖο). C.-à-d. les habitants de Maon, ville située aux environs de Pétra. Ce trait semblerait supposer que l’expédition eut lieu dans la direction du sud-est."
+    ]
+   ],
+   "42": [
+    [
+     "",
+     "Seconde migration, dont l’époque n’est pas déterminée. – In montem Seir : par conséquent l’Idumée (Atl. géogr., pl. v, VII). – Reliquias… Amalecitarum : ce qui avait échappé à la guerre d’extermination conduite par Saül. Cf. I Reg. xv, 7-8."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/5": {
+   "1": [
+    [
+     "",
+     "§ IV. – Les descendants de Ruben, de Gad et de la demi-tribu transjordanienne de Manassé. V, 1-26."
+    ],
+    [
+     "",
+     "Des deux tribus domiciliées au sud de la Palestine cisjordanienne, l’auteur des Paralipomènes passe à celles qui habitaient à l’est du Jourdain."
+    ],
+    [
+     "",
+     "1° Postérité de Ruben. V, 1-10."
+    ],
+    [
+     "",
+     "CHAP. V. – 1-2. Comment Ruben perdit ses droits d’aînesse, qui furent partagés entre Juda et Joseph. – Cum violasset… Crime horrible qui entraîna une juste déchéance. Cf. Gen. xxxv, 22 ; XLIX, 4. – Data… primogenita… Joseph : d’une manière partielle et relative, ainsi qu’il sera dit au vers. 2. Les fils de Joseph, Éphraïm et Manassé, fondèrent deux tribus spéciales, comme s’ils cussent été eux-mêmes fils de Jacob, et chacune de ces tribus eut son propre territoire après la conquête de Chanaan : Joseph reçut ainsi la double part d’héritage que la loi théocratique attribuait au fils aîné. Cf. Gen. XLVIII, 22 ; Deut. xxi, 17 ; Jos. XVI-XVII. – Judas… fortissimus. Sur la force prépondérante de Juda et de sa tribu, voyez Gen. XLIX, 8-10 ; Num. I, 27, Jud. I, 1-2, etc. – De stirpe ejus… principes. Avantage immense, autrement grand que celui de Joseph, puisque la lignée des chefs (hébr. : nagid, au singulier) issus de la tribu de Juda devait aboutir au Messie. Cf. Mich. v, 2."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Descendants de Ruben, et leur territoire. – Vers. 3, ses fils. Comp. Gen. XLVI, 9, et Ex. VI, 14, etc. – Vers. 4-6, postérité de Joel, Rubénite dont on n’indique pas la filiation exacte. Thelgath-Phalnasar (hébr., Tilgat-Plin’éser) est une forme propre aux livres des Paralipomènes du nom de Théglath-Phalasar (en hébr., ⟦Tiglat-Pil’sar⟧). Sur ce grand monarque assyrien, voyez IV Reg. xv, 29, et le commentaire. – Vers. 7, autres chefs de la tribu de Ruben. ⟦Fratres⟧ dans le sens large. – Vers. 8-9, terriaux dépens des Agaréniens. – ⟦Agareos⟧. Hébr. : ⟦Hagr’im⟧ ; descendants d’Abraham par Agar et Ismaël, mais simple rameau de cet arbre touffu. Cf. xxvii, 30-31. Les « Agræi » des auteurs classiques ; les ⟦Hagaranu⟧ des inscriptions cunéiformes. Ils vivaient en nomades dans le désert qui vient d’être mentionné ; leur richesse ressort des détails exposés plus bas (vers. 21)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Agrandissement du territoire de Ruben, rien de commun avec la plaine du même nom qui bordait la Méditerranée au sud du Carmel."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "2° Généalogie de la tribu de Gad, et son territoire. V, 11-17."
+    ],
+    [
+     "",
+     "Domicile d’une partie des familles de la tribu. – ⟦E regione eorum⟧. En face, c.-à-d. à côté des Rubénites. – ⟦In terra Basan⟧ : la plus septentrionale des provinces situées au delà du Jourdain ; elle avait fait autrefois partie du royaume d’Og (Num. xxi, 33-35). D’après Jos. xiii, 30, « tout Basan » avait été assigné à la demi-tribu transjordanienne de Manassé ; d’où il suit que les Gadites s’étaient agrandis dans la direction du nord aux dépens de leurs frères. Cf. vers. 23-24. – ⟦Usque Selcha⟧ : ville de l’Hauran, à trente heures du Jourdain en ligne droite, à l’extrême limite de Galaad. Voyez Deut. iii, 10 et la note (⟦Atl. géogr.⟧, pl. v. vii, xii)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Autres familles de Gad et leur séjour. – ⟦Saron⟧ (vers. 16) : ville inconnue, qui n’a toire des Rubénites. ⟦Aroer⟧, ⟦Nebo⟧, ⟦Beelmeon⟧ : trois villes importantes de la tribu de Ruben (Num. xxxii, 34, 38, et les notes ; ⟦Atl. géogr.⟧, pl. vii). – ⟦Contra orientalem plagam⟧ : à l’orient et sur la rive gauche du Jourdain. ⟦Ad introitum eremi⟧ : le grand désert syrien, qui s’étend jusqu’à l’Euphrate (⟦Atl. géogr.⟧, pl. viii)."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Recensement des Gadites. – In diebus Joatham…, Jeroboam. Deux dénombrements successifs, opérés, le premier par Jéroboam II, roi d’Israël, qui reprit aux Syriens les provinces orientales perdues par son aïeul (IV Reg. XIII, 2 et ss., 25 ; XIV, 25) ; le second par Joatham, roi de Juda, on ignore dans quelles circonstances. L’écrivain sacré a renversé l’ordre chronologique, pour donner la préséance au successeur de David."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "3° Expéditions victorieuses des tribus transjordaniennes contre les Arabes du désert. V, 18-22."
+    ],
+    [
+     "",
+     "Les alliés, la victoire. – Filii Ruben, et Gad… Cette campagne diffère donc de celle qui a été mentionnée plus haut, vers. 10, à laquelle les Rubénites seuls avaient pris part. Cette fois, les trois tribus orientales agirent de concert. – Viri bellatores… Grand éloge de la valeur guerrière des confédérés. Cf. XII, 8, 21. – Ituræi vero (vers. 12). Les agresseurs s’associerent plusieurs peuplades sauvages et belliqueuses dont le concours n’était pas à dédaigner. Les Ituréens et Naphis descendaient d’Ismaël comme les Agaréniens (cf. 1, 30, et Gen. XXV, 15) ; il n’est parie de Nodab qu’en cet endroit. Le Djédour actuel, au sud de Damas (l’Iturée du temps de Jésus-Christ), paraît marquer le domaine des Itu-"
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Résultats du triomphe : un riche butin en troupeaux et en prisonniers, l’ennemi affaibli en outre par des morts nombreuses sur le champ de bataille, la prise de possession du territoire convoité."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "4° Les chefs de familles et le domaine de la demi-tribu transjordanienne de Manassé. V, 23-24."
+    ],
+    [
+     "",
+     "Le séjour. – Baal-Hermon, ou Baal-Gad ; aujourd’hui Banias, au pied de l’Hermon. Cf. Jos. XII, 7 ; Jud. III, 3. – Sanir, Hermon : deux noms parfois synonymes (note de Deut. III, 9), mais qui désignent ici, et Ex. XXVII, 8, deux parties distinctes de la magnifique montagne. – Ingers quippe… Note ajoutée pour justifier la vaste étendue du territoire attribué à la demi-tribu de Manassé."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Quelques chefs de famille."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "5° Déportation des trois tribus en Assyrie. V, 25-26."
+    ],
+    [
+     "",
+     "Le crime d’apostasie. – Reliquerunt… Dominum. Voyez les douloureux développements de IV Reg. XVII, 7 et ss. – Populorum… quos abstulti : spécialement les Amorrhéens gouvernés par les rois Og et Séhon. reens. Voyez l’Atl. géogr., pl. VII, x, XII. – Quia Deum… (vers. 20b). Motif surnaturel de la victoire. Dieu récompensa la foi des assaillants. Comp. le vers. 22."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Le châtiment. – Sur Phul et son identité très probable avec Théglath-Phalasar, voyez IV Reg. xv, 19-20, 29, et le commentaire. – Lahela. Hébr., H’tab (note de IV Reg. xvii, 6). – Habor. IV Reg., l. c., ce nom représente un fleuve ; ici il désigne un district. – Ara (hébr., Hara'). Peut-être « Charan » de Gen. xi, 31, et de IV Reg. xix, 12 ; « Charrhæ » des Grecs et des Romains. – Fluvium Gozan : la rivière qui arrose la province de Gozan (notes de IV Reg. xvii, 6, et xviii, 11)."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/6": {
+   "1": [
+    [
+     "",
+     "§ V. – Les Lévites et leurs résidences. VI, -81."
+    ],
+    [
+     "",
+     "La plus spirituelle des tribus d’Israël est placée comme au cœur de cette longue nomenclature."
+    ],
+    [
+     "",
+     "1° Généalogie d’Aaron, et ses successeurs jusqu’à la captivité de Babylone. VI, 1-15."
+    ],
+    [
+     "",
+     "CHAP. VI. – 1-3°. Les descendants de Lévi jusqu’à Aaron. Comp. Gen. vi, 16 et ss. ; XLVI, 11, etc."
+    ],
+    [
+     "",
+     "Détails nouveaux pour la plupart, mais incomplets."
+    ],
+    [
+     "",
+     "Passage exactement conforme à Jos. XXI. Les variantes ont peu d’importance et proviennent soit d’omissions involontaires, soit d’une transcription fautive, soit de la modification subie dans l’intervalle par les noms de plusieurs localités."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Les grands prêtres juifs jusqu’à l’exil. On admet communément que cette liste est incomplète : divers anneaux auront été omis dans la série des générations. Voyez de Broglie, Étude sur les généalogies bibliques, p. 49 et ss. – Filii Aaron… Nadab et Abiu périrent victimes de leur conduite sacrilège (Lev. x, 1 et ss.). Éléazar devint, après leur mort, le vrai chef de la famille sacerdotale et l’héritier de la dignité d’Aaron (cf. Num. xx, 25 et ss.) : voilà pourquoi sa postérité seule est marquée (vers. 4 et ss.). L’écrivain sacré passe tout à fait sous silence les descendants d’Ithamar, quoique plusieurs d’entre eux aient exercé pendant un temps notable les fonctions pontificales (Héli, Achimélech, Ablathar ; cf. I Reg. ii, 30 et ss. ; xiv, 3 ; xxi, 1, etc.). – Abisne, fils de Phinées (vers. 4), est mentionné, Esdr. vii, 5, parmi les ancêtres d’Esdras. – Sur Achitob, Sadoe, Achimaas, qui jouèrent un grand rôle dans l’histoire de David, voyez II Reg. xv, 27, 36 ; xvii, 17-21 ; xviii, 19-29, etc. – Ipse… sacerdotio… (vers. 10). Note intéressante, conforme à III Reg. iv, 2, où nous lisons, en effet, qu’Azarias était grand prêtre sous Salomon. – Amarias (vers. 11). Pontife contemporain de Josaphat, d’après II Par. XIX, 11. – Sellum (vers. 13), IX, 11, il est appelé Mosollam. Cf. Neh. XI, 11. – Helcias aida Josias dans ses réformes religieuses. Cf. II Par. XXXIV, 9-22 ; XXXV, 8 ; IV Reg. XXII, 4-14 ; XXIII, 4. – Azarias (vers. 14) apparaît, Esdr. VII, 1, parmi les ancêtres d’Esdras. – Saraïas était pontife au temps de la prise de Jérusalem par les Chaldéens ; Nabuchodonosor le fit périr cruellement. Cf. IV Reg. XXV, 18-21 ; Jer. III, 24-27. – Josedec (vers. 15), le dernier personnage de la liste, fut père de Josias, qui ramena à Jérusalem, de concert avec Zorobabel, le premier groupe des Juifs colonisateurs, à la fin de l’exil. Cf. Esdr. III, 2 ; v. 2 ; Agg. I, 1."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "2° Postérité des trois fils de Lévi. VI, 16-30."
+    ],
+    [
+     "",
+     "Énumération des fils et des petits-fils de Lévi. Comp. Ex. VI, 16-19 ; Num. III, 17-20 ; XXVI, 57 et ss. – Filii… Lévi. Après avoir dressé la liste des grands prêtres depuis Aaron jusqu’à sa propre époque, l’auteur des Paralipomènes remonte à la source de toute la tribu lévitique, Aaron et ses fils, pour en redescendre ensuite les principales branches."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Quelques descendants de Gerson. – Les mots hæ autem… forment un titre qui domine tout ce passage, jusqu’au vers. 30."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Quelques descendants de Caath. – Ex."
+    ],
+    [
+     "",
+     "VI, 21. Aminadab n’est pas mentionné parmi les fils de Caath."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Quelques descendants de Mérari. 3° Ancêtres des lévites Héman, Asaph, Éthan. VI, 31-49."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Introduction. – Quos constituit David. Voir les détails plus loin, xvi, 7, 41, et xxv, 1. – Super cantores. De là cette dédicace qu’on lit si souvent dans les titres hébreux des psaumes : Au maître de chœur (Vulg. : « in finem »). – Ex quo collocata… Suivant l’hébreu : après que l’arche se fut reposée. Allusion aux fréquentes translations dont l’arche avait été l’objet jusqu’au règne de David. Ce prince lui donna, pour ainsi dire, un lieu de repos, en la fixant pour toujours à Jérusalem. Cf. II Reg. VI, 2, 17. – Ministrabant coram tabernaculo. L’expression est très exacte, car les lévites exerçaient la plupart de leurs fonctions dans la cour extérieure qui précédait le tabernacle (Atl. arch., pl. xcvi, fig. 1). – Juxta ordinem suum. Sur l’organisation du ministère lévitique par David, voyez II Par. V, 12 ; xxix, 27-30 ; xxxv, 15."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Ancêtres d’Héman (vingt noms). – Assistebant cum filiis suis. « Fils » dans le sens large, pour désigner d’autres lévites de la même famille. Les auxiliaires sont nommément cites xxv, 1-7. – Heman… filius… La généalogie remonte d’anneau en anneau jusqu’à Lévi et Jacob. – Samuel, dont Héman était petit-fils, ne diffère pas du saint et célèbre prophète. – À partir du vers. 34, c’est au fond la même liste qu’aux versets 22-28, mais avec des variantes multiples."
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "Ancêtres d’Asaph (treize noms). – Frater ejus. Asaph étant Gersonite, tandis qu’Héman était Caathite, le mot « frère » ne doit pas être pris à la lettre. – A dextris ejus : d’après le vers. 44, Éthan se tenait à gauche. Héman avait donc la préséance et était le vrai « præcentor ». – À partir des mots filii Athanai (vers. 41), même liste qu’aux versets 20-21, quelque avec des variantes qui sont sans doute aussi des erreurs de transcription."
+    ]
+   ],
+   "44": [
+    [
+     "",
+     "Ancêtres d’Éthan (douze noms). – Éthan porte ailleurs le nom de Jéduthun. Cf. XVI, 42-43 ; XXV, 1 ; II Par. v, 12, etc."
+    ]
+   ],
+   "48": [
+    [
+     "",
+     "Conclusion : rôle des prêtres et des lévites. – Les lévites, vers. 48. Fratres… eorum : les frères des trois grands chantres dont il vient d’être longuement parlé. – Ordinati. D’après l’hébreu : « donnés » ; savoir, à Aaron et aux prêtres, en qualité d’auxiliaires. – In cunctum ministerium. Pour les détails, voyez XV, 23-24 ; XXIII, 4-32 ; XXVI, 1-28 ; Num. IV, etc. – Vers. 49, rôle supérieur du grand prêtre (Aaron vero) et des prêtres (filii ejus). Trois de leurs sublimes fonctions sont signalées entre toutes les autres : 1° celle de sacrificateurs (sacrifices proprement dits, sur l’autel des holocaustes ; fumigations sur l’autel des parfums) ; 2° le service spécial du Saint des saints (in omne opus…) ; 3° l’intercession (ut precarentur… ; dans l’hébreu : « pour faire l’explosion »)."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "4° Nomenclature des grands prêtres depuis Aaron jusqu’au règne de Salomon. VI, 50-53."
+    ],
+    [
+     "",
+     "Hi sunt… Simple répétition de la liste contenue aux vers. 3-8 ; elle sert de transition aux détails relatifs à la résidence des prêtres et des lévites."
+    ]
+   ],
+   "54": [
+    [
+     "",
+     "5° Cités assignées comme résidence aux membres de la tribu de Lévi. VI, 54-81."
+    ],
+    [
+     "",
+     "Cités des prêtres. Comp. Jos. XXI, 10-19, et l’Atl. géogr., pl. VII et XVI. – Civitates ad confugiendum : les villes de refuge cf. Num. XXXV, 9-15, et les notes. Le pluriel énonce un fait inexact, car parmi les villes citées dans cet alinéa, la seule Hébron jouissait du droit d’asile ; aussi Josué, XXI, 13, emploie-t-il le singulier. – Civitates tredecim. Onze seulement ont été nommées : il faut ajouter Jéba et Gabaon (Jos. XXI, 16-17)."
+    ]
+   ],
+   "61": [
+    [
+     "",
+     "Indication sommaire des résidences assignées aux simples lévites. Comp. Jos. XXI, 5-7. – Filiis… Caath residuis : à ceux des Caathites qui n’étaient point prêtres (cf. vers. 54). – Dederunt… Entre ce verbe et les mots ex dimidia… supplées, conformément à Jos. XXI, 5 : des tribus d’Éphraïm et de Gad."
+    ]
+   ],
+   "64": [
+    [
+     "",
+     "Au livre de Josué (XXI, 8-9) ces lignes précèdent, en guise de titre, l’énumération des villes données aux prêtres ; il est possible qu’elles aient perdu ici leur place primitive (entre les vers. 53 et 54). En effet, les villes sacerdotales étaient toutes situées dans les trois tribus que mentionne le verset 65."
+    ]
+   ],
+   "66": [
+    [
+     "",
+     "Villes des lévites : famille de Caath. Comp. Jos. XXI, 20-26, et les notes. – Au lieu de Jecmaam (vers. 68), Josué nomme Cibsaïm. Après Béthoron manquent Elthéco et Gabathon. Josué cite Aïalon, au lieu de Hélon (vers. 69), Thanach au lieu d’Aner (vers. 70), Gethremmon au lieu de Baalam."
+    ]
+   ],
+   "71": [
+    [
+     "",
+     "Résidences des lévites : famille de Gerson. Comp. Jos. XXI, 27-33, et les notes. – Astharoth (vers. 71b). Jos. : Bosra ; l’une des principales villes de Basan. – Cédès (vers. 72). Jos. : Cédon. – Ramoth, Anem. Jos. : Jaramoth, Engannim. – Hucac (vers. 75). Jos. : Helcath. – Hamon, Cariathaïm (vers. 76). Jos. : Hammoth-Dor, Carthan."
+    ]
+   ],
+   "77": [
+    [
+     "",
+     "Résidences des lévites : famille de Mérari. Comp. Jos. XXI, 34-37, et le commentaire. – Residuis. Non pas : aux autres fils de Mérari ; mais : aux fils de Mérari, qui formaient le reste des lévites. – ⟦Remmono, Tha-⟧ – ⟦Hesebon⟧ (vers. 81) : l’une des villes les plus célèbres de Moab."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/7": {
+   "1": [
+    [
+     "",
+     "§ VI. – ⟦Les tribus d’Issachar, de Benjamin, de Nephthali, la demi-tribu cisjordanienne de Manassé, les tribus d’Éphraïm et d’Aser⟧. VII, 1-40."
+    ],
+    [
+     "",
+     "Après ce long arrêt sur la tribu de Lévi, en conformité avec le plan de son livre (voyez l’Introduction, p. 6 et 7), l’auteur passe rapidement en revue les généalogies des autres tribus israélites ; mais il néglige totalement celles de Dan et de Zabulon."
+    ],
+    [
+     "",
+     "1° La tribu d’Issachar. VII, 1-5."
+    ],
+    [
+     "",
+     "CHAP. VII. – 1. Les fils d’Issachar Comp. Gen. XLVI, 13 ; Num. XXVI, 23-24."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Postérité de Thola. Détails nouveaux. – ⟦Numerati… in diebus David⟧. Allusion au recensement raconté plus bas, XXI, 1 et ss. (cf. II Reg. XXIV, 1-9). Les chiffres cités aux vers. 2, 4, 5, sont évidemment empruntés aux documents officiels. – ⟦Quinque… principes⟧ (vers. 3). Quatre seulement sont cités ; un des noms a disparu. – ⟦Octoginta septem…⟧ Nombre total des guerriers d’Issachar. Si l’on en retranche les 22 000 descendants de Thola et les 36 000 descendants d’Izrahia, il reste 28 400 guerriers pour les autres familles lor. Jos. : Damma, Naalol. Les noms de Jeznam et de Cartha ont été omis à la fin du vers. 77. de la tribu. La tribu d’Issachar était l’une des plus nombreuses et des plus puissantes. célèbres dans l’histoire juive par la décision importante à laquelle elles donnèrent lieu. Cf. Jos. XVII, 3-6."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les fils de Benjamin. – Tres. La Genèse, XLVI, 11, en cite jusqu’à dix ; le livre des Nombres, XXVI, 38-39, en compte cinq, et de même notre auteur un peu plus bas (VIII, 1). « Pour accorder tout cela, on peut dire que, des dix fils de Benjamin, il n’y en eut que cinq qui eurent lignée, et qui furent chefs de familles ; et que, de ces cinq, il y en eut peut-être deux qui furent éteintes dans la guerre que les autres tribus firent à Benjamin (cf. Jud. xx, 46-47) ; en sorte que, du temps de David, on ne comptait plus que trois branches dans cette tribu. » Calmet, h. l."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les cinq fils de Béla et leur postérité. – ⟦Filii Bela⟧. Grandes variantes entre cette liste, celle de VIII, 3-5, et celle des Nombres, XXVI, 40. Il est probable qu’il ne s’agit pas de fils proprement dits ; de là les divergences, la première liste ayant cité les chefs de familles à telle époque, la seconde les chefs de telle autre époque, etc. De même pour les fils de Béchor (vers. 8) et de Jadihel (vers. 10)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les huit fils de Jadihel et leur postérité. – Somme totale des Benjaminites, d’après les chiffres partiels mentionnés aux vers. 7, 9 et 11 : 59 434. Nombre considérable, si l’on se souvient que cette tribu ne comptait que 45 000 guerriers au second dénombrement de Moïse (Num. XXVI, 41), et qu’elle avait été réduite à 600 hommes au temps des Juges (Jud. xx, 47)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "3° La tribu de Nephthali. VII, 13."
+    ],
+    [
+     "",
+     "⟦Filii Nephthali⟧. Simple mention des fils du patriarche, sans aucun détail sur sa postérité. Cf. Gen. XLVI, 24 ; Num. XXVI, 48 (les variantes accoutumées)."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "4° La demi-tribu cisjordanienne de Manassé. VII, 14-19."
+    ],
+    [
+     "",
+     "Première liste de descendants. Comp. Num. XXVI, 30-34 ; Jos. XVII, 1-5. – ⟦Porro filius…⟧ D’après le passage parallèle des Nombres, ⟦Esriel⟧ n’était que l’arrière-petit-fils de Manassé. – ⟦Concubinaque…⟧ L’hébreu demande une autre traduction : Esriel ; qu’enfanta sa concubine syrienne ; elle enfanta Machir… – ⟦Machir autem…⟧ Divergences plus grandes encore du texte : « Machir prit une femme de Huppim et de Chuppim » ; c.-à-d. dans les familles benjaminites signalées au vers. 12. Le texte demeure obscur en toute hypothèse et a dû subir quelque altération. – ⟦Salphaad filius⟧ : au nombre de cinq ; elles sont"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Deuxième liste de descendants. – ⟦Peperit Maacha⟧ : une femme distincte de la sœur de Machir (vers. 15), quoiqu’elle portât le même nom. – ⟦Badan⟧. Peut-être le juge d’Israël dont il est fait mention I Reg. XII, 11 (voyez la note). – ⟦Regina, Virum decorum⟧ (vers. 18). Noms propres dans l’hébreu : ⟦Molèket, 'Ishôd⟧. – ⟦Abiezer⟧ : sa famille, une des plus importantes de Manasse, donna Gédéon au peuple théocratique. Cf. Jud. VI, 11, 24."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "4° ⟦Tribu d’Ephraim⟧. VII, 20-29."
+    ],
+    [
+     "",
+     "Descendants d’Ephraim. – Aux vers. 20-21, cette généalogie n’est pas sans difficultés, surtout si on la compare avec la liste parallèle de Num. XXVI, 35-36, qui attribue trois fils à Ephraim. Ici, on paraît ne mentionner que l’aîné, Suthala, et sa postérité jusqu’à ⟦Ézer et Élad⟧, massacrés par les habitants primitifs de Geth (⟦indigenæ⟧ ; les Hévénés, d’après Deut. II, 23). Mais notons que les mots ⟦hujus filius⟧ manquent dans l’hébreu en avant de ces deux noms ; d’où il suit que la liste, après avoir accompagné les descendants de Suthala jusqu’à la sixième génération (le second ⟦Suthala⟧, vers. 21), revient sur les deux autres fils d’Ephraim, Ézer et Élad. Telle est la meilleure interprétation. – ⟦Luxit… et venerunt…⟧ Voyez des traits analogues, Gen. XXXVII, 35, et Job. II, 11. – ⟦Beria⟧ (vers. 23). Hébr. : ⟦B’rî’ah⟧, c.-à-d. « dans le malheur », comme il est aussitôt ajouté pour expliquer la paronomase (⟦in malis⟧ ; hébr. : ⟦b’ra’ah⟧). – ⟦Quæ ædificavit⟧ (vers. 24)… Fait extraordinaire, car les Israélites n’étaient pas encore installés dans la Terre promise ; quelques-uns d’entre eux y eurent donc des établissements transitoires, avant la conquête. Sur les deux bourgades de Béthoron, voyez Jos. X, 10, et le commentaire. ⟦Ozensara⟧ n’est nommée qu’en cet endroit. – ⟦Ammiud et Élisama⟧ (vers. 26) vivaient au temps de la sortie d’Égypte. Cf. Num. I, 10 ; II, 18 ; VII, 48-53. – ⟦Josue⟧ (vers. 27) : le successeur de Moïse et le conquérant de la Palestine cisjordanienne."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Les principales villes des Éphraïmites. – Celle de Bethel avait d’abord été assignée à la tribu de Benjamin (Jos. XVIII, 22) ; nous la trouvons plus tard (III Reg. XII, 29, etc.) dans le royaume du nord, ou d’Israël : elle était donc devenue la propriété d’Éphraïm, puisque Benjamin faisait partie du royaume de Juda. – ⟦Noran⟧. Probablement la Naaratha de Jos. XVI, 7, dans la vallée du Jourdain, non loin et au nord-est de Jéricho. – ⟦Gazer⟧. Sur la frontière sud d’Éphraïm ; ⟦Sichem⟧, sur sa frontière nord. Cf. Jos. XVI, 3 et l’⟦Atl. géogr.⟧, pl. VII. – ⟦Usque ad Aza⟧. Hébr., ⟦'Azzah⟧, nom que la Vulgate traduit ordinairement par Gaza. Mais il est difficile de croire qu’il s’agisse ici de cette capitale des Philistins, donnée par Josué à la tribu de Juda et située si loin du territoire d’Éphraïm. C’était donc une bourgade de même nom, que le traducteur latin a bien fait de distinguer de Gaza. – Sur ⟦Bethsan⟧, ⟦Thanach⟧, ⟦Mageddo⟧ et ⟦Dor⟧ (vers. 29), voyez les notes de III Reg. IV, 11-12."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "5° La tribu d’Aser. VII, 30-40."
+    ],
+    [
+     "",
+     "Les fils d’Aser. Comp. Gen. XLVI, 17 ; Num. XXVI, 44-46."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Postérité d’Aser par son fils aîné, Baria. Détails propres aux Paralipomènes."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "Conclusion de la généalogie d’Aser. – ⟦Numerus eorum⟧. On ne dit pas à quelle date : sans doute au recensement de David. – ⟦Viginti sex millia⟧. Aux deux dénombrements de Moïse, 41 500 et 53 000 guerriers (Num. I, 41 ; XXV, 47) : d’où il suit que la tribu s’était considérablement amoindrie."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/8": {
+   "1": [
+    [
+     "",
+     "§ VII. – Autres familles de la tribu de Benjamin, et généalogie de Saül. VIII, 1-40."
+    ],
+    [
+     "",
+     "L’auteur insiste sur la tribu de Benjamin, de même qu’il avait insisté sur celle de Juda. Son but est très visible : préparer et tracer la généalogie de Saül, le premier roi israélite, dont il va bientôt raconter brièvement l’histoire (x, 1 et ss.)."
+    ],
+    [
+     "",
+     "1° Les fils de Benjamin et de Balé. VIII, 1-5."
+    ],
+    [
+     "",
+     "CHAP. VIII. – 1-2. Cinq fils de Benjamin. Voyez VII, 6, et la note, qui expliquera les divergences de noms."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Les neuf fils de Balé. Il est possible que l’un des deux Gera ait été introduit dans le texte par une erreur de copiste."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° Les fils d’Ahod. VIII, 6-7."
+    ],
+    [
+     "",
+     "Cet Ahod est inconnu. Il ne faut pas le confondre avec Aod de VII, 10 ; l’orthographe des deux noms dans l’hébreu ne le permet pas. ⟦siati sunt⟧ : déportés, emmenés captifs. On ignore les détails de cette lutte fratricide entre divers clans benjaminites. – ⟦Gabaa⟧ : ville importante, aujourd’hui Djéba (Jos. XVIII, 24 ; ⟦Atl. géogr.⟧, pl. XVI). ⟦Manahath⟧ n’a pas été identifiée ; peut-être était-ce une province."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "3° Les fils de Saharaïm. VIII, 8-12."
+    ],
+    [
+     "",
+     "⟦Dimisit… uxores⟧ : divorçant avec elles. – ⟦Méhusim vero⟧ (vers. 11). Dans l’hébreu : de Husim, il engendra… C.-à-d. de sa première femme (vers. 8), avant son divorce. – ⟦Ono⟧ (vers. 12) : probablement Kéfr-Auna, au nord de ⟦Lod⟧ ou Lydda ; ville qui est elle-même située à environ 20 kilomètres au sud-est de Jaffa (⟦Atl. géogr.⟧, pl. VII et X)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "4° Autres chefs de familles de la tribu de Benjamin. VIII, 13-28."
+    ],
+    [
+     "",
+     "Baria, Sama et les neuf fils de Baria. – ⟦Aïalon⟧, aujourd’hui Yalo, avait été donnée aux Danites (Jos. XIX, 42), mais ils ne purent s’en emparer (Jud. I, 35) ; elle tomba plus tard au pouvoir des Éphraïmites (Jud. I, 36). Ce passage nous apprend qu’elle appartient aussi durant quelque temps à Benjamin."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Les sept fils d’Elphaal. – Cet Elphaal diffère vraisemblablement de celui du verset 12. D’ailleurs, tous ces détails sont nouveaux, et mentionnés en ce seul passage, de sorte que le contrôle n’est pas possible."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Les neuf fils de Séméi."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Onze fils de Sésac."
+    ],
+    [
+     "",
+     "Les ancêtres de Saül. – In Gabaon."
+    ],
+    [
+     "",
+     "Aujourd’hui El-Djib, à deux heures et demie au nord-ouest de Jérusalem (⟦Atl. géogr.⟧, pl. XVI). Au lieu de Abigabaon, lisez : le père de Gabaon (cf. IX, 35), c.-à-d. le possesseur actuel de cette ville ; son vrai nom était Jéhiel (ibid.). Habitaverunt est au pluriel, parce que Jéhiel est considéré comme une personne collective, englobant avec lui toute sa famille. – Il est probable que le nom de Ner a disparu au verset 30, entre ceux de Baal et de Nadab. Comp. IX, 36. – Ner… Cis (vers. 33). D’après I Reg. IX, 1, et XIV, 51, le père de Cis se nommait Abiol : d’où il suit qu’un annœu de la chaîne généalogique a été ouïe."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Six fils de Jéroham."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Formule de conclusion. – Patriarchæ. C.-à-d. chefs de familles, de clans. – In Jerusalem. Les différentes branches de la tribu signalées à partir du verset 13 se fixèrent donc dans cette ville et aux alentours."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "5° Généalogie de Saül. VIII, 29-40."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "La postérité de Saül. – Esbaal n’est autre qu’Isboseth de II Reg. II, 8. Meribbaal (vers. 34) est identique à Miphiboseth de II Reg. IX, 6. – Filii Ulam (vers. 40). La liste des desconclants de Saül paraît aller jusqu’à la huisième génération ; ce qui nous conduirait, ainsi qu’on l’a calculé, vers l’époque d’Ézéchias."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/9": {
+   "1": [
+    [
+     "",
+     "§ VIII. – ⟦Les premiers habitants de Jérusalem ; encore la généalogie de Saül⟧, IX, 1-44."
+    ],
+    [
+     "",
+     "1° Introduction. IX, 1-3."
+    ],
+    [
+     "",
+     "CHAP. IX. – 1. Transition. – ⟦Dinumeratus est⟧ : on ignore de quel recensement l’auteur veut parler ici. – ⟦In libro regum…⟧ : la source à laquelle il puisa les listes qui précèdent. Voyez l’Introduction, page 8. – ⟦Translati… propter delictum…⟧ : la morale de l’histoire. Cf. v, 25, 41, etc."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Énumération sommaire des premiers habitants de Jérusalem. – ⟦Qui habitaverunt primi⟧. Non pas les premiers après l’exil de Babylone, comme l’ont pensé quelques interprètes contemporains, mais les premiers après l’installation des Hébreux dans la Terre sainte. Le rapprochement que l’on a essayé d’établir entre ce passage et Neh. XI, 3-24, où il est certainement question du retour de la captivité, révèle beaucoup plus de divergences que de ressemblances, et démontre que les époques envisagées par les deux historiens ne sauraient être identiques. – Les premiers habitants sont divisés en quatre groupes : ⟦Israel⟧, c.-à-d. la masse, les laïques, comme nous dirions aujourd’hui ; puis les prêtres, les lévites, et les ⟦nathinæi⟧ (hébr. : ⟦n’finim⟧, les « données »). Ces derniers formaient une classe inférieure de ministres du sanctuaire ; ils aidaient les lévites pour leurs gros ouvrages. Tels les Gabaonites épargnés par Josué (Jos. IX, 23) et divers Chana-néens faits prisonniers à la guerre (III Reg. IX, 20-21 ; Esdr. VIII, 20). Ils n’apparaissent sous ce nom que dans les livres des Paralipomènes, d’Esdras et de Néhémie. – ⟦Commonati sunt…⟧ (vers. 3). Développement du mot « Israël », et indication générale des tribus auxquelles appartenaient, en dehors des lévites, les premiers Hébreux domiciliés à Jérusalem. L’auteur signale quatre tribus, mais il ne s’occupera ensuite (vers. 4-9) que de celles de Juda et de Benjamin, les deux autres n’ayant dû fournir qu’un petit nombre d’habitants."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "2° Liste des Israélites qui se fixèrent les premiers à Jérusalem. IX, 4-34."
+    ],
+    [
+     "",
+     "De la tribu de Juda. – En tout 690. On signale huit chefs de familles, appartenant aux fils d’Omrai, fils de Bonni, ⟦l’un⟧ des fils de Pharès fils de Juda. trois grandes branches de la tribu de Juda (branche de Pharès, vers. 4 ; branche de Séla, vers. 5 ; branche de Zara, vers. 6). Cf. II, 3-4."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "De la tribu de Benjamin. – En tout 956, qui se répartissaient en quatre familles (celles de Salo, de Jobania, d’Éla et de Mosollam)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Parmi les prêtres. – En tout 1760. D’après XXIV, 7, 17, Jedaïa, Joïarib et Jachin représentent trois classes sacerdotales. Azarias (vers. 11 ; cf. v, 40), Adaïas et Maasai (vers. 12) étaient aussi des chefs de familles. – Fortissimi robore. Certaines fonctions du saint ministère étaient pénibles, et demandaient beaucoup de force et de sainte."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Parmi les lévites. – Carpentarius (vers. 15). Le mot hébreu Hérés est ici un nom propre. – In atriis Netophati (vers. 16). Hébr. : dans les villages des Nétophatites. C.-à-d. dans les hameaux qui dépendaient de Nétophah, petite ville des environs de Bethléem. Cf. II, 54 ; Neh. VII, 26. – Janitores (vers. 17). On suppose que les lévites des vers. 14-16 appartenaient à l’ordre des chanteurs. – Sellum, Accub, Telmon et Ahimam étaient les chefs des quatre classes des portiers du temple."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Description des principales fonctions des lévites. L’écrivain sacré s’étend d’abord assez longuement sur celles des portiers, vers. 18-27. – In porta… ad orientem : la porte d’honneur d’après Ez. XLVI, 1-2 ; l’épithète de royale (regis) venait le ce que le roi entrait par elle dans le temple (Ez. XLVI, 3). Dans l’hébreu, la première moitié du verset 18 ne se rapporte qu’à Sellum, qui était seul chargé, avec sa troupe, de garder la porte du roi (comp. les vers. 24-26). Les mots observabant… commencent une phrase nouvelle, qui concerne les quatre chefs des portiers. – Per vices suas… Hébr. : pour le camp des fils de Lévi ; expression qui rappelle l’antique coutume, pratiquée par les lévites, de camper autour du tabernacle. Cf. Num. III, 21 et ss., et le commentaire. – Sellum vero… Vers. 19-20, sorte de digression historique, relative aux ancêtres de Sellum et aux fonctions qu’ils exerçaient dans le sanctuaire. – Zacharias (vers. 21). De l’époque de Moïse, où nous avaient conduits les vers. 19-20, nous passons brusquement à celle de David, car Zacharias gardait la porte du nord sous ce prince. Cf. XXVI, 2, 14. La transition est obscure, la citation aussi. – Omnes hi… (vers. 22). L’auteur reprend le fil de sa description, interrompue après le vers. 17. – In villis propriis : villages des alentours de Jérusalem, où ces lévites étaient domiciliés avec leurs familles, et où ils revenaient aussitôt après leurs huit jours de service passés auprès du sanctuaire. Cf. vers. 25. – Samuel videns. Sur ce titre, voyez II Reg. IX, 9 et la note. Il n’est pas dit ailleurs que Samuel se soit directement occupé de l’organisation du culte divin ; mais rien n’était mieux dans son caractère. Il est nommé après David, contrairement à l’ordre chronologique, à cause de la dignité supérieure de ce prince et de sa part prépondérante dans cette réforme religieuse. – In fide sua. Ces mots se rapportent aux « élus » institués par Samuel et par David, et marquent la principale qualité qu’on exigeait d’eux. – Per quatuor ventos (vers. 24) : métaphore usitée dans toutes les langues. Cf. Job, I, 19 ; Matth. XXIV, 31. – Veniebant in sabbatis (vers. 25). La durée du service était donc d’une semaine continue, aussi souvent que l’exigeaient les besoins du culte. – Super exedras… (vers. 26). Sur ces chambres, voyez III Reg. VI, 5 et le commentaire. – Ut cum tempus… (vers. 27). Littéralement dans l’hébreu : et sur la clé, du matin au matin. La Vulgate exprime la pensée. – Vers. 28-32 : fonctions des lévites, autres que celles des portiers. – Ad numerum… vasa : ce détail démontre le soin que l’on prenait de ces précieux objets. – Præerant similæ… thuri (vers. 29). Matières destinées aux sacrifices non sanglants et aux libations. Cf. Lev. II, 1 et ss. Aromatibus : les substances aromatiques dont on composait l’encens. Cf. Ex. xxv, 6. – Unguenta (vers. 30) : l’huile d’onction. Cf. Ex. xxx, 23-25. – Quæ in sartagine… (vers. 31). Gâteaux de divers genres, qui servaient d’oblation. Cf. Lev. II, 3 et ss. – Panes… propositionis (vers. 32). Voyez Lev. xxiv, 6 et ss."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "Conclusion et récapitulation de tout ce qui regarde les lévites installés à Jérusalem et leurs fonctions. Résumé, par conséquent, des vers. 14-32. – Principes cantorum. On croit généralement que ces mots désignent les lévites nommés aux vers. 14-16."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "6° Répétition de la généalogie de Saül. IX, 35-44."
+    ],
+    [
+     "",
+     "Simple reproduction, avec quelques variantes qui dénotent une plus grande exactitude, du document inséré plus haut, VIII, 29-40. C’était, dans la pensée de l’auteur, une transition à l’histoire de Saül, qu’il va aussitôt raconter sommairement (x, 1 et ss.)."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/10": {
+   "1": [
+    [
+     "",
+     "DEUXIÈME PARTIE Histoire du roi David. X, 1 – XXIX, 30."
+    ],
+    [
+     "",
+     "SECTION I. – LES PRINCIPAUX ÉVÉNEMENTS DU RÉGNE DE DAVID. X, 1 – XXI, 30."
+    ],
+    [
+     "",
+     "§ I. – Ruine de la maison de Saül. X, 1-14."
+    ],
+    [
+     "",
+     "Il n’entrait pas dans le plan de l’auteur de raconter l’histoire entière de Saül (voyez l’Introduction, pp. 6 et 7) ; il expose seulement la fin terrible de ce prince réprouvé, comme transition au règne de David. Grande ressemblance entre ce chapitre xᵃ et I Reg. xxxi ; mais, ici, la narration est plus brève. Deux traits nouveaux (cf. vers. 10 et 12), et réflexion morale ajoutée au récit (vers. 13-14), à la façon des Paralipomènes (Introd., p. 7)."
+    ],
+    [
+     "",
+     "1° Mort de Saül et de ses fils. X, 1-12."
+    ],
+    [
+     "",
+     "CHAP. X. – 1. Les Israélites sont battus par les Philistins auprès du mont Gelboé. – ⟦Philisthiim autem…⟧ Début tout à fait abrupte. – ⟦Palæsthinos.⟧ Forme rare du nom des Philistins dans la Vulgate. – ⟦Fugeruntque viri…⟧ L’hébreu emploie le singulier : et l’homme d’Israël prit la fuite. Expression collective qui est très pittoresque ; ils s’enfuirent comme un seul homme. – ⟦In monte Gelboe.⟧ C’est là que les Hébreux avaient tout d’abord pris leur position (I Reg. xxviii, 4 ; xxix, 1) ; le combat eut lieu dans la plaine voisine. Refoulés par les Philistins, les guerriers israélites se réfugièrent sur leur premier poste, où la bataille se continua et s’acheva (⟦Atl. géogr.⟧, pl. vii et xii)."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Mort des fils de Saül. – ⟦Appropinquassent… persequentes.⟧ Hébr. : les Philistins adhérèrent à Saül et à ses fils. C.-à-d. qu’ils les poursuivirent de très près, pour rendre leur victoire complète et décisive par la prise ou la mort du roi et de ses fils. – ⟦Percusserunt…⟧ Esbaai, ou Isboseth, qui n’assistait pas au combat, survécut seul à ce désastre. Cf. viii, 33 et la note ; ix, 39 ; II Reg. ii, 8."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Mort de Saül. – ⟦Aggravatum… prælium.⟧ Belle métaphore : la lutte pesa sur lui comme un poids écrasant. Voyez le passage parallèle des Rois et les commentaires."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Défaite totale des Israélites. – L’écrivain sacré résume les conséquences désastreuses de la défaite soit pour Saül et sa maison (omnis domus illius, ses officiers et serviteurs ; cf. I Reg. xxxi, 6), soit pour la masse d’Israël (in campestribus ; hébr., la vallée, c.-à-d. la plaine de Jézraël, qui s’étale au pied et à l’ouest du mont Gelboé)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Les Philistins outragent les cadavres de Saül et de ses fils. – Ut circumferretur (vers. 9)… : comme l’arche, autrefois, à la suite d’une victoire semblable. Cf. I Reg. v, 1, 8-9. – Arma… in fano dei. D’après I Reg. xxxi, 10, dans le temple d’Astarté. – Caput… in templo Dagon. Trait propre aux Paralipomènes. Sur Dagon, voyez I Reg. v, 2, et le commentaire. Son temple principal était à Azot ; celui d’Astarté, à Asca-ion."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Noble conduite des habitants de Jabès-Galaad. – Viri Jabes… Cette ville avait été autrefois sauvée par Saül. Cf. I Reg. xi, 1 et 22. – Tulerunt cadavera : des murs de Bethsan, où les Philistins les avaient suspendus. – Sepelierunt ossa : après avoir brûlé les corps, sans doute pour rendre impossibles de nouveaux on-trages. Cf. I Reg. xxxi, 12. – Subter quercure. Détail spécial (I Reg. : sous un arbre). Dans l’hébreu : sous le térébinth (tel térébinth bien connu)."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "2° Cause de la ruine de Saül et de sa maison. X, 13-14."
+    ],
+    [
+     "",
+     "Tout ce passage appartient en propre aux Paralipomènes. – Propter iniquitates. L’hé-breu emploie le singulier : pour sa transgression. Cf. ix, 1. Allusion probable à la désobéissance de Saül, I Reg. xv, 1-9. – Insuper et pythonissam. Seconde faute, très grave aussi. Voyez I Reg. xxviii. – Nec speraverit. Hébr. : et qu’il ne consulta pas le Seigneur. Saül avait fait, il est vrai, une tentative en ce sens ; mais, son essai étant demeuré infructueux, il s’était aussitôt découragé. Cf. I Reg. xxviii, 6. – Transiulit regnum… Ces mots servent de transition immédiate à l’histoire de David, xi, 1 et 22."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/11": {
+   "1": [
+    [
+     "",
+     "§ II. – David règne à Hébron, puis à Jérusalem ; énumération de ses principaux héros. XI, 1 – XII, 40."
+    ],
+    [
+     "",
+     "1° David reçoit l’onction royale à Hébron. XI, 1-3."
+    ],
+    [
+     "",
+     "CHAP. XI. – 1-3. Passage parallèle : II Reg. v, 1 ; voyez les notes. – Congregatus est… Le narrateur abrège et va droit aux événements les plus décisifs. C’est ainsi qu’il passe entièrement sous silence, comme n’allant pas à son but, les sept années et demie durant lesquelles David, en lutte contre Isboseth et Abner, n’exerça qu’une royauté très imparfaite. Cf. II Reg. II-IV. – Omnis Israel : non seulement la tribu de Juda, qui dès le début l’avait élu et sacré roi, mais la nation entière. Cf. II Reg. II, 4. – Os tuum… Locution proverbiale, qui marque une très intime union. Cf. Gen. II, 23. – Heri quoque… Déjà, sous Saül, David s’était acquitté avec le plus grand succès de fonctions presque royales. Cf. I Reg. XVIII, 6, 13, etc. – Tibi… dixit Dominus. Avec emphase sur le pronom : C’est à toi que le Seigneur a dit. Allusion à I Reg. XVI, 13. – Venerunt… majores… : les notables « passèrent », en tant que représentants du peuple, le contrat (fœdus) en vertu duquel ils promirent fidélité à David, à telles conditions que le roi accepta. – Coram Domino : probablement devant l’arche. Cf. Ex. XXI, 6 ; II Reg. II, 25, etc. – Juxta sermonem (vers. 3b). Réflexion propre à notre narrateur : elle insiste sur le caractère tout divin de la royauté de David."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "2° David s’empare de la citadelle de Sion : fixe sa résidence à Jérusalem. XI, 4-9."
+    ],
+    [
+     "",
+     "Comparez II Reg. v, 6-10, où le récit est plus complet. – Jerusalem… Jebus. Sur cet ancien nom, voyez Jos. xv, 8 ; Jud. xix, 10, et les notes. – Habitatores terræ. C.-à-d. la population indigène. Les Jébuséens appartenaient à la grande famille chananéenne. – Non ingredieris… Réponse autrement orgueilleuse et insultante dans le passage parallèle ; nous n’en avons ici que le sens général. – En revanche, la promesse de David (omnis qui…, vers. 6) est exprimée par l’auteur des Paralipomènes en termes beaucoup plus clairs. – Ascendit… Joab : trait spécial. – Factus… princeps. Comme Joab était alors depuis assez longtemps le général en chef de l’armée de David, ces mots signifient qu’il fut confirmé dans ses fonctions après son acte de bravoure ; ou bien, selon quelques interprètes, que David lui conféra quelque dignité nouvelle, par exemple, le titre de gouverneur de Jérusalem. – Joab… reliqua… (vers. 8). Autre trait spécial. – Proficiebatque… Expression énergique et pittoresque, pour décrire la prospérité toujours croissante de David."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "3° Liste des héros du roi David. XI, 10-46."
+    ],
+    [
+     "",
+     "Cette liste se retrouve, avec quelques variantes, au second livre des Rois, XXIII, 8-39 (voyez les notes), mais elle est placée à la fin de l’histoire de David ; ici elle a été rattachée à la prouesse de Joab, lequel était lui-même un des plus vaillants héros de David."
+    ],
+    [
+     "",
+     "Introduction. Comp. II Reg. XXIII, 8a. – Qui adjuverunt… Détail nouveau. L’hébreu dit, avec une nuance : qui se montrèrent forts. – Ut rex fieret : et aussi pour qu’il maintînt ensuite et agrandit son autorité."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Les trois héros les plus célèbres. – Le premier, Jesbaam. Cf. II Reg. XXIII, 8b. Princeps… : nous verrons plus bas, XXVII, 2, qu’il commandait le premier des vingt-quatre corps d’armée de David. Sur l’expression « prince des trente », voyez la note de II Reg. XXIII, 13. Trecentos vulneratos : huit cents d’après le passage parallèle ; il y a une erreur de transcription d’un côté ou de l’autre. – Le second héros, vers. 12-13a. Cf. II Reg. XXIII, 9-10. Au lieu de filius patrui ejus, lisez, d’après l’hébreu : fils de Dódó ; car ce mot est un nom propre. Inter tres : lui, Jesbaam et Semma. Phesdomim est un trait spécial. Sur cette localité, située dans les montagnes de Juda, voyez I Reg. XVII, 1 et la note. – Le troisième héros, vers. 13b-14. Quelques lignes ont été certainement omises au milieu du vers. 13, comme on le voit en comparant ce passage à II Reg. XXIII, 11-12 ; à partir des mots quando congregati il s’agit d’un troisième épisode, et d’un troisième héros nommé Semma. Ager plenus hordeo : d’après II Reg., plein de lentilles ; variante attribuable à la ressemblance qui existe entre les mots qui désignent l’orge et ce légume. Hi steterunt : de nouveau le texte a souffert ; c’est Semma qui s’arrêta et qui frappa les Philistins (cf. I Reg. XXIII, 12)."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "L’eau de la citerne de B-thléem. Comparez II Reg. XXIII, 13-17, et le commentaire. – Tres. Probablement encore Jesbaam, Éléazar et Semma (vers. 11-14). ⟦Ad petram⟧ est un détail propre aux Paralipomènes. Sur la caverne d’Odollam et, la vallée de Raphaïm, voyez I Reg. v, 18 ; xxii, 1, et l’explication."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Seconde classe de héros. Comp. II Reg. xxiii, 18-23, et le commentaire. – Le premier, Abisai, vers. 20-21. ⟦Tres secundos⟧ : la triade dont il est question dans cette série de versets. ⟦Tres primos⟧ : la triade précédente. – Le second, Banaïas, vers. 22-25. On signale trois traits de sa bravoure (vers. 22b, 22c, 23). ⟦Duos Ariel Moab⟧ : au passage parallèle des Rois, la Vulgate traduit : « deux lions de Moab, » et le mot 'ari’el a, en effet, le sens de lion ; mais il est pris ici au figuré pour désigner de vaillants guerriers. ⟦Quinque cubitorum⟧ : c.-à-d. 2n-625 ; l’auteur du livre les Rois n’a pas ce détail, non plus que le suivant (ut ⟦dictatorium texentium⟧ ; cf. I Reg. xvii, 7, et l’explication). ⟦Ad auriculam suam⟧ : David en fit un de ses conseillers privés. – Rien du troisième héros de la seconde catégorie, sur lequel l’auteur du livre des Rois est également muet."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Troisième classe de héros. – Liste de quarante-huit autres guerriers renommés, semblable, à part les variantes de transcription et les seize derniers noms (vers. 41b-46), qui sont entièrement nouveaux, à celle de II Reg. xxiii, 24-39. – ⟦Filius patrui ejus⟧ (vers. 26) ; plutôt : fils de ⟦Dódó⟧, comme au vers. 12. – Les quatre noms Ilai (vers. 29), Hepher, Ahia (vers. 36) et Mibahar (vers. 38) ne peuvent être identifiés avec aucun de ceux que renferme la liste correspondante des Rois. – Filii Assem (vers. 33). Lisez R’sey Haëem, nom propre individuel. – Zabad (vers. 41b). C’est à partir de cet endroit que nous trouvons une série de personnages non mentionnés au passage parallèle des Rois ; ils proviennent de documents spéciaux. – Mathanites (vers. 43). Hébr. : le Mijnite, c.-à-d. de Méthen, lieu inconnu. – Astarothites (vers. 44) : d’Astaroth, ville de la province de Basan ; voyac la note de VI, 71. – ⟦Mahumites⟧ (vers. 46) : probablement de Mahanaïm note de Gen. XXXII, 2). – ⟦Masobia⟧ n’a pas été identifiée."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/12": {
+   "1": [
+    [
+     "",
+     "4° Énumération d’autres héros du roi David. XII, 1-22."
+    ],
+    [
+     "",
+     "Tout ce passage est propre aux Paralipomènes."
+    ],
+    [
+     "",
+     "CHAP. XII. – 1-7. Guerriers de Benjamin et de Juda qui vinrent rejoindre David à Sicéleg. – Introduction, vers. 1-2ᵃ. La ville de Sicéleg joua un rôle important dans la première période de l’histoire de David ; le jeune prince, obligé de se réfugier chez les Philistins, la reçut en don d’Achis, roi de Geth. Cf. I Reg. XXVII, 1-7. – ⟦Cum adhuc fugeret⟧. C’était l’époque où la persécution de Saül était devenue le plus violente. – ⟦Egregii pugnatores⟧. Dans l’hébreu : les auxiliaires à la guerre ; savoir, de David, à qui ils prêtèrent main forte dans ses expéditions contre Gessur, Amalec, etc. Cf. II Reg. XXVII, 8. – ⟦Tendentes arcum⟧. La tribu de Benjamin possédait de très habiles archers. Voyez VIII, 40, et II Par. XIV, 8. – ⟦Et utraque manu⟧. Les frondeurs ambidextres de cette même tribu étaient aussi depuis longtemps célèbres. Cf. Jud. XX, 16. – La liste, vers. 2ᵃ-7. Les mots de ⟦fratribus Saul⟧ sont expliqués par ex Benjamin et désignent simplement des Benjaminites. Mais le fait est signalé comme remarquable : des membres de la propre tribu du roi l’abandonnèrent pour suivre son rival. La liste contient aussi quelques guerriers de Juda, comme on le voit par les villes dont ils étaient originaires (par exemple : ⟦Gaderothites⟧, vers. 4, c.-à-d. de Gadara ; cf. Jos. XV, 36 et la note ; ⟦Gedor⟧, vers. 7 ; cf. IV, 4 et la note). – ⟦Princeps Ahlezer⟧, vers. 3. C’était le chef de ces Benjaminites ralliés à David. – ⟦Gabaathites⟧ : de Gabaa de Saül. Cf. I Reg. XI, 4. – Anathothites : d’Anathoth, patrie de Jérémie (note de Jos. XXI, 18). – Triginta. Le corps d’élite dont il a été fait mention plus haut, XI, 11. Non seulement Samaïas en fit partie (inter), mais il le commanda pendant quelque temps (super)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Guerriers de la tribu de Gad, et autres héros des tribus de Benjamin et de Juda qui vinrent offrir leur concours à David. – Introduction, vers. 8. De Gaddi : c.-à-d. de Gad. Transfugerunt : d’après l’hébreu, ils « se séparèrent » (du parti de Saül). Cum… in deserto : à Odollam ou à Engaddi (cf. I Reg. XXII, 1, 4 ; XXIV, 1-2) ; le présent épisode est donc antérieur à celui que racontent les vers. 1-7. – Quasi… leonis… capreæ : belle et poétique description de leur mâle courage, et de leur souplesse si précieuse pour les anciens héros. Cf. II Reg. I, 23 ; II, 18. – Liste des guerriers gadites, vers. 9-13. Ézer princeps : le chef de cette petite troupe (comparez le vers. 3). – Conclusion de la liste, vers. 14. Principes exercitus : principaux guerriers, et non pas des chefs d’armée. Novissimus centum… ; le sens paraît être plutôt, d’après l’hébreu : le moindre pouvait résister à cent, le plus vaillant à mille (encore le style poétique et hyperbolique). – Un exploit de ces héros gadites, vers. 15 ; simple et rapide allusion à un fait qui était alors généralement connu. Mense primo : au mois d’abb ou de nisan, qui correspond en partie à nos mois de mars et d’avril. Quando inundare… : à la suite des pluies printanières et lorsque commencent à fondre les neiges de l’Hermon (cf. Jos. III, 15) ; il fallait une hardiesse et une bravoure extraordinaires pour s’élancer dans le fleuve débordé. – Autres guerriers de Benjamin et de Juda qui s’associeront à David, vers. 16-18 ; leurs noms ne sont pas indiqués. Ad præsidium : on ignore quelle était cette forteresse. – Egressus… obviam… : pour s’assurer des intentions de cette troupe inconnue, qui pouvait être composée d’émissaires de Saül. Ait : Si… : cette petite allocution convenait fort bien à la circonstance, car le jeune roi s’y montre, d’une part, plein de bonté pour ceux qui se présenteraient en amis ; d’autre part, ne craignant rien de ceux qui viendraient en ennemis. – Spiritus vero induit. L’écrivain sacré a voulu sans doute désigner l’Esprit de Dieu. Cf. Jud. VI, 34 ; II Par. XXIV, 20. – Tui sumus… Les paroles d’Amasai sont émues, ardentes, et expriment le plus généreux dévouement. – Principes turmæ : officiers de la petite armée qui allait toujours grossissant. Cf. vers. 22."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Guerriers de la tribu de Manassé qui adhérèrent les premiers à David. – L’époque de cette adhésion est marquée au vers. 19, qui résume I Reg. XXIX, 2-XXX, 1. Quando veniebat… : moment si triste et si critique de la vie de David. – La liste, vers. 20. Sur l’expression principes millium, voyez Num. XXXI, 14. – Combien le concours de ces nouveaux amis fut opportun et précieux, vers. 21. Adversus latrunculos : les piliards amalécites, qui avaient saccagé Sicéleg pendant l’absence de David. Cf. I Reg. XXX, 1-2. – Conclusion de tout cet aliréa, vers. 22. Exercitus Dei est une métaphore hébraïque pour signifier : une grande armée. Comparez les locutions analogues : montagnes de Dieu, Ps. XXXV, 7 ; cèdres de Dieu, Ps. LXXIX, 11, etc."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "5° Liste des guerriers qui participèrent à l’élection royale de David. XII, 23-40."
+    ],
+    [
+     "",
+     "Ce passage aussi est complètement nouveau."
+    ],
+    [
+     "",
+     "Titre et introduction. – Numerus principum… Dans l’hébreu : le nombre des hommes équipés pour la guerre. Il ne s’agit donc pas exclusivement des chefs de l’armée, dont quelques-uns seulement sont signalés (vers. 27). – Ut transferrent… : après la mort de Saül, par une élection solennelle."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Énumération des guerriers fournis par chaque tribu. – Filii… L’énumération prend les tribus telles qu’elles étaient géographiquement installées sur le territoire (voyez l’⟦Atl. géogr.⟧, pl. VII) ; elle va d’abord du sud au nord dans la Palestine cisjordanienne, vers. 24-36, pour passer ensuite, pareillement du sud au nord, de l’autre côté du Jourdain, vers. 37. La plupart des tribus reçoivent un éloge caractéristique, qui relève leur bravoure. – ⟦Joiada⟧ et ⟦Sadoc⟧ (vers. 27 et 28) obtiennent seuls une mention nominale. Au lieu de ⟦puer egregiae indolis⟧, lisez, d’après l’hébreu : vaillant jeune homme. – ⟦Magna pars eorum…⟧ (vers. 29) : de là le petit nombre des guerriers fournis par la tribu de Benjamin, qui était demeurée, en majorité, fidèle à la maison de Saül. – ⟦Per nomina sua⟧ (vers. 31) : désignés nominativement par leur tribu. – ⟦De… Issachar⟧ (vers. 32) : le chiffre des guerriers a été omis cette fois. ⟦Noverant… tempora…⟧ : non pas des astronomes, ainsi que le prétendent les anciens exégètes juifs ; mais des hommes sages au point de vue de la conduite pratique et politique. – ⟦Non in corde duplici⟧ (vers. 33) : c.-à-d. d’un cœur résolu. – En examinant les divers nombres qui accompagnent cette énumération, on remarque aussitôt que les tribus transjordaniennes furent représentées par de très forts contingents ; de même les tribus cisjordaniennes les plus éloignées du lieu de la réunion (Zabulon, Nephthali, Aser). Les plus rapprochées ne fournirent au contraire qu’un petit chiffre de guerriers ; le narrateur nous a lui-même indiqué (vers. 29) le motif spécial de l’infériorité des Benjaminites ; Ephraim avait été affaibli par des guerres multiples et s’était toujours montré rival de Juda ; quant à cette dernière tribu et à celle de Siméon, elle devait être en partie notable employée au service des vivres, ce qui n’était pas peu de chose pour une assemblée d’environ 340 000 hommes (voyez les vers. 39-40)."
+    ]
+   ],
+   "38": [
+    [
+     "",
+     "L’assemblée d’Hébron. – Corde perfecto : en toute sincérité de cœur. – Sed et… reliqui : le reste des guerriers, demeurés dans leurs foyers. – Præparaverant… fratres (vers. 39) ; les habitants d’Hébron et de tout le sud de la Palestine. Qui juxta eos (vers. 40) : les tribus limitrophes de celle de Juda. Usque ad… : même les tribus du nord. Ces détails démontrent quelle parfaite communion de sentiments régnait alors dans la nation entière. – In asinis… bobus. Il n’est question que des bêtes de somme, au nombre desquelles les chevaux n’étaient pas comptés à cette époque ; c’est pourquoi on ne les cite point."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/13": {
+   "1": [
+    [
+     "",
+     "§ III. – Translation de l’arche à Sion ; le palais et la famille de David ; organisation du culte divin. XIII, 1 – XVI, 43."
+    ],
+    [
+     "",
+     "1° L’arche est transportée en grande pompe de Cariathiarim à la maison d’Obédédom. XIII, 1-14."
+    ],
+    [
+     "",
+     "– Passage parallèle : II Reg. VI, 1-11 (voyez le commentaire)"
+    ],
+    [
+     "",
+     "CHAP. XIII. – 1-4. La proposition de David aux représentants de la nation concernant la translation de l’arche. Détails propres aux Paralipomènes. – Iuiit… consilium. Cette consultation eut lieu peu de temps après le couronnement. ment à Hébron. – Tribunis, centurionibus. Dans l’hébreu : les chefs de mille et de cent. Par conséquent, des officiers de l’armée. – Non… requisivimus… (vers. 3). L’arche avait été en réalité négligée depuis ce temps. Cf. I Reg. VII, 1-2 ; XXVIII, 6."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Préparatifs de la cérémonie. – Cunctum Israel : trente mille délégués, d’après I Reg. VI, 1. – A Sihor Ægypti : l’ouadi el Arich, qui formait la limite de la Palestine au sud-ouest (cf. Jos. XIII, 3 ; III Reg. VIII, 65, et l’Atl. géogr., pl. v). Trait propre à notre auteur. – Usque dum… Émath. Sur « l’entrée d’Émath », voyez la note de Num. XXXIV, 8, et l’Atl. géogr., Ibid."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "L’arche est ramenée de Cariathiarim à l’aire de Chidon. – Ad collem Cariathiarim. Dans l’hébreu : à Baala, à Cariathiarim. Deux noms, l’ancien et le plus récent, pour désigner la même localité. Cf. Jos. XVIII, 14. – Ludebant (vers. 8). Hébr. : ils dansaient. – Ad aream Chidon (vers. 9). Au passage parallèle des Rois : l’aire de Nachon."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "On laisse l’arche chez Obédedom. – Divisisset… Divisio. Dans l’hébreu, même jeu de mots qu’au livre des Rois : Pâras… père. – Obededom Gethæi. Obédedom était un lévite de la famille de Caath (cf. XXVI, 1-4) ; sa patrie ne lem. Comparez III, 5-9 ; II Reg. v, 13-16. Autre pouvait donc pas être la ville philistine de Geth, mais Geth-remmon, cité lévitique qui appartenait précisément aux Caathites. Cf. Jos. XXI, 24."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/14": {
+   "1": [
+    [
+     "",
+     "2° Le palais et les fils de David. XIV, 1-7."
+    ],
+    [
+     "",
+     "CHAP. XIV. – 1-2. Gracieux présents du roi Hiram à David. Au passage parallèle, II Reg. v, 11 et ss. tous les détails de ce chap. XIV sont racontés avant la translation de l’arche, et telle paraît être leur vraie place chronologique. – Hiram est habituellement nommé Hiram dans le texte hébreu des Paralipomènes. Cf. II Par. II, 3, 11 ; VIII, 18, etc. – Cœdificarent. La construction eut lieu en réalité, d’après II Reg. v, 11."
+    ],
+    [
+     "",
+     "La narration abonde en particularités et ne reproduit qu’un petit nombre de détails déjà racontés au second livre des Rois. Cf. xv, 25-29, et II Reg. vi, 12-23. Elle insiste longuement sur le rôle que jouèrent les ⟦Lévités⟧ dans cette grandiose cérémonie."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Fils de David qui naquirent à Jérusalem marque de la prospérité du roi."
+    ],
+    [
+     "",
+     "Première victoire. Comp. II Reg. v, 17-21. et le commentaire. – ⟦Dereliquerunt deos…⟧ (vers. 12) : statues apportées comme un palladium. – ⟦Jussit exuri⟧ est un trait nouveau, qui complète le passage parallèle, II Reg. v, 21. David, en agissant ainsi, se conformait à la loi théocratique. Cf. Deut. VII, 5, 25."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "2° Victoires de David sur les Philistins. XIV, 8-17."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Deuxième victoire. Voyez II Reg. v, 22-25, et les notes. – ⟦In valle⟧ : la vallée de Raphaïm, comme au vers. 9. – Au lieu de ⟦Gabaon⟧ (vers. 16), nous lisons Gabaa dans le récit parallèle des Rois. ⟦Gazera⟧ ne diffère pas de Gézer (aujourd’hui Tell-Djézer), à l’est d’Accaron. – Le vers. 17 n’a rien qui lui corresponde dans le livre des Rois ; il contient une de ces réflexions morales qui sont chères à l’auteur des Paralipomènes. ⟦Divulgatum… nomen…⟧ : effet tout naturel de ces triomphes. ⟦Dominus dedit…⟧ : d’où venait réellement la victoire. ⟦Pavorem⟧ : une crainte surnaturelle, très vive."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/15": {
+   "1": [
+    [
+     "",
+     "4° L’arche est transférée à Sion. XV, 1 – XVI, 3."
+    ],
+    [
+     "",
+     "CHAP. XV. – 1. David prépare un nouveau tabernacle pour l’arche. – Ædificavit… : sur la colline de Sion (in civitate David), pendant les trois mois qui s’écoulèrent entre la première et la seconde translation de l’arche. Cf. XIII, 14. – Tabernaculum. L’ancien tabernacle était alors à Gabaon. Cf. XVI, 39 ; II Par. I, 3."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Représentants du peuple et des lévites qui devaient prendre part à la cérémonie. – Illicitum…ut portetur… Comp. Num. I, 50 ; IV, 15. Le malheur survenu naguère à Oza (XIII, 9-13) avait effrayé David ; il veut, cette fois, que tout se passe conformément aux règles que le Seigneur lui-même avait fixées. Comp. le vers. 13. – Universum Israel (vers. 3). C.-à-d. les représentants ordinaires de la nation. Cf. XIII, 1. – Filios Aaron (vers. 4) : les prêtres, en tant que distinctes des lévites. – De filiis… Énumération des prêtres et des lévites qui furent employés à cette cérémonie, vers. 4-10. Élisaphan (vers. 8) était un arrière-petit-fils d’Aaron, et de la branche de Caath (cf. Ex. VI, 16-22) ; il est mentionné ici en tant que chef de famille. De même, au vers. 9, Hebron, qui était petit-fils d’Aaron, dans la même branche (cf. Ex. VI, 18), et Oziel (vers. 10), frère d’Hébron et père d’Élisaphan. Il suit de là que la branche de Caath fut représentée à la fête par un nombre beaucoup plus considérable de ses membres que celles de Gerson et de Mérari. Rien de plus juste, car c’est elle qui fournissait soit les prêtres, soit les lévites tout spécialement chargés de l’arche. Cf. Num. III, 20-31 ; IV, 15, etc. – Instructions de David aux grands prêtres et aux chefs des lévites, vers. 11-13. Sadoc et Abiathar (vers. 11) : deux grands prêtres à la fois (sacerdotes), par exception."
+    ],
+    [
+     "",
+     "Cf. II Reg. VIII, 17 et la note. – Uriel… : les six chefs de famille qui avaient été choisis (vers. 5-10). – Sanctificamini (vers. 12) : par des ablutions, en changeant de vêtements, etc. Sanctification extérieure et légale, qui figurait la sainteté intérieure. Cf. Lev. XI, 44 ; Num. XI, 18, etc. – Percussit nos (vers. 13). Cf. XIII, 11. – On exécute les injonctions du roi, vers. 14-15. Le trait et tulerunt… est anticipé, car sa vraie place serait entre les vers. 24 et 25."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Choix des ministres officiants. – Nouvel ordre de David, vers. 16. Organis musicorum : expression générale, qui est ensuite expliquée en détail. – Sur le nébel (nablis) et le kinnor (lyris), voyez la note de I Reg. X, 5. – Exécution de l’ordre, vers. 17-18. Constitueruntque… : d’abord (vers. 17), les maîtres de chœur dont on a parlé plus haut assez longuement (vi, 31-44) ; puis, quatorze lévites du second ordre (vers. 18). La qualification janitores ne retombe probablement que sur Obededom et Jehiel ; cf. vers. 24. Ben n’est pas un nom propre ; ce mot, qui signifie « fils », a sans doute été introduit par erreur dans le texte ; aussi n’est-il pas répété au verset 20. – Verset 19-21, seconde énumération des mêmes ministres officiants, mais avec l’indication du rôle spécial que chacun d’eux devait remplir. Les quatorze lévites du second ordre sont divisés en deux groupes, l’un de huit (vers. 20), l’autre de six (vers. 21). Cymbalis… concrepantes : pour marquer la mesure. Oziel ne diffère pas du personnage nommé Jaziel au vers. 18. Ozaziu a disparu de la première liste, sans doute par une erreur de transcription. – In nablis arcana… (vers. 20). Dans l’hébreu : ils avaient des lyres 'al 'alomôf. Littéralement : des lyres à la manière des jeunes filles ; c.-à-d. des instruments au diapason élevé (soprano), par opposition à la voix grave des hommes. Voyez Ps. XLV, 1, et la note. – In citharis pro octava (vers. 21). Plutôt : à l’octave ; l’ottava bassa des Italiens. Ces instruments faisaient donc la partie de basse. Voyez Ps. VI, 1, et l’explication. – Canèbant epinicion. L’hébreu dit : pour conduire. C.-à-d. pour diriger la symphonie. – Vers. 22-24, autres lévites qui furent employés pendant la procession. Les mots hébreux que la Vulgate traduit par prophetæ… melodiam peuvent recevoir deux significations très distinctes : selon les uns, ils désignent la direction du chant, dont Chonénias aurait été chargé (les LXX, comme notre version latine, ont adopté ce sentiment : ὁ ἄρχων τῶν φύων) ; suivant les autres, l’expression principale, maššā' (4 élévation 5), marquerait les mouvements à imprimer à l’arche pendant la procession, d’où il suit que Chonénias aurait été maître des cérémonies. La première opinion nous semble préférable. – Janitores arcæ (vers. 23) : à ce titre, ils devaient rester auprès de ce trouble sacré, dont ils avaient la garde. – Jehias, au vers. 24, est le même que Jéhiel des vers. 18 et 21."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "La procession solennelle. Comp. II Reg. VI, 13-16, et le commentaire. – Igitur David… : après tous ces préparatifs dignes de la circonstance. – Cumque adjuvisset (vers. 26). Au passage parallèle : Quand ceux qui portaient l’arche eurent fait six pas. C’est, au fond, la même pensée. À la suite du terrible châtiment d’Oza (XIII, 10), l’on n’était pas sans inquiétude sur l’issue de la cérémonie. Mais, lorsque les lévites qui portaient l’arche se furent avancés de quelques pas sans le moindre accident, l’on comprit que le Seigneur, non seulement n’était pas irrité, mais qu’il favorisait l’entreprise de David. C’est lui qui avait aidé les ministres sacrés à marcher avec leur pieux fardeau ; aussi voulut-on lui immoler immédiatement quelques sacrifices d’action de grâces. – Septem tauri. Trait spécial ; voyez II Reg. VI, 13, et la note. – David… stola… (vers. 27). Autre détail propre aux Paralipomènes. De même le suivant : et universi levitæ… Le m’II était une sorte de longue tunique. Voyez I Reg. II, 18, et l’explication. – Princeps prophetæ. Plutôt : chef du chant (note du vers. 22). – Sur l’ephod, voyez la note de I Reg. II, 18. – Buccinæ, la trompette recourbée ; tubis, les trompettes droites, ou sacrées (Att. arch., pl. civ, fig. 4, 12). – Michol… prospiciens… Incident qui est plus longuement décrit II Reg. VI, 16 et ss. CHAP. XVI. – 1-3. Conclusion de la cérémonie. Comp. II Reg. VI, 17-19."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/16": {
+   "4": [
+    [
+     "",
+     "5° Quelques lévites sont désignés pour le service particulier de l’arche. XVI, 4-6."
+    ],
+    [
+     "",
+     "Passage propre à notre auteur ; de même aussi tout le reste de ce chapitre, à part le vers. 43. Le vers. 4 constate un fait, les vers. 5-6 énumèrent les lévites mis en réserve pour la nouvelle et si haute fonction. – Ministrarent explique l’idée générale ; recordarentur, glorificarent, laudarent, sont des mots à peu près synonymes dans l’hébreu. – Asaph… Neuf lévites (vers. 5) et deux prêtres (vers. 6) ; tous avaient fait partie de la procession, à part le prêtre Jaziel. Cf. xv, 19-24."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "6° Cantique de louanges composé par David à l’occasion de l’installation de l’arche au mont Sion. XVI, 7-36."
+    ],
+    [
+     "",
+     "Introduction. – Asaph et fratres… : ainsi qu’il a été dit aux vers. 5-6. – Ad confitendum… : par les paroles du psaume qui suit. Ce cantique, tel que nous le lisons ici, n’est point une œuvre complètement originale ; David le composa au moyen d’emprunts faits à divers psaumes qu’il avait écrits antérieurement. Cf. vers. 8-22 et Ps. civ, 1-15 ; vers. 22-33 et Ps. xv ; vers. 34, 35-36 et Ps. cv, 1, 47-48. Mais l’ensemble convient très bien pour la circonstance. Pour le commentaire détaillé, voyez le livre des Psaumes, aux passages qui viennent d’être indiqués. dium… (vers. 27) ; le psaume porte, d’après l’hébreu : la gloire et la majesté sont dans son sanctuaire. – Sixième strophe, vers. 28-30 : tous les peuples païens sont exhortés à offrir des sacrifices à Jéhovah. In conspectu ejus ; d’après le psaume : dans ses parvis. Le vers. 30 abrège et condense deux distiques du psaume xcv. – Septième strophe, vers. 31-33 : que les créatures inanimées célèbrent elles-mêmes la gloire de Jéhovah. Et dicant (vers. 31) : inversion ; dans le psaume, cet hémistiche fait partie de la strophe précédente."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Première partie du cantique, correspondant au Ps. civ. 1-15. – Première strophe, vers. 8-11 : invitation à louer et à rechercher Jéhovah. ⟦Adinventiones ejus⟧ : dans le psaume, « opera ejus, » d’après la Vulgate ; et quelques autres légères variantes, analogues à celle-là. – Deuxième strophe, vers. 12-14 : David invite les Hébreux à se souvenir, soit des merveilles, soit des jugements du Seigneur. Au lieu de ⟦semen Israel⟧, le psaume a « semen Abraham ». – Troisième strophe, vers. 15-18 : Israël est invité à se souvenir de l’alliance conclue par le Seigneur avec les patriarches. ⟦Recordamini⟧ (vers. 15) ; dans le psaume, « memor fuit. » – Quatrième strophe, vers. 19-22 : admirable fidélité de Jéhovah à sa part de l’alliance. ⟦Cum essent⟧ (vers. 19) ; d’après l’hébreu, « comme vous étiez. »"
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Deuxième partie, empruntée au psaume xv, qu’elle abrège. – Cinquième strophe, vers. 23-27 : que les Israélites célèbrent la grandeur de leur Dieu. Le vers. 23 condense les vers. 1 et 2 du psaume correspondant. ⟦Fortitudo et que-⟧"
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "Conclusion du cantique. – Huitième strophe, vers. 34-36 : invitation à la louange, à la prière. Le vers. 34 correspond à Ps. cv. 1 ; les vers. 35-36 sont empruntés au même poème, vers. 47-48. Amen et hymnum… ; au passage parallèle : « Amen, amen. » Le vers. 36 forme la doxologie des quatre premiers livres du psautier."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "7° Distribution des emplois des lévites auprès de l’arche. XVI, 37-43."
+    ],
+    [
+     "",
+     "Lévités chargés du service de l’arche au mont Sion. – Reliquit itaque… Continuation du récit, qui avait été interrompu par l’insertion du cantique. Cf. vers. 4-6, 7-36. – Per… dies et vices… Dans l’hébreu : remplissant leur tâche jour par jour. – Obededom… et Obededom. Ce ne sont point là deux personnages différents. Le narrateur se reprend : Obédédom et ses frères : Obedédom, dis-je…"
+    ]
+   ],
+   "39": [
+    [
+     "",
+     "Service du culte au sanctuaire de Gabaon. – In excelso (vers. 39). Touchant ce haut lieu célèbre, voyez III Reg. III, 3-4, et l’explication. L’antique sanctuaire de Gabaon ne fut pas abandonné immédiatement, malgré la translation de l’arche à Sion. – Holocautomatis jugiter (vers. 40). Sur le sacrifice dit perpétuel, voyez Ex. XXVIII, 38 et ss. Il était offert aussi au sanctuaire de Sion. Cf. XXI, 26, 30. – Post eum (vers. 41) : « auprès » du grand prêtre Sadoc. – Heman et Idithun (appelé aussi Éthan) remplissaient à Gabaon des fonctions identiques à celles dont Asaph avait été chargé à Sion (vers. 5, 35). – Ad confitendum… : Quoniam… Refrain magnifique, fréquemment chanté dans l’antique liturgie d’Israël. Cf. Ps. CXXXV, etc."
+    ]
+   ],
+   "43": [
+    [
+     "",
+     "Conclusion. – Reversus est… Comp. II Reg. VI 19-20. Les deux récits se retrouvent en présence, après avoir été pendant quelque temps séparés."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/17": {
+   "1": [
+    [
+     "",
+     "§ IV. – Oracle relatif à la perpétuité du trône de David. XVII, 1-27."
+    ],
+    [
+     "",
+     "Passage entièrement semblable à II Reg. VII (voyez le commentaire). Les divergences ne consistent ici qu’en de légères abréviations ou en de simples modifications verbales."
+    ],
+    [
+     "",
+     "1° L’occasion. XVII, 1-2."
+    ],
+    [
+     "",
+     "CHAP. XVII. – 1-2. David forme le pieux dessein de bâtir un temple au Seigneur. Comp. II Reg. VII, 1-3. – Cum habitaret… L’auteur des livres des Rois ajoute que « le Seigneur avait donné la paix à David de tous côtés, avec tous ses ennemis ». – In domo cedrina : le riche palais construit par les ouvriers d’Hiram, XIV, 1 et ss."
+    ],
+    [
+     "",
+     "Cf. II Reg. VII, 18b-24. – Fecisti me spectabilem (vers. 17). Expression beaucoup plus claire que la ligne correspondante de II Reg. VII, 19 (voyez le commentaire). – Propter famulum… (vers. 19). Au livre des Rois : à cause de votre parole. – Magnitudine… atque terroribus… Dans l’hébreu : pour te faire un nom, et pour accomplir des miracles et des prodiges, en chassant les nations…"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "2° Magnifiques promesses du Seigneur à David. XVII, 3-15."
+    ],
+    [
+     "",
+     "Introduction. Cf. II Reg. VII, 4."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Dieu ne permet pas à David de lui élever un temple. Cf. II Reg. VII, 5-7. – Non ædificabis… Au passage parallèle, le divin refus est présenté avec un doute interrogatif qui l’atténue : Est-ce toi qui me bâtira une maison… ? – Ex eo tempore… Notre auteur abrège tant soit peu, et rend la pensée plus nette. – Unt judicum… Dans le récit des Rois : à une des tribus d’Israël."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Bienfaits dont le Seigneur avait comblé David dans le passé. Cf. II Reg. VII, 8-11."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les promesses d’avenir, ou perpétuité de la royauté de David, grâce au Messie qui devait sortir de sa race. Cf. II Reg. VII, 12-17 (voyez les notes). Oracle remarquable, dont quelques lignes peuvent s’appliquer à Salomon, mais dont l’ensemble n’a été réalisé que par le Christ."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Conclusion. Cf. II Reg. VII, 17. – Le narrateur appuie visiblement sur les adjectifs omnia, universam."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "3° Action de grâces et prière de David à la suite de cette prophétie. XVII, 16-27."
+    ],
+    [
+     "",
+     "Transition. Cf. II Reg. VII, 18a."
+    ],
+    [
+     "",
+     "L’action de grâces, profondément émue."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Pleuse et ardente prière : David conjure le Seigneur d’accomplir ses promesses. Comp. II Reg. VII, 25-29. – ⟦Invenit… fiduciam⟧ (vers. 25). Littéralement, d’après l’hébreu : a trouvé son cœur. C’est la même pensée."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/18": {
+   "1": [
+    [
+     "",
+     "§ V. – ⟦Les guerres et les victoires de David.⟧ XVIII, 1 – XX, 3."
+    ],
+    [
+     "",
+     "Les chapitres XIII-XVII nous ont surtout dépeint David comme un roi très pieux, plein de zèle pour le culte divin. Ce nouveau paragraphe décrit sa bravoure et ses glorieuses victoires sur ses ennemis extérieurs. La narration reproduit en grande partie II Reg. VIII-X ; les différences sont sans gravité et attribuables tantôt à des erreurs de transcription, tantôt au désir qu’avait le narrateur de supprimer certains détails, d’en ajouter d’autres puisés à des sources nouvelles, d’expliquer quelques locutions qui étaient obscures dans le récit plus ancien. Pour un commentaire plus développé, nous renvoyons le lecteur aux notes du passage parallèle."
+    ],
+    [
+     "",
+     "1° Sommaire des guerres de David. XVIII, 1-13."
+    ],
+    [
+     "",
+     "CHAP. XVIII. – 1. Soumission des Philistins. Comp. II Reg. VIII, 1. – ⟦Geth⟧ : l’une des cinq capitales des Philistins (⟦Atl. géogr.⟧, pl. VII)."
+    ],
+    [
+     "",
+     "Comp. II Reg. VIII, 13-14. – ⟦Abisai⟧. Détail spécial. Dans l’autre récit, la victoire est attribuée à David ; mais le roi ne la remporta que d’une manière indirecte, en tant qu’il était le généralissime de toutes les forces israélites. ⟦equitum⟧ (vers. 4). Au livre des Rois, 1700 chevaux seulement. Le texte a souffert d’un côté ou de l’autre. – ⟦Syrus Damascenus⟧ (vers. 5). Dans l’hébreu, la forme très rare ⟦Darméleq⟧, au u de ⟦Damélen⟧. – ⟦Pharetras aureas⟧ (vers. 7)."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Défaite des Moabites. Cf. II Reg. VIII, 2. – ⟦Servi David⟧. Le passage parallèle des Rois raconte la terrible vengeance que David écria devoir tirer de ces ennemis perfides et irréconciliables. – ⟦Offerentes… munera⟧ : l’euphémisme fréquent, pour désigner un tribut forcé."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Soumission d’Adarézer et des Syriens. Comp. II Reg. VIII, 3-8. – ⟦Adarezer⟧, ou plutôt ⟦Hadadézer⟧, d’après l’orthographe primitive. – ⟦Soba, regionis Émath⟧. Ces deux derniers mots sont une heureuse addition de l’auteur des Paralipomènes, car ils déterminent au moins d’une manière approximative la situation du royaume de Soba (entre Émath et la Syrie damascène ; ⟦Afl. géogr.⟧, pl. V, VII, VIII). – ⟦Septem millia⟧ D’après les LXX, des colliers d’or. L’expression hébraïque paraît désigner des armes en général. – Les villes de ⟦Thebath⟧ et de ⟦Chun⟧ (vers. 8) sont inconnues ; l’auteur des Rois cite à leur place Bété et Béroth. – ⟦De quo fecit…⟧ est un trait nouveau."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Le roi Thou envoie une ambassade et des présents à David. Cf. II Reg. VIII, 9-12. – ⟦Misit Adoram⟧ (vers. 10). « Joram » au livre des Rois. – ⟦Postularet… pacem⟧. Mieux : « pour le saluer, » ainsi que traduit la Vulgate au passage parallèle."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Conquête de l’Idumée."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "2° Liste des principaux officiers de David. XVIII, 14-17."
+    ],
+    [
+     "",
+     "Comp. II Reg. VIII, 15-18, et le commentaire. – Au vers. 14, idée générale, servant de transition. La liste aux vers. 15-17, avec des variantes pour quelques noms ; surtout, ⟦Susa⟧ au lieu de Saraïas. – ⟦Primi ad manum regis⟧ (vers. 17). Hébraïsme, pour signifier : les premiers après le roi. Notre auteur a évité l’expression ambiguë des Rois (⟦kohánim⟧, prêtres ou ministres)."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/19": {
+   "1": [
+    [
+     "",
+     "3° Guerre contre les Ammonites. XIX, 1 – XX, 7."
+    ],
+    [
+     "",
+     "Le récit des bontés de David envers Miphiboseth, fils de Jonathas (cf. II Reg. IX), est passé sous silence, ainsi que divers traits du même genre, comme appartenant à l’histoire intime du monarque, de laquelle l’auteur des Paralipomènes ne voulait pas s’occuper."
+    ],
+    [
+     "",
+     "Occasion de la guerre. Comparez II Reg. X, 1-5 et les notes. Les deux narrations sont à peu près identiques. – ⟦In terram⟧ (vers. 2). Au livre des Rois : dans la ville. – ⟦Decalcavit et rasit⟧. Le premier de ces verbes manque dans l’hébreu. Le récit parallèle ajoute qu’on rasa aux ambassadeurs la moitié seulement du visage ; ce qui rendait l’affront plus cruel encore. – ⟦Præcipit ut manerent⟧. II Reg. emploie le langage direct. « Il leur fit dire : Demeurez à Jéricho. »"
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Les Ammonites, redoutant de terribles représailles de la part des Hébreux, se préparent à la guerre. Cf. II Reg. x, 6, 8b. Nous avons ici des variantes et des additions d’une certaine importance. – Détails nouveaux. Mille talenta argenti, c.-à-d. 8 500 000 fr. E regione Medaba, au sud-est d’Hésébon (voyez la note de Num. xxx, 30). – Variantes. Au lieu de Mesopotamia… Soba, nous lisons dans l’autre récit : « les Syriens de Rohob, et les Syriens de Soba… Maacha et Istoba. » Au lieu de trente-deux mille chars, le passage parallèle mentionne trente-trois mille soldats ; « ce nombre de chariots parait excessif » (Calmet), et il y a eu ici quelque erreur de transcription évidente."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Le double plan de bataille. Comp. II Reg. x, 7-8a, 9-12. – Plan des Ammonites, vers. 9. Il consistait à cerner les Hébreux entre les deux armées confédérées. Reges est un détail spécial. – Plan de Joab, vers. 10-13. Le général en chef des Israélites divise habilement ses forces, pour résister simultanément aux deux armées ennemies."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "La victoire d’Israël. Comp. II Reg. x, 13-14."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Les Syriens renouvellent leur attaque et sont complètement écrasés. Comp. II. Reg. x, 15-19. Notre auteur abrège légèrement. – ⟦Sophach⟧ (vers. 16). II Rois : Sobach. – ⟦Irruit… in eos⟧ (vers. 17). II Rois : il vint à Hélam. – ⟦Septem millia curruum⟧ (vers. 18). II Rois : sept cent chars ; chiffre plus vraisemblable. – ⟦Quadraginta… peditum⟧. II Rois : quarante mille cavaliers. – ⟦Servi Adarezer⟧ (vers. 19). C.-à-d. les rois ses vassaux. Cf. vers. 19."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/20": {
+   "1": [
+    [
+     "",
+     "CHAP. XX. – 1-3. Prise de Rabbat-Ammon. Comp. II Reg. xi-1 et xii, 26-31 (voyez le commentaire). Entre le début du siège et l’assaut final, le livre des Rois raconte la douloureuse histoire de l’adultère de David, omise ici pour le motif indiqué plus haut (note placée en tête du chap. xix). – ⟦Post anni circulum⟧. Dans l’hébreu : au temps du retour de l’année ; c.-à-d. au début de l’année suivante, au printemps. – ⟦David manebat⟧. Le roi ne vint à Rabba qu’au moment du triomphe, pour en recueillir personnellement les fruits. Voyez la narration des Rois, qui est plus complète. – ⟦Melchom⟧ (vers. 2). Dans l’hébreu : ⟦malham⟧, leur roi (la couronne de leur roi) ; de même au passage parallèle, que la Vulgate a exactement traduit. D’après notre version latine, il s’agirait ici de la divinité principale des Ammonites, Moloch ou Melchom. – ⟦Fecitque… diadema⟧. Plutôt, d’après le texte original : et on la mit sur la tête de David. – Sort terrible des Ammonites, vers. 3. Voyez quelques petites variantes au livre des Rois."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "4° Trois expéditions contre les Philistins et glorieux exploits de trois héros israélites. XX, 4-7."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/21": {
+   "1": [
+    [
+     "",
+     "Au second livre des Rois, cette narration est rejetée jusque vers la fin de l’histoire de David, et il y a une campagne de plus."
+    ],
+    [
+     "",
+     "§ VI. – ⟦Le dénombrement du peuple et la peste qu’il occasionna⟧. XXI, 1-30."
+    ],
+    [
+     "",
+     "Comparez II Reg. XXIV ; mais, cette fois, les variantes sont plus nombreuses et plus considérables que pour les autres faits sur lesquels les deux livres se rencontrent. Il est visible que l’auteur des Paralipomènes eut de nouveaux documents à sa disposition."
+    ],
+    [
+     "",
+     "1° Opérations du recensement. XXI, 1-6."
+    ],
+    [
+     "",
+     "CHAP. XXI. – 1-3. L’ordre du roi et l’objection de Joab. – ⟦Consurrexit… Satan⟧. Trait spécial (voyez la note de II Reg. XXIV, 1). – ⟦Et ad principes…⟧ : autre addition des Paralipomènes. – ⟦A Bersabee…⟧ On disait d’ordinaire : de Dan à Bersabée. La formule a été renversée. – La réponse de Joab, vers. 3, que notre auteur abrégé dans sa première partie, est plus complète dans la seconde. In peccatum… : sur la nature de ce péché, voyez II Reg. XXIV, 3, et l’explication."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Première expédition, et exploit de Sobochai. Comp. II Reg. XXI, 18."
+    ],
+    [
+     "",
+     "Le recensement. – Il n’est relaté ici que d’une façon sommaire ; comparez la narration très explicite de II Reg. XXIV, 4-9. Surtout, les chiffres qui exposent les résultats généraux de l’opération diffèrent notablement de part et d’autre. Ici, 1 100 000 pour Israël, 470 000 pour Juda ; au livre des Rois, 800 000 pour Israël, 300 000 pour Juda. On peut dire que ce dernier nombre a été arrondi, et il équivaudrait ainsi à celui des Paralipomènes. L’autre divergence est relativement énorme ; mais au vers. 6, et plus loin, XXVII, 24, il est dit en termes formels que le dénombrement demeura en partie inachevé ; le résultat put donc être différemment apprécié, et de là vinrent, dans la tradition, des divergences d’appréciation auxquelles correspondent celles des récits. – Nam Levi… Le livre des Rois n’a pas ces détails du vers. 6. – Eo quod Joab. Comp. le vers. 3. Joab, en laissant l’opération incomplète, espérait annuler les effets désastreux qu’il redoutait."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Deuxième expédition, et exploit d’⟦Elhanan⟧, fils de Ya’aré (au lieu de ⟦Adeodatus⟧, filius ⟦Saltus⟧). Comp. II Reg. XXI, 19. – ⟦Bethlehemites⟧. Dans l’hébreu, ⟦Lahmi⟧ est le nom du géant philistin."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Troisième expédition, et exploit de Jonathan. Comp. II Reg. XXI, 20-22. – ⟦Filii Rapha⟧ (vers. 7) : de la race géante des Raphaïm (cf. vers. 4). – ⟦In manu David⟧ : médiatement, par ses serviteurs."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "2° Peste effroyable, envoyée par Dieu pour châtier David et Israël. XXI, 7-17."
+    ],
+    [
+     "",
+     "La colère divine. – Displicuit… Trait propre à notre auteur. Percussit Israël est un détail anticipé ; cf. vers. 14-18."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "David reconnaît et regrette sa faute. Comp. II Reg. XXIV, 10."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Dieu offre au roi coupable le choix du châtiment. Comp. II Reg. XXIV, 11-14. – Quelques variantes : tribus annis au lieu de sept années ; gladium eorum non posse…, au lieu de : ils te poursuivront ; gladium…, pestilentiam…, angelum…, développements qui insistent sur la menace, au lieu de la simple phrase des Rois : « La peste sera dans le pays. » – ⟦Te fugere⟧ (vers. 12). Nuance dans l’hébreu : être détruit devant tes ennemis."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "La peste. Comp. II Reg. XXIV, 15-17. – ⟦Misit… Dominus⟧. La narration parallèle ajoute : depuis le matin jusqu’au sacrifice du soir. – ⟦Misit… in Jerusalem⟧ (vers. 15). II Rois : et comme l’ange du Seigneur étendit déjà sa main sur Jérusalem. – ⟦Stabat⟧ : trait spécial, pittoresque. – ⟦Ornan⟧. « Arcuna » dans la Vulgate, au passage correspondant des Rois. – ⟦Levansque…⟧ (vers. 16). Tout est nouveau dans ce verset, à part le détail ⟦vidit angelum⟧. C’est une description dramatique. Les ⟦majores natu⟧, ou notables, formaient la suite du roi. – Au vers. 17, les mots ⟦nonne ego… populus⟧, et ⟦populus… non percutiatur⟧, sont omis par le livre des Rois."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "3° Dieu se laisse apaiser ; David lui érige un autel sur l’aire d’Ornan. XXI, 18-30."
+    ],
+    [
+     "",
+     "Ordre de l’ange, intimé par le prophète Gad. Comp. II Reg. XXIV, 18. – Le détail ⟦angelus… præcepit⟧ est aussi une particularité."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "David achète l’aire d’Ornan. Comp. II"
+    ],
+    [
+     "",
+     "David achète l’aire d’Ornan. Comp. II Reg. XXIV, 19-24. – ⟦Porro Ornan…⟧ Tous ces intéressants détails du vers. 20 sont propres aux Paralipomènes. ⟦Terebat… triticum⟧ : d’après le vers. 23, au moyen d’un traîneau auquel étaient attelés des bœufs. – ⟦Dixitque… David⟧ (vers. 22). Le livre des Rois insère une question préalable d’Ornan et la réponse du roi : Pourquoi mon seigneur le roi vient-il trouver son serviteur ? David lui dit : Pour acheter ton aire, et y dresser… – ⟦Triticum in sacrificium⟧ (hébr. : ⟦minhah⟧) : le sacrifice non sanglant qui accompagnait les victimes vivantes. Cf. Lev. II, 1-10. Ce trait est omis par l’autre narration, qui ajoute, en revanche, qu’Ornan offrit aussi les jongs de ses bœufs. – ⟦Quantum valet⟧ (vers. 24) est un trait spécial. – ⟦Siclos auri…⟧ (vers. 25). Sur cette variante considérable, voyez la note de II Reg. XXIV, 24."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Érection de l’autel et cessation du fléau. Comp. II Reg. XXIV, 25. – Tout est nouveau tantôt pour le fond, tantôt seulement pour la forme, à partir des mots et invocavit (26b). – ⟦Igne de cælo⟧. Merveille qui se reproduisit plusieurs fois dans l’histoire juive. Cf. Lev. IX, 24 ; III Reg. XVIII, 24, 38 ; II Par. VII, 1."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "David offre des sacrifices sur l’aire d’Ornan, qui commença ainsi à devenir un sanctuaire permanent. – Tout ce passage appartient en propre aux Paralipomènes. C’est une transition à ce qui sera bientôt raconté (XXII, 1 et ss.) concernant les préparatifs faits par le saint roi en vue de la construction du temple dans ce même lien. – Protinus… immolavit. L’hébreu exprime une coutume, et pas seulement un fait isolé, transitoire : « En ce temps-là, David, voyant que le Seigneur l’avait exaucé dans l’aire d’Ornan, y offrait des sacrifices. » La promptitude avec laquelle Dieu avait manifesté sa miséricorde était un signe que ce lieu lui agréait. – Sur comme emplacement du futur temple. – Dixit… David. Cette parole se rattache directement à l’épisode qui précède. – Hæc… domus Dei. Le lieu où le Seigneur s’était manifesté est appelé, par anticipation, maison de Dieu. Cf. Gen. XXVIII, 17. David, éclairé divinement sans doute, avait choisi ce site pour le temple que son fils Salomon était appelé à bâtir."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/22": {
+   "1": [
+    [
+     "",
+     "SECTION II. – LES DERNIERS ÉVÉNEMENTS DU RÉGNE DE DAVID. XXII, 1 – XXIX, 30."
+    ],
+    [
+     "",
+     "§ I. – Préparatifs de David en vue de la future construction du temple. XXII, 1-19."
+    ],
+    [
+     "",
+     "Tout ce chapitre est propre aux Paralipomènes."
+    ],
+    [
+     "",
+     "1° Le roi rassemble des ouvriers et des matériaux. XXII, 1-4."
+    ],
+    [
+     "",
+     "CHAP. XXII. – 1. Choix de l’aire d’Ornan David en avait fait le dénombrement (II Par. II, 17). – Commissuras : les crampons de fer destinés à maintenir en place les pierres et les bois de charpente. – Æris. L’airain était employé en quantités énormes dans les constructions de l’antiquité. – Sidonii, Tyrii. Sur l’habileté des ouvriers phéniciens, voyez III Reg. V, 6, et l’explication."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les ouvriers et les matériaux réunis d’avance. – Proselyti. Le mot hébreu gérim désigne simplement des étrangers qui résidaient au milieu d’Israël. Ils appartenaient, pour la plupart, aux restes de l’ancienne population chananéenne, que l’on avait épargnés, mais qui étaient tenus, à l’occasion, d’exécuter certaines corvées. Cf. III Reg. IX, 20-21 ; II Par. VIII, 7-8."
+    ],
+    [
+     "",
+     "Gabaon, où était l’ancien tabernacle, voyez XVI, 39-40 ; II Par. I, 3-5."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "2° David exhorte son fils Salomon à s’acquitter fidèlement de la mission que Dieu lui avait réservée au sujet du temple. XXII, 5-16."
+    ],
+    [
+     "",
+     "Transition. – Puer parvulus et delicatus. Dans l’hébreu : un na’ar (jeune homme) délicat, c.-à-d. inexpérimenté. III Reg. III, 7, Salomon lui-même prend le titre de na’ar, quoiqu’il eût alors au moins vingt ans. Il ne faut donc pas trop presser cette expression. – Præparabo ergo… Le saint roi, ne pouvant faire davantage (cf. vers. 7-8), veut au moins se procurer l’honneur et la consolation de préparer une grande partie des matériaux du futur édifice."
+    ],
+    [
+     "",
+     "6-16 David charge officiellement son fils de construire le temple. – Introduction historique, vers. 6-7a. Vocavique : sur la fin de sa vie, et après avoir achevé les préparatifs. Cf. vers. 5 (avant sa mort), et III Reg. II, 1-9. – Le roi expose à Salomon le vif désir qu’il avait eu de construire personnellement le temple, et la manière dont Dieu s’y était refusé, vers. 7b-8. Voluntatis meæ… : comp. XVII, 1-4 ; II Reg. VII, 1-5. Multum sanguinem… : les guerres de David avaient été presque toujours très sanglantes ; cf. II Reg. VIII, 2-5 ; x, 18 ; xii, 31 ; III Reg. XI, 16. – Jéhovah lui-même, continue David, avait désigné Salomon pour cette œuvre glorieuse, vers. 9-10. Pacificus : en hébreu, Šlomoh, de šalóm, paix (pacem… dabo). Le vers. 10 résume et condense le célèbre oracle de Nathan, XVII, 12 et ss. – Après cette sorte d’exorde (vers. 7-10), vient l’exhortation proprement dite : Nunc ergo…, vers. 11-16. Exhortation d’abord très spéciale et allant droit à la question (vers. 11), mais qui se généralise aussitôt (vers. 12-13), pour se particulariser encore avant de conclure (vers. 14 et ss.). – Det quoque… (vers. 12). David exprime ardemment le vœu que Salomon soit un roi selon le cœur de Dieu, un monarque tout à fait théocratique. – Ecce ego… (vers. 14). Ce que David lui-même a fait pour le temple. In paupertate mea ; plutôt : par mon travail pénible ; il n’en avait pas coûté peu d’efforts au saint roi pour réunir en faveur du temple de si riches trésors. Auri… centum millia : environ 13 508 000 000 de francs. Argenti mille millia : 8 500 000 000 de francs. Sommes énormes, surtout à cette époque ; d’autant plus que David y ajouta encore d’autres dons considérables (cf. xxix, 4). Il est possible que les lettres qui exprimaient anciennement ces chiffres aient été changées par la faute des copistes, de manière à augmenter les nombres. Mais une telle accumulation de richesses entre les mains de David aux derniers temps de sa vie ne constitue point une impossibilité : indépendamment des sources multiples de ses revenus annuels (voyez xxvii, 25-34, et l’explication), ses conquêtes nombreuses avaient fait tomber en son pouvoir les trésors des rois et des peuples vaincus, et l’Orient a toujours été renommé par ses richesses en or, en argent, en métaux, en pierres précieuses. La seule Persépolis fournit 120 000 talents à Alexandre le Grand ; Athènes avait livré précédemment à Cyrus jusqu’à 340 000 talents d’or et 500 000 talents d’argent. Le récit biblique n’est donc nullement invraisemblable, même tel qu’il nous est parvenu. – Conclusion pressante, vers. 16b : Surge…"
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "3° David ordonne aux chefs d’Israël de prêter leur concours à Salomon pour cette œuvre sacrée. XXII, 17-19."
+    ],
+    [
+     "",
+     "Introduction."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "L’allocution royale. – Les considérants vers. 18 : paix glorieuse dont jouit Israël, grâce à son Dieu. L’entreprise à exécuter, vers. 19."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/23": {
+   "1": [
+    [
+     "",
+     "§ II. – Recensement et organisation des prêtres et des lévites. XXIII, 1 – XXVI, 32."
+    ],
+    [
+     "",
+     "David, par cette habile organisation, compléta ses généreux préparatifs pour le temple. Ce long passage appartient entièrement en propre aux Paralipomènes."
+    ],
+    [
+     "",
+     "1° Le nombre des lévites, et leur distribution d’après les différentes fonctions du culte. XXIII, 1-5."
+    ],
+    [
+     "",
+     "CHAP. XXIII. – 1. Transition : le couronnement de Salomon. – Plenus dierum. Plus énergiquement encore dans l’hébreu : rassasié de jours. Comp. Gen. XXXV, 29 ; Job, XLII, 17. – Regem constituit. Ce couronnement est décrit tout au long III Reg. I, 5 et ss."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Recensement des lévites. – Congregavit… principes Israel. Quoiqu’ils appartiennent à la classe laïque, les chefs du peuple furent convoqués, parce qu’il s’agissait d’une grave affaire religieuse qui concernait toute la nation. – Numerati… Dénombrement nécessaire pour l’organisation que David se proposait. – A triginta annis : comme au recensement opéré par Moïse, Num. IV, 3, 23. Et supra : jusqu’à cinquante ans sans doute, d’après le même passage du Pentatcuque."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Les lévites sont répartis en plusieurs catégories, suivant les divers ministères du culte. – Ex his electi… distributi. D’après l’hébreu, ces deux versets contiennent les paroles du roi lui-même. « Et David dit : Qu’il y en ait vingt-quatre mille pour veiller aux fonctions de la maison du Seigneur…, avec les instruments que j’ai faits pour le célébrer. » – Præpositorum et judicum. D’autres passages des Paralipomènes (XXVI, 29 ; II, XIX, 8-10) nous montrent les lévites exerçant les fonctions de magistrats et de juges locaux ; leur connaissance exacte de la loi les rendait très propres à ce rôle. – Janitores : au tabernacle d’abord, puis au temple, nuit et jour. – Organis quæ fecerat. David avait donc inventé ou perfectionné, en vue du culte divin, plusieurs instruments de musique. Cf. II Par. XXIX, 26 ; Neh. XII, 36 ; Am. VI, 5."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° Les vingt-quatre chefs des familles lévitiques. XXIII, 6-23."
+    ],
+    [
+     "",
+     "Introduction. – Distributi… per vices filiorum… Dans l’hébreu, avec plus de clarté : Il les divisa en classes, d’après (le nombre) des fils de Lévi. C.-à-d. en trois grandes subdivisions : Gerson… Cf. V, 27-VI, 15."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Les neuf chefs de la branche de Gerson. – Leedan a été nommé plus haut « Lobni ». Cf. VI, 17. Sa famille comprenait six maisons (vers. 8-9) ; celle de Semei en contenait quatre, qui se réduisirent ensuite à trois seulement (vers. 10-11). De là, neuf chefs en tout. – Le Séméi du vers. 9 n’est pas le même que ceux des vers. 7 et 10."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Les neuf chefs de la branche de Caath. – Le vers. 13 écarte pour le moment la famille sacerdotale, dont il sera question plus loin d’une manière spéciale (xxv, 1-19) ; à ce propos, l’écrivain sacré rappelle les hautes fonctions d’Aaron et de sa race (ut ministraret…). – ⟦Hominis Dei⟧ (vers. 14). Titre d’honneur ajouté cinq fois dans les saints Livres au nom de Moïse : Deut. xxxiii, 1 ; Jos. xiv, 6 ; ici et II Par. xxx, 16 ; Eadr. iii, 2. – ⟦Moysi… filii⟧. Malgré la dignité unique de leur père, ils demeurèrent simples lévites ; c’est pourquoi leurs familles sont énumérées en cet endroit."
+    ],
+    [
+     "",
+     "Les neuf chefs de la branche de Caath. – Le vers. 13 écarte pour le moment la famille sacerdotale, dont il sera question plus loin d’une manière spéciale (xxv, 1-19) ; à ce propos, l’écrivain sacré rappelle les hautes fonctions d’Aaron et de sa race (ut ministraret…). – ⟦Hominis Dei⟧ (vers. 14). Titre d’honneur ajouté cinq fois dans les saints Livres au nom de Moïse : Deut. xxxiii, 1 ; Jos. xiv, 6 ; ici et II Par. xxx, 16 ; Esdr. iii, 2. – ⟦Moysi… filii⟧. Malgré la dignité unique de leur père, ils demeurèrent simples lévites ; c’est pourquoi leurs familles sont énumérées en cet endroit."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Les quatre chefs de la maison de Mérari."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "3° Quelques notes relatives au ministère des lévites. XXIII, 24-32."
+    ],
+    [
+     "",
+     "Transition. – ⟦A viginti annis…⟧ Nous verrons plus loin, II Par. xxxi, 17, que, vers la fin du règne de David, il était en effet d’usage que les lévites entrassent en fonctions à partir de vingt ans. Cf. Eadr. viii, 8. Le narrateur va expliquer immédiatement pourquoi les prescriptions mosaïques furent modifiées sur ce point (vers. 25-27). Et pourtant il a été dit au vers. 4 que les lévites furent dénombrés seulement à partir de la trentième année. Les copistes auraient-ils écrit par erreur trente au lieu de vingt ? Plusieurs exégètes le supposent, et il n’y a rien d’impossible à cela. Toutefois il est préférable de dire, avec les meilleurs commentateurs anciens et modernes, qu’« on fit d’abord ce dénombrement sur le même pied que Moïse l’avait ordonné dans le Deutéronome (Num. IV, 3), c’est-à-dire depuis trente ans et au-dessus jusqu’à cinquante. Mais David crut devoir changer ce règlement ; il ordonna que, dans la suite, on tiendrait note de tous les lévites depuis vingt ans et au-dessus. » (Calmet, l. c.)"
+    ],
+    [
+     "",
+     "Transition. – ⟦A viginti annis…⟧ Nous verrons plus loin, II Par. xxxi, 17, que, vers la fin du règne de David, il était en effet d’usage que les lévites entrassent en fonctions à partir de vingt ans. Cf. Esdr. viii, 8. Le narrateur va expliquer immédiatement pourquoi les prescriptions mosaïques furent modifiées sur ce point (vers. 25-27). Et pourtant il a été dit au vers. 4 que les lévites furent dénombrés seulement à partir de la trentième année. Les copistes auraient-ils écrit par erreur trente au lieu de vingt ? Plusieurs exégètes le supposent, et il n’y a rien d’impossible à cela. Toutefois il est préférable de dire, avec les meilleurs commentateurs anciens et modernes, qu’« on fit d’abord ce dénombrement sur le même pied que Moïse l’avait ordonné dans le Deutéronome (Num. iv, 3), c’est-à-dire depuis trente ans et au-dessus jusqu’à cinquante. Mais David crut devoir changer ce règlement ; il ordonna que, dans la suite, on tiendrait note de tous les lévites depuis vingt ans et au-dessus. » (Calmet, l. c.)"
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Motif pour lequel David avança ainsi l’âge auquel les lévites entraient en fonctions. – Requiem dedit… Par opposition à la vie si mouvementée du désert et des premiers temps de l’installation dans la Terre promise. – Et habitationem… D’après l’hébreu : « Et il (Jéhovah) s’est établi à Jérusalem pour toujours. » Dans le sanctuaire du mont Sion, en attendant la construction du temple sur le Moriah. – Portent tabernaculum. Fonction pénible, qui exigeait un grand et fréquent déploiement de forces physiques, par conséquent la maturité de l’âge. – Les mots Juxta præcepta… novissima supposent réellement la modification qui vient d’être indiquée (note du vers. 24)."
+    ],
+    [
+     "",
+     "Motif pour lequel David avança ainsi l’âge auquel les lévites entraient en fonctions. – Requiem dedit… Par opposition à la vie si mouvementée du désert et des premiers temps de l’installation dans la Terre promise. – Et habitationem… D’après l’hébreu : « Et ii (Jéhovah) s’est établi à Jérusalem pour toujours. » Dans le sanctuaire du mont Sion, en attendant la construction du temple sur le Moriah. – Portent tabernaculum. Fonction pénible, qui exigeait un grand et fréquent déploiement de forces physiques, par conséquent la maturité de l’âge. – Les mots juxta præcepta… novissima supposent réellement la modification qui vient d’être indiquée (note du vers. 24)."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Les divers rôles des lévites. Énumération qui va du moins relevé au plus relevé, des fonctions extérieures au ministère qui s’exerçait au dedans du sanctuaire. – Sub manu filiorum Aaron : sous les ordres des prêtres. – In vestibulis, les cours ou parvis. – In exedris : les chambres mentionnées IX, 26. – In loco purificationis… sanctuario. D’après l’hébreu : sur la purification de toute chose sainte. Les lévites étaient donc chargés de purifier et de tenir nets le sanctuaire et ses divers ustensiles. – Au vers. 29, les mots sacerdotes autem manquent dans l’hébreu (de même que levitæ vero au vers. 30) ; il est uniquement question des lévites dans tout ce passage. Il est vrai que plusieurs des fonctions signalées ici étaient réservées aux prêtres, entre autres la préparation des pains de proposition ; mais les lévites leur prêtaient, même alors, leur assistance pour le côté purement matériel. – Panes propositionis. Cf. Lev. XXIV, 8 et ss. – Similæ… ad torrendum. Sur ces différentes formes de sacrifices non sanglants, voyés les notes de Lev. II, 1, 4, 5 ; VI, 14 ; VII, 12. – Super omne pondus… Le vin, l’huile, la farine, etc., devaient être employés en quantités fixées par le rituel : les lévites veillaient à l’exacte observation des règles. Cf. Ex. XXIX, 40 ; XXX, 23-24 ; Lev. VI, 20, etc. – Ad confitendum… (vers. 30) qui se réduisirent ensuite à trois seulement (vers. 10-11). De là, neuf chefs en tout. – Le Séméi du vers. 9 n’est pas le même que ceux des vers. 7 et 10."
+    ],
+    [
+     "",
+     "Les divers rôles des lévites. Énumération qui va du moins relevé au plus relevé, des fonctions extérieures au ministère qui s’exerçait au dedans du sanctuaire. – Sub manu filiorum Aaron : sous les ordres des prêtres. – In vestibulis, les cours ou parvis. – In exedris : les chambres mentionnées ix, 26. – In loco purificationis… sanctuario. D’après l’hébreu : sur la purification de toute chose sainte. Les lévites étaient donc chargés de purifier et de tenir nets le sanctuaire et ses divers ustensiles. – Au vers. 29, les mots sacerdotes autem manquent dans l’hébreu (de même que levitæ vero au vers. 30) ; il est uniquement question des lévites dans tout ce passage. Il est vrai que plusieurs des fonctions signalées ici étaient réservées aux prêtres, entre autres la préparation des pains de proposition ; mais les lévites leur prétaient, même alors, leur assistance pour le côté purement matériel. – Panes propositionis. Cf. Lev. xxiv, 8 et ss. – Similæ… ad torrendum. Sur ces différentes formes de sacrifices non sanglants, voyés les notes de Lev. ii, 1, 4, 5 ; vi, 14 ; vii, 12. – Super omne pondus… Le vin, l’huile, la farine, etc., devaient être employés en quantités fixées par le rituel : les lévites veillaient à l’exacte observation des règles. Cf. Ex. xxix, 40 ; xxx, 23-24 ; Lev. vi, 20, etc. – Ad confitendum… (vers. 30)"
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/24": {
+   "1": [
+    [
+     "",
+     "Rôle spécial des lévites qui appartenaient à la classe des chantres. Cf. vers. 5. – In oblatione holocaustorum (vers. 31). C’étaient les prêtres qui offraient à proprement parler les sacrifices : les lévites immolaient les victimes et les préparaient. Cf. II Par. xxix, 34 ; xxxv, 11-12. – Calendis : le premier jour de chaque mois. – Juxta numerum. La loi prescrivait un nombre déterminé de victimes pour chaque solennité religieuse. Cf. Num. xxviii. – Et custodiant… (vers. 32). Récapitulation des vers. 28 et ss. Cf. Num. xviii, 3-6. Ces versets fournissent le compte rendu le plus complet qui existe dans la Bible touchant la nature du ministère lévitique. – Observationem filiorum… : c.-à-d. que les lévites devaient obéir à tous les ordres des prêtres."
+    ],
+    [
+     "",
+     "4° Organisation des prêtres en vingt-quatre classes. XXIV, 1-19."
+    ],
+    [
+     "",
+     "CHAP. XXIV. – 1-6. Détails préliminaires : état des deux grandes branches de la famille sacerdotale, et manière dont se fit la division en classes. – Filii Aaron… Comme pour les lévites (xxiii, 6 et ss.), on remonte à la souche avant de parcourir les rameaux. – Mortui sunt… Sur ce triste événement, voyez Lev. x, 1-2. Absque liberis : voyez Num. iii, 4. – Eleazar et Ithamar ne remplirent pas simultanément les fonctions pontificales ; mais, dans la suite des temps, des membres des deux familles exercèrent successivement les fonctions de grand prêtre. Voyez vi, 1-15, et le commentaire. – Sadoc, Ahimelech (vers. 3). Cf. v, 30 ; xvi, 39 ; xviii, 16. – Plures… in principibus (vers. 4). C.-à-d. que les « chefs de maisons » se trouvaient, par des accidents de génération, plus nombreux dans la branche d’Éléazar. – Divisit… sortibus (vers. 5). Pour écarter toute cause de mécontentement jaloux. Les fonctions à remplir par chaque classe étaient identiquement les mêmes ; mais il y avait à fixer l’ordre d’après lequel se succéderaient les classes. – ⟦Principes sanctuarii⟧. Probablement les princes des prêtres, ou chefs des classes sacerdotales. Cf. II Par. XXXVI, 14 ; Is. XLIII, 8. – ⟦Principes Dei⟧ : les grands prêtres. Cette expression n’est employée qu’en ce seul endroit. – ⟦Descripti… eos⟧ (vers. 6). C.-à-d. que Séméias établit et nota officiellement la liste, telle qu’elle fut réglée par le sort. – ⟦Unam… quæ…⟧ Le sens de l’hébreu est que l’on tira alternativement des deux urnes une famille d’Éléazar et une d’Ithamar."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Énumération des vingt-quatre classes. – ⟦Prima Joiarib⟧. Quelques-unes de ces classes seront citées de nouveau dans le cours de l’histoire juive ou chrétienne : ainsi, nous savons que la première compta les Machabées parmi ses membres (I Mach. II, 1), et que Zacharie, père de saint Jean-Baptiste, était originaire de la huitième, celle d’Abia (Luc. I, 5). Le narrateur ne dit point à laquelle des deux branches sacerdotales appartenaient les diverses classes."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Conclusion. – ⟦Ut ingrediantur…⟧ Chaque classe était tour à tour de service pendant une semaine entière, du samedi au samedi. Cf. II Reg. XI, 9 ; II Par. XXIII, 8. Cette organisation demeura en vigueur jusqu’à la ruine de Jérusalem par les Romains et à l’abrogation de la religion mosaïque. Comp. Josèphe, ⟦Ant.⟧, VII, 14, 7."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "5° Récapitulation des classes des lévites. XXIV, 20-31."
+    ],
+    [
+     "",
+     "Énumération des classes lévitiques. – ⟦Porro Aitorum…⟧ C’est une répétition abrégée de la liste citée plus haut, XXIII, 7-23. On y remarque deux variantes considérables : 1° l’omission des Gersonites (cf. XXIII, 7-11), évidemment par la faute des copistes, car le texte paraît avoir souffert dans ce passage entier ; 2° l’apparition de nouvelles familles mérarites, vers. 26-27 (comp. XXIII, 21-22). – Qui reliqui fuerant (vers. 20) : en dehors des prêtres, qui étaient aussi des descendants de Lévi. – Contra fratres suos (vers. 31). Dans l’hébreu : « de même que leurs frères. » Pour les lévites comme pour les prêtres, c’est le sort qui décida la suite des classes. Le texte ne dit pas positivement si ces classes furent aussi au nombre de vingt-quatre."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/25": {
+   "1": [
+    [
+     "",
+     "Le chapitre XXIII signale vingt-deux chefs seulement ; en y ajoutant les nouvelles familles qui viennent d’être signalées (note des vers. 26 et 27), nous arriverions au chiffre de vingt-cinq."
+    ],
+    [
+     "",
+     "6° Les chanteurs et leurs vingt-quatre classes. XXV, 1-31."
+    ],
+    [
+     "",
+     "CHAP. XXV. – 1-7. Le nombre et l’office des chanteurs. – Le vers. 1 sert d’introduction. Les « chefs de l’armée » prenaient part à l’organisation des lévites en tant que princes de la nation. Cf. XXIII, 2, et XXIV, 6. – Asaph, Heman, Idithun (ou Éthan) : les trois illustres chefs de cette catégorie des lévites. Cf. VI, 33 et ss., etc. – Qui prophétarent. Locution à interpréter de nouveau dans un sens large ; ici et aux vers. 2 et 3, elle signifie simplement que les chantres sacrés étaient assistés et inspirés d’en haut. – Vers. 2-6, énumération des fils d’Asaph, d’Héman et d’Idithun, qui aident leurs pères dans les fonctions liturgiques. Juxta regem : par ordre du roi. Sex (vers. 3) : cinq seulement sont cités ; suppléez Séméia, d’après le vers. 17. Videntis regis (vers. 5) : ailleurs, Asaph et Idithun reçoivent aussi ce beau titre (cf. II Par. xxix, 30, et xxxv, 15) ; ils furent sans doute parfois prophètes dans le sens strict. Exaltaret cornu : expression figurée, pour marquer que le Seigneur, en accordant à Héman des enfants nombreux, avait par là même ajouté à sa prospérité, à sa gloire (cf. I Reg. II, 10, etc.). – Vers. 7, nombre des lévites-chantres. Cum fratribus : avec les autres membres de la famille de Lévi placés sous leur direction. Qui erudiebant ; dans l’hébreu, au contraire : qui étaient instruits. Doctores ; plutôt : habiles. Ducenti… : chacun des vingt-quatre fils des trois principaux maîtres de chœur (vers. 2-5) était donc préposé à un groupe de douze chanteurs très exercés, lesquels dirigeaient à leur tour la masse des autres choristes (4 000 en tout, comme il a été dit xxiii, 5 ; il n’est question ici que des plus habiles)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Énumération des classes des chantres. – Petite introduction au vers. 8. Tam major… : les familles plus anciennes ne furent pas plus privilégiées que les autres (cf. xxiv, 31). Doctus… indoctus : les doctes, c’étaient les 288 membres signalés au vers. 7 (voyez la note) ; les 3 712 autres chantres formaient l’autre catégorie. – Vers. 9-31, la liste des classes. Duodecim : douze, y compris le chef de la classe. Les numéros 1, 3, 5 et 7 échurent aux fils d’Asaph ; les numéros 2, 4, 8, 10, 12, 14, aux fils d’Idithun ; les numéros 6, 9, 11, 13, 15 et les suivants jusqu’au 24e, aux fils d’Héman."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/26": {
+   "1": [
+    [
+     "",
+     "7° Classes des portiers. XXVI, 1-19."
+    ],
+    [
+     "",
+     "CHAP. XXVI. – 1-11. Énumération des classes des portiers. – Titre de cet alinéa, vers. 1a. Janitorum : fonction d’une haute importance dans le tabernacle de David et dans le temple de Salomon. Cf. ix, 17 et ss. Quatre mille lévites la remplissaient. Cf. xxiii, 5. – Les fils de Mésélémia, vers. 1b-3. Meselemia est identique à Sélémia du vers. 14, à Sélémia de ix, 18. Au contraire, Asaph n’a rien de commun avec le maître de chœur dont il a été parlé au chapitre précédent ; il appartient, en effet, à la famille de Caath, tandis que l’autre était un Gersonite (cf. vi, 39 et ss.). – Les fils d’Obédédom, vers. 4-8. Obededom avait exercé le rôle de portier dans la translation de l’arche à Séméi. Cf. vi, 39. xvi, 38. Benedixit illi… : durant le séjour de l’arche dans sa maison (xiii, 14). – Le vers. 9 revient d’une manière rétrospective sur les fils de Mésélémia (vers. 2-3), pour en indiquer le nombre. – Les fils d’Hosa (vers. 10-11). Hosa avait été institué portier du sanctuaire en même temps qu’Obédédom. Non primogenitum ; plutôt, d’après l’hébreu : car, bien qu’il ne fût pas le premier-né, son père l’avait établi chef ; c.-à-d. que le fils aîné d’Hosa était mort sans enfants mâles. Tredecim (vers. 11) : ces treize formaient, avec les dix-huit de la famille de Mésélémia et les soixante-deux de la maison d’Obédédom (vers. 8 et 9), quatre-vingt-treize chefs qui dirigeaient les trois mille neuf cent sept autres portiers."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Les portes des sanctuaires sont confiées d’après le sort à ces différentes classes de portiers. – Transition, vers. 12-13. ⟦Hi divisi…⟧ Plus clairement dans l’hébreu : À ces classes de portiers, aux chefs de ces hommes et à leurs frères, fut remise la garde pour le service de la maison du Seigneur. – ⟦Parvis et magnis⟧ : sans distinction ni privilège ; comp. xxiv, 31, et xxv, 8. – Désignation des portes, et des lévites auxquels échut leur garde, vers. 14-16. ⟦Sors orientalis⟧ : c’était l’entrée principale et la porte d’honneur. ⟦Viro… erudito⟧ ; dans l’hébreu : sage conseiller. ⟦Seniorum concilium⟧ (vers. 15) : la locution hébraïque correspondante (⟦asuppim⟧) paraît désigner les magasins du sanctuaire ; elle n’est employée qu’ici, au vers. 17, et Neh. xii, 25. Au vers. 16, ⟦Sephim⟧ (dans l’hébreu : ⟦Suppim⟧) n’est, croit-on, qu’une répétition apocryphe du mot qui vient d’être expliqué ; car il n’existe aucun portier de ce nom dans la liste citée plus haut, vers. 1-11. ⟦Portam quæ ducit⟧ ; dans l’hébreu : la porte ⟦Salléket⟧, qui est mentionnée en ce seul endroit, et que quelques auteurs identifient avec celle du Fumier (Neh. iii, 13 ; voyez l’⟦Atl. géogr.⟧, pl. xiv). ⟦Viam ascensionis⟧ : un chemin qui montait, tout auprès et à l’ouest du tabernacle. ⟦Custodia contra…⟧ : la classe d’Hosa était donc chargée de garder deux portes situées en face l’une de l’autre. – Nombre des lévites qui veillaient à ces divers postes, vers. 17-18 : vingt-quatre en tout. ⟦Concilium⟧ : les magasins, comme au vers. 15. ⟦In cellulis janitorum⟧ ; dans l’hébreu : à ⟦Farbar⟧, vers l’ouest ; sur ce nom, voyez IV Reg. xxiii, 11 et la note (là il est employé au pluriel : ⟦Parvarim⟧, « Pharurim » dans la Vulgate). ⟦In via⟧ : le « chemin de la montée » (vers. 16). ⟦Per cellulas⟧ : l’hébreu dit encore : à ⟦Parvar⟧. – Vers. 19, conclusion de ce qui regarde les portiers."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "8° Les lévites préposés à la garde des trésors sacrés. XXVI, 20-28."
+    ],
+    [
+     "",
+     "Introduction. – ⟦Porro Achias⟧. On lit dans l’hébreu : Et les lévites, ⟦Aḥtah⟧, étaient préposés aux trésors… Mais ce nom propre n’a ici aucun sens ; aussi admet-on une corruption du texte primitif, qui portait vraisemblablement : Et les lévites leurs frères (⟦aḥēhem⟧ ; les frères des portiers) étaient préposés… – ⟦Thesauros domus…⟧ : première catégorie des trésors sacrés, qui consistait dans les revenus ordinaires du culte et les offrandes volontaires. ⟦Vasa sanctorum⟧ (hébr. : les trésors du sanctuaire) : deuxième catégorie, formée, d’après le vers. 26, du butin conquis sur les ennemis de la nation."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Gardiens de la première catégorie des trésors sacrés. – ⟦Gersonni⟧ : ou plutôt Gerson. – ⟦Amramitis, Isaaritis…⟧ (vers. 23). C.-à-d. les descendants d’Amram, d’Isaar, etc. C’étaient les quatre principales branches de la famille de Caath (cf. xxiii, 15 et ss.). La ponctuation de la Vulgate rend ce passage obscur ; il faudrait un point à la fin du vers. 22, deux points seulement après le 23ᵉ, qui se rattache en réalité, comme une sorte de titre, à toute la suite du chapitre. En effet, il est parlé des Amramites aux vers. 24-28, des Isaarites au vers. 29, des Hébronites aux vers. 30-31. Rien de la quatrième branche : le compte rendu serait-il incomplet ? En toute hypothèse, il faut traduire : Quant aux Amramites…"
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Le surintendant général des trésors du temple. – ⟦Præpositus thesauris⟧ : les deux catégories indiquées plus haut (note du vers. 20)."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Gardiens de la seconde catégorie des trésors sacrés. – ⟦Quæ sanctificavit David⟧. Voyez XVIII, 7-8, 11. – ⟦Tribuni⟧. D’après l’hébreu, les chefs de mille. ⟦Duces exercitus⟧ : les commandants en chef de l’armée, tels que Joab et Amasa. – ⟦Omnes qui…⟧ (vers. 28). L’hébreu dit plus nettement : Toutes les choses consacrées étaient sous la main de Sélémith et de ses frères."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "9° Lévites employés à des œuvres extérieures. XXVI, 29-32."
+    ],
+    [
+     "",
+     "⟦Ad opera forinsecus⟧. C.-à-d. à d’autres fonctions que celles qui concernaient directement le culte divin, comme l’expliquent les détails qui suivent. – ⟦Ad docendum et judicandum⟧. Dans l’hébreu : pour (être) magistrats et juges. Voyez XXIII, 4 et la note. Six mille lévites avaient été mis en réserve pour ces fonctions. – ⟦Contra occidentem⟧ (vers. 30) : par conséquent, dans ce qui est pour nous la Palestine cisjordanienne ; il sera parlé des provinces transjordaniennes au vers. 32. – Quadragesimo anno (vers. 31). Date importante, qui démontre que cette organisation des lévites eut lieu tout à fait vers la fin du règne de David. Cf. XXIII, 1. – Jazer était une ville lévitique. Cf. Jos. XXI, 39. Elle était située à l’ouest de Rabbath-Ammon ; aujourd’hui, Sir (Atl. géogr., pl. VII et XII). – Robustioris ætatis (vers. 33). Dans l’hébreu : hommes vaillants."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/27": {
+   "1": [
+    [
+     "",
+     "§ III. – Officiers militaires et civils de David. XXVII, 1-34."
+    ],
+    [
+     "",
+     "À la suite de ce qui concerne l’organisation religieuse, quelques indications, mais beaucoup plus courtes, sur l’organisation militaire et administrative."
+    ],
+    [
+     "",
+     "1° Les douze corps d’armée et leurs chefs. XXVII, 1-15."
+    ],
+    [
+     "",
+     "CHAP. XXVII. – 1. Introduction. – Filii Israel… C’est là un titre général, qui annonce et résume tous les détails compris dans les vers. 2-15. – Tribuni : comme d’ordinaire, les chefs de mille. Præfæti : les lobrim ou scribes qui tenaient les registres militaires. – Juxta turmas : les douze corps d’armée. Les participes ingredientes, egredientes se rapportent à « turmas » ; ils représentent ici le service mensuel de ces corps d’armée. Cf. IV Reg. XI, 5, 7, 9 ; II Par. XXIII, 4, 8."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Liste des chefs de corps. Ils ont été à peu près tous signalés parmi les héros de David, XI, 19 et ss. Huit d’entre eux appartenaient à la tribu de Juda (le premier, le troisième, le quatrième, le cinquième, le sixième, le huitième, le dixième, le douzième), deux à la tribu d’Éphraïni (les septième et onzième), deux à la tribu de Benjamin (le second, probablement du moins, et le neuvième). – Premier corps, vers. 2-3. Sur Jesboam, voyez XI, 11. L’expression princeps… principum n’est pas synonyme de général en chef, puisque ce titre ne convenait qu’à Joab ; elle marque seulement une certaine préséance sur les autres chefs de corps. – Second corps, vers. 4. Avant ⟦Dudia Ahohites⟧, il faut lire, d’après xi, 12, « Éléazar, fils de, » mots qui ont disparu du texte. Post se : après sa mort (cf. vers. 7). ⟦Macelloth⟧ est inconnu. – Troisième corps, vers. 5-6. ⟦Sacerdos⟧ : dans le texte hébreu, ce titre retombe sur Joïada. ⟦Fortissimus inter…⟧ : allusion au glorieux épisode xi, 22-25. – Quatrième corps, vers. 7. ⟦Asahel⟧ : vaillant héros, mort tragiquement dès les premières années du règne de David (cf. II Reg. ii, 12-23) ; preuve que cette organisation de l’armée remontait à une époque assez lointaine, bien que David ne l’ait complétée qu’aux derniers temps de sa vie. – Les autres corps d’armée, vers. 8-15. L’armée permanente de David se composait ainsi de 288 000 hommes (12 000 × 24)."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "2° Les princes des tribus. XXVII, 16-24."
+    ],
+    [
+     "",
+     "Le titre accoutumé. – ⟦Porro tribubus…⟧ Les six premières tribus sont citées dans le même ordre qu’au passage Gen. xxxv, 23 ; on ignore pourquoi celle de Dan occupe le dernier rang. Gad et Aser n’apparaissent pas dans la liste."
+    ],
+    [
+     "",
+     "Énumération des princes. – ⟦Dux⟧. Le prince était sans doute, dans chaque tribu, l’aîné de la branche aînée, en suivant l’arbre généalogique jusqu’à l’époque des douze patriarches. – Levitis (vers. 17). Dans la tribu de Lévi, les prêtres sont distingués des simples lévites ; les uns et les autres avaient leur prince spécial, qui, pour ceux-là, était naturellement le grand prêtre (Sadoc ; cf. xxiv, 3). – Éliu (vers. 18). Plutôt : Éliab, le frère aîné de David. Cf. II, 13. – Dimidiæ… Manasse. Au vers. 20, la partie cisjordanienne de Manassé ; puis, vers. 21, la partie transjordanienne (in Galaad)."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Pourquoi le dénombrement opéré par David ne comprit que les Israélites âgés de vingt ans et au-dessus. – A viginti annis. Le recensement auquel il est fait allusion devant servir de base à l’organisation militaire, on avait compté tous les hommes capables de porter les armes ; mais on ne s’était pas inquiété du reste de la nation, car on eût craint de paraître douter de la véracité de Dieu et de sa fidélité à sa magnifique promesse des anciens temps (quia dixerat… ; cf. Gen. xv, 5). – Joab cœperat… Voyez xxi, 1 et ss. – Non relatus in fastos. Sur ce document, voyez l’Introduction, page 8. Après avoir ressenti les terribles effets de la colère divine, et vu à quel point le Seigneur blâmait son entreprise, le roi ne voulut point insérer dans les archives officielles les résultats du dénombrement."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "3° Ministres de la maison de David. XXVII, 25-32."
+    ],
+    [
+     "",
+     "Les douze administrateurs des domaines royaux. Ce passage nous montre que David était devenu peu à peu énormément riche : sa part personnelle de butin dans ses guerres toujours heureuses, les présents et les tributs que lui apportaient les rois amis ou asservis, ses droits royaux sur Israël, avaient été autant de sources de sa fortune toujours croissante. – ⟦Thesauros regis⟧. Les trésors (métaux précieux, mobilier, étoffes, etc.) renfermés dans le palais de Slon, par opposition à ceux que le roi possédait en dehors de Jérusalem (⟦in urbibus…⟧ ; le mot ⟦turribus⟧ désigne probablement la Terre sainte, il y était alors très cultivé. Cf. III Reg. x, 27 ; II Par. I, 15 ; Am. VII, 14, et l’Atl. d’hist. nat., pl. XVII, fig. 3, 4, 6. – ⟦Gederites⟧. On ne sait si ce nom représente Géder ou Gédor (notes de Jos. XII, 13 ; XV, 58). – ⟦In Saron⟧ (vers. 29) : plaine riche en pâturages située au nord de la Sephéla, entre Joppé et Césarée (⟦Atl. géograph.⟧, pl. VII et x). Cf. Cant. II, 1. – ⟦In vallibus⟧ : les vallées de la tribu de Juda. – ⟦Super camelos⟧ (vers. 30) : une des grandes richesses de l’Odes châteaux forts, cf. II Par. XXVI, 10 et XXVII, 4, etc.). – ⟦Vinearum⟧ (vers. 27) : la vigne abondait alors en Palestine, et surtout sur le territoire de Juda. – ⟦Romathites⟧. D’après l’hébreu : de Rama (Rama de Benjamin ; note de Jos. XVIII, 25). – ⟦Cellis vinariis⟧. On était habile déjà à construire d’excellents celliers. Voyez la figure ci-jointe. – ⟦Aphonites⟧. Dans l’hébreu : le ⟦Šifmite⟧. C.-à-d., suivant les uns, habitant de ⟦Šifmôt⟧ dans le Négueb (cf. I Reg. XXX, 28) ; selon d’autres, habitant de ⟦Šfam⟧, au nord de la Palestine (cf. Num. XXXIV, 10). – ⟦Ficeta… in campestribus⟧ (vers. 28). D’après l’hébreu : les sycomores qui étaient dans la ⟦Šfâlah⟧. Sur cette belle et fertile plaine voyez la note de Jos. XV, 33, et l’Atl. géogr., pl. VII. Le sycomore en question est celui que les botanistes nomment « ficus sycomorus », devenu très rare aujourd’hui dans rient, comme aussi les ânesses. Cf. Job. I, 3 ; XLII, 12. – ⟦Ismahelites⟧. Un Arabe convenait fort bien pour l’inspection des chameaux. – ⟦Meronathites⟧ : de Méronath, près de Maspha (Neh. III, 7). – ⟦Super oves⟧ (vers. 31). Le mot hébreu s’on désigne les petits troupeaux, composés de moutons et de chèvres. – ⟦Agareus⟧. Sur les Agareniens, voyez v, 10 et l’explication. – ⟦Substantiae⟧ : tous les biens énumérés ci-dessus."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "Les conseillers d’État. Comp. XVIII, 15-17 ; II Reg. VIII, 15-18 ; XX, 23-26. Cette liste contient plusieurs titres et plusieurs noms nouveaux ; elle complète ainsi les autres. – ⟦Consiliarius⟧ : membre du conseil privé. – ⟦Prudens et litteratus⟧. Plutôt : sage et scribe (ou secrétaire). – ⟦Cum filiis regis⟧ : remplissant les fonctions de gouverneur. – ⟦Achitophel⟧ : le traître si fameux. Cf. II Reg. xv, 12, 31 ; xvi, 15-23, etc. – Chusai : le conseiller si dévoué, qui réduisit à néant le complot d’Achitophel. Cf. II Reg. xv, 32-37 ; xvi, 17 et ss. – Amicus regis : conseiller intime. Cf. III Reg. iv, 5. – Abiathar : le grand prêtre. Cf. v, 25."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/28": {
+   "1": [
+    [
+     "",
+     "IV. – Les dernières volontés de David et sa mort. XXVIII, 1 – XXIX, 30."
+    ],
+    [
+     "",
+     "Récit propre aux Paralipomènes."
+    ],
+    [
+     "",
+     "1° Exhortation à Salomon et aux chefs d’Israël touchant la construction du temple. XXVIII, 1-10."
+    ],
+    [
+     "",
+     "CHAP. XXVIII. – 1. Introduction. – Convocavit omnes… : assemblée plénière et solennelle de tous les représentants de la nation, comme avant la translation de l’arche. Cf. xiii, 1 ; xv, 3. L’expression principes Israël est générale ; les termes suivants la développent. – Duces tribuum ; cf. xxvii, 16 et ss. Præpositos turmarum ; cf. xxvii, 1 et ss. Qui præerant substantiæ… ; cf. xxvii, 25 et ss. Eunuchis : les officiers du palais ; cf. Gen. xxxvii, 36 ; I Reg. viii, 15 ; III Reg. xxii, 7. Potentes : les gibborim ou guerriers célèbres ; cf. xi, 31-47. Robustissimos… : d’après l’hébreu : et tout vaillant héros, c.-à-d. tous les autres personnages importants du royaume, indépendamment de ceux qui viennent d’être nommés."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Le discours du roi. – Cum… surrexisset : de son trône, pour parler debout à l’assemblée. – Court et bienveillant exorde : audite… fratres… – Les vers. 2b-7 reproduisent à peu près identiquement, pour le fond et pour la forme, l’allocution antérieure de David à son fils sur le même sujet, xxii, 7-10 (voyez le commentaire). Scabellum… Dei : belle métaphore ; cf. Ps. xcviii, 1. Omnia præparavi : voyez xxii, 2-4 ; 14-16. De Juda… principes (vers. 4 ; l’hébreu emploie le singulier : nagid, un prince) : choix qui remontait jusqu’aux derniers jours du patriarche Jacob ; cf. Gen. xlix, 6. Filios enim multos (vers. 5) : dix-neuf ont été cités plus haut nommément, iii, 1-9. Throno regni Domini : locution remarquable, qui n’est pas employée ailleurs dans la Bible et qui exprime fort bien la nature de la théocratie juive : Jéhovah, le vrai et l’unique roi d’Israël, et David ou tout autre prince pour représentant visible (cf. XXIX, 23 ; Jud. VIII, 23). – Aux vers. 8-10, David adjure solennellement l’assemblée (8) et son fils Salomon (9-10) d’obéir en toute conscience aux divins préceptes. Coram cœtu…, audiente… ; littéralement, dans l’hébret : aux yeux de tout Israël et aux oreilles du Seigneur. Omnia enim… (vers 9) : commentaire des mots corde perfecto… ; celui qui lit au fond des cœurs saura bien discerner la parfaite obéissance."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "2° David remet à Salomon le plan du temple et de son mobilier, qu’il avait reçu lui-même des mains de Dieu. XXVIII, 11-19."
+    ],
+    [
+     "",
+     "Plan du sanctuaire et des divers ustensiles (voyez l’Atl. archéol. de la Bible, pl. XCVI-XCVIII, CH-CVI). – Dedit autem… : en présence de l’assemblée. Cf. XXIX, 1. – Descriptionem. Hébr. : le modèle, le plan. Cf. Ex. XXV, 9. – Porticus … L’énumération, vers. 11 et ss., va de l’extérieur à l’intérieur. – Cellariorum. Dans l’hébreu : ganzakéim, substantif employé en ce seul endroit, et qui signifie « trésors ». Il désigne vraisemblablement quelques-unes des cellules qui entouraient le temple. Cf. III Reg. vi, 5. – ⟦Carnaculi⟧. L’hébreu emploie le pluriel : ⟦aliyōf⟧. Littéralement : les chambres hautes ; elles sont mentionnées seulement ici et II Par. III, 9. – ⟦Cubiculorum in adytis⟧. D’après l’hébreu : le vestibule et le Saint. – ⟦Domus propitiationis⟧ : le Saint des saints. – ⟦Exedrarum per circuitum⟧ (vers. 12). Peut-être des bâtiments détachés, construits autour de l’édifice principal, ainsi qu’il fut fait pour le temple d’Hérode. Voyez l’⟦Atl. arch.⟧, pl. xcix, fig. 1, 2. – ⟦Thesauros⟧ : sur la distinction des deux trésors sacrés, voyez la note de xxvi, 20. – ⟦Divisionum…⟧ (vers. 13) : l’organisation exposée longuement aux chapitres xxiii-xxv. – ⟦In omnia opera…⟧ Dans l’hébreu, ces mots dépendent encore de « descriptionem » (vers. 11), et contiennent l’énumération des objets sacrés dont David remit à son fils le modèle, divinement indiqué. – ⟦Aurum in pondere⟧ (vers. 14)… Le texte signifie que le plan reçu par Salomon des mains de son père marquait le poids du métal précieux qui devait être employé pour chaque ustensile du sanctuaire. Au vers. 14. l’idée générale ; les détails dans les suivants. Il n’est question qu’en cet endroit des candélabres d’argent (vers. 15) et des tables d’argent (vers. 16). Il n’existait, à proprement parler, qu’une seule table des pains de proposition (cf. Ex. xxv, 23 et ss. ; II Par. xxix, 18) ; mais on embrasse ici sous ce nom toutes les tables d’or que Salomon fit préparer pour le temple (cf. II Par. iv, 8). – ⟦Leunculos, leones⟧ (vers. 17) ; plutôt : des vases d’une certaine forme. – ⟦Similitudo quadrigæ⟧ (vers. 18). Les chérubins qui dominent le propitiatoire (⟦Atl. arch.⟧, pl. cIII, fig. 6) étaient envisagés métaphoriquement comme le char de Jéhovah. Cf. Ps. xvii, 11 ; xcviii, 1 ; Ex. 1, 15 et ss."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Origine divine de tous ces plans. – ⟦Scripta manu Domini⟧ : comme autrefois le modèle du tabernacle de Moïse et de son mobilier. Cf. Ex. xxv-xxx. – Le verbe ⟦inquit⟧ n’est pas dans l’hébreu, où son absence rend encore plus dramatique le brusque passage de la troisième personne (cf. vers. 11) à la première (⟦ad me⟧)."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "3° David encourage son fils à exécuter tous ces plans. XXVIII, 20-21."
+    ],
+    [
+     "",
+     "Dixit quoque… C’est le développement du vers. 11. Les encouragements sont de deux sortes : le Seigneur aidera puissamment Salomon (20 h) ; les hommes (prêtres et lévites, peuple et princes) l’aideront aussi de toutes leurs forces. Dans l’hébreu, les mots parati… noverunt marquent une troisième catégorie d’auxiliaires terrestres de Salomon ; tous les hommes bien disposés et habiles dans toute espèce d’ouvrages. Cf. xxii, 15."
+    ]
+   ]
+  },
+  "commentary/fillion/1ch/29": {
+   "1": [
+    [
+     "",
+     "4° Offrandes de David pour le futur temple. XXIX, 1-5."
+    ],
+    [
+     "",
+     "CHAP. XXIX. – 1. Introduction et transition : grandeur et importance de l’œuvre. – Unum : seul d’entre tous les princes royaux. – Sur la locution puerum et tenellum, voyez la note de xxii, 6. – Habitatio. Dans l’hébreu : birah, palais. Comp. Esth. I, 2, 5 ; II, 3 ; Neh. I, 1."
+    ],
+    [
+     "",
+     "10° Introduction. – ⟦Et benedixit⟧. Admirables et brûlantes paroles qui s’échappèrent du cœur du saint roi ; elles sont dignes du poète auxquels nous devons tant de psaumes remplis de sentiments semblables."
+    ],
+    [
+     "",
+     "10h-16. L’action de grâces. – Benedictus… Douce et chaude effusion de louanges, vers. 10h-13. Puis, humble confession que tous ces dons, quoique généreusement offerts, étaient déjà la propriété de celui à qui toutes choses appartiennent, vers. 14-16. Au vers. 15, au lieu de nulla est mora, l’hébreu dit : il n’y a pas d’espérance ; pas d’espérance de vivre plus longtemps que ceux qui nous ont précédés."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Le roi David rappelle ce qu’il a déjà fait pour préparer les matériaux du temple. Cf. xxii, 2-5, 14-16. – Lapides onychinos. Dans l’hébreu : des pierres de šoham ; expression incertaine, que les LXX traduisent de cinq manières différentes dans la Bible. Voyez la note de Gen. II, 12. – Quasi stibinos. Hébr. : des pierres à enchâsser ; locution toute générale. – Diversorum colorum. D’après le texte primitif : des pierres de fuk et de riqmah. Fuk ou fuk est le nom habituel de l’antimoine, et marque une couleur sombre. Riqmah signifie bigarrure ; donc, ici, des pierres de diverses couleurs, veinées. – Marmor Parium. Dans l’hébreu : du marbre blanc."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "À ces premières offrandes, David en ajoute maintenant d’autres encore. – Et super hæc… Dans l’hébreu : De plus, à cause de mon affection pour la maison de mon Dieu, je donne… – De peculio meo. De sa fortune privée, par opposition aux préparatifs qu’il avait faits en tant que roi, avec les deniers publics (⟦exceptis his…⟧). – ⟦Tria millia…⟧ : le talent d’or valait, croit-on, 131 850 fr. ; donc, 395 550 000 fr. L’or d’Ophir était alors réputé le plus précieux de tous. Sur la situation de cette contrée, voyez la note de III Reg. IX, 28. – ⟦Septem millia… argenti⟧. Environ 59 500 000 fr. – But spécial de cette riche offrande : ⟦ad deaurandos…⟧ Comp. III Reg. VI, 20-22, 30-32 ; II Par. III, 4-9. – ⟦Si quis sponte⟧ (vers. 5)… La phrase plus courte de l’hébreu reçoit un tour interrogatif qui rend la pensée plus énergique : « Et qui veut remplir sa main aujourd’hui pour Jéhovah ? » Remplir sa main est une locution pittoresque, pour marquer des offrandes non moins généreuses que volontaires."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "5° Dons des chefs et des notables pour le temple. XXIX, 6-9."
+    ],
+    [
+     "",
+     "Le noble exemple de David porte ses fruits. – ⟦Polliciti sunt…⟧ Dans l’hébreu : ils offrirent volontairement. La Vulgate exprime bien le sens, car les dons ne furent pas immédiatement apportés. – ⟦Principes possessionum…⟧ Voyez xxvii, 25-31. – ⟦Auri… quinque millia.⟧ C.-à-d. 659 250 000 fr. – ⟦Solidos decem millia⟧. D’après l’hébreu : deux mille dariques (⟦'adarkim⟧). Cette monnaie persane n’existait pas au temps de David, puisqu’elle fut frappée pour la première fois par Darius, fils d’Hystaspe, dont elle porte le nom (521-485 avant J.-C.) ; mais l’auteur des Paralipomènes la cite à la place de quelque nom ancien et devenu obscur, qu’il trouva dans ses documents. « L’évaluation de la darique est incertaine ; Paucton l’estime 25 fr. » (⟦Man. bibl.⟧, t. I, n. 185). – ⟦Argenti… decem millia⟧. C.-à-d. 85 000 000 fr. Nous manquons de données pour évaluer en notre numéraire les 18 000 talents d’airain et les 100 000 talents de fer. – ⟦Lapides⟧ (vers. 8) : des pierres précieuses, naturellement. – ⟦Per manum Jahiel⟧. C’est lui qui avait la haute surveillance des trésors sacrés. Cf. xxvi, 21-22."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Conclusion, qui fait ressortir la joie et la générosité dont furent accompagnées toutes ces offrandes. Cf. Ex. xxxv, 27."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "6° Action de grâces et prière de David à la suite de cette scène. XXIX, 10-19."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "La prière. – Le vers. 17 relève encore la spontanéité des offrandes. Au 18°, David prie pour tout Israël, et, au 19°, plus spécialement pour son fils Salomon. – Deus Abraham, et Isaac… Au début de son invocation, vers. 13, David s’était adressé au « Seigneur Dieu d’Israël » ; maintenant qu’elle est devenue plus solennelle et plus intense, il donne à Dieu un titre plus solennel aussi."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "7° Élection et onction de Salomon. XXIX, 20-25."
+    ],
+    [
+     "",
+     "Sacrifices immolés au Seigneur pour conclure l’assemblée. – ⟦Benedixit… ecclesia…⟧ : sans doute par la récitation de quelque formule liturgique. – ⟦Adoraverunt⟧ : la prostration complète. – ⟦Deinde regem⟧. Le roi, en tant que représentant de Jéhovah, reçoit, lui aussi, les hommages de l’assemblée. – ⟦Tauros mille…⟧ : holocaustes d’une richesse extraordinaire. – ⟦Universo ritu abundantissime⟧. D’après l’hébreu : et des sacrifices en abondance pour tout Israël. Ces mots représentent les sacrifices pacifiques, qui furent accompagnés de joyeux festins (⟦comederunt…⟧). Cf. Lev. vi, 15 ; Deut. xii, 7 ; xvi, 10, etc."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "L’onction de Salomon. – ⟦Unxerunt secundo⟧. Dans l’hébreu : ils proclamèrent roi pour la seconde fois Salomon. La première proclamation et la première onction du jeune prince sont racontées en détail III Reg. 1, 32-40 ; elles avaient été improvisées à la hâte, à cause des craintes qu’inspirait alors Adonias : cette fois, la cérémonie fut tout à fait officielle. – ⟦Sadoe in pontificem⟧. Il n’est question qu’ici de l’onction de Sadoe."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Intronisation de Salomon : le jeune roi plaît à ses sujets, qui lui obéissent fidèlement, et à Dieu, qui le comble de gloire. – ⟦Super solium Domini⟧. Voyez la note de xxviii, 5. – ⟦In regem pro David⟧ : non que ce prince ait alors abdiqué, mais le narrateur anticipe. – ⟦Principes et potentes⟧ : tous les personnages qui ont été mentionnés plus haut, xxviii, 1 (voyez l’explication). – ⟦Cuncti filii…⟧ : même Adonias, un instant rebelle. Cf. III Reg. 1, 55 8° Conclusion du règne de David. XXIX, 26-30."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "La durée du règne. – Et dies quibus… Voyez II Reg. II, 11, et v, 5."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Mort de David : Salomon lui succède. – In senectute… Cf. XXIII, 1, et Gen. xv, 15. David mourut âgé de soixante et onze ans."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Sources pour l’histoire de David. – Priora et novissima : par conséquent, la vie complète du prince. – In libro Samuelis… Sur les trois sources mentionnées ici, voyez l’introduction, page 8. – Temporum quæ transierunt… Hebr. : les temps qui passèrent sur lui ; c.-à-d. les vicissitudes heureuses ou malheureuses qu’il éprouva, et qu’éprouvèrent avec lui soit ses sujets (in Israël), soit les peuples d’alentour (in cunctis regnis : hyperbole orientale)."
+    ]
+   ]
+  }
+ }
+}

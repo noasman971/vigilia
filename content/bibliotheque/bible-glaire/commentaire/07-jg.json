@@ -1,0 +1,1292 @@
+{
+ "documents": {
+  "commentary/vigouroux/jg": {
+   "introduction": [
+    "Le livre des Juges nous raconte les traits les plus saillants de l’histoire du peuple de Dieu, depuis la mort de Josué jusque vers l’époque de Samuel, qui établit Saül premier roi d’Israël. Il est précédé d’une sorte d’introduction renfermant deux parties. La première, i-ii, 5, trace le tableau de l’état politique d’Israël, après la mort de Josué, relativement aux Chananéens, qui n’avaient pas été expulsés de leurs anciennes possessions ; la seconde, ii, 6-iii, 6, dépeint l’état religieux des Hébreux, qu’elle nous montre vacillant constamment entre la fidélité et l’infidélité, prospères quand ils servent le vrai Dieu, châtiés quand ils tombent dans l’idolâtrie, jusqu’à ce qu’ils fassent pénitence.",
+    "Les Juges d’Israël, mentionnés dans le livre qui porte leur nom, sont au nombre de treize ou de quatorze, selon que l’on compte ou non parmi eux Abimélech, qui usurpa le pouvoir royal à Sichem. L’auteur sacré ne nous les fait pas tous connaître en détail ; il ne raconte un peu longuement que la vie de sept d’entre eux, en se contentant d’énumérer les autres. De là sept sections : 1o Othoniel, iii, 7-11 ; 2o Aod (et Samgar), iii, 12-31 ; 3o Débora et Barac, iv-v ; 4o Gédéon, vi-viii, 32 ; 5o Abimélech (Thola et Jaïr), viii, 33-x, 5 ; 6o Jephté (Abesan, Ahialon et Abdon), x, 6-xii ; 7o Samson, xiii-xvi.",
+    "Deux appendices terminent le livre. Le premier nous raconte l’histoire de l’idolâtrie des Danites, xvii-xviii, et le second le crime des habitants de Gabaa, qui amena la guerre des autres tribus contre celle de Benjamin et l’anéantissement presque total de cette dernière, xix-xxi. Ces deux événements n’ont aucune relation nécessaire avec le corps de l’ouvrage ; ils y sont joints comme suppléments, parce qu’ils se sont passés dans la même période, le premier, un peu avant, le second, un peu après la mort de Josué.",
+    "Si l’on ne tient pas compte de ce double appendice, le livre des Juges forme un tout homogène, dont une pensée unique constitue l’unité. Nous n’avons là, sans doute, qu’une série de portraits, mais ils ont tous été peints par le même artiste et dans le but de former une seule galerie. L’introduction en est comme le vestibule nécessaire, qui prépare et explique ce qui suit. Le cadre de tous les récits est identique, et il nous révèle clairement le dessein de l’auteur, indiqué d’ailleurs dans l’introduction : c’est de prouver par des exemples qu’Israël est heureux tant qu’il est fidèle à son Dieu ; malheureux, dès qu’il l’abandonne ; pardonné, dès qu’il se convertit. Ainsi le corps de l’ouvrage n’a point d’autre but que de démontrer la thèse posée, ii, 11-19, et la conclusion pratique qui en découle, c’est la nécessité, pour le pécheur, de reconnaître sa faute et de revenir à son Dieu.",
+    "L’unité du livre des Juges, qui se manifeste si bien dans le plan adopté par l’auteur, est la preuve qu’il est l’œuvre d’un seul écrivain.",
+    "On peut fixer approximativement la ⟦date⟧ du livre des Juges. 1o Comme la mort de Samson forme la fin du récit et que la durée de l’oppression des Philistins est indiquée, xiii, 1, il en résulte que l’ouvrage ne peut pas avoir été écrit avant la victoire de Samuel sur ces ennemis du peuple de Dieu, II Rois, vii, 1-14. De plus, les mots : « En ce temps là il n’y avait pas de roi en Israël, » qui se lisent plusieurs fois dans les Juges, supposent la royauté déjà établie en Israël ; nous ne pouvons donc pas placer l’époque de la composition des Juges avant l’avènement de Saul au trône. 2o D’autre part, comme il est dit expressément, i, 21, que les Jébuséens sont encore dans Jérusalem avec les Benjamites, et que nous savons par II Rois, v, 6-7, que cette tribu chananéenne fut chassée par David, au commencement de son règne, de la cité dont il devait faire la capitale de son royaume, il suit de ces données que l’auteur a écrit avant cet événement.",
+    "La tradition talmudique attribue à Samuel le livre des Juges ; quoique cette tradition ne puisse pas être établie rigoureusement, elle s’accorde bien avec les faits que nous venons de rappeler et ne manque pas de vraisemblance.",
+    "Ce livre nous fait connaître la suite de l’histoire du peuple de Dieu, et les merveilles qu’opère le Seigneur en faveur d’Israël. C’est un des écrits inspirés dans lesquels la Providence se manifeste avec le plus d’éclat. – Ce que Dieu fait pour délivrer les enfants d’Abraham de leurs ennemis est, d’après tous les Pères, l’image de ce que devait faire Jésus-Christ, pour nous affranchir des liens du péché. – Enfin le livre des Juges renferme un grand nombre d’exemples propres à nous exciter au bien et à nous prémunir contre le mal. Voir le chapitre xi de l’Épître de S. Paul aux Hébreux."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "La tribu de Juda est nommée pour marcher à la tête des autres tribus. Défaite d’Adonibézec. Prise de Jérusalem. Plusieurs tribus épargnent les Chananéens.",
+    "2": "Un envoyé de Dieu reprend les Israélites d’avoir épargné les Chananéens. Infidélité des Israélites depuis la mort de Josué,",
+    "3": "Servitude des Israélites sous Chusan ; Othoniel est leur libérateur. Servitude sous Églon ; Aod les en délivre. Samgar, troisième juge d’Israël.",
+    "4": "Servitude sous Jabin. Debbora et Barac défont Sisara, général des troupes de Jabin.",
+    "5": "Cantique de Debbora.",
+    "6": "Servitude des Israélites sous les Madianites ; Gédéon est choisi de Dieu pour les délivrer.",
+    "7": "Gédéon, avec trois cents hommes, défait les Madianites.",
+    "8": "Gédéon apaise les enfants d’Éphraïm. Il met à mort Zébéé et Salmana. Il fait faire un éphod. Mort de Gédéon.",
+    "9": "Abimélech se fait déclarer roi. Les Sichémites lui dressent des embûches. Il prend Sichem. Il est tué au siège de Thébès.",
+    "10": "Thola Jaïr, juges d’Israël. Servitude sous les Philistins et les Ammonites.",
+    "11": "Jephté, choisi pour être chef des Israélites, combat les Ammonites, et les défait. Son vœu.",
+    "12": "Guerre entre Éphraim et Galaad. Mort de Jephté. Abésan, Ahialon, Abdon, juges d’Israël.",
+    "13": "Servitude des Israélites sous les Philistins. Naissance de Samson.",
+    "14": "Samson épouse une Philistine, elle le trahit ; il la quitte, et se retire chez son père.",
+    "15": "Samson met le feu aux moissons des Philistins. Il bat mille Philistins avec une mâchoire d’ane.",
+    "16": "Samson enlève les portes de Gaza. Dalila lui coupe les cheveux. Il renverse sur lui le temple de Dagon.",
+    "17": "Idole de Michas.",
+    "18": "Six cents hommes de la tribu de Dan vont s’établir à Laïs. Ils enlèvent le prêtre et l’idole de Michas.",
+    "19": "Outrage fait à la femme d’u Lévite par les habitants de Gabaa.",
+    "20": "Les Israélites vengent sur les enfants de Benjamin l’injure faite au Lévite.",
+    "21": "Ruine de Jabès-Galaad. Filles données aux Benjaminites."
+   }
+  },
+  "commentary/vigouroux/jg/1": {
+   "2": [
+    [
+     "",
+     "⟦Juda⟧, etc. La tribu de Juda donnera l’exemple aux autres. Elle était la plus nombreuse et la plus vaillante (voir Genèse, 49, 8). – La terre des Chananéens."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Les deux tribus de Juda et de Siméon étaient voisines ; leurs lots étaient en quelque sorte les mêmes."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Bézec⟧, ville chananéenne, capitale d’Adonibézec, devint aussi ville de Juda."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Et coupèrent⟧, etc. Ce genre de supplice était usité chez les anciens ; il avait pour but de mettre les prisonniers hors d’état de porter les armes."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Dans les plaines⟧ des Philistins, la Séphéla."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Voir Josué, 15, 14. – * ⟦Hébron⟧. Voir Genèse, 13, 18."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Cariath-Sépher⟧ ou Dabir, dans le Négeb, au sud d’Hébron, probablement la Dhâherîyéh d’aujourd’hui, sur une éminence au nord de laquelle est une vallée où l’on remarque plusieurs sources jaillissant les unes sur le flanc de la colline, les autres dans le fond du ravin."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Le champ⟧. L’article déterminatif qu’on lit dans le texte hébreu suppose un champ particulier, bien connu, ou un champ dont on a déjà parlé. Dans la première supposition, ce serait probablement le champ attenant à la terre aride qu’Axa avait reçu de son beau-père ; et dans la seconde, l’auteur sacré ne ferait que rappeler le champ déjà mentionné au livre de Josué (15, 18) ; et par conséquent ce fait ne se trouverait rapporté ici que par récapitulation."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Au désert de leur lot⟧ ; au désert qui était échu en partage aux, enfants, à la tribu de Juda. – ⟦Avec eux⟧, littéralement ⟦avec lui⟧ ; c’est-à-dire Juda, considéré comme tribu, ou selon que porte l’hébreu, comme peuple. – * ⟦La ville des Palmes⟧, Jéricho. – ⟦Arad⟧. Voir Nombres, 21, 1. – Cinéen. Voir Genèse, 15, 19."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦À Séphaath⟧, aujourd’hui Sebaita. On y voit des ruines assez considérables, entre autres celles de trois églises et d’une tour. Il y avait deux réservoirs d’eau."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦Gaza, Ascalon, Accaron⟧, trois des cinq grandes villes des Philistins, dans la plaine de la Séphéla. La conquête de Juda ne fut pas durable."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Chars armés de faux.⟧ Voir Josué, 11, 4."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Voir Nombres, 14, 24 ; Josué, 15, 14."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "* ⟦Béthel.⟧ Voir Genèse, 12, 8."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦Hetthim⟧, les Héthéens, alors maîtres de la Syrie."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Bethsan⟧, non loin du Jourdain, à l’est du mont Gelboé. – ⟦Thanac⟧, au sud de Mageddo. – Jéblaam, dans le voisinage d’Engannim, au sud de cette ville. – ⟦Mageddo⟧, dans la plaine d’Esdrelon."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Le Chananéen⟧. Ce mot est répété dans l’hébreu ; il détruit ainsi l’amphibologie qui se trouve dans la Vulgate. – ⟦Avec lui⟧ ; c’est-à-dire avec Éphraïm. Voir note précédente. – * ⟦Gazer⟧, à l’ouest de Béthoron, au nord-est d’Accaron."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "* ⟦Accho⟧, appelée aussi Acre, saint Jean d’Acre et Ptolémaïde, ville phénicienne et port de mer sur la Méditerranée, près du mont Carmel, à l’embouchure du Bélus, au sud de Tyr. – ⟦Sidon⟧, première capitale de la Phénicie, sur la Méditerranée, au nord de Tyr. – ⟦Ahalab⟧, ville inconnue, mentionnée seulement ici. – ⟦Achazib⟧, Ecdippe, au nord d’Accho, sur la Méditerranée. – ⟦Helba⟧, non retrouvée. – ⟦Aphec⟧, ⟦Rohob⟧, site inconnus."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Bethsamès⟧. Voir Josué, 21, 16. – ⟦Béthanath⟧, inconnue."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "⟦La puissance⟧ ; littér. ⟦la main⟧. Le mot hébreu réunit ces deux significations. – ⟦Aïalon⟧. Voir Josué, 10, 11."
+    ]
+   ],
+   "36": [
+    [
+     "",
+     "⟦Le rocher⟧, ou ⟦la pierre⟧, désigne probablement Pétra, la capitale de l’Arabie Pétrée."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/2": {
+   "1": [
+    [
+     "",
+     "⟦Au lieu des pleurants⟧ ; au lieu qui fut appelé depuis Lieu de Pleurants (verset 4 et 5). – * ⟦Galgala⟧, à l’ouest du Jourdain, entre ce fleuve et la ville de Jéricho."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Voir Josué, 24, 28."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "* ⟦Thamnathsaré⟧. Voir Josué, 19, 50."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Baalim⟧, plur. hébr. de ⟦Baal⟧, c’est-à-dire ⟦maître, seigneur⟧, désigne les idoles de ce faux dieu. – * Sur ⟦Baal⟧ et les ⟦Baalim⟧, voir la note sur Juges, 6, 25. Le siège principal du culte de Baal était en Phénicie et à Tyr, mais il était adoré, avant la conquête de Josué, dans tout le pays de Chanaan."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "* ⟦Astaroth⟧. Voir la note sur Juges, 3, 7."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Leurs inventions⟧ ; leurs égarements d’esprit et de cœur ; selon le texte hébreu, leurs actions mauvaises."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/3": {
+   "3": [
+    [
+     "",
+     "⟦Les cinq satrapes⟧, etc. Ces mots se rapportent à : ⟦Voici les nations⟧, etc., du 1er verset dont ils sont l’explicatif ; mais ils sont à l’accusatif, parce qu’on peut les considérer aussi comme complément du verbe, qui les précède immédiatement, ⟦livrer bataille⟧, ou ⟦abandonner⟧ (verset 1). – * ⟦Baal-Hermon⟧. Voir Josué, 11, 17. ⟦Émath⟧. Voir 2 Rois, 7, 9."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Baalim⟧. Voir Juges, 2, 11. – ⟦Astaroth⟧, pluriel féminin hébraïque, signifie les idoles de la divinité, qui dans le texte original se produit sous la forme aschtoreth, ou mieux haschthoreth, et dans la Vulgate sous celle d’Astarthé. L’hébreu lit ici ⟦aschéroth⟧, qui veut dire bois sacré, parce qu’on l’adorait plus particulièrement dans les bois. – * Astoreth ou Astarté avait beaucoup de traits de ressemblance avec Vénus. Elle est souvent nommée dans le livre des Juges, en compagnie de Baal. Il y avait d’ailleurs plusieurs Astoreths ou Astartés, comme il y avait plusieurs Baals : chaque Baal avait son Astarté, la multiplication du dieu impliquant la multiplication de la déesse. De même que Baal était quelquefois le ciel, Astarté était aussi la terre fécondée par le ciel. Mais de nombreux indices montrent aussi qu’elle est souvent la lune, emblème de la beauté féminine, de même que le soleil, qui fait pousser les plantes et dessèche, est le symbole de la force et de la destruction ; elle est le principe passif et productif, la mère, comme Baal est le principe actif et générateur, le père. Une figurine en albâtre du Musée du Louvre représente Astarté portant un croissant d’or au-dessus de sa tête, mais on la représente le plus souvent sous la forme d’un pieu symbolique."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Chusan-Rasathaïm⟧ ne nous est connu que par ce passage du livre des Juges."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Un sauveur qui les délivra⟧ ; ce qui semblerait donner à ce verbe le mot ⟦Seigneur⟧ pour sujet. Mais voir Josué, 24, 7."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Sur Amalec, voir Exode, 17, 8. – * ⟦La ville des Palmes⟧, probablement Jéricho."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Aod… se servait des deux mains comme de la droite⟧. Aod n’était pas le seul Israélite habitué à se servir également des deux mains dans le combat. Les Benjamites, à la tribu desquels appartenait Aod, étaient célèbres comme archers et comme frondeurs, comme également habiles à se servir de la main gauche et de la main droite, et capables de frapper un cheveu avec leur fronde, voir Juges, 20, 16 ; 1 Paralipomènes, 12, 2. Mucius Scævola, qui se rendit célèbre chez les Romains par un acte semblable à celui d’Aod, était aussi ⟦gaucher⟧ ; et c’est la signification même de son surnom de Scævola."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦De Galgala⟧. Voir Juges, 2, 1. – Où étaient les idoles, c’est peut-être un nom de lieu, Pesilim. Au verset 26, nous lisons le lieu des idoles."
+    ],
+    [
+     "",
+     "Si on était obligé de justifier cette conduite d’Aod, on pourrait dire qu’il croyait, d’après les préjugés du temps, et le droit de la guerre, beaucoup plus rigoureux à cette époque reculée qu’il ne l’est aujourd’hui, qu’il lui était permis de recourir à un pareil stratagème. N’est-il pas possible d’ailleurs que Dieu ait suscité ce général pour sauver son peuple, sans lui inspirer ce meurtre ? – Chez tous les peuples et dans tous les temps, on a admiré le sang-froid, l’audace, le courage et le dévouement qu’indiquent, dans leurs auteurs, des actes comme ceux d’Aod, quoique ces actes ne soient pas du tout point irrépréhensibles. Les Athéniens ont chanté les louanges d’Harmodius et d’Aristogiton, les Romains ont glorifié Mucius Scævola."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Séirath, localité inconnue de la montagne d’Éphraïm."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Personne⟧ ; c’est-à-dire aucun des Moabites. – * Il n’y avait pas de ponts sur le Jourdain ; on ne pouvait le passer qu’à gué."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "* ⟦D’entre les Philistins⟧. Sur les Philistins, voir la note sur Juges, 13, 1."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/4": {
+   "2": [
+    [
+     "",
+     "Voir 1 Rois, 12, 9. – ⟦Asor⟧ ; rebâtie par quelque descendant de l’ancien Jabin. Comparer à Josué, 11, 10-11. – ⟦Haroseth des nations⟧ ; ville ainsi nommée, parce qu’il y avait beaucoup de gens de diverses nations, ou parce qu’elle était peuplée de Chananéens et de peuples idolâtres, ou enfin parce qu’elle se trouvait dans la Galilée des nations."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Neuf cents chars armés de faux⟧. Le texte hébreu porte : neuf cents chars ⟦de fer⟧, et non ⟦armés de faux⟧. Voir la note sur Josué, 11, 4."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Debbora⟧ signifie ⟦abeille⟧. De même que ⟦biche, chatte⟧, sont aujourd’hui des termes de tendresse, les noms d’animaux gracieux ont toujours été employés comme noms de femmes. ⟦Jahel⟧ signifie biche ; ⟦Sebia⟧, voir 4 Rois, 12, 1, et ⟦Tabitha⟧ ou ⟦Dorcas⟧, voir Actes des Apôtres, 9, 36, ⟦gazelle⟧ ; ⟦Rachel⟧, ⟦agneau⟧ ou ⟦brebis⟧ ; ⟦Séphora⟧, femme de Moïse, ⟦oiseau⟧. Nous trouvons même un nom de femme, celui de la mère du roi Joakim, voir 4 Rois, 24, 8, ⟦Nohesta⟧, qui signifie ⟦serpent⟧, par allusion sans doute au serpent d’airain érigé par Moïse dans le désert et qu’Ézéchias avait fait détruire, dont le nom était Nohestan, voir 4 Rois, 13, 4. Comme noms d’hommes empruntés aux animaux, on trouve Caleb, chien, désignant différents personnages, Oreb, ⟦corbeau⟧, Zeb, ⟦loup⟧, Aïa, ⟦vautour⟧, Sual, ⟦chacal⟧, Jonas, ⟦colombe⟧, Ariel, ⟦lion de Dieu⟧. Cf. Léon, etc. Le nom de Debbora était aussi celui de la nourrice de Rébecca. Il correspond au grec et au latin ⟦Melissa⟧, à l’allemand Emma', qui signifie aussi ⟦abeille⟧."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Rama⟧, probablement au sud-ouest de Béthel. – ⟦Béthel⟧. Voir Genèse, 12, 8."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Cédès de Nephthali⟧. « Les villes de la région (montagneuse de Nephthali) ont toutes ce trait commun de ressemblance qu’elles sont situées sur des rochers élevés au milieu des collines, au-dessus de vallées vertes et paisibles. De ces villes, la plus remarquable est Cédès de Nephthali, la patrie de Barac… Le village moderne couronne la cime de la colline. Les fragments de colonnes qu’on rencontre sur cette colline, les tombeaux de toute espèce dans la vallée au-dessous et sur la place du village, les ruines de deux bâtiments considérables sur cette même place, forment l’ensemble le plus considérable de vestiges archéologiques de toutes les villes de Galilée. La plaine verdoyante qui s’étend au nord et au sud de la colline et de la place du village est toute parsemée de térébinthes, assez nombreux pour servir d’illustration à la scène du campement de Jahel, sous des arbres de même espèce, dans ce même lieu. » (Stanley.) – ⟦Conduis l’armée sur la montagne de Thabor⟧. Le Thabor est situé dans la tribu d’Issachar, sur la limite de Zabulon. Il se distingue par sa forme et par sa végétation abondante des autres montagnes de la Palestine. Vu du sud-ouest, il se dresse devant le spectateur comme un dôme gigantesque, complètement isolé. Il faut près d’une heure de marche pour en atteindre la cime. Ses flancs sont couverts d’arbres propres à cacher les hommes qui s’y réfugient. Le sommet, dont on peut faire le tour en une demi-heure, est couvert en partie d’arbres, en partie de pelouses. L’œil domine de là toute la plaine d’Esdrelon : aucun mouvement des Chananéens ne pouvait échapper à Barac et à Débora. Les chars de Sisara ne pouvaient d’ailleurs y atteindre les Hébreux. – « Les côtés du Thabor sont inégaux, escarpés, d’une pente raide, couverts d’arbres odoriférants et d’arbrisseaux qui s’élèvent dans les interstices des rochers : partout où peut croître l’herbe, la terre est tapissée de verdure et de fleurs. Les sentiers sont presque impraticables, et quelques bons que soient les chevaux, ils ont la plus grande peine à se tirer de certains passages scabreux… Les écrivains qui ont assuré que [le sommet] se termine en pain à sucre se sont trompés. C’est un plateau d’environ une demi-heure d’étendue, où l’on ne rencontre que de l’herbe fort élevée, des broussailles, des arbustes, de petits bocages sur les points les plus éminents et d’énormes tas de pierres… Le gibier fourmille partout ; les endroits touffus et les creux des rochers servent de repaire à des panthères, des sangliers et autres animaux sauvages. » (De Géramb.)"
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦À l’endroit du torrent de Cison⟧, dans la plaine d’Esdrelon ou de Jezrael. La plaine a environ dix lieues de longueur du Carmel à la vallée du Jourdain, et cinq lieues de largeur, entre les montagnes de Gelboé et celles de Nazareth. Elle est inégale, surtout au levant et au couchant. C’est de Mageddo, où était Sisara, dans la direction de Nazareth, au nord, qu’elle est le plus large et le plus unie. Mageddo, qui commande l’entrée de la plaine, au sud-ouest, Bethsan qui la commande à l’est, demeurèrent des forteresses jusqu’au temps des Romains, sous le nom de Legio et de Scythopolis. Du temps de Sisara, les Chananéens habitaient encore en grand nombre dans ces deux villes et devaient y être les maîtres. – Le torrent de Cison prend sa source sur le versant nord-est du Thabor ; il arrose dans toute sa longueur, du nord-est au nord-ouest, la plaine d’Esdrelon et se jette dans la Méditerranée au nord du mont Carmel. Il a un grand nombre d’affluents, qui sont complètement à sec en été, mais forment des torrents considérables au moment des pluies."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Le Cinéen⟧. Voir la note sur Genèse, 15, 19. – ⟦Sennim⟧, signifie changer la tente, proprement ⟦charger les montures⟧ (pour changer de campement). ⟦Sennim⟧ est donc probablement un lieu où campaient d’ordinaire les caravanes."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Voir Psaumes, 82, 10."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦De son manteau⟧, selon l’hébreu, ⟦de la couverture⟧. On sait que dans la langue sacrée, l’article déterminatif se met souvent pour le pronom possessif. Mais on ne sait au juste si ce pronom doit se rapporter à Sisara ou à Jahel. – * Les orientaux se sont toujours servis pour dormir de leur manteau. « Ces gens-ci, écrivait du Maroc Eugène Delacroix, ne possèdent qu’une couverture dans laquelle ils marchent, ils dorment, et où ils seront un jour ensevelis. »"
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Jahel ouvrit l’outre du lait⟧, lui donna à boire. « Les Bédouins savent préparer le lait caillé d’une manière délicieuse ; cette préparation est appelée lében ; on l’offre aux hôtes, mais on la considère généralement comme un mets délicat. Je sais par expérience qu’elle est très rafraîchissante pour le voyageur accablé par la fatigue et la chaleur, mais elle a aussi un effet soporifique étrange. Ce ne fut pas sans doute sans connaître ses effets probables que Jahel donna à son hôte épuisé ce breuvage séducteur, qui devait lui procurer un sommeil profond et de bonne durée. » (Conder.)"
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Le clou⟧, probablement, le clou principal, le plus gros ; l’hébreu porte le pieu de la tente. – Quant à la conduite de Jahel envers Sisara, il est au moins des circonstances qu’on ne saurait justifier, par exemple son mensonge formel, son manque de bonne foi ; choses mauvaises en elles-mêmes. Mais cela n’empêche point de rendre justice à ses intentions, qui étaient incontestablement pures et louables. Voir ce que nous avons dit en parlant d’Aod, Juges, 3, 19-22."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/5": {
+   "8": [
+    [
+     "",
+     "⟦Est-ce que⟧ ; littér. ⟦si⟧. Cette particule est souvent en hébreu interrogative, ou négative ; on pourrait donc traduire aussi : ⟦Ni lance ni bouclier ne paraissaient⟧."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Dans la Palestine, les juges et les principaux du pays n’avaient que des ânes pour monture. Voir Juges, 10, 4 ; 12, 14."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Ce verset, qui est différent dans l’hébreu et aussi obscur que dans la Vulgate par sa concision, se traduit diversement ; nous avons choisi l’interprétation qui nous a paru la plus conforme au latin."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Le torrent de Cadumim⟧ ; c’est-à-dire le torrent des combats. Le torrent de Cison s’appelle aujourd’hui Nahr el-Mukatta, ⟦la rivière du Massacre⟧."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Méroz⟧, probablement le Kephr Murs actuel."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Voir ce que nous avons dit de l’action de Jahel, Juges, 4, 21."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "⟦Au clou⟧. Voir Juges, 4, 21. – ⟦À des marteaux⟧ ; dans l’hébreu, ⟦à un marteau d’ouvriers⟧."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "* Le cantique de Debbora est d’une belle et forte poésie ; c’est un des monuments littéraires les plus remarquables de l’antiquité, mais ce qui le caractérise surtout, c’est que la prophétesse le consacre à la louange du Dieu des combats qui a vaincu par Israël, et non à la glorification des vainqueurs : les chefs et les soldats ne paraissent qu’au second plan ; c’est Dieu qui tient la première place. Cet admirable cantique se compose de trois parties, chacune de trois strophes : I. Introduction, chapitre 5, versets 2 à 8 ; 1o Adresse du poème, versets 2 et 3 ; 2o Puissance de Jéhovah, gage de victoire pour les Hébreux fidèles, versets 4 et 5 ; 3o Malheurs d’Israël avant Debbora, versets 6 à 8. – II. Préparatifs du combat, versets 9 à 17 ; 1o Nouvelle exhortation à tous ceux qui doivent chanter et bénir Jéhovah, versets 9 à 12 ; 2o Énumération des combattants, versets 12 à 15c ; 3o Reproches aux tribus qui n’ont pas secouru leurs frères, versets 15d à 17. – III. Tableau du combat et de ses suites, versets 18 à 31 ; 1o Description de la bataille, versets 18 à 22 ; 2o Malédiction de Méroz, bénédiction de Jahel, versets 23 à 27 ; 3o Inquiétude et illusions de la mère et des femmes de Sisara ; souhait final, versets 28 à 31. – Herder appelle ce poème « le plus beau chant héroïque des Hébreux… Chez Debbora, dit-il, tout est présent vivant, agissant. »"
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/6": {
+   "3": [
+    [
+     "",
+     "⟦Tous les autres peuples des nations orientales⟧. En hébreu, ⟦Benê-Qédem⟧, ou ⟦Fils de l’Orient⟧, désignent toujours dans la Bible les Arabes nomades ou Bédouins qui habitent l’Arabie déserte, depuis la Pérée jusqu’à l’Euphrate. Voir Juges, 6, 3, 33 ; 7, 12 ; Job, 1, 3 ; 3 Rois, 5, 10 ; Isaïe, 11, 14 ; Jérémie, 49, 28 (où ⟦Benê-Qédem⟧ désigne spécialement les ⟦Benê-Qêdar⟧ ou habitants du Hauran) ; Ézéchiel, 25, 4, 10."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Des moissons⟧ ; littér. ⟦des herbes⟧ ; hébr., ⟦du produit de la terre⟧. – * ⟦Jusqu’à Gaza⟧. Voir Josué, 10, 41."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "* ⟦Éphra⟧, localité située à l’ouest du Jourdain, dans la tribu de Manassé, mais dont la position précise est inconnue. – ⟦Dans le pressoir⟧. Les pressoirs, en Palestine, se composaient de deux espèces de cuves, de niveau différent. On foulait les raisins dans la cuve supérieure, et le jus coulait, par une rigole creusée dans la pierre, dans la cuve inférieure, généralement plus grande, et où l’on pouvait cacher hommes et provisions. Afin de n’être pas remarqué par les Madianites qui rodaient déjà peut-être aux alentours, Gédéon dépiquait les épis, non dans l’aire, mais dans le pressoir, et renfermait probablement ensuite le grain dans la cuve destinée à recevoir le vin."
+    ],
+    [
+     "",
+     "Quoi qu’en disent les incrédules et les mythologues de nos jours, il n’y a rien dans l’histoire de Gédéon qui, en bonne critique, autorise à la regarder comme un tissu de faussetés et d’aventures ridicules, ni comme une pure fiction mythique."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Voir 1 Rois, 12, 11. – ⟦Va avec cette tienne force⟧. Nous avons cru devoir conserver cette locution, qui se trouve dans toutes les anciennes versions françaises, et qu’aucune autre ne saurait convenablement remplacer."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Un chevreau⟧. Voir la note sur 1 Rois, 16, 20."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* Pour lui offrir à manger, parce qu’il ne savait pas que c’était un ange, disent les uns ; pour offrir un sacrifice à Dieu, disent les autres, en plus grand nombre. Mais les détails donnés, voir Juges, 6, 19, indiquent un repas, non un sacrifice, car dans le sacrifice on n’apportait pas la victime cuite."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Jusqu’au présent⟧, etc. Il y a devant cette expression l’ellipse de la phrase : ⟦Et il a été ainsi appelé⟧. Comparer à Juges, 1, 26."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "* ⟦Baal⟧. Baal était le principal dieu chananéen. Baal signifie le Seigneur, le Maître, et ce nom devait être un des noms primitifs du vrai Dieu. On le représenta d’abord sous la forme d’une pierre conique, voir la note sur 4 Rois, 3, 2. Dans les derniers temps, on le figura la tête entourée de rayons. C’était en effet le soleil divinisé, et aussi la nature considérée comme dieu. On distingua un grand nombre de Baals, qu’on considéra peu à peu comme des dieux différents, mais qui n’étaient en réalité que des personnifications des attributs du baal principal ou bien ce Baal honoré en des lieux différents. Considéré comme présidant aux traités et aux alliances, il devint Baal-Berith, voir Juges, 9, 4 ; comme roi, il prit chez les Ammonites le nom de Moloch, Milcom ou Malkom ; comme dieu des mouches, ces insectes si nombreux et si désagréables en Palestine, il fut appelé Béelzébub, voir 4 Rois, 1, 2. Sur le mont Hermon, on l’appelait Baalhermon, voir Juges, 3, 3, et Baalgad : à Hazor, il devenait Baalhazor, voir 2 Rois, 13, 23 ; à Peor ou Phégor, Béelphégor ; comme maître des cieux, c’était Baal-samaïm ; comme dieu-soleil, c’était Baal-salakh, le dieu qui lance ses rayons ou Baal-haman, le dieu flamboyant. Le Baal, père des autres Baals, quand le souvenir de l’unité primitive de Dieu eut été oubliée, fut appelé avec l’article le Baal par excellence. Il exerça son influence sur les fruits de la terre, et les autres Baals, qui étaient censés être plus jeunes, représentèrent les influences spéciales du soleil et de la terre. – On célébrait son culte avec une grande pompe, puisque du temps du prophète Élie, sous Achab, le texte sacré nous parle de quatre cent cinquante prêtres de Baal et de quatre cents prêtres d’Aschéra, voir 3 Rois, 18, 19-40 ; Jérémie, 2, 28. Ses autels étaient nombreux, voir Jérémie, 11, 13 ; 3 Rois, 16, 32 ; 4 Rois, 11, 18. On lui offrait des holocaustes et même des victimes humaines, voir Jérémie, 19, 5. Les sacrificateurs exécutaient autour de l’autel des danses frénétiques, accompagnées de cris sauvages : ils se meurtrissaient eux-mêmes et s’enlevaient avec des instruments tranchants des lambeaux de chair pour attirer l’attention du dieu, par la vue de leur corps ensanglanté, voir 3 Rois, 18, 26-28. La nature et le soleil étaient adorés par les Moabites et par les Ammonites sous le nom de Moloch."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "On peut supposer qu’il n’est parlé que du second taureau, que parce que c’est celui que Gédéon immola en holocauste pour les péchés de la nation ; tandis qu’il avait offert avec le premier un sacrifice particulier pour lui et pour sa famille."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Ils campèrent dans la vallée de Jezraël⟧. La plaine de Jezraël a toujours exercé sur es enfants du désert une fascination irrésistible. De temps immémorial, au commencement du printemps, ils traversent le Jourdain et se dirigent vers Bethsan, qui, pour eux, est comme la porte du ciel. La plaine de Jezraël est bien en effet un petit paradis et digne de son nom de « semence de Dieu. » Elle charme tous les voyageurs par la richesse de son sol et l’exubérance de sa végétation. Cette exubérance est telle, qu’un homme à cheval y disparaît presque au milieu des hautes herbes. En avril, le blé ondule dans la vaste campagne."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/7": {
+   "1": [
+    [
+     "",
+     "⟦Vers le côté septentrional de la colline fort élevée⟧. Cette colline porte dans l’hébreu le nom de mont Moréh ; c’est le petit Hermon, au nord du mont Gelboé. Les habitants l’appellent aujourd’hui Duhy."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Deutéronome, 20, 8 ; 1 Machabées, 3, 56. – * ⟦Parle au peuple⟧, conformément à la loi du Deutéronome, 20, 8. – ⟦De la montagne de Galaad⟧. Il n’est pas douteux que Gédéon ne campât sur le mont Gelboé, sur le versant septentrional, à l’extrémité occidentale. Le texte porte à la vérité, le mont ⟦Galaad⟧, mais il ne peut-être question des montagnes de Galaad, situées à l’est du Jourdain, puisque nous verrons tout à l’heure les Madianites obligés de traverser le Jourdain pour passer à l’est. Il faut donc ou que Galaad fût un des noms du mont Gelboé, ou que Galaad soit écrit ici pour Gelboé."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Près de l’eau⟧ de la fontaine d’Aïn-Harod, aujourd’hui Aïn-Djaloud, source abondante au pied du mont Gelboé, au nord-ouest. Elle sort de dessous un gros rocher, creusé intérieurement comme une caverne, et surplombant au-dessus du grand bassin, de forme demi-circulaire, où l’eau se répand en nappe, et où jouent de nombreux poissons. Elle se divise ensuite en deux canaux."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Tes mains⟧, etc. Tu deviendras plus fort ; tu te sentiras plus de vigueur."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦À la tente⟧, principale, celle du roi, selon l’historien Josèphe ; ou bien à ⟦ma tente⟧ ; car en hébreu comme en français, l’article déterminatif se met souvent pour le pronom possessif."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Psaumes, 82, 10."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Bethsetta⟧, peut-être la Chouttah actuelle. – ⟦Abelméhula⟧, patrie d’Élisée, était dans la tribu d’Issachar, au sud de Bethsan, sur la route qui conduit de l’extrémité occidentale du lac de Génésareth à Sichem. – ⟦Tebbath⟧, localité inconnue."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "* ⟦Emparez-vous des eaux, des gués⟧. Il n’y avait sur le Jourdain ni ponts ni barques. Il fallait donc chercher nécessairement, pour le passer, les endroits où l’eau était peu profonde. – ⟦Jusqu’à Bethbéra⟧, peut-être le Bethabara de Jean, 1, 18."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Voir Psaumes, 82, 12 ; Isaïe, 10, 26. – ⟦Deux hommes⟧. Voir Juges, 8, 3. – ⟦Au rocher⟧, etc. ; c’est-à-dire que ce rocher et ce pressoir portèrent dans la suite, l’un et l’autre, le nom du prince qui y avait été tué. – * Le pressoir se composait d’une cuve supérieure et d’une cuve inférieure. Voir la note plus haut, 6, 11. Zeb s’était caché dans la cuve inférieure d’un pressoir et c’est là qu’il fut tué."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/8": {
+   "1": [
+    [
+     "",
+     "* Cet épisode est raconté par anticipation pour en finir d’un coup avec les Éphraïmites, dont l’auteur vient de faire connaître les exploits dans la prise d’Oreb et Zeb. Les plaintes des Éphraïmites ne peuvent avoir été exprimées que lorsque l’expédition fut finie."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Une grappe⟧, etc. Le sens est : La tribu d’Éphraïm ne vaut-elle pas mieux à elle seule que toute la famille des Abiézerites à laquelle j’appartiens ? ou bien encore : Ce que vous venez de faire ne vaut-il pas mieux que mon exploit ? J’ai commencé la guerre, et vous l’avez achevée."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Soccoth⟧, aujourd’hui Tell-Derala."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir Osée, 10, 14."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Les hommes⟧. Il est très probable que par ce mot il faut entendre les seuls personnages dont on vient de parler ; car si Gédéon avait voulu faire mourir tous les habitants de Soccoth, il n’aurait pas demandé les noms des principaux de la ville."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Le Seigneur vit !⟧ formule de serment que l’on rend assez ordinairement par ⟦vive le Seigneur !⟧ et qui équivaut à : ⟦Je jure que⟧."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Voir Psaumes, 82, 12. – ⟦Bulle⟧ ou ⟦petite boule⟧, était un ornement d’or, d’argent ou d’autre métal que portaient au cou les personnes aussi bien que les animaux. Le correspondant en hébreu est traduit dans la Vulgate par collier, cercles (⟦torques⟧), aux versets 26 de ce même chapitre, et par petite lune ou croissant (⟦lunulæ⟧), au chapitre 3, verset 18, d’Isaïe. – « L’usage d’orner le cou des chameaux n’est pas perdu, dit M. de Saulcy, et dans la Syrie, quand on rencontre de ces animaux harnachés, on est à peu près assuré d’avance qu’on leur verra un collier. Celui-ci est fréquemment formé de fils d’une petite coquille blanche du genre des porcelaines, et qui sert de monnaie sous le nom ⟦cauri⟧, sur toute la côte occidentale d’Afrique. Je ne puis affirmer positivement que j’aie rencontré des chameaux portant suspendu à leur collier un croissant de cuivre, je crois cependant bien me le rappeler. Ce que tout le monde sait aussi bien que moi, c’est que l’usage de ces croissants de cuivre s’est conservé dans le harnachement militaire de la cavalerie moderne."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦Mille sept cents sicles d’or⟧. Le sicle, du moins après la captivité, avait comme poids la valeur de 14 grammes 20 ; 1 700 sicles équivalaient donc à 24 kilogrammes 140 grammes. Avec ce poids, Gédéon fit sans doute fabriquer non seulement un éphod mais plusieurs autres objets sacrés."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Voir sur l’⟦éphod⟧, ornement sacré, Exode, 28, 4."
+    ]
+   ],
+   "32": [
+    [
+     "",
+     "⟦Éphra de la famille⟧ ; c’est-à-dire qui appartenait à la famille."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Baal⟧. Voir la note sur Juges, 6, 25."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/9": {
+   "1": [
+    [
+     "",
+     "* ⟦À Sichem⟧. Voir la note sur Genèse, 12, 6."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le mot ⟦sicle⟧ est ici comme en bien d’autres endroits, sous-entendu, pour son poids et sa valeur. – * ⟦Soixante-dix sicles⟧ d’argent font près d’un kilogramme. – ⟦Baalberith⟧, le baal de l’alliance. Voir la note sur Juges, 6, 25."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* Le mont Garizim est coupé dans le bas par une ligne de rochers blancs à pic. À un endroit, devant Sichem, le rocher s’avance en forme de triangle. Au-dessous, dans le roc, il y a des cavernes. C’est sur ce rocher triangulaire que Joatham prononça son apologue."
+    ],
+    [
+     "",
+     "* Cette fable rappelle celle des membres et de l’estomac que Ménénius Agrippa adressa au peuple romain révolté, Tite-Live, II, 30 ; La Fontaine, I., fable II."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Qui réjouit Dieu⟧ ; expression figurée, qui doit se prendre dans le même sens que, l’odeur des victimes est une odeur agréable au Seigneur, que les parfums le récréent. D’ailleurs il est probable qu’au lieu de ⟦Dieu⟧, il faut ⟦les dieux⟧, comme le porte la Vulgate elle-même dans le passage parallèle (verset 9). Alors Joatham a très bien pu se servir de cette expression, puisque les païens auxquels il parlait, croyaient que leurs dieux prenaient réellement plaisir à la fumée des victimes et à l’odeur de leurs parfums et de leurs libations."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Est-ce justement⟧, etc. ; littér. ⟦si justement⟧, voir Juges, 5, 8."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦Qui a livré⟧, etc. ; c’est-à-dire qui a exposé sa vie."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "* ⟦Béra⟧, dans la tribu de Juda, selon les uns ; Béeroth, dans la tribu de Benjamin, selon les autres."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Au sommet des montagnes d’Hébal et de Garizim."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "⟦Sur les hommes d’Hémor⟧ ; sur la famille d’Hémor."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦Ils attaquent la ville contre toi⟧ ; c’est-à-dire ils pressent la ville de se déclarer contre toi ; ou bien ils s’y fortifient pour résister contre toi."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "⟦Le chêne⟧ ; probablement celui dont il est parlé au verset 6."
+    ]
+   ],
+   "41": [
+    [
+     "",
+     "* ⟦Ruma⟧, probablement l’el-Arma d’aujourd’hui."
+    ]
+   ],
+   "45": [
+    [
+     "",
+     "Le sel jeté en grande quantité dans un terrain le rend stérile. C’est pour cela que l’Écriture dit ⟦une terre de sel, une terre salée⟧, pour désigner une terre stérile. Les auteurs profanes emploient quelquefois la même locution."
+    ]
+   ],
+   "46": [
+    [
+     "",
+     "⟦Berith⟧ en hébreu signifie ⟦pacte, alliance⟧."
+    ]
+   ],
+   "50": [
+    [
+     "",
+     "* Thébès, aujourd’hui Tûbas, était sur la route qui conduit de Sichem à Bethsan, à quatre heures de marche de Sichem, au nord-est."
+    ]
+   ],
+   "53": [
+    [
+     "",
+     "Voir 2 Rois, 11, 21."
+    ]
+   ],
+   "54": [
+    [
+     "",
+     "Voir 1 Rois, 31, 4 ; 1 Paralipomènes, 10, 4. – L’histoire profane loue quelques serviteurs qui ont rendu un pareil service à leurs maîtres ; tandis que David fit mourir l’Amalécite, qui se vantait de l’avoir rendu à Saül sur son instante prière. Le christianisme condamne également celui qui demande ce service et celui qui le rend. – * Une mort comme celle d’Abimélech, reçue de la main d’une femme, était considérée comme particulièrement ignominieuse. Voir 2 Rois, 11, 21."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/10": {
+   "1": [
+    [
+     "",
+     "⟦Samir de la montagne⟧ ; pour Samir, dans la montagne."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Jaïr Galaadite⟧. Comparer à Nombres, 26, 29."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Qui montaient⟧, etc. Voir Juges, 5, 10. – * ⟦Havoth-Jaïr⟧, dans le pays d’Argob. Voir Deutéronome, 3, 4."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Camon⟧, dans le pays de Galaad."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "* ⟦Les Baalim⟧. Voir la note sur Juges, 6, 25."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "* ⟦Maspha⟧ de Galaad, au nord-est de Jabès-Galaad."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/11": {
+   "3": [
+    [
+     "",
+     "* ⟦La terre de Tob⟧. Elle est inconnue, mais elle était probablement située sur les confins du royaume des Ammonites, même si elle n’en faisait pas partie."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Voir Genèse, 26, 27."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "⟦Jephté dit⟧, etc. il renouvela les assurances que les princes de Galaad lui avaient données, et, de son côté, il prit solennellement Dieu à témoin de la fidélité avec laquelle il tiendrait ses engagements."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Voir Nombres, 21, 24. – * ⟦Arnon⟧, rivière qui forme la frontière septentrionale de Moab, voir verset 18, et se jette dans la mer Morte après un cours de 75 kilomètres. – ⟦Jaboc⟧. Voir la note sur Genèse, 32, 22."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "* ⟦Cadès⟧. Voir Nombres, 20, 1."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Voir Nombres, 20, 14."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Nombres, 21, 13."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Jusqu’au fleuve⟧ ; c’est-à-dire jusqu’au Jourdain. ⟦Hésébon⟧. Voir Nombres, 21, 25."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Chamos ton dieu⟧. Voir la note sur 3 Rois, 11, 7. – ⟦Ton dieu⟧. Les Israélites n’attribuent qu’à leur Dieu unique une véritable divinité : ils traitent de faux dieux tous ceux qu’adorent les nations étrangères. Quand Jephté dit Chamos, ton Dieu, il parle le langage diplomatique. Cette expression n’est donc pas une profession de foi et ne prouve pas que Jephté croyait à la divinité de Chamos. Elle prouve seulement que le juge d’Israël voulait parler au roi des Ammonites un langage qui lui fût agréable, afin d’en obtenir la paix qu’il sollicitait."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Voir Nombres, 22, 2."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "* ⟦À Hésébon⟧. Voir Nombres, 21, 25. – ⟦À Aroer⟧, sur l’Arnon, qui formait la frontière méridionale du royaume de Séhon."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Contre le sentiment de tous les anciens, plusieurs interprètes modernes prétendent que la fille de Jephté ne fut pas réellement immolée, mais seulement consacrée au service du sanctuaire. Quelque opinion qu’on adopte, on ne peut rien conclure contre la divinité de la religion des Hébreux. Car le vœu de Jephté est un fait qui lui est entièrement personnel. Il n’était pas commandé par la loi, puisque la loi au contraire défendait si expressément le sacrifice de victimes humaines. C’est un fait isolé, et auquel le grand prêtre et la majorité du peuple ne prirent aucune part."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Depuis Aroer⟧, non pas probablement Aroer sur l’Arnon, mais Aroer de Gad, à l’est de Rabbath-Ammon, ⟦jusqu’à l’entrée de Mennith⟧, au sud, ⟦et jusqu’à Abel, qui est plantée de vignes⟧ ou Abel-Keramim, sur la route qui va d’Aroer à Bosra."
+    ]
+   ],
+   "35": [
+    [
+     "",
+     "⟦J’ai ouvert ma bouche au Seigneur⟧ ; j’ai prononcé un vœu fait au Seigneur."
+    ]
+   ],
+   "37": [
+    [
+     "",
+     "On regardait comme un malheur de mourir sans laisser de postérité."
+    ]
+   ],
+   "40": [
+    [
+     "",
+     "⟦Après le cours d’une année⟧ ; c’est-à-dire chaque année."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/12": {
+   "3": [
+    [
+     "",
+     "⟦J’ai mis mon âme⟧, etc. ; hébraïsme, pour ⟦j’ai exposé ma vie⟧."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Ne pouvant pas exprimer⟧, etc. ; c’est-à-dire, ne pouvant pas exprimer le mot ⟦schibboleth⟧, qui signifie ⟦épi⟧, en prononçant comme il faut la lettre ⟦sch⟧ ; car, en hébreu, ces trois caractères ne forment qu’une seule lettre ou articulation. Remarquons que les Éphrathéens n’étaient pas tués parce qu’ils ne savaient pas prononcer le mot ⟦schibboleth⟧, mais parce qu’ils étaient des ennemis de guerre, et d’une guerre injuste faite à Jephté et aux Israélites, leurs frères. La prononciation de ce mot était seulement une marque à laquelle on reconnaissait s’ils disaient vrai, quand ils niaient qu’ils fussent Éphrathéens."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "* ⟦Galaad⟧ ou Maspha de Galaad."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Pharathonite⟧ ; de Pharathon. Voir verset 15."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/13": {
+   "1": [
+    [
+     "",
+     "Voir Juges, 10, 6. – * ⟦Aux mains des Philistins⟧. Les Philistins étaient originaires de Crète et avaient émigré de la ville de Caphtor ou Cydonia. Ils formaient une grande confédération qui, sous Ramsès III, roi d’Égypte, avait envahi la Syrie. Ramsès III les battit et en établit les restes dans le pays qui prit depuis leur nom. À la fin de la XXe dynastie égyptienne, profitant de la faiblesse des pharaons, ils devinrent seuls maîtres de toute la riche plaine de la Séphéla. Ils possédèrent ainsi, près de la Méditerranée, trois villes, Gaza au sud, Azot au nord, Ascalon au centre. Dans l’intérieur des terres, ils avaient aussi deux autres villes principales, Geth et Accaron. Ces cinq villes, encore aujourd’hui subsistantes, Geth exceptée, étaient les chefs-lieux de cinq principautés puissantes, gouvernées par cinq ⟦seranim⟧ ou princes confédérés. C’est du nom des Philistins que les Égyptiens et les Grecs, qui les connurent avant les habitants de l’intérieur des terres, tirèrent la dénomination de Palestine, sous laquelle la terre de Chanaan est encore aujourd’hui désignée."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦De Saraa⟧. Saraa est actuellement un village de trois cents habitants, qui a gardé son ancien nom, à peine modifié sous la forme Sar’ah. Il est placé sur une colline en forme de pain de sucre, à l’entrée d’une vallée. Les flancs de la colline sont percés de grottes sépulcrales. Une source est à peu de distance, au-dessous du village."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Voir Genèse, 16, 11 ; 1 Rois, 1, 20 ; Luc, 1, 31. – Les grâces que Dieu a accordées à Samson et les faveurs qu’il lui a faites n’avaient pas pour objet de le récompenser de sa vertu, mais de protéger et de défendre son peuple contre la tyrannie et l’oppression de ses ennemis."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Voir Nombres, 6, 3-4."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Nazaréen de Dieu⟧ ; c’est-à-dire consacré à Dieu en qualité de nazaréen."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦L’homme de Dieu⟧. C’est ainsi que porte l’hébreu. Il paraît que Manué et sa femme avaient déjà une connaissance quelconque de cet homme de Dieu : c’est du moins ce que prouve l’article déterminatif que l’écrivain sacré affecte d’employer ici."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Que ta femme s’abstienne⟧, etc. Les verbes de ces deux versets étant au féminin en hébreu, ne peuvent avoir pour sujet que la mère de Samson, et non Samson lui-même."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "* ⟦Un chevreau⟧. Voir la note sur 1 Rois, 16, 20."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Voir Genèse, 32, 29."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "⟦Sur le rocher⟧, qui se trouvait à l’endroit même de la campagne où était Manué."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "⟦Nous mourrons de mort⟧ ; hébraïsme pour : ⟦nous mourrons infailliblement⟧."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "⟦Samson⟧, en hébreu ⟦Schismchôn⟧, paraît être un diminutif de ⟦schémesch⟧, soleil."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/14": {
+   "1": [
+    [
+     "",
+     "* ⟦À Thamnatha⟧. Thamnatha, aujourd’hui Tibnéh. Tibnéh n’est plus qu’un monceau de ruines, éparses sur les flancs d’une colline hérissée de hautes herbes, de chardons et de lentisques. Une partie de ses débris a été transportée plus loin et a servi à bâtir le village actuel d’el-Bridje. Elle a perdu maintenant ses riches vignobles. De gros blocs de pierres, disséminés aux alentours, sont, avec ces vieux décombres, rongés et couverts de lichens, le seul souvenir qui nous reste de Thamnatha. – Samson ⟦descendit⟧. On a fait une difficulté contre ce verset, parce qu’il y est dit que Samson ⟦descendit⟧ de Saraa à Thamnatha, mais cette expression est exacte. « Il fallait descendre, ce qui est effectivement vrai, le village actuel de Saraa étant situé sur une colline plus élevée que Tibnéh. » dit M. Guérin."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "* ⟦Une femme d’entre les Philistins⟧. Du temps de Samson, Thamnatha était au pouvoir des Philistins. Du moins les Philistins y habitaient-ils en nombre et y agissaient-ils en maîtres."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Parut le petit d’un lion⟧. Thamnatha est à une heure à l’ouest de Bethsamès. Ce fut en descendant de Bethsamès à Thamnatha, peut-être dans la gorge même, près du torrent qu’il avait à traverser, que Samson rencontra et tua le lionceau. C’est aussi dans ce massif montueux qu’il prit plus tard les trois cents chacals avec lesquels il brûla les blés des Philistins. Ces lieux abondaient autrefois en bêtes fauves, comme l’attestent les noms que portaient les villages des alentours, Lebaoth ou les lionnes, Saalbim ou les chacals."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦L’Esprit du Seigneur⟧ ne signifie pas ici ⟦l’inspiration divine⟧, ou ⟦l’amour de la vertu⟧, mais cet esprit de force dont le Seigneur remplit Samson pour combattre et vaincre les Philistins, qui étaient les ennemis d’Israël. L’Écriture elle-même nous apprend que la force de Samson n’était pas naturelle, mais qu’elle lui était donnée de Dieu d’une manière miraculeuse, bien qu’il y ait eu des hommes doués d’une force de corps prodigieuse."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Et après quelques jours⟧, etc. « On sait que les abeilles fuient les cadavres, mais elles ne fuient pas les ossements desséchés. L’expression ⟦après quelques jours⟧ est plus d’une fois employée dans la Sainte Écriture pour désigner un espace de temps considérable et même quelques années. Samson peut être resté plusieurs mois fiancé avec la jeune fille, qui était peut-être encore trop jeune. Hérodote, V, 114, raconte que les abeilles firent du miel dans le crâne d’Onésilos, tyran de l’île de Cypre, dont la tête avait été suspendue par les habitants d’Amathonte. » (Stolberg.) – Les bois de Palestine sont remplis d’innombrables essaims d’abeilles sauvages qui n’habitent pas seulement des creux d’arbres, mais rassemblent aussi, faute d’autres places, leurs provisions de miel dans les fentes des rochers et dans les cavernes souterraines, sans autre but que de s’abriter à leur ombre."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "C’était anciennement la coutume de donner à l’époux, pour l’accompagner, un certain nombre plus ou moins considérable de jeunes hommes. Les Grecs les appelaient ⟦paranymphes⟧. Ce sont probablement ceux que l’Évangile désigne sous le nom d’⟦amis de l’époux⟧."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "* ⟦Pendant les sept jours du festin⟧. Les fêtes qui accompagnaient les mariages duraient une semaine entière et on les égayait par toute espèce de divertissement."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* Le goût des Orientaux pour les énigmes et les jeux de mots est un des traits saillants de leur caractère."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* Ascalon, l’une des cinq grandes villes des Philistins, sur la Méditerranée, au nord de Gaza et au sud d’Azot, dans une position très forte et très fertile."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/15": {
+   "1": [
+    [
+     "",
+     "* ⟦Il lui apporta un chevreau⟧. Voir la note sur 1 Rois, 16, 20."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "⟦Il n’y aura plus⟧, etc. ; c’est-à-dire je ne serai point coupable envers les Philistins."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Les ⟦renards⟧ dont il est ici question sont les ⟦schacals⟧, espèce d’animaux qui tiennent le milieu entre le renard ordinaire, le chien et le loup. On les rencontre par troupes dans la Palestine ; ils cherchent la société des hommes, et se laissent prendre facilement."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "* ⟦Dans les moissons des Philistins⟧. Les cinq villes des Philistins étaient situées dans une vaste plaine que le texte hébreu appelle ⟦Séphéla⟧ ou le ⟦pays bas⟧. Sur le rivage de la mer Méditerranée s’étend une large bande de sable stérile, mais tout le reste de la plaine n’est qu’un immense champ de blé, d’un rapport merveilleux, parsemé çà et là de légers mamelons, couverts de jardins verdoyants et de riches vergers."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "On met souvent la jambe sur la cuisse, quand on est pensif, inquiet, interdit. L’hébreu porte : ⟦Et il les frappa jambe sur cuisse⟧ ; ce qui peut être une expression proverbiale désignant une défaite entière. – * ⟦Dans la caverne du rocher d’Étam⟧. Cette caverne était probablement une des nombreuses excavations qu’on trouve à l’extrémité orientale de la plaine de la Séphéla, dans les derniers contreforts des montagnes de Juda, vers Lekiéh et Deir-Dubban."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦À l’odeur du feu⟧ ; aux approches, au moindre contact du feu."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Fontaine de l’invoquant⟧. Elle ne devait pas être éloignée d’Étam."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/16": {
+   "1": [
+    [
+     "",
+     "* ⟦Gaza⟧. Voir Josué, 10, 41."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "* ⟦Il prit les deux battants de la porte avec ses poteaux et son verrou⟧. « Les portes des villes sont ordinairement cintrées ; elles sont gardées et fermées la nuit. Elles sont larges, massives, à deux battants (voir Isaïe, 45, 1), construites en bois solide et bardées de fer (voir Actes des Apôtres, 12, 10). Une forte barre de fer, formant crochet à l’une de ses extrémités, est suspendue à un lourd anneau de même métal, fixé à un fort montant solidement encastré dans la muraille de chaque côté de la porte. Quand la porte est fermée, le crochet des arcs-boutants entre dans un anneau de fer, attaché derrière chaque battant, de sorte que la porte est capable de résister à une forte pression venant du dehors. La serrure est massive, de fer travaillé, et la clef à longue poignée, fort lourde, est portée à la ceinture par le gardien de la porte ou suspendue à un clou dans le petit appartement qui est tout près. Il fallut la force de Samson, pour arracher les portes de Gaza de leurs gonds, avec les deux montants, barre et tout, et les porter au sommet de la colline qui regarde Hébron. Une tour, quelquefois deux, flanquent la porte. Des bancs sont fixés de chaque côté de l’entrée et souvent occupés par des gardes qui vivent dans des appartements ouvrant sur le porche. Ce porche est le rendez-vous favori des habitants, spécialement des plus riches, qui y sont attirés par la brise fraîche qui souffle à travers la porte ombragée, et par la distraction qu’ils trouvent à voir aller et venir constamment hommes et bêtes… Les juges et même le gouverneur se rendent souvent en ce lieu pour régler les affaires les plus importantes : les causes civiles et criminelles y sont souvent discutées et jugées… Les portes de la ville sont fermées au coucher du soleil ou bientôt après. Quelques-unes d’entre elles ont, dans un de leurs battants, une petite porte, qui demeure ouverte une heure ou même plus après le coucher du soleil, pour permettre aux piétons accidentellement en retard d’entrer dans la ville ou d’en sortir. On peut la faire ouvrir aussi plus tard, moyennant un backschisch. Mais les animaux doivent rester dehors et les voyageurs attardés sont ainsi fréquemment forcés de camper hors des murs, quand ils n’arrivent pas à la porte avant le coucher du soleil. » (Van Lennep.) – ⟦Hébron⟧. Voir la note sur Genèse, 13, 18."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦La vallée de Sorec⟧. La vallée qui sépare Bethsamès de Saraa est très probablement la vallée qu’habitait Dalila. Les plants de vigne de la vallée de Sorec étaient les plus célèbres de la Palestine."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦Pièces⟧ ; c’est-à-dire sicles. Voir Genèse, 45, 22."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Si tu entrelaces⟧, etc. Pour bien comprendre la fin de ce verset, il faut supposer que Samson partageait ordinairement ses cheveux en sept tresses, et qu’il était alors couché par terre auprès de Dalila, qui faisait de la toile sur son métier. Quant au clou que le texte hébreu détermine par l’article, c’était probablement le principal parmi ceux qui servaient à soutenir le métier."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Ils lui firent tourner la meule⟧. On ne peut imaginer d’occupation plus fastidieuse et plus fatigante. Aussi celui qui était obligé de s’y livrer était considéré comme la plus malheureuse des créatures, et chez les peuples anciens, on condamnait souvent les captifs à tourner la meule, comme Samson. Il est donc impossible de rien concevoir de plus humiliant pour le héros israélite que cette besogne de femme et d’esclave. Sur le moulin à bras, voir la note sur Deutéronome, 24, 6."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "* ⟦Dagon leur dieu⟧. Dagon était le dieu principal des Philistins. Sur cette idole, voir la note sur 1 Rois, 5, 2."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "⟦Jouait⟧ en chantant et en dansant, pour les amuser, selon l’usage de ce temps-là. – * La description suivante de Shaw permet de se rendre bien compte des faits racontés ici : « Il y a dans ce pays-ci [en Afrique] plusieurs palais et Don-wânas, comme ils appellent les cours de justice, qui sont bâtis [comme les anciens enclos sacrés] lesquels étaient entourés les uns en partie seulement, les autres tout à fait, de bâtiments avec des cloîtres par-dessus. Les jours de fête, on couvre la place de sable, afin que les pello-waan ou lutteurs ne se fassent point de mal en tombant, pendant que les toits des cloîtres d’alentour fourmillent de spectateurs. J’ai souvent vu à Alger, plusieurs centaines de personnes dans ces sortes d’occasions sur le toit du palais du Dey qui, de même que plusieurs autres grands édifices, a un cloître avancé qui ressemble à un grand appentis, n’étant soutenu dans le milieu ou sur le devant que par un ou deux piliers. C’est dans de semblables bâtiments ouverts, que les bachas, les cadis et les autres grands officiers s’assemblent et s’asseyent au milieu de leurs gardes et de leurs conseillers, pour administrer la justice et pour régler les affaires publiques de leur province. Ils y font aussi des festins, comme les principaux d’entre les Philistins en faisaient dans le temple de Dagon. De sorte qu’en supposant que ce temple était construit à peu près comme les bâtiments dont je viens de parler, il est aisé de concevoir comment Samson, en faisant tomber les piliers qui soutenaient le cloître, le renversa, « et tua plus de Philistins en sa mort qu’il n’en avait fait mourir en sa vie. »"
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Je tire une seule vengeance ; je me venge en une seule fois du mal qu’ils m’ont fait en m’arrachant les deux yeux."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "* ⟦Esthaol⟧, aujourd’hui Aschoua. – ⟦Dans le sépulcre⟧ dont l’oualy (⟦tombeau⟧) de Scheikh Gherib actuel, occupe probablement l’emplacement."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/17": {
+   "5": [
+    [
+     "",
+     "⟦Il remplit la main⟧, etc. Voir, sur le sens de cette expression, Nombres, 3, 3. – * ⟦Il fit un éphod⟧. Voir Exode, 28, 4. – ⟦C’est-à-dire un vêtement sacerdotal et des idoles⟧. Cette explication est ajoutée au texte original dans notre Vulgate."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "⟦Par sa parenté⟧ ; du côté de sa mère ; c’est-à-dire, qu’il appartenait à la tribu de Juda par sa mère ; car par son père il était de la race de Lévi. Ainsi l’écrivain sacré fait ici cette remarque dans le but d’expliquer pourquoi il demeurait à Bethléhem, ville de la tribu de Juda, laquelle n’était pas du nombre des villes assignées aux Lévites. Au lieu de ⟦par sa parenté⟧, l’hébreu, plus explicite, dit : ⟦de la famille de Juda⟧."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/18": {
+   "7": [
+    [
+     "",
+     "⟦À Laïs⟧. Voir verset 27. – ⟦Sidon⟧, capitale de la Phénicie, avant Tyr ; port de mer sur la Méditerranée."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦À Saraa⟧. Voir Juges, 13, 2. – ⟦À Esthaol⟧. Voir Juges, 16, 31."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "* ⟦Cariathiarim⟧, la ville des fourrés, probablement aujourd’hui Érma, entre les hautes montagnes de Juda et les collines plus basses."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "* ⟦Un éphod⟧. Voir la note sur Exode, 28, 4."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "* ⟦Laïs⟧. Ville de la frontière septentrionale de la Palestine, à une des sources du Jourdain ; aujourd’hui Tell el-Kadi. Il n’y a actuellement qu’un moulin."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "* ⟦Rohob⟧ n’est connu que vaguement d’après l’indication donnée ici. Il était au sud d’Émath, sur la route de cette ville."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "⟦Fils de Gersam⟧ ; c’est-à-dire petit-fils ou descendant ; car le mot fils en hébreu est susceptible de ces différentes significations."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "⟦La maison de Dieu⟧, signifie le saint tabernacle. – * ⟦Fut à Silo⟧. Voir la note sur Josué, 18, 1."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/19": {
+   "1": [
+    [
+     "",
+     "Bethléhem. Voir Ruth, 1, 1."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "* ⟦Gabaa⟧, aujourd’hui Tuleil el-Fûl."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦À la maison de Dieu⟧ ; auprès du saint tabernacle, qui est à Silo ; ou bien à Silo où est le tabernacle ; car quelquefois Silo elle-même est appelée maison de Dieu. Voir Juges, 20, 18."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Par l’expression, ⟦votre servante⟧, le Lévite désigne sa propre femme."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Voir Genèse, 19, 5. – ⟦Sans joug⟧ ; c’est-à-dire ne pouvant supporter aucun joug, indisciplinés, indomptables. Selon l’étymologie, ⟦Bélial⟧ signifie ⟦sans utilité, vaurien⟧. Compar. notre note sur 2 Corinthiens, 6, 15."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "⟦Le glaive⟧ ; l’hébreu porte, ⟦le couteau⟧. – ⟦Dans tous les confins⟧ ; dans tous les lieux occupés par les enfants d’Israël ; c’est-à-dire qu’il envoya une part dans chacune des tribus d’Israël."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/20": {
+   "1": [
+    [
+     "",
+     "Voir Osée, 9, 9. – ⟦Depuis Dan jusqu’à Bersabée⟧ ; depuis une extrémité du pays jusqu’à l’autre ; Dan étant située à l’extrémité septentrionale de la terre de Chanaan, et Bersabée à l’extrémité méridionale. – ⟦La terre de Galaad⟧ ; expression elliptique pour ⟦les habitants de la terre de Galaad⟧ ; ce qui veut dire ici la tribu qui était au-delà du Jourdain. – Le peuple d’Israël s’assembla souvent à Maspha, et on lit dans le premier livre des Machabées (3, 46) que cette ville était un lieu de prières."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Les chefs du peuple⟧ ; littér. : ⟦les angles du peuple⟧ ; ceux qui étaient comme les pierres angulaires qui soutenaient tout l’édifice de la nation. Cette métaphore est souvent employée dans l’Écriture."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "* ⟦Gabaa⟧. Voir Juges, 19, 12."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "* ⟦À Silo⟧. Voir Josué, 18, 1."
+    ],
+    [
+     "",
+     "* ⟦À Silo⟧. Silo est mis ici par erreur ; il s’agit de Béthel."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "* ⟦Béthel⟧. Voir Genèse, 12, 8."
+    ]
+   ],
+   "33": [
+    [
+     "",
+     "* ⟦Baalthamar⟧, ville de la tribu de Benjamin, dans les environs de Gabaa."
+    ]
+   ],
+   "34": [
+    [
+     "",
+     "⟦Choisis⟧. Ce mot se lit dans l’hébreu, et il est nécessaire pour donner le véritable sens de la phrase."
+    ]
+   ],
+   "47": [
+    [
+     "",
+     "* ⟦Au rocher de Remmon⟧, à 15 milles romains au nord de Jérusalem, d’après Eusèbe."
+    ]
+   ]
+  },
+  "commentary/vigouroux/jg/21": {
+   "1": [
+    [
+     "",
+     "* ⟦Jurèrent aussi à Maspha⟧ ; ce mot aussi de la Vulgate donne au prétérit jurèrent le sens du plus-que-parfait qui se trouve dans le texte original, et qui rattache ainsi ce serment à l’assemblée que les Israélites avaient tenue à Maspha. Voir Juges, 20."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Leur frère Benjamin⟧ ; c’est-à-dire leurs frères de la tribu de Benjamin. Ici, comme souvent ailleurs, le fondateur de la tribu se prend pour la tribu elle-même."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "* ⟦Jabès-Galaad⟧, ville de Galaad, dans le voisinage de Pella. La situation exacte de cette ville n’est pas connue. Peut-être était-elle située à Ed-Deir, près de l’ouadi Yabès, à cinq heures de marche au sud-est de Bethsan."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Voir Nombres, 31, 17-18."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Sont tombées à la fois⟧, sous les coups du glaive. Voir les versets 10 et 11."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "* ⟦Béthel⟧. Voir Genèse, 12, 8. – ⟦Lébona⟧, ville au nord de Silo."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "* ⟦Cachez-vous dans les vignes⟧. Les vignes qui, du temps de Josué et des Juges, étaient aux environs de Silo, ont aujourd’hui disparu. Avec la ruine du village, la désolation s’est répandue sur les collines d’alentour."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "⟦Rebâtissant⟧. C’est le sens qu’exige l’article qui se trouve en hébreu devant le mot villes. Les villes dont il est ici question existaient déjà ; et d’ailleurs, comme nous l’avons remarqué dans un autre endroit (voir Nombres, 32, 34), le verbe hébreu bâtir, signifie souvent par extension ⟦rebâtir, reconstruire, restaurer, embellir son édifice⟧."
+    ]
+   ]
+  }
+ }
+}

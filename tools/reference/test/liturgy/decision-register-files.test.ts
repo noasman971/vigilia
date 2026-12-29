@@ -3,10 +3,10 @@
 // chose ; chaque point de décision écrit a son test sans base, qui exerce chacune de ses options (deux
 // sens ; la seule, `do`, pour une confirmation) ; tous les points sont écrits (lot P15) et chaque entrée
 // de la phase 2 à deux options ou plus a son exemple dans les tests avec la base de la CLI ;
-// `decisionDisagreements` de liturgy-expected-counts.json compte chaque décision à jours de désaccord,
-// au nombre du registre. Ces contrôles lisent le texte des fichiers : ils approchent ce qu'un test
+// `decisionDisagreements` de liturgy-expected-counts.json compte chaque décision du calendrier et de la
+// messe à jours de désaccord, au nombre du registre ; celles des heures (phase 5) ont leur test avec la base. Ces contrôles lisent le texte des fichiers : ils approchent ce qu'un test
 // exerce, sans l'exécuter. Dossier de validation : `validation-dossier-files.test.ts`.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REPOSITORY_ROOT } from '@vigilia/content-builder';
@@ -17,10 +17,13 @@ import {
   formatDoSourceCitation,
   formatRubricCitation,
   hasDecisionPoint,
+  isDecisionOfTheHours,
   type DaySet,
   type RubricDecision,
   type RubricDecisionId,
 } from '@vigilia/liturgy-engine';
+// Par le chemin : cette liste d'attente n'est pas dans l'index du moteur.
+import { DECISION_POINTS_NOT_MEASURED } from '../../../../packages/liturgy-engine/src/rubric-decisions/decision-points-pending.ts';
 import {
   DECISION_MARKDOWN_FIELDS,
   readDecisionRegisterMarkdown,
@@ -33,6 +36,7 @@ import { LITURGY_EXPECTED_COUNTS_PATH } from '../../src/liturgy/oracle-paths.ts'
 const MARKDOWN = readDecisionRegisterMarkdown(join(REPOSITORY_ROOT, 'docs', 'decisions-rubriques.md'));
 const DECISIONS: readonly RubricDecision[] = RUBRIC_DECISIONS;
 const ENGINE_TESTS = join(REPOSITORY_ROOT, 'packages', 'liturgy-engine', 'test', 'rubric-decisions');
+const ENGINE_SOURCES = join(REPOSITORY_ROOT, 'packages', 'liturgy-engine', 'src');
 const CLI_EXAMPLES = join(
   REPOSITORY_ROOT,
   'packages',
@@ -192,6 +196,38 @@ describe('registre : docs/decisions-rubriques.md et decision-register.ts', () =>
   });
 });
 
+/**
+ * Décision nommée par un appel : « applyDecision('id', … », « decideWithTrace('id', … », « confirmWithTrace(… », avec ou
+ * sans types entre chevrons (« applyDecision<'id', T>('id', … »).
+ */
+const DECISION_CALL = /\b(?:applyDecision|decideWithTrace|confirmWithTrace)(?:<[^()]*>)?\(\s*'(\w+)'/gu;
+
+/** Décisions que le code du moteur consulte, d'après son texte. */
+function listConsultedDecisions(): readonly string[] {
+  const files = readdirSync(ENGINE_SOURCES, { recursive: true, encoding: 'utf8' });
+  const ids = files
+    .filter((file) => file.endsWith('.ts'))
+    .flatMap((file) => [...readFileSync(join(ENGINE_SOURCES, file), 'utf8').matchAll(DECISION_CALL)])
+    .map((match) => match[1]!);
+  return [...new Set(ids)].sort();
+}
+
+describe('décisions que le moteur consulte', () => {
+  const consulted = listConsultedDecisions();
+  const isDeclared = (id: string) => hasDecisionPoint(id as RubricDecisionId);
+  const notMeasured: readonly string[] = DECISION_POINTS_NOT_MEASURED;
+
+  it('chacune est dite « point écrit », ou « écrit, pas encore mesuré »', () => {
+    expect(consulted.length).toBeGreaterThan(30);
+    expect(consulted.filter((id) => !isDeclared(id) && !notMeasured.includes(id))).toEqual([]);
+  });
+
+  it('« pas encore mesuré » : consultée, pas déjà dite écrite, et son test sans base est là', () => {
+    expect(notMeasured.filter((id) => !consulted.includes(id) || isDeclared(id))).toEqual([]);
+    expect(notMeasured.filter((id) => !existsSync(join(ENGINE_TESTS, `${id}.test.ts`)))).toEqual([]);
+  });
+});
+
 describe('tests des points de décision', () => {
   it('chaque point de décision écrit a son test sans base (<id>.test.ts)', () => {
     const missing = DECISIONS.filter((decision) => hasDecisionPoint(decision.id as RubricDecisionId))
@@ -261,10 +297,15 @@ describe('tests des points de décision', () => {
 describe('jours de désaccord mesurés (liturgy-expected-counts.json)', () => {
   const measured = readLiturgyExpectedCounts(LITURGY_EXPECTED_COUNTS_PATH).decisionDisagreements;
 
-  it('decisionDisagreements compte chaque décision à point écrit et à jours de désaccord, et elles seules', () => {
-    const expected = DECISIONS.filter(
-      (decision) => hasDecisionPoint(decision.id as RubricDecisionId) && decision.disagreesOn !== null,
-    ).map((decision) => decision.id);
+  // Les décisions des heures de l'office n'y sont pas : le calendrier et la messe ne les consultent jamais. Leurs jours
+  // sont vérifiés avec la base (packages/liturgy-cli/test-content/hour-decision-days.test.ts).
+  it('decisionDisagreements compte chaque décision du calendrier ou de la messe à jours de désaccord, et elles seules', () => {
+    const expected = DECISIONS.filter(({ id }) => {
+      const decisionId = id as RubricDecisionId;
+      return hasDecisionPoint(decisionId) && !isDecisionOfTheHours(decisionId);
+    })
+      .filter((decision) => decision.disagreesOn !== null)
+      .map((decision) => decision.id);
     expect(Object.keys(measured).sort()).toEqual([...expected].sort());
   });
 

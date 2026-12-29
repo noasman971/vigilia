@@ -1,0 +1,12 @@
+{
+  "id": "eglises-openstreetmap",
+  "name": "Lieux de la messe traditionnelle dans OpenStreetMap",
+  "authors": ["Contributeurs d'OpenStreetMap"],
+  "edition": "34 lieux dans 8 pays, sur 54 demandés ; 317 points de lieux écartés ; relevé du 28 décembre 2026.",
+  "url": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/)",
+  "rightsStatus": "licence_ouverte",
+  "proof": "https://www.openstreetmap.org/copyright : données sous ODbL 1.0, à condition de nommer OpenStreetMap et ses contributeurs. Mention dans l'app : « © les contributeurs d'OpenStreetMap », avec ce lien.",
+  "digitalFile": "Réponses de l'API Overpass, triées par règle (docs/eglises.md) par « npm run contenu:eglises ». Textes : content/private/bibliotheque/eglises-openstreetmap/, hors du dépôt. Ce dossier est la base dérivée, sous ODbL 1.0.",
+  "note": "Aucune église ajoutée ni ôtée à la main. Les lieux de la FSSPX et de ses amis sont écartés par règle : il n'en reste que des points sans nom, pour les écarter aussi des autres relevés. Un lieu dont rien ne dit la communauté reste dehors. Les listes de Tradiz, de La Porte Latine et du Latin Mass Directory n'ont pas de licence ouverte : rien n'en vient. Les adresses électroniques sont ôtées à l'assemblage de la bibliothèque."
+}

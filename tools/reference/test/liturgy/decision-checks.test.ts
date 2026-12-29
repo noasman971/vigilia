@@ -1,6 +1,10 @@
 // Contrôles de la comparaison qui lisent le registre des décisions (ADR 0008, sections 7.5 et 8.7).
 import { describe, expect, it } from 'vitest';
-import { RUBRIC_POLICY_IDS } from '@vigilia/liturgy-engine';
+import {
+  DECISION_POINTS_OF_THE_HOURS,
+  DECISION_POINTS_OUTSIDE_PHASE_2,
+  RUBRIC_POLICY_IDS,
+} from '@vigilia/liturgy-engine';
 import {
   categorizeAttribution,
   checkDisagreementDays,
@@ -278,8 +282,8 @@ const P10_DECISION_POINTS = [
 ] as const;
 
 describe('registre du moteur vu par la comparaison', () => {
-  it('62 décisions ; aux lots P09 à P14, quarante-neuf points de décision écrits : les 34 à disagreesOn non nul sont mesurées', () => {
-    expect(ENGINE_DECISION_REGISTER.size).toBe(62);
+  it('85 décisions ; quarante-neuf points de décision aux lots P09 à P14, un en phase 3 : les 35 à disagreesOn non nul sont mesurées', () => {
+    expect(ENGINE_DECISION_REGISTER.size).toBe(85);
     const written = [...ENGINE_DECISION_REGISTER.values()].filter((item) => item.hasDecisionPoint);
     expect(written.map((item) => item.id).sort()).toEqual(
       [
@@ -289,6 +293,7 @@ describe('registre du moteur vu par la comparaison', () => {
         ...P12_DECISION_POINTS,
         ...P13_DECISION_POINTS,
         ...P14_DECISION_POINTS,
+        ...DECISION_POINTS_OUTSIDE_PHASE_2,
       ].sort(),
     );
     const measurement = measureDecisionDisagreements(ENGINE_DECISION_REGISTER, new Map(), []);
@@ -317,13 +322,23 @@ describe('registre du moteur vu par la comparaison', () => {
         'sacredHeartColor',
         'dedicationFeasts',
         'trinityAndCorpusChristiColor',
+        ...DECISION_POINTS_OUTSIDE_PHASE_2,
       ].sort(),
     );
     expect(measurement.unmeasured).toEqual([]);
   });
 
-  it('--decision : refusé tant que le point de décision n’est pas écrit', () => {
-    // Entrée de la phase 5 : pas de point de décision avant sa phase.
+  it('décisions des heures : point écrit, mais jamais consulté par le calendrier ni par la messe', () => {
+    for (const id of DECISION_POINTS_OF_THE_HOURS) {
+      expect(ENGINE_DECISION_REGISTER.get(id)?.hasDecisionPoint, id).toBe(false);
+    }
+  });
+
+  it('--decision : refusé tant que le point de décision n’est pas écrit, ou s’il ne joue que dans les heures', () => {
+    // Entrée de la phase 5 : pas de point de décision avant son lot.
+    expect(describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'littleOfficeTeDeum', 'do')).toBe(
+      "littleOfficeTeDeum n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
+    );
     expect(
       describeDecisionOptionProblem(
         ENGINE_DECISION_REGISTER,
@@ -331,7 +346,7 @@ describe('registre du moteur vu par la comparaison', () => {
         'laudes-and-vespers',
       ),
     ).toBe(
-      "septemberEmberUnderMatthew n'a pas encore de point de décision dans le moteur : l'option n'aurait aucun effet",
+      "septemberEmberUnderMatthew ne joue que dans les heures de l'office : l'option ne changerait ni le calendrier ni la messe",
     );
     expect(
       describeDecisionOptionProblem(ENGINE_DECISION_REGISTER, 'roseVestments', 'violet-or-rose'),

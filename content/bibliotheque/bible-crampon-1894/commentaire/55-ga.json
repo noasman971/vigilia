@@ -1,0 +1,755 @@
+{
+ "documents": {
+  "commentary/crampon/ga": {
+   "introduction": [
+    "La contrée de l’Asie Mineure appelée d’abord Gallo-Grèce, ensuite Galatie, tirait son nom des Gaulois. Au IIIᵉ siècle avant J.-C., deux tribus de cette nation, les Trocmes ou Trocmiens et les Tolistoboges, unies à la tribu germaine des Tectosages, se précipitèrent, dit l’historien Justin, comme un essaim d’abeilles sur la Macédoine et la Grèce, puis passèrent en Asie, où elles reçurent du roi de Bithynie, Ni-comède, pour prix de services militaires, un territoire qu’elles agrandirent bientôt par leurs conquêtes. Ces tribus, au dire des anciens, étaient braves, passionnées pour la guerre et la liberté, mais d’un caractère turbulent et mobile. Vers la fin du IIᵉ siècle avant J.-C., les Galates subirent le joug de la domination romaine. On leur laissa leur constitution et leurs tétrarques, qui prirent ensuite le nom de rois. Le dernier de ces rois fut Amyntas. À sa mort, l’an 26 avant J.-C., la Galatie perdit tout à fait son indépendance. Fondue avec les territoires de la Lycaonie, de la Pisidie et de la Pamphylie en une seule province appelée de son nom, elle fit désormais partie de l’Empire et obéit à des proconsuls.",
+    "C’est seulement dans le cours de sa deuxième mission (⟦Act.⟧ xvi, 6) que S. Paul vint pour la première fois annoncer l’Évangile dans la Galatie proprement dite (⟦τὴν γαλατικὴν χώραν⟧), vers l’an 53. Il visita une seconde fois cette chrétienté lors de sa troisième mission (⟦Act.⟧ xviii, 23). Mais les ⟦Églises de Galatie⟧ auxquelles s’adresse notre lettre (⟦Gal.⟧ i, 2) semblent comprendre aussi les églises fondées par l’Apôtre dans la partie méridionale de la Galatie romaine – dans les provinces de Pisidie et de Lycaonie, – lors de son premier voyage apostolique (⟦Act.⟧ xiii, 14 ; xiv, 22).",
+    "Cette chrétienté comptait dans son sein un certain nombre de fidèles d’origine juive ; mais les païens convertis formaient la grande majorité de ses membres. Si nous trouvons dans la lettre tant d’explications allégoriques et de si fréquentes allusions à l’ancien Testament, c’est que l’Apôtre avait à réfuter des adversaires qui invoquaient l’autorité de Moïse et s’efforçaient d’amener les Galates aux pratiques du mosaïsme : il devait les suivre sur le terrain où ils s’étaient placés.",
+    "À cette époque, en effet, s’agitait dans l’Église une grave question, que le succès des prédications de Paul parmi les païens avait fait surgir. Nous devons la bien préciser. Il ne s’agissait pas de savoir s’il fallait admettre les gentils dans le royaume de Dieu, – sur ce point, tout le monde était depuis longtemps d’accord (⟦Act.⟧ x et xi), – mais de savoir à quelles conditions ils devaient y être admis. Est-il nécessaire de devenir juif pour devenir chrétien ? Faut-il passer par le judaïsme pour arriver à l’Évangile et avoir part aux bénédictions promises à Abraham ? Voilà le point du débat. Ceux qui soutenaient les droits de la vieille religion, devaient nécessairement imposer la circoncision aux païens ; car c’était par la circoncision seule qu’on pouvait être matériellement incorporé au peuple élu, devenir membre de la famille d’Abraham et héritier des promesses.",
+    "Le christianisme et le judaïsme combattaient ici pour leur existence. Si les païens entrent directement dans l’Église et y obtiennent, par la foi seule, le même rang et les mêmes privilèges que les Juifs eux-mêmes, Israël a perdu ses droits, il n’y a plus de judaïsme. D’un autre côté, si la circoncision est imposée aux nouveaux convertis, la foi en J.-C. est déclarée par là même insuffisante pour le salut, l’Évangile n’est plus qu’un accessoire du mosaïsme et l’œuvre de J.-C. a perdu sa valeur absolue.",
+    "Soumis au concile de Jérusalem (⟦Act. xv⟧), le débat avait reçu une solution pratique, mais incomplète, qui ne décidait pas nettement la question de principe, celle de l’égalité religieuse absolue des circoncis et des incirconcis. Aussi, à peine Paul eut-il quitté la Galatie, emportant de ses chers néophytes les plus douces impressions et les meilleures espérances, que des émissaires judaïsants, partis de Jérusalem, vinrent jeter parmi eux le trouble et la division.",
+    "Se donnant comme les disciples des grands Apôtres, Pierre, Jacques et Jean, les colonnes de l’Église, que J.-C. avait établis, qui avaient vécu avec lui, reçu ses ordres et ses enseignements, ils contestaient à Paul la qualité d’Apôtre, lui qui n’avait jamais vu ni entendu Jésus. Tout ce qu’il savait du christianisme, il l’avait appris à Jérusalem, il le tenait des vrais disciples du Seigneur : pourquoi maintenant enseigner une doctrine contraire à la leur ? – Il n’est pas vrai, comme il le proclame, que l’ancienne alliance ait été détruite par la mort du Christ. Dieu ne saurait manquer à sa promesse. Il a conclu une alliance éternelle avec Abraham et promis le salut aux enfants d’Abraham ; c’est donc dans cette alliance qu’il faut entrer, si l’on veut appartenir au vrai peuple messianique. La mort de J.-C. et la foi en lui ne sont rien sans la circoncision et l’observation de la Loi. – Abolir la Loi, ajoutaient-ils, n’est-ce pas favoriser le péché, en faisant disparaître toute barrière ? La prétendue liberté chrétienne réclamée par Paul ne pouvait aboutir qu’à une licence sans règle et sans frein.",
+    "Ces discours des judaïsants firent une vive impression sur les Galates, encore peu instruits et d’ailleurs faciles à séduire. De tristes nouvelles vinrent remplir d’amertume le cœur de l’Apôtre, en lui apprenant que les nouveaux convertis donnaient tête baissée dans les pratiques du judaïsme. C’est alors qu’il leur adressa cette lettre, chef-d’œuvre d’une dialectique vigoureuse et serrée.",
+    "Ce qui précède en indique le plan : 1° Paul revendique énergiquement et établit sa dignité et son autorité apostolique (chap. i, ii) ; 2° il démontre que le chrétien, comme tel, est affranchi des obligations de l’ancienne alliance (ch. iii, iv) ; 3° il exhorte les Galates à user de cette liberté chrétienne dont l’Évangile les a mis en possession, et leur donne des conseils pratiques pour en éviter l’abus (ch. v, vi). – Ces trois parties sont logiquement liées l’une à l’autre. On les distingue assez souvent sous les noms de partie ⟦apologétique⟧ ou ⟦personnelle⟧, de partie ⟦dogmatique⟧ et de partie ⟦morale⟧.",
+    "L’épître aux Galates porte, pour ainsi dire, l’empreinte de l’âme ardente et tendre de Paul ; aussi l’authenticité n’en est-elle contestée par personne. Elle a été écrite d’Éphèse, l’an 56 ; – selon d’autres, de Corinthe, l’an 58."
+   ],
+   "notes": [],
+   "titles": {
+    "1": "Adresse et salutation [vers. 1–5]. Vifs reproches à cause de leur inconstance [vers. 6–10]. Origine de son Évangile [vers. 11–12]. Ni avant ni après sa conversion aucun homme ne lui a enseigné le christianisme [13–24]. Sa doctrine est conforme à celle des autres Apôtres : part qu’il a prise au Concile de Jérusalem [chap. II, 1–10] ; il n’a pas craint de reprendre Pierre lui-même [11–14] et d’enseigner en sa présence l’abrogation des observances rituelles [15–21]. Reprehendit Galatas Apostolus, quod abduci se permiserint a veritate quam ab ipso acceperant, cum sola hæc tenenda sit, eamque non ab homine, sed per Christi revelationem ipse didicerit, et tanta solertia postea illam docuerit, quanta ipsam antea impugnabat : addens quomodo ipsum Deus ad evangelizandum segregaverit.",
+    "2": "Paulus Evangelii veritatem libere semper docuit inter gentes, approbantibus id primis Apostolis, et nihil ad id addentibus, sed Paulum in socium recipientibus : qui etiam palam reprehendit Cepham, ostendens quod non ex legis operibus quisquam justificetur, sed per fidem in Christum.",
+    "3": "1° – CHAP. III, 1–18. – Impuissance de la Loi. Appel à leur expérience personnelle [III, 1–7] ; la promesse antérieure à la Loi, son accomplissement dépend de la foi seule [vers. 8–14]. La promulgation n’a pas changé cette condition [15–18]. 2° – CHAP. III, 19 – IV, 7. – Le rôle de la Loi dans l’économie du salut. Elle a été donnée aux Hébreux comme un pédagogue chargé de les conduire à Jésus-Christ [vers. 19–24]. La foi nous a affranchis de la tutelle de la Loi [25–29], dont par conséquent le temps est passé [IV, 1–7]. Sicut Abrahæ, ita et posteris, non ex legis operibus, sed ex fide in Christum datus est Spiritus sanctus : subditi autem legi, cum nemo præstet legem, maledicti sunt : sed hanc maledictionem Christus in se suscipiens, nos ab ea liberavit : promissiones vero factæ Abrahæ per fidem complentur : licet interim lex tamquam pædagogus data fuerit, quæ non poterat justificare.",
+    "4": "3° – CHAP. IV, 8–31. – Exhortation et conseils. Ne pas retourner au premier état de servitude [vers. 8–11]. Souvenir de leur première affection pour l’Apôtre [12–20]. L’inutilité de la Loi prouvée par l’histoire figurative des deux fils d’Abraham [21–31]. Ante Christum natum, Judæi, in modum heredis adhuc parvuli, sub lege continebantur, tamquam sub tutore : conatur autem eos a legis servitute revocare, cum fide acceperint filiorum adoptionem, commemorans quanto fervore ipsum ac prædicationem ipsius antea acceperant ; et simul ad hoc typum adferens de duobus Abrahæ filiis, duo testamenta designantibus : per quod docet legis æmulatores a Christi hereditate ejiciendos.",
+    "5": "1° – CHAP. V. – Inutilité et danger du judaïsme : la foi [vers. 1–6]. Paroles sévères contre les prédicateurs judaïsants [7–12]. Pratiquer la charité [13–15]. La chair et l’esprit [16–25]. 2° – CHAP. V, 26 – VI. – Avis pratiques. Support mutuel [v, 26–VI, 1–6]. Semer pour recueillir [vers. 7–10]. Un dernier mot sur la circoncision [11–16]. Vœux et salutations [17–18]. Qui legis operibus justificari cupit, expers est fructus Christi, in quo nec prodest circumcisio nec præputium, sed fides viva : hortatur ergo ut caveant a seductoribus, studeantque mutuæ dilectioni : caro autem semper repugnans spiritui trahit ad carnis opera, quæ separant a regno cœlorum : Spiritus autem adfert fructus quibus illud consequimur, etiam si legis opera non præstemus.",
+    "6": "Cum humilitate juvandus est proximus : nec aliorum laudes curandæ : semperque bene operandum est, ut tempore suo metamus vitam æternam : rursum monet ut caveant a seductoribus, qui cum legem suadeant, ipsi illam non observant : Paulus autem in solo Christo crucifixo gloriatur, ad quem nec circumcisio, nec præputium quidquam faciunt."
+   }
+  },
+  "commentary/crampon/ga/1": {
+   "1": [
+    [
+     "",
+     "Paul affirme deux choses : 1. Sa mission ne vient pas ⟦des⟧ hommes, mais de Dieu le Père, source première de toute mission légitime. 2. Elle ne lui a pas été conférée ⟦par⟧ un homme : il la tient directement de J.-C. ressuscité. Appelé et instruit par le Maître lui-même (i, 12. Comp. I ⟦Cor.⟧ xi, 23) il est Apôtre au même titre que Pierre (ii, 7 sv.) et les autres (II ⟦Cor.⟧ xii, 11), ayant charge de prêcher l’Évangile à tous, Grecs ou Juifs (⟦Rom.⟧ i, 1. 5. 14), bien qu’il soit plus particulièrement l’Apôtre des Gentils (⟦Rom.⟧ xi, 13). Ce qu’il a reçu ⟦par un homme⟧, c’est la dignité épiscopale, probablement dans les circonstances racontées par les ⟦Act.⟧ xiii, 2. Quant à la mission extraordinaire d’Apôtre, avec l’universalité de juridiction et l’infaillibilité de magistère qu’elle suppose, elle ne pouvait être conférée que par Dieu seul."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "⟦Les frères…⟧, mes collaborateurs dans la prédication de l’Évangile. Comp. ⟦Phil.⟧ iv, 22. – ⟦Les Églises de Galatie⟧, soit, comme le pensent en assez grand nombre les exégètes modernes, la Galatie proprement dite, formée de la partie septentrionale de la Phrygie ; soit plutôt la province romaine de ce nom (Voyez l’Introduction). En effet 1° le sens obvie du texte même de la lettre (ii, 5) fait supposer que la fondation des Églises de Galatie est antérieure au Concile de Jérusalem. C’est afin que la vérité de l’Évangile demeurât intacte parmi elles, que l’Apôtre, malgré les instances des judaïsants, se refusa à laisser circoncire Tite (ii, 4 sv.) : la foi leur avait donc été prêchée avant la réunion des Apôtres ; et pourtant c’est plus tard seulement, lors de sa seconde mission, que Paul parcourut la Galatie proprement dite (⟦Act.⟧ xvi, 6). 2° De plus, on ne s’explique guère autrement que Barnabé soit particulièrement connu de ces Églises et jouisse parmi elles d’une si grande autorité (ii, 1. 9. 13) : s’il accompagnait l’Apôtre dans son premier voyage, il n’était plus avec lui dans ses deux missions suivantes. 3° D’ailleurs à s’en tenir au récit des Actes (xvi, 6 ; xviii, 23), le séjour de S. Paul en Galatie, lors de sa deuxième mission, ne fut pas de longue durée : il semble bien qu’il ne fit guère que ⟦traverser⟧ le pays. Au contraire notre épître suppose qu’il demeura longtemps parmi les chrétiens auxquels il s’adresse. Ce séjour se conçoit fort bien, s’il eut lieu durant sa première mission. C’est alors qu’il eut à subir ces violentes persécutions et ces mauvais traitements qu’il appelle l’infirmité de sa chair (iv, 13). Contraint par les intrigues des judaïsants et par une sorte d’émeute de quitter précipitamment Antioche de Pisidie où sa prédication commençait de produire des fruits (⟦Act.⟧ xiii, 14. 50), outragé et lapidé à Iconium (⟦Act.⟧ xiv, 5), victime de la haine tenace de ses adversaires dans ses voyages à travers les villes de la Lycaonie, lapidé une deuxième fois à Lystres et laissé pour mort (⟦Act.⟧ xiv, 18 sv.), éprouvé peut-être par quelque grave maladie : c’est au prix de ce martyre dont son corps épuisé portait encore les glorieux stigmates (⟦Gal.⟧ vi, 17) que Paul avait engendré à la foi ses chers Galates. C’est alors aussi qu’il avait reçu d’eux ces témoignages d’attachement et d’affection dont il leur parle avec attendrissement (Gal. iv, 13 sv.). 4° Enfin S. Paul a l’habitude dans ses autres épîtres de désigner les pays dont il parle d’après les divisions de la géographie romaine. C’est ainsi que l’Achaïe (⟦Rom. xv, 26⟧ ; I ⟦Cor. xvi, 15⟧ ; II ⟦Cor. i, 1 etc.⟧), la Macédoine (⟦Rom. xv, 26⟧ ; I ⟦Cor. xvi, 5⟧ ; II ⟦Cor. i, 16 etc.⟧), l’Asie (I ⟦Cor. xvi, 19⟧ ; II ⟦Cor. i, 8⟧), la Syrie et la Cilicie dans notre épître même (i, 21) sont les provinces romaines de ce nom. On n’a aucune raison de penser qu’il n’en soit pas ainsi de la Galatie. En dehors des Épîtres de saint Paul, la Galatie est nommée dans les livres du Nouveau Testament, une fois par saint Pierre (I ⟦Pier. i, 1⟧), et une autre fois par S. Luc (⟦Act. xvi, 6⟧). Même en admettant que S. Pierre ait voulu parler de la Galatie proprement dite, ce qui n’est pas tout-à-fait sûr, on ne saurait tirer de ces deux passages la preuve que S. Paul ait dû ou voulu, dans ce verset, donner à l’expression ⟦les Églises de Galatie⟧ la même acception restreinte."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "⟦Qui s’est donné lui-même.⟧ Due premièrement à l’amour miséricordieux du Père qui dans l’Incarnation nous a donné son fils unique (⟦Jean, iii, 16⟧), l’oblation par laquelle le Christ s’est offert en sacrifice à Dieu (⟦Éph. v, 2⟧) comme prix de notre Rédemption (I ⟦Tim. ii, 6⟧), est aussi le don parfaitement libre de son amour pour nous (I ⟦Pier. iii, 18⟧. Comp. ⟦Is. liii, 12⟧), en même temps que le témoignage héroïque de son obéissance au bon plaisir de son Père (⟦Phil. ii, 8⟧. Comp. ⟦Rom. v, 19⟧ ; ⟦Matth. xxvi, 38 sv.⟧). – ⟦Du siècle présent⟧ ; d’autres : du siècle, de la période de perversion déjà prochaine qui précédera immédiatement la deuxième venue du Sauveur (⟦Matth. xxiv, 8 sv.⟧). Mais cette interprétation a le double inconvénient de prêter à S. Paul l’opinion erronée que le dernier avènement est proche, et d’attribuer au participe ⟦ἐνεστώς⟧ un sens qu’il n’a jamais dans les écrits du Nouveau Testament. Dans les quatre passages où il se rencontre il signifie une chose présente par opposition à ce qui est futur (⟦Rom. viii, 38⟧ ; I ⟦Cor. iii, 22⟧ ; vii, 26 ; ⟦Hébr. ix, 19⟧). Il en est de même ici. Le ⟦siècle présent⟧, c’est ce monde où nous vivons (I ⟦Cor. i, 20⟧ ; ⟦Éph. ii, 2⟧). Inféodé au démon (I ⟦Jean, v, 19⟧) qui reste encore maintenant son prince (⟦Jean, xiv, 30⟧) et son Dieu (II ⟦Cor. iv, 4⟧) il est ennemi de Jésus-Christ (⟦Jean, xv, 19⟧. Comp. ⟦Rom. viii, 7 sv.⟧), et tout péché (I ⟦Jean, ii, 15 sv.⟧). Pour nous arracher à sa dure et tyrannique servitude, et nous sauver de sa perversion, la Loi était impuissante (⟦Rom. viii, 3 sv.⟧) ; nous devons ce bienfait à la mort de Jésus-Christ, en qui seul nous devons donc chercher le salut, à l’exclusion des œuvres de la Loi."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "⟦À qui soit la gloire⟧, cette gloire (ἡ δόξα avec l’article) due à Dieu pour d’aussi grands bienfaits et que lui ravissent les judaïsants. Comp. Éph. iii, 20 ; I Cor. xv, 57 etc. – Vulg. à qui est la gloire. Le texte grec n’a pas le verbe."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Si vite, si peu de temps après avoir reçu l’Évangile avec tant d’empressement (iv, 13 sv.). En les quittant quelques mois plus tôt, Paul avait laissé ces Églises dans un état florissant, fermes dans la foi, riches des dons de la grâce (iii, 2) et croissant en nombre chaque jour (Act. xvi, 5). – Qui vous a appelés : Dieu le Père, à qui S. Paul attribue toujours en propre la vocation à la foi. Comp. Rom. viii, 29 sv. ; I Cor. i, 9 ; I Thess. ii, 12 ; II Thess. ii, 14. – En la grâce : notre vocation a ses racines dans la grâce que J.-C. nous a méritée et qui, de ce divin Chef, se répand sur tous ses membres ; ou, si l’on veut, notre élection est renfermée dans la grâce du Christ, l’élu par excellence. D’autres, à, ou par la grâce, etc. – Un autre Évangile, la doctrine frelatée (II Cor. ii, 27) que les judaïsants faisaient passer pour le véritable Évangile de Jésus-Christ, l’opposant à la prédication de l’Apôtre, traitée par eux d’inexacte et d’insuffisante. Voyez l’Introduction."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Anathème : voy. Rom. ix, 3."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Précédemment, autrefois, alors que se trouvant au milieu d’eux, lors de sa seconde mission peu après le Concile (Act. xvi, 4 sv.), il les mettait en garde contre les docteurs de mensonge, mal satisfaits des décisions portées par les Apôtres."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "En ce moment : en fulminant avec cette vigueur contre des adversaires habiles et puissants, l’anathème dont il les avait autrefois menacés, Paul sait qu’il va soulever contre sa personne et son œuvre de violentes colères. Mais c’est un devoir qu’il remplit. Il n’est pas homme, ainsi que le lui reproche la calomnie, à parler selon les circonstances, n’ayant en vue que de capter la faveur des hommes. Le principe qui lui dicte sa conduite présente est le même qui a dirigé toute sa vie : au-dessus de la faveur des hommes, il a toujours placé la préoccupation de plaire à Dieu. Après cet exorde ex abrupto, commence la première partie de l’épître."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "De l’homme : litt. selon l’homme, ne se comporte pas comme une œuvre humaine."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Révéler son Fils en moi, me le montrer, avec la doctrine évangélique, par une illumination intérieure. D’autres : par moi. – Sans consulter la chair et le sang, aucun homme. Cette périphrase désigne l’homme naturel, faible, en dehors de l’action de l’Esprit-Saint. Comp. Matth. xvi, 17. – Pour l’Arabie, non pour y prêcher l’Évangile, mais pour se préparer dans la retraite à cette prédication. Comp. Act. ix, 19. Voilà pourquoi les Actes se taisent sur ce voyage."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Plus tard, à partir de ma conversion. – Céphas, Pierre, le chef du collège apostolique. Ce voyage paraît être le même qui est raconté Act. ix, 26 sv., et rappelé Act. xxii, 17."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Si ce n’est l’apôtre Jacques, fils d’Alphée, proche parent de Jésus. Comp. Act. xii, 17 ; xv, 13 ; xviii, 21 sv."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Cilicie, afin sans doute que sa chère patrie eût les prémices de son apostolat."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Qui sont dans le Christ, c.-à-d. chrétiennes. Ce n’est donc pas non plus parmi elles que j’ai appris l’Évangile."
+    ]
+   ]
+  },
+  "commentary/crampon/ga/2": {
+   "1": [
+    [
+     "",
+     "Quatorze ans depuis son premier voyage à Jérusalem, lequel eut lieu trois ans après sa conversion. – Je montai de nouveau pour assister au concile de Jérusalem (Act. xv). C’était le troisième voyage de Paul à Jérusalem ; le second, mentionné Act. xi, 30, est ici passé sous silence parce qu’il n’avait été qu’un voyage d’affaires, et qu’à cette époque (Pâque de l’an 44), S. Jacques le Majeur avait déjà souffert le martyre, S. Pierre était en prison et les autres Apôtres dispersés."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Sur une révélation, ce que ne contredit pas S. Luc (Act. xv, 2 sv.) lorsque, racontant la chose objectivement, il dit que ce fut d’après une décision des frères d’Antioche. – J’exposai à l’assemblée entière, puis en particulier aux apôtres Pierre, Jacques et Jean, mon Évangile, la doctrine de l’égalité absolue de tous au point de vue du salut, et de l’inefficacité des observances légales. – Courir, expression figurée, empruntée aux courses dans le stade, qui désigne l’effort, la peine prise pour sauver les autres et se sauver soi-même (comp. I Cor. ix, 24 sv.)."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Et cela, savoir qu’on ne put contraindre Tite à se faire circoncire. – Faux frères, judéo-chrétiens de Judée, venus à Antioche (Act. xv, 1, 2). – En servitude, nous, les chrétiens en général. Ils n’auraient pas manqué, s’ils avaient vu Paul autoriser la circoncision d’un gentil devenu chrétien, de tirer de ce fait un argument en faveur de leur doctrine. En d’autres circonstances, quand il s’agissait de chrétiens faibles, peu éclairés, qui observaient la Loi, non en vertu d’un principe, mais en croyant obéir à Dieu, Paul commandait de les supporter avec charité, et lui-même se faisait juif, pour les amener peu à peu à la liberté de l’Évangile (I Cor. ix, 20 sv.)."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "De l’Évangile, qui nous a affranchis du mosaïsme. Quelques interprètes entendent autrement les vers. 3-5 : Tite ne fut pas contraint de se faire circoncire ; s’il y consentit, ce fut par condescendance ; Paul et lui ne cédèrent pas à une injonction, mais à des instances : ce qui laisse subsister le principe de la liberté chrétienne."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Ces hommes si considérés : ils sont nommés vers. 9. Ce verset se rapporte à la pensée du vers. 2 : « Je leur exposai mon Évangile. » – Autrefois : avant leur vocation à l’apostolat, c’étaient des hommes faibles et ignorants. D’autres, et nous inclinerions à ce sentiment : Quelque grande que fût cette considération dont ils jouissaient alors, cela ne m’importe pas."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Pour les incirconcis principalement : ce fut S. Pierre qui admit dans l’Église les premiers païens, le centurion Corneille et les gens de sa maison (Act. x, 1 sv. : comp. xv, 7). D’ailleurs, dit Tertullien, il n’y avait là que distributio officii, non separatio Evangelii."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Jacques le Mineur, év. de Jérusalem, et, pour cette raison, nommé le premier. Céphas, Pierre. Le premier de ces deux noms, étant hébreu, était surtout en usage parmi les chrétiens judaïsants pour désigner le prince des Apôtres."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Des pauvres, nombreux dans l’Église de Jérusalem. Voy. Rom. xv, 27."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Vint à Antioche : Act. xv, 30. Digne de blâme (Vulg.), litt. condamné, par sa conduite antérieure, qu’il démentait alors. S. Pierre reconnaissait et enseignait la grande vérité du salut par la foi (Act. x, 15, 35 sv. : xi, 1 sv. : xv, 8 sv.) ; mais sans rien sacrifier de la doctrine, il crut devoir user de condescendance à l’égard des chrétiens venus de Jérusalem. Condescendance dangereuse dans les circonstances où elle se produisait. À cette époque les observances de la loi étaient encore religieusement gardées par les chrétiens de la Palestine. Par sa conduite, l’Apôtre pouvait laisser croire qu’elles conservaient toute leur efficacité au point de vue du salut. De plus, contrairement à son intention, il semblait par là vouloir porter les chrétiens de la Gentilité à se les imposer, éloignant ainsi les païens de l’Évangile et jetant dans l’Église des germes funestes de division. – Quelques années plus tard, S. Paul lui-même ne se fera aucun scrupule de se soumettre aux rites du naziréat (Act. xxi, 20 sv.) ; mais les circonstances étant changées, tout danger aura disparu. – Averti par l’Apôtre des Gentils, S. Pierre reconnut son imprudence. En sorte que, dit S. Augustin, nous avons à louer ici, dans Paul, la sainte liberté de l’Évangile ; dans Pierre, un modèle d’humilité chrétienne."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Avec les païens, les chrétiens d’origine païenne."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Qui est Juif de naissance. – Tu vis d’ordinaire, tu menais, avant l’arrivée de ces quelques personnes, le genre de vie des chrétiens de la gentilité, comment, en donnant ensuite un exemple contraire, forces-tu, en quelque sorte, les fidèles de la gentilité à observer les pratiques religieuses de la loi mosaïque ?"
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Pécheurs : pour les Juifs, peuple élu, adorateur du vrai Dieu, dépositaire des révélations et des promesses, les païens étaient des pécheurs, non dans le sens général de ce mot, d’après lequel tous les hommes sans exception gémissent sous la loi du péché (Rom. iii, 9), mais dans un sens spécial, en tant qu’ils suivaient leur propre voie en dehors de la Loi, et sans rapport avec le vrai Dieu. Le monde païen avant le christianisme, c’était le prodigue de la parabole, qui dévora sa part d’héritage loin de la maison paternelle (Comp. Luc. vi, 33 et Matth. v, 47)."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Nul homme : litt. nulle chair."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Sens : si la foi en J.-C. nous laisse encore pécheurs, c’est-à-dire semblables aux païens ; si elle n’a pas par elle-même, et sans les œuvres de la Loi, la vertu de nous conduire à la justice, il s’ensuit que J.-C., qui n’exige de nous que la foi, est la cause et comme le ministre de cet état de péché, dans lequel ses fidèles se trouveraient encore. Cette conséquence blasphématoire, Paul aurait pu l’exprimer par une proposition affirmative ; mais il lui donne plus de force et se montre en même temps plus respectueux pour le Sauveur, en se servant de la forme interrogative."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Sens : Non, J.-C. n’est pas ministre du péché ; car ce n’est pas quand nous cherchons à être justifiés par la foi en lui, sans les œuvres de la Loi, que nous sommes trouvés pécheurs, mais c’est quand, faisant tout le contraire, nous voulons rétablir la Loi dont nous avions reconnu l’impuissance et abandonné la pratique."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "L’explication de ce verset est donnée par ces mots : ⟦J’ai été crucifié avec le Christ⟧ : la Loi fait vivre le péché, en donne la conscience, et par suite du péché, toute l’humanité est sujette à la malédiction et à la mort. Le Christ, en mourant sur la croix, a pris sur lui cette malédiction ; il est donc mort par, ou à cause de la Loi (Comp. iii, 10 sv.). Or les fidèles lui étant unis par la foi et le baptême, sont entrés en communion de sa mort et de sa résurrection (Rom. vi, 3 sv.) ; par conséquent eux aussi sont morts par la Loi, et sont morts à la Loi ; le lien qui les attachait à elle est rompu ; ils vivent de la vie divine, la Loi ne peut plus ni les accuser, ni les convaincre de péché (Rom. vii, 1-11)."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Par le baptême, j’ai participé à la mort de J.-C., mais aussi à sa résurrection et à sa vie nouvelle, et c’est lui-même, vivant en moi (Rom. vi, 11 ; viii, 9 sv. ; Éph. iii, 17), qui est le principe de cette vie nouvelle. Ni pour lui ni pour moi il ne peut être question d’assujettissement à la Loi. Cette vie, cachée maintenant et soumise aux lois de la chair, s’épanouira un jour dans une gloire semblable à la sienne (Comp. Col. ii, 12 sv. ; iii, 1-3 ; II Cor. v, 15). – Pour moi : la reconnaissance se plaît à voir, dans un bienfait commun à plusieurs, une grâce propre et personnelle. Comp. Rom. v, 8 sv."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "⟦Je ne rejette pas (ou je n’annule pas) la grâce de Dieu⟧ en proclamant ma liberté vis à vis des observances mosaïques ; c’est vous qui rejetez cette grâce, car, etc."
+    ],
+    [
+     "",
+     "Paul, par discrétion, ne dit pas l’heureux résultat de cette discussion fraternelle."
+    ]
+   ]
+  },
+  "commentary/crampon/ga/3": {
+   "1": [
+    [
+     "",
+     "Paul, dans les vers. 15-21, continue-t-il son discours à Pierre, dont il ne donnerait plus que les idées principales, sans le reproduire textuellement ? ou bien, après le vers. 14, passe-t-il sans transition de ce discours à son entretien avec les Galates ? La première hypothèse a reçu l’approbation des Pères et celle de la plupart des exégètes."
+    ],
+    [
+     "",
+     "⟦De sens⟧, dans les choses spirituelles. Après ⟦fascinés⟧, la Vulg. ajoute, ⟦pour ne pas obéir à la vérité⟧ : ces mots manquent dans les meilleurs manuscrits grecs, dans l’ancienne italique et dans plusieurs manuscrits de la Vulg. elle-même. – ⟦A été tracée⟧ par ma prédication. – ⟦Comme si⟧, aussi vivement que si, etc. D’autres : … de Jésus-Christ crucifié en vous, en ce sens que les Galates sont morts en Jésus-Christ à leur vieil homme, et qu’ils ont souffert en union avec la mort du Sauveur. Du reste, les mots in vobis manquent dans beaucoup de manuscrits."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "L’Esprit-Saint, sa personne avec ses dons et les merveilleux effets (vers. 5), signes de son inhabitation. Comp. Act. xv, 8 sv."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La chair, l’esprit : comp. Rom. vii, 5 sv."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Souffert pour la foi. Voy. Act. xiii, 40 ; xiv, 2 sv., et 18. – Si toutefois…, car j’espère que vous reviendrez à de meilleurs sentiments. Un certain nombre de théologiens invoquent ce passage à l’appui de sa doctrine de la réviviscence des mérites, lesquels, détruits par le péché mortel, revivent après la conversion. Mais il n’est pas certain que les Galates fussent déjà tombés. Suivant Théodoret et plusieurs bons interprètes, la dernière partie atténue ce qu’il y a de trop dur dans les paroles précédentes. Il ont eu un commencement de défaillance ; l’Apôtre veut espérer qu’ils se raffermiront sans tarder. D’autres : Vous avez donc fait de si grandes expériences (de la puissance de la grâce et des dons spirituels) en vain, si toutefois c’est seulement en vain ; car l’abus des grâces vous rendrait plus coupables."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Répétition de la question du vers. 2. La réponse est sous-entendue : C’est par la foi, de la même manière que (vers. 6). Être justifié, comme le fut Abraham, et recevoir l’Esprit-Saint, être sanctifié, sont une seule et même chose."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Reconnaissez, ou bien avec quelques bons manuscrits de la Vulgate, vous reconnaissez. Pour appartenir à la descendance d’Abraham et avoir part aux promesses, disaient les judaïsants, il faut vous laisser circoncire. Aucunement, répond l’Apôtre. Par votre incorporation au Christ, vous êtes déjà devenus participants des bénédictions promises ; c’est un fait (vers. 2). Vous êtes donc véritablement fils d’Abraham, sans vous être assujettis à la circoncision et aux observances légales, mais uniquement parce que vous êtes de la foi, en quelque sorte issus d’elle. Comp. Jean, viii, 39."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "L’Écriture personnifiée, l’Esprit-Saint parlant par elle (Gen. xii, 3 : comp. xviii, 18). – Toutes les nations etc. Cette promesse se lit Gen. xii, 3. Mais au lieu du sujet mischpechôth, toutes les familles (Exod. vi, 14 sv.), ou toutes les tribus (Jos. vii, 17) qui pouvait ne s’entendre que des seules tribus d’Israël, l’Apôtre a emprunté au passage parallèle Gen. xviii, 18 où la même promesse est répétée, l’expression toutes les nations (hébr. kôl haggoiim), qui désigne clairement les nations païennes comme bénéficiaires de la promesse. Or cette promesse étant faite aux Gentils avant la Loi, en Abraham non encore circoncis, prouve sans réplique que c’est par la foi et non point par la descendance charnelle que l’on devient fils d’Abraham."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Citation libre, d’après les Septante, de Deut. xxvii, 26. Argument e contrario : si ce ne sont pas les fils spirituels d’Abraham qui ont part à la bénédiction promise, il faut que ce soient ses fils selon la chair ; or…"
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Par la foi, Hab. ii, 4. Comp. Rom. i, 17."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "D’autres : N’est pas de même nature. – Par eux, Lév. xviii, 5."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Liaison : ce n’est pas la loi, c’est J.-C. qui nous a rachetés, nous, chrétiens sortis du Judaïsme. – Pour nous, à notre place. – Maudit… : citation libre, d’après les Septante, de Deut. xxi. 23. Dans ce passage Dieu ordonne que le cadavre du criminel condamné à mort et exécuté soit suspendu à un gibet, probablement en forme de croix, mais jusqu’à la nuit seulement, car maudit est quiconque, etc. ; on se hâtait de l’inhumer pour faire disparaître une souillure de la terre d’Israël. C’est pour cette raison que la croix était pour les Juifs un scandale permanent."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Afin que (but immédiat de la mort du Sauveur) la loi, mur de séparation entre les Juifs et les gentils, étant détruite, la bénédiction, etc. ; afin que (but ultérieur et dernier) nous tous, sortis du judaïsme ou de la gentilité, nous reçussions l’Esprit-Saint, sceau de notre filiation divine et gage de l’éternel héritage. Ces derniers mots sont la réponse à la question du vers. 2."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Frères : expression du tendre amour de Paul pour les Galates, malgré son mécontentement (vers. 1). – Je parle, etc. : il s’excuse d’emprunter une comparaison à ce qui se passe parmi les hommes dans la vie ordinaire."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "À sa descendance, Gen. xiii, 15 ; xvii, 8. Dans ces deux passages, l’objet de la promesse est la terre de Chanaan ; mais cette terre était la figure du royaume futur du Messie. – À ses descendants, litt. à ses descendances. Mais alors, dit-on, le raisonnement de l’Apôtre ne prouve plus rien, puisque le mot biblique, dans les trois langues sacrées aussi bien qu’en français, ne s’emploie jamais au pluriel, (excepté I Sam. viii, 15 pour signifier les céréales). – Rép. : L’Esprit de Dieu, en choisissant un mot qui désigne une unité collective, de préférence à un pluriel, enfants ou descendants, par exemple, indiquait un objet de la promesse collectivement un, savoir le Christ uni à tous ceux qui ne forment avec lui qu’un seul corps, le Christ personnel, dit S. Augustin, et le Christ mystique, Jésus-Christ et son Église."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Une ⟦alliance⟧, celle de Dieu avec Abraham. – Conclu ⟦en bonne forme⟧ ; d’autres, ⟦confirmé⟧ par serment (⟦Gen.⟧ xxii, 16). – Le texte reçu ajoute : ⟦en vue du Christ.⟧ – D’après ⟦Gen.⟧ xv, 13 (comp. ⟦Act.⟧ vii, 6) les fils d’Israël séjournèrent dans la terre étrangère pendant 400 ans ; l’⟦Exode⟧ xii, 40, dit quatre cent trente. D’autre part la promesse faite à Abraham eut lieu 200 ans avant l’entrée en Égypte. La Loi aurait donc suivi la promesse non pas de 400 ou de 430, comme le dit ici S. Paul, mais de 600 ans. Cette difficulté a reçu deux solutions qui paraissent également satisfaisantes. 1° Les 400 ans comprennent à la fois le séjour des patriarches dans la terre de Chanaan et celui de leurs descendants en Égypte. Voy. ⟦Exod.⟧ xii, 40 dans la version des LXX ; ⟦Gen.⟧ xv, 13 peut facilement s’entendre dans le même sens. 2° La promesse faite à Abraham a été plusieurs fois renouvelée (à Isaac, ⟦Gen.⟧ xxvi, 3 sv. ; à Jacob, xxviii, 13 sv. ; xxxv, 12 ; xlviii, 4). S. Paul compte les 400 ans (nombre rond) à partir du dernier renouvellement de la promesse."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦L’héritage⟧, le contenu de la promesse faite à Abraham, désigne tout d’abord la terre de Chanaan, mais surtout le royaume messianique, le salut en J.-C. – ⟦Par⟧ l’observation de ⟦la loi⟧, de telle sorte que l’homme pût mériter ce salut par ses œuvres, indépendamment de la loi. – ⟦Or⟧, nul ne peut le contester, ⟦c’est par une promesse⟧ gratuite, etc. Comp. ⟦Rom.⟧ iv, 4 sv."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Ajoutée, non comme une stipulation nouvelle (vers. 15), mais comme une institution distincte, à cause des transgressions, pour les faire apparaître, pour que l’homme eût conscience de sa faiblesse morale, et fût ainsi préparé au salut par J.-C. Voy. le développement de cette pensée Rom. v, 20 ; vii, 7-13. – Les anges, selon une tradition juive, dont la première trace se trouve Deut. xxxiii, 2 (LXX) et qui se trouve clairement affirmée dans le N. T. Comp. Act. vii, 53 ; Hébr. ii, – D’un médiateur entre Dieu et le peuple, Moïse (Deut. v, 5 sv. Comp. ix, 9 sv.). S. Paul fait ressortir par là le caractère intermédiaire et subordonné de la Loi."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Gal. iii, 20. L’entremise d’un médiateur prouve que l’alliance conclue au pied du Sinaï avait le caractère d’un véritable contrat. Dieu s’obligeait vis à vis du peuple hébreu à le bénir sous la condition qu’il observât sa Loi (comp. v. 12) : et c’est en effet à quoi les fils d’Israël s’engagèrent (Exod. xix, 5-8 ; Deut. v. 24 sv.). Au contraire, dans la promesse, Dieu est seul ; il ne contracte aucune dette vis à vis de l’homme à qui il promet. La loi n’a donc pas pu se substituer à la promesse et l’abolir."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "La loi abroge-t-elle, en la rendant inutile, l’alliance de Dieu avec Abraham ? – La vie spirituelle, le salut, l’héritage céleste. – Viendrait de la loi, et la promesse serait rendue inutile."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "L’Écriture personnifiée, comme au vers. 8 : Dieu dans l’Écriture proclame tous les hommes pécheurs (voy. Rom. iii, 10 sv.), il les tient comme enfermés dans le péché, sans qu’ils puissent par eux-mêmes arriver à la délivrance, c’est-à-dire à la justice et à la sainteté. – Tout, non seulement les hommes, mais toute créature (voy. Rom. viii, 20 sv.). – Afin que ce qui avait été promis ; litt. la promesse, la bénédiction promise. – La foi en J.-C. ; litt. de J.-C., objet et auteur de notre foi."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "La foi, l’objet de la foi, l’Évangile. – Révélée, manifestée en J.-C. Telle fut l’économie de l’ancien testament : Dieu se choisit un peuple pour en faire, au milieu du monde païen, le porteur de la révélation, le gardien du culte du vrai Dieu. Il le met sous le joug d’une loi positive, qui conserve vivante la conscience du péché et tient en éveil le désir du Rédempteur. Cette loi, avec ses prescriptions minutieuses, était comme une barrière, destinée d’abord à préserver Israël d’un contact dangereux avec la gentilité, et à tomber ensuite, pour ne faire des Juifs et des gentils qu’un seul peuple de Dieu par leur commune foi en Jésus-Christ."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Les pédagogues, chez les Grecs et les Romains, étaient ordinairement des esclaves qui accompagnaient partout les enfants confiés à leurs soins, veillaient sur eux et leur apprenaient les premiers éléments des connaissances, jusqu’à ce que l’enfant pût entendre plus tard les leçons de quelque maître renommé. Tel fut exactement le rôle de la loi auprès du peuple juif."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Nous sommes des fils sortis de tutelle, libres."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Tous, sans distinction d’origine. – Dans le Christ Jésus, peut, dans le grec, se joindre à fils de Dieu : vous êtes des enfants de Dieu en union avec J.-C., le Fils par excellence, auquel vous êtes incorporés, non par la vertu de la Loi, mais par la foi."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Dans le Christ (in Christum), de manière à sortir de la race pécheresse du premier Adam, pour devenir membre du corps mystique de J.-C. – Revêtu le Christ : cette image, familière à S. Paul (Rom. xiii, 14 ; Éph. iv, 24 ; Col. iii, 9 sv.), signifie l’intime communauté de vie et d’esprit dans laquelle l’homme entre avec J.-C. par le baptême. De cette expression est venu l’usage de revêtir d’une robe blanche le néophyte au sortir des eaux du baptême."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Il n’y a plus, en Jésus-Christ (comp. Col. iii, 11), etc. – Une personne (en gr. εἷς unus, selon les meilleurs manuscrits). La Vulg. a lu ἓν unum). Sens : J.-C. appelle tous les hommes à devenir enfants de Dieu, et il a mérité cette grâce à tous, sans distinction – et l’on sait combien dures et tranchées étaient chez les anciens ces distinctions – de nationalité, de condition et de sexe."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Au Christ, membres de son corps mystique. – Vous êtes, comme lui et en lui, descendance, etc. Comp. Rom. ix, 18."
+    ]
+   ]
+  },
+  "commentary/crampon/ga/4": {
+   "2": [
+    [
+     "",
+     "Jusqu’au temps fixé par le père. Est-ce le père qui fixe le temps que doit durer la minorité de son enfant ? La pensée de l’Apôtre semble se porter surtout sur l’application qu’il va faire de sa comparaison, savoir que Dieu, auteur de la loi mosaïque, en avait marqué d’avance la durée."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Nous aussi : tout d’abord les judéo-chrétiens ; mais, comme le peuple juif était, avant J.-C., le représentant de tous les autres et devait former avec les gentils croyants un seul peuple, une seule personne mystique, le temps de sa tutelle correspond à la période de préparation des chrétiens sortis de la gentilité ; la pensée de S. Paul peut donc embrasser aussi ces derniers (comp. vers. 5, 8). – Les rudiments : les institutions et les cérémonies mosaïques étaient les premiers éléments, comme l’ABC de la sagesse supérieure révélée par J.-C., tout en la contenant en germe, comme les éléments d’une science contiennent en germe la science tout entière."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Formé d’une femme. Quelques Pères et de bons manuscrits de la Vulgate lisent natum ex muliere au lieu de factum. Quelques manuscrits du texte original portent en effet γεννώμενον au lieu de γενόμενον. Comme cette leçon paraissait favoriser le docétisme, le bienheureux Bède le Vénérable la repousse avec énergie. « Car alors, dit-il, le Christ n’étant pas issu de notre sang ne serait plus véritablement le fils de l’homme. » En effet la leçon γενόμενον, mieux recommandée par le nombre comme par l’autorité des témoignages doit être retenue de préférence. Toutefois même avec la leçon de la Vulgate, natum, pourvu que l’on donne au verbe naître toute sa valeur usuelle, le dogme de l’Incarnation se trouve clairement exprimé. D’ailleurs dans leurs écrits polémiques les Pères insistent moins sur le verbe, que sur la préposition ἐκ, qui ne saurait signifier ici que l’origine."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "⟦Vous êtes⟧ tous, juifs ou païens d’origine. – ⟦Dans vos cœurs⟧, devenus, dans le sens propre du mot, les temples du St-Esprit. – ⟦L’Esprit⟧-Saint, sceau de votre adoption divine et gage de l’héritage éternel. – ⟦Abba⟧ : voy. ⟦Rom.⟧ viii, 15."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "⟦Été connus⟧ de Dieu, aimés et appelés par sa grâce à l’Évangile (I ⟦Cor.⟧ viii, 3). – ⟦Retournez-vous⟧, non à l’idolâtrie, mais (comp. vers. 3) aux institutions et aux cérémonies mosaïques, trop dociles à la voix des prédicateurs judaïsants. Comp. ⟦Hébr.⟧ vii, 18 ; x, 1."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "⟦Les jours⟧ de jeûne et de sabbat. – ⟦Les mois⟧ plus saints que les autres (par exemple le 1er et le 7e), à cause des fêtes qui s’y rencontrent. – ⟦Les temps⟧, par exemple les 7 jours que duraient les fêtes de Pâque, de la Pentecôte, etc. – ⟦Les années⟧ sabbatiques ou jubilaires (⟦Lév.⟧ xxv, 4, 8 ; Comp. ⟦Col.⟧ ii, 16). D’autres donnent à ce verset la forme interrogative."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "⟦Comme moi⟧, libres du joug du judaïsme ; ⟦moi aussi⟧, après ma conversion, je m’en suis affranchi, et dans mes rapports avec vous, qui étiez païens, je n’ai tenu aucun compte de la loi mosaïque. D’autres : ⟦Soyez comme moi, car moi aussi j’ai été comme vous⟧, zélateur ardent de la foi de Moïse. – ⟦En rien⟧. Liaison : jamais vous ne m’avez fait de peine ; au contraire, vous m’avez reçu avec la plus grande charité : ne me refusez pas ce que je vous demande en ce moment."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "⟦Gal.⟧ iv, 13. ⟦L’infirmité de la chair⟧. Allusion aux persécutions qui affligèrent l’Apôtre et entravèrent son apostolat lors de sa première mission aux Galates (⟦Act.⟧ xiii, 14 ; xiv, 22). – Suivant d’autres, S. Paul parle d’un état de maladie qui le retint parmi les Galates lorsqu’il traversa pour la première fois leur pays. Il aurait profité de ce séjour forcé pour leur annoncer l’Évangile. Toutefois le texte des ⟦Actes⟧ xvi, 6, ne semble point parler d’un séjour prolongé, mais seulement d’un rapide passage."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Ces heureux sentiments⟧, litt. ⟦l’expression de votre bonheur⟧ de m’avoir au milieu de vous. D’autres : ⟦Qu’est-ce donc qui vous rendait si heureux ?⟧"
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Ces gens, etc., les prédicateurs judaïsants."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "L’Apôtre reproche à mots couverts aux Galates leur inconstance : que Paul et sa prédication aient été bien accueillis par eux, rien de mieux, s’ils avaient persévéré. Vulg. : Soyez zélés pour tout homme bon en chose bonne (savoir pour moi qui vous ai enseigné la vraie doctrine) et en tout temps, etc."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "Soit formé, non point par la régénération du baptême (Tit. iii, 5), mais par le retour à leur foi et à leur ferveur première."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "Changer de langage, vous parler avec plus de douceur. D’autres : Vous tenir un langage différent, approprié aux circonstances, semblable à une mère qui tour à tour caresse, gémit, supplie, reprend et gronde ; ce qui se lie bien avec la suite. Puis l’Apôtre revient brusquement à la pensée des vers. 7-10."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Vulg., n’avez-vous pas lu, etc. L’usage de lire les livres de l’A. T., la Loi et les Prophètes, avait passé de la Synagogue dans les assemblées chrétiennes. Comp. Act. xv, 21."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Il est écrit, Gen. xvi, 15 ; xxi, 2 sv. – Deux fils : Ismaël, né d’Agar, et Isaac, né de Sara."
+    ]
+   ],
+   "23": [
+    [
+     "",
+     "Selon la chair, d’après les lois ordinaires de la nature. – En vertu de la promesse, ayant à son service la toute-puissance divine pour suppléer à l’impuissance naturelle des deux époux."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Ces femmes sont, figurent. – C’est Agar, l’esclave Agar en est le type."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "D’après d’autres manuscrits : Cette Agar, c’est le mont Sinaï en Arabie ; elle correspond à, ressemble, va de pair avec la Jérusalem actuelle (avant la venue du Messie) centre du mosaïsme, dont les fils sont assujettis à la Loi. – Descendants d’Ismaël, le fils d’Agar et d’Abraham (Gen. xxi, 12 sv.), et exclus dans la personne de leur père de l’héritage promis à Abraham, les Arabes habitaient la région où se trouve le Sinaï (Gen. xxi, 21 ; xxv, 18). Dans le dessein de la Providence dont S. Paul découvre ici le mystère, l’alliance mosaïque devait enseigner aux fils d’Israël, par son origine même, qu’elle était une alliance de servitude, ne donnant pas droit par elle-même à l’héritage des promesses."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Mais. Ajoutez, pour le développement régulier : L’autre alliance, venue du ciel, donne naissance à des enfants libres : c’est (en figure) Sara ; et Sara, la femme libre, correspond à la Jérusalem d’en haut, l’Église chrétienne, notre mère (Hébr. xii, 22), dont les enfants sont libres comme elle."
+    ]
+   ],
+   "27": [
+    [
+     "",
+     "Is. liv, 1, d’après les Septante. Dans le sens historique, ces paroles renferment la promesse que le peuple de Dieu, après l’exil de Babylone, se relèvera de son abaissement et obtiendra une puissance et une gloire qu’il n’avait pas encore connues. Mais le vrai peuple de Dieu, le véritable Israël, objet des promesses divines, c’est la Jérusalem d’en haut, l’Église chrétienne, et c’est en elle que l’Apôtre reconnaît l’accomplissement de la prophétie. Avant la venue du Messie, cette Jérusalem d’en haut était stérile et sans enfant, comme Sara avant la naissance d’Isaac. De même que Sara, quoique épouse légitime dès le commencement, ne devint féconde que par la bénédiction divine, ainsi l’Église chrétienne, dépositaire de l’antique promesse du Rédempteur (Gen. iii, 15), et par conséquent peuple de Dieu dès l’origine, resta stérile et sans enfant, délaissée en quelque sorte par Jéhovah, son époux, qui avait fait alliance avec le judaïsme, comme Abraham avec Agar. Mais lorsque J.-C., l’Homme-Dieu, eut fait cesser par sa mort la malédiction de la Loi, l’Église, purifiée dans son sang et devenue féconde, donna naissance à des enfants plus nombreux que ceux de la Jérusalem terrestre."
+    ]
+   ],
+   "28": [
+    [
+     "",
+     "Pour vous, autrefois païens, aujourd’hui membres de J.-C. par la foi et le baptême, vous êtes (Vulg. pour nous… nous sommes) enfants d’Abraham, non selon la chair, comme le fils d’Agar, mais à la manière d’Isaac, le fils de Sara, la femme libre."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "Ismaël persécutait Isaac (Gen. xxi, 9)."
+    ]
+   ],
+   "30": [
+    [
+     "",
+     "L’Écriture, Gen. xxi, 10. S. Paul exprime avec un accent de triomphe sa confiance dans la victoire définitive."
+    ]
+   ],
+   "31": [
+    [
+     "",
+     "Ce verset est moins la conclusion de ce qui précède, que le point de départ de l’exhortation qui suit et qui termine l’épître. Les vers. iv, 31 et v, 1, offrent de nombreuses variantes. Dans la Vulgate, le premier membre de phrase de v, 1, est rattaché à iv, 31, avec ce sens : Cette liberté, c’est du Christ que nous l’avons reçue."
+    ]
+   ]
+  },
+  "commentary/crampon/ga/5": {
+   "1": [
+    [
+     "",
+     "Affranchis de la servitude de l’idolâtrie (comp. iv, 8 ; I Cor. xii, 3), les chrétiens de la Gentilité étaient en danger de tomber avec les judaïsants sous la dure servitude de la loi mosaïque."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "En effet, recevoir, après le baptême, la circoncision comme nécessaire au salut (comp. Act. xvi, 3), n’est-ce pas nier que J.-C. seul peut le procurer, et par conséquent abjurer la foi chrétienne ?"
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Encore une fois : il vient de dire à peu près la même chose au vers. 2. Il est probable que les docteurs judaïsants disaient que, pour obtenir le salut par le Messie, il n’y avait, parmi les prescriptions mosaïques, de nécessaire que la circoncision : ce qui était tout-à-fait illogique."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Par l’Esprit-Saint, agent divin dans l’œuvre de la justification, principe de la foi et de l’espérance. – L’espérance de la justice, d’être justifiés au jugement de Dieu ; ou bien : la récompense espérée de la justification, l’éternelle béatitude."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Vous couriez dans la vie chrétienne : image familière à S. Paul (I Cor. ix, 24)."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Cette persuasion que les judaïsants ont fait entrer dans vos esprits. – Celui, Dieu le Père (i, 6), qui vous appelle, vous a appelés, au christianisme."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Proverbe également familier à S. Paul (II Cor. v, 6)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Dans le Seigneur, par la grâce du Seigneur, fondement de cette confiance. – Autrement que ce à quoi je vous exhorte, savoir, à ne pas retourner sous le joug de la Loi. – La peine, au jugement de Dieu."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "La circoncision. Les judaïsants, se prévalant peut-être de la conduite de Paul à l’égard de Timothée (Act. xvi, 3 sv.), répandaient le bruit qu’il prêchait, ailleurs que chez les Galates, la circoncision. – Persécuté par les Juifs. – Le scandale de la croix aurait disparu pour les Juifs."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "C’est le grave péril que les judaïsants font courir à la foi des Galates qui fait parler ainsi l’Apôtre."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "S. Augustin : « La vérité vous a rendus libres ; que la charité vous rende serviteurs. » Vulg. par la charité de l’Esprit-Saint. Ce dernier mot est sans doute une glose destinée à marquer le caractère surnaturel de cette charité et à faire ressortir l’opposition avec selon la chair."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Tu aimeras. Matth. xxii, 39."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Allusion à leurs dissensions religieuses."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "L’Esprit désigne souvent dans S. Paul l’esprit de l’homme nouveau éclairé et fortifié par l’Esprit-Saint (Rom. viii, 4). La chair, le principe de toute concupiscence (voy. I Cor. xv, 44). – Vous n’accomplirez pas, d’autres, n’accomplissez pas."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Des désirs contraires, même dans l’homme régénéré. Comp. Rom. vii, 14 sv. où il est surtout question de l’homme avant la régénération. – Ce que vous voudriez selon l’esprit, dans tel ou tel cas particulier."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Sous la Loi : elle n’a plus rien à vous commander puisque votre volonté obéit à l’esprit ; elle n’a plus de menaces à vous faire, car il n’y a plus en vous rien de condamnable. Comp. I. Tim. 1, 9 et Rom. vii, 25."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "La joie qui jaillit de l’amour de Dieu et de la pensée du salut. La Vulgate ajoute la ⟦longanimité⟧ et la ⟦modestie⟧, et met ⟦chasteté⟧ au lieu de ⟦tempérance⟧. – ⟦Il n’y a pas de loi⟧ : la loi mosaïque n’a rien à faire avec ces fruits de l’Esprit-Saint, et par conséquent est inutile."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Ont crucifié, attaché à la croix avec J.-C. leur vieil homme, la chair, le foyer de concupiscence qu’ils tenaient du premier Adam."
+    ]
+   ],
+   "25": [
+    [
+     "",
+     "Si nous avons la vraie vie intérieure par l’Esprit-Saint, marchons, que nos œuvres soient aussi selon l’esprit, et non selon la chair, ou selon la loi mosaïque."
+    ]
+   ],
+   "26": [
+    [
+     "",
+     "Nous rattachons ce verset à la série d’exhortations particulières qui commencent le chap. suivant."
+    ]
+   ]
+  },
+  "commentary/crampon/ga/6": {
+   "1": [
+    [
+     "",
+     "Comp. Matth. xviii, 15 ; I Cor. x, 12."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les fardeaux, les péchés, dont la conscience nous abat et nous accable ; la vraie charité pleure avec ceux qui pleurent, les console et les aide à se relever. Ce sens convient très bien au contexte. D’autres : les imperfections et les faiblesses, tant physiques que morales. – La loi du Christ : Jean, xiii, 34 sv."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Et alors, voyant les bonnes œuvres que la grâce a faites en lui et par lui, il y trouvera matière à se réjouir devant Dieu, sans faire de comparaison avec autrui."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "La parole, la doctrine chrétienne, l’Évangile. – De tous ses biens temporels. Comp. I Cor. ix, 4 sv. Dans les vers. 7 sv., S. Paul recommande les œuvres de charité."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Ce qu’on aura semé : proverbe. Comp. Job. iv, 8 ; Prov. xxii, 8 ; Os. viii, 7. Celui qui jette la semence dans (ou pour) sa chair, qui s’inspire, dans ses sentiments et dans ses actes, de sa chair, de son vieil homme. – La corruption, la perte éternelle, par opposition à la vie éternelle."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Comp. Jac. v, 7."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Les frères, litt. ceux qui habitent la même maison, l’Église."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Je vous ai écrit ce qui suit, vers. 12-18 (peut-être seulement vers. 12-16). – De ma propre main, pour attirer sur ce passage l’attention particulière des Galates. Il avait dicté, comme à l’ordinaire, le reste de l’épître."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Persécutés pour la croix du Christ, comme ils le seraient certainement s’ils prêchaient que la croix est l’unique source de notre salut."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Pensée : ce n’est pas l’amour de la Loi, mais l’hypocrisie et l’orgueil qui les inspirent. – Se glorifier auprès des Juifs de vous avoir fait circoncire."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "⟦Dans la croix⟧, comme unique fondement du salut. – ⟦Par qui⟧ tout lien entre le monde et moi est brisé ; le monde étant mort pour moi, je n’ai plus ni à le craindre ni à rechercher sa faveur."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "⟦Nouvelle créature⟧ : comp. II Cor. v, 17 ; ⟦Éph.⟧ ii, 15."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "⟦Cette règle⟧, le principe de conduite énoncé au vers. 15. – ⟦L’Israël de Dieu⟧, les chrétiens de Galatie, par opposition à l’Israël selon la chair (comp. Ps. cxxv (124), 5 ; I Cor. x, 18)."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "⟦D’embarras⟧ : souvenir des attaques dont il était l’objet de la part des judaïsants, et dont il est parlé au commencement de l’épître. – ⟦Je porte⟧, dans les cicatrices des coups de fouet et de bâton que j’ai reçus pour la cause de l’Évangile, ⟦les stigmates⟧, ou marques de Jésus : allusion aux caractères que portaient imprimés sur leur corps les esclaves et aussi quelques adorateurs des faux dieux, comme s’il disait : Je suis à Jésus ; nul autre que lui n’a de droit sur moi."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "⟦Avec votre esprit⟧, dernier écho de la pensée mère de toute l’épître, savoir que le salut ne vient point de la chair."
+    ]
+   ]
+  }
+ }
+}

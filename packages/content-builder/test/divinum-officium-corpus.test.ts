@@ -109,6 +109,47 @@ describe('DivinumOfficiumCorpus', () => {
     expect(preamble?.lines).toEqual(['Versus primus.', 'Versus secundus.']);
   });
 
+  test('fichier hors du dossier de langue : texte brut, conditions de 1960 comprises', () => {
+    const lines = [
+      '#Prima pars ',
+      '$linea antiqua',
+      '(sed rubrica 196 omittitur)',
+      '',
+      '(rubrica 1570) $linea falsa',
+      '@Commune/C1:Oratio',
+    ];
+    writeRepositoryFile(webRoot, 'horas/Ordinarium/Exemplum.txt', `\uFEFF${lines.join('\r\n')}\r\n\r\n`);
+    writeLatinFile('horas', 'Ordinarium/Exemplum', ['Alius textus, in directorio linguæ.']);
+
+    // Ni conditions tranchées, ni renvoi développé ; l'espace de fin d'une ligne intérieure reste.
+    expect(corpus.readLanguageIndependentFile('horas', 'Ordinarium/Exemplum')).toEqual({
+      text: lines.join('\n'),
+      isDayDependent: true,
+    });
+    // La lecture ordinaire d'un fichier sans en-tête, elle, tranche ce que 1960 suffit à trancher.
+    expect(parseSections(lines.join('\n'))[0]?.lines).toEqual(['', '@Commune/C1:Oratio']);
+  });
+
+  test('fichier hors du dossier de langue sans condition : fixe ; avec un en-tête de section : refusé', () => {
+    writeRepositoryFile(
+      webRoot,
+      'horas/Ordinarium/Fixum.txt',
+      '#Prima pars\n(verba inter uncos) non sunt.\n',
+    );
+    writeRepositoryFile(webRoot, 'horas/Ordinarium/Sectio.txt', '#Prima pars\n[Oratio]\nVerba exempli.\n');
+    writeRepositoryFile(webRoot, 'horas/Ordinarium/Planum.txt', '#Prima pars\n$linea\n');
+
+    expect(corpus.readLanguageIndependentFile('horas', 'Ordinarium/Planum')).toEqual({
+      text: '#Prima pars\n$linea',
+      isDayDependent: false,
+    });
+    // Une parenthèse en tête de ligne est une condition pour Divinum Officium, quoi qu'elle dise.
+    expect(corpus.readLanguageIndependentFile('horas', 'Ordinarium/Fixum').isDayDependent).toBe(true);
+    expect(() => corpus.readLanguageIndependentFile('horas', 'Ordinarium/Sectio')).toThrow(
+      /^horas\/Ordinarium\/Sectio : en-tête de section « \[Oratio\] » dans un fichier hors langue/,
+    );
+  });
+
   test('le titre de [Officium] remplace le premier champ de [Rank]', () => {
     expect(resolveText('missa', 'Sancti/10-07', 'Rank')).toBe('Festum exempli;;Duplex;;5');
   });

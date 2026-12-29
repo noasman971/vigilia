@@ -37,7 +37,7 @@ export type CorpusSection = {
   isDayDependent: boolean;
 };
 
-/** Texte d'une section après résolution des renvois. */
+/** Texte d'une section après résolution des renvois, ou texte brut d'un fichier hors langue. */
 export type ResolvedSection = {
   text: string;
   /**
@@ -138,6 +138,34 @@ export class DivinumOfficiumCorpus {
     const sections = existsSync(path) ? parseSections(readFileSync(path, 'utf8')) : null;
     this.parsedFiles.set(cacheKey, sections);
     return sections;
+  }
+
+  /**
+   * Lit un fichier que Divinum Officium range hors du dossier de langue
+   * (web/www/<domaine>/<fichier>.txt), comme `do_read` : un gabarit d'heure, « Ordinarium/Laudes »
+   * (web/cgi-bin/horas/horas.pl, l. 587-610, `getordinarium`). Rien n'est tranché ni résolu : le texte
+   * garde toutes ses conditions, même celles que 1960 suffit à trancher. C'est
+   * `process_conditional_lines` qui les juge à l'affichage, le jour connu.
+   * @param domain « missa » ou « horas ».
+   * @param file Chemin sans extension, dossier compris.
+   * @returns Le texte du fichier, espaces de fin ôtés comme pour tout texte de la base ;
+   * `isDayDependent` si au moins une ligne est une condition.
+   * @throws Error si le fichier a un en-tête de section : il ne se lirait pas d'un seul tenant.
+   */
+  readLanguageIndependentFile(domain: string, file: string): ResolvedSection {
+    const lines = splitFileLines(readFileSync(join(this.webRoot, domain, `${file}.txt`), 'utf8'));
+    const header = lines.find((line) => line.startsWith('[') && SECTION_HEADER_PATTERN.test(line));
+    if (header !== undefined) {
+      throw new Error(
+        `${domain}/${file} : en-tête de section « ${header} » dans un fichier hors langue ` +
+          '(languageIndependentFolders), lu d’un seul tenant.',
+      );
+    }
+    const isDayDependent = hasConditionalLines(lines);
+    return {
+      text: finishStoredText(lines.join('\n'), PREAMBLE_SECTION_NAME, isDayDependent),
+      isDayDependent,
+    };
   }
 
   /**
@@ -863,6 +891,16 @@ function applyOfficiumTitle(sections: CorpusSection[]): CorpusSection[] {
   );
 }
 
+/**
+ * Les lignes portent-elles une condition ? Vrai si `processConditionalLines` les change ou n'a pas pu
+ * tout trancher : une condition disparaît toujours de ce qu'il rend.
+ * @param lines Lignes brutes d'un fichier.
+ */
+function hasConditionalLines(lines: readonly string[]): boolean {
+  const processed = processConditionalLines([...lines]);
+  return processed.isDayDependent || processed.lines.join('\n') !== lines.join('\n');
+}
+
 /** Nouvelle section vide. */
 function createSection(name: string, variantCondition: string): CorpusSection {
   return { name, variantCondition, lines: [], isDayDependent: false };
@@ -895,6 +933,14 @@ function settleSectionLines(section: CorpusSection): void {
 }
 
 /**
+ * Lignes d'un fichier, comme `do_read` (DivinumOfficium/FileIO.pm) : marque d'ordre des octets (BOM,
+ * U+FEFF) retirée en tête, lignes coupées sur « \r?\n ».
+ */
+function splitFileLines(rawText: string): string[] {
+  return rawText.replace(/^\uFEFF/, '').split(/\r?\n/);
+}
+
+/**
  * Découpe le texte brut d'un fichier en sections et tranche les conditions pour 1960
  * (`evaluateCondition`, `processConditionalLines`). Une section dont la condition est fausse est
  * écartée ; une condition qui dépend du jour est gardée.
@@ -904,8 +950,7 @@ function settleSectionLines(section: CorpusSection): void {
 export function parseSections(rawText: string): CorpusSection[] {
   const sections: CorpusSection[] = [createSection(PREAMBLE_SECTION_NAME, '')];
   let currentSection: CorpusSection | null = sections[0]!;
-  // Retire la marque d'ordre des octets (BOM, U+FEFF) en tête de fichier.
-  for (const line of rawText.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+  for (const line of splitFileLines(rawText)) {
     const match = line.startsWith('[') ? SECTION_HEADER_PATTERN.exec(line) : null;
     if (match) currentSection = startSection(sections, match[1]!, (match[3] ?? '').trim());
     else currentSection?.lines.push(line);

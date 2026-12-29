@@ -20,5 +20,8 @@
   "dependencies": {
     "@vigilia/content-reader": "0.0.0",
     "@vigilia/liturgy-engine": "0.0.0"
+  },
+  "devDependencies": {
+    "@vigilia/text-markup": "0.0.0"
   }
 }

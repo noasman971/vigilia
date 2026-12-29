@@ -25,7 +25,7 @@ doute, ce texte fait foi ; un écart se décide par une modification de cette no
 | Sujet | Décision |
 |---|---|
 | ESLint | Version 9 (ADR 0005, point accepté) |
-| Droits de `do-latin` | ADR 0006, option A : `licence_ouverte` pendant le développement, dépôt privé ; clarification auprès des mainteneurs de Divinum Officium avant toute publication (courrier du propriétaire) |
+| Droits de `do-latin` | ADR 0006, option A : `licence_ouverte` pendant le développement, dépôt privé (public depuis le 18 décembre 2026 : note de l'ADR 0006) ; clarification auprès des mainteneurs de Divinum Officium avant toute publication (courrier du propriétaire) |
 | Tri du contenu | ADR 0006, option A : exclusions par chemin dans `divinum-officium.json` (au moins `missa/Ordo/OrdoN` et `missa/Ordo/Ordo67`), sections `Comment` exclues, contrôle de langue dans `verifier-droits`. Le nouveau nombre de textes est accepté s'il s'explique exactement par les exclusions |
 | Spécification, section 2 | Réécriture validée. Seule la ligne 1 de la section 10 (« Lis entièrement ce document, puis `REFLEXIONS.md` et le code de `socle-liturgique/` ») est à mettre à jour |
 | Hook pre-commit | Non : la CI est le garde-fou |
@@ -356,7 +356,9 @@ anglais (`--base`, `--check`, `--reference`, `--candidate`).
 Les `name:` affichés (« Qualité », « Contenu ») **ne changent pas** : ce sont les noms que viserait une
 protection de `main`. Constaté à l'application : la protection de branche n'est pas disponible pour ce
 dépôt privé avec l'offre gratuite de GitHub (API, HTTP 403). Aucune vérification n'est donc imposée par
-GitHub ; on regarde la CI avant de merger.
+GitHub ; on regarde la CI avant de merger. (Le dépôt est public depuis le 18 décembre 2026, et `main` protégée
+depuis le 23 : une approbation est demandée, aucun contrôle de CI n'est obligatoire ; voir
+[architecture.md](../architecture.md), « Intégration continue ».)
 
 ## 2. Schéma SQLite, version 1
 
@@ -966,6 +968,9 @@ L'ordinaire de l'office au sens strict (gabarits des heures, `web/www/horas/Ordi
 n'est ni dans la copie ni dans la base. Il viendra en phase 5, après accord pour le télécharger. En
 phase 1, « ordinaire de l'office » désigne `Psalterium/Common/` (Pater, Ave, Credo, Confiteor…).
 
+> Note du 24 décembre 2026 : les six gabarits sont dans la copie et dans la base. Voir « Gabarits des heures »,
+> après « Application ».
+
 ### 6.5 Classement des écarts
 
 `tools/reference/classifications.json`, objet strict :
@@ -1154,7 +1159,7 @@ et la mesure 6.7 (point 1) sont retrouvés exactement. Le code fait foi ; écart
 | 6.6 | `summary.json`, `differences.json` | `report.md` en plus. `summary.json` donne aussi l'empreinte SHA-256 du fichier et des diagnostics de Perl |
 | 7 | Résultat attendu | Retrouvé avant la correction. Depuis, la référence par défaut (phase 0) donne le code 1, attendu : 66 `changed` après la correction des substitutions, puis 249 au 4 décembre (66 + 188 des renvois gardés, de la seconde relecture et de la relecture des corrections, 5 textes communs), 0 `missing`, 0 `added`. Pour un prochain changement, prendre pour référence une copie de la base d'avant ce changement |
 | 7 | Contrôles | En plus : `presentButExcluded`, une clé du candidat visée par une règle de tri |
-| 1.9, 6.8 | Vérifications obligatoires sur `main` | Indisponibles pour ce dépôt privé (offre gratuite de GitHub) |
+| 1.9, 6.8 | Vérifications obligatoires sur `main` | Indisponibles alors, dépôt privé (offre gratuite de GitHub). `main` protégée depuis le 23 décembre 2026, sans contrôle de CI obligatoire |
 | 1.1, 2.5, 2.8 | Pas de correction du moteur pendant le renommage | Relecture du 4 décembre, même branche : **renvois gardés**. Un texte garde son renvoi non développé (`@Fichier:Section[:substitutions]`) et devient dépendant du jour si sa section a des lignes conditionnelles, si la cible a plusieurs variantes ou une variante conditionnelle, si la cible a des lignes conditionnelles, ou si le commun pascal (`C1`-`C3` → `C1p`-`C3p`) change la cible. Non-régression face à la base d'avant : 169 `changed` (85 déjà dépendant du jour, 84 fixes devenus dépendant du jour), 0 `missing`, 0 `added`. 284 dépendant du jour au lieu de 200 ; empreinte `sha256:67dae89f…`. « Aucun texte modifié » était faux pour un texte : `horas/Sancti/01-06 [Ant Matutinum]` perdait une antienne que Divinum Officium rend en 1960 (corrigé, ligne suivante). Tests dans `test/divinum-officium-corpus.test.ts` et `test-content/public-database.test.ts` |
 | 1.1, 2.5 | Idem | Seconde relecture du 4 décembre, même branche. (1) Cible hors des dossiers lus (`SanctiM/`), dans une section gardée brute : développée comme en phase 0 si elle est fixe, tient en une ligne et n'est pas changée par `processConditionalLines` (`expandOutsideTarget`) ; sinon gardée. `01-06 [Ant Matutinum]` retrouve son texte d'avant ; 12 renvois restent gardés dans `Tempora/Nat07` à `Nat12 [Responsory2]`, que `(sed rubrica 1960)` ôte toujours (test pour `feria` 1 à 7). Les développer tous aurait changé la portée des conditions (Perl : 4 lignes pour `Nat07` ; rejeu sur le texte développé : 28). (2) Renvoi d'une section `Commemoratio…` de l'office vers `Commemoratio` ou `Octava` absente, le fichier ayant `nom 1` à `nom 3` : gardé sans marque, comme `getrefs` le résout à l'affichage (`orationes.pl`, l. 997-1002 ; `isResolvedByGetrefs`) ; 8 textes de Passau deviennent dépendant du jour. (3) Un renvoi écrit après une condition (`(feria 2) @:Feria2 Ant 2`, 16 lignes) reste non ancré, comme chez Divinum Officium (`SetupString.pl`, l. 353-358) ; `test:contenu` vérifie aussi ses cibles. Non-régression face à la base `67dae89f…` : 9 `changed` (01-06 et les 8 de Passau), 0 `missing`, 0 `added`, aucun texte français ; face à la base d'avant les renvois gardés : 176. 292 dépendant du jour, 11 textes latins avec la marque `⟦manquant` (19 avant), empreinte `sha256:597321c5…`. La section 8 (`test-content`, « 200 dépendant du jour ») est donc dépassée : 292, puis 304 (ligne suivante) |
 | 1.1, 2.5 | Idem | Relecture des corrections, 4 décembre, même branche. Dans une section `[Commemoratio…]` de l'office, un renvoi `@Fichier:…Oratio…` (objet sans « commemoratio » ni « octava ») est construit à l'affichage par `getrefs` (`orationes.pl`, l. 1026-1135 : antienne `Ant $ind`, verset `Versum $ind`, `$Oremus`, oraison) ; développé à la lettre, il ne donnait que l'oraison, en texte fixe. Il est gardé tel quel, sans marque, si le fichier visé existe dans l'office (`isOratioBuiltByGetrefs`) : 12 textes latins deviennent dépendant du jour, égaux aux espaces près à la sortie de `setupstring` (vérifié avec Perl) ; 8 textes français, dont `Sancti/09-11bmv [Commemoratio 2]`, qui perd sa marque. Non-régression face à la base `597321c5…` : 12 `changed` (base privée : 12 latins et 8 français), 0 `missing`, 0 `added` ; face à la base d'avant les renvois gardés : 188. 304 dépendant du jour, 11 textes latins avec la marque, empreinte `sha256:1f7470f6…`. Statuts de la comparaison inchangés (ces clés étaient `unresolved-by-reference`) |
@@ -1172,6 +1177,27 @@ et la mesure 6.7 (point 1) sont retrouvés exactement. Le code fait foi ; écart
 
 Pas testé à cette date : une exécution de la CI de la phase 1 (Perl sur `ubuntu-latest`, et les
 nombres de `expected-counts.json` sous Linux), `npm ci`, un téléchargement réel depuis GitHub.
+
+## Gabarits des heures (note du 24 décembre 2026)
+
+Le propriétaire a accepté le téléchargement de `web/www/horas/Ordinarium/` : `Completorium`, `Laudes`,
+`Matutinum`, `Minor`, `Prima`, `Vespera` (six fichiers, 8 874 octets, commit épinglé). L'accord ne couvre que
+ces six fichiers. Décisions techniques, déléguées :
+
+- **Configuration, pas de nom dans le code.** Nouveau champ facultatif d'un corpus,
+  `languageIndependentFolders` (« domaine/dossier », par exemple `horas/Ordinarium`). Il désigne un dossier de
+  `web/www/<domaine>`, hors des dossiers de langue. zod refuse un dossier déclaré deux fois, même par deux corpus,
+  ou déjà lu par `includedFolders`. Seul le corpus latin le porte : une base privée n'a pas ces textes en double.
+- **Forme en base**, sans changer le schéma : `(horas, Ordinarium/<Heure>, __preamble, '', la)`, position 0,
+  texte brut, `is_day_dependent = 1`. Raison : Divinum Officium garde les conditions jusqu'à l'affichage
+  (`horas.pl`, l. 587-610) ; les trancher à la construction cacherait la règle au moteur.
+- **Conditions.** La règle de la section 2.8, « jamais `processConditionalLines` sur un `__preamble` », a cette
+  seule exception : Divinum Officium passe les gabarits à `process_conditional_lines`.
+- **Comparaison** : périmètre à part, `hour-templates`, texte brut face à `do_read`. Dans « Prières communes de
+  l'office », le nombre aurait mêlé deux façons de lire.
+- Non-régression face à la base d'avant (`836bc43e…`) : 6 `added`, 0 `missing`, 0 `changed`, 36 661 identiques.
+  Nouvelle empreinte : `d29ade9c…`. Mesures : `docs/fidelite.md`.
+- Effet sur les caches : `divinum-officium.json` change, donc la CI retélécharge la copie une fois.
 
 ## Conséquences
 
@@ -1195,7 +1221,8 @@ nombres de `expected-counts.json` sous Linux), `npm ci`, un téléchargement ré
 - Le dossier `Francais` contient des textes latins (ex. `missa/Sancti/08-26pl`) : à traiter en phase 7.
 - Fichiers techniques gardés dans la base (`Psalterium/tts`, `Psalterium/Revtrans`,
   `Psalterium/Common/Translate`, `Psalterium/Comment`) : leur usage sera vu en phases 3 et 5.
-- Gabarits des heures `web/www/horas/Ordinarium/` : téléchargement à demander en phase 5.
+- Gabarits des heures `web/www/horas/Ordinarium/` : téléchargement à demander en phase 5. (Accordé et fait le
+  24 décembre 2026.)
 - Questions de rubriques relevées par la comparaison, non tranchées : « non rubrica 1960 », que notre
   moteur garde comme dépendant du jour et que Divinum Officium lit toujours fausse (10 clés) ; le sens
   voulu de la condition « (196) », sans sujet, de `horas/Sancti/Brasilia/07-09-ReginaPacis [Rank]`.

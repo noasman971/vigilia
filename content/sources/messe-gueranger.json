@@ -1,0 +1,15 @@
+{
+  "id": "messe-gueranger",
+  "name": "Explications de l'ordinaire de la messe, tirées de L'Année liturgique de Dom Guéranger",
+  "authors": [
+    "Dom Prosper Guéranger, abbé de Solesmes (mort en 1875)",
+    "Dom Lucien Fromage, bénédictin de Solesmes, continuateur (mort en 1916)"
+  ],
+  "edition": "L'Année liturgique, Le Temps après la Pentecôte, tome I (premier volume de la continuation), quatorzième édition, H. Oudin, Paris et Poitiers, 1911, chapitre V, pages 38 à 73.",
+  "url": "https://archive.org/details/lanneliturgiqu10gu",
+  "license": "Domaine public",
+  "rightsStatus": "libre",
+  "proof": "Livre imprimé en 1911 ; ses auteurs sont morts en 1875 et en 1916, il y a plus de 70 ans. La date de Dom Fromage vient de Wikidata (Q135466513), à confirmer sur une notice d'autorité.",
+  "digitalFile": "Exemplaire du Pontifical Institute of Mediaeval Studies, Toronto, numérisé par archive.org (lanneliturgiqu10gu). Textes : content/bibliotheque/messe-gueranger/.",
+  "note": "Demande du propriétaire, 29 décembre 2026 : des explications libres, à la place de celles de sa maquette, qui viennent de Missel.fr (fiche messe-barroux) et restent hors du dépôt. 73 passages, recopiés par Claude et comparés aux images des pages 38 à 73 par deux relectures séparées, puis corrigés d'après le livre. Graphie du livre gardée (« Eglise », « Evangile », « Epître »). Trois signes mal imprimés rétablis : le point après « Pain de vie » et « haletantes » (page 62), les deux-points après « Evangile » (page 69). Certains passages s'arrêtent à la fin d'une phrase : la suite renvoie à une autre page du livre, ou aux prières que Dom Guéranger propose et que l'app ne donne pas. Les prières elles-mêmes, qu'il paraphrase sans les traduire, ne sont pas reprises. La place de chaque passage dans la messe est choisie par Claude. Aucune relecture humaine."
+}

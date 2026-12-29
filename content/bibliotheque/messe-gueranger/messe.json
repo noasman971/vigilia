@@ -1,0 +1,2238 @@
+{
+ "documents": {
+  "mass/words": {
+   "french": {},
+   "aids": {
+    "foot-of-the-altar|rubric:sacerdosparatuscumingredituradaltarefactaillidebitareverentiasignatsesignocrucisafronteadpectusetclaravocedicit|1": [
+     [
+      111,
+      [
+       [
+        0,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "foot-of-the-altar|rubric:deindeiunctismanibusprofundeinclinatusfacitconfessionem|1": [
+     [
+      55,
+      [
+       [
+        1,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "foot-of-the-altar|rubric:eterigitsedeindeministrirepetuntconfessionemetubiasacerdotedicebaturvobisfratresetvosfratresaministrisdiciturtibipaterettepater|1": [
+     [
+      127,
+      [
+       [
+        2,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "foot-of-the-altar|rubric:posteasacerdosiunctismanibusfacitabsolutionemdicens|1": [
+     [
+      51,
+      [
+       [
+        3,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "foot-of-the-altar|rubric:etinclinatusprosequitur|1": [
+     [
+      23,
+      [
+       [
+        4,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "foot-of-the-altar|signed:dominusvobiscum|1": [
+     [
+      15,
+      [
+       [
+        5,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "foot-of-the-altar|rubric:etextendensaciungensmanusclaravocedicit|1": [
+     [
+      39,
+      [
+       [
+        6,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "foot-of-the-altar|rubric:deindemanibusiunctissuperaltareinclinatusdicit|1": [
+     [
+      46,
+      [
+       [
+        7,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "introit|partTitle:introit|1": [
+     [
+      7,
+      []
+     ],
+     [
+      0,
+      [
+       [
+        8,
+        "c"
+       ],
+       [
+        9,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "kyrie|rubric:quafinitaiunctismanibusetalternatimcumministrisdicit|1": [
+     [
+      52,
+      [
+       [
+        10,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gloria|rubric:posteainmedioaltarisextendensetiungensmanuscaputquealiquantuluminclinansdicitsidicendumestgloriainexcelsisdeoetprosequituriunctismanibuscumdicitadoramustegratiasagimustibietiesuchristeetsuscipedeprecationeminclinatcaputetinfinedicenscumsanctospiritusignatseafronteadpectus|1": [
+     [
+      272,
+      [
+       [
+        11,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "collect|rubric:deindeosculaturaltareinmedioetversusadpopulumdicit|1": [
+     [
+      50,
+      [
+       [
+        12,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "collect|rubric:posteadicitoremusetorationesunamautpluresutordoofficiipostulatsequiturepistolagradualetractusvelalleluiacumversuautsequentiaprouttempusautqualitasmissaepostulat|1": [
+     [
+      160,
+      [
+       [
+        13,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "epistle|partTitle:lecture|1": [
+     [
+      7,
+      []
+     ],
+     [
+      0,
+      [
+       [
+        14,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|partTitle:graduel|1": [
+     [
+      7,
+      []
+     ],
+     [
+      0,
+      [
+       [
+        15,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|adannuntiandummanemisericordiamtuametveritatemtuampernoctemalleluiaalleluia|1": [
+     [
+      59,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|alleluiaalleluia|1": [
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|beatiquihabitantindomotuadomineinsculasaeculorumlaudabunttealleluiaalleluia|1": [
+     [
+      59,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|defecitcaromeaetcormeumdeuscordismeietparsmeadeusinaeternumalleluiaalleluia|1": [
+     [
+      59,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|gratiadeiinmevacuanonfuitsedgratiaeiussemperinmemanetalleluiaalleluia|1": [
+     [
+      53,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|iucundushomoquimisereturetcommodatdisponetsermonessuosiniudicioquiainaeternumnoncommovebituralleluiaalleluia|1": [
+     [
+      92,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|iustitiamtuamnonabscondiincordemeoveritatemtuametsalutaretuumdixialleluiaalleluia|1": [
+     [
+      65,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|nonestinventussimilisilliquiconservaretlegemexcelsialleluiaalleluia|1": [
+     [
+      51,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|oculiomniumintesperantdomineettudasillisescamintemporeopportunoaperistumanumtuametimplesomneanimalbenedictionealleluiaalleluia|1": [
+     [
+      110,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|posuitosmeumquasigladiumacutuminumbramanussuaeprotexitmeetposuitmesicutsagittamelectamalleluiaalleluia|1": [
+     [
+      86,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|quiregisisraelintendequideducisvelutovemiosephquisedessupercherubimapparecoramephraimbeniaminetmanassealleluiaalleluia|1": [
+     [
+      102,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|reginaadstataddexterameiusornataauroexophiralleluiaalleluia|1": [
+     [
+      43,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:accediteadeumetilluminaminietfaciesvestranonconfundanturalleluiaalleluia|1": [
+     [
+      56,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:adannuntiandummanemisericordiamtuametveritatemtuampernoctemalleluiaalleluia|1": [
+     [
+      59,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:adtedomineclamavideusmeusnesileasnediscedasamealleluiaalleluia|1": [
+     [
+      46,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:aperistumanumtuametimplesomneanimalbenedictionealleluiaalleluia|1": [
+     [
+      47,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:beatusquiintellegitsuperegenumetpauperemindiemalaliberabiteumdominusalleluiaalleluia|1": [
+     [
+      68,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:benedictusesdomineinfirmamentocaelietlaudabilisinsculaalleluiaalleluia|1": [
+     [
+      54,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:bonumestsperareindominoquamsperareinprincipibusalleluiaalleluia|1": [
+     [
+      47,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:coelienarrantgloriamdeietoperamanuumeiusannuntiatfirmamentumalleluiaalleluia|1": [
+     [
+      60,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:confiteanturdominomisericordiaeeiusetmirabiliaeiusfiliishominumalleluiaalleluia|1": [
+     [
+      63,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:confiteminidominoquoniambonusquoniaminsculummisericordiaeiusalleluiaalleluia|1": [
+     [
+      60,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:congregateillisanctoseiusquiordinaverunttestamentumeiussupersacrificiaalleluiaalleluia|1": [
+     [
+      70,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:corporaipsoruminpacesepultasuntetnomeneorumvivitingenerationemetgenerationemalleluiaalleluia|1": [
+     [
+      76,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:delectareindominoetdabittibipetitionescordistuireveladominoviamtuametsperaineoetipsefacietalleluiaalleluia|1": [
+     [
+      90,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:deuscuiastatangelorumchorusexaudiprecesservorumtuorumalleluiaalleluia|1": [
+     [
+      53,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:dexteratuadomineglorificataestinvirtutedexteramanustuaconfregitinimicosalleluiaalleluia|1": [
+     [
+      71,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:dinumeraboeosetsuperarenammultiplicabunturalleluiaalleluia|1": [
+     [
+      42,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:dixitdominusdominomeosedeadextrismeisdonecponaminimicostuosscabellumpedumtuorumalleluiaalleluia|1": [
+     [
+      79,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:domineliberaanimammeamalabiisiniquisetalinguadolosaalleluiaalleluia|1": [
+     [
+      51,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:dumclamaremaddominumexaudivitvocemmeamabhisquiappropinquantmihialleluiaalleluia|1": [
+     [
+      63,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:elevatiomanuummearumsacrificiumvespertinumalleluiaalleluia|1": [
+     [
+      42,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:eructavitcormeumverbumbonumdicoegooperamearegilinguameacalamusscribaevelociterscribentisalleluiaalleluia|1": [
+     [
+      88,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:etadorabunteumomnesregesterraeomnesgentesservienteialleluiaalleluia|1": [
+     [
+      51,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:etconstituistieumsuperoperamanuumtuarumdominealleluiaalleluia|1": [
+     [
+      45,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:exsurgedomineetiudicacausamtuammemorestoopprobriiservorumtuorumalleluiaalleluia|1": [
+     [
+      63,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:fiatpaxinvirtutetuaetabundantiainturribustuisalleluiaalleluia|1": [
+     [
+      45,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:fluminisimpetuslaetificatcivitatemdeisanctificavittabernaculumsuumaltissimusalleluiaalleluia|1": [
+     [
+      76,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:illucproducamcornudavidparavilucernamchristomeoalleluiaalleluia|1": [
+     [
+      47,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:indeolaudabimurtotadieetinnominetuoconfitebimurinsculaalleluiaalleluia|1": [
+     [
+      54,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:indominolaudabituranimameaaudiantmansuetietlaetenturalleluiaalleluia|1": [
+     [
+      52,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:inquirentesautemdominumnondeficientomnibonoalleluiaalleluia|1": [
+     [
+      43,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:iustitiamtuamnonabscondiincordemeofidelitatemtuametauxiliumtuumnarravialleluiaalleluia|1": [
+     [
+      70,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:iuxtaestdominushisquitribulatosuntcordeethumilesspiritusalvabitalleluiaalleluia|1": [
+     [
+      63,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:laudemdominiloqueturosmeumetbenedicatomniscaronomensanctumeiusalleluiaalleluia|1": [
+     [
+      62,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:lexdeieiusincordeipsiusetnonsupplantabunturgressuseiusalleluiaalleluia|1": [
+     [
+      54,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:memoreseruntnoministuiinomnigenerationeetgenerationemproptereapopuliconfitebunturtibiinaeternumalleluiaalleluia|1": [
+     [
+      95,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:nihilproficietinimicusineoetfiliusiniquitatisnonnocebiteialleluiaalleluia|1": [
+     [
+      57,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:nonestinventussimilisilliquiconservaretlegemexcelsialleluiaalleluia|1": [
+     [
+      51,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:notumfecitdominussalutaresuumanteconspectumgentiumrevelavitiustitiamsuamalleluiaalleluia|1": [
+     [
+      72,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:potensinterraeritsemeneiusgeneratiorectorumbenediceturalleluiaalleluia|1": [
+     [
+      54,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:propatribustuisnatisunttibifiliiproptereapopuliconfitebunturtibialleluiaalleluia|1": [
+     [
+      64,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:propterquodetdeusexaltavitillumetdeditillinomenquodestsuperomnenomenalleluiaalleluia|1": [
+     [
+      68,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:propterveritatemetmansuetudinemetiustitiametdeducettemirabiliterdexteratuaalleluiaalleluia|1": [
+     [
+      74,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:quiasatiavitanimaminanemetanimamesurientemsatiavitbonisalleluiaalleluia|1": [
+     [
+      55,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:quiregisisraelintendequideducisvelutovemiosephalleluiaalleluia|1": [
+     [
+      46,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:quoniamaedificavitdominussionetvidebiturinmaiestatesuaalleluiaalleluia|1": [
+     [
+      54,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:sicutunguentumincapitequoddescenditinbarbambarbamaaronalleluiaalleluia|1": [
+     [
+      54,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:siexprobraminiinnominechristibeatieritisquoniamquodesthonorisgloriaeetvirtutisdeietquiesteiusspiritussupervosrequiescetalleluiaalleluia|1": [
+     [
+      119,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:surgeetilluminareierusalemquiagloriadominisuperteortaestalleluiaalleluia|1": [
+     [
+      56,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:suscipiantmontespacempopulotuoetcollesiustitiamalleluiaalleluia|1": [
+     [
+      47,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:tressuntquitestimoniumdantincoelopaterverbumetspiritussanctusethitresunumsuntettressuntquitestimoniumdantinterraspiritusaquaetsanguisethitresunumsuntalleluiaalleluia|1": [
+     [
+      149,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:verbodominicoelifirmatisuntetspirituoriseiusomnisvirtuseorumalleluiaalleluia|1": [
+     [
+      60,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:viastuasdominenotasfacmihietsemitastuasedocemealleluiaalleluia|1": [
+     [
+      46,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:virgodeigenetrixquemtotusnoncapiftorbishoccrucisfertsuppliciumauctorvitaefactushomoalleluiaalleluia|1": [
+     [
+      83,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:virgodeigenetrixquemtotusnoncapitorbisintuaseclausitviscerafactushomoalleluiaalleluia|1": [
+     [
+      69,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:vitampetiitateettribuistieilongitudinemdieruminsculumetinsculumsculialleluiaalleluia|1": [
+     [
+      68,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|signed:vitampetiitateettribuistieilongitudinemdieruminsculumsculialleluiaalleluia|1": [
+     [
+      58,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gradual|tudominepaternosteretredemptornosterasculonomentuumalleluiaalleluia|1": [
+     [
+      51,
+      []
+     ],
+     [
+      16,
+      [
+       [
+        16,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gospel|rubric:siverosacerdossinediaconoetsubdiaconocelebratdelatolibroadaliudcornualtarisinclinatusinmedioiunctismanibusdicit|1": [
+     [
+      111,
+      [
+       [
+        17,
+        ""
+       ],
+       [
+        18,
+        "c"
+       ]
+      ]
+     ]
+    ],
+    "gospel|rubric:etpronuntiansinitiumsivesequentiasanctievangeliisignatlibrumetseinfronteoreetpectoreetlegitevangeliumutdictumestquofinitorespondetministerlaustibichriste|1": [
+     [
+      153,
+      [
+       [
+        19,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "gospel|rubric:etpronuntiansinitiumsivesequentiasanctievangeliisignatlibrumetseinfronteoreetpectoreetlegitevangeliumutdictumestquofinitorespondetministerlaustibichristeetsacerdososculaturevangeliumdicensperevangelicadictautsupra|1": [
+     [
+      213,
+      [
+       [
+        19,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "creed|rubric:deindeadmediumaltarisextendenselevansetiungensmanusdicitsidicendumestcredoinunumdeumetprosequituriunctismanibuscumdicitdeumcaputcruciinclinatquodsimiliterfacitcumdicitiesumchristumetsimuladoraturadillaautemverbaetincarnatusestgenuflectitusquedumdicaturethomofactusestinfineadetvitamventurisaeculisignatsesignocrucisafronteadpectus|1": [
+     [
+      330,
+      [
+       [
+        20,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|partTitle:offertoire|1": [
+     [
+      10,
+      []
+     ],
+     [
+      0,
+      [
+       [
+        21,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|rubric:deindeosculaturaltareetversusadpopulumdicit|1": [
+     [
+      43,
+      [
+       [
+        22,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|rubric:quodictosiestmissasollemnisdiaconusporrigitcelebrantipatenamcumhostiasiprivatasacerdosipseaccipitpatenamcumhostiaquamofferensdicit|1": [
+     [
+      130,
+      [
+       [
+        23,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|deusquihumanaesubstantiaedignitatemmirabilitercondidistietmirabiliusreformastidanobisperhuiusaquaeetvinimysteriumeiusdivinitatisesseconsortesquihumanitatisnostraefieridignatusestparticepsiesuschristusfiliustuusdominusnosterquitecumvivitetregnatinunitatespiritussanctideusperomniasculasaeculorumamen|1": [
+     [
+      298,
+      [
+       [
+        24,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|rubric:posteaaccipitcalicemetoffertdicens|1": [
+     [
+      34,
+      [
+       [
+        25,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|rubric:deindefacitsignumcruciscumcaliceetillumponitsupercorporaleetpallacooperittumiunctismanibussuperaltarealiquantuluminclinatusdicit|1": [
+     [
+      128,
+      [
+       [
+        26,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|rubric:erectusexpanditmanuseasqueinaltumporrectasiungenselevatisadcaelumoculisetstatimdemissisdicit|1": [
+     [
+      92,
+      [
+       [
+        27,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|rubric:sacerdoslavatmanusdicens|1": [
+     [
+      24,
+      [
+       [
+        28,
+        "c"
+       ],
+       [
+        29,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|rubric:deindealiquantuluminclinatusinmedioaltarisiunctismanibussupereodicit|1": [
+     [
+      68,
+      [
+       [
+        30,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|rubric:posteaosculaturaltareetversusadpopulumextendensetiungensmanusvocepaululumelevatadicit|1": [
+     [
+      85,
+      [
+       [
+        31,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "offertory|rubric:ministerseucircumstantesrespondentalioquinipsemetsacerdos|1": [
+     [
+      57,
+      [
+       [
+        32,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "secret|partTitle:secrete|1": [
+     [
+      7,
+      []
+     ],
+     [
+      0,
+      [
+       [
+        33,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "preface|rubric:quibusfinitiscumperveneritadconclusionemclaravocedicitperomniasculasaeculorumcumpraefationeutinsequentibuspraefationemincipitambabusmanibuspositishincindesuperaltarequasaliquantulumelevatcumdicitsursumcordaiungiteasantepectusetcaputinclinatcumdicitgratiasagamusdominodeonostrodeindedisiungitmanusetdisiunctastenetusqueadfinempraefationisquafinitaiterumiungiteasetinclinatusdicitsanctusetcumdicitbenedictusquivenitsignumcrucissibiproducitafronteadpectus|1": [
+     [
+      452,
+      [
+       [
+        34,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "preface|signed:dignumetiustumest|1": [
+     [
+      17,
+      [
+       [
+        35,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "preface|sanctussanctussanctusdominusdeussabaothplenisuntcaelietterragloriatuahosannainexcelsisbenedictusquivenitinnominedominihosannainexcelsis|1": [
+     [
+      135,
+      [
+       [
+        36,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|partTitle:canon|1": [
+     [
+      5,
+      []
+     ],
+     [
+      0,
+      [
+       [
+        37,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|rubric:finitapraefationesacerdosextendenselevansaliquantulumetiungensmanuselevansqueadcaelumoculosetstatimdemittensprofundeinclinatusantealtaremanibussupereopositisdicit|1": [
+     [
+      162,
+      [
+       [
+        38,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|caption:commemoratioprovivis|1": [
+     [
+      20,
+      [
+       [
+        39,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|communicantesetdiemsacratissimumcelebrantesquobeataemariaeintemeratavirginitashuicmundoediditsalvatoremsedetmemoriamvenerantesinprimiseiusdemgloriosaesempervirginismariaegenetriciseiusdemdeietdomininostriiesuchristisedetbeatiiosepheiusdemvirginissponsietbeatorumapostolorumacmartyrumtuorumpetrietpauliandreaeiacobiioannisthomaeiacobiphilippibartholomimatthisimonisetthaddilinicleticlementisxysticorneliicyprianilaurentiichrysogoniioannisetpaulicosmaeetdamianietomniumsanctorumtuorumquorummeritisprecibusqueconcedasutinomnibusprotectionistuaemuniamurauxiliopereundemchristumdominumnostrumamen|1": [
+     [
+      591,
+      [
+       [
+        40,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|communicantesetdiemsacratissimumcelebrantesquodominusnosteriesuschristuspronobisesttraditussedetmemoriamvenerantesinprimisgloriosaesempervirginismariaegenetriciseiusdemdeietdomininostriiesuchristised|1": [
+     [
+      199,
+      [
+       [
+        40,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|communicantesetdiemsacratissimumcelebrantesquodominusnosterunigenitusfiliustuusunitamsibifragilitatisnostraesubstantiamingloriaetuaedexteracollocavitsedetmemoriamvenerantesinprimisgloriosaesempervirginismariaegenetriciseiusdemdeietdomininostriiesuchristisedetbeatiiosepheiusdemvirginissponsietbeatorumapostolorumacmartyrumtuorumpetrietpauliandreaeiacobiioannisthomaeiacobiphilippibartholomimatthisimonisetthaddilinicleticlementisxysticorneliicyprianilaurentiichrysogoniioannisetpaulicosmaeetdamianietomniumsanctorumtuorumquorummeritisprecibusqueconcedasutinomnibusprotectionistuaemuniamurauxiliopereundemchristumdominumnostrumamen|1": [
+     [
+      630,
+      [
+       [
+        40,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|communicantesetdiemsacratissimumcelebrantesquounigenitustuusintuatecumgloriacoaeternusinveritatecarnisnostraevisibilitercorporalisapparuitsedetmemoriamvenerantesinprimisgloriosaesempervirginismariaegenetriciseiusdemdeietdomininostriiesuchristisedetbeatiiosepheiusdemvirginissponsietbeatorumapostolorumacmartyrumtuorumpetrietpauliandreaeiacobiioannisthomaeiacobiphilippibartholomimatthisimonisetthaddilinicleticlementisxysticorneliicyprianilaurentiichrysogoniioannisetpaulicosmaeetdamianietomniumsanctorumtuorumquorummeritisprecibusqueconcedasutinomnibusprotectionistuaemuniamurauxiliopereundemchristumdominumnostrumamen|1": [
+     [
+      619,
+      [
+       [
+        40,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|communicantesetdiemsacratissimumcelebrantesresurrectionisdomininostriiesuchristisecundumcarnemsedetmemoriamvenerantesinprimisgloriosaesempervirginismariaegenetriciseiusdemdeietdomininostriiesuchristisedetbeatiiosepheiusdemvirginissponsietbeatorumapostolorumacmartyrumtuorumpetrietpauliandreaeiacobiioannisthomaeiacobiphilippibartholomimatthisimonisetthaddilinicleticlementisxysticorneliicyprianilaurentiichrysogoniioannisetpaulicosmaeetdamianietomniumsanctorumtuorumquorummeritisprecibusqueconcedasutinomnibusprotectionistuaemuniamurauxiliopereundemchristumdominumnostrumamen|1": [
+     [
+      575,
+      [
+       [
+        40,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|communicantesetdiemsacratissimumpentecostescelebrantesquospiritussanctusapostolisinnumerislinguisapparuitsedetmemoriamvenerantesinprimisgloriosaesempervirginismariaegenetricisdeietdomininostriiesuchristisedetbeatiiosepheiusdemvirginissponsietbeatorumapostolorumacmartyrumtuorumpetrietpauliandreaeiacobiioannisthomaeiacobiphilippibartholomimatthisimonisetthaddilinicleticlementisxysticorneliicyprianilaurentiichrysogoniioannisetpaulicosmaeetdamianietomniumsanctorumtuorumquorummeritisprecibusqueconcedasutinomnibusprotectionistuaemuniamurauxiliopereundemchristumdominumnostrumamen|1": [
+     [
+      579,
+      [
+       [
+        40,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|communicantesetmemoriamvenerantesinprimisgloriosaesempervirginismariaegenetricisdeietdomininostriiesuchristisedetbeatiiosepheiusdemvirginissponsietbeatorumapostolorumacmartyrumtuorumpetrietpauliandreaeiacobiioannisthomaeiacobiphilippibartholomimatthisimonisetthaddilinicleticlementisxysticorneliicyprianilaurentiichrysogoniioannisetpaulicosmaeetdamianietomniumsanctorumtuorumquorummeritisprecibusqueconcedasutinomnibusprotectionistuaemuniamurauxiliopereundemchristumdominumnostrumamen|1": [
+     [
+      484,
+      [
+       [
+        40,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|rubric:tenensmanusexpansassuperoblatadicit|1": [
+     [
+      35,
+      [
+       [
+        41,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|quipridiequampatereturaccepitpaneminsanctasacvenerabilesmanussuasetelevatisoculisincaelumadtedeumpatremsuumomnipotentemtibigratiasagensbenedixitfregitdeditquediscipulissuisdicensaccipiteetmanducateexhocomnes|1": [
+     [
+      207,
+      [
+       [
+        42,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|quipridiequampronostraomniumquesalutepatereturhocesthodieaccepitpaneminsanctasacvenerabilesmanussuasetelevatisoculisincoelumadtedeumpatremsuumomnipotentemtibigratiasagensbenedixitfregitdeditquediscipulissuisdicensaccipiteetmanducateexhocomnes|1": [
+     [
+      242,
+      [
+       [
+        42,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|rubric:tuncdetectocalicedicit|1": [
+     [
+      22,
+      [
+       [
+        43,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|rubric:deindedisiunctismanibusdicit|1": [
+     [
+      28,
+      [
+       [
+        44,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|rubric:profundeinclinatusiunctismanibusetsuperaltarepositisdicit|1": [
+     [
+      57,
+      [
+       [
+        45,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|caption:commemoratioprodefunctis|1": [
+     [
+      24,
+      [
+       [
+        46,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|rubric:manudexterapercutitsibipectuselataaliquantulumvocedicens|1": [
+     [
+      56,
+      [
+       [
+        47,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|rubric:ponithostiamcalicempallacooperitgenuflectitsurgitetdicitintellegibilivocevelcantat|1": [
+     [
+      82,
+      [
+       [
+        48,
+        ""
+       ],
+       [
+        49,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "canon|signed:amen|1": [
+     [
+      4,
+      [
+       [
+        50,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|rubric:iungitmanus|1": [
+     [
+      11,
+      [
+       [
+        51,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|signed:sedliberanosamalo|1": [
+     [
+      17,
+      [
+       [
+        52,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|rubric:deindemanudexteraaccipitinterindicemetmediumdigitospatenamquamtenenssuperaltareerectamdicitsecrete|1": [
+     [
+      98,
+      [
+       [
+        53,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|rubric:aliammediampartemquaminsinistramanuhabetadiungitmediaesuperpatenampositaeetparticulamparvamdexteraretinenssupercalicemquemsinistrapernoduminfracuppamtenetdicitintellegibilivocevelcantat|1": [
+     [
+      185,
+      [
+       [
+        54,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|signed:etcumspiritutuo|1": [
+     [
+      15,
+      [
+       [
+        55,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|rubric:particulamipsamimmittitincalicemdicenssecrete|1": [
+     [
+      45,
+      [
+       [
+        56,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|rubric:cooperitcalicemgenuflectitsurgitetinclinatussacramentoiunctismanibusetterpectuspercutiensintellegibilivocedicit|1": [
+     [
+      111,
+      [
+       [
+        57,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|rubric:deindeiunctismanibussuperaltareinclinatusdicitsecretesequentesorationes|1": [
+     [
+      71,
+      [
+       [
+        58,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|domineiesuchristefilideiviviquiexvoluntatepatriscooperantespiritusanctopermortemtuammundumvivificastiliberameperhocsacrosanctumcorpusetsanguinemtuumabomnibusiniquitatibusmeisetuniversismalisetfacmetuissemperinhaereremandatisetatenumquamsepararipermittasquicumeodemdeopatreetspiritusanctovivisetregnasdeusinsculasaeculorumamen|1": [
+     [
+      325,
+      [
+       [
+        59,
+        "c"
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|perceptiocorporistuidomineiesuchristequodegoindignussumerepraesumononmihiproveniatiniudiciumetcondemnationemsedprotuapietateprositmihiadtutamentummentisetcorporisetadmedelampercipiendamquivivisetregnascumdeopatreinunitatespiritussanctideusperomniasculasaeculorumamen|1": [
+     [
+      266,
+      [
+       [
+        60,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|signed:dominenonsumdignusutintressubtectummeumsedtantumdicverboetsanabituranimamea|1": [
+     [
+      75,
+      [
+       [
+        61,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|rubric:posteadexterasesignanscumhostiasuperpatenamdicit|1": [
+     [
+      48,
+      [
+       [
+        62,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|rubric:deindediscooperitcalicemgenuflectitcolligitfragmentasiquaesintextergitpatenamsupercaliceminterimdicens|1": [
+     [
+      102,
+      [
+       [
+        63,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|rubric:accipitcalicemmanudexteraeteosesignansdicit|1": [
+     [
+      43,
+      [
+       [
+        64,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion-preparation|omission:omission|1": [
+     [
+      8,
+      [
+       [
+        65,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "communion|partTitle:communion|1": [
+     [
+      9,
+      []
+     ],
+     [
+      0,
+      [
+       [
+        66,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "conclusion|signed:dominusvobiscum|1": [
+     [
+      15,
+      [
+       [
+        67,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "conclusion|signed:itemissaest|1": [
+     [
+      11,
+      [
+       [
+        68,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "conclusion|signed:itemissaestalleluiaalleluia|1": [
+     [
+      27,
+      [
+       [
+        68,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "conclusion|signed:deogratias|1": [
+     [
+      10,
+      [
+       [
+        69,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "conclusion|signed:deogratiasalleluiaalleluia|1": [
+     [
+      26,
+      [
+       [
+        69,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "conclusion|rubric:tunccelebransinclinatseantemediumaltarisetmanibusiunctissuperilluddicitsecrete|1": [
+     [
+      78,
+      [
+       [
+        70,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "conclusion|rubric:deindeosculaturaltareetelevatisoculisextendenselevansetiungensmanuscaputquecruciinclinansdicit|1": [
+     [
+      94,
+      [
+       [
+        71,
+        ""
+       ]
+      ]
+     ]
+    ],
+    "last-gospel|rubric:deindesacerdosincornuevangeliiiunctismanibusdicit|1": [
+     [
+      49,
+      [
+       [
+        72,
+        ""
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  "mass/notes": {
+   "notes": [
+    {
+     "kind": "n",
+     "text": "Enfin, le moment du Sacrifice est arrivé. Le Prêtre est au pied de l’autel, Dieu est attentif, les Anges adorent, toute l’Eglise est unie au Prêtre qui n’a qu’un même sacerdoce, une même action avec Jésus-Christ, le souverain Prêtre. Faisons avec lui le signe de la Croix."
+    },
+    {
+     "kind": "n",
+     "text": "Cette pensée qu’il va paraître devant le Seigneur fait naître dans l’âme du Prêtre un vif sentiment de componction. Il ne veut pas aller plus loin sans confesser publiquement qu’il est pécheur et indigne d’une telle grâce. Ecoutez avec respect cette confession de l’homme de Dieu, et demandez sincèrement au Seigneur qu’il daigne lui faire miséricorde : car le Prêtre est votre père ; il est responsable de votre salut, pour lequel il expose le sien tous les jours."
+    },
+    {
+     "kind": "n",
+     "text": "Faites ensuite votre confession avec le ministre qui vous représente auprès de lui, disant à votre tour avec contrition :"
+    },
+    {
+     "kind": "n",
+     "text": "Recevez avec reconnaissance le souhait paternel du Prêtre qui vous dit :"
+    },
+    {
+     "kind": "n",
+     "text": "Relevez maintenant la tête, et appelez le secours divin pour vous approcher de Jésus-Christ."
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre vous salue, en vous quittant, pour monter à l’autel :"
+    },
+    {
+     "kind": "n",
+     "text": "Il monte les degrés, et arrive au Saint des Saints. Demandez pour lui et pour vous la délivrance des péchés."
+    },
+    {
+     "kind": "n",
+     "text": "Quand le Prêtre baise l’autel par respect pour les os des Martyrs qu’il couvre, on dira :"
+    },
+    {
+     "kind": "n",
+     "text": "Si la Messe est solennelle, le Prêtre encense l’autel avec pompe ; et cette fumée qui s’exhale de toutes les parties de l’autel signifie la prière de l’Eglise qui s’adresse à Jésus-Christ et que ce divin Médiateur fait ensuite monter, avec la sienne propre, vers le trône de la majesté de son Père."
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre dit ensuite l’Introït. Cette Antienne solennelle est un chant d’ouverture dans lequel l’Eglise laisse s’échapper tout d’abord les sentiments qui l’animent."
+    },
+    {
+     "kind": "n",
+     "text": "Il est suivi de neuf cris plus expressifs encore, car ils demandent miséricorde. En les proférant, l’Eglise s’unit aux neuf chœurs des Anges réunis autour de l’Autel du ciel, qui est le même que celui de la terre."
+    },
+    {
+     "kind": "n",
+     "text": "Puis, mêlant sa voix à celle de la milice céleste, le Prêtre entonne le sublime Cantique de Bethléhem qui annonce <i>à Dieu la gloire</i>, et <i>à l’homme la paix</i>. Instruite des divins secrets, l’Eglise continue de son propre fonds l’Hymne des Anges."
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre salue encore le peuple, comme pour s’assurer de sa persévérance dans l’attention religieuse que réclame l’Action sublime qui se prépare."
+    },
+    {
+     "kind": "n",
+     "text": "Vient ensuite la <i>Collecte</i> ou <i>Oraison</i>, dans laquelle l’Eglise expose à Dieu, d’une manière expresse, ses intentions particulières dans la Messe qui se célèbre."
+    },
+    {
+     "kind": "n",
+     "text": "On lira ensuite l’Epître, qui est, pour l’ordinaire, un fragment des Lettres des Apôtres, ou quelquefois un passage des livres de l’Ancien Testament ; et en faisant cette lecture, on demandera à Dieu la grâce de profiter des enseignements qu’elle renferme."
+    },
+    {
+     "kind": "n",
+     "text": "Le Graduel est un intermède entre la lecture de l’Epître et celle de l’Evangile. Le plus souvent il remet sous nos yeux les sentiments qui ont déjà été exprimés dans l’Introït. On doit le lire avec dévotion, pour s’en bien pénétrer, et s’élever plus avant dans les hauteurs du mystère."
+    },
+    {
+     "kind": "n",
+     "text": "Le cri de louange, le divin <i>Alleluia</i>, ne tarde pas à se faire entendre : unissons-nous aux saints Anges, qui font retentir dans l’éternité ce chant du ciel, qu’il nous est permis d’essayer sur la terre."
+    },
+    {
+     "kind": "n",
+     "text": "Le moment où le saint Evangile va être lu est enfin arrivé. L’Evangile est le Verbe écrit ; sa lecture nous prépare à l’arrivée du Verbe, notre Hostie et notre nourriture."
+    },
+    {
+     "kind": "n",
+     "text": "Si c’est une Messe solennelle que l’on célèbre, le Diacre se dispose à remplir son noble ministère, qui consiste à annoncer la Bonne Nouvelle du salut. Il prie Dieu de purifier son cœur et ses lèvres ; puis il demande à genoux la bénédiction du Prêtre, et, l’ayant obtenue, il se rend au lieu d’où il doit chanter l’Evangile."
+    },
+    {
+     "kind": "n",
+     "text": "On se tiendra debout, par respect, pendant la lecture de l’Evangile ; on fera sur soi le signe de la Croix, et on suivra toutes les paroles du Prêtre, ou du Diacre. Que le cœur donc soit prêt, et qu’il se montre docile."
+    },
+    {
+     "kind": "n",
+     "text": "Après l’Evangile, si le Prêtre récite le Symbole de la Foi, on le dira avec lui. La Foi est le don suprême de Dieu. C’est par elle que nous percevons <i>la lumière qui luit au milieu des ténèbres, et que les ténèbres</i> de l’incrédulité <i>n’ont point comprise</i>."
+    },
+    {
+     "kind": "n",
+     "text": "Le cœur du Prêtre et celui du peuple doivent maintenant être prêts ; il est temps de préparer l’offrande elle-même. Nous entrons dans cette seconde partie de la sainte Messe qui est appelée <i>Oblation</i>, et qui fait suite à celle qu’on désigne sous le nom de <i>Messe des Catéchumènes</i>, parce qu’elle était autrefois la seule à laquelle les aspirants au Baptême eussent le droit de prendre part."
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre salue encore le peuple, pour l’avertir d’être de plus en plus attentif."
+    },
+    {
+     "kind": "n",
+     "text": "Voici donc que le pain et le vin vont être offerts à Dieu, comme les plus nobles éléments de la création matérielle, puisqu’ils sont destinés à la nourriture de l’homme ; mais ce n’est là qu’une figure grossière de leur destination dans le Sacrifice chrétien. Leur substance va bientôt s’évanouir ; il n’en demeurera plus que les apparences. Heureuses créatures qui cèdent la place au Créateur ! Nous aussi, nous sommes appelés à éprouver une ineffable transformation, lorsque, comme dit l’Apôtre, <i>ce qui est mortel en nous sera absorbé par la vie</i>."
+    },
+    {
+     "kind": "n",
+     "text": "Quand le Prêtre met dans le calice le vin, auquel il mêle ensuite un peu d’eau, afin de représenter l’union de la nature divine à la faible nature humaine en Jésus-Christ, honorez le mystère de l’Incarnation, et dites :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre offre ensuite le mélange de vin et d’eau, priant Dieu d’avoir pour agréable cette oblation dont la figure va bientôt se transformer en réalité ; pendant ce temps, dites en union avec lui :"
+    },
+    {
+     "kind": "n",
+     "text": "Puis le Prêtre s’incline, après avoir élevé les dons ; humilions-nous avec lui, et disons :"
+    },
+    {
+     "kind": "n",
+     "text": "Invoquons ensuite l’Esprit-Saint, dont l’opération va bientôt produire sur l’autel la présence du Fils de Dieu, comme elle la produisit au sein de la Vierge Marie, dans le divin mystère de l’Incarnation."
+    },
+    {
+     "kind": "n",
+     "text": "Si c’est une Messe solennelle, le Prêtre, avant de passer outre, prend pour la seconde fois l’encensoir. Il encense le pain et le vin qui viennent d’être offerts, et ensuite l’autel lui-même, afin que la prière des fidèles, signifiée par la fumée de ce parfum, devienne de plus en plus ardente, à mesure que le moment solennel approche davantage. Saint Jean nous dit que l’encens qui brûle sur l’Autel du ciel est formé par les <i>prières des Saints</i> ; joignons-nous-y de toute l’ardeur de nos désirs."
+    },
+    {
+     "kind": "n",
+     "text": "Mais la pensée de son indignité se ranime plus vive au cœur du Prêtre. La confession publique qu’il a faite au pied de l’autel ne suffit plus à sa componction. A l’autel même, il donne, à la vue du peuple, un témoignage solennel du pressant besoin qu’il éprouve de se purifier à l’approche de Dieu : il lave ses mains. Or, les mains signifient les <i>œuvres</i> ; et le Prêtre, s’il porte en lui-même, comme Prêtre, le caractère de Jésus-Christ, est un homme par les <i>œuvres</i>. Que les fidèles s’humilient en contemplant ainsi l’humilité de leur Père, et disent comme lui :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre, rassuré par l’acte d’humilité qu’il vient d’accomplir, reparaît au milieu de l’autel et s’incline respectueusement. Il demande à Dieu de recevoir avec bonté le Sacrifice qui va lui être offert, et détaille les intentions de ce Sacrifice. Offrons avec lui."
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre se tourne une dernière fois vers le peuple. Il sent le besoin de raviver encore l’ardeur des fidèles ; mais la pensée de son indignité ne l’abandonne pas. Il veut s’appuyer sur les prières de ses frères, avant d’entrer dans la nuée avec le Seigneur. Il dit donc :"
+    },
+    {
+     "kind": "n",
+     "text": "Après les premières paroles, il se retourne, et les fidèles ne verront plus sa face, jusqu’à ce que le Seigneur lui-même soit descendu. Rassurez-le, en lui répondant par ce souhait :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre récite les Oraisons <i>secrètes</i>, dans lesquelles il offre les vœux de toute l’Eglise pour l’acceptation du Sacrifice, et bientôt il s’apprête à remplir l’un des plus grands devoirs de la Religion, l’<i>Action de grâces</i>."
+    },
+    {
+     "kind": "n",
+     "text": "Jusqu’ici, il a adoré, il a demandé miséricorde ; il lui reste encore à rendre grâces pour les bienfaits octroyés par la munificence du Père, et dont le principal est l’envoi de son Fils. Dans l’attente du bienfait de la nouvelle visite de ce Verbe divin, le Prêtre, au nom de l’Eglise, va ouvrir la bouche et épancher la reconnaissance du monde entier. Pour exciter l’enthousiasme des fidèles qui priaient en silence avec lui, il termine tout à coup son Oraison mystérieuse à haute voix :"
+    },
+    {
+     "kind": "n",
+     "text": "Protestez du fond de votre âme :"
+    },
+    {
+     "kind": "n",
+     "text": "Unissez-vous au Prêtre, qui lui-même s’unit aux Esprits bienheureux, pour rendre grâces du Don inestimable, et dites aussi :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Canon s’ouvre après ces paroles : prière mystérieuse, au milieu de laquelle le ciel s’abaisse et Dieu descend. On n’entendra plus retentir la voix du Prêtre ; le silence se fait, même à l’autel. Ce fut aussi, dit le livre de la Sagesse, <i>au milieu du silence et au sein des ombres d’une nuit mystérieuse, que le Verbe tout-puissant s’élança de sa royale demeure</i>. Qu’un silence semblable apaise nos distractions, contienne toutes nos puissances : suivons d’un œil respectueux les mouvements du Prêtre."
+    },
+    {
+     "kind": "n",
+     "text": "Dans ce colloque mystérieux avec le grand Dieu du ciel et de la terre, la première prière du sacrificateur est pour l’Eglise Catholique, sa Mère et la nôtre :"
+    },
+    {
+     "kind": "n",
+     "text": "Priez maintenant, avec le Prêtre, pour les personnes qui vous intéressent davantage :"
+    },
+    {
+     "kind": "n",
+     "text": "Faisons mémoire des Saints qui sont la partie déjà glorieuse du Corps de Jésus-Christ :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre, qui jusque-là priait les mains étendues, les unit et les impose sur le pain et le vin. Il imite ainsi le geste du Pontife de l’ancienne loi sur la victime figurative, pour désigner ces dons d’une manière spéciale à l’œil de la Majesté divine, comme l’offrande matérielle qui atteste notre dépendance, et qui va bientôt faire place à l’Hostie vivante sur laquelle ont été placées toutes nos iniquités."
+    },
+    {
+     "kind": "n",
+     "text": "Ici, le Prêtre cesse d’agir en homme ; il n’est plus simplement le député de l’Eglise. Sa parole devient celle de Jésus-Christ ; elle en a la puissance et l’efficacité. Prosternez-vous ; car l’Emmanuel, le <i>Dieu avec nous</i>, va paraître."
+    },
+    {
+     "kind": "n",
+     "text": "L’Agneau divin, fils de la Vierge, repose maintenant sur l’autel. Gloire et amour soient à lui ! Mais il ne vient que pour être immolé. C’est pourquoi le Prêtre, ministre des volontés du Très-Haut, prononce tout aussitôt sur le calice ces paroles sacrées qui opèrent la mort mystique par la séparation du Corps et du Sang de la victime. La substance du pain et du vin s’est évanouie ; les espèces seules sont restées comme un voile sur le Corps et le Sang du Rédempteur, afin que la terreur ne nous éloigne pas d’un mystère qui ne s’accomplit que pour rassurer nos cœurs. Unissons-nous aux Anges, qui contemplent en tremblant cette divine merveille."
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre est maintenant face à face avec Dieu ; il élève de nouveau ses bras, et représente au Père céleste que l’Oblation qui est devant lui n’est plus une offrande matérielle, mais le Corps et le Sang, la personne tout entière de son divin Fils."
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre s’incline vers l’autel, et le baise comme le trône d’amour sur lequel réside le Sauveur des hommes. Saluez-le comme la crèche en laquelle est couché de nouveau, enveloppé des langes eucharistiques, le Verbe qui a dit aux hommes : <i>Je suis le Pain de vie</i>."
+    },
+    {
+     "kind": "n",
+     "text": "Mais le moment est favorable aussi pour implorer un soulagement à l’Eglise souffrante. Demandons que le libérateur qui est descendu daigne visiter les sombres demeures du Purgatoire par un rayon de sa lumière consolatrice, et que, découlant de cet autel, le sang de l’Agneau, comme une miséricordieuse rosée, rafraîchisse ces âmes haletantes. Prions particulièrement pour celles qui nous sont chères."
+    },
+    {
+     "kind": "n",
+     "text": "Ce devoir de charité étant rempli, prions pour nous-mêmes pécheurs, qui profitons si peu de la visite que le Sauveur daigne nous faire, et frappons notre poitrine avec le Prêtre :"
+    },
+    {
+     "kind": "n",
+     "text": "En disant ces dernières paroles, le Prêtre a pris l’Hostie sainte qui reposait sur l’autel ; il l’a placée au-dessus de la coupe, réunissant ainsi le Corps et le Sang de la divine Victime, afin de montrer qu’elle est maintenant immortelle ; puis, élevant à la fois le Calice et l’Hostie, il a présenté à Dieu le plus noble et le plus complet hommage que puisse recevoir la Majesté infinie."
+    },
+    {
+     "kind": "n",
+     "text": "Cet acte sublime et mystérieux met fin au Canon ; le silence des Mystères est suspendu. Le Prêtre a terminé ses longues supplications ; il sollicite pour ses prières l’acquiescement du peuple fidèle, en prononçant à haute voix les dernières paroles :"
+    },
+    {
+     "kind": "n",
+     "text": "Répondez avec foi et dans un sentiment d’union avec la sainte Eglise :"
+    },
+    {
+     "kind": "n",
+     "text": "Il est temps de répéter la prière que le Sauveur lui-même nous a apprise. Qu’elle s’élève jusqu’au ciel avec le Sacrifice du Corps et du Sang de Jésus-Christ ! Pourrait-elle n’être pas agréée, en ce moment où celui-là même qui nous l’a donnée est entre nos mains, pendant que nous la proférons ? Cette prière étant le bien commun de tous les enfants de Dieu, le Prêtre la récite à haute voix, afin que tous puissent s’y unir."
+    },
+    {
+     "kind": "n",
+     "text": "Répondons avec l’accent de notre misère :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre retombe dans le silence des Mystères. Sa prière insiste sur cette dernière demande : <i>Délivrez-nous du mal</i> ; et certes, avec raison : car le <i>mal</i> nous déborde, et c’est pour l’expier et le détruire que nous a été envoyé l’Agneau."
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre, qui vient de demander à Dieu la Paix, et qui l’a obtenue, s’empresse de l’annoncer à l’assistance : il conclut l’Oraison à haute voix :"
+    },
+    {
+     "kind": "n",
+     "text": "Répondez à ce souhait paternel :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Mystère touche à sa fin ; Dieu va s’unir à l’homme, et l’homme va s’unir à Dieu par la Communion ; mais auparavant un rite imposant et sublime doit s’accomplir dans le silence de l’autel. Jusqu’ici le Prêtre a annoncé l’immolation du Seigneur ; il est temps qu’il annonce sa résurrection. Il divise donc l’Hostie sainte avec révérence, et l’ayant séparée en trois parts, il met une de ces parts dans le Calice, réunissant ainsi le Corps et le Sang de l’immortelle Victime."
+    },
+    {
+     "kind": "n",
+     "text": "Priez maintenant l’Agneau toujours vivant que saint Jean a vu sur l’Autel du ciel, <i>debout, quoique immolé</i>, et dites à ce souverain Roi :"
+    },
+    {
+     "kind": "n",
+     "text": "La Paix est le grand objet de la venue du Sauveur en ce monde ; il est le <i>Prince de la Paix</i>. Le divin Sacrement de l’Eucharistie doit donc être le Mystère de la Paix, le lien de l’Unité Catholique ; puisque, comme parle l’Apôtre, <i>nous ne sommes tous qu’un seul Pain et un seul Corps, nous tous qui participons au même Pain</i>. C’est pourquoi le Prêtre, au moment de communier à l’Hostie sainte, demande la conservation de la paix fraternelle, principalement dans cette portion de la sainte Eglise qui est là réunie autour de l’autel. Implorez-la avec lui :"
+    },
+    {
+     "kind": "n",
+     "text": "Après cette Oraison, le Prêtre, en signe de paix, si la Messe est solennelle, donne le baiser fraternel au Diacre qui le donne lui-même au Sous-Diacre, lequel va le porter au Chœur. Pendant ce temps, ranimez en vous les sentiments de la charité chrétienne, et pardonnez à vos ennemis, si vous en avez."
+    },
+    {
+     "kind": "n",
+     "text": "Si vous devez communier à cette Messe, dites la troisième Oraison qui suit ; autrement, préparez-vous à faire la Communion spirituelle."
+    },
+    {
+     "kind": "n",
+     "text": "Quand il frappe sa poitrine et confesse son indignité, répétez avec lui, trois fois, dans les sentiments du Centurion de l’Evangile :"
+    },
+    {
+     "kind": "n",
+     "text": "Au moment où il consomme la sainte Hostie, si vous devez vous-même communier, adorez profondément votre Dieu qui s’apprête à descendre en vous, et dites encore avec l’Epouse : <i>Venez, Seigneur Jésus</i> !"
+    },
+    {
+     "kind": "n",
+     "text": "Puis, le Prêtre prend le Calice avec actions de grâces, disant :"
+    },
+    {
+     "kind": "n",
+     "text": "Si vous devez communier, au moment où le Prêtre prend le Calice pour s’abreuver du sang divin, adorez encore le Dieu qui s’approche de vous, et dites toujours : <i>Venez, Seigneur Jésus</i> !"
+    },
+    {
+     "kind": "n",
+     "text": "C’est à ce moment, si vous devez communier, que le Prêtre vous donnera le Corps de Jésus-Christ."
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre, ayant lu l’Antienne dite <i>Communion</i>, qui est le commencement de l’Action de grâces pour le nouveau bienfait que Dieu vient de nous accorder en renouvelant en nous sa présence, se retourne enfin vers le peuple et le salue ; après quoi il récite les Oraisons appelées <i>Postcommunion</i>, qui sont le complément de l’Action de grâces."
+    },
+    {
+     "kind": "n",
+     "text": "Les Oraisons terminées, le Prêtre se tourne de nouveau vers le peuple, et lui envoie le salut, pour se féliciter avec lui de l’insigne faveur que Dieu vient d’accorder à l’assistance ; il dit :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Diacre ensuite, ou le Prêtre lui-même, si la Messe n’est pas solennelle, dit ces paroles :"
+    },
+    {
+     "kind": "n",
+     "text": "Remerciez Dieu de la grâce qu’il vient de vous faire, en répondant :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre prie une dernière fois avant de vous bénir ; priez avec lui :"
+    },
+    {
+     "kind": "n",
+     "text": "Le Prêtre étend ses mains et bénit, en disant :"
+    },
+    {
+     "kind": "n",
+     "text": "Il lit enfin la Leçon de l’Evangile selon saint Jean, qui annonce l’éternité du Verbe et la miséricorde qui l’a porté à prendre notre <i>chair et à habiter en nous</i>. Demandez d’être au nombre de ceux <i>qui l’ont reçu</i>, quand il est venu dans son héritage, et qui ont été faits <i>enfants de Dieu</i>."
+    }
+   ]
+  }
+ }
+}

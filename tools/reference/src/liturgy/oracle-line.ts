@@ -1,10 +1,12 @@
 /**
  * Lignes de sortie de l'oracle Perl (`perl/liturgy-oracle.pl`), au schéma 2 (ADR 0008, section 8.1).
  *
- * Trois sorties par année, une ligne JSON par unité :
+ * Quatre sorties par année, une ligne JSON par unité :
  * - `horas-<année>.jsonl` : l'office (Laudes), une ligne par date ;
  * - `missa-<année>.jsonl` : la messe, une ligne par date et par messe ;
- * - `propers-<année>.jsonl` : les propres, une ligne par date, messe et section.
+ * - `propers-<année>.jsonl` : les propres, une ligne par date, messe et section ;
+ * - `ordinary-<année>.jsonl` : l'ordinaire, une ligne par date et par messe, au schéma 3 : empreintes
+ *   seulement, dont les textes sont donnés à part, une fois (`ordinary-output.ts` les réunit).
  *
  * Les valeurs sont les chaînes brutes de Divinum Officium (fichiers avec « .txt », rangs en texte,
  * couleurs de `liturgical_color`) : la normalisation est l'affaire du comparateur (section 8.5).
@@ -23,13 +25,19 @@ import * as z from 'zod';
  */
 export const ORACLE_LINE_SCHEMA_VERSION = 2;
 
+/**
+ * Version du format des lignes de `ordinary-<année>.jsonl`. Numéro à part : les trois autres sorties
+ * gardent le 2, donc leurs octets et leurs empreintes.
+ */
+export const ORACLE_ORDINARY_SCHEMA_VERSION = 3;
+
 /** Version du format de `transfer-tables.json` (`perl/transfer-tables.pl`). */
 export const TRANSFER_TABLES_SCHEMA_VERSION = 1;
 
 /** Sorties de l'oracle, par année. */
-export const ORACLE_OUTPUT_KINDS = ['horas', 'missa', 'propers'] as const;
+export const ORACLE_OUTPUT_KINDS = ['horas', 'missa', 'propers', 'ordinary'] as const;
 
-/** Une sortie de l'oracle : office, messe ou propres. */
+/** Une sortie de l'oracle : office, messe, propres ou ordinaire. */
 export type OracleOutputKind = (typeof ORACLE_OUTPUT_KINDS)[number];
 
 /**
@@ -194,19 +202,74 @@ export const properLineSchema = z.strictObject({
   error: z.string().nullable(),
 });
 
+/** Empreinte d'un texte de l'ordinaire : 16 premiers chiffres du SHA-256 de son UTF-8. */
+const textFingerprintSchema = z.string().regex(/^[0-9a-f]{16}$/);
+/** Appel d'une ligne de l'Ordo : `$Nom` (prière) ou `&nom` (fonction), points ôtés. */
+const callTokenSchema = z.string().regex(/^[$&][^\s.]/);
+
+/** Texte d'une empreinte de l'ordinaire, écrit avant la première ligne qui le cite. */
+export const ordinaryDefinitionLineSchema = z.strictObject({
+  schema: z.literal(ORACLE_ORDINARY_SCHEMA_VERSION),
+  define: textFingerprintSchema,
+  text: z.string(),
+});
+
+/**
+ * Prières `$Nom` de `Ordo/Prayers.txt`, une ligne par sortie, avant les messes : les propres en citent
+ * (`$Per Dominum`) que le script d'une messe ne porte pas.
+ */
+export const ordinaryPrayersLineSchema = z.strictObject({
+  schema: z.literal(ORACLE_ORDINARY_SCHEMA_VERSION),
+  prayers: z.record(z.string().startsWith('$'), textFingerprintSchema),
+});
+
+/** Ordinaire d'une messe : empreintes du script et des appels. */
+export const ordinaryMassLineSchema = z.strictObject({
+  schema: z.literal(ORACLE_ORDINARY_SCHEMA_VERSION),
+  date: isoDateSchema,
+  domain: z.literal('missa'),
+  massNumber: massNumberSchema,
+  winner: z.string(),
+  /**
+   * Script que `ordo` donne à l'affichage (`ordo.pl` l. 16-69) : lignes de l'Ordo après `specials`, et
+   * morceaux de `[Prelude]` et de `[Post Missam]` (coupés sur « _ »). Appels « & » et « $ » non développés.
+   */
+  script: textFingerprintSchema,
+  /**
+   * Valeur de chaque appel du script, hors des dix propres (sortie `propers`), plus `&Gloria` et
+   * `&DominusVobiscum`, que les propres citent. `&evangelium` seulement avec la règle « Maundi » : seul
+   * propre qui change quand les rubriques sont montrées (Mandatum, `pr` l. 1070-1073).
+   */
+  calls: z.record(callTokenSchema, textFingerprintSchema),
+  /** Avec `--final-text` seulement (`npm run test:oracle`) : texte de chaque unité, rendu par `resolve_refs`. */
+  finalText: z.array(textFingerprintSchema).optional(),
+  error: z.string().nullable(),
+});
+
+const ordinaryLineSchema = z.union([
+  ordinaryMassLineSchema,
+  ordinaryDefinitionLineSchema,
+  ordinaryPrayersLineSchema,
+]);
+
 /** Ligne de l'office. */
 export type OfficeDayLine = z.infer<typeof officeDayLineSchema>;
 /** Ligne de la messe. */
 export type MassDayLine = z.infer<typeof massDayLineSchema>;
 /** Ligne des propres. */
 export type ProperLine = z.infer<typeof properLineSchema>;
+/** Ligne de l'ordinaire d'une messe (empreintes). */
+export type OrdinaryMassLine = z.infer<typeof ordinaryMassLineSchema>;
+/** Ligne de la sortie `ordinary` : messe, texte d'une empreinte, ou prières. */
+export type OrdinaryOutputLine = z.infer<typeof ordinaryLineSchema>;
 /** Une ligne de l'oracle, quelle que soit la sortie. */
-export type OracleLine = OfficeDayLine | MassDayLine | ProperLine;
+export type OracleLine = OfficeDayLine | MassDayLine | ProperLine | OrdinaryOutputLine;
 
 const LINE_SCHEMAS = {
   horas: officeDayLineSchema,
   missa: massDayLineSchema,
   propers: properLineSchema,
+  ordinary: ordinaryLineSchema,
 } as const;
 
 /**
@@ -231,7 +294,7 @@ export function parseOracleLine(text: string, kind: OracleOutputKind): OracleLin
 /**
  * Unité d'une ligne pour les empreintes par ligne (ADR 0008, section 8.9) : date, sortie et messe.
  * Les sections des propres d'une messe forment une seule unité.
- * Forme : `2026-01-01|horas`, `2026-01-01|missa:1`, `2026-01-01|propers:1`.
+ * Forme : `2026-01-01|horas`, `2026-01-01|missa:1`, `2026-01-01|propers:1`, `2026-01-01|ordinary:1`.
  * @param line Date et numéro de messe de la ligne (`null` pour l'office).
  * @param kind Sortie d'où vient la ligne.
  */

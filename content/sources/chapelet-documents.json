@@ -1,0 +1,13 @@
+{
+  "id": "chapelet-documents",
+  "name": "Chapelets, documents du propriétaire : prières et passages",
+  "authors": ["Auteur inconnu"],
+  "edition": "Cinq documents Word sans nom d'auteur ni édition : mystères joyeux, lumineux, douloureux et glorieux (formes simplifiée et complète), et chapelet de la Miséricorde. Aucune adresse publique connue : l'adresse de cette fiche ne mène nulle part, le champ étant obligatoire.",
+  "url": "https://aucune-adresse.invalid/",
+  "license": "Inconnue",
+  "rightsStatus": "a_clarifier",
+  "proof": "Aucune : les documents ne nomment ni auteur, ni traducteur, ni éditeur. Hors des références de l'Écriture, une seule source y est citée : le Petit Journal, § 1747 et § 187, pour les deux prières d'ouverture du chapelet de la Miséricorde ; l'édition et la traduction ne sont pas dites.",
+  "digitalFile": "Documents Word remis par le propriétaire du projet, tirés en JSON : content/private/chapelets, hors du dépôt. Bibliothèque d'essai seulement (« npm run contenu:bibliotheque -- --prive »), document « rosary ». Le signe de la croix et le Notre Père, que les documents ne font que nommer, viennent d'une page préparée par le propriétaire. Un dossier content/private/bibliotheque/chapelet-documents/ peut aussi donner les passages et les méditations aux chapelets pas à pas (fiche chapelets).",
+  "toProve": "La traduction des passages et des citations que contiennent huit méditations, l'origine des prières de la forme complète, l'édition française du Petit Journal et ses ayants droit ; ou le remplacement de ces textes.",
+  "note": "Les méditations ont leur fiche, meditations-chapelet : le propriétaire s'en est déclaré l'auteur le 28 décembre 2026. Cette fiche-ci garde le reste. Les passages de l'Écriture viennent sans doute d'une traduction moderne protégée, et la prière à l'Esprit Saint et le Credo de Nicée de textes liturgiques récents (supposé, non vérifié). Textes gardés mot pour mot, fautes comprises ; la typographie change. Ôté, car cela ne se dit pas : consignes, titres des documents, numéros des mystères, guillemets autour d'un passage, références du Petit Journal."
+}

@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   KEY_FAMILIES,
   describeUnitKey,
+  isOrdinaryFamily,
+  isProperFamily,
   isTextFamily,
   readUnitKey,
   toComparableMass,
@@ -46,9 +48,11 @@ describe('clés d’unité', () => {
     }
   });
 
-  it('compte 39 familles : 8 de l’office, 19 de la messe, 12 sections des propres', () => {
-    expect(KEY_FAMILIES).toHaveLength(39);
-    const sections = KEY_FAMILIES.filter(isTextFamily);
+  it('compte 42 familles : 8 de l’office, 19 de la messe, 12 sections des propres, 3 de l’ordinaire', () => {
+    expect(KEY_FAMILIES).toHaveLength(42);
+    expect(KEY_FAMILIES.filter(isTextFamily)).toHaveLength(15);
+    expect(KEY_FAMILIES.filter(isOrdinaryFamily)).toHaveLength(3);
+    const sections = KEY_FAMILIES.filter(isProperFamily);
     expect(sections).toHaveLength(12);
     // Parties ajoutées par la règle : avant et après les dix sections de l'Ordo.
     expect([sections[0], sections[11]]).toEqual(['missa.propers.Prelude', 'missa.propers.PostMissam']);
@@ -134,6 +138,7 @@ function createDay(): ComparableDay {
     office: toComparableOffice(createOfficeLine('2030-05-01', { color: 'red' })),
     masses: new Map([[1, toComparableMass(createMassLine('2030-05-01', { color: 'red' }))]]),
     propers: new Map([[1, toComparableProperTexts([createProperLine('2030-05-01')])]]),
+    ordinary: new Map([[1, { script: '&collect', calls: '', text: 'Textus.' }]]),
   };
 }
 
@@ -153,6 +158,17 @@ describe('collectReferenceValues', () => {
       '2030-05-01|missa:1|propers.Lectio',
     ]);
     expect(values.get('2030-05-01|missa:1|propers.Lectio')?.value).toBeNull();
+  });
+
+  it('ordinaire : une valeur par clé active', () => {
+    const values = collectReferenceValues(
+      createDay(),
+      new Set<KeyFamily>(['missa.ordinary.script', 'missa.ordinary.text']),
+    );
+    expect([...values]).toEqual([
+      ['2030-05-01|missa:1|ordinary.script', { family: 'missa.ordinary.script', value: '&collect' }],
+      ['2030-05-01|missa:1|ordinary.text', { family: 'missa.ordinary.text', value: 'Textus.' }],
+    ]);
   });
 
   it('rend une table vide sans clé active', () => {

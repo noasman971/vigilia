@@ -13,11 +13,21 @@ import {
   removeFixturePaths,
   writeFixtureOracle,
 } from './liturgy-fixtures.ts';
-import { createMassLine, createOfficeLine, createProperLine } from './oracle-fixtures.ts';
+import {
+  createMassLine,
+  createOfficeLine,
+  createOrdinaryLines,
+  createProperLine,
+} from './oracle-fixtures.ts';
 
 afterEach(removeFixturePaths);
 
-function writeYear(): string {
+const ORDINARY = createOrdinaryLines({ '$Oratio ficta': 'Textus.' }, [
+  { date: '2030-01-01', script: 'Primus.', calls: { '&Ficta': 'Alter.' } },
+  { date: '2030-01-02', script: 'Secundus.', calls: {} },
+]);
+
+function writeYear(ordinary?: typeof ORDINARY): string {
   const { oracle } = createFixturePaths();
   writeFixtureOracle(oracle, [
     {
@@ -29,6 +39,7 @@ function writeYear(): string {
         createMassLine('2030-01-02'),
       ],
       propers: [createProperLine('2030-01-01'), createProperLine('2030-01-02')],
+      ...(ordinary === undefined ? {} : { ordinary }),
     },
   ]);
   return oracle;
@@ -41,6 +52,7 @@ describe('readOracleYear', () => {
     const oracle = writeYear();
     const year = readOracleYear(oracle, 2030, {
       shouldParsePropers: true,
+      shouldReadOrdinary: false,
       fingerprintExcludedDates: NONE,
       excludedDates: NONE,
     });
@@ -48,6 +60,7 @@ describe('readOracleYear', () => {
     expect(year.masses.get('2030-01-01')?.map((line) => line.massNumber)).toEqual([1, 2]);
     expect(year.propers?.get('2030-01-02|1')).toHaveLength(1);
     expect(year.properLineCount).toBe(2);
+    expect(year.ordinary).toBeNull();
     expect(year.fingerprints['horas-2030.jsonl']).toBe(
       computeSha256Label(readFileSync(join(oracle, 'horas-2030.jsonl'))),
     );
@@ -58,11 +71,13 @@ describe('readOracleYear', () => {
     const day = new Set(['2030-01-02']);
     const kept = readOracleYear(oracle, 2030, {
       shouldParsePropers: false,
+      shouldReadOrdinary: false,
       fingerprintExcludedDates: day,
       excludedDates: NONE,
     });
     const removed = readOracleYear(oracle, 2030, {
       shouldParsePropers: false,
+      shouldReadOrdinary: false,
       fingerprintExcludedDates: day,
       excludedDates: day,
     });
@@ -76,30 +91,73 @@ describe('readOracleYear', () => {
   });
 });
 
+describe('readOracleYear, ordinaire', () => {
+  const read = (oracle: string, fingerprintExcludedDates = NONE, excludedDates = NONE) =>
+    readOracleYear(oracle, 2030, {
+      shouldParsePropers: false,
+      shouldReadOrdinary: true,
+      fingerprintExcludedDates,
+      excludedDates,
+    });
+
+  it('retrouve les textes de chaque messe et les prières', () => {
+    const { ordinary } = read(writeYear(ORDINARY));
+    expect([...ordinary!.masses.keys()]).toEqual(['2030-01-01|1', '2030-01-02|1']);
+    expect(ordinary!.masses.get('2030-01-01|1')).toMatchObject({ script: 'Primus.', finalText: null });
+    expect(ordinary!.masses.get('2030-01-01|1')?.calls).toEqual(new Map([['&Ficta', 'Alter.']]));
+    expect(ordinary!.prayers).toEqual(new Map([['$Oratio ficta', 'Textus.']]));
+  });
+
+  it('empreinte : celle des messes et des prières, sans les définitions ni le jour ôté', () => {
+    const name = 'ordinary-2030.jsonl';
+    const full = read(writeYear(ORDINARY)).fingerprints[name];
+    const day = new Set(['2030-01-01']);
+    const other = createOrdinaryLines({ '$Oratio ficta': 'Textus.' }, [
+      { date: '2030-01-01', script: 'Tertius.', calls: {} },
+      { date: '2030-01-02', script: 'Secundus.', calls: {} },
+    ]);
+    expect(read(writeYear(other)).fingerprints[name]).not.toBe(full);
+    // Le texte du seul jour ôté ne change plus rien : sa définition n'est pas dans l'empreinte.
+    expect(read(writeYear(other), day).fingerprints[name]).toBe(
+      read(writeYear(ORDINARY), day).fingerprints[name],
+    );
+    expect([...read(writeYear(ORDINARY), day, day).ordinary!.masses.keys()]).toEqual(['2030-01-02|1']);
+  });
+});
+
 describe('readComparedOracleManifest', () => {
   it('accepte un oracle complet du commit épinglé', () => {
-    expect(readComparedOracleManifest(writeYear(), [2030], FIXTURE_COMMIT).cacheKey.platform).toBe(
+    expect(readComparedOracleManifest(writeYear(), [2030], FIXTURE_COMMIT, false).cacheKey.platform).toBe(
       'test-x64',
     );
   });
 
+  it('n’exige l’ordinaire que si une de ses clés est active', () => {
+    expect(() => readComparedOracleManifest(writeYear(), [2030], FIXTURE_COMMIT, true)).toThrow(
+      /ordinary-2030\.jsonl : absente[^]*--propers --ordinary/u,
+    );
+    expect(() => readComparedOracleManifest(writeYear(ORDINARY), [2030], FIXTURE_COMMIT, true)).not.toThrow();
+  });
+
   it('refuse un autre commit, une année absente, un diagnostic non nul', () => {
     const oracle = writeYear();
-    expect(() => readComparedOracleManifest(oracle, [2030], 'b'.repeat(40))).toThrow(/autre commit/u);
-    expect(() => readComparedOracleManifest(oracle, [2031], FIXTURE_COMMIT)).toThrow(
+    expect(() => readComparedOracleManifest(oracle, [2030], 'b'.repeat(40), false)).toThrow(/autre commit/u);
+    expect(() => readComparedOracleManifest(oracle, [2031], FIXTURE_COMMIT, false)).toThrow(
       /horas-2031\.jsonl : absente/u,
     );
     const path = join(oracle, 'oracle-manifest.json');
     const manifest = JSON.parse(readFileSync(path, 'utf8'));
     manifest.outputs['missa-2030.jsonl'].diagnostics['warning-count'] = 1;
     writeFileSync(path, JSON.stringify(manifest));
-    expect(() => readComparedOracleManifest(oracle, [2030], FIXTURE_COMMIT)).toThrow(/warning-count = 1/u);
+    expect(() => readComparedOracleManifest(oracle, [2030], FIXTURE_COMMIT, false)).toThrow(
+      /warning-count = 1/u,
+    );
   });
 
   it('refuse un dossier sans manifeste', () => {
-    expect(() => readComparedOracleManifest(createFixturePaths().oracle, [2030], FIXTURE_COMMIT)).toThrow(
-      /Oracle absent/u,
-    );
+    expect(() =>
+      readComparedOracleManifest(createFixturePaths().oracle, [2030], FIXTURE_COMMIT, false),
+    ).toThrow(/Oracle absent/u);
   });
 });
 

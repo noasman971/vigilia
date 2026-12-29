@@ -167,7 +167,8 @@ describe('secretPostcommunionCommemorations : jours de 2020-2050', () => {
       for (const section of ['Secreta', 'Postcommunio']) {
         const text = composed.sections.find((item) => item.section === section)?.text ?? '';
         expect(text).not.toContain('!Commemoratio');
-        expect(sources(section).filter((source) => source.startsWith('Sancti/'))).toEqual([`${file}:Rule`]);
+        // Sa [Rule] est lue (« sub unica »), mais pas dite : elle n'entre pas dans les sources.
+        expect(sources(section).filter((source) => source.startsWith('Sancti/'))).toEqual([]);
       }
       expect(traces.map((trace) => [trace.option, trace.outcomes])).toEqual([
         ['do', { do: 'aucune', 'same-as-collect': file }],

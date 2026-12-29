@@ -1,0 +1,944 @@
+{
+ "documents": {
+  "commentary/fillion/est": {
+   "introduction": [
+    "# Esther",
+    "# INTRODUCTION",
+    "1° ⟦Le nom, le sujet et la division du livre.⟧ – Comme pour les livres de Ruth et de Judith, le nom est celui de l’héroïne elle-même. Les Juifs disent : ⟦M’gillaṭ 'Ester⟧, le rouleau d’Esther⸨1⸩, ou simplement ⟦'Ester⟧⸨2⸩.",
+    "Grand drame qui se passe en Perse, surtout dans la ville de Suse, sous le règne d’Assuérus. Les mystérieux desseins de la Providence confèrent le titre de reine à la pieuse Juive Esther, élevée par son proche parent, Mardochée. Celui-ci s’attire la haine d’Aman, le premier ministre, qui, pour se venger, obtient du roi un édit de mort contre tous les Israélites domiciliés dans l’empire perse. Mais Esther est assez puissante pour faire révoquer ce décret terrible : Aman, ses fils, et tous les ennemis des Juifs, sont mis à mort ; Mardochée devient premier ministre, et le peuple de Dieu, merveilleusement sauvé, célèbre ses actions de grâces.",
+    "Trois parties principales : 1° les Juifs dans un péril extrême, I, 1-v, 14 ; 2° les Juifs sauvés par Esther et Mardochée, VI, 1-x, 3 ; 3° appendices deutérocanoniques, qui complètent les deux premières parties, x, 4-xvi, 24⸨3⸩.",
+    "2° ⟦La date des faits, l’auteur, la date de la composition.⟧ – Pour préciser exactement la date des faits racontés dans le livre d’Esther, il suffit de savoir quel est ce roi de Perse, Assuérus, sous le règne duquel tout s’est passé. Pendant longtemps, les meilleurs exégètes ont été en désaccord sur ce point important ; mais, « un des premiers résultats de la lecture des inscriptions perses fut l’identification d’Assuérus à Xercès… ; cette conquête de la science ne fait plus l’ombre d’un doute⸨4⸩ ». Assuérus est donc « Xercès Ier, fils de Darius Ier, fils d’Hystaspe. La forme hébraïque ⟦'Aḥašvéros⟧ correspond à la forme perse ⟦Kchayarcha⟧, en la faisant précéder de l’aleph prosthétique. Ce qui est dit de l’étendue de l’empire perse (I, 1, et x, 1), des usages de la cour et de l’humeur capricieuse d’Assuérus convient parfaitement à Xercès. Les auteurs grecs et latins, en citant d’autres traits de son caractère, nous le présentent sous le même jour que l’écrivain hébreu : sensuel, vindicatif, cruel, extravagant. Le Lydien Pythius lui donne de grosses sommes pour la guerre contre la Grèce, traite très bien son armée, et lui demande seulement de garder l’aîné de ses cinq fils, qui servaient dans ses troupes : Xercès fait aussitôt couper le jeune homme en moreaux et passer ses soldats au milieu de ses débris sanglants (Hérod., vii, 37-39 ; Séneque, ⟦de Ira⟧, vii, 17). Parce qu’une tempête a emporté le pont de bateaux construit sur l’Hellespont pour le passage de ses bataillons, ce même roi condamne à mort le constructeur, et ordonne de fouetter la mer et de la charger de chaînes (Hérod., vii, 31). À la bataille des Thermopyles, il fait placer au premier rang, si on en croit Diodore de Sicile, les soldats mêlés, afin de les faire tous tuer. Après son échec en Grèce, il oublie ses désastres en se plongeant dans toutes sortes de débauches (Hérod., ix, 108 et ss.). Tel était Xercès, tel était Assuérus⸨5⸩. » Or Xercès Iᵉʳ régna de 485 à 464 avant J.-C. ; en outre, comme le livre d’Esther s’ouvre à la troisième année d’Assuérus pour s’achever à la treizième⸨6⸩, la date des événements est ainsi limitée aux années 482-472 avant J.-C.",
+    "Au sujet de l’auteur, il existe différentes hypothèses, mais pas de tradition proprement dite qui s’impose. Saint Augustin et d’autres attribuent la composition du livre à Esdras ; le Talmud, aux « hommes de la Grande Synagogue » ; Clément d’Alexandrie et divers auteurs après lui, à Mardochée en personne. Sans être certaine, cette dernière conjecture est la plus plausible des trois ; du moins, elle ne présente rien d’impossible⸨7⸩. Si quelques traits de la fin paraissent un peu plus récents, notamment ix, 22-x, 1, rien n’empêche qu’ils n’aient été ajoutés par une autre main.",
+    "Le lieu et l’époque de la composition sont plus faciles à fixer avec certitude. L’auteur cite des documents qu’il n’a pu consulter que dans les archives persanes⸨8⸩ ; il est vraisemblable qu’il aura écrit à Suse même. Un nombre considérable de détails ne peuvent guère provenir que d’un témoin oculaire⸨9⸩ ; en tout cas, la fraîcheur et la précision du récit font penser à un contemporain d’Esther. Le style indique à peu près la même époque que celle des Paralipomènes, d’Esdras et de Néhémie.",
+    "3° ⟦But et caractère du livre d’Esther.⟧ – Le but n’est pas seulement, comme l’affirment quelques auteurs contemporains, de raconter l’origine de la fête de ⟦Purim⟧ ou des Sorts, instituée en souvenir de la délivrance des Juifs⸨10⸩. Il est, au fond, le même qu’au livre de Judith⸨11⸩, et consiste à donner une nouvelle preuve éclatante du soin avec lequel Jéhovah veillait sur son peuple, pour écarter de lui tout péril, et le préserver en vue du Messie promis. Voyez x, 12-13 ; xi, 9 et ss. ; xiii, 15 et ss. ; xiv, 5 et ss.",
+    "Les Juifs ont attaché de tout temps « une importance particulière à cet opuscule, le seul ouvrage complet, avec le Pentateuque, qui se lise obligatoirement au temple ; le seul qui, avec le Pentateuque, ait conservé sa forme antique de rouleau⸨12⸩ ». Aussi le Talmud contient-il cette assertion : « Les Prophètes et les Hagiographes pourront être anéantis ; mais le Pentateuque ne périra point ; pareillement, le volume d’Esther est impérissable⸨13⸩. » Il respire un ardent et courageux patriotisme.",
+    "La forme est claire et simple, pittoresque et vivante ; les tableaux dramatiques se présentent presque à toutes les pages ; les portraits des quatre principaux personnages (Esther, Mardochée, Assuérus, Aman) sont d’une vérité saisissante. Les mots d’origine persane sont relativement fréquents ; de même les expressions hébraïques de date plus récente et les aramaïsmes : ce qui s’explique par le lieu et l’époque de la composition.",
+    "4° ⟦Le caractère historique et la canonicité du livre.⟧ – On s’est plu, de nos jours, à attaquer la véracité de certains détails, que l’on a affecté de regarder comme invraisemblables. Ces détails, relatifs surtout au roi Assuérus, s’expliquent sans peine par ce que l’histoire nous révèle des mœurs et de la nature de ce prince despotique⸨14⸩. Bien plus, des traits nombreux du livre sont en parfaite conformité avec les usages persans, tels qu’ils nous sont connus par les auteurs classiques⸨15⸩. La fête des Sorts, célébrée de tout temps dans Israël depuis le règne de Xercès Ier⸨16⸩, atteste la croyance de la nation théocratique à la vérité des faits sur lesquels cette solennité était fondée.",
+    "Sous le rapport de la canonicité, il faut distinguer deux parties dans le livre d’Esther : les deux premiers tiers, I, 1-x, 3, existent seuls dans la Bible hébraïque ; le reste, x, 4-xvi, 24, en est absent. La première partie est donc protocanonique, comme l’on dit ; la seconde, deutérocanonique⸨17⸩, c’est-à-dire égale à l’autre au point de vue de l’inspiration, mais reçue plus tard dans le canon sacré. Cette seconde partie se compose de sept fragments distincts, qui sont entremêlés au récit dans la traduction des Septante, mais que saint Jérôme a groupés ensemble dans la Vulgate, et placés à la fin du livre : 1° prologue, qui contient le songe de Mardochée (Vulg., xi, 2-xii, 6 ; dans les LXX, avant I, 1) ; 2° l’édit d’Assuérus contre les Juifs (Vulg., xiii, 1-7 ; LXX, à la suite de III, 13) ; 3° le message pressant de Mardochée à Esther pour l’inviter à se présenter devant Assuérus (Vulg., xv, 1-3 ; LXX, après IV, 8) ; 4° les prières de Mardochée et d’Esther (Vulg., xiii, 8-xiv, 19 ; LXX, après IV, 17) ; 5° la description de la visite d’Esther au roi (Vulg., xv, 4-19 ; LXX, à la suite de V, 1-2) ; 6° le décret d’Assuérus en faveur des Juifs (Vulg., xvi, 1-24 ; LXX, après VIII, 13) ; 7° épilogue, qui donne l’interprétation du songe de Mardochée (Vulg., x, 4-xi, 1 ; LXX, après X, 3).",
+    "Il est certain que ces fragments firent primitivement partie du texte du livre. Il existe plusieurs anciens ⟦midrasim⟧ (commentaires) juifs qui les contiennent ; l’historien Josèphe les a connus⸨18⸩ ; la paraphrase chaldaïque les renferme, aussi bien que les Septante ; les traducteurs alexandrins, dans les dernières lignes du livre (Vulg., xi, 1⸨19⸩), affirment clairement qu’ils les ont reçus de Jérusalem environ deux siècles avant l’ère chrétienne : que faut-il de plus, en fait de témoignages, pour une démonstration solide ? Les preuves intrinsèques viennent aussi corroborer l’argument extrinsèque et attester que, sans ces passages, le livre d’Esther serait mutilé, incomplet. On a remarqué depuis longtemps que la partie protocanonique ne contient pas une seule fois le nom de Dieu, qu’il n’y est question ni du choix spécial que le Seigneur avait fait des Juifs pour qu’ils fussent sa nation sainte, ni de leur histoire antérieure, tandis que ces détails, qui caractérisent si bien tous les écrits inspirés, abondent dans les fragments deutérocanoniques. Qu’on remette ces derniers à leur place, ce fait bizarre et anormal disparaît ; ils complètent admirablement le livre, et lui donnent sa vraie couleur théocratique. Ils en devaient donc faire partie intégrante à l’origine ; mais il est probable, comme le supposait Aben-Esra, que le petit volume d’Esther fut traduit aussitôt en persan, pour être annexé aux annales de l’empire ; or évidemment, cette rédaction officielle, purement historique, omit tout ce qui eût été en opposition avec la religion de la plupart des sujets de l’empire : étant la plus répandue, elle a pris place de préférence à l’autre dans la Bible hébraïque. Notons encore que, le plus souvent, le style des morceaux deutérocanoniques annonce visiblement un original hébreu ; si les deux édits⸨20⸩ ont un cachet grec assez accentué, cela tient ou au genre plus large qu’y a adopté le traducteur, ou mieux encore à ce qu’il les aura reproduits tels qu’ils furent publiés dans les provinces persanes de langue grecque.",
+    "Dans la Bible hébraïque, le livre d’Esther n’occupe point la même place que dans les Septante et la Vulgate ; il est rangé, avec les quatre autres ⟦m’glilot⟧, parmi les hagiographes, entre Job et Daniel⸨21⸩.",
+    "5° ⟦Ouvrages à consulter⟧ : les commentaires de Serarius, Calmet, Cornelius a Lapide ; J.-A. Nickles, ⟦de Estheræ libro⟧, Rome, 1855 ; J. Oppert, ⟦Commentaire historique et philologique du livre d’Esther, d’après la lecture des inscriptions perses⟧, Paris, 1864 ; B. Neteler, ⟦Die Bücher Esdras, Nehemias und Esther⟧, Münster, 1877 ; Gillet, ⟦Tobie, Judith et Esdras⟧, Paris, 1879."
+   ],
+   "notes": [
+    "Voyez le 3° de cette Introduction, p. 434.",
+    "Parfois aussi, ⟦M’gillaṭ⟧ tout court, le rouleau par excellence.",
+    "Voyez les subdivisions dans le commentaire, et dans notre ⟦Biblia sacra⟧, p. 493-504.",
+    "Oppert, ⟦l. c.⟧, p. 7. Tout le long du livre, les LXX emploient le nom d’Artaxercès, que nous trouverons, dans notre version latine, aux appendices deutérocanoniques (cf. XI, 2 et 3r.) ; mais il est identique à celui de Xercès.",
+    "⟦Man. bibl.⟧, t. II, n. 552, 1ᵒ.",
+    "Cf. I, 3 ; III, 7 ; x, 1 et ss.",
+    "Les passages ix, 20 et 32, tels qu’on les lit dans la Vulgate, semblent attribuer la composition du livre entier à Mardochée ; mais, d’après l’hébreu, ils peuvent bien ne désigner que la lettre du premier ministre aux gouverneurs des provinces, et les annales des rois perses et mêlés.",
+    "Cf. ix, 32 ; x, 2 ; xiii, 1-7 ; xvi, 1-24.",
+    "Cf. I, 6 ; viii, 10, 14-15, etc.",
+    "Cf. ix, 20-32 ; xvi, 22-24.",
+    "Voyez la page 380.",
+    "Lazare Wogue, ⟦Histoire de la Bible et de l’exégèse biblique jusqu’à nos jours⟧ ; Paris, 1881, p. 70-71.",
+    "Traité ⟦Megilloth⟧, I, 7.",
+    "Voyez le 2°, page 434, et le commentaire, ⟦passim⟧.",
+    "Notamment par Hérodote, qui sera souvent cité dans les notes exégétiques.",
+    "Cf. II Mach. xv, 37 ; Josèphe, ⟦Ant.⟧, xi, 6, 13.",
+    "Voyez le tome I, p. 12 et 13, et le ⟦Mon. bibl.⟧, t. I, n. 35.",
+    "Cf. ⟦Ant.⟧, xi, 6, 1 et ss.",
+    "Voyez le commentaire.",
+    "Cf. XIII, 1-7 ; XVI, 1-24.",
+    "Voyez letome I, p. 13."
+   ],
+   "titles": {}
+  },
+  "commentary/fillion/est/1": {
+   "1": [
+    [
+     "",
+     "PREMIÈRE PARTIE La haine d’Aman met les Juifs dans un péril extrême. I, 1 – V, 14."
+    ],
+    [
+     "",
+     "§ I. – ⟦La reine Vasthi est répudiée par Assuérus.⟧ I, 1-22."
+    ],
+    [
+     "",
+     "1° Le grand festin donné à Suse par le roi Assuérus. I, 1-8."
+    ],
+    [
+     "",
+     "CHAP. I. – 1-2. Introduction. – ⟦Assueri.⟧ En hébreu, ⟦Abašvéroš⟧, qui est une transcription du persan ⟦Kšayarša⟧. Les saints livres mentionnent trois princes de ce nom : le premier, Esdr. IV, 6 (voyez la note), est vraisemblablement Cambyse, fils de Cyrus ; le second, Dan. IX, 1, est expressément désigné comme étant le père de Darius le Mède ; le troisième, celui de notre livre, ne diffère pas de Xercès Ier, fils de Darius Ier, fils d’Hystaspe. Voyez l’Introduction, p. 433. Les LXX ont à tort traduit ce nom par Artaxercès dans tout le cours de l’histoire d’Esther. – ⟦Ab India⟧. La limite du royaume d’Assuérus à l’est. Hébr., ⟦Hôddu⟧ ; ⟦Hidhu⟧ des inscriptions perses, ⟦Hendu⟧ en langue zend, ⟦Sindhu⟧ en sanscrit. – ⟦Usque Æthiopiam⟧. Limite au sud-ouest. On voit combien ce royaume était immense (⟦Atl. géogr.⟧, pl. 1). L’Éthiopie n’était pas soumise au même titre que les autres provinces de l’empire persan, car elle possédait encore une certaine liberté ; du moins elle était tributaire, ce qui suffit pour justifier l’indication de l’écrivain sacré. Comp. Hérodote, III, 37 ; VIII, 68. – ⟦Centum viginti septem provincias⟧. Ces provinces, ou ⟦m’dinóš⟧ (hébr. : cf. VIII, 9 ; Dan. VI, 2), différaient des satrapies (⟦πατραπήσι⟧) proprement dites, qui étaient plus vastes et beaucoup moins nombreuses (vingt seulement sous Darius, fils d’Hystaspe ; cf. Hérod., III, 89 et ss.). « Les provinces étaient les subdivisions géographiques et ethnographiques de l’empire ; les satrapies étaient une division administrative plus générale, faite en vue du prélèvement des tributs. » (⟦Man. bibl.⟧, t. II, n. 552, 2º.) – ⟦Quando sedit…⟧ Xercès Ier inaugura son règne l’an 485 avant J.-C. ; il mourut en 464, assassiné par deux de ses officiers, Mithridate et Artaban. – ⟦In solio regni…⟧ Les anciens monuments représentent toujours les rois de Perse assis sur leur trône, même en voyage et dans leurs expéditions guerrières. D’après Hérodote, VII, 102, c’est assis sur son trône que Xercès assista à la bataille des Thermopyles, et Piutarque, ⟦Thémist.⟧ XIII, raconte de lui un trait identique pour la bataille de Salamine. – ⟦Susan⟧. C’est presque le nom hébreu (⟦Šušán⟧) de la célèbre ville de Suse, où les rois de Perse avaient leur palais d’hiver. Comp. Neh. I, 1, et le commentaire. L’équivalent hébreu de ⟦civitas⟧ est ⟦birah⟧, forteresse."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Le but et la durée du royal festin. – ⟦Tertio… anno⟧. De 483 à 482 avant J.-C. Hérodote, VII, 8, mentionne, dans cette même année, une assemblée des gouverneurs des provinces, tenue à Suse par Xercès, en vue de la guerre qu’il projetait contre la Grèce. – ⟦Pueris suis⟧ : ses serviteurs, c.-à-d. les officiers attachés à sa personne. – ⟦Persarum, Medorum⟧. Les deux peuples étaient alors réunis en un seul, et les Mèdes n’occupaient que le second rang. Comparez Dan. vi, 9 et 16, où ils sont placés avant les Perses. – ⟦Inclytis⟧. Le mot hébreu ⟦parf’mim⟧ dérive du persan et signifie « premiers » on le retrouve vi, 9, et Dan. 1, 3. – ⟦Ut ostenderet…⟧ Trait digne d’une cour orientale, et surtout de ce monarque extravagant. Ce but s’associait fort bien avec celui qui est marqué par Hérodote. – ⟦Centum… octoginta diebus⟧. Il n’est nullement nécessaire de supposer que tous les gouverneurs des provinces demeurèrent à Suse pendant six mois entiers ; ils durent être invités tour à tour, par groupes."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Invitation adressée, aux derniers jours, à tous les habitants de Suse. – ⟦Omnem populum…⟧ : banquet gigantesque pour conclure. Ce détail aussi est parfaitement conforme aux mœurs de ce temps et de ce pays. Cyrus invita un jour « tous les Perses » (Hérod., 1, 126) ; les derniers rois persans avaient habituellement à leur table jusqu’à 15 000 convives (Athén.). – ⟦In vestibulo horti⟧. Les palais royaux de l’Orient biblique étaient entourés de vastes jardins. ⟦Nemoris⟧ n’est pas dans l’hébreu."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Le luxe déployé. – Vers. 6 les tentes qui abritaient les convives et les lits d’apparat. ⟦Aerii… carbasini, hyacinthini⟧ ; hébr. : une tente de coton blanc (⟦karpas⟧, mot employé en ce seul endroit) et de violet. Le blanc et le bleu (ou le violet) étaient les couleurs des rois de Perse ; comp. Quinte-Curce, vi, 6, 4. – ⟦Byssinis… purpureis⟧ : blanc et pourpre. – ⟦Columnis marmoreis⟧ : les galeries du palais royal de Suse étaient soutenues par des colonnes multiples, comme celles de Persépolis. Voyez l’Atl. arch., pl. LIV, fig. 8, 9 et 10. – Lectuli : les divans sur lesquels les hôtes se couchaient à demi devant les tables. – Pavimentum… L’hébreu cite quatre sortes de pierres : bahat, que la Vulgate traduit par smaragdino à la suite des LXX, le vert émeraude ; Sè, le marbre blanc (pario) ; dar, πίνωνος λίθος des LXX, la couleur perle ; sobéret, peut-être le noir. Les pavés en mosaïque ont toujours été très goûtés des Orientaux (Atl. arch., pl. LIV, fig. 12, 15, etc.). – Vers. 7-8, richesse de la vaisselle, abondance du vin. Aureis poculis : telle était la coutume assez générale des Perses, d’après Hérodote, IX, 80, et Xénophon, VIII, 8, 18, etc. – Aliis aliisque… Le mot cibi n’est pas dans l’hébreu, où ce trait sert seulement à caractériser la variété de formes des vases d’or qui viennent d’être mentionnés. La possibilité de fournir des coupes d’or à tant de convives suppose une richesse immense. – Vinum… præcipuum : d’après l’hébreu, du vin royal, c.4-d. provenant des celliers du roi. Suivant d’assez nombreux interprètes, cette locution désignerait le vin d’Helbon, qui était le breuvage ordinaire des rois de Perse. Cf. Ex. XXVII, 15 (dans l’hébreu), et la note. – Nec erat qui nolentes… Ce détail suppose qu’habituellement les convives étaient forcés de boire dans telle et telle mesure. Nous savons par les auteurs classiques que les Perses se livraient sous ce rapport à de grands désordres dans leurs festins. Cf. Xénoph., Cyrop., VIII ; Athén., X, 9 ; Plutarque, Artax. ; Horace, Sp. ad Pison., etc."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "2° La reine Vasthi refuse, malgré l’ordre pressant du roi, de se présenter devant les convives. I, 9-12°."
+    ],
+    [
+     "",
+     "Transition. – Vasthi est évidemment l’ancien persan vahisia, excellent. – Regina. Chez les Perses, l’une des femmes du roi, choisie par lui, recevait le titre de reine et jouissait parfois d’une autorité considérable. Hérodote, VII, 39, 6, etc., cite Amestris comme ayant été la reine de Xercès ; il ajoute que c’était avant l’expédition en Grèce, ce qui a poussé quelques exégètes à identifier cette princesse à Vasthi ; mais cette conjecture est peu fondée, car il paraît ressortir du texte d’Hérodote qu’Amestris avait été la femme du roi avant Vasthi. – Convivium feminarum : en conformité avec la coutume orientale, qui isole le plus possible les deux sexes pour ce qui est des relations publiques."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "L’ordre d’Assuérus. – Die septimo. C’était le dernier jour du banquet. Cf. vers. 5. – Septem eunuchis. Leurs nous, autant qu’on en peut juger sous leur forme hébraïque, ne sont point persans ; ce qui n’a rien d’étonnant, puisque les eunuques étaient presque toujours des étrangers. – Posito… diademate : dans toute la splendeur royale."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Refus de la reine. – ⟦Quæ renuit…⟧ Sa dignité de reine et de femme ne lui permettait point de se montrer sans voile devant une assemblée de gens ivres. Plutarque, ⟦Conjug. præcept.⟧, c. XVI, et Hérodote, v. 18, racontent que les femmes légitimes des rois de Perse assistaient souvent aux grands festins, mais qu’on les renvoyait par respect au moment où le repas dégénérait en licence. Xercès fait ici le contraire."
+    ],
+    [
+     "",
+     "3° Vasthi est répudiée par Assuérus. I, 12ᵇ-22."
+    ],
+    [
+     "",
+     "Le roi consulte ses sages pour savoir quel châtiment il doit infliger à la reine. – ⟦Qui ex more…⟧ Dans l’hébreu : qui avaient la connaissance des temps ; locution expliquée par les mots suivants : ⟦scientium leges… majorum.⟧ – ⟦Charsena, Sethar…⟧ Noms bien persans. On a proposé parfois de voir, dans ⟦Marsana⟧, le fameux Mardonius, qui commandait les Perses à Marathon. – ⟦Septem duces.⟧ Encore le nombre sept (cf. vers. 10, et II, 9), probablement en l’honneur des sept amschaspands. Ces personnages ne doivent pas différer des sept conseillers intimes mentionnés par Esdras, VII, 14. Hérodote, III, 84, parle aussi de sept familles nobles qui prenaient toutes les autres en Perse : c’étaient sans doute celles de ces chefs. – ⟦Videbant faciem…⟧ : manière de dire qu’ils entretenaient avec le roi des relations fréquentes et familières."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Proposition de Mamuchan. – ⟦Responditque…⟧ Il condamne Vasthi sans hésiter. Personne n’osait s’opposer aux caprices de ces despotes couronnés, et l’intention d’Assuérus par rapport à la reine était très visible. – Mamuchan présente d’abord ses motifs, ses considérants, vers. 16ᵇ-18. Pour lui, la reine a commis un crime non seulement de lèse-majesté (⟦non solum regem…⟧), mais aussi de lèse-nation (⟦sed et omnes populos⟧ : les soixante races différentes qui subissaient les lois de la Perse, d’après Hérodote). – ⟦Omnes principum conjuges⟧ (vers. 18). Les « princesses », comme les nomme l’hébreu, sont signalées à part (⟦omnes mulieres⟧ au vers. 17), à cause du péril spécial que l’on redoutait d’elles si elles imitaient l’exemple de la reine. – ⟦Unde⟧ regis justa… D’après l’hébreu : de là beaucoup de mépris et de colère. Le mépris des femmes, la colère des maris. – La sentence, vers. 19-20. Juxta legem… quam præteriri : comp. VIII, 8, et Dan. VI, 8. Les ordres écrits des rois perses étaient donc inviolables et incommutables en principe ; les écrivains grecs le rapportent aussi. Mais nous verrons bientôt qu’en pratique il n’était pas impossible de les révoquer, ou de les modifier sensiblement."
+    ]
+   ],
+   "21": [
+    [
+     "",
+     "Le conseil de Mamuchan est mis à exécution. – Misit epistolas. Personne n’ignore que la Perse est le premier empire qui organisa le service postal. Comp. Hérodote, III, 12-15 ; VII, 98 ; VIII, 9-14. – Diversis linguis. Les inscriptions bilingues et trilingues laissées par les princes Achéménides démontrent que les rois de Perse adressaient leurs décrets à leurs peuples dans la propre langue de chacun d’eux. – Esse viros principes : réaction contre l’influence prépondérante que les femmes semblent avoir exercée en Perse à cette époque. – Et hoc per cunctos… Dans l’hébreu : et tout homme parlera la langue de son peuple. Ordre que l’on ne peut guère expliquer, sous cette forme, que par la capricieuse nature de Xercès."
+    ]
+   ]
+  },
+  "commentary/fillion/est/2": {
+   "1": [
+    [
+     "",
+     "§ II. – La Juive Esther prend la place de Vasthi. II, 1-23."
+    ],
+    [
+     "",
+     "1° Moyen proposé au roi pour remplacer la reine répudiée. II, 1-4."
+    ],
+    [
+     "",
+     "CHAP. II. – 1. Introduction. – His… gestis. Date assez vague, qui représente un intervalle de plusieurs années. Comp. les vers. 8, 12, 16, et 1, 3. – Postquam… deferbuerat. On croirait voir, dans ces mots et les suivants (recordatus est…), un regret de l’injure faite à Vasthi et un désir de reprendre la reine répudiée. Aussi les ministres du roi se hâtent-ils de lui suggérer un projet qui le détournera de son dessein, sachant quelles vengeances ils auraient à redouter de Vasthi rentrée en faveur."
+    ],
+    [
+     "",
+     "2° Mardochée et Esther. II 5-7."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Le conseil des officiers royaux. – Quærantur… puellæ… Détails qui donnent la plus triste idée du monde païen sous le rapport moral, et qui rappellent la douloureuse condition de la femme, en Orient surtout, avant le christianisme. – In domum feminarum : le gynécée, ou appartement réservé aux femmes. – Sub manu Egei (vers. 3). Elles étaient confiées à un autre eunuque (vers. 14) et habitaient une autre partie du palais lorsqu’elles avaient été admises auprès du roi. – Les mots mundum muliebrem seront expliqués plus bas, vers. 12, par l’écrivain sacré lui-même."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Le roi accepte ce conseil."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Mardochée. – Mardochæus. En hébreu, Mord’kai ; nom déjà cité, Esdr. II, 2, et Neh. VII, 7. – Filius Jair. Sa généalogie jusqu’à la quatrième génération. Semei et Cis n’ont de commun que le nom avec l’insulteur de David (II Reg. XVI, 5, etc.) et le père de Saül (I Reg. IX, 1). – De stirpe Jémini. C.-à-d. membre de la tribu de Benjamin. – Qui translatus… : non pas Mardochée, qui aurait eu alors de cent vingt à cent trente ans s’il avait été l’un des Juifs emmenés en captivité par Nabuchodonosor (en 588 avant J.-C.), mais Cis, son arrière-grand-père. – Jechoniam : autrement dit, Joachim. Comp. IV Reg. XXIV, 6 et la note ; Jer. XXIV, 1."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Esther adoptée par Mardochée. – Filiæ fratris sui. D’après la Vulgate, Esther aurait donc été la nièce de Mardochée ; mais l’hébreu dit en propres termes qu’elle était « la fille du frère de son père », par conséquent sa cousine germaine. Le vers. 15 indique le nom du père d’Esther. – tris sui. D’après la Vulgate, Esther aurait donc été la nièce de Mardochée ; mais l’hébreu dit en propres termes qu’elle était « la fille du frère de son père », par conséquent sa cousine germaine. Le vers. 15 indique le nom du père d’Esther. – Edissæ. Hébr. : Hadassah, mot dérivé de hadas, myrte. – Esther. Hébr. : 'Esfer ; nom persan dont la racine est stara, qui correspond au grec ἀστέρ. astre."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "3° Esther est mise au nombre des jeunes filles destinées au roi. II, 8-11."
+    ],
+    [
+     "",
+     "Esther au palais. – Invenit gratiam (vers. 9), à cause de sa rare beauté (vers. 7), et aussi pour ses nobles qualités morales. – Acceleraret mundum… Voyez les vers. 3 et 12. – Traderet ei partes… : c.-à-d. sa nourriture. – Septem puellas… Il est probable que chacune des jeunes filles destinées au roi recevait ce même nombre de suivantes ; mais celles d’Esther furent l’objet d’un choix tout particulier. – Ornaret atque… L’hébreu exprime un sens moins général : il la plaça avec ses suivantes dans le meilleur appartement de la maison des femmes."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Esther dissimule son origine juive. – Præceperat enim… Mardochée craignait évidemment qu’Esther ne perdit ses chances de fortune, si elle faisait connaître sa nationalité ; car il avait son but, ses espérances, qui lui avaient été inspirés par sa foi : il désirait que sa fille adoptive acquit de l’influence et parvint même au plus haut rang, pour se rendre utile à la nation sainte dont elle faisait partie. Le secret fut bien gardé, car Assuérus lui-même ne connut qu’assez tard l’origine de la reine. Cf. VII, 3 et 4."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Mardochée veille paternellement sur Esther. – Deambulabat quotidie… Était-il attaché au service du palais ? Ou l’a supposé d’après ce passage (comp. XII, 1), et la tradition juive est conforme à ce sentiment. Ce n’est cependant qu’une hypothèse."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "4° Esther plaît à Assuérus, qui lui confère le titre de reine. II, 12-18."
+    ],
+    [
+     "",
+     "Les vierges au palais, avant leur admission auprès du roi. – Mensis duodecimus : à compter depuis l’arrivée de chacune d’elles au palais. – Oleo… myrrhino. Voyez Judith, x, 3 et la note. – Quibusdam pigmentis… : d’autres parfums précieux, tel qu’on les aluse en Orient – Quidquid postulassent (vers. 13)… : en fait de bijoux, de vêtements, etc. – In secundas ædes (vers. 14) : dans une autre partie du gynécée. Cf. vers. 3."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Modestie et simplicité d’Esther au moment d’être introduite chez le roi. – Esther, filia Abihail… quam… Notez la solennité des expressions, pour décrire cet instant gros de conséquences pour l’histoire du peuple de Dieu. De même plus loin : erat enim formosa…"
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Esther plaît au roi, qui lui donne la place de Vasthi. – Mense… tebeth. Ce dixième mois de l’année juive n’est nommé qu’en ce seul endroit. Il allait de la nouvelle lune de janvier à celle de février. – Anno septimo. C.-à-d. en 478 avant J.-C. Voyez I, 2 et la note. C’était donc quelque temps après la désastreuse expédition de Xercès contre les Grecs. Ses préparatifs et son absence expliquent cet intervalle de quatre années entre la déchéance de Vasthi et son remplacement par Esther. Cf. I, 3, 9 et ss. ; II, 1."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Fêtes en l’honneur de la nouvelle reine. – Dedit requiem… provinciis : probablement par la diminution des impôts. Cf. Hérod., III, 67. – Dona largitus est : c’est la coutume orientale en pareil cas."
+    ]
+   ],
+   "19": [
+    [
+     "",
+     "5° Mardochée découvre et dévoile la conspiration de deux eunuques contre le roi. II, 19-23."
+    ],
+    [
+     "",
+     "Transition : Mardochée continue de veiller sur Esther, qui lui demeure filialement soumise comme par le passé. – Cumque secundo… L’époque n’est pas indiquée : c’était, d’après le vers. 16 et III, 7, entre la septième et la treizième année du règne de Xercès. – Quærerentur virgines : comme précédemment, vers. 2 et 8. On voit ce qu’était l’« affection » (vers. 17) d’Assuérus. Le fait est malheureusement trop conforme aux usages orientaux. – Mardochæus manebat… Ce trait est répété (cf. vers 11), pour préparer l’incident qui va suivre (vers. 21-22). – ⟦Ita cuncta faciebat⟧ (vers. 20) Détail bien touchant : la grandeur n’avait pas changé le nom de Bagatha. – ⟦Voluerunt… insurgere.⟧ Les révoltes de palais n’étaient pas chose rare en Orient, et surtout en Perse. – ⟦Et illa regi⟧ (vers. 22). Ce fait ne dut pas peu contribuer à accroître l’influence, déjà si grande, de la jeune reine. Il était providentiel, pour préparer le salut des Juifs dans un prochain avenir. – ⟦Appensus… in patibulo.⟧ C. a-d. qu’ils furent crucifiés (comp. VI, 14) Ce supplice était d’un fréquent usage en Perse, surtout pour les traitres et les rebelles. Cf. Hérodote, III, 120, 125, etc. Xercés fit mettre en croix le cadavre de Léonidas après la bataille des Thermopyles. – ⟦Historiis… traditum.⟧ Hérodote cite souvent ces annales persanes, qui étaient très régulièrement tenues. Cf. VII, 109 ; VIII, 85, 90, etc."
+    ]
+   ]
+  },
+  "commentary/fillion/est/3": {
+   "1": [
+    [
+     "",
+     "§ III. – ⟦Aman prépare la ruine de tous les Juifs domiciliés sur le territoire persan.⟧ III, 1 – IV, 17."
+    ],
+    [
+     "",
+     "1° Haine d’Aman contre Marcette belle âme. Les relations entre Esther et son père adoptif ne pouvaient être qu’indirectes, par l’intermédiaire des eunuques."
+    ],
+    [
+     "",
+     "La conjuration des deux eunuques. – ⟦Bagathan⟧ a été mentionné plus haut, 1, 10, sous dochée. III, 1-6."
+    ],
+    [
+     "",
+     "CHAP. III. – 1-2°. Honneurs conférés à Aman par Assuérus. – ⟦Aman et Amadathi⟧ sont des noms persans, de même que ceux des dix fils d’Aman (IX, 7-9). – ⟦De stirpe Agag.⟧ Ces mots ont beaucoup embarrassé les anciens exégètes, en leur donnant à croire, d’après Num. xxiv, 7, et I Reg. xv, 8, qu’Aman était Amalécite et de la race royale de ce peuple. Comp. le Targum chaldéen, h. L., et Josèphe, Ant., xi, 6, 5. La question est aujourd’hui très simplifiée, car « nous savons… par les inscriptions de Khorsabad (Ninive), que le pays d’Agag composait… une partie de la Médie » (Oppert, Commentaire historique et philologique du livre d’Esther, p. 14). – Solium ejus super omnes… C.-à-d. qu’Assuérus fit d’Aman son grand vizir, son premier ministre. – Flectebant genua…, adorabant : comme l’on a toujours fait en Orient devant les grands personnages. Voyez l’Alt. arch., pl. LXXIX, fig. 3, 4, 9, et Hérodote, III, 86 ; VII, 134, 136, etc. – Imperator. Dans l’hébreu : le roi."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Mardochée refuse de fléchir le genou devant Aman. – Solus… non flectebat. Son refus était évidemment basé sur un motif religieux : cela ressort des versets 3-4, où nous voyons Mardochée justifier sa conduite en avouant qu’il était Juif, c.-à-d. que sa religion ne lui permettait pas un acte de ce genre ; mais sa prière, XIII, 12-14, l’exprimera plus nettement encore. Et cependant divers passages de la Bible nous montrent des Israélites prosternés devant des rois (cf. II Reg. xiv, 4 ; xviii, 28 ; III Reg. I, 16, etc.) ; mais ce n’était là qu’un hommage humain, tandis qu’en Perse le roi était vraiment l’objet d’un culte idolâtrique, dont Aman recevait sa part en tant que représentant d’Assuérus. Comp. l’luturque, Thémist., c. 27 ; Q. Curce, VIII, 5, 5, etc. Ainsi, rien de plus légitime que les scrupules de Mardochée."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Fureur d’Aman. – Experimento probasset. Il voulut se rendre compte par lui-même du fait, qu’il n’avait pas remarqué jusqu’alors. – Pro nihilo duxit… Trait qui nous révèle l’âme tout entière de l’orgueilleux ministre. Sa vérité psychologique est confirmée par l’histoire des peuples de l’Orient. « Là, des massacres de tout un peuple, d’une race, d’une classe de citoyens, ont compté de tout temps parmi les incidents de l’histoire… La Magophonie, ou le grand massacre des Mages à l’accession de Darlus, fils d’Hystaspe, au trône de Perse, ne datait pas de cinquante ans lors de la douzième année de Xerces, et on en célébrait annuellement le souvenir. Un massacre des Scythes avait eu lieu environ cent ans auparavant. » Voyez Hérodote, I, 106. Aman voulut donc s’illustrer par une boucherie semblable."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "2° Aman obtient du roi l’autorisation de mettre à mort tous les Juifs. III, 7-11."
+    ],
+    [
+     "",
+     "L’époque du massacre est désignée par le sort. – Nisan : le premier mois de l’année religieuse des Juifs. Cf. Ex. XII, 2 et la note. – Anno duodecimo : l’an 473 avant J.-C. – Sors… quæ hebraice… phur. La traduction est inexacte, car fur est un mot persan, dont la racine est la même que celle des substantifs latins « pars, portio ». L’hébreu dit : « on jeta le fur, c’est-à-dire le sort (gôrai). » – Quo die et quo mense…"
+    ],
+    [
+     "",
+     "L’une de ces idées superstitieuses qui fourmillent en Orient ; on y croit aux bons et aux mauvais jours, et Aman voulait naturellement en désigner un qui réunit les circonstances les plus favorables à l’exécution de son cruel dessein : de là le recours au sort, dans lequel on voyait la main de la divinité. Voyez, pour ce qui concerne les Perses en cette matière, Hérodote, III, 128, et Xénophon, Cyrop., I, 6, 46. – Mensis… adar : le douzième mois de l’année juive ; il correspond à la plus grande partie de mars. Il devait donc s’écouler près d’une année entière avant le massacre des Juifs. C’est bien la main de Dieu qui dirigea le sort, pour ménager à son peuple, par ce retard, des moyens de salut."
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "Assuérus donne son consentement à l’infâme projet du premier ministre. – Populus… dispersus. C’était vrai : Zorobabel et Esdras n’avaient réussi à ramener avec eux en Judée qu’une minime partie des Juifs (cf. Esdr. II, 64 ; VII, 6 ; VIII, 17, etc.) ; la grande masse de la nation avait préféré demeurer dans les différentes provinces de l’empire où l’avaient antérieurement conduite les vicissitudes de la captivité. – Novis utens… D’après l’hébreu : ayant des lois différentes de celles de tous les peuples. – Regis scita contemnens. Cette accusation avait déjà été lancée précédemment contre les Israélites par la malice de leurs ennemis. Cf. Esdr. IV, 13-16. – Ut insolescat per licentiam. L’hébreu est plus simple et moins expressif : il n’est pas dans l’intérêt du roi de le laisser (ce peuple) en repos. – Si tibi placet (vers. 9). Après ce début non moins habile que haineux (vers. 8), la conclusion sanglante : pereat (dans l’hébreu : qu’on écrive l’ordre de les faire périr). Le vizir ajoute un argument qui a toujours eu sa force dans ces contrées où la justice est vénale : decem millia talentorum… Il s’agit de talents d’argent, comme le dit formellement le texte original ; la somme offerte au roi était donc de 55 000 000 de fr., chiffre énorme à cette époque, et qui équivalait aux deux tiers des revenus annuels de tout l’empire persan. Comp. Hérodote, III, 195. Aman savait que les dépouilles des Juifs lui fourniraient bien au delà de cette somme. – Tulit rex annulum… (vers. 10). C’était donner carte blanche au ministre, et lui permettre de décréter, au nom du roi, tout ce qu’il voudrait contre les Juifs. Cf. vers. 12, et VIII, 8. – Argentum… tuum sit. Il y a une certaine dignité dans ce refus. – De populo age… Indifférence froidement cruelle, qui paraîtrait invraisemblable ailleurs qu’en Orient et qu’en un Xercès. D’ailleurs, on avait représenté les Israélites au roi comme un peuple de révoltés ; cela suffisait pour qu’il les livrât à la mort sans la moindre hésitation."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "3° Promulgation du décret de mort. III, 12-15."
+    ],
+    [
+     "",
+     "L’édit est préparé et signé au nom d’Assuérus. – Scriba regis. Hérodote (VII, 100 ; VIII, 90, etc.) mentionne à diverses reprises les « scribes » de Xercès. – Tertia decima die…"
+    ]
+   ]
+  },
+  "commentary/fillion/est/4": {
+   "1": [
+    [
+     "",
+     "Aman n’a pas perdu de temps pour agir (cf. vers. 7). – Satrapas. Le mot hébreu 'aḥašdarpān a été calqué sur le persan khšatrova : il n’est employé, dans la Bible, qu’aux livres d’Esdras, d’Esther et de Daniel. – Judices. Hébr. : les pahōṭ, ou pachas. Cf. Esdr. VIII, 36 et la note. – Diversarumque gentium. Dans l’hébreu : et aux princes des différentes nations. C.-à-d. aux chefs indigènes que les Perses avaient laissés çà et là à la tête de leurs peuples."
+    ],
+    [
+     "",
+     "4° Deuil de Mardochée et des Juifs. IV, 1-3."
+    ],
+    [
+     "",
+     "CHAP. IV. – 1-2. Désolation de Mardochée. Tableau pathétique. – Quæ cum audisset. D’après le vers. 7, il fut aussitôt mis au courant de tout ce qui s’était passé entre Aman et le roi – Scidit vestimenta. Signe de deuil usité chez les Perses non moins que chez les Juifs. Voyez Hérodote, VIII, 99. – Cinerem capiti. Comp. Judith, VII, 4 ; IX, 1, etc. – In platea… clamabat. Mardochée n’avait aucun motif de cacher la douleur de son âme ; au contraire, il était désireux d’attirer ainsi l’attention des serviteurs d’Esther (hoc ejulatu… ad fores…, vers. 2). Hérodote signale également, VIII, 99, et IX, 24, les violentes manifestations de la douleur chez les Orientaux. – Non enim… licitum… En Orient, on tient à écarter de la personne du roi tout ce qui peut être regardé comme un fâcheux présage."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Le deuil de toute la nation juive, très bien dépeint."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "5° Mardochée presse Esther d’aller demander au roi la grâce des Juifs. IV, 4-14."
+    ],
+    [
+     "",
+     "La reine est informée de l’extrême douleur de Mardochée. – Puellæ Esther. Elles connaissaient alors l’origine de leur maîtresse et les liens qui l’unissaient à Mardochée, quoique ce fût encore un secret pour Assuérus. – Vestem misit : afin qu’il pût pénétrer dans le palais (comp. le vers. 2), et faire connaître la cause de sa tristesse."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "L’eunuque Athach apprend de Mardochée et rapporte à Esther tout ce qui s’était passé. – Exemplar quoque (vers. 8)… : la reine pourrait ainsi se convaincre de ses propres yeux et voir combien le danger était pressant. – Et moneret eam… Mardochée ne voyait pas d’autre moyen de salut pour son peuple en dehors de l’influence personnelle d’Esther."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "La reine ne croit d’abord pas pouvoir se prêter à l’exécution de ce plan. – Omnes… nonuit… Hérodote, III, 84 et 118, dit expressément, de son côté, qu’il était interdit sous peine de mort de pénétrer auprès du roi de Perse, à moins d’avoir été mandé directement. Mais pourquoi Esther ne demandait-elle pas une audience, ainsi que les usages de la cour l’y autorisaient ? Elle semble l’indiquer, en ajoutant : triginta jam diebus… Connaissant la nature capricieuse d’Assuérus, elle pouvait conclure du fait signalé qu’elle était en défaveur, et comment obtenir, en de telles circonstances, une grâce si extraordinaire ? – Auream virgam : le sceptre royal. « Parmi les nombreuses représentations des rois persans à Persépolis, il n’en est pas une seule sur laquelle le monarque ne tienne dans sa main droite un long bâton effilé : » c’est le sceptre en question dans ce passage. Voyez l’All. arch., pl. LXXX, fig. 4, 9 ; pl. LXXXI, fig. 8."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Instances de Mardochée. – Rursum mandavit… C’était pour lui un moment dramatique, car le sort de la nation sainte était en jeu ; aussi cherche-t-il, dans un langage énergique, à vaincre la résistance de la reine. – Ne putes… Premier argument, vers. 13b-14a. Esther paraît vouloir avant tout sauver sa propre vie ; mais, quoique reine, elle n’échappera pas à la mort. – Per altam occasionem… C’est le fol vive de Mardochée, appuyée sur les nombreuses promesses du Seigneur dans le passé, qui lui inspirait cette ferme confiance : la délivrance surgirait de quelque lieu inconnu, infailliblement. – Tu, et domus patris… Ces mots expliquent le vers. 13 et montrent comment Esther ne saurait éviter la mort : en négligeant un devoir si grave et si manifeste, elle attirerait sur elle-même et sur sa famille les vengeances inexorables du Seigneur. – Et quis novit… Second argument, vers. 14b. L’élévation d’Esther avait été merveilleuse ; mais les événements actuels rendaient très visible le but que Dieu s’était proposé en l’effectuant."
+    ],
+    [
+     "",
+     "6b Esther consent à aller implorer du roi le salut des Juifs. IV, 15-17."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Les courriers royaux portent l’édit dans toutes les provinces de l’empire. – Cursores regis. C’est Cyrus qui avait institué ces courriers, et on les trouvait à travers l’empire entier. Ils portaient avec une vitesse proverbiale les ordres et messages royaux. Cf. vers. 15. – Ut occiderent… Bref résumé de l’édit, dont nous aurons plus loin, XIII, 1-7, le texte authentique. – Summa… epistolarum. Dans le texte : paṭšégèn, mot d’origine persane, que l’on retrouve encore IV, 8, et VIII, 13. – Convivium…, flentibus (vers. 15) : contraste saisissant. Mais, d’après l’hébreu, ce ne sont pas seulement les Juifs, c’est « toute la ville de Suse » qui « fut dans la consternation ». Ce cruel décret, dont on ne comprenait pas la raison, effraya et désola tout le monde. Comp. VIII, 15, où la joie fut au contraire générale, quand on apprit le salut des Israélites."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "Résolution courageuse et demande de prières. – Hæc… mandavit : gagnée par les paroles de Mardochée, et entrant pleinement dans ses vues. – Orate pro me. Dans l’hébreu : jeûnez pour moi ; ce qui revient à peu près au même. La reine fixe elle-même la durée de ce jeûne : tribus diebus… – Tradens… me morti. Elle envisage froidement et vaillamment les conséquences possibles de sa démarche."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Mardochée fait exécuter les ordres d’Esther."
+    ]
+   ]
+  },
+  "commentary/fillion/est/5": {
+   "1": [
+    [
+     "",
+     "§ IV. – Esther auprès d’Assuérus ; Aman fait préparer un gibet pour Mardochée. V, 1-14."
+    ],
+    [
+     "",
+     "1° La reine se présente devant le roi, qui l’accueille avec bonté. V, 1-5°."
+    ],
+    [
+     "",
+     "CHAP. V. – 1-2. Entrée soudaine d’Esther dans la salle du trône. Belle description. Comp. xv, 4-19. – Die… tertio : le troisième jour du jeûne général des Juifs en Perse. Cf. IV, 16. – Regalibus vestimentis. Dans l’hébreu, littéralement : elle se revêtit de la royauté. Expression elliptique. – Super solium… contra ostium. Dans les palais orientaux, le trône royal est d’ordinaire placé en face de l’entrée : « de sa position élevée, le monarque peut voir dans la cour, à travers la porte qu’on laisse ouverte. » – Osculata est. L’hébreu dit seulement : elle toucha."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Assuérus accepte d’aller dîner chez la reine avec Aman. – Quæ… petitio… ? Le roi suppose naturellement qu’Esther n’a pu se présenter ainsi au palais, en violant l’étiquette, que pour lui adresser une requête très pressante. – Etiamsi dimidiam… Cf. vers. 6 ; VII, 2 ; Marc. VI, 23. Hérodote raconte, IX, 109, que Xercès offrit un jour à l’une de ses femmes de lui accorder tout ce qu’elle demanderait, sans faire la moindre réserve. – Venias ad me… Au lieu d’exposer immédiatement sa vraie supplique, Esther temporise, dans l’espoir de rencontrer bientôt une occasion plus favorable encore. – Aman tecum. Elle voulait que le ministre fût présent lorsqu’elle l’accuserait, pour le perdre immédiatement, sans ressource, et l’empêcher de recouvrer la faveur du roi par quelque habile manœuvre."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "2° Assuérus et Aman au festin de la reine. V, 5b-8."
+    ],
+    [
+     "",
+     "Nouvelle offre gracieuse du roi. – Postquam vinum… Dans l’hébreu : au festin du vin ; c. à-d. à la fin du repas, au dessert. En effet, Hérodote, I, 133, mentionne l’usage persan de boire du vin après le repas proprement dit, en mangeant des fruits. – Quid petis… ? Assuérus avait compris qu’Esther ne lui avait pas exprimé toute sa pensée en l’invitant à dîner."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Esther invite une seconde fois le roi et son premier ministre. – Cras aperiam… Elle espérait qu’Assuérus serait encore mieux disposé en sa faveur le lendemain. Cette hésitation n’a rien d’étonnant en de si graves circonstances."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "3° Aman fait préparer une croix pour y suspendre Mardochée. V, 9-14."
+    ],
+    [
+     "",
+     "Colère de plus en plus vive du vizir contre son ennemi. – Latus et alacer : tout se réunissait pour le réjouir, la reine ne l’honorant pas moins que le roi. Voyez le vers. 12. – Non solum… sed nec motum : pas même un léger salut. Mardochée ne se croyait plus redevable de rien au bourreau de son peuple."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Aman raconte à ses amis ses gloires et son chagrin. – Exposuit… : en premier lieu, vers. 11, d’une manière générale, les divers éléments qui composaient sa gloire et sa fortune ; ensuite, vers. 12, plus spécialement, les distinctions dont la reine le comblait ; enfin, vers. 13. le noir souci qui le mordait au cœur, et qui suffisait pour anéantir toute sa joie. – Filiorum… turbam (vers. 11). Aman avait jusqu’à dix fils (cf. IX, 10). Or le grand nombre des fils était regardé chez les Perses « comme la plus grande preuve de l’excellence virile » (Hérodote, I, 136). – Nullum alium… (vers. 12) : circonstance qui rehaussait singulièrement l’honneur. – Et cum hæc omnia… (vers. 13). Grande vérité psychologique. Ici encore, nous lisons jusqu’au fond du cœur d’Aman."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Le projet de vengeance. – Parari… trabem : pour crucifier Mardochée. Voyez II, 23 et la note. La hauteur du gibet était relativement énorme (quinquaginta cubitos, un peu plus de 25°) ; c’était afin de rendre le supplice plus humiliant, plus frappant. – Dic… regi… Assuérus, qui avait accordé si aisément l’autorisation de massacrer le peuple entier, ne ferait aucune difficulté d’avancer le supplice d’un Juif isolé. – Ibis… latus. Encore un trait profond de psychologie. Rien de plus savoureux que la vengeance pour les Orientaux."
+    ]
+   ]
+  },
+  "commentary/fillion/est/6": {
+   "1": [
+    [
+     "",
+     "DEUXIÈME PARTIE Les Juifs échappent au grave péril qui les menaçait. VI, 1 – X, 3."
+    ],
+    [
+     "",
+     "§ I. – La ruine d’Aman. VI, 1 – VII, 10."
+    ],
+    [
+     "",
+     "1° Le roi se souvient que Mardochée lui avait autrefois sauvé la vie. VI, 1-5."
+    ],
+    [
+     "",
+     "CHAP. VI. – 1-2. Lecture des annales persanes devant le roi. – Noctem… insomnem. L’hébreu dit, en termes pittoresques : le sommeil du roi s’enfuit. Incident futile en apparence, dont Dieu va tirer en grande partie le salut de son peuple. – Ubi scriptum… Voyez II, 21-23."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "Assuérus apprend que son sauveur n’avait reçu aucune récompense. – Quid… honoris… ? Chez les Perses, les noms de ceux qui étaient regardés comme des « bienfaiteurs royaux » étaient écrits sur une liste d’honneur, sans préjudice d’une récompense qui demeurait due, mais que l’on ne recevait souvent que très tard. Comp. Hérodote, III, 140 ; VIII, 85, etc. – Quis… in atrio ? Les ministres venaient le matin au palais, et ils attendaient le bon plaisir du roi dans le vestibule de sa chambre. – Juberet Mardochæum… : rapprochement étrange, comme la vie en présente parfois."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "2° Honneurs insignes conférés à Mardochée. VI, 6-11."
+    ],
+    [
+     "",
+     "La proposition d’Aman. – Cogitans… in corde… De nouveau, la nature prise sur le fait et dépeinte au vif. – Homo quem rex… (vers. 7). Croyant parler pour lui-même, Aman propose teute une série de distinctions, dont une seule eût fait époque dans la vie d’un homme. – Super equum… : un des coursiers royaux. Comp. Gen. XLII, 43 ; III Reg. I, 33-34. – Et accipere… diadema. L’hébreu suppose que cette couronne devait être placée sur la tête du cheval ; on voit des ornements de ce genre sur les monuments assyriens (Atl. arch., pl. LXXVIII, fig. 6, 9, 11). La suite du récit ne dit pas que Mardochée ait porté le diadème royal (cf. vers. 11)."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Mardochée reçoit les honneurs royaux de la main de son ennemi. – Mardochæo Judæo. Ce nom de Juif produit ici un effet saisissant. Les annales avaient fait connaître au roi la nationalité de Mardochée ; les officiers de service avaient ajouté le détail suivant, qui sedet ante fores… Cf. II, 19 ; v, 9. – Tulit… Aman. Profonde humiliation, qui n’est que le prélude d’une ruine complète."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "3° Confusion et rage d’Aman. VI, 12-14."
+    ],
+    [
+     "",
+     "Transition. – Mardochæus ad januam. Il revient simplement et modestement à sa place accoutumée. Pour les Orientaux, cette conduite n’a rien que de très naturel. – Operto capite : on signe de deuil, ou par un sentiment de honte, désirant n’être pas reconnu. Cf. II Reg. xv, 30 ; Jer. xiv, 4."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "Craintes des amis d’Aman. – Narravit… Zares… et amicis : c’était une assemblée intime, comme plus haut, v, 11. – Sapientes. Des mages, sans doute. Aucun d’eux ne put lui adresser de paroles consolantes ; tout au contraire : si de semine Judæorum… Le présage, en effet, n’était pas d’heureux augure."
+    ]
+   ]
+  },
+  "commentary/fillion/est/7": {
+   "1": [
+    [
+     "",
+     "4° Esther demande au roi la délivrance des Juifs. VII, 1-6."
+    ],
+    [
+     "",
+     "CHAP. VII. – 1-2. Le roi réitère son offre gracieuse. Cf. v, 3 et 6."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La prière d’Esther. – Cette fois, la reine va droit au fait, de manière à impressionner vivement Assuérus : dona… animam meam…, populum meam. – Traditi enim… Dans l’hébreu : Nous avons été vendus ; allusion à la somme offerte au prince par Aman, III, 9. – Conteramur, jugulemur, pereamus. Accumulation énergique de synonymes. Dans l’hébreu, ce sont les expressions mêmes de l’édit de mort, III, 13. – Hostis noster est cujus… Pensée qui sera développée assez longuement dans le second édit d’Assuérus. Cf. xvi, 2 et ss. L’hébreu est un peu obscur en cet endroit ; il semble signifier : l’ennemi n’est pas digne que le roi soit troublé à son sujet."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Esther désigne au roi, sur sa demande, Aman comme le coupable. – Quis est iste… ? La colère d’Assuérus éclate dans ces paroles sévères et saccadées. Le vers. 6 est encore plus dramatique."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "5° Le supplice d’Aman. VII, 7-10."
+    ],
+    [
+     "",
+     "L’arrêt de mort. – In hortum. L’appartement d’Esther était sans doute en communication directe avec le jardin : le roi sort un instant, tout bouillant de colère. – ⟦Super lectulum⟧ (vers. 8) : agenouillé devant la reine, qui reposait sur le divan. – ⟦Etiam reginam…⟧ Supposition entièrement gratuite, Assuérus ne l’ignorait pas ; mais, dans sa fureur, il aggrave à dessein la faute de celui qu’il allait condamner. – ⟦Operuerunt faciem ejus⟧ : comme étant indigne de contempler le visage du roi (cf. I, 13) ; ou bien, usage semblable à celui des Romains, qui voilaient la face des condamnés au moment du supplice. – ⟦Dixitque Harbona⟧. L’un des sept eunuques cités plus haut, I, 10. – ⟦En lignum…⟧ Cf. v, 14. Exemple de la versatilité humaine en général, et orientale en particulier : le favori tout-puissant de la veille n’a que des ennemis dès qu’on le voit perdu. – ⟦Locutus… pro rege⟧ : en dévoilant le secret de la conspiration. Cf. II, 22 ; vi, 2."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "Aman périt sur la croix. – ⟦Quod paraverat…⟧ : le narrateur souligne à dessein ce détail si frappant."
+    ]
+   ]
+  },
+  "commentary/fillion/est/8": {
+   "1": [
+    [
+     "",
+     "§ II. – ⟦L’élévation de Mardochée ; édit en faveur des Juifs⟧. VIII, 1-17."
+    ],
+    [
+     "",
+     "1° Mardochée devient le premier ministre d’Assuérus. VIII, 1-2."
+    ],
+    [
+     "",
+     "CHAP. VIII. – 1-2. Honneurs conférés à Mardochée par le roi et la reine. – ⟦Dedit… domum Aman⟧. Non seulement les bâtiments, mais les biens considérables qui en dépendaient (voyez le vers. 2). En Perse, les biens des condamnés à mort étaient confisqués au profit de la couronne. Cf. III, 11, et Hérodote, III, 129. – ⟦Confessa… Esther⟧. La reine n’avait désormais aucun motif de dissimuler ses relations de parenté avec Mardochée : tout au contraire. – ⟦Tulitque annulum…⟧ Voyez III, 10 et la note. Mardochée était institué par la même grand vizir. – ⟦Esther… super domum suam⟧. Dans l’hébreu : sur la maison d’Aman (que la reine venait de recevoir en présent, vers. 1)."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "2° Esther obtient du roi l’annulation indirecte du premier édit. VIII, 3-8."
+    ],
+    [
+     "",
+     "Pressante demande de la reine en faveur de son peuple. – Nec his contenta. Esther n’avait accompli jusqu’ici qu’une partie de son œuvre de délivrance. Si l’ennemi acharné des Juifs avait péri, le décret de mort subsistait, et il fallait en obtenir au plus tôt le retrait. – Procidit… flevitque… Scène vivante et pathétique. – Sceptrum… protendit (vers. 4). Comme précédemment, IV, 11. Il ressort de ce détail qu’Esther s’était de nouveau présentée devant Assuérus sans avoir été mandée. – Si placet… et si… (vers. 5a). Formule d’introduction plus insinuante que jamais (comp. V, 4, 8 ; VII, 3), la faveur à obtenir étant plus importante et plus difficile. – Veteres Aman litteræ. La reine présente très habilement l’ancien édit comme étant l’œuvre personnelle de l’odieux Aman plutôt que celle du roi."
+    ]
+   ],
+   "7": [
+    [
+     "",
+     "Assuérus accède à la demande d’Esther. – Domum… concessi. Le roi commence par rappeler le gage récent qu’il avait donné de sa bienveillance dans toute cette affaire. Pour le reste, il ne veut pas prendre d’initiative directe, à cause du caractère inviolable du décret antérieur (hæc enim consuetudo…) ; du moins, il donne toute latitude à Esther et à Mardochée pour annuler l’édit d’Aman d’une manière indirecte (scribite… sicut vobis placet)."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "8° On substitue à l’édit d’Aman un autre décret, favorable aux Juifs. VIII, 9-14."
+    ],
+    [
+     "",
+     "La nouvelle lettre est écrite et expédiée dans tout l’empire. – Accitisque scribis : comme pour le premier édit, III, 12-15. – Mensis… siben. Ou plutôt, ⟦sivan⟧, mois qui est également cité par Baruch, I, 8, et qui correspond à peu près à juin. Deux mois et plus s’étaient écoulés depuis la première lettre. Comp. III, 12 et la note. – ⟦Ad Judæos⟧ : Ils étaient intéressés plus que personne au nouvel édit. – ⟦Principes… judices⟧. Les satrapes et autres gouverneurs des provinces. Cf. III, 12. – ⟦Per veredarios⟧ (vers. 10). Dans l’hébreu : ⟦'aḥaṣṭrānim⟧ ; mot d’origine persane, qui désigne probablement les courriers royaux."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Sommaire du second édit. – ⟦Starent pro animabus⟧ : le droit de se défendre à main armée, si on les attaquait, et de traiter leurs ennemis sans pitié, est accordé ouvertement aux Juifs. Il fallait cela pour intimider des adversaires préparés à commettre tous les excès. Cf. vers. 13. – ⟦Spolia diriperent⟧. Les Israélites refusèrent de mettre à profit cette concession. Cf. IX, 10, 16. – ⟦Tertia decima… adar⟧. Le jour même où devait avoir lieu le massacre des Juifs d’après l’ancien édit. Cf. III, 12."
+    ]
+   ],
+   "14": [
+    [
+     "",
+     "Promulgation du nouveau décret. – ⟦Egressi… celeres⟧. Quoique l’on eût encore neuf mois de répit, il importait de se hâter, pour permettre aux Juifs de prendre toutes leurs mesures, et aussi pour modifier en leur faveur l’esprit de la population : ce qui réussit à merveille d’après le contexte. Cf. vers. 17 ; IX, 2-3."
+    ]
+   ],
+   "15": [
+    [
+     "",
+     "4° Joie des Juifs, honneurs qu’ils reçoivent en tous lieux. VIII, 15-17."
+    ],
+    [
+     "",
+     "Splendeur de Mardochée. – ⟦Mardochæus… fulgebat…⟧ Appareil magnifique ; son costume de grand vizir, dont il venait d’être revêtu. – ⟦Hyacinthinis… et aereis⟧. D’après l’hébreu : bleus et blancs. Voyez I, 6 et la note. – ⟦Coronam⟧. Dans l’hébreu : ⟦'atārah⟧ ; simple bande d’or (⟦Atl. arch.⟧ pl. LXXXI, fig. 1). Pour le roi, on avait employé le mot ⟦kēter⟧, qui désigne la couronne proprement dite. Cf. VIII, 8. – ⟦Serico⟧. Plutôt : de lin. – ⟦Omnisque civitas…⟧ La ville de Suse n’avait vu qu’avec peine la promulgation de l’édit d’Aman. Voyez III, 15 et la note."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Les Juifs honorés et redoutés par tout l’empire. Remarquez l’emphase et la solennité du récit. – ⟦Eorum religioni…⟧ (vers. 17ᵇ). C’est le sens. L’hébreu dit plus simplement et plus énergiquement : devenaient Juifs, c.-à-d. prosélytes. Pour un grand nombre, cette conversion était assurément un effet de la crainte qu’inspiraient maintenant les Juifs ; mais beaucoup durent accepter la vraie foi pour un motif supérieur, car la main de Dieu s’était montrée très visible et toute-puissante pour protéger son peuple."
+    ]
+   ]
+  },
+  "commentary/fillion/est/9": {
+   "1": [
+    [
+     "",
+     "§ III. – ⟦La ruine des ennemis d’Israël ; institution de la fête des Sorts.⟧ IX, 1 – X, 3."
+    ],
+    [
+     "",
+     "1° Les Juifs se vengent de leurs ennemis. IX, 1-19."
+    ],
+    [
+     "",
+     "CHAP. IX. – 1. Transition et introduction. – ⟦Hostes… inhiabant…⟧ Le second édit n’avait pas fait cesser toutes les haines. – ⟦Superiores esse…⟧ C’est l’idée qui va être développée aux versets suivants."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les Israélites prêts à résister avec avantage à leurs adversaires. – L’écrivain sacré marque très bien ce qui faisait la force des Juifs. Ils étaient d’abord eux-mêmes parfaitement en mesure de se défendre, et décidés à repousser la force par la force (vers. 2) ; attitude vaillante, qui arrêta un grand nombre de leurs adversaires. De plus (vers. 3 et 4), ils avaient pour eux les autorités, aux divers degrés de la hiérarchie, et surtout le tout-puissant Mardochée."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "La vengeance à Suse. – ⟦In Susan.⟧ D’après l’hébreu : dans Suse la forteresse. Voyez Neh. I, 1 et la note. Expression qui désigne en cet endroit la ville haute, la partie la plus volsine du château fort royal. – Quorum… nomina… Ces noms sont tous d’origine persane, à part celui d’Adalia. Dans les Bibles hébraïques, ils sont ordinairement écrits les uns au-dessus des autres, en une seule ligne verticale, et le Targum chaldéen dit que c’est en souvenir du genre de mort des fils d’Aman : ils auraient été suspendus verticalement à une même potence, à quelque distance seulement les uns des autres. – Prædas… noluerunt. Par dignité, attestant ainsi que le désir du lucre n’entrait pour rien dans leur vengeance, et qu’ils se proposaient seulement de défendre leur vie et leurs propriétés."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Assuérus prolonge d’un jour le temps auquel les Juifs pourraient se venger de leurs ennemis à Suse. – Quantam putas… ? Manière de dire que si, uniquement dans la capitale, cinq cents ennemis d’Israël avaient perdu la vie, le nombre des morts devait être très considérable dans tout l’empire. – Quid ultra… Toujours les mêmes dispositions bienveillantes du roi, depuis qu’Esther s’était présentée devant lui. Cf. v, 3, 6 ; vii, 2 ; viii, 7-8. – Si regi placet… Double requête de la reine (vers. 13). La première, sicut hodie… sic et cras, paraît de prime abord surprenante ; mais Esther savait, évidemment, qu’une nouvelle agression était à redouter de la part des ennemis de son peuple. La seconde, ⟦decem filii Aman…⟧, était un procédé d’intimidation bien légitime. – ⟦Trecenti⟧ (vers. 15) : ce qui fait huit cents morts à Suse durant les deux journées."
+    ]
+   ],
+   "16": [
+    [
+     "",
+     "Nombre des morts dans tout l’empire persan. – ⟦Pro animabus… steterunt⟧. Comp. VIII, 11. Ces mots donnent au récit sa vraie couleur : les Israélites n’exercèrent pas de vengeance proprement dite ; ils ne frappèrent que ceux qui en voulaient ostensiblement à leur vie. – ⟦Septuaginta quinque millia⟧. D’après les Septante, seulement 15 000 ; mais ce doit être une erreur de transcription. – ⟦Nullus de substantiis…⟧ : trait répété trois fois de suite en quelques lignes. Cf. vers. 10 et 15."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Le lendemain du triomphe. – On raconte que ce jour fut joyeusement fêté par tout Israël ; c’est une transition à l’institution de la solennité des Purim (vers. 20 et ss.). Le narrateur distingue entre les Juifs domiciliés à Suse et ceux du reste de l’empire. Il est question de ces derniers aux vers. 17 et 19, et des autres au vers. 18, et l’on indique pourquoi la fête triomphale ne fut point célébrée par eux le même jour. – ⟦Mittant sibi… partes⟧ (vers. 19). Voyez la note de Neh. VIII, 10-12."
+    ]
+   ],
+   "20": [
+    [
+     "",
+     "2° Institution de la fête des Purim ou des Sorts. IX, 20-22."
+    ],
+    [
+     "",
+     "Lettre de Mardochée aux Juifs de l’empire persan, pour ordonner la célébration de cette solennité. – ⟦Quartam decimam et quintam…⟧ (vers. 21). On réunit ainsi les deux jours qui avaient été fêtés tout d’abord. Comp. les vers. 17-19."
+    ]
+   ],
+   "24": [
+    [
+     "",
+     "Motif pour lequel la fête reçut le nom de Purim. – Susceperuntque… Réflexions de l’auteur inspiré, à propos de l’établissement de la fête des Sorts. – Phurim, Phur (vers. 26). En hébreu : Purim, Fur. Voyez III, 7 et la note. – Isti sunt dies… (vers. 28). Le 14 et le 15 adar sont encore joyeusement célébrés aujourd’hui chez les Juifs. Voyez Léon de Modène, Cérémonies et coutumes qui s’observent aujourd’hui parmi les Juifs, 3e partie, chap. x ; D. Stauben, Scènes de la vie juive en Al.ace, Paris, 1860, p. 195 et ss."
+    ]
+   ],
+   "29": [
+    [
+     "",
+     "La seconde lettre d’Esther et de Mardochée relative à la fête des Purim. – ⟦Secundam epistolam⟧. La première est celle qui a été mentionnée aux vers. 20 et ss. – ⟦Illi observanda…⟧ Les vers. 31ᵇ et 32 relèvent l’obéissance des Juifs aux prescriptions de la reine et du premier ministre. – ⟦Jejunia⟧. En souvenir du jeûne des Juifs de Suse et d’Esther. Cf. iv, 16. On jeûne encore aujourd’hui le 13ᵉ adar, avant de commencer la fête proprement dite, et ce jour est appelé ⟦ta’anti⟧ 'Ester, ou jeûne d’Esther. – ⟦Clamores⟧ : cris de deuil et lamentations qui devaient rappeler l’angoisse des Israélites après la promulgation du décret d’Aman. – ⟦Omnia quæ libri hujus…⟧ L’hébreu dit seulement : et cela a été écrit dans le livre ; probablement, d’après x, 2, les annales des Perses et des Mèdes."
+    ]
+   ]
+  },
+  "commentary/fillion/est/10": {
+   "1": [
+    [
+     "",
+     "3° La puissance d’Assuérus et de Mardochée. X, 1-3."
+    ],
+    [
+     "",
+     "CHAP. X. – 1. Tribut imposé par Assuérus à ses sujets. – ⟦Omnem terram⟧ : les provinces de son vaste empire, ⟦Voyez l’Atl. géogr.⟧, pl. I. – ⟦Maris insulas (cunctas n’est pas dans l’hébreu)⟧. Les rois de Perse avaient naguère possédé les îles de l’Archipel ; les Grecs les leur ayant reprises, ils ne possédaient plus guère que celles de Chypre, d’Aradus et de Tyr. – ⟦Fecit tributarias⟧. La désastreuse expédition de Xercès contre la Grèce avait complètement vidé le trésor, et nécessité de nouveaux impôts. Tel est le sens de ce passage."
+    ],
+    [
+     "",
+     "TROISIÈME PARTIE Les appendices deutérocanoniques."
+    ],
+    [
+     "",
+     "Sur l’origine, l’authenticité et la canonicité de ces fragments, voyez l’Introduction, p. 435. Les réflexions insérées à sept reprises dans le texte (entre x, 3 et 4 ; xi, 1 et 2 ; xii, 6 et xiii, 1 ; xiii, 7 et 8 ; xiv, 19 et xv, 1 ; xv, 3 et 4 ; xv, 19 et xvi, 1), et imprimées en caractères italiques, sont des notes critiques ajoutées par saint Jérôme comme autant de petites préfaces. Ce qu’il nomme ⟦editio vulgata⟧ représente l’ancienne Vulgate latine, faite sur la version des Septante. Il n’a donc pas lui-même traduit ces divers fragments."
+    ],
+    [
+     "",
+     "Le songe même ne sera relaté que plus loin, xi, 2-12."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "La grandeur d’Assuérus et de Mardochée décrite dans les annales de l’empire. – ⟦Fortitudo… dignitas⟧. Après l’expédition grecque, Xercès ne manifesta plus ces qualités royales par de nouvelles guerres, mais par l’érection de divers monuments, et surtout par ses grandioses constructions de Persépolis. – ⟦In libro Medorum… Cf. VI, 1.⟧ Annales semblables à celles qui ont été fréquemment signalées pour les royaumes de Juda et d’Israël. Cf. III Reg. xiv, 30 ; xv, 7, 23, 32, etc. – ⟦Secundus a rege.⟧ Plus bel éloge encore dans les mots qui suivent, ⟦acceptabilis plebi suo…⟧, et par lesquels le livre d’Esther se termine dans la Bible hébraïque."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "X, 4 – XVI, 24."
+    ],
+    [
+     "",
+     "1° Interprétation du songe de Mardochée. X, 4 – XI, 1."
+    ],
+    [
+     "",
+     "Introduction. – ⟦Dixitque…⟧ Entrée en matière qui paraît très abrogée si l’on étudie ce fragment à part ; mais il faut le rattacher à ce qui précède, car il est ici à sa vraie place originale. Voyez l’Introduction, p. 435. – ⟦A Deo facta… ista.⟧ Le pronom représente tous les événements racontés jusqu’alors dans le livre d’Esther. En réfléchissant sur ce qu’ils avaient eu de merveilleusement providentiel pour les Juifs, Mardochée se souvient tout à coup d’un songe énigmatique qu’il avait eu autrefois, mais qu’il n’avait pu comprendre (cf. xi, 12) ; il en possède maintenant la clef, explique sans peine chaque détail, et voit que les moindres traits se sont accomplis (⟦nec… quidquam irritum…⟧). – ⟦Recordatus sum.⟧ Mieux : je me souviens."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Explication du songe. – ⟦Parvus fons.⟧ Cf. xi, 10-11. – ⟦Esther est.⟧ En effet, rien de plus humble et de plus ignoré qu’Édissa dans la première période de sa vie ; mais elle s’était presque subitement transformée ⟦in fluvium, in aquas plurimas⟧, possédant de ces masses d’eaux, la puissance irrésistible. – ⟦In lucem solemque…⟧ « Le grec ne dit pas expressément que la fontaine se soit changée en lumière et en soleil, mais seulement qu’il y eut une grande lumière ; que le soleil parut, et qu’on vit beaucoup d’eau se répandre de cette petite fontaine. Ce sens paraît plus naturel et plus simple. » (Calmet, h. 1.) Il est bon de se rappeler ici que le nom d’Esther signifie astre (note de II, 7). Comp. aussi VIII, 16. – ⟦Duo… dracones⟧ (vers. 7). Cf. XI, 6-7. Ces crocodiles, ou serpents gigantesques, prêts à s’élancer l’un contre l’autre, représentaient fort bien la lutte terrible qui devait s’engager entre Aman et Mardochée. – ⟦Gentes quæ convenerant⟧ (vers. 8). Cf. XI, 7. Les ennemis des Juifs dans toute l’étendue de l’empire persan. Voyez III, 6-9. – ⟦Gens… mea⟧ (vers. 9). Cf. XI, 7, 9-10. – ⟦Duas sortes⟧ (vers. 10). Allusion au sort qu’Aman avait consulté pour connaître le jour où il ferait massacrer les Juifs. Cf. III, 7 et IX, 24. – ⟦In statutum… diem⟧ (vers. 11). D’après le grec : le jour du jugement (κρίσιος) ; expression plus énergique. – ⟦Misertus est⟧. Dans le grec : il a fait justice ; ce qui est également plus significatif. – ⟦Hereditatis suæ⟧ (vers. 12) : le peuple théocratique, si souvent appelé l’héritage du Seigneur. Cf. XIII, 15 ; XIV, 9, etc."
+    ]
+   ],
+   "13": [
+    [
+     "",
+     "La fête des Sorts. Voyez IX, 17-22."
+    ]
+   ]
+  },
+  "commentary/fillion/est/11": {
+   "1": [
+    [
+     "",
+     "CHAP. XI. – 1. Le prêtre Dosithée apporte le livre d’Esther de Jérusalem en Égypte. – Ce verset termine la livre d’Esther dans la version des Septante. – ⟦Ptolemæo et Cleopatra⟧. Quatre rois égyptiens du nom de Ptolémée eurent une mère régente ou une femme appelée Cléopâtre. Ce sont : Ptolémée Épiphane, Ptolémée Philométor, Ptolémée Physkon, et Ptolémée Soter II. Leurs règnes s’étendirent, avec des intervalles, de 205 à 81 avant J.-C. D’après le sentiment commun, qui est de beaucoup le plus probable, il s’agit ici de Philométor (181-146), qui se montra toujours extrêmement sympathique aux Juifs. C’est sous son règne que fut construit le célèbre temple de Léontopolis, sur le plan du temple de Jérusalem. Cléopâtre, sa femme, témoigna aussi un grand dévouement aux Israélites. La quatrième année de son règne coïncide avec l’an 177 avant J.-C. – ⟦Dosithæus… et Ptolemæus⟧ : deux Juifs demeurés inconnus, à part ce trait de leur vie. – ⟦Hanc epistolam phurim⟧. C.-à-d. le livre entier d’Esther, tel qu’il existe dans les LXX, et pas seulement les lettres de Mardochée et d’Esther qui ont été mentionnées ci-dessus, IX, 20 et 29. – ⟦Interpretatum⟧ : de l’hébreu en grec ; d’où il suit que le texte hébreu qu’on lisait à Jérusalem contenait alors tous les fragments deutérocanoniques. Voyez l’introduction, p. 435. « Toutefois il est bien évident que cette remarque (c.-à-d. ce verset 1er) n’est ni de l’original, ni même du traducteur, mais des Juifs d’Alexandrie, qui, par reconnaissance du présent que leur faisaient ceux de Jérusalem, marquèrent l’année dans laquelle ils l’avaient reçu, et le nom de ceux qui le leur avaient apporté. » (Calmet, h. l.)"
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "2° Le songe de Mardochée. XI, 2-12."
+    ],
+    [
+     "",
+     "Introduction. – ⟦Regnante Artaxerxe.⟧ Erreur de traduction, pour Xercès (comparez I, 1, et la note). Un des textes grecs a la leçon Ἀσύπρος. – ⟦Anno secundo.⟧ L’an 484 avant J.-C. Voyez I, 3 et le commentaire. Le songe de Mardochée fut donc antérieur à tous les événements racontés dans ce livre. – ⟦Prima die… nisan.⟧ Le premier jour de l’année, puisque nisan était le premier mois. – ⟦Inter primos aulæ.⟧ Il est probable que Mardochée reçoit ici ce titre par anticipation, et qu’il n’exerça au palais aucun emploi supérieur avant la mort d’Aman. – ⟦De numero captivorum…⟧ (vers. 4). Pas lui-même personnellement, mais son arrièregrand-père et d’autres membres de sa famille. Voyez II, 6 et la note."
+    ]
+   ],
+   "5": [
+    [
+     "",
+     "Récit du songe, très dramatique. – ⟦Duo dracones :⟧ Aman et Mardochée, comme nous l’a déjà dit l’interprétation. Cf. x, 7. – ⟦Ad quorum clamorem.⟧ Leur lutte individuelle fut le signal du combat formidable que tous les païens de l’empire perse coalisés se préparèrent à livrer à la nation théocratique (⟦gentem justorum⟧). Cf. x, 10 ; Sap. x, 15 ; xvii, 2. – ⟦Dies tenebrarum…⟧ (vers. 8). Énumération et images qui rappellent Joel, II, 2 ; Soph. I, 15 ; Matth. xxiv, 29, etc. – ⟦Discriminis : « obscurité »⟧ d’après le texte grec. – ⟦Lux et sol⟧ (vers. 11) : par opposition aux ténèbres qui viennent d’être mentionnées. – ⟦Humiles :⟧ les Israélites. ⟦Inclytos :⟧ Aman, ses fils, et tous les autres ennemis des Juifs."
+    ]
+   ],
+   "12": [
+    [
+     "",
+     "Vive impression produite par ce songe sur Mardochée. – Cogitabat… Il avait compris que c’était là un avertissement divin ; mais il lui fut impossible d’en déterminer le sens, qui ne lui fut révélé que par les faits. Cf. x, 4."
+    ]
+   ]
+  },
+  "commentary/fillion/est/12": {
+   "1": [
+    [
+     "",
+     "3° Mardochée découvre et manifeste au roi la conjuration des deux eunuques. XII, 1-6."
+    ],
+    [
+     "",
+     "Comparez II, 21-23 ; les deux récits se complètent mutuellement."
+    ],
+    [
+     "",
+     "CHAP. XII. – 1. Introduction. – Morabatur… eo tempore. Non plus à l’époque du songe, la seconde année du règne de Xercès (cf. XI, 2) ; mais plus tard, après qu’Esther fut devenue reine à la place de Vasthi. Cf. II, 21 et ss. – Janitores… palatii. Fonction importante, et toute de confiance, dans les palais de l’ancien Orient."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Le complot découvert et dévoilé. – Cogitationes, curas : le second de ces substantifs explique fort bien la signification spéciale du premier, et la manière dont les soupçons de Mardochée furent éveillés. – In regem… manus… Au dire des commentateurs rabbiniques, le mécontentement causé par l’élévation d’Esther aurait été la cause principale du complot ; aussi, ajoutent-ils, la reine devait elle-même périr enpolérante, tandis que le roi serait égorgé. – Nuntiavit… regi : par l’intermédiaire d’Esther, comme il a été dit plus haut, II, 22. – Duet ad mortem. Un des textes grecs suppose qu’on les étrangla, après les avoir torturés pour leur arracher des aveux. Il est certain du moins que leurs cadavres furent crucifiés. Cf. II, 23. – Rex… scripsit… Comp. II, 23 ; VI, 1 et ss. – In aula… moraretur : entretenu aux frais du roi, et muni peut-être de quelque fonction officielle. – Datis… mu-neribus : présents peu considérables d’après VI, 3, puisque les annales de l’empire n’en firent pas même mention."
+    ]
+   ],
+   "6": [
+    [
+     "",
+     "Haine d’Aman contre Mardochée. – Bugæus, calqué sur le grec Βουγαῖος, est selon toute vraisemblance une erreur de transcription pour « Agagæus ». Voyez III, 1 et la note. – Pro duobus eunuchis… : ces deux traitres étaient les amis personnels d’Aman, qui avait lui-même trempé secrètement dans le complot, ainsi qu’il sera dit plus bas en propres termes. Cf. XVI, 12. La haine du premier ministre fut encore avivée par le refus de Mardochée de se prosterner devant lui (III, 1 et ss.). – Hucusque proemium : dans le texte grec et l’ancienne Vulgate. Voyez l’Introduction, p. 435. – In eo loco posita… Comp. III, 13."
+    ]
+   ]
+  },
+  "commentary/fillion/est/13": {
+   "1": [
+    [
+     "",
+     "4° Copie de l’édit par lequel Assuérus ordonnait le massacre général des Juifs dans son empire. XIII, 1-7."
+    ],
+    [
+     "",
+     "Sur l’origine et la préparation du décret, voyez III, 8-15."
+    ],
+    [
+     "",
+     "CHAP. XIII. – 1. Introduction. – ⟦Ab India…⟧ Voyez I, 1, et l’explication."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les ordres royaux. – ⟦Universum orbem…⟧ Sur le monument de Béhistoán, Darius, fils d’Hystaspe, père de Xercès, est nommé « le grand roi des provinces » ; Artaxerces, fils de Xercès, est appelé « le roi des pays où toutes les langues sont parlées, le roi de cette grande vaste terre ». Le décret est donc bien dans le style du temps. – ⟦Ut… vitam silentio…⟧ Dans le grec, ἀχυμάντοως, non agités par les vagues ; expression qui fait image. Le texte grec ajoute qu’Assuérus avait rendu son empire « ouvert pour le passage jusqu’aux extrêmes limites » ; c.-à-d. qu’il avait créé partout des routes qui facilitait les communications. – ⟦Consiliariis meis⟧ (vers. 3) : surtout les sept princes mentionnés I, 14. – ⟦Unus qui sapientia et fide.⟧ Le grec cite encore un troisième substantif, εἰνοί : la bonne volonté. Éloge magnifique d’Aman, mais dicté aux scribes par l’orgueilleux ministre lui-même. – ⟦Populum… dispersum…⟧ (vers. 4). Description semblable à celle qui a été donnée des Juifs dans le corps du livre (III, 8) ; mais elle est ici plus développée. Le grec dit : certain peuple méchant ; locution très dédaigneuse. Il est à noter que le nom des Juifs n’est pas mentionné dans l’édit. – ⟦Unam gentem… adversus omne…⟧ (vers. 5). Saisissant contraste, mais accusation d’une fausseté évideute. – ⟦Jussimus…⟧ (vers. 6). Les vers. 2-5 contenaient, pour ainsi dire, les considérants de l’arrêt ; voici maintenant la sentence même, terrible, sans pitié, vers. 6-7. – ⟦Patris loco⟧. Sur ce titre honorifique, voyez II Par. II, 13, et IV, 16. – ⟦Deleantur⟧. Dans le grec : qu’ils soient détruits jusqu’à la racine par le glaive de leurs ennemis. – ⟦Quarta decima die… adar⟧. Partout ailleurs il est dit expressément que le massacre des Juifs devait avoir lieu le 13 adar. Comp. III, 12 ; IX, 1, 17 ; et VI, 20. Il faut donc « avouer que le texte grec (sur lequel est calqué ce passage) a été corrompu en « et endroit-ci. » (Calmet, h. 1.)"
+    ]
+   ],
+   "8": [
+    [
+     "",
+     "5° Prière de Mardochée pour obtenir le salut des Juifs. XIII, 8-18."
+    ],
+    [
+     "",
+     "⟦Quæ sequuntur… post… locum…⟧ : c.-à-d. à la suite de IV, 17."
+    ],
+    [
+     "",
+     "Introduction."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "La fervente prière. – Vers. 9-11 : prélude général, qui oppose à la puissance d’Aman la toute-puissance irrésistible du Seigneur. Belle et pressante répétition de ⟦Domine⟧. – Vers. 12-14 : transition. Mardochée, épanchant son âme devant Dieu, explique pourquoi il a refusé de fléchir la genou devant le premier ministre ; il a agi par un motif de religion, nullement par un vain mouvement d’orgueil. Libenter… vestigia pedum… : marque de la plus profonde humilité. Sed timui… : voyez la note de III, 3-4 ; Dan. III, 18 ; II Mach. VII, 2. – Vers. 15-17 : la requête proprement dite. Remarquez les cinq expressions très significatives par lesquelles Mardochée désigne les Juifs, pour apitoyer d’avantage sur eux leur divin Roi, le Dieu de leurs pères : populi tui, hereditatem tuam, partem, sorti, funiculo ; les quatre dernières sont synonymes. Ut viventes laudemus… (vers. 17) : raison délicate, alléguée par d’autres suppliants des saints livres. Cf. Ps. VI, 6 ; Is. XXXVIII, 18-19, etc."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Tous les Juifs se mettent également en prière. – Omnis… Israel. Le misdraß contient ce trait gracieux : « Que fit ensuite Mardochée ? Il réunit les enfants, leur ordonna de s’abstenir de pain et de vin, les revêtit de cilices, et les fit asseoir sur la cendre. Et ils pleurèrent, et crièrent, et s’occupèrent de la Loi. »"
+    ]
+   ]
+  },
+  "commentary/fillion/est/14": {
+   "1": [
+    [
+     "",
+     "6° Pénitence et prière d’Esther. XIV, 1-19."
+    ],
+    [
+     "",
+     "CHAP. XIV. – 1-2. La douleur et le deuil de la reine en apprenant le danger que courait son peuple. – Pavens periculum. Dans le grec, avec beaucoup de vigueur : se trouvant placée dans un combat de mort. – Vestes regias : vêtements d’une grande magnificence pour les reines de Perse. Cf. I, 11 ; II, 17. – Luctui apta… : le cilice, habit de deuil et de pénitence, fait d’étoffe grossière. – Pro unguentis… : les parfums si chers aux Orientaux, et notamment aux Perses des classes supérieures. – Jejuniis est un trait propre à la Vulgate. – Crinium laceratione. Marque d’une affliction extrême. Cf. Esdr. IX, 2 ; Job. I, 20. Le grec parle de cheveux frisés ; trait conforme aux anciens usages de l’Orient biblique. Voyez l’Atl. arch., pl. III, fig. 3 ; pl. IV, fig. 9 ; pl. VI, fig. 8 ; pl. LXXXI, fig. 1."
+    ]
+   ],
+   "3": [
+    [
+     "",
+     "La prière de la reine. – Le verset 3° sert de transition. Vient ensuite, vers. 3b-4, un touchant prélude. – Me solitariam : trait pathétique ; Esther, en effet, était seule pour affronter le danger (cf. IV, 15). Periculum… in manibus : c.-à-d. un péril tout à fait pressant, que l’on peut en quelque sorte toucher de la main (cf. I Reg. XXVIII, 21 ; Job, XIII, 14 ; Ps. CXVIII, 109). – Vers. 5, les bienfaits accordés par le Seigneur aux Israélites dans le passé, gage de son amour pour eux. Audivi a patre est d’une exquise délicatesse. Le grec ordinaire porte : dès ma jeunesse. Un autre texte grec : du livre de mes pères ; ce qui désignerait la Bible. – Vers. 6-7, humble confession : les péchés d’Israël, cause de ses souffrances. Coluimus… deos : allusion à tous les actes idolâtriques dont Israël s’était rendu coupable pendant la durée de son histoire ; mais il est possible qu’Esther eût aussi en vue des apostasies récentes, dont elle avait été témoin en Perse. – Vers. 8-10, le projet des ennemis des Juifs ; œuvre d’anéantissement qui est très bien décrite, et présentée à Dieu comme un pressant motif d’intervention. Robur manuum… : littéralement dans le grec : ils ont mis leurs mains sur les mains de leurs idoles ; c.-à-d. qu’ils ont contracté avec elles une intime alliance en leur touchant la main, comme font les hommes entre eux. Mutare promissa : anéantir les divines promesses relatives à la nation sainte, et surtout les principales d’entre elles, qui concernaient le Messie. Carnalem regem : le roi mortel des Perses, par opposition au « roi immortel des siècles ». – Vers. 11-18 : la prière proprement dite, qui est d’abord générale, nationale (vers. 11-12a), et qui devient ensuite personnelle et spéciale (vers. 12b et ss.). – Sceptrum tuum : l’emblème de l’autorité royale ; cf. Gen. XLIX, 10 ; Num. XXIV, 17. Cette expression pourrait aussi désigner Israël, qui est appelé parfois (Num. XVIII, 2 ; Jer. XI, 19, etc.) le « sceptre de Jéhovah ». – His qui non sunt : les faux dieux, qui ne sont que néant. Cf. I Cor. VIII, 4, 10. – Eum qui in nos cœpit… C.-à-d."
+    ],
+    [
+     "",
+     "Aman, dont les plans sanguinaires avaient reçu un commencement d’exécution. – Rex deorum (vers. 12). D’après le grec : roi des nations. – Sermonem compositum. Excellente traduction du grec εὐρυθμον : de gracieuses pensées, capables de produire les plus heureux effets de persuasion. – Leonis : le roi Assuerus. Cette comparaison est fréquente dans la Bible pour représenter des personnages puissants ou redoutables. Cf. Ps. VIII, 3 ; x, 8 ; xvi, 2 ; xxi, 11, 12 ; Jer. XLIX, 19 ; Prov. XIX, 12 ; xx, 2 ; II Tim. IV, 17. – Cor illius in odium… Esther demande que les bonnes grâces du roi pour son favori Aman se transforment en une juste haine. – Ipse pereat, et ceteri… Le salut des Juifs ne pouvait être obtenu qu’à cette condition. – Me nullum aliud… (vers. 14). La reine insiste sur sa faiblesse et son isolement. Comp. le vers. 3. Dans le grec, avec une concision énergique : μοι τῇ μόνῃ. – Nosti quia oderim… (vers. 15). À partir de cet endroit, Esther, pour obtenir plus sûrement d’être exaucée, insiste sur ce fait, qu’elle a toujours été fidèle à son Dieu dans la plus délicate des situations, qu’elle n’a aimé que lui, et qu’elle a subi les honneurs par nécessité, sans y attacher son cœur. « Rien ne donne une plus belle idée de son mérite et de la solide grandeur de son âme que les sentiments qu’elle fait paraître ici. » Les détails sont saisissants, empreints d’une profonde tristesse. – Incircumcisorum. Nom par lequel les Juifs désignaient souvent les païens. Cf. Jud. XIV, 3 ; I Reg. XIV, 6 ; II Reg. I, 20 ; I Par. X, 4, etc. – Signum superbiæ… (vers. 16) : la couronne royale ; cf. I, 11 ; II, 37. – In diebus silentii… C.-à-d. lorsqu’elle vivait retirée dans ses appartements, par contraste avec les apparitions qu’elle était forcée de faire en public, aux heures de fête et de pompe royale. – Vinum libaminum (vers. 17) : du vin offert aux idoles et en partie répandu devant elles. Cf. Deut. XXXII, 38 ; Dan. I, 8. – Vers. 19, conclusion de la prière d’Esther. Eorum qui nullam… spem… ; un seul mot énergique dans le grec pour représenter tout cela : ἀπηλαιομένων, les désespérés."
+    ]
+   ]
+  },
+  "commentary/fillion/est/15": {
+   "1": [
+    [
+     "",
+     "7° Mardochée ordonne à Esther de se présenter devant le roi pour obtenir le salut de son peuple. XV, 1-3."
+    ],
+    [
+     "",
+     "Ce passage est parallèle à IV, 13-14 ; il sert ici de préambule à la scène racontée aux vers. 4-19. Il est propre à l’ancienne Vulgate sous cette forme."
+    ],
+    [
+     "",
+     "CHAP. XV. – 1. Introduction."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Les paroles de Mardochée à la reine. – ⟦Dierum humilitatis⟧ : alors qu’Esther n’était qu’une pauvre orpheline. – ⟦Nutrita… in manu mea⟧ : locution pittoresque, touchante. – ⟦Invoca Dominum⟧ : le secours divin à obtenir tout d’abord ; puis le secours humain : ⟦loquere regi⟧. Le résultat : ⟦libera nos…⟧ 8° Esther vient chez le roi sans avoir été mandée par lui. XV, 4-19."
+    ],
+    [
+     "",
+     "C’est un développement de V, 1-2. Josèphe, ⟦Ant⟧, XI, 6, 9, et d’autres écrivains juifs connaissent aussi ces divers détails."
+    ]
+   ],
+   "4": [
+    [
+     "",
+     "Préparatifs de la reine. – ⟦Die… tertio⟧ : à compter du jour où elle avait consenti à suivre le conseil de Mardochée. Cf. IV, 16 ; V, 1. – ⟦Vestimenta ornatus⟧. Dans le grec, littéralement : ses vêtements de service (τῆς θεραπείας, « operationis » dans l’Italia). De part et d’autre l’expression est obscure, et l’on a conjecturé que, dans la Vulgate, il y a une erreur de transcription pour « oratus ». En tout cas, le sens est clair ; il s’agit des vêtements de deuil et de pénitence dont la reine s’était momentanément couverte. Cf. XIV, 2. – ⟦Super unam innitebatur…⟧ (vers. 6 et ss.). Description toute dramatique et vivante."
+    ]
+   ],
+   "9": [
+    [
+     "",
+     "Entrée d’Esther dans la royale chambre d’audience ; elle s’évanouit en voyant l’air irrité d’Assuérus. – ⟦Ille residebat super solium…⟧ Une sculpture de Persépolis commente parfaitement ce verset. « Le roi est assis sur son trône, la tête couverte du ⟦kidaris⟧, sorte de bonnet aux formes raides, dont la base était entourée d’un diadème bleu et blanc. La robe royale, longue et flottante, mais retenue à la taille par une ceinture, munie de longues manches et fermée étroitement près du cou, était de couleur pourpre… Il portait de nombreux ornements d’or. À ses oreilles étaient attachées des boucles d’or ; il avait autour de son cou un collier d’or, et des bracelets d’or aux poignets. À sa ceinture d’or était suspendu un glaive droit, très court, dont la simplicité contrastait avec la magnificence du fourreau… Le roi, ainsi paré, tenant dans sa main le sceptre d’or, et assis sur son trône, était terrible à contempler. » Hérodote, VII, 187, traçant le portrait de Xercès, signale formellement l’impression extraordinaire que produisait son aspect imposant. – ⟦Ardentibus oculis…⟧ (vers. 10). « Comme un taureau dans la force de sa rage, » ajoute un des textes grecs. La colère du roi provenait de ce qu’Esther se présentait sans avoir obtenu préalablement une audience. Cf. IV, 10-11."
+    ]
+   ],
+   "11": [
+    [
+     "",
+     "Assuérus se calme et fait à la reine l’accueil le plus gracieux. Scène très vivante aussi. – ⟦Convertitque Deus…⟧ Le narrateur relève ce trait d’intervention divine, pour montrer d’où vint en réalité le salut des Juifs. Cf. Prov. XXI, 2. L’affection du roi pour Esther ne fut donc qu’un facteur secondaire en tout cela. – ⟦Exilivit⟧ : par un mouvement rapide. – ⟦Ego frater tuus⟧. Appellation de tendresse, qui marque en même temps la protection. Cf. Tob. VIII, 9 ; Cant. VIII, 1. – ⟦Hæc lex⟧ (vers. 13) : la loi qui interdisait sous les peines les plus sévères de s’approcher du roi sans une permission spéciale. – ⟦Cur mihi non…⟧ (vers. 15) : locution plus délicate que le « Parle-moi » du texte grec. – ⟦Quasi angelum Dei⟧ (vers. 16). Cette comparaison exprime très vivement l’impression produite sur Esther par la majesté royale d’Assuérus. On l’avait autrefois employée au sujet de David (I Reg. XXIX, 9 ; II Reg. XIV, 17, 20), et Jacob avait aussi complimenté Ésaü en des termes analogues. Cf. Gen. XXXIII, 10."
+    ]
+   ],
+   "18": [
+    [
+     "",
+     "Esther s’évanouit une seconde fois."
+    ]
+   ]
+  },
+  "commentary/fillion/est/16": {
+   "1": [
+    [
+     "",
+     "9° L’édit d’Assuérus en faveur des Juifs. XVI, 1-24."
+    ],
+    [
+     "",
+     "Dans les LXX, cette lettre est insérée à la suite de VIII, 13. Elle est « d’un style brillant et fleuri » ; son coloris juif n’a rien de surprenant, dès là qu’elle a eu Mardochée et Esther pour auteurs."
+    ],
+    [
+     "",
+     "CHAP. XVI. – 1. La salutation royale. Cf. 1, 1 ; XIII, 1."
+    ]
+   ],
+   "2": [
+    [
+     "",
+     "Présumbule : excuses à peine déguisées au sujet de l’édit antérieur. – Multi bonitate… Vers. 2-8, comment l’on abuse parfois de la confiance des rois, au grand détriment de leurs sujets. Passage rempli d’allusions très évidentes à la conduite d’Aman, en attendant que le ministre déchu soit désigné par son propre nom, vers. 10 et ss. – Au lieu de principum, le texte grec emploie le mot τύπριτος, bienfaiteur, bienfaisant, rendu célèbre par l’association qui en fut faite au nom de plusieurs princes. – Datam… gloriam non ferentes (vers. 3). Cette gloire et ces honneurs ne leur suffisent point, et ne peuvent qu’aiguiser leur ambition, qui les transforme bientôt en ingrats et en rebelles. – Humanitatis… jura violare : par leur ingratitude, sentiment de lèse-nature. « Il n’y a point de nation qui se soit plus piquée d’honneur dans la reconnaissance des bienfaits, ni qui ait témoigné plus d’horreur pour l’ingratitude, que les Perses. Les rois de cette nation ont laissé cent beaux exemples de leur attention à récompenser tous les services qu’on leur rendait, et ils l’ont toujours fait d’une manière noble et magnifique. C’était une coutume autorisée par les lois, d’accuser en justice, et d’intenter procès à ceux qui manquaient à ce que la reconnaissance demandait d’eux. De là vient qu’Assuérus insiste si fort sur la lâcheté et sur l’ingratitude d’Aman. » (Calmet, h. l.) – Fugere sententiam (vers. 4). Dans le grec : la justice de Dieu, qui voit toutes choses et qui déteste le mal. – Et in tantum… Ce verset è est propre à la Vulgate sous sa forme actuelle ; les mots eos qui credita… désignent ouvertement les Juifs, par opposition à Aman, comme de fidèles sujets. Le grec a ici une phrase assez obscure et embarrassée, qui exprime la pensée suivante : le langage habile et persuasif (παραμυθία) de ceux auxquels les rois ont donné leur confiance peut devenir extrêmement funeste, lorsque ces favoris sont des hommes sans conscience, et il peut en résulter des flots de sang, injustement versé par les meilleurs monarques. – Dum aures simplices… (vers. 6). Il est aisé de voir, par ces détails pleins d’emphase, que le nouvel édit tend tout d’abord à décharger Assuérus, et à rejeter sur Aman l’odieux du premier décret. Voyez surtout le vers. 9. – Quæ res… (vers. 7). Les allégations qui précèdent sont justifiées rapidement par l’histoire soit du passé (ex veteribus…), soit du présent (ex his quæ… quotidie ; locution très pittoresque dans le grec : ὅσα ἐστι παρὰ πόδας). Cf. vers. 13-14 ; II, 23 ; III, 4 ; VI, 1."
+    ]
+   ],
+   "10": [
+    [
+     "",
+     "L’infâme conduite d’Aman contre les Juifs est ouvertement dévoilée et stigmatisée (vers. 10-11, les crimes d’Aman d’une manière générale ; vers. 12-16, ses crimes spéciaux envers le roi, Esther et Mardochée, les Juifs et tout l’empire persan). – Les premiers mots du vers. 10, et ut… intelligatis, sont propres à la Vulgate. – L’épithète de Macedo, appliquée à Aman, crée quelque embarras aux commentateurs. En réalité, ainsi qu’il a été dit plus haut (III, 1 ; voyez la note), Aman était originaire du pays d’Agag, et nullement Macédonien. On a donné diverses solutions de cette antilogie apparente. Le surnom de « Macedo » aurait pour but d’exprimer les intentions malignes d’Aman, sa perfidie semblable à celle d’un Grec. Ou bien, il serait simplement synonyme d’étranger. Il vaut mieux reconnaître que les traducteurs grecs se sont de nouveau trompés comme pour le nom d’Artaxercès (voyez XI, 2, et la note), et qu’« ils ont rendu à tort le mot Agagite par Macédonien ». (Man. bibl., t. II, n. 553.) Cette traduction erronée a pour base une autre erreur qui a été notée plus haut (voyez III, 1, et le commentaire) : on croyait qu’Aman descendait des Amalécites, et ce peuple, de même que ceux de Moab et d’Édom, était regardé par les Juifs comme le représentant des païens de l’Europe ; Macédonien équivaut donc ici à Amalécite, ou à païen. – Alienus… a Persarum… Le pays d’Agag était en Médie, et les Médes étaient bien distincts des Perses, qui les tenaient alors au second rang. – Regno privare nos… Après la mort d’Aman. on avait découvert des machinations secrètes qu’il avait tramées contre la personne du roi et contre l’indépendance de l’empire. Cf. vers. 14, et la note de XII, 6. – Nostræ solitudini (vers. 14)."
+    ],
+    [
+     "",
+     "Dans le grec, ἔρημοις, solitaire, sans amis. – Regnum… in Macedonas. C.-à-d. aux Grecs, qui avaient tout récemment battu les Perses. Ce trait n’a donc rien que de très vraisemblable. – Bel éloge des Juifs et du vrai Dieu aux vers. 15-16 ; cf. Esdr. I, 3 et VII, 21 ; Dan. VI, 23. Pessimo mortalium ; dans le grec, ὁ τρισαλιτήριος, le trois fois pervers ; épithète employée aussi II Mach. VIII, 34, et XV, 3, pour caractériser Nicanor. – Patribus nostris (vers. 16) : les rois prédécesseurs d’Assuérus. Cyrus tenait la royauté des mains du Dieu des Juifs (cf. Is. XIV, 1), et il le reconnaissait (Esdr. I, 1)."
+    ]
+   ],
+   "17": [
+    [
+     "",
+     "Révocation du premier édit. – Unde eas litteras. Après tous ces préliminaires de différente nature (vers. 1-16), nous arrivons au décret proprement dit. Les mots quas sub nomine nostro sont une particularité de la Vulgate. – Irritas. Le grec est moins formel et se contente de dire : c’est pourquoi vous ferez bien de ne pas mettre à exécution les lettres qui vous ont été envoyées par Aman. – Omnis cognatio ejus : non pas ses fils, qui ne périrent que le 13 adar suivant (cf. IX, 13), mais d’autres membres de sa famille. Trait bien conforme aux usages de la Perse, où il était inouï qu’un coupable, et surtout qu’un rebelle, n’entraînât point dans son châtiment une partie de ses proches. Cf. Dan."
+    ],
+    [
+     "",
+     "VI, 24. – ⟦Liceat Judæis…⟧ (vers. 19). Artaxerces Longue-Main avait autrefois accordé cette même faveur aux Juifs (Esdr. VII, 25-26). – ⟦Quibus… ad ninctulo…⟧ (vers. 20). Ainsi, non seulement les Israélites recevaient de pleins pouvoirs pour se défendre, mais on enjoignait aux autres sujets de l’empire de les protéger contre leurs ennemis."
+    ]
+   ],
+   "22": [
+    [
+     "",
+     "Obligation imposée à tous les habitants des provinces perses de fêter le 13 adar avec les Juifs. – ⟦Unde et vos : pas d’exception ; les⟧ Juifs célébraient ce jour-là leur propre délivrance ; les autres citoyens, celle du roi, que Mardochée avait sauvé. – ⟦Omnis autem provincia…⟧ (vers. 24). Sanction terrible contre ceux qui désobéiraient aux ordres royaux. – ⟦Sed etiam bestiis : manière d’exprimer une totale destruction. Cf. Jer. IX, 10 et XII, 4 ; Ez. XIV, 13, etc.⟧ – Les derniers mots, ⟦pro exemplo contemptus…⟧, manquent dans le texte grec."
+    ]
+   ]
+  }
+ }
+}
