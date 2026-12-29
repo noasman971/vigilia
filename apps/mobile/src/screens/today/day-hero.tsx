@@ -118,7 +118,7 @@ type OnGroundProps = { readonly today: TodayContent; readonly ground: Ground };
 /** « Samedi 26 décembre 2026, rouge, 2ᵉ classe ». Une touche ouvre le calendrier. */
 function DayPill({ today: { day }, ground }: OnGroundProps) {
   const router = useRouter();
-  const { colors } = useAppTheme();
+  const { colors, shape } = useAppTheme();
   const [line] = describeDayLines(day);
   const date = formatLongDate(day.date);
   const join = (words: string | undefined) =>
@@ -130,7 +130,13 @@ function DayPill({ today: { day }, ground }: OnGroundProps) {
       onPress={() => router.navigate('/calendrier')}
       style={styles.date}
     >
-      <View style={[styles.pill, { backgroundColor: colors.rim + ALPHA.pill }]}>
+      {/* Sans largeur au plus, le point de couleur pousse un texte de deux lignes hors de la marge. */}
+      <View
+        style={[
+          styles.pill,
+          { maxWidth: resolveHeroColumn(shape), backgroundColor: colors.rim + ALPHA.pill },
+        ]}
+      >
         {line !== undefined && <ColorDot color={line.color} allowed={line.allowedColor} size={PILL_DOT} />}
         <AppText
           type="small"

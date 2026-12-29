@@ -3,7 +3,7 @@ import { Children, Fragment, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../theme/tokens';
-import { FONT } from '../theme/typography';
+import { FONT, resolveTypeSize } from '../theme/typography';
 import { AppText } from './app-text';
 import { Icon } from './icon';
 import { Touchable } from './touchable';
@@ -58,10 +58,16 @@ export function Row(props: RowProps) {
   );
 }
 
+/** Largeur du quantième : « 25 » tient sur une ligne, même en grand texte. */
+const DATE_WIDTH = 44;
+const TWO_DIGITS_EM = 1.25;
+
 /** Quantième devant une ligne : « 25 », et sa pastille ou son mois dessous. */
 export function RowDate({ day, children }: { readonly day: number; readonly children?: ReactNode }) {
+  const { shape } = useAppTheme();
+  const { fontSize } = resolveTypeSize('lead', shape.fontScale, shape.width);
   return (
-    <View style={styles.date}>
+    <View style={[styles.date, { width: Math.max(DATE_WIDTH, fontSize * TWO_DIGITS_EM) }]}>
       <AppText type="lead" family={FONT.touchStrong}>
         {String(day)}
       </AppText>
@@ -86,5 +92,5 @@ const styles = StyleSheet.create({
     paddingVertical: SPACE[2],
   },
   words: { flexGrow: 1, flexShrink: 1, flexBasis: 0, gap: 2 },
-  date: { width: 44, alignItems: 'center', gap: SPACE[1] },
+  date: { alignItems: 'center', gap: SPACE[1] },
 });

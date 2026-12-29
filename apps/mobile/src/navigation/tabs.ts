@@ -49,16 +49,13 @@ export type TabCell = { readonly tab: Tab; readonly share: number };
 const [TODAY, BIBLE, DISCOVER, MASS, ME] = TABS;
 
 const ONE_ROW: readonly TabCell[] = TABS.map((tab) => ({ tab, share: 1 }));
+/** Place de l'icône et des blancs à côté d'un nom, en part de son corps, sur deux rangées. */
+const BESIDE_EM = 2;
+/** Sur deux rangées, chaque case suit la longueur de son nom : la place libre va où il en manque. */
+const shareByName = (tab: Tab): TabCell => ({ tab, share: tab.labelEm + BESIDE_EM });
 const TWO_ROWS: readonly (readonly TabCell[])[] = [
-  [
-    { tab: TODAY, share: 1 },
-    { tab: BIBLE, share: 1 },
-    { tab: ME, share: 1 },
-  ],
-  [
-    { tab: DISCOVER, share: 1.3 },
-    { tab: MASS, share: 1 },
-  ],
+  [TODAY, BIBLE, ME].map(shareByName),
+  [DISCOVER, MASS].map(shareByName),
 ];
 
 /** Rangées d'onglets, de gauche à droite ; en miroir de la main gauche. */

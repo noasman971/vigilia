@@ -195,7 +195,7 @@ reproche rien.
 |---|---|
 | Contraste | 4,5:1 pour tout texte, 3:1 pour un contour utile. Mesures et exceptions plus bas |
 | Cibles | 44 dp au moins ; 48 pour les pièces communes |
-| 200 % | Une seule colonne, rien de coupé ; les onglets passent sur deux rangées |
+| 200 % | Une seule colonne, rien de coupé ; les onglets passent sur deux rangées, chacun garde son icône dès 360 dp. Les pastilles de choix passent à la ligne, les cartes à gravure mettent la gravure au-dessus du texte (`shape.isNarrow`), un quantième tient sur une ligne |
 | Mouvement réduit | Suit le téléphone, ou le réglage de l'app ; toutes les durées tombent à zéro |
 | Gestes | Chacun a son bouton |
 | Main gauche | Le fil, le bouton des réglages de lecture et l'ordre des onglets changent de côté. Les flèches, non : celle de gauche mène toujours en arrière |

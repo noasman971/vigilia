@@ -56,19 +56,24 @@ function CardWords({ title, titleLanguage, text, textLanguage, color, isLarge = 
 }
 
 const BAND_RATIO = 143 / 138;
+const TILE_RATIO = { half: 173 / 150, wide: 358 / 186 } as const;
 
-/** Grand bandeau : la gravure à gauche, les mots sur la couleur. */
+/** Grand bandeau : la gravure à gauche, les mots sur la couleur ; la gravure au-dessus si le texte est grand. */
 export function PictureBand({ gravure, focus, ground, onPress, ...words }: PictureProps) {
+  const { isNarrow } = useAppTheme().shape;
   return (
-    <Touchable onPress={onPress} style={[styles.band, { backgroundColor: ground.ground }]}>
+    <Touchable
+      onPress={onPress}
+      style={[styles.band, isNarrow && styles.stacked, { backgroundColor: ground.ground }]}
+    >
       <Engraving
         name={gravure}
         ink={ground.ink}
-        ratio={BAND_RATIO}
+        ratio={isNarrow ? TILE_RATIO.wide : BAND_RATIO}
         focus={focus}
-        style={styles.bandPicture}
+        style={!isNarrow && styles.bandPicture}
       />
-      <View style={styles.bandWords}>
+      <View style={[styles.bandWords, !isNarrow && styles.besidePicture]}>
         <CardWords {...words} color={ground.onGround} isLarge />
       </View>
     </Touchable>
@@ -120,7 +125,6 @@ export function PictureCard({
 }
 
 const CAPTION_RATIO = { half: 173 / 112, wide: 358 / 200 } as const;
-const TILE_RATIO = { half: 173 / 150, wide: 358 / 186 } as const;
 
 /** Tuile de Découvrir : la gravure, et le nom sur la couleur. `isWide` : toute la largeur. */
 export function PictureTile({
@@ -221,7 +225,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   bandPicture: { width: '40%' },
-  bandWords: { flex: 1, justifyContent: 'center', gap: SPACE[1], padding: SPACE[4] },
+  bandWords: { justifyContent: 'center', gap: SPACE[1], padding: SPACE[4] },
+  besidePicture: { flex: 1 },
   pair: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -229,7 +234,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACE[4],
     paddingTop: SPACE[3],
   },
-  stacked: { flexDirection: 'column' },
+  // En colonne, « wrap » ôterait aux cartes leur pleine largeur.
+  stacked: { flexDirection: 'column', flexWrap: 'nowrap' },
   card: { justifyContent: 'flex-start', borderRadius: RADIUS.card, overflow: 'hidden' },
   // Une carte seule sur sa rangée garde la largeur des autres.
   half: { flexBasis: '45%', flexGrow: 1, maxWidth: '48.5%' },
