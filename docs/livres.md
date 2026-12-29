@@ -81,8 +81,9 @@ Les quatre ensemble : environ 2,7 Mo. Le plafond des bases (`apps/mobile/export-
   d'un mot, sont écrits dans la recette.
 - **Huit fautes d'impression** sont corrigées par Wikisource ; « À propos de ce livre » les donne toutes.
 
-**Fautes de la transcription.** La page de Wikisource est dite « validée », mais une quarantaine de fautes y restent, trouvées par un
-correcteur d'orthographe et une recherche de mots coupés. L'app les montre telles quelles. Elles viennent sans doute de la copie, pas du livre
+**Fautes de la transcription.** Wikisource dit ce livre « validé ». Mais page par page, 285 n'ont été relues face au livre imprimé que par une
+personne, et 61 par deux (lu le 29 décembre 2026). Une quarantaine de fautes y restent, trouvées par un correcteur d'orthographe et une
+recherche de mots coupés. L'app les montre telles quelles. Elles viennent sans doute de la copie, pas du livre
 (**supposé** : aucune page n'a été comparée à l'image du livre). Le bon endroit où les corriger est Wikisource, page par page, face à l'image ;
 il suffira ensuite de relancer la commande.
 

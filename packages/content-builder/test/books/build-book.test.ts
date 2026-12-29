@@ -47,7 +47,7 @@ describe('livre tiré d’une page de Wikisource', () => {
     });
   });
 
-  it('refuse une page que deux relecteurs n’ont pas validée', () => {
+  it('refuse un livre que Wikisource ne dit pas validé', () => {
     expect(() => build(answerPage(BLOCKS, 'C'))).toThrow('pas validée');
     expect(() => build({ error: { code: 'missingtitle' } })).toThrow('Réponse de Wikisource illisible');
   });

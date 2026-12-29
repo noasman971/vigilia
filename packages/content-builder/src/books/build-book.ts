@@ -29,7 +29,7 @@ export type BuiltBook = {
 
 const answerSchema = z.object({ parse: z.object({ text: z.string() }) });
 
-/** « V » : deux relecteurs ont comparé chaque page au livre imprimé. */
+/** « V » : le livre est dit validé. Ses pages, elles, n'ont parfois eu qu'un relecteur : le lire sur chacune (docs/livres.md). */
 const VALIDATED = /class="ws-progress">V</u;
 
 /**
