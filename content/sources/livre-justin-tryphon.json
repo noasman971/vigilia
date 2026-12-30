@@ -1,0 +1,17 @@
+{
+  "id": "livre-justin-tryphon",
+  "name": "Le Dialogue avec Tryphon de saint Justin, traduction de Genoude, d'après Wikisource",
+  "authors": [
+    "Saint Justin, philosophe (mort vers 165)",
+    "Antoine-Eugène de Genoude, traducteur (1792-1849)",
+    "Contributeurs de Wikisource (transcription)"
+  ],
+  "edition": "Les Pères de l’Église, tome second, Sapia, Paris, 1838, pages 1 à 184 ; 136 chapitres, relevé du 30 décembre 2026, texte sha256:112c69e98aaed41dc03678b979ace2e44f0371a8b9ae9c67f1c461d731e0dfcf.",
+  "url": "https://fr.wikisource.org/wiki/Les_Pères_de_l’Église/Tome_2/Dialogue_de_saint_Justin_avec_le_juif_Tryphon",
+  "license": "CC BY-SA 4.0 pour la transcription de Wikisource (https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ; œuvre du domaine public. Changé ici : la forme du fichier, le choix des parties, et huit fautes de copie, corrigées face aux images des pages",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Œuvre : le traducteur, Genoude, est mort le 19 avril 1849 (Wikidata Q2853923, qui renvoie à la BnF, 12214278f, et à IdRef, 03080082X ; lu le 30 décembre 2026), l'édition est de 1838 ; elle est libre. Transcription : le pied de page de Wikisource la donne sous CC BY-SA 4.0. Ceux qui l'ont faite sont nommés par l'historique de la page, que l'app ouvre depuis « À propos de ce livre ».",
+  "digitalFile": "Une page de fr.wikisource.org, « Les Pères de l’Église/Tome 2/Dialogue de saint Justin avec le juif Tryphon », version 3509146, dite validée. Mais une seule personne a relu chacune des 184 pages du livre imprimé (lu le 30 décembre 2026). Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-justin-tryphon/, hors du dépôt.",
+  "toProve": "la compatibilité de CC BY-SA avec l’App Store.",
+  "note": "Le dialogue, sans la préface du tome ni la seule note du traducteur. Texte montré tel que Wikisource le donne, avec l'orthographe de 1838. Le livre imprimé numérote ses chapitres de II à CXLI, passe LXIV, LXXII, XCIX, CX et CXIII, et écrit « CXIII » au chapitre XCIII : l'app garde ses numéros, corrige le dernier, et le dit dans « À propos de ce livre ». Le texte des numéros passés est dans le chapitre d'avant. Chaque page a été relue par une lecture automatique de son image, et comparée mot à mot : huit fautes de copie corrigées."
+}

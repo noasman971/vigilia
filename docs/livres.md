@@ -1,8 +1,8 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Cinq livres pour l'instant : *L'Imitation de
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Six livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
-de saint Ignace d'Antioche, les deux *Apologies* de saint Justin et *De l'unité de l'Église* de saint Cyprien, traduits par Genoude. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, et *De l'unité de l'Église* de saint Cyprien, traduits par Genoude. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -83,8 +83,8 @@ La commande lit la page, la découpe, et **s'arrête au moindre écart** : balis
 mots de la table imprimée, numéros des alinéas, fin du texte non marquée, mot coupé par une page et absent de la liste. Ce que le livre
 imprimé fait de travers est écrit un par un dans la recette, un fichier par livre (`src/books/<livre>.ts`).
 
-- **Quatre découpages.** `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette en donne le
-  nombre. `splitLetters` : un recueil, une page et un titre par lettre ; la recette compte les alinéas de l'introduction du traducteur, que l'app ne
+- **Quatre découpages.** `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
+  dernier, avec ceux que le livre imprimé passe ou écrit mal. `splitLetters` : un recueil, une page et un titre par lettre ; la recette compte les alinéas de l'introduction du traducteur, que l'app ne
   prend pas, pour qu'aucune lettre ne perde ses premiers mots. `splitBook` : un livre aux chapitres numérotés, avec sa table imprimée. `splitSections` : un livre sans table ; la recette donne la
   forme et le nombre des titres, et la place de chaque passage manquant. Un titre absent, en trop ou déplacé arrête tout. Elle ne cite pas leurs mots, car le
   dépôt est public : l'empreinte les garde.
@@ -93,7 +93,7 @@ imprimé fait de travers est écrit un par un dans la recette, un fichier par li
   (`corrections`) ; le passage doit être une seule fois dans le texte, sinon tout s'arrête. « À propos » la montre.
 - **Comment on les cherche** : l'image de chaque page est relue par le lecteur de texte de macOS, sur le poste, puis comparée mot à mot à la copie de Wikisource. Une
   personne ou l'agent regarde sur l'image chaque mot qui diffère. Un accent ou une ponctuation mal copiés ne se voient pas ainsi. Fait pour les livres de saint Clément, de saint Ignace,
-  de saint Cyprien et de saint Justin (30 décembre 2026) ; pas pour *L'Imitation*.
+  de saint Cyprien et de saint Justin (les deux, 30 décembre 2026) ; pas pour *L'Imitation*.
 - **Page « corrigée »** (`progress: 'C'`) : Wikisource ne la dit pas encore « validée ». La recette doit le dire, et la fiche dire qui a relu chaque page.
 - **Texte contrôlé** : l'empreinte du résultat est dans la recette. Si Wikisource change le texte, la commande ne l'écrit pas : elle le range
   dans `.cache/livres/`, donne la nouvelle empreinte, et une personne compare avant de l'accepter.
@@ -109,12 +109,13 @@ octet de texte nu, depuis la base à part).
 | *Épître aux Corinthiens*, 6 parties | 69 Ko (fichier : 72 Ko) | 75 Ko, mesuré : la base passe de 421 à 496 Ko |
 | *Lettres* de saint Ignace, 7 lettres | 71 Ko (fichier : 75 Ko) | 78 Ko, mesuré : la base passe de 496 à 574 Ko |
 | *Apologies* de saint Justin, 83 chapitres | 156 Ko (fichier : 172 Ko) | 192 Ko, mesuré : la base passe de 624 à 816 Ko |
+| *Dialogue avec Tryphon* de saint Justin, 136 chapitres | 417 Ko (fichier : 444 Ko) | 475 Ko, mesuré : la base passe de 816 à 1 291 Ko |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les huit ensemble : environ 2,2 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
+Les neuf ensemble : environ 2,7 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
 
 ## Les Pères de l'Église
 
@@ -160,6 +161,17 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Des phrases changées** par Wikisource, pages 374, 385, 387, 392, 397, 407, 411, 422, 424 et 436 : ce sont les corrections de l'errata du livre, à la fin du
   tome (« Errata du premier volume », lu le 30 décembre 2026). « À propos » les donne avec les autres.
 - **Huit fautes de copie** corrigées face aux images des pages 374, 379 (deux), 380, 419, 429, 434 et 435, dont le chapitre LXII, numéroté LXI.
+
+### *Dialogue avec Tryphon* de saint Justin
+
+- **Texte** : tome second des *Pères de l'Église* de Genoude, 1838, pages 1 à 184, une page de Wikisource. Une seule personne a relu chaque page (lu le 30 décembre 2026).
+- **Les numéros sont ceux du livre imprimé**, de II à CXLI ; le premier chapitre n'en a pas, l'app écrit « I ». Il passe LXIV, LXXII, XCIX, CX et CXIII (images des
+  pages 83 à 86, 96 à 98, 128 à 130, 141 à 144 et 145 à 148) : leur texte est là, à la fin du chapitre d'avant. Au chapitre XCIII, il écrit « CXIII ». « À propos » le dit. Les éditions
+  d'aujourd'hui ont 142 chapitres : un renvoi à l'un des cinq se cherche dans le précédent.
+- **Le même texte que le dossier**, à ces fautes et aux numéros près.
+- **Pas pris** : la préface du tome, et la seule note du traducteur, page 72.
+- **Huit fautes de copie** corrigées face aux images des pages 30, 34, 40, 62, 111, 122, 146 et 178. L'une changeait le sens : « et bon plus », pour « et non plus ».
+- **123 corrections** faites par Wikisource au livre imprimé ; « À propos » les donne toutes. Il écrit « Sodôme » partout.
 
 ### *De l'unité de l'Église* de saint Cyprien
 
@@ -208,6 +220,6 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
-lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ».
+lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ».
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.

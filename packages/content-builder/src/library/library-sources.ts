@@ -62,6 +62,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'livre-ignace-d-antioche', brings: 'les sept lettres de saint Ignace d’Antioche', isBook: true },
   { id: 'livre-cyprien', brings: 'le livre de saint Cyprien', isBook: true },
   { id: 'livre-justin-apologies', brings: 'les deux Apologies de saint Justin', isBook: true },
+  { id: 'livre-justin-tryphon', brings: 'le Dialogue avec Tryphon de saint Justin', isBook: true },
   { id: 'jours', brings: 'le nom français des jours' },
   { id: 'chapelets', brings: 'les chapelets, pas à pas' },
   { id: 'chapelet-documents', brings: 'les prières du chapelet et les passages des mystères' },

@@ -73,7 +73,7 @@ Tailles : le texte seul, d'après le dossier.
 | 1 | Cyprien, *De l'unité de l'Église* | Genoude, 1842 | Wikisource | 0,05 Mo | `licence_ouverte` ; **dans l'app** |
 | 1 | Justin, les deux *Apologies* | Genoude, 1837 | Wikisource | 0,16 Mo | `licence_ouverte` ; **dans l'app** |
 | 2 | Athanase, *Vie de saint Antoine* | Arnauld d'Andilly (1589-1674), éd. 1733 | Fribourg | 0,18 Mo | `libre` |
-| 2 | Justin, *Dialogue avec Tryphon* | Genoude, 1838 | Wikisource | 0,42 Mo | `licence_ouverte` |
+| 2 | Justin, *Dialogue avec Tryphon* | Genoude, 1838 | Wikisource | 0,42 Mo | `licence_ouverte` ; **dans l'app** |
 | 2 | Basile, *Hexaéméron* | Auger (1734-1792), éd. 1827 | Fribourg | 0,33 Mo | `libre` |
 | 2 | Augustin, *Les Confessions* | Moreau (1807-1881), 1864 | Fribourg | 0,72 Mo | `libre` |
 | 3 | Irénée, *Contre les hérésies* | Genoude, 1838 | Wikisource | 1,37 Mo | `licence_ouverte` |
