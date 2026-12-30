@@ -82,6 +82,17 @@ it('« À propos » dit les fautes de copie que Vigilia a corrigées, et leur pa
   expect(screen.queryByRole('header', { name: 'Fautes de copie corrigées' })).toBeNull();
 });
 
+it('une longue liste de fautes de copie dit leur nombre, et se déplie quand on le demande', async () => {
+  await openApp('/livre/discours/a-propos');
+  expect(screen.getByRole('header', { name: 'Fautes de copie corrigées' })).toBeOnTheScreen();
+  expect(screen.queryByText('« vagne 1 », corrigé en « vague 1 », page 1')).toBeNull();
+  await press('Les 45 corrections');
+  expect(screen.getByText('« vagne 1 », corrigé en « vague 1 », page 1')).toBeOnTheScreen();
+  expect(screen.getByText('« vagne 45 », corrigé en « vague 45 », page 45')).toBeOnTheScreen();
+  await press('Les 45 corrections');
+  expect(screen.queryByText('« vagne 1 », corrigé en « vague 1 », page 1')).toBeNull();
+});
+
 it('« À propos » dit ce qu’il faut savoir du texte, s’il y a quelque chose à savoir', async () => {
   await openApp('/livre/lettres/a-propos');
   expect(screen.getByRole('header', { name: 'À savoir' })).toBeOnTheScreen();

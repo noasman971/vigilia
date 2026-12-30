@@ -15,6 +15,13 @@ export const ATHANASIUS_OF_ALEXANDRIA: ChurchFather = {
   death: 373,
 };
 
+export const BASIL_OF_CAESAREA: ChurchFather = {
+  name: 'Saint Basile le Grand',
+  see: 'Évêque de Césarée',
+  dates: 'mort vers le 1er janvier 379',
+  death: 379,
+};
+
 export const CYPRIAN_OF_CARTHAGE: ChurchFather = {
   name: 'Saint Cyprien',
   see: 'Évêque de Carthage',

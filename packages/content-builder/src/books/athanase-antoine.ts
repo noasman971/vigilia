@@ -23,7 +23,7 @@ export const ATHANASIUS_ON_ANTONY: BookRecipe = {
   id: 'vie-de-saint-antoine',
   pages: listDivisions(WORK, 2, 96),
   corrections: ANTONY_CORRECTIONS,
-  digest: 'b1a7164d5668ce54f748d41ed74cbfcbb44d9186132a9c6cec5bc30cb20a4ae4',
+  digest: '26383e526037549dcf68e962aa412abd2a4ae52dfb2768f08c2b40ea2960d2a2',
   about: {
     title: 'Vie de saint Antoine',
     author: ATHANASIUS_OF_ALEXANDRIA.name,

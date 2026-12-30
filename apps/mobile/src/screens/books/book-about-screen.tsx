@@ -1,12 +1,14 @@
-import type { BookDocument } from '@vigilia/content-schema';
+import type { BookCorrection, BookDocument } from '@vigilia/content-schema';
 import { Linking, StyleSheet, View } from 'react-native';
 import { describeMisprint, nameHands, readBookRights } from '../../books/book-texts';
 import { useBookLibrary } from '../../library/library-context';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
+import { Fold } from '../../ui/fold';
 import { formatLongDate } from '../../ui/liturgical-words';
 import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
+import { RowGroup } from '../../ui/rows';
 import { Touchable } from '../../ui/touchable';
 import { MISSING, MissingBook } from './missing-book';
 import { useBook } from './use-book';
@@ -78,11 +80,7 @@ function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocum
             <PageText>
               La source a mal copié ces mots. Vigilia les a corrigés en regardant l’image du livre imprimé.
             </PageText>
-            <Lines
-              lines={corrections.map(
-                ({ copied, shown, page }) => `« ${copied} », corrigé en « ${shown} », page ${page}`,
-              )}
-            />
+            <Corrections corrections={corrections} />
           </View>
         </>
       )}
@@ -104,6 +102,29 @@ function SourceLink({ url, children }: { readonly url: string; readonly children
   );
 }
 
+/** Au-delà, la liste attend qu'on la demande : un livre lu à la machine en a cinq cents. */
+const SHORT_LIST = 20;
+
+function Corrections({ corrections }: { readonly corrections: readonly BookCorrection[] }) {
+  const lines = corrections.map(
+    ({ copied, shown, page }) => `« ${copied} », corrigé en « ${shown} », page ${page}`,
+  );
+  if (corrections.length <= SHORT_LIST) return <Lines lines={lines} />;
+  return (
+    <RowGroup>
+      <Fold title={`Les ${corrections.length} corrections`}>
+        <View style={[styles.lines, styles.folded]}>
+          {lines.map((line, index) => (
+            <AppText key={index} type="ui" family={FONT.text}>
+              {line}
+            </AppText>
+          ))}
+        </View>
+      </Fold>
+    </RowGroup>
+  );
+}
+
 function Lines({ lines }: { readonly lines: readonly string[] }) {
   return (
     <View style={styles.lines}>
@@ -116,6 +137,7 @@ function Lines({ lines }: { readonly lines: readonly string[] }) {
 
 const styles = StyleSheet.create({
   lines: { gap: SPACE[2] },
+  folded: { paddingBottom: SPACE[4] },
   link: { alignSelf: 'flex-start', paddingHorizontal: SPACE[5] },
   underlined: { textDecorationLine: 'underline' },
 });

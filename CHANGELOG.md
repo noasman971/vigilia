@@ -25,6 +25,7 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **Les Pères de l'Église** (30 décembre 2026) : un écran les range par auteur, avec leur siège et leurs dates. Premier livre : l'*Épître aux Corinthiens* de saint
   Clément de Rome, traduite par Genoude (Wikisource, CC BY-SA 4.0). Le passage que cette édition n'a pas se dit à sa place (`docs/livres.md`).
   Puis les sept *Lettres* de saint Ignace d'Antioche, *De l'unité de l'Église* de saint Cyprien, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, même traducteur, même source. Une faute de copie corrigée se dit dans « À propos ».
+  Puis les neuf *Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger (Bibliothek der Kirchenväter, Fribourg) ; 517 fautes d'une copie lue à la machine y sont corrigées, face à l'image de chaque page.
   Dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (Bibliothek der Kirchenväter, Fribourg) ; « À savoir » dit que sa langue a été rajeunie.
 - **Une base à part pour les livres à lire** (30 décembre 2026) : un livre ajouté ne réinstalle plus les Bibles sur le téléphone, et prend un
   tiers de place en moins, sans un mot changé. Une installation arrêtée se dit sur l'écran « Livres », avec « Réessayer » (`docs/livres.md`).

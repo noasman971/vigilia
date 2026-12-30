@@ -1,9 +1,9 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Sept livres pour l'instant : *L'Imitation de
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Huit livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
-de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, et *De l'unité de l'Église* de saint Cyprien, traduits par Genoude, et la *Vie de
-saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (app d'essai seulement). Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, et *De l'unité de l'Église* de saint Cyprien, traduits par Genoude, les
+*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, et la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (app d'essai seulement). Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -22,7 +22,7 @@ saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (app d'essai seulem
 | Pères de l'Église | `/peres` | Chaque Père, du plus ancien au plus récent : nom, siège, dates, et ses livres |
 | Table | `/livre/imitation` | « Commencer la lecture », puis « Reprendre la lecture » ; les parties se déplient, sauf s'il n'y en a qu'une ; « Vous en êtes là » marque le chapitre |
 | Lecture | `/livre/imitation/3.21` | Un chapitre par page. En bas, le chapitre suivant et le précédent. En haut, la taille du texte, l'interligne et la lumière |
-| À propos | `/livre/imitation/a-propos` | Édition, lien, ce qu'il faut savoir du texte avant de s'y fier (« À savoir », `notices`), historique de chaque page de la source (qui a transcrit le texte, `histories`), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source, fautes de copie corrigées par Vigilia |
+| À propos | `/livre/imitation/a-propos` | Édition, lien, ce qu'il faut savoir du texte avant de s'y fier (« À savoir », `notices`), historique de chaque page de la source (qui a transcrit le texte, `histories`), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source, fautes de copie corrigées par Vigilia ; au-delà de vingt, leur liste se déplie quand on la demande |
 
 - **Reprise** : la place est la première ligne visible, et la part déjà passée de cette ligne. Elle tient donc si la taille du texte change. Une
   place par livre, sans limite de temps. Gardée à l'ouverture d'un chapitre, à chaque arrêt de la page et quand l'app passe derrière une autre.
@@ -47,7 +47,7 @@ Trois sortes de documents, dans la base des livres. Types : `packages/content-sc
 | `book/<livre>/<chapitre>` | Le texte d'un chapitre, un alinéa par ligne. ⟦ ⟧ : italiques du livre. `{ "centered": … }` : une ligne au milieu. `{ "missing": … }` : une phrase de Vigilia, à la place d'un passage que l'édition n'a pas |
 
 - **Ce que le livre numérote** (`unit`) : des chapitres, sauf mention contraire. `section` : l'app dit « partie 2 », « Partie suivante ». `letter` : une lettre d'un recueil,
-  nommée par son titre, « Lettre suivante ».
+  nommée par son titre, « Lettre suivante ». `homily` : « homélie I », « Homélie suivante ».
 - **Chapitre sans titre** (`title` vide) : le livre ne lui donne qu'un numéro. La table montre ses premiers mots (`start`), et la page le nomme par son numéro.
 - **Repère stable** : livre, chapitre, rang de l'alinéa : `imitation`, `3.21`, 4. Un chapitre sans numéro a le rang 0 de sa partie (`4.0`). Le
   livre est lié à une édition, dont l'empreinte est contrôlée : un rang ne bouge pas sans qu'on le sache. Une autre édition prendrait un
@@ -84,6 +84,7 @@ Deux sources, une requête par page (`src/books/book-page.ts`) :
 - **Bibliothek der Kirchenväter**, université de Fribourg (`bkv.unifr.ch`), dix secondes entre deux : son `robots.txt` le demande. Elle dit ses textes libres d'emploi et
   demande d'en indiquer la provenance (https://bkv.unifr.ch/fr/about/copyrights, lu le 30 décembre 2026). Le même `robots.txt` ferme aux programmes ses images
   de pages et ses fichiers : ne jamais les prendre là. Un chapitre par page ; un livre de cent chapitres demande un quart d'heure. Ses notes, rangées sous le texte, ne se prennent pas.
+  Ses textes sont tapés à la machine : la lecture leur rend l'apostrophe et le « œ » du livre imprimé, et ôte le blanc devant une virgule, sans toucher à un mot (`restoreSigns`).
 
 Un seul livre : `npm run contenu:livres -- clement-corinthiens`. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
 
@@ -91,7 +92,7 @@ La commande lit la page, la découpe, et **s'arrête au moindre écart** : balis
 mots de la table imprimée, numéros des alinéas, fin du texte non marquée, mot coupé par une page et absent de la liste. Ce que le livre
 imprimé fait de travers est écrit un par un dans la recette, un fichier par livre (`src/books/<livre>.ts`).
 
-- **Cinq découpages.** `splitHeaded` : une ouverture, puis des chapitres qui n'ont que leur numéro pour titre (« Chapitre II ») ; la recette donne leur nombre, et les numéros que la source écrit mal. `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
+- **Six découpages.** `splitHomilies` : un recueil d'homélies dont la source fait une page par passage numéroté ; la recette donne le titre et le nombre de passages de chacune, et l'app garde leur numéro au milieu de la page. `splitHeaded` : une ouverture, puis des chapitres qui n'ont que leur numéro pour titre (« Chapitre II ») ; la recette donne leur nombre, et les numéros que la source écrit mal. `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
   dernier, avec ceux que le livre imprimé passe ou écrit mal. `splitLetters` : un recueil, une page et un titre par lettre ; la recette compte les alinéas de l'introduction du traducteur, que l'app ne
   prend pas, pour qu'aucune lettre ne perde ses premiers mots. `splitBook` : un livre aux chapitres numérotés, avec sa table imprimée. `splitSections` : un livre sans table ; la recette donne la
   forme et le nombre des titres, et la place de chaque passage manquant. Un titre absent, en trop ou déplacé arrête tout. Elle ne cite pas leurs mots, car le
@@ -103,6 +104,9 @@ imprimé fait de travers est écrit un par un dans la recette, un fichier par li
   personne ou l'agent regarde sur l'image chaque mot qui diffère. Un accent ou une ponctuation mal copiés ne se voient pas ainsi. Fait pour les livres de saint Clément, de saint Ignace,
   de saint Cyprien, de saint Justin et de saint Athanase (30 décembre 2026) ; pas pour *L'Imitation*. Le livre de saint Athanase a aussi été relu en entier, par
   un second agent : une faute qui fait un autre mot juste (« changer des psaumes ») ne se voit qu'ainsi.
+- **Une copie lue à la machine et jamais relue** (l'*Hexaéméron*, 30 décembre 2026) demande plus : deux lectures de l'image, celle de macOS et celle d'archive.org. Un mot que les deux
+  contredisent est une faute ; un mot qu'une seule contredit, un mot inconnu, une ponctuation ou un accent où les deux s'accordent contre la copie se regardent un à un. Un passage imprimé absent de
+  la copie se voit aussi : ses mots restent sans pendant.
 - **Page « corrigée »** (`progress: 'C'`) : Wikisource ne la dit pas encore « validée ». La recette doit le dire, et la fiche dire qui a relu chaque page.
 - **Texte contrôlé** : l'empreinte du résultat est dans la recette. Si Wikisource change le texte, la commande ne l'écrit pas : elle le range
   dans `.cache/livres/`, donne la nouvelle empreinte, et une personne compare avant de l'accepter.
@@ -120,6 +124,7 @@ octet de texte nu, depuis la base à part).
 | *Apologies* de saint Justin, 83 chapitres | 156 Ko (fichier : 172 Ko) | 192 Ko, mesuré : la base passe de 624 à 816 Ko |
 | *Dialogue avec Tryphon* de saint Justin, 136 chapitres | 417 Ko (fichier : 444 Ko) | 475 Ko, mesuré : la base passe de 816 à 1 291 Ko |
 | *Vie de saint Antoine*, préface et 94 chapitres | 165 Ko (fichier : 191 Ko) | 215 Ko, mesuré : la base d'essai passe de 1 291 à 1 506 Ko |
+| *Homélies sur l'Hexaéméron*, 9 homélies | 274 Ko (fichier : 310 Ko) | 316 Ko, mesuré : la base d'essai passe de 1 506 à 1 822 Ko, la publique de 1 291 à 1 606 Ko |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
@@ -139,6 +144,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 | Saint Justin | Philosophe ; il n'eut pas de siège | mort martyr à Rome, vers 165 | Wikipédia, « Justin de Naplouse » ; Wikidata Q185117 |
 | Saint Cyprien | Évêque de Carthage | mort martyr le 14 septembre 258 | Wikipédia, « Cyprien de Carthage » ; Wikidata Q190240 |
 | Saint Athanase | Évêque d'Alexandrie | mort le 2 mai 373 | Wikipédia, « Athanase d'Alexandrie » ; Wikidata Q44024 |
+| Saint Basile le Grand | Évêque de Césarée | mort vers le 1er janvier 379 | Wikipédia, « Basile de Césarée » ; Wikidata Q44258 dit 378 ou 379 : l'année est discutée |
 
 ### *Épître aux Corinthiens* de saint Clément
 
@@ -194,11 +200,24 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Rien ne manque** : les 28 920 mots ont été suivis, du premier au dernier, dans les images des pages 18 à 122 de l'édition de 1736 (Josse et Delespine, tome premier ;
   archive.org, `LesViesDesSaintsPeresDesDeeserts`). La source laisse les titres des trente-trois chapitres imprimés, et suit les 94 chapitres des éditions
   d'aujourd'hui. Elle écrit mal trois numéros (« IXL », « IL », « IXC ») : l'app montre XXXIX, XLIX et LXXXIX.
-- **132 fautes de copie corrigées**, chacune face à sa page (`src/books/athanase-corrections.ts`). Plusieurs changeaient le sens : « au dessus de son mérite » pour « au-dessous », « l'esprit
+- **131 fautes de copie corrigées**, chacune face à sa page (`src/books/athanase-corrections.ts`). Plusieurs changeaient le sens : « au dessus de son mérite » pour « au-dessous », « l'esprit
   d'Elie » pour « d'Elisée », « il pouvait en empêcher les autres » pour « il ne pouvait ». La règle : une correction rend le mot, ou la forme, du livre imprimé.
 - **Ce qui reste** : une quinzaine de fautes d'accord, d'accent ou d'élision que la page ne tranche pas (« charité que Dieu a témoigné », « quatre-vingt ans »), ou que le livre
   imprimé a aussi (« sans dessus dessous »). Les renvois à la Bible viennent de la source, et quelques-uns semblent faux (« Ps 28, 3 » pour Ps 26, 3) : pas contrôlés.
 - **Pas pris** : la seule note de la source, au chapitre LXVII.
+
+### *Homélies sur l'Hexaéméron* de saint Basile
+
+- **Texte** : Bibliothek der Kirchenväter, 77 pages, une par passage, relevé du 30 décembre 2026. Elle cite l'édition de Lyon, 1827, des *Homélies, discours et lettres choisis* traduits par
+  l'abbé Auger, mort en 1792. Statut `libre`.
+- **La source l'avait lu à la machine, sans le relire** : « calife » pour « cause », « lune » pour « l’une », « finesse » pour « masse ». **517 corrections**, mots et ponctuation, chacune avec la page de
+  la même édition (archive.org, `homliesdiscour00basi`, pages 355 à 525 ; `src/books/basile-corrections.ts`, des passages de cinq mots au plus).
+- **Rien ne manque aux neuf homélies** : leurs 47 743 mots ont été suivis dans deux lectures des images. La dixième du livre imprimé, sur la création de l'homme, n'est pas dans la source : l'app le dit.
+- **Ce qui change du livre imprimé** : l'orthographe, que la source a modernisée (elle a laissé « avoient », « couvroit » et « auroit » par endroits), et l'italique des mots de la Bible, perdu. Les numéros des passages
+  sont ceux de la source.
+- **Fautes du livre imprimé que la source ne redit pas** : « aux soleil » (page 441), « la la faculté » (page 472). L'app garde les mots de la source.
+- **Pas pris** : les sommaires et les notes du traducteur. Il y dit avoir laissé quelques exemples du grec (page 399) et une petite phrase (page 499) : l'app le redit. Il y relève aussi des erreurs de saint
+  Basile sur le ciel et les animaux.
 
 ### *De l'unité de l'Église* de saint Cyprien
 
@@ -247,6 +266,6 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
-lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ».
+lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées.
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.

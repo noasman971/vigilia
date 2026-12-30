@@ -56,6 +56,23 @@ describe('page de la Bibliothek der Kirchenväter', () => {
     ]);
   });
 
+  it('ôte l’espace que l’imprimeur laissait avant une virgule ou dans une parenthèse', () => {
+    const text = '<p>La mer , grande ( Act. 7. 20. ) , est calme ; elle dort .</p>';
+    expect(readPage(answerDivision(text), page)).toEqual([
+      { kind: 'paragraph', text: 'La mer, grande (Act. 7. 20.), est calme ; elle dort.' },
+    ]);
+  });
+
+  it('rend l’apostrophe et le « œ » du livre imprimé, que la source tape autrement', () => {
+    const text = "<p>L'oeil et le Coeur de l’OEUVRE coexistent, comme la moelle : 'oeufs' ou œufs.</p>";
+    expect(readPage(answerDivision(text), page)).toEqual([
+      {
+        kind: 'paragraph',
+        text: 'L’œil et le Cœur de l’ŒUVRE coexistent, comme la moelle : ’œufs’ ou œufs.',
+      },
+    ]);
+  });
+
   it('refuse une page sans texte, ou d’une autre forme', () => {
     expect(() => readPage('<html>Erreur</html>', page)).toThrow(
       `${WORK}/divisions/2 : page sans texte, ou d’une autre forme.`,
