@@ -31,6 +31,8 @@ Chaque relevé reste à part, avec sa licence. Une église présente dans deux r
 (`packages/content-builder/src/library/church-emails.ts`) ; l'app les ôte aussi des horaires reçus en direct
 (`confessio-answer.ts`). Les numéros de téléphone et les noms de prêtres restent : au propriétaire d'en décider.
 
+Les églises du reste du monde, avec leur rite : proposition, rien n'est codé ([etudes/eglises-du-monde.md](etudes/eglises-du-monde.md)).
+
 Pas employés, faute de licence ouverte : **Tradiz**, La Porte Latine, le Latin Mass Directory. Les licences que l'app Tradiz
 affiche sont celles des logiciels dont elle est faite, pas celle de sa liste d'églises. S'en servir demande l'accord écrit de
 ses auteurs.
