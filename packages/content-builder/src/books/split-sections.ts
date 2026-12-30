@@ -3,20 +3,11 @@
  * dépôt est public. L'empreinte de la recette garde les mots. Ce qui manque au livre imprimé se dit à sa place. Pur.
  */
 import type { BookChapterEntry, BookLine, BookMisprint, BookPart, BookUnit } from '@vigilia/content-schema';
+import { addGaps, checkGaps, type BookGap } from './book-gaps.ts';
 import { foldWords } from './book-words.ts';
 import { listSections, writeLines } from './page-sections.ts';
 import type { SplitBook } from './split-book.ts';
 import type { SourceBlock } from './wikisource-html.ts';
-
-/** Passage que l'édition n'a pas. */
-export type BookGap = {
-  /** Chapitre où il manque : « 1.5 ». */
-  readonly chapter: string;
-  /** Derniers mots de l'alinéa qui le précède : les plus courts qui suffisent. */
-  readonly after: string;
-  /** Ce que l'app dit à cette place : une phrase écrite pour elle, jamais un texte du livre. */
-  readonly note: string;
-};
 
 export type PlannedPart = {
   readonly name: string;
@@ -37,17 +28,6 @@ export type SectionPlan = {
   readonly cutWords: readonly string[];
 };
 
-function addGap(lines: readonly BookLine[], { chapter, after, note }: BookGap): BookLine[] {
-  const places = lines.flatMap((line, index) =>
-    typeof line === 'string' && line.endsWith(after) ? [index] : [],
-  );
-  const [place] = places;
-  if (place === undefined || places.length > 1) {
-    throw new Error(`Chapitre ${chapter} : « ${after} » finit ${places.length} alinéa, un seul attendu.`);
-  }
-  return lines.toSpliced(place + 1, 0, { missing: note });
-}
-
 /** Numéro et titre de la section attendue. @throws La page a autre chose à sa place. */
 function readHeading(heading: string, expected: number, { name, opening }: PlannedPart, numbered: RegExp) {
   const [, number, title] = numbered.exec(heading) ?? [];
@@ -59,10 +39,9 @@ function readHeading(heading: string, expected: number, { name, opening }: Plann
   throw new Error(`${name} : « ${heading} » à la place du titre ${expected}.`);
 }
 
-function readLines(id: string, blocks: readonly SourceBlock[], { gaps, cutWords }: SectionPlan): BookLine[] {
+function readLines(id: string, blocks: readonly SourceBlock[], { gaps, cutWords }: SectionPlan) {
   if (!blocks.some(({ kind }) => kind === 'paragraph')) throw new Error(`Chapitre ${id} : aucun texte.`);
-  const lines = writeLines(id, blocks, cutWords);
-  return gaps.filter(({ chapter }) => chapter === id).reduce<BookLine[]>(addGap, lines);
+  return addGaps(id, writeLines(id, blocks, cutWords), gaps);
 }
 
 /** @throws Le livre n'est pas celui que le plan décrit. */
@@ -85,7 +64,6 @@ export function splitSections(blocks: readonly SourceBlock[], plan: SectionPlan)
   });
   const [extra] = found;
   if (extra !== undefined) throw new Error(`« ${extra.heading} » à la place de la fin du livre.`);
-  const lost = plan.gaps.find(({ chapter }) => chapters[chapter] === undefined);
-  if (lost !== undefined) throw new Error(`Lacune dans un chapitre absent : ${lost.chapter}.`);
+  checkGaps(plan.gaps, chapters);
   return { parts, chapters, misprints };
 }

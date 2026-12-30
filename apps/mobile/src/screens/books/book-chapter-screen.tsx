@@ -6,7 +6,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { announce } from '../../accessibility/announce';
 import {
   findChapter,
+  isSummaryTitle,
   nameChapter,
+  nameChapterButton,
   nameNeighbour,
   readChapterLines,
   repeatsPartName,
@@ -17,6 +19,7 @@ import { PageTabs } from '../../navigation/page-tabs';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
 import { SPACE } from '../../theme/tokens';
+import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { PageHeader } from '../../ui/page';
 import { RoundButton } from '../../ui/pills';
@@ -90,9 +93,7 @@ function ChapterPage({ id, book, chapter, lines, found, onOpenSettings }: Chapte
           showsVerticalScrollIndicator={false}
         >
           {found.entry.title !== '' && !repeatsPartName(found.part, found.entry) && (
-            <AppText type="mass" heading style={styles.title}>
-              {found.entry.title}
-            </AppText>
+            <ChapterTitle title={found.entry.title} />
           )}
           <BookLines lines={lines} places={places} />
           <Neighbours
@@ -111,6 +112,28 @@ function ChapterPage({ id, book, chapter, lines, found, onOpenSettings }: Chapte
   );
 }
 
+/** Un titre long comme un résumé se lit en petit, aligné à gauche : en grand, il remplirait l'écran. */
+function ChapterTitle({ title }: { readonly title: string }) {
+  if (isSummaryTitle(title)) {
+    return (
+      <AppText
+        type="ui"
+        family={FONT.textItalic}
+        tone="inkSoft"
+        heading
+        style={[styles.title, styles.summary]}
+      >
+        {title}
+      </AppText>
+    );
+  }
+  return (
+    <AppText type="mass" heading style={styles.title}>
+      {title}
+    </AppText>
+  );
+}
+
 type NeighboursProps = Pick<ChapterPageProps, 'book' | 'found'> & {
   readonly onOpen: (chapter: string) => void;
 };
@@ -120,7 +143,7 @@ function Neighbours({ book, found: { previous, next }, onOpen }: NeighboursProps
   const describe = (id: string | null, side: 'next' | 'previous') => {
     const place = id === null ? null : findChapter(book, id);
     if (id === null || place === null) return null;
-    const title = place.entry.title || nameChapter(book, id);
+    const title = nameChapterButton(book, id);
     if (title === null) return null;
     const text = nameNeighbour(place.part, side);
     return (
@@ -144,4 +167,5 @@ const styles = StyleSheet.create({
     paddingTop: SPACE[4],
     paddingBottom: SPACE[5],
   },
+  summary: { textAlign: 'left' },
 });

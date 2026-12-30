@@ -25,7 +25,7 @@ export type TitledPlan = {
 const END: PageSection = { heading: 'fin du texte', blocks: [] };
 
 /** Un titre, sans son point final ni ses italiques. */
-const readTitle = (text: string): string => text.replace(/[⟦⟧]|\.$/gu, '');
+export const readTitle = (text: string): string => text.replace(/[⟦⟧]|\.$/gu, '');
 
 /** Le sommaire de la partie, seul entre son titre et le premier chapitre. */
 function readSummary({ name }: TitledPart, blocks: readonly SourceBlock[]): string {

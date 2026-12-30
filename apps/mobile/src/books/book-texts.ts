@@ -117,6 +117,10 @@ export function nameNumber({ unit = 'chapter' }: BookPart, number: string): stri
 /** Titre d'un chapitre dans la table ; ses premiers mots, « Le port est loin… », si le livre ne lui en donne pas. */
 export const nameEntry = ({ title, start = '' }: BookChapterEntry): string => title || `${start}…`;
 
+/** Au-delà, un titre est un résumé de plusieurs phrases, comme chez les vieux traducteurs : il se lit en petit. */
+const LONGEST_TITLE = 120;
+export const isSummaryTitle = (title: string): boolean => title.length > LONGEST_TITLE;
+
 /** Ce que dit la touche qui mène à un chapitre de cette partie. */
 export const nameNeighbour = (part: BookPart | undefined, side: 'next' | 'previous'): string =>
   UNITS[part?.unit ?? 'chapter'][side];
@@ -140,6 +144,14 @@ export function nameChapter(book: BookDocument, id: string): string | null {
       ? dropFinalPeriod(entry.title)
       : `${UNITS[part.unit ?? 'chapter'].name} ${entry.number}`;
   return `${part.name}, ${own}`;
+}
+
+/** Nom d'un chapitre sur la touche qui y mène : son titre, ou son numéro si le titre est un résumé. `null` : il n'est pas dans ce livre. */
+export function nameChapterButton(book: BookDocument, id: string): string | null {
+  const entry = findChapter(book, id)?.entry;
+  if (entry === undefined) return null;
+  const isNamedByTitle = entry.title !== '' && (entry.number === null || !isSummaryTitle(entry.title));
+  return isNamedByTitle ? entry.title : nameChapter(book, id);
 }
 
 /** Un guillemet entre guillemets ne se lirait pas : il se nomme. */

@@ -29,6 +29,13 @@ export const BASIL_OF_CAESAREA: ChurchFather = {
   death: 379,
 };
 
+export const IRENAEUS_OF_LYONS: ChurchFather = {
+  name: 'Saint Irénée de Lyon',
+  see: 'Évêque de Lyon',
+  dates: 'mort vers 200',
+  death: 200,
+};
+
 export const CYPRIAN_OF_CARTHAGE: ChurchFather = {
   name: 'Saint Cyprien',
   see: 'Évêque de Carthage',

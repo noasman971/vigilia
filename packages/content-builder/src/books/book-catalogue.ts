@@ -7,6 +7,7 @@ import { CLEMENT_TO_CORINTH } from './clement-corinthiens.ts';
 import { CYPRIAN_ON_UNITY } from './cyprien-unite.ts';
 import { IGNATIUS_LETTERS } from './ignace-lettres.ts';
 import { IMITATION } from './imitation.ts';
+import { IRENAEUS_HERESIES } from './irenee-heresies.ts';
 import { JUSTIN_APOLOGIES } from './justin-apologies.ts';
 import { JUSTIN_TRYPHO } from './justin-tryphon.ts';
 
@@ -20,6 +21,7 @@ export const BOOKS: readonly BookRecipe[] = [
   ATHANASIUS_ON_ANTONY,
   BASIL_ON_SIX_DAYS,
   AUGUSTINE_CONFESSIONS,
+  IRENAEUS_HERESIES,
 ];
 
 /** Livres nommés sur la ligne de commande ; tous, si elle n'en nomme aucun. @throws Livre inconnu. */

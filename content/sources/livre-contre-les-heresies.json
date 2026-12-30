@@ -1,0 +1,17 @@
+{
+  "id": "livre-contre-les-heresies",
+  "name": "Contre les hérésies de saint Irénée, traduction de Genoude, d'après Wikisource",
+  "authors": [
+    "Saint Irénée, évêque de Lyon (mort vers 200)",
+    "Antoine-Eugène de Genoude, traducteur (1792-1849)",
+    "Contributeurs de Wikisource (transcription)"
+  ],
+  "edition": "Les Pères de l’Église, tome troisième, Sapia, Paris, 1838, pages 7 à 601 ; 173 chapitres, relevé du 30 décembre 2026, texte sha256:117da52f4bb7130832d5233087fc18bafa32c2c40c32a98a57d28b6442932d74.",
+  "url": "https://fr.wikisource.org/wiki/Les_Pères_de_l’Église/Tome_3",
+  "license": "CC BY-SA 4.0 pour la transcription de Wikisource (https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ; œuvre du domaine public. Changé ici : la forme du fichier, le choix des parties, et 47 fautes de copie, corrigées face aux images des pages",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Œuvre : le traducteur, Genoude, est mort le 19 avril 1849 (Wikidata Q2853923, qui renvoie à la BnF, 12214278f, et à IdRef, 03080082X ; lu le 30 décembre 2026), l'édition est de 1838 ; elle est libre. Transcription : le pied de page de Wikisource la donne sous CC BY-SA 4.0. Ceux qui l'ont faite sont nommés par l'historique de chaque page, que l'app ouvre depuis « À propos de ce livre ».",
+  "digitalFile": "fr.wikisource.org, fichier « Genoude - Les Pères de l'Eglise, vol. 3.djvu », images 63 à 657, une demande par livre. Chaque page est dite corrigée ou validée (lu le 30 décembre 2026). Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-contre-les-heresies/, hors du dépôt.",
+  "toProve": "la compatibilité de CC BY-SA avec l’App Store.",
+  "note": "Les cinq livres, sans l'introduction du tome, l'étude sur la tradition ni la notice sur la vie du saint. Texte montré tel que Wikisource le donne, avec l'orthographe de 1838. Le traducteur saute des passages, surtout aux livres I et II : l'app dit à leur place les huit que l'on a trouvés (docs/livres.md). Chaque page a été relue par une lecture automatique de son image, et comparée mot à mot."
+}

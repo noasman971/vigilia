@@ -6,11 +6,18 @@ import {
   type KirchenvaterPage,
 } from './kirchenvaeter-page.ts';
 import type { SourceBlock } from './wikisource-html.ts';
-import { describeWikisourceUrl, readWikisourcePage, type WikisourcePage } from './wikisource-page.ts';
+import {
+  describeVolumeUrl,
+  describeWikisourceUrl,
+  readWikisourcePage,
+  readWikisourceVolume,
+  type WikisourcePage,
+  type WikisourceVolume,
+} from './wikisource-page.ts';
 
 export { listDivisions } from './kirchenvaeter-page.ts';
 
-export type BookPage = WikisourcePage | KirchenvaterPage | GutenbergPage;
+export type BookPage = WikisourcePage | WikisourceVolume | KirchenvaterPage | GutenbergPage;
 
 export type BookSite = 'wikisource' | 'kirchenvaeter' | 'gutenberg';
 
@@ -18,6 +25,7 @@ export type BookSite = 'wikisource' | 'kirchenvaeter' | 'gutenberg';
 export function describeRequest(page: BookPage): { readonly site: BookSite; readonly url: string } {
   if ('division' in page) return { site: 'kirchenvaeter', url: describeKirchenvaterUrl(page) };
   if ('ebook' in page) return { site: 'gutenberg', url: describeGutenbergUrl(page) };
+  if ('volume' in page) return { site: 'wikisource', url: describeVolumeUrl(page) };
   return { site: 'wikisource', url: describeWikisourceUrl(page) };
 }
 
@@ -25,5 +33,6 @@ export function describeRequest(page: BookPage): { readonly site: BookSite; read
 export function readPage(answer: unknown, page: BookPage): readonly SourceBlock[] {
   if ('division' in page) return readKirchenvaterPage(answer, page);
   if ('ebook' in page) return readGutenbergPage(answer, page);
+  if ('volume' in page) return readWikisourceVolume(answer, page);
   return readWikisourcePage(answer, page);
 }

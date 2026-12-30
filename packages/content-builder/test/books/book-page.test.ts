@@ -24,6 +24,36 @@ describe('page de Wikisource', () => {
   });
 });
 
+describe('pages d’un volume de Wikisource', () => {
+  const pages = { volume: 'Un marin, vol. 3.djvu', from: 57, to: 58, start: 'LIVRE_PREMIER.' };
+  const mark = (page: number) =>
+    `<span class="pagenum ws-pagenum" title="Page:Un marin, vol. 3.djvu/${page}"></span>`;
+  const answer = (text: string) => ({ parse: { text: `<div>${text}</div>` } });
+  const book = `<p>Notice.</p><h2 id="LIVRE_PREMIER.">LIVRE PREMIER.</h2><p>${mark(57)}La mer ${mark(58)}monte.</p>`;
+
+  it('se demandent ensemble, et se lisent à partir de leur titre', () => {
+    const { site, url } = describeRequest(pages);
+    expect(site).toBe('wikisource');
+    expect(Object.fromEntries(new URL(url).searchParams)).toEqual({
+      ...{ action: 'parse', format: 'json', formatversion: '2', prop: 'text', contentmodel: 'wikitext' },
+      text: '<pages index="Un marin, vol. 3.djvu" from=57 to=58 />',
+    });
+    expect(readPage(answer(book), pages)).toEqual([
+      heading('LIVRE PREMIER.'),
+      { kind: 'paragraph', text: 'La mer monte.' },
+    ]);
+  });
+
+  it('refuse une réponse à qui une page manque', () => {
+    expect(() => readPage(answer(book.replace(mark(58), '')), pages)).toThrow(
+      'Un marin, vol. 3.djvu : page 58 absente de la réponse.',
+    );
+    expect(() => readPage({ error: {} }, pages)).toThrow(
+      'Un marin, vol. 3.djvu : réponse de Wikisource illisible.',
+    );
+  });
+});
+
 describe('page de la Bibliothek der Kirchenväter', () => {
   const [page] = listDivisions(WORK, 2, 4);
   if (page === undefined) throw new Error('Aucune page.');

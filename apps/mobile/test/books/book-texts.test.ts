@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   describeMisprint,
   findChapter,
+  isSummaryTitle,
   listBooks,
   listFathers,
   nameChapter,
+  nameChapterButton,
   nameHands,
   nameNeighbour,
   readBook,
@@ -103,6 +105,22 @@ describe('place d’un chapitre dans son livre', () => {
     if (letters === null) throw new Error('Recueil inventé absent.');
     expect(nameChapter(letters, '1.2')).toBe('Lettre au large');
     expect(nameNeighbour(letters.parts[0], 'next')).toBe('Lettre suivante');
+  });
+
+  it('un titre long comme un résumé ne tient pas sur une touche : elle dit le numéro', () => {
+    const long = `Où l’on voit ${'la mer et encore '.repeat(12)}le vent`;
+    const chapters = [
+      { id: '1.1', number: 'I', title: 'Du sable' },
+      { id: '1.2', number: 'II', title: long },
+      { id: '1.3', number: null, title: long },
+    ];
+    const parts = [{ name: 'La mer', title: '', chapters }];
+    expect(isSummaryTitle('Du sable')).toBe(false);
+    expect(isSummaryTitle(long)).toBe(true);
+    expect(nameChapterButton({ ...book, parts }, '1.1')).toBe('Du sable');
+    expect(nameChapterButton({ ...book, parts }, '1.2')).toBe('La mer, chapitre II');
+    expect(nameChapterButton({ ...book, parts }, '1.3')).toBe(long);
+    expect(nameChapterButton({ ...book, parts }, '1.9')).toBeNull();
   });
 
   it('une homélie se nomme par son numéro', () => {
