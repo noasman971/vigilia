@@ -1,7 +1,7 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Deux livres pour l'instant : *L'Imitation de
-Jésus-Christ*, traduite par Lamennais, et l'*Épître aux Corinthiens* de saint Clément de Rome, traduite par Genoude. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Trois livres pour l'instant : *L'Imitation de
+Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome et les *Lettres* de saint Ignace d'Antioche, traduites par Genoude. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -20,7 +20,7 @@ Jésus-Christ*, traduite par Lamennais, et l'*Épître aux Corinthiens* de saint
 | Pères de l'Église | `/peres` | Chaque Père, du plus ancien au plus récent : nom, siège, dates, et ses livres |
 | Table | `/livre/imitation` | « Commencer la lecture », puis « Reprendre la lecture » ; les parties se déplient, sauf s'il n'y en a qu'une ; « Vous en êtes là » marque le chapitre |
 | Lecture | `/livre/imitation/3.21` | Un chapitre par page. En bas, le chapitre suivant et le précédent. En haut, la taille du texte, l'interligne et la lumière |
-| À propos | `/livre/imitation/a-propos` | Édition, lien, historique de la page (qui a transcrit le texte), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source |
+| À propos | `/livre/imitation/a-propos` | Édition, lien, historique de chaque page de la source (qui a transcrit le texte, `histories`), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source |
 
 - **Reprise** : la place est la première ligne visible, et la part déjà passée de cette ligne. Elle tient donc si la taille du texte change. Une
   place par livre, sans limite de temps. Gardée à l'ouverture d'un chapitre, à chaque arrêt de la page et quand l'app passe derrière une autre.
@@ -44,7 +44,8 @@ Trois sortes de documents, dans la base des livres. Types : `packages/content-sc
 | `book/<livre>` | Ce qu'est le livre (édition, lien, jour du relevé, ce qui n'y est pas, fautes corrigées par la source), ses parties et leurs chapitres |
 | `book/<livre>/<chapitre>` | Le texte d'un chapitre, un alinéa par ligne. ⟦ ⟧ : italiques du livre. `{ "centered": … }` : une ligne au milieu. `{ "missing": … }` : une phrase de Vigilia, à la place d'un passage que l'édition n'a pas |
 
-- **Ce que le livre numérote** (`unit`) : des chapitres, sauf mention contraire. `section` : l'app dit « partie 2 », « Partie suivante ».
+- **Ce que le livre numérote** (`unit`) : des chapitres, sauf mention contraire. `section` : l'app dit « partie 2 », « Partie suivante ». `letter` : une lettre d'un recueil,
+  nommée par son titre, « Lettre suivante ».
 - **Repère stable** : livre, chapitre, rang de l'alinéa : `imitation`, `3.21`, 4. Un chapitre sans numéro a le rang 0 de sa partie (`4.0`). Le
   livre est lié à une édition, dont l'empreinte est contrôlée : un rang ne bouge pas sans qu'on le sache. Une autre édition prendrait un
   autre nom.
@@ -74,13 +75,14 @@ Depuis le 30 décembre 2026, les livres ont leur base : `livres.sqlite`, livrée
 
 ## Aller chercher les livres : `npm run contenu:livres`
 
-Une requête par livre, à Wikisource ; un seul livre : `npm run contenu:livres -- clement-corinthiens`. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
+Une requête par page de Wikisource, trois secondes entre deux (il refuse les demandes trop rapprochées) ; un seul livre : `npm run contenu:livres -- clement-corinthiens`. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
 
 La commande lit la page, la découpe, et **s'arrête au moindre écart** : balise inconnue, nombre ou ordre des chapitres, titre qui n'a pas les
 mots de la table imprimée, numéros des alinéas, fin du texte non marquée, mot coupé par une page et absent de la liste. Ce que le livre
 imprimé fait de travers est écrit un par un dans la recette, un fichier par livre (`src/books/<livre>.ts`).
 
-- **Deux découpages.** `splitBook` : un livre aux chapitres numérotés, avec sa table imprimée. `splitSections` : un livre sans table ; la recette donne la
+- **Trois découpages.** `splitLetters` : un recueil, une page et un titre par lettre ; la recette compte les alinéas de l'introduction du traducteur, que l'app ne
+  prend pas, pour qu'aucune lettre ne perde ses premiers mots. `splitBook` : un livre aux chapitres numérotés, avec sa table imprimée. `splitSections` : un livre sans table ; la recette donne la
   forme et le nombre des titres, et la place de chaque passage manquant. Un titre absent, en trop ou déplacé arrête tout. Elle ne cite pas leurs mots, car le
   dépôt est public : l'empreinte les garde.
 
@@ -96,11 +98,12 @@ octet de texte nu, depuis la base à part).
 |---|---|---|
 | *L'Imitation de Jésus-Christ*, 115 chapitres | 357 Ko (fichier : 381 Ko) | 421 Ko, mesuré le 30 décembre 2026 (610 Ko avant la base à part) |
 | *Épître aux Corinthiens*, 6 parties | 69 Ko (fichier : 72 Ko) | 75 Ko, mesuré : la base passe de 421 à 496 Ko |
+| *Lettres* de saint Ignace, 7 lettres | 71 Ko (fichier : 75 Ko) | 78 Ko, mesuré : la base passe de 496 à 574 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les cinq ensemble : environ 1,9 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
+Les six ensemble : environ 2 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
 
 ## Les Pères de l'Église
 
@@ -110,6 +113,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 | Père | Siège | Dates | Sources, lues le 30 décembre 2026 |
 |---|---|---|---|
 | Saint Clément de Rome | Évêque de Rome | mort vers 99 | Wikipédia, « Première épître de Clément » ; Wikidata Q42887. Années de son pontificat discutées (« vers 92 » à « vers 98 ») : l'app ne les donne pas |
+| Saint Ignace d'Antioche | Évêque d'Antioche | mort martyr à Rome, vers 107 ou 113 | Wikipédia, « Ignace d'Antioche » (« probablement en 107 ou 113 ») ; Wikidata Q44170 dit 108 |
 
 ### *Épître aux Corinthiens* de saint Clément
 
@@ -120,6 +124,17 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Pas pris** : les six notes du traducteur.
 - **Découpage** : l'ouverture, puis les cinq titres du livre imprimé. Il ne numérote pas les chapitres : l'app non plus.
 - **Orthographe de 1837** gardée : « appaisent », « rejettant », « privilége ». Trois fautes d'impression corrigées par Wikisource.
+
+### *Lettres* de saint Ignace d'Antioche
+
+- **Texte** : tome premier des *Pères de l'Église* de Genoude, 1837, pages 251 à 290, sept pages de Wikisource. Des 43 pages transcrites, une seule personne en a relu
+  41, et deux personnes 2 (lu le 30 décembre 2026).
+- **Les sept lettres sont entières**, dans l'ordre du livre imprimé : les 91 chapitres des éditions d'aujourd'hui (21, 15, 13, 10, 11, 13 et 8) ont été cherchés un à un.
+  Le livre imprimé ne les numérote pas : l'app non plus.
+- **Pas pris** : l'introduction du traducteur devant chaque lettre, et ses neuf notes. « À propos » le dit.
+- **Neuf fautes d'impression** corrigées par Wikisource dans les lettres. Aucune faute de copie trouvée par la recherche de mots inconnus ; « secrettement » et
+  « envoye » sont bien dans le livre imprimé (images des pages 284 et 285).
+- **Le même texte que le dossier** : les 235 alinéas y sont, mot pour mot.
 
 ## *L'Imitation* : ce qui n'y est pas, et les fautes qui restent
 
@@ -159,6 +174,7 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 à 200 % ; écran couché ; ce que lit le lecteur d'écran, dans l'arbre de l'app ; app fermée puis rouverte, même ligne à la même hauteur.
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
-passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand.
+passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
+lettre, « À propos ».
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.

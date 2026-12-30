@@ -23,7 +23,7 @@ const nameDate = (date: string): string => formatLongDate(date).replace(/^\S+ /u
 
 function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocument }) {
   const rights = readBookRights(useBookLibrary(), id);
-  const { edition, date, url, history, leftOut, misprints } = book;
+  const { edition, date, url, histories, leftOut, misprints } = book;
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="À propos de ce livre" />}>
       <SectionTitle>{book.title}</SectionTitle>
@@ -31,7 +31,11 @@ function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocum
         <PageText>{`${endSentence(nameHands(book))} ${endSentence(edition)}`}</PageText>
         <PageText>{`Texte pris le ${nameDate(date)}.`}</PageText>
         <SourceLink url={url}>Ouvrir la page de la source</SourceLink>
-        {history !== undefined && <SourceLink url={history}>Voir qui a transcrit ce texte</SourceLink>}
+        {histories.map((history) => (
+          <SourceLink key={history.url} url={history.url}>
+            {history.of === null ? 'Voir qui a transcrit ce texte' : `Voir qui a transcrit : ${history.of}`}
+          </SourceLink>
+        ))}
       </View>
       {rights !== null && (
         <>

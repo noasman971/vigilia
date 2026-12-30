@@ -4,6 +4,7 @@
  */
 import type { BookChapterEntry, BookLine, BookMisprint, BookPart } from '@vigilia/content-schema';
 import { foldWords, joinCutWords } from './book-words.ts';
+import { listSections, type PageSection } from './page-sections.ts';
 import type { SourceBlock } from './wikisource-html.ts';
 
 export type BookPlan = {
@@ -80,18 +81,6 @@ function readTable(blocks: readonly SourceBlock[], { parts }: BookPlan): Readonl
   return titles;
 }
 
-type Section = { readonly heading: string; readonly blocks: readonly SourceBlock[] };
-
-/** Ce qui suit chaque titre de la page. */
-function listSections(blocks: readonly SourceBlock[]): Section[] {
-  const sections: { heading: string; blocks: SourceBlock[] }[] = [];
-  for (const block of blocks) {
-    if (block.kind === 'heading') sections.push({ heading: block.text, blocks: [] });
-    else sections.at(-1)?.blocks.push(block);
-  }
-  return sections;
-}
-
 function checkNumbering(id: string, lines: readonly BookLine[], { numbering }: BookPlan): void {
   const numbers = lines.flatMap((line) => {
     const found = typeof line === 'string' ? PARAGRAPH_NUMBER.exec(line) : null;
@@ -134,7 +123,7 @@ class BookSplitter {
     this.#table = table;
   }
 
-  addSection({ heading, blocks }: Section): void {
+  addSection({ heading, blocks }: PageSection): void {
     if (heading === this.#plan.parts[this.parts.length]?.heading) this.#openPart(blocks[0]?.text ?? '');
     else this.#addChapter(heading, blocks);
   }

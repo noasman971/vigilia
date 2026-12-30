@@ -60,3 +60,16 @@ it('« À propos » mène à ceux qui ont transcrit le texte', async () => {
   await userEvent.setup().press(screen.getByRole('link', { name: 'Voir qui a transcrit ce texte' }));
   expect(open).toHaveBeenCalledWith('https://exemple.invalid/lettre?historique');
 });
+
+it('un recueil nomme chaque lettre par son titre, et l’historique de chacune', async () => {
+  await openApp('/livre/lettres');
+  await press('Lettre à l’île');
+  expect(screen.getByRole('header', { name: 'Lettres' })).toBeOnTheScreen();
+  expect(screen.getByRole('header', { name: 'Lettre à l’île' })).toBeOnTheScreen();
+  await press('Lettre au large Lettre suivante');
+  expect(screen.getByRole('header', { name: 'Lettre au large' })).toBeOnTheScreen();
+  await openApp('/livre/lettres/a-propos');
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  await userEvent.setup().press(screen.getByRole('link', { name: 'Voir qui a transcrit : Lettre au large' }));
+  expect(open).toHaveBeenCalledWith('https://exemple.invalid/large?historique');
+});

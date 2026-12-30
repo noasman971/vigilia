@@ -56,8 +56,7 @@ const PLAN: BookPlan = {
 export const IMITATION: BookRecipe = {
   source: 'livre-imitation',
   id: 'imitation',
-  page: 'L’Imitation de Jésus-Christ (Lamennais)/Texte entier',
-  start: 'LIVRE_PREMIER.',
+  pages: [{ page: 'L’Imitation de Jésus-Christ (Lamennais)/Texte entier', start: 'LIVRE_PREMIER.' }],
   digest: '858bf53cc2eb5aec3fb2777af164fea78aa26ab09dd278c2ec996a6d177cb062',
   about: {
     title: 'L’Imitation de Jésus-Christ',

@@ -69,7 +69,7 @@ Tailles : le texte seul, d'après le dossier.
 | Lot | Œuvre | Traduction, édition | Source du texte | Texte | Statut proposé |
 |---|---|---|---|---|---|
 | 1 | Clément de Rome, *Épître aux Corinthiens* | Genoude (1792-1849), 1837 | Wikisource | 0,07 Mo | `licence_ouverte` ; **dans l'app** ([livres.md](../livres.md)) |
-| 1 | Ignace d'Antioche, sept lettres | Genoude, 1837 | Wikisource | 0,08 Mo | `licence_ouverte` |
+| 1 | Ignace d'Antioche, sept lettres | Genoude, 1837 | Wikisource | 0,08 Mo | `licence_ouverte` ; **dans l'app** |
 | 1 | Cyprien, *De l'unité de l'Église* | Genoude, 1842 | Wikisource | 0,05 Mo | `licence_ouverte` |
 | 1 | Justin, les deux *Apologies* | Genoude, 1837 | Wikisource | 0,16 Mo | `licence_ouverte` |
 | 2 | Athanase, *Vie de saint Antoine* | Arnauld d'Andilly (1589-1674), éd. 1733 | Fribourg | 0,18 Mo | `libre` |
