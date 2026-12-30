@@ -4,12 +4,14 @@ import { CLEMENT_TO_CORINTH } from './clement-corinthiens.ts';
 import { CYPRIAN_ON_UNITY } from './cyprien-unite.ts';
 import { IGNATIUS_LETTERS } from './ignace-lettres.ts';
 import { IMITATION } from './imitation.ts';
+import { JUSTIN_APOLOGIES } from './justin-apologies.ts';
 
 export const BOOKS: readonly BookRecipe[] = [
   IMITATION,
   CLEMENT_TO_CORINTH,
   IGNATIUS_LETTERS,
   CYPRIAN_ON_UNITY,
+  JUSTIN_APOLOGIES,
 ];
 
 /** Livres nommés sur la ligne de commande ; tous, si elle n'en nomme aucun. @throws Livre inconnu. */

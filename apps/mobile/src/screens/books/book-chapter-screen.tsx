@@ -89,7 +89,7 @@ function ChapterPage({ id, book, chapter, lines, found, onOpenSettings }: Chapte
           scrollEventThrottle={SCROLL_THROTTLE}
           showsVerticalScrollIndicator={false}
         >
-          {!repeatsPartName(found.part, found.entry) && (
+          {found.entry.title !== '' && !repeatsPartName(found.part, found.entry) && (
             <AppText type="mass" heading style={styles.title}>
               {found.entry.title}
             </AppText>
@@ -120,7 +120,8 @@ function Neighbours({ book, found: { previous, next }, onOpen }: NeighboursProps
   const describe = (id: string | null, side: 'next' | 'previous') => {
     const place = id === null ? null : findChapter(book, id);
     if (id === null || place === null) return null;
-    const { title } = place.entry;
+    const title = place.entry.title || nameChapter(book, id);
+    if (title === null) return null;
     const text = nameNeighbour(place.part, side);
     return (
       <Row title={title} text={text} accessibilityLabel={`${title} ${text}`} onPress={() => onOpen(id)} />

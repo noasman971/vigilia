@@ -3,8 +3,9 @@
  * chapitres, titres face à la table imprimée, numéros des alinéas, fin marquée du texte. Un écart arrête tout. Pur.
  */
 import type { BookChapterEntry, BookLine, BookMisprint, BookPart } from '@vigilia/content-schema';
-import { foldWords, joinCutWords } from './book-words.ts';
-import { listSections, type PageSection } from './page-sections.ts';
+import { foldWords } from './book-words.ts';
+import { listSections, writeLines, type PageSection } from './page-sections.ts';
+import { writeRoman } from './roman-numbers.ts';
 import type { SourceBlock } from './wikisource-html.ts';
 
 export type BookPlan = {
@@ -34,27 +35,6 @@ export type SplitBook = {
   readonly chapters: Readonly<Record<string, readonly BookLine[]>>;
   readonly misprints: readonly BookMisprint[];
 };
-
-const ROMAN_DIGITS: readonly (readonly [worth: number, digits: string])[] = [
-  [100, 'C'],
-  [90, 'XC'],
-  [50, 'L'],
-  [40, 'XL'],
-  [10, 'X'],
-  [9, 'IX'],
-  [5, 'V'],
-  [4, 'IV'],
-  [1, 'I'],
-];
-
-function writeRoman(value: number): string {
-  let rest = value;
-  let roman = '';
-  for (const [worth, digits] of ROMAN_DIGITS) {
-    for (; rest >= worth; rest -= worth) roman += digits;
-  }
-  return roman;
-}
 
 const NUMBERED_HEADING = /^CHAPITRE (PREMIER|[IVXLC]+)\s?\.?$/u;
 const TABLE_ENTRY = /^CHAP\.\s?([IVXLC]+)\s?[.,:]\s?(?:—\s?)?(.+)$/iu;
@@ -98,10 +78,7 @@ function readChapter(id: string, blocks: readonly SourceBlock[], plan: BookPlan)
   if (end === -1) throw new Error(`Chapitre ${id} : la fin du texte n’est pas marquée.`);
   const kept = blocks.slice(0, end);
   if (!kept.some(({ kind }) => kind === 'paragraph')) throw new Error(`Chapitre ${id} : aucun texte.`);
-  const lines = kept.map(({ kind, text }): BookLine => {
-    const whole = joinCutWords(id, text, plan.cutWords);
-    return kind === 'centered' ? { centered: whole } : whole;
-  });
+  const lines = writeLines(id, kept, plan.cutWords);
   checkNumbering(id, lines, plan);
   return { lines, misprints: kept.flatMap(({ misprints = [] }) => misprints) };
 }
