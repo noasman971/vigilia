@@ -36,6 +36,18 @@ export type NotebookNote = {
 /** Verset gardé pendant une lectio : « jn|1|14 ». */
 export type KeptVerse = string;
 
+/** Lectio du jour, commencée ou priée. */
+export type DayLectio = {
+  /** Temps où elle s'est arrêtée : 0 lire, 1 méditer, 2 prier, 3 contempler, 4 agir. */
+  readonly stage: number;
+  readonly kept: readonly KeptVerse[];
+  readonly note: string;
+  /** Résolution écrite par la personne ; vide : celle que propose la méditation. */
+  readonly resolution: string;
+  /** Vrai : priée jusqu'au bout. */
+  readonly isPrayed: boolean;
+};
+
 export type Lectio = {
   /** Jour du plan, de 1 à 260 ; 261 : le plan est fini. */
   readonly day: number;
@@ -47,6 +59,8 @@ export type Lectio = {
   readonly steps: Readonly<Record<string, number>>;
   /** Minutes de silence. */
   readonly silence: number;
+  /** Lectio du jour, par date : « 2026-12-30 ». À part du plan : ses jours lus ne se comptent pas ensemble. */
+  readonly daily: Readonly<Record<string, DayLectio>>;
 };
 
 export type Diary = {
@@ -72,7 +86,7 @@ export const EMPTY_DIARY: Diary = {
   faults: {},
   lastConfession: '',
   notebook: [],
-  lectio: { day: 1, read: {}, kept: {}, notes: {}, steps: {}, silence: 5 },
+  lectio: { day: 1, read: {}, kept: {}, notes: {}, steps: {}, silence: 5, daily: {} },
   commentator: 'fillion',
   isCardDark: false,
   place: null,
@@ -111,6 +125,19 @@ export const isNote = (value: unknown): value is NotebookNote =>
 export const isConfessionDate = (value: unknown): value is string =>
   isText(value) && /^\d{4}-\d{2}-\d{2}$/.test(value);
 
+/** Dernier des cinq temps de la lectio du jour. */
+export const LAST_DAY_STAGE = 4;
+
+const isDayLectio = (value: unknown): value is DayLectio =>
+  isRecord(value) &&
+  isCount(value.stage) &&
+  value.stage >= 0 &&
+  value.stage <= LAST_DAY_STAGE &&
+  isVerses(value.kept) &&
+  isText(value.note) &&
+  isText(value.resolution) &&
+  typeof value.isPrayed === 'boolean';
+
 const isPlace = (value: unknown): value is Place =>
   isRecord(value) && isText(value.name) && Number.isFinite(value.lat) && Number.isFinite(value.lon);
 
@@ -124,6 +151,7 @@ function parseLectio(stored: unknown): Lectio {
     notes: readRecord(source.notes, isText),
     steps: readRecord(source.steps, isCount),
     silence: isCount(silence) && silence > 0 ? silence : EMPTY_DIARY.lectio.silence,
+    daily: readRecord(source.daily, isDayLectio),
   };
 }
 
@@ -257,3 +285,44 @@ export function finishLectioDay(diary: Diary, day: number, today: string): Diary
 
 export const restartLectio = (diary: Diary): Diary =>
   editLectio(diary, { day: 1, read: {}, kept: {}, notes: {}, steps: {} });
+
+const NEW_DAY: DayLectio = { stage: 0, kept: [], note: '', resolution: '', isPrayed: false };
+
+/** Lectio d'une date ; jamais ouverte, elle est au début. */
+export const readDayLectio = ({ lectio }: Diary, date: string): DayLectio => lectio.daily[date] ?? NEW_DAY;
+
+/** Vrai : commencée, et pas finie. */
+export const isDayLectioStarted = ({ stage, kept, note, resolution }: DayLectio): boolean =>
+  stage > 0 || kept.length > 0 || note !== '' || resolution !== '';
+
+export const changeDayLectio = (diary: Diary, date: string, change: Partial<DayLectio>): Diary =>
+  editLectio(diary, {
+    daily: { ...diary.lectio.daily, [date]: { ...readDayLectio(diary, date), ...change } },
+  });
+
+/** Garde un verset pour la prière, ou le laisse. */
+export function toggleDayVerse(diary: Diary, date: string, verse: KeptVerse): Diary {
+  const { kept } = readDayLectio(diary, date);
+  return changeDayLectio(diary, date, {
+    kept: kept.includes(verse) ? kept.filter((other) => other !== verse) : [...kept, verse],
+  });
+}
+
+/**
+ * Finit la lectio d'une date : elle est priée, et ce qui s'y écrivait s'efface. `notes`, déjà prêtes, vont au cahier ; une
+ * résolution qui y est encore à tenir ne s'écrit pas deux fois.
+ */
+export function finishDayLectio(
+  diary: Diary,
+  date: string,
+  notes: readonly Omit<NotebookNote, 'isDone'>[],
+): Diary {
+  const written = notes.reduce((current, note) => {
+    const isKnown = current.notebook.some(
+      ({ kind, text, isDone }) =>
+        kind === 'Résolution' && note.kind === kind && !isDone && text === note.text.trim(),
+    );
+    return isKnown ? current : addNote(current, note);
+  }, diary);
+  return changeDayLectio(written, date, { ...NEW_DAY, isPrayed: true });
+}

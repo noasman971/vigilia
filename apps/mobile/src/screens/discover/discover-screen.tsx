@@ -12,7 +12,7 @@ import { Icon } from '../../ui/icon';
 import { PAGE_MARGIN, PageTitle, ScrollPage } from '../../ui/page';
 import { PictureTile } from '../../ui/picture-cards';
 import { Touchable } from '../../ui/touchable';
-import { useLectioSummary } from '../lectio/use-lectio';
+import { useDayLectioSummary, usePlanSummary } from '../lectio/use-lectio';
 import { describeSeason } from './season-page';
 
 /** Découvrir : la recherche, le temps liturgique, puis chaque partie de l'app sous sa gravure. */
@@ -69,7 +69,8 @@ function SeasonTile() {
 /** Chaque partie de l'app. Sans livres, la Bible à leur place ; sans vies de saints, pas de tuile pour eux. */
 function PartTiles() {
   const router = useRouter();
-  const lectio = useLectioSummary();
+  const [dayLectio, plan] = [useDayLectioSummary(), usePlanSummary()];
+  const lectio = dayLectio ?? plan;
   const { saints, shelf } = useDevotions();
   const [hasBooks, hasSaints] = [shelf.length > 0, saints.length > 0];
   const grounds = {
@@ -89,6 +90,7 @@ function PartTiles() {
           focus={[50, 35]}
           ground={grounds.brown}
           title="Lectio divina"
+          text={dayLectio?.text}
           onPress={() => router.navigate('/lectio')}
         />
       )}

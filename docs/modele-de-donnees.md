@@ -676,7 +676,7 @@ Les deux bases sont ignorées par Git. Même schéma, cinq tables, toutes `WITHO
 | `bibles` | `id` (clé), `position`, `name`, `detail`, `language`, `psalm_numbering`, `credit`, `source_id`, `rights_status` | Une ligne par Bible, dans l'ordre du choix. `language` : `la` ou `fr`. `psalm_numbering` : `vulgate` ou `hebrew`. `credit` : la mention que la licence demande, vide si elle n'en demande pas. `source_id` : fiche de `content/sources` |
 | `books` | `id` (clé), `position`, `name`, `latin_name`, `section`, `chapter_count` | Les livres, dans l'ordre de la Vulgate, communs à toutes les Bibles. `section` : `law`, `history`, `wisdom`, `prophets`, `gospels`, `acts-and-letters`, `revelation` |
 | `verses` | `bible`, `book`, `chapter`, `verse` (clé, à quatre), `text`, `ends_paragraph` | Un verset. `ends_paragraph` : 1 si un alinéa finit après lui |
-| `documents` | `name` (clé), `content` | Un document, en JSON : `devotions`, `rosaries`, `days`, `mass/…`, `commentary/<commentaire>/<livre>/<chapitre>`, `introduction/…`, `churches/…`, `map/…`, `sources` ; dans la privée, `rosary` aussi |
+| `documents` | `name` (clé), `content` | Un document, en JSON : `devotions`, `rosaries`, `days`, `mass/…`, `lectio/meditations` ([lectio-du-jour.md](lectio-du-jour.md)), `commentary/<commentaire>/<livre>/<chapitre>`, `introduction/…`, `churches/…`, `map/…`, `sources` ; dans la privée, `rosary` aussi |
 
 Règles :
 
@@ -762,7 +762,7 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
   (`reminders.v1`, format prêt, aucun rappel posé), écran « Moi » (`personal.v1`), surlignages, signets et notes de la Bible
   (`bible-notes.v2`, qui reprend `bible-notes.v1`). La sauvegarde porte les réglages, les rappels, les neuvaines,
   `personal.v1` et `bible-notes.v2` (`apps/mobile/src/backup`) ; un fichier d'avant le 26 décembre 2026 n'a pas ces deux-là.
-- **Lectio, examen, cahier, églises** (28 décembre 2026) : `diary.v1` (lectio, commentaire choisi, rappel de confession, lieu d'où l'on
+- **Lectio, examen, cahier, églises** (28 décembre 2026) : `diary.v1` (lectio, avec `daily`, la prière de chaque jour par date, depuis le 30 ; commentaire choisi, rappel de confession, lieu d'où l'on
   cherche), et `churches-update.v1` (derniers horaires reçus de Confessio). L'examen, le cahier et la date de confession vont dans le
   coffre chiffré de l'ADR 0013 ; là où le téléphone n'en a pas encore (build Android), ils restent dans `diary.v1`. `vault-erasure.v1`
   retient un effacement du coffre à finir. Ce que la sauvegarde en prend : `docs/vie-privee.md`.

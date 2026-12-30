@@ -1,20 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useId, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import {
-  addNote,
-  finishLectioDay,
-  MAX_NOTE,
-  setLectioStep,
-  setSilence,
-  writeLectioNote,
-} from '../../companion/diary';
+import { addNote, finishLectioDay, MAX_NOTE, setLectioStep, writeLectioNote } from '../../companion/diary';
 import type { ReadingPlan } from '../../companion/lectio-plan';
-import { PrayerWords, TwoTongues } from '../../companion/prayer-words';
+import { PrayerWords } from '../../companion/prayer-words';
 import { findPrayer } from '../../companion/texts';
 import { changeDiary, useDiary } from '../../companion/use-diary';
 import { useDevotions, useLectioPlan } from '../../companion/use-texts';
-import { Engraving } from '../../gravures/engraving';
 import { useLibrary } from '../../library/library-context';
 import type { Book } from '../../library/library-types';
 import { useToday } from '../../liturgy/use-today';
@@ -24,40 +16,36 @@ import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
-import { WIDE_BUTTON } from '../../ui/button-line';
-import { Fold } from '../../ui/fold';
+import { useSharedButton, WIDE_BUTTON } from '../../ui/button-line';
 import { EmptyCard } from '../../ui/notice-card';
 import { NumberedSteps } from '../../ui/numbered-steps';
 import { PAGE_MARGIN, PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { RowGroup } from '../../ui/rows';
-import { Segments } from '../../ui/segments';
-import { toggleHighlight } from '../bible/bible-notes';
 import { CommentarySheet } from '../bible/commentary-sheet';
 import { formatReference } from '../bible/reference';
-import { changeBibleNotes } from '../bible/use-bible-notes';
 import { writeNoteDate } from '../confession/note-date';
 import { PageFooter } from '../confession/page-footer';
 import { InputField } from '../me/input-field';
+import { highlightVerses } from './highlight-verses';
 import { LectioChapter } from './lectio-chapter';
 import {
+  LECTIO_STEPS,
   MEDITATION_QUESTIONS,
   nameOldPassages,
   namePassage,
   readKeptVerse,
   readLectioDay,
-  writeMinutes,
   type LectioDay,
 } from './lectio-words';
+import { PrayerFold } from './prayer-fold';
 import { StepHeader } from './step-header';
-import { useFindBook } from './use-lectio';
+import { useFindBook, usePlanAddress } from './use-lectio';
 import { useSilence } from './use-silence';
+import { Vigil } from './vigil';
 
 /** Lire se fait en deux pages : l'Ancien Testament, puis le Nouveau. */
 const STAGE = { old: 0, new: 1, meditate: 2, pray: 3, contemplate: 4 } as const;
-const SILENCES = [3, 5, 10].map((value) => ({ value, label: `${value} minutes` }));
-/** Une seule flamme dans le noir, quel que soit le thème. */
-const VIGIL = { ground: '#14100b', ink: '#f4e6c8', soft: '#d3bf97' } as const;
 
 /** Une lectio : lire, méditer, prier, contempler. */
 export function LectioReadingScreen({ day }: { readonly day: number }) {
@@ -149,7 +137,7 @@ function ReadStage({
   return (
     <ScrollPage
       bottom="alone"
-      header={<StepHeader step={0} onStep={(step) => onStage(toStage(step))} />}
+      header={<StepHeader names={LECTIO_STEPS} step={0} onStep={(step) => onStage(toStage(step))} />}
       footer={footer}
     >
       <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.advice}>
@@ -209,18 +197,6 @@ function KeptVerses({ plan, day, onComment }: Pick<StageProps, 'plan' | 'day' | 
   );
 }
 
-function PrayerFold({ id }: { readonly id: string }) {
-  const prayer = findPrayer(useDevotions(), id);
-  if (prayer === null) return null;
-  return (
-    <Fold title={prayer.title}>
-      <View style={styles.folded}>
-        <TwoTongues latin={prayer.latin} french={prayer.french} />
-      </View>
-    </Fold>
-  );
-}
-
 function MeditateStage({ plan, day, passage, onStage, onComment }: StageProps) {
   const { lectio } = useDiary();
   const findBook = useFindBook();
@@ -233,7 +209,7 @@ function MeditateStage({ plan, day, passage, onStage, onComment }: StageProps) {
   return (
     <ScrollPage
       bottom="alone"
-      header={<StepHeader step={1} onStep={(step) => onStage(toStage(step))} />}
+      header={<StepHeader names={LECTIO_STEPS} step={1} onStep={(step) => onStage(toStage(step))} />}
       footer={footer}
     >
       <SectionTitle>{count > 1 ? 'Vos versets' : 'Votre verset'}</SectionTitle>
@@ -275,7 +251,7 @@ function PrayStage({ plan, day, onStage, onComment }: StageProps) {
   return (
     <ScrollPage
       bottom="alone"
-      header={<StepHeader step={2} onStep={(step) => onStage(toStage(step))} />}
+      header={<StepHeader names={LECTIO_STEPS} step={2} onStep={(step) => onStage(toStage(step))} />}
       footer={footer}
     >
       <SectionTitle>Répondez à Dieu</SectionTitle>
@@ -297,12 +273,13 @@ function PrayStage({ plan, day, onStage, onComment }: StageProps) {
 
 function ContemplateStage({ plan, day, passage, onStage }: StageProps) {
   const router = useRouter();
+  const planAddress = usePlanAddress();
   const today = useToday();
   const { lectio } = useDiary();
   const library = useLibrary();
   const findBook = useFindBook();
-  const { shape } = useAppTheme();
   const silence = useSilence(lectio.silence);
+  const button = useSharedButton();
   const kept = (lectio.kept[day] ?? []).map(readKeptVerse);
   const [first] = kept;
   const verse =
@@ -325,19 +302,7 @@ function ContemplateStage({ plan, day, passage, onStage }: StageProps) {
     const note = (lectio.notes[day] ?? '').trim();
     // Tiré une fois : le changement peut se rejouer sur le coffre, et la note ne doit pas s'y écrire deux fois.
     const id = `n${Date.now()}`;
-    for (const { book, chapter, verse: number } of kept) {
-      const place = { bible: plan.bible, book, chapter };
-      changeBibleNotes((notes) => {
-        const isPainted = notes.marks.some(
-          (mark) =>
-            mark.kind === 'highlight' &&
-            mark.book === book &&
-            mark.chapter === chapter &&
-            mark.verse === number,
-        );
-        return isPainted ? notes : toggleHighlight(notes, [place], [number], 'gold', Date.now());
-      });
-    }
+    highlightVerses(plan.bible, kept);
     changeDiary((diary) => {
       const written =
         note === ''
@@ -350,54 +315,25 @@ function ContemplateStage({ plan, day, passage, onStage }: StageProps) {
             });
       return finishLectioDay(written, day, today);
     });
-    router.dismissTo('/lectio');
+    router.dismissTo(planAddress);
   };
   const footer = (
     <PageFooter>
       <PillButton
         label={silence.isRunning ? 'Arrêter' : 'Commencer'}
         onPress={silence.isRunning ? silence.stop : silence.start}
-        style={WIDE_BUTTON}
+        style={button}
       />
-      <PillButton isMain label="Terminer" onPress={finish} style={WIDE_BUTTON} />
+      <PillButton isMain label="Terminer" onPress={finish} style={button} />
     </PageFooter>
   );
-  const words = silence.isOver
-    ? 'Deo gratias.'
-    : silence.isRunning
-      ? 'Restez en silence'
-      : 'Ne cherchez plus rien. Dieu est là.';
   return (
     <ScrollPage
       bottom="alone"
-      header={<StepHeader step={3} onStep={(step) => onStage(toStage(step))} />}
+      header={<StepHeader names={LECTIO_STEPS} step={3} onStep={(step) => onStage(toStage(step))} />}
       footer={footer}
     >
-      <View style={styles.vigil}>
-        <Engraving name="cierge" ink={VIGIL.soft} ratio={1.28} focus={[50, 30]} />
-        <AppText
-          type="count"
-          family={FONT.display}
-          numerals="lining"
-          style={[styles.centered, { color: VIGIL.ink, fontSize: 46 * shape.fontScale }]}
-        >
-          {writeMinutes(silence.seconds)}
-        </AppText>
-        <AppText type="small" family={FONT.text} style={[styles.centered, { color: VIGIL.soft }]}>
-          {words}
-        </AppText>
-      </View>
-      <View style={styles.silences}>
-        <Segments
-          label="Silence"
-          choices={SILENCES}
-          value={lectio.silence}
-          onChange={(minutes) => {
-            silence.stop();
-            changeDiary((diary) => setSilence(diary, minutes));
-          }}
-        />
-      </View>
+      <Vigil silence={silence} minutes={lectio.silence} />
       {verse !== undefined && (
         <AppText type="ui" family={FONT.textItalic} style={styles.lastVerse}>
           {`« ${verse.text} »`}
@@ -419,19 +355,7 @@ const styles = StyleSheet.create({
   },
   keptLine: { flexDirection: 'row', alignItems: 'center', gap: SPACE[3] },
   grow: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
-  folded: { paddingBottom: SPACE[4] },
   again: { alignItems: 'flex-start', paddingHorizontal: PAGE_MARGIN, paddingTop: SPACE[3] },
   note: { paddingHorizontal: PAGE_MARGIN + SPACE[1], paddingTop: SPACE[3], paddingBottom: SPACE[2] },
-  vigil: {
-    gap: SPACE[1],
-    marginHorizontal: PAGE_MARGIN,
-    marginTop: SPACE[2],
-    paddingBottom: SPACE[5],
-    borderRadius: 22,
-    overflow: 'hidden',
-    backgroundColor: VIGIL.ground,
-  },
-  centered: { textAlign: 'center' },
-  silences: { paddingHorizontal: PAGE_MARGIN, paddingTop: SPACE[4] },
   lastVerse: { textAlign: 'center', paddingHorizontal: SPACE[5], paddingTop: SPACE[4] },
 });

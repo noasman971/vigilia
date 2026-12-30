@@ -57,10 +57,20 @@ const readPieces = (printed: PrintedFrench): readonly FrenchPiece[] =>
     ? [[0, printed.text.split('\n')]]
     : printed.pieces.map(([letters, text]): FrenchPiece => [letters, text?.split('\n') ?? null]);
 
-/** Même forme que le français d'un missel. */
-function readPrintedFrench(library: Library): MassWords['french'] {
+const printedOnce = new WeakMap<Library, MassWords['french']>();
+
+/** Français des vieux livres, seul, de même forme que celui d'un missel. Lu une fois par bibliothèque. */
+export function readPrintedFrench(library: Library | null): MassWords['french'] {
+  if (library === null) return {};
+  const known = printedOnce.get(library);
+  if (known !== undefined) return known;
   const printed = library.readDocument('mass/french');
-  if (!isRecord(printed)) return {};
+  const read = isRecord(printed) ? convertPrinted(printed) : {};
+  printedOnce.set(library, read);
+  return read;
+}
+
+function convertPrinted(printed: object): MassWords['french'] {
   return Object.fromEntries(
     Object.entries(printed as Readonly<Record<string, PrintedFrench>>).map(([key, text]) => [
       key,

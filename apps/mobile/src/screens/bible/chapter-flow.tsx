@@ -36,6 +36,8 @@ type ChapterFlowProps = FlowLook & {
   readonly marks?: ReadonlyMap<number, CommentMark>;
   /** Vrai : le bloc ouvre le chapitre, avec une lettrine. */
   readonly isFirst: boolean;
+  /** Vrai : la lettrine ouvre aussi un passage qui ne commence pas au premier verset ; son numéro n'est pas montré. */
+  readonly opensPassage?: boolean;
   readonly places?: VersePlaces;
   readonly onToggle: (verse: number) => void;
   readonly onComment: (verse: number) => void;
@@ -59,13 +61,13 @@ const isSameFlow = (one: ChapterFlowProps, other: ChapterFlowProps): boolean =>
 
 /** Versets à la suite ; chacun se choisit, et sa bulle ouvre le commentaire. */
 export const ChapterFlow = memo(function ChapterFlow(props: ChapterFlowProps) {
-  const { verses, language, commented, marks, isFirst, places, noted } = props;
+  const { verses, language, commented, marks, isFirst, opensPassage = false, places, noted } = props;
   const metrics = usePrayerMetrics();
   const { name: theme, colors } = useAppTheme();
   const { fit, hasGivenUp, checkHeadLine } = useHeadFit();
   const [tops, setTops] = useState<readonly VerseTop[]>([]);
   const key = verses[0]?.number ?? 0;
-  const capped = isFirst && key === 1 && metrics.scale !== 'huge' && !hasGivenUp;
+  const capped = isFirst && (key === 1 || opensPassage) && metrics.scale !== 'huge' && !hasGivenUp;
   const withCap = buildFlowRuns(verses, language, commented, true, marks);
   const layout = capped ? layoutDropCap(withCap, CAP_LINES, metrics, fit, dropFirstLetter) : null;
   const heads = (layout?.headLines ?? []).map((line) => ({ ...line, runs: line.runs as readonly FlowRun[] }));

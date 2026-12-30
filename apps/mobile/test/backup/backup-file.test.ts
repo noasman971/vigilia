@@ -306,6 +306,20 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
     });
   });
 
+  test('lectio du jour : un fichier d’avant n’en a pas, une date abîmée est laissée de côté et comptée', () => {
+    const { diary } = CONTENT;
+    const { daily, ...former } = diary!.lectio;
+    expect(changeData({ diary: { ...diary, lectio: former } })).toMatchObject({
+      content: { diary: { lectio: { ...former, daily: {} } } },
+      leftAside: NOTHING_LEFT_ASIDE,
+    });
+    const broken = { ...daily, '2026-12-22': { stage: 7 } };
+    expect(changeData({ diary: { ...diary, lectio: { ...former, daily: broken } } })).toMatchObject({
+      content: { diary: { lectio: { daily } } },
+      leftAside: { ...NOTHING_LEFT_ASIDE, lectio: 1 },
+    });
+  });
+
   test('un nom aussi long que la saisie le permet revient ; plus long, ou sur deux lignes, il est laissé', () => {
     const longest = { accusative: 'N'.repeat(MAX_NAME_LENGTH), ablative: 'n'.repeat(MAX_NAME_LENGTH) };
     const none = { accusative: '', ablative: '' };

@@ -8,6 +8,10 @@ const EVANGELISTS: readonly (readonly [latin: RegExp, book: BookId, name: string
   [/^\W*(?:Joan|Joh|Io|Jn)\p{L}*\.?\s*/iu, 'jn', 'Saint Jean'],
 ];
 
+/** « Saint Luc ». */
+export const nameGospelBook = (book: BookId): string =>
+  EVANGELISTS.find(([, known]) => known === book)?.[2] ?? book;
+
 export type GospelPlace = {
   /** « Saint Luc 2, 33-40 ». */
   readonly reference: string;

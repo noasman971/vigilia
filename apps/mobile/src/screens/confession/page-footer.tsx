@@ -10,5 +10,11 @@ export function PageFooter({ children }: { readonly children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  footer: { flexDirection: 'row', gap: SPACE[3], paddingHorizontal: SPACE[4], paddingTop: SPACE[3] },
+  footer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SPACE[3],
+    paddingHorizontal: SPACE[4],
+    paddingTop: SPACE[3],
+  },
 });

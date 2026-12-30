@@ -6,48 +6,53 @@ import { AppText } from '../../ui/app-text';
 import { useGoBack } from '../../ui/page';
 import { RoundButton } from '../../ui/pills';
 import { Touchable } from '../../ui/touchable';
-import { LECTIO_STEPS } from './lectio-words';
+import { layStepNames } from './step-names';
 
 type StepHeaderProps = {
-  /** De 0 à 3 : lire, méditer, prier, contempler. */
+  /** « Lire », « Méditer »… */
+  readonly names: readonly string[];
+  /** Rang du temps où l'on est, à partir de 0. */
   readonly step: number;
   readonly onStep: (step: number) => void;
 };
 
-/** Place prise par la flèche et les marges, et largeur moyenne d'une lettre grasse, en part du corps. */
-const AROUND_NAMES = 92;
-const LETTER_EM = 0.62;
-const LETTERS = LECTIO_STEPS.join('').length;
+/** Jusqu'à quatre temps, des colonnes égales suffisent à « Contempler ». */
+const EQUAL_COLUMNS = 4;
 
-/** Les quatre temps en haut de la page : ceux qui sont passés ont leur trait rouge. */
-export function StepHeader({ step, onStep }: StepHeaderProps) {
+/** Les temps de la prière en haut de la page : ceux qui sont passés ont leur trait rouge. */
+export function StepHeader({ names, step, onStep }: StepHeaderProps) {
   const { colors, shape } = useAppTheme();
   const goBack = useGoBack();
-  // En grand texte, chaque temps prend la largeur de son nom, et le corps s'arrête où « Contempler » se couperait.
+  // En grand texte, chaque temps prend la largeur de son nom.
   const { fontSize } = resolveTypeSize('tab', shape.fontScale, shape.width);
-  const widest = (shape.width - AROUND_NAMES) / (LETTERS * LETTER_EM);
+  const { size, isBelowArrow } = layStepNames(names, shape.width, fontSize);
+  const isAsWideAsItsName = shape.isNarrow || names.length > EQUAL_COLUMNS;
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, isBelowArrow && styles.stacked]}>
       <RoundButton icon="arrowLeft" label="Retour" onPress={goBack} />
-      {LECTIO_STEPS.map((name, index) => (
-        <Touchable
-          key={name}
-          accessibilityLabel={name}
-          accessibilityState={{ selected: index === step }}
-          onPress={() => onStep(index)}
-          style={[styles.step, shape.isNarrow && styles.asWideAsItsName]}
-        >
-          <AppText
-            type="tab"
-            family={index === step ? FONT.titleBold : FONT.touch}
-            tone={index <= step ? 'ink' : 'inkSoft'}
-            style={[styles.name, { fontSize: Math.min(fontSize, widest) }]}
+      <View style={[styles.names, !isBelowArrow && styles.besideArrow]}>
+        {names.map((name, index) => (
+          <Touchable
+            key={name}
+            accessibilityLabel={name}
+            accessibilityState={{ selected: index === step }}
+            onPress={() => onStep(index)}
+            style={[styles.step, isAsWideAsItsName && styles.asWideAsItsName]}
           >
-            {name}
-          </AppText>
-          <View style={[styles.line, { backgroundColor: index <= step ? colors.rubric : colors.hairline }]} />
-        </Touchable>
-      ))}
+            <AppText
+              type="tab"
+              family={index === step ? FONT.titleBold : FONT.touch}
+              tone={index <= step ? 'ink' : 'inkSoft'}
+              style={[styles.name, { fontSize: size }]}
+            >
+              {name}
+            </AppText>
+            <View
+              style={[styles.line, { backgroundColor: index <= step ? colors.rubric : colors.hairline }]}
+            />
+          </Touchable>
+        ))}
+      </View>
     </View>
   );
 }
@@ -61,6 +66,9 @@ const styles = StyleSheet.create({
     paddingRight: SPACE[4],
     paddingVertical: SPACE[2],
   },
+  stacked: { flexDirection: 'column', alignItems: 'flex-start' },
+  names: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: SPACE[1] },
+  besideArrow: { flex: 1 },
   step: { flexGrow: 1, flexShrink: 1, flexBasis: 0, gap: SPACE[1] },
   asWideAsItsName: { flexBasis: 'auto' },
   name: { textAlign: 'center' },
