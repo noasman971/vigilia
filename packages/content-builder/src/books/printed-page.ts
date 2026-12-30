@@ -7,6 +7,40 @@ const PAGE_NUMBER = / ?\(\d{3}\)/gu;
 export const dropPageNumbers = (blocks: readonly SourceBlock[]): readonly SourceBlock[] =>
   blocks.map((block) => ({ ...block, text: block.text.replace(PAGE_NUMBER, '') }));
 
+/** Des pages qui se suivent dans un tome, et celles dont la copie n'a pas le numéro. */
+export type PageRun = { readonly first: number; readonly last: number; readonly missing: readonly number[] };
+
+const listPages = ({ first, last, missing }: PageRun): readonly number[] =>
+  Array.from({ length: last - first + 1 }, (_, rank) => first + rank).filter(
+    (page) => !missing.includes(page),
+  );
+
+/**
+ * Comme `dropPageNumbers`, quand le livre écrit aussi des versets entre parenthèses, « (7) » : les numéros de page se reconnaissent à leur suite.
+ * @throws Un numéro attendu ne se trouve pas après celui de la page d'avant.
+ */
+export function dropPageRuns(
+  blocks: readonly SourceBlock[],
+  runs: readonly PageRun[],
+): readonly SourceBlock[] {
+  const texts = blocks.map(({ text }) => text);
+  let [at, from] = [0, 0];
+  for (const page of runs.flatMap(listPages)) {
+    const mark = `(${page})`;
+    let place = texts[at]?.indexOf(mark, from) ?? -1;
+    while (place === -1 && at < texts.length - 1) {
+      at += 1;
+      place = texts[at]?.indexOf(mark) ?? -1;
+    }
+    const text = texts[at];
+    if (text === undefined || place === -1) throw new Error(`Page ${page} : son numéro manque.`);
+    const before = text.slice(0, place).trimEnd();
+    texts[at] = before + text.slice(place + mark.length);
+    from = before.length;
+  }
+  return blocks.map((block, index) => ({ ...block, text: texts[index] ?? block.text }));
+}
+
 /**
  * Les alinéas que la copie coupe au milieu d'une phrase ou d'une citation, là où le livre continue. Un « y est le rappel de la ligne.
  * @param starts Débuts des alinéas à recoudre au précédent, lus face à l'image de la page.

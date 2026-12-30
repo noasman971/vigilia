@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dropPageNumbers, joinParagraphs } from '../../src/books/printed-page.ts';
+import { dropPageNumbers, dropPageRuns, joinParagraphs } from '../../src/books/printed-page.ts';
 import { paragraph } from './fake-book.ts';
 
 describe('restes de la page imprimée', () => {
@@ -16,5 +16,31 @@ describe('restes de la page imprimée', () => {
     ]);
     expect(() => joinParagraphs(blocks, ['Absent'])).toThrow(/Absent/u);
     expect(() => joinParagraphs(blocks, ['Ils se'])).toThrow(/Ils se/u);
+  });
+});
+
+describe('numéros de page mêlés aux numéros de verset', () => {
+  const blocks = [paragraph('Il vint (7) en Judée (3). Il (8) parla.'), paragraph('Et (10) il partit. (11)')];
+
+  it('ôte les numéros qui se suivent, et garde ceux des versets', () => {
+    expect(dropPageRuns(blocks, [{ first: 7, last: 11, missing: [9] }])).toEqual([
+      paragraph('Il vint en Judée (3). Il parla.'),
+      paragraph('Et il partit.'),
+    ]);
+  });
+
+  it('un second tome reprend ses pages au début', () => {
+    const both = [...blocks, paragraph('Le (3) roi (4) dort.')];
+    const runs = [
+      { first: 7, last: 11, missing: [9] },
+      { first: 4, last: 4, missing: [] },
+    ];
+    expect(dropPageRuns(both, runs).at(-1)).toEqual(paragraph('Le (3) roi dort.'));
+  });
+
+  it('refuse un numéro attendu que le texte n’a pas', () => {
+    expect(() => dropPageRuns(blocks, [{ first: 7, last: 11, missing: [] }])).toThrow(
+      'Page 9 : son numéro manque.',
+    );
   });
 });
