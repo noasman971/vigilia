@@ -1,0 +1,16 @@
+{
+  "id": "lectio-du-jour",
+  "name": "Lectio divina de l’évangile du jour",
+  "authors": [
+    "Claude, une IA (demandes, réflexions, dialogues et résolutions, à la demande de Nadleycode)",
+    "Chaîne d’or de saint Thomas d’Aquin, traduite par l’abbé Péronne (paroles des Pères)"
+  ],
+  "edition": "Une méditation par évangile et par jour liturgique du missel de 1962, écrites depuis décembre 2026, mois par mois. Paroles des Pères : La Chaîne d’or, traduction de l’abbé Péronne, 1868 (fiches chaine-d-or-peronne et chaine-d-or-marc).",
+  "url": "https://github.com/noasman971/vigilia/blob/main/docs/parcours-utilisateur.md",
+  "license": "Méditations : sans licence écrite. Paroles des Pères : celle des fiches chaine-d-or-peronne et chaine-d-or-marc.",
+  "rightsStatus": "a_clarifier",
+  "proof": "Méditations demandées et données au projet par Nadleycode, le 30 décembre 2026. À chaque construction, chaque parole d’un Père est comparée mot pour mot à la Chaîne d’or, à sa place et sous son nom, et chaque verset est cherché dans la Bible Fillion (packages/content-builder/src/library/meditation-check.ts).",
+  "digitalFile": "Textes : content/private/bibliotheque/lectio-du-jour/, hors du dépôt.",
+  "toProve": "La relecture par un prêtre, une licence pour les méditations, et l’accord du propriétaire pour les mettre dans le dépôt et dans l’app publique.",
+  "note": "La méthode (évangile, demande, trois réflexions, dialogue, résolution) est d’usage courant ; aucun texte d’un autre site n’y est repris. Ni verset ni oraison n’est recopié : leur place seulement. L’app lit l’évangile dans la Bible Fillion (fiche bible-fillion) et l’oraison dans le missel de 1882 (fiche messe-caloen-1882). Une parole prise au milieu d’une phrase peut commencer par une majuscule et finir par un point que le livre n’a pas ; « […] » marque une coupe. Tant qu’un prêtre n’a pas relu une méditation, sa dernière page le dit."
+}

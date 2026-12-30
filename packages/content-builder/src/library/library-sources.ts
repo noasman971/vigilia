@@ -61,6 +61,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'meditations-chapelet', brings: 'les méditations des mystères', isVersioned: true },
   { id: 'examen', brings: 'l’examen de conscience' },
   { id: 'lectio', brings: 'le plan de lectio divina' },
+  { id: 'lectio-du-jour', brings: 'les méditations de l’évangile du jour' },
   { id: 'messe-barroux', brings: 'le français, les gestes et les notes de la messe' },
   {
     id: 'messe-gueranger',

@@ -86,6 +86,18 @@ export const CONTENT: BackupContent<Novena> = {
     lectio: {
       ...{ day: 3, read: { 1: '2026-12-20', 2: '2026-12-21' }, kept: { 3: ['essai|1|2'] } },
       ...{ notes: { 3: 'Une note neutre.' }, steps: { 3: 2 }, silence: 10 },
+      daily: {
+        '2026-12-20': { stage: 0, kept: [], note: '', resolution: '', isPrayed: true },
+        '2026-12-21': {
+          ...{
+            stage: 4,
+            kept: ['essai|1|2'],
+            note: 'Une note neutre.',
+            resolution: 'À moi.',
+            isPrayed: false,
+          },
+        },
+      },
     },
     commentator: 'tours',
     isCardDark: true,

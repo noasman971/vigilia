@@ -1,29 +1,26 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LECTIO_DAYS, restartLectio, setLectioDay } from '../../companion/diary';
 import { toGravure, type LectioPlan } from '../../companion/texts';
 import { changeDiary, useDiary } from '../../companion/use-diary';
 import { useLectioPlan } from '../../companion/use-texts';
-import { Engraving } from '../../gravures/engraving';
 import { GRAVURE_RATIOS, type GravureName } from '../../gravures/gravure-names';
 import { isPortrait } from '../../personal/personal-session';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE, TARGET } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
-import { useSectionGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
 import { BottomSheet } from '../../ui/bottom-sheet';
 import { WIDE_BUTTON } from '../../ui/button-line';
-import { Fade } from '../../ui/fade';
 import { Fold } from '../../ui/fold';
 import { NumberedSteps } from '../../ui/numbered-steps';
-import { PageHeader, PageText, ScrollPage, SectionTitle, useGoBack } from '../../ui/page';
-import { PillButton, RoundButton } from '../../ui/pills';
+import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
+import { PillButton } from '../../ui/pills';
 import { RowGroup } from '../../ui/rows';
 import { Touchable } from '../../ui/touchable';
 import { countWords } from '../confession/fault-words';
+import { LectioHero } from './lectio-hero';
 import {
   groupLectioDays,
   LECTIO_COUNSELS,
@@ -36,9 +33,9 @@ import {
 } from './lectio-words';
 import { useFindBook } from './use-lectio';
 
-/** Le titre remonte sur le pied de la gravure. */
-const HERO = { rise: 92, fadeFrom: 0.58, fadeTo: 0.9, leastRatio: 0.8 } as const;
-const PILL_ALPHA = 'a8';
+/** Une planche entière, sans que la plus haute prenne tout l'écran. */
+const LEAST_RATIO = 0.8;
+const fitGravure = (name: GravureName): number => Math.max(GRAVURE_RATIOS[name], LEAST_RATIO);
 
 /** « Lectio divina » : le passage du jour, le chemin fait, les quatre temps, et le plan entier. */
 export function LectioScreen() {
@@ -99,68 +96,34 @@ function LectioPage({ plan }: { readonly plan: LectioPlan }) {
 
 function Hero({ plan }: { readonly plan: LectioPlan }) {
   const router = useRouter();
-  const goBack = useGoBack();
-  const { top } = useSafeAreaInsets();
-  const { name } = useAppTheme();
-  const ground = useSectionGround('brown');
   const { lectio } = useDiary();
   const findBook = useFindBook();
-  const isChurch = name === 'church';
   const day = readLectioDay(plan, lectio.day);
-  const gravure: GravureName = day === null ? 'christ-roi' : toGravure(day.gravure, isPortrait);
-  const isStarted = (lectio.steps[lectio.day] ?? 0) > 0;
-  const color = { color: ground.onGround };
+  if (day === null) {
+    return (
+      <LectioHero
+        gravure="christ-roi"
+        ratio={fitGravure('christ-roi')}
+        pill="Lectio divina, plan terminé"
+        title="Toute la Bible est lue"
+        text="Deo gratias."
+        button="Recommencer au premier jour"
+        onPress={() => changeDiary(restartLectio)}
+      />
+    );
+  }
+  const gravure = toGravure(day.gravure, isPortrait);
   return (
-    <View style={{ backgroundColor: ground.ground }}>
-      {!isChurch && (
-        <View>
-          <Engraving
-            name={gravure}
-            ink={ground.ink}
-            ratio={Math.max(GRAVURE_RATIOS[gravure], HERO.leastRatio)}
-          />
-          <Fade color={ground.ground} from={HERO.fadeFrom} to={HERO.fadeTo} />
-        </View>
-      )}
-      <View style={[styles.hero, isChurch ? { paddingTop: top + SPACE[18] } : styles.risen]}>
-        <View style={[styles.pill, { backgroundColor: `#1c1813${PILL_ALPHA}` }]}>
-          <AppText type="small" family={FONT.text} numerals="lining" style={color}>
-            {`Lectio divina, ${day === null ? 'plan terminé' : `jour ${lectio.day} sur ${LECTIO_DAYS}`}`}
-          </AppText>
-        </View>
-        <AppText type="day" heading style={color}>
-          {day === null ? 'Toute la Bible est lue' : nameOldPassages(day, findBook)}
-        </AppText>
-        <AppText type="ui" family={FONT.text} style={color}>
-          {day === null ? 'Deo gratias.' : `Puis ${namePassage(day.new, findBook)}`}
-        </AppText>
-        <View style={styles.start}>
-          {day === null ? (
-            <PillButton
-              label="Recommencer au premier jour"
-              paint={ground.pill}
-              onPress={() => changeDiary(restartLectio)}
-            />
-          ) : (
-            <>
-              <PillButton
-                label={isStarted ? 'Reprendre' : 'Commencer'}
-                paint={ground.pill}
-                onPress={() =>
-                  router.navigate({ pathname: '/lecture/[jour]', params: { jour: String(lectio.day) } })
-                }
-              />
-              <AppText type="ui" family={FONT.text} style={[color, styles.minutes]}>
-                {`Environ ${day.minutes} min de lecture`}
-              </AppText>
-            </>
-          )}
-        </View>
-      </View>
-      <View style={[styles.back, { top: top + SPACE[2] }]}>
-        <RoundButton icon="arrowLeft" label="Retour" isOnPicture onPress={goBack} />
-      </View>
-    </View>
+    <LectioHero
+      gravure={gravure}
+      ratio={fitGravure(gravure)}
+      pill={`Lectio divina, jour ${lectio.day} sur ${LECTIO_DAYS}`}
+      title={nameOldPassages(day, findBook)}
+      text={`Puis ${namePassage(day.new, findBook)}`}
+      button={(lectio.steps[lectio.day] ?? 0) > 0 ? 'Reprendre' : 'Commencer'}
+      onPress={() => router.navigate({ pathname: '/lecture/[jour]', params: { jour: String(lectio.day) } })}
+      aside={`Environ ${day.minutes} min de lecture`}
+    />
   );
 }
 
@@ -258,24 +221,6 @@ function DaySheet({ plan, day, visible, onClose }: DaySheetProps) {
 
 const styles = StyleSheet.create({
   presentation: { paddingTop: SPACE[4] },
-  hero: { gap: SPACE[1], paddingHorizontal: SPACE[5], paddingBottom: SPACE[6] },
-  risen: { marginTop: -HERO.rise },
-  pill: {
-    alignSelf: 'flex-start',
-    marginBottom: SPACE[2],
-    paddingHorizontal: SPACE[4],
-    paddingVertical: SPACE[1],
-    borderRadius: RADIUS.round,
-  },
-  start: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: SPACE[4],
-    paddingTop: SPACE[3],
-  },
-  minutes: { flexShrink: 1 },
-  back: { position: 'absolute', left: SPACE[3] },
   progress: { gap: SPACE[2], paddingHorizontal: SPACE[5], paddingTop: SPACE[4] },
   track: { height: 6, borderRadius: RADIUS.round, overflow: 'hidden' },
   done: { height: 6, borderRadius: RADIUS.round },

@@ -58,7 +58,7 @@ De haut en bas :
    lit la personne, si elle a ce passage. La Bible est nommée. Sans Bible française qui ait ce passage, rien ne se montre.
 7. **« Aujourd'hui »**, ou la date du jour choisi : la messe, l'évangile, la fête ou le saint du jour, et la lectio divina. Puis « Le
    matin » ou « Le soir », avec leurs prières, et le lendemain. Rien n'y dit ce qui a été coché à l'examen. La lectio divina ne se
-   montre qu'aujourd'hui : elle suit la personne, pas le jour choisi.
+   montre qu'aujourd'hui, sous le titre de la méditation du jour, ou du passage du plan.
 
 Les premiers mots de l'introït ne sont plus à l'accueil.
 
@@ -75,7 +75,7 @@ Les premiers mots de l'introït ne sont plus à l'accueil.
 | Dire le chapelet | Accueil, « Chapelet » : il s'ouvre aux mystères du jour | 1 |
 | Lire l'évangile du jour | Accueil, « L'évangile du jour » | 1 |
 | Lire la Bible | Onglet Bible : le dernier chapitre lu | 1 |
-| Faire sa lectio du jour | Accueil, « Lectio divina », puis « Commencer » ou « Reprendre » | 2 |
+| Faire sa lectio du jour | Accueil, la ligne de la lectio, puis « Commencer » ou « Reprendre » | 2 |
 | Préparer sa confession | Découvrir, « Confession », puis « Examen de conscience » ; ou la tuile « Examen » de l'accueil | 3 ; 1 |
 | Savoir où se confesser | Découvrir, « Confession » : l'église la plus proche | 2 |
 | Reprendre après une interruption | Ouverte par son icône, l'app rouvre la messe du jour, l'heure de l'office ou le chapelet, au même endroit, si on l'a quitté depuis moins de trois heures ; une heure lue jusqu'au bout ne se rouvre pas | 0 |
@@ -276,6 +276,31 @@ avant qu'il soit prêt.
 - Quelles Bibles : celles que l'app contient. Leurs droits : [ADR 0011](decisions/0011-choix-de-la-bible-francaise.md).
 
 ## Lectio divina
+
+Deux propositions. **La lectio du jour** prie l'évangile de la messe du jour : `/lectio`, si la bibliothèque a ses méditations. **Le plan de 260
+jours** lit toute la Bible : `/lectio/plan`, par « Aller plus loin ». Sans méditations (app publique), `/lectio` ouvre le plan, comme avant.
+
+### La lectio du jour
+
+Demandée par Nadleycode le 30 décembre 2026. Les textes, leur format et leur contrôle : [lectio-du-jour.md](lectio-du-jour.md).
+
+- **L'accueil** : la gravure, le titre de la méditation, sa référence, et « Commencer », « Reprendre » ou « Relire ». Puis les cinq temps,
+  « Cette semaine » (sept jours, du lundi au dimanche ; chacun s'ouvre), et « Aller plus loin ».
+- **Lire** : l'oraison de la messe, « Je demande », puis l'évangile, dans la Bible Fillion. Toucher un verset le garde.
+- **Méditer** : trois réflexions. Pour chacune, un verset, un texte court, une parole d'un Père de l'Église, une question. En bas, « Ce que je
+  veux garder ».
+- **Prier** : le dialogue avec le Christ, les versets gardés, puis quelques prières si les mots manquent.
+- **Contempler** : le silence devant le cierge, 3, 5 ou 10 minutes, avec un seul verset.
+- **Agir** : la résolution proposée, ou la sienne. « Terminer » range la note et la résolution dans Mon cahier, et surligne les versets gardés
+  dans la Bible. Si le téléphone refuse d'écrire, la page reste et rien n'est perdu.
+- **La barre à cinq temps**, en haut, mène de l'un à l'autre. L'app fermée, la prière se rouvre au même temps.
+- **Un jour sans méditation** montre la référence de l'évangile et « Lire l'évangile ». Jamais un trou, jamais une erreur.
+- **Un jour précis** : `/lectio/jour?date=2026-12-30`.
+- La tuile de Découvrir et la ligne de l'accueil montrent le titre du jour.
+- En bas de la dernière page : « Méditation écrite pour Vigilia, à faire relire par un prêtre. » Relue, elle nomme le prêtre et la date.
+- Avec un lecteur d'écran, l'évangile se lit verset par verset, et chacun se garde d'un toucher.
+
+### Le plan de 260 jours
 
 Si l'app a une Bible en français. Une lecture de la Bible en 260 jours, sans date : « Rien ne presse ». Un jour manqué ne se dit pas.
 

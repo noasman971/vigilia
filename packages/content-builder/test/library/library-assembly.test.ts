@@ -133,6 +133,28 @@ describe('assemblage', () => {
     expect(() => assemble('private')).toThrow(/missel\/abime\.json/);
   });
 
+  test('une méditation à trous, ou qui cite un verset absent, arrête la construction ; l’ancienne bibliothèque reste', () => {
+    const before = readFileSync(assemble());
+    const reflection = {
+      ...{ verse: { chapter: 1, verse: 1 }, text: 'Inventé.', question: 'Inventé ?' },
+      father: { name: null, quote: 'Péronne', passage: { book: 'mt', chapter: 1, verse: 1 } },
+    };
+    const meditation = {
+      gospel: { book: 'mt', ranges: [{ chapter: 1, first: 1, last: 1 }] },
+      ...{ days: ['Tempora/Inventé'], title: 'Inventé', gravure: 'nuit', ask: 'Inventé.' },
+      reflections: [reflection, reflection, reflection],
+      ...{ dialogue: 'Inventé.', resolution: 'Inventé.', review: null },
+    };
+    const give = (content: unknown) =>
+      write('prieres', 'lectio.json', { documents: { 'lectio/meditations': { essai: content } } });
+    give({ ...meditation, title: ' ' });
+    expect(assemble).toThrow('lectio/meditations : forme inattendue (essai.title).');
+    // Cette bibliothèque n'a pas la Bible Fillion.
+    give(meditation);
+    expect(assemble).toThrow(/essai : mt 1, 1 n’est pas dans la Bible Fillion/);
+    expect(readFileSync(paths.publicLibrary).equals(before)).toBe(true);
+  });
+
   test('mêmes sources, mêmes octets', () => {
     const first = readFileSync(assemble());
     expect(readFileSync(assemble()).equals(first)).toBe(true);

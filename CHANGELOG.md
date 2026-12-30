@@ -22,6 +22,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **La lectio du jour** (30 décembre 2026) : prier chaque jour avec l'évangile de la messe, en cinq temps, de l'oraison à la résolution. Le
+  plan de 260 jours reste, sous « Lire toute la Bible ». Dans l'app d'essai seulement : les méditations sont d'une IA et attendent un prêtre. La
+  construction de la bibliothèque refuse une parole d'un Père qui n'est pas dans la *Chaîne d'or* mot pour mot (`docs/lectio-du-jour.md`).
 - **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905, le canon d'un paroissien de 1913 et
   le propre du *Missel des fidèles* de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3320 textes. Restent en
   latin saint Joseph au canon, ajouté en 1962, le *Communicántes* et le *Hanc ígitur* des grandes fêtes et de leurs octaves, et les fêtes
@@ -120,6 +123,7 @@ vrai téléphone.
 
 ### Corrigé
 
+- **Lectio en grand texte** : à 200 %, les noms des temps et « Commencer » ne se coupent plus, et la minuterie du silence n'est plus rognée.
 - **Texte au plus grand réglage du téléphone (200 %)**, trente et un écrans vus sur l'émulateur Android le 28 décembre 2026 : les
   cinq onglets gardent leur icône, la date garde sa marge à droite, les cartes « Prière du matin » et « Prière du soir » prennent
   toute la largeur avec leur gravure, les choix en pastilles passent à la ligne au lieu de sortir de l'écran, « 25 » ne se coupe

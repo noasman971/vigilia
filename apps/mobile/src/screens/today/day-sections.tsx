@@ -20,7 +20,7 @@ import { Touchable } from '../../ui/touchable';
 import { describeMassCount, MISSING_TITLE_TEXT } from '../calendar/day-words';
 import { ANGELUS_ADDRESS, isEvening, selectNightHour, writeHourAddress } from './day-moment';
 import { chooseDayGravure, nameDayCard } from './day-picture';
-import { useLectioSummary } from '../lectio/use-lectio';
+import { useDayLectioSummary, usePlanSummary } from '../lectio/use-lectio';
 import { nameHour } from '../office/hours';
 import { findSaintPicture } from '../saints/saint-pictures';
 import type { TodayContent } from './today-content';
@@ -101,11 +101,12 @@ export function TodaySection({ today, isToday }: TodaySectionProps) {
   );
 }
 
-/** Où en est la lectio : elle suit la personne, pas le jour choisi dans la carte. */
+/** La lectio d'aujourd'hui, sinon où en est le plan : elle suit la personne, pas le jour choisi dans la carte. */
 function LectioBand() {
   const router = useRouter();
   const ground = useSectionGround('brown');
-  const lectio = useLectioSummary();
+  const [dayLectio, plan] = [useDayLectioSummary(), usePlanSummary()];
+  const lectio = dayLectio ?? plan;
   if (lectio === null) return null;
   return (
     <View style={styles.lectio}>

@@ -1,3 +1,4 @@
+import type { Href } from 'expo-router';
 import { useCallback } from 'react';
 import { isNewLectio, LECTIO_DAYS } from '../../companion/diary';
 import { getLectioPlan } from '../../companion/lectio-plan';
@@ -7,7 +8,10 @@ import { useHasLectio } from '../../companion/use-texts';
 import type { GravureName } from '../../gravures/gravure-names';
 import { useLibrary } from '../../library/library-context';
 import type { BookId } from '../../library/library-types';
+import { useToday } from '../../liturgy/use-today';
 import { isPortrait } from '../../personal/personal-session';
+import { writeSummary } from '../day-lectio/day-lectio-words';
+import { useDayMeditations, useLectioOfDay } from '../day-lectio/use-day-lectio';
 import { nameOldPassages, namePassage, readLectioDay } from './lectio-words';
 
 /** Livre de la bibliothèque, par sa clé. */
@@ -22,11 +26,24 @@ export type LectioSummary = {
   readonly text: string;
 };
 
+/** Adresse du plan de 260 jours : l'accueil de la lectio, ou la page d'à côté quand l'app a aussi celle du jour. */
+export const usePlanAddress = (): Href => (useDayMeditations().length > 0 ? '/lectio/plan' : '/lectio');
+
+/** La lectio du jour, pour une tuile ou un bandeau : son titre, sa gravure ; `null` : cette app n'a que le plan. */
+export function useDayLectioSummary(): LectioSummary | null {
+  const lectio = useLectioOfDay(useToday());
+  if (lectio === null) return null;
+  return {
+    gravure: toGravure(lectio.meditation?.gravure ?? 'cahier', isPortrait),
+    text: writeSummary(lectio),
+  };
+}
+
 /**
- * Où en est la lectio, pour une tuile ou un bandeau ; `null` si la bibliothèque n'a pas de Bible où la lire. Le plan ne se
+ * Où en est le plan de la lectio, pour une tuile ou un bandeau ; `null` si la bibliothèque n'a pas de Bible où la lire. Le plan ne se
  * lit, ou ne se calcule, que pour une lectio en cours : ni avant le premier jour, ni après le dernier.
  */
-export function useLectioSummary(): LectioSummary | null {
+export function usePlanSummary(): LectioSummary | null {
   const library = useLibrary();
   const hasLectio = useHasLectio();
   const diary = useDiary();

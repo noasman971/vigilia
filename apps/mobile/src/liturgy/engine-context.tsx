@@ -18,10 +18,16 @@ function getEngine(content: OpenContent, people: CanonPeople): AppEngine {
   return current.engine;
 }
 
-/** Moteur en cours. À n'appeler que sous une base prête. */
-export function useEngine(): AppEngine {
+/** Moteur en cours ; `null` tant que la base n'est pas prête. */
+export function useEngineIfReady(): AppEngine | null {
   const { state } = useContentState();
   const people = useCanonPeople();
-  if (state.status !== 'ready') throw new Error('useEngine : la base de contenu n’est pas prête.');
-  return getEngine(state.content, people);
+  return state.status === 'ready' ? getEngine(state.content, people) : null;
+}
+
+/** Moteur en cours. À n'appeler que sous une base prête. */
+export function useEngine(): AppEngine {
+  const engine = useEngineIfReady();
+  if (engine === null) throw new Error('useEngine : la base de contenu n’est pas prête.');
+  return engine;
 }

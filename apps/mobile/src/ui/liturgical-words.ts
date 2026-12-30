@@ -83,3 +83,7 @@ export function formatLongDate(date: string, withYear = true): string {
   const words = [weekday, day, MONTH_NAMES[civilDate.month - 1]];
   return (withYear ? [...words, civilDate.year] : words).join(' ');
 }
+
+/** « mer » : le jour de la semaine en trois lettres, sous un quantième. */
+export const formatShortWeekday = (date: string): string =>
+  WEEKDAY_NAMES[computeDayOfWeek(parseCivilDate(date))].slice(0, 3);

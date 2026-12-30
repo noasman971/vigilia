@@ -269,6 +269,7 @@ dans la bibliothèque d'essai seulement (`-- --prive`).
 | `fond-de-carte` | Fond de la carte des églises | `licence_ouverte` |  |
 | `bible-tours` | La Sainte Bible, dite Grande Bible de Tours, d'après Scriptura et La Porte Latine | `a_clarifier` | L'accord de La Porte Latine, dont c'est l'édition numérique |
 | `lectio` | Plan de lectio divina, d'après Scriptura | `a_clarifier` | Que la phrase de Scriptura sur « les textes » vaut aussi pour ce plan. Sans lui, l'app calcule le sien |
+| `lectio-du-jour` | Méditations de l'évangile du jour, écrites par une IA, avec des paroles des Pères tirées de la *Chaîne d'or* ([lectio-du-jour.md](lectio-du-jour.md)) | `a_clarifier` | Relecture par un prêtre, une licence, et l'accord du propriétaire pour les rendre publiques |
 | `bible-vulgate` | Vulgate clémentine | `a_clarifier` | La phrase de l'auteur du fichier, à retrouver ou à demander |
 | `messe-barroux` | Missel en français, gestes et notes, d'après le missel de l'abbaye du Barroux | `a_clarifier` | L'accord écrit de l'abbaye et de l'éditeur, ou une traduction neuve relue par un prêtre |
 | `chapelet-documents` | Chapelets, documents du propriétaire : prières et passages | `a_clarifier` | La traduction des passages et des citations, l'origine des prières, l'édition française du Petit Journal |

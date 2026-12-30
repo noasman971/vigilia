@@ -53,6 +53,15 @@ export type {
   StoredDiocese,
 } from './diocese-documents.ts';
 
+export { DAY_MEDITATIONS_DOCUMENT, dayMeditationsSchema } from './day-meditations.ts';
+export type {
+  DayMeditation,
+  DayMeditations,
+  Reflection,
+  VerseExcerpt,
+  VerseRange,
+} from './day-meditations.ts';
+
 export { CALENDAR_SECTION_PATTERN } from './engine-data.ts';
 export type {
   CalendarData,

@@ -197,7 +197,13 @@ function readBibleNotes(stored: unknown) {
   return { bibleNotes, marks: countLost((stored as Readonly<BibleNotes>).marks, bibleNotes.marks) };
 }
 
-const LECTIO_RECORDS = ['read', 'kept', 'notes', 'steps'] as const satisfies readonly (keyof Lectio)[];
+const LECTIO_RECORDS = [
+  'read',
+  'kept',
+  'notes',
+  'steps',
+  'daily',
+] as const satisfies readonly (keyof Lectio)[];
 
 /** Combien d'entrées d'un objet n'ont pas pu se lire. */
 const countLostEntries = (stored: unknown, kept: object): number =>

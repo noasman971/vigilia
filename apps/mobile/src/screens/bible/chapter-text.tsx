@@ -40,7 +40,7 @@ type TextColumnProps = {
 };
 
 /** Colonne du texte : la taille du réglage, et des lignes jamais trop longues. */
-function TextColumn({ onPlace, entrance = null, children }: TextColumnProps) {
+export function TextColumn({ onPlace, entrance = null, children }: TextColumnProps) {
   const { settings } = useSettings();
   const { shape } = useAppTheme();
   const longest = resolvePrayerSize(shape, settings.prayerSize) * LONGEST_LINE;
