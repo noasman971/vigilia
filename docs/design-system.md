@@ -199,7 +199,7 @@ reproche rien.
 | Mouvement réduit | Suit le téléphone, ou le réglage de l'app ; toutes les durées tombent à zéro |
 | Gestes | Chacun a son bouton |
 | Main gauche | Le fil, le bouton des réglages de lecture et l'ordre des onglets changent de côté. Les flèches, non : celle de gauche mène toujours en arrière |
-| Lecteur d'écran | Titres navigables, signes remplacés par un mot (« Verset », « Répons »), rubriques annoncées (« Rubrique : … Texte : … »), barres jamais masquées, gravures et décor ignorés |
+| Lecteur d'écran | Une touche passe par `Touchable`, qui donne à l'iPhone des mots qu'il sait dire en français (`toReaderProps` ; [essai](etudes/essai-iphone.md)). Titres navigables, signes remplacés par un mot (« Verset », « Répons »), rubriques annoncées (« Rubrique : … Texte : … »), barres jamais masquées, gravures et décor ignorés |
 | Écran couché | Même app, dans la largeur que laissent l'encoche et les boutons. Pendant la messe, la barre de lecture et les onglets partagent une ligne ; sur deux lignes si un nom ne tient plus |
 | Téléphone tourné | La ligne lue reste à sa place, sans glisser d'un tour à l'autre |
 | Texte court | Dans une rangée, il prend la place libre, jamais une case à sa mesure : Android 15 peut y couper « Répons / bref » (`src/ui/app-text.tsx`) |

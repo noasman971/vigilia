@@ -127,6 +127,9 @@ vrai téléphone.
 
 ### Corrigé
 
+- **VoiceOver ne lit plus de mots anglais** (29 décembre 2026) : sur iPhone, React Native ajoutait « radio button, checked », « checkbox »,
+  « expanded » et « busy » aux touches de l'app. Elles se disent maintenant avec les mots d'iOS, et « ouvert » ou « fermé ». Lu sur un iPhone simulé,
+  jamais écouté sur un vrai (`docs/etudes/essai-iphone.md`).
 - **Texte au plus grand réglage du téléphone (200 %)**, trente et un écrans vus sur l'émulateur Android le 28 décembre 2026 : les
   cinq onglets gardent leur icône, la date garde sa marge à droite, les cartes « Prière du matin » et « Prière du soir » prennent
   toute la largeur avec leur gravure, les choix en pastilles passent à la ligne au lieu de sortir de l'écran, « 25 » ne se coupe
