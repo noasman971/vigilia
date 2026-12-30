@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, userEvent } from '@testing-library/react-nativ
 import { router } from 'expo-router';
 import { screen } from 'expo-router/testing-library';
 import type { ReactNode } from 'react';
-import { AccessibilityInfo, AppState, Linking, ScrollView } from 'react-native';
+import { AccessibilityInfo, AppState, Linking, ScrollView, StyleSheet } from 'react-native';
 import type { LibraryState } from '../src/library/library-types';
 import { loadBookPlace, saveBookPlace } from '../src/preferences/book-place';
 import { readBookDocument } from '../test/books/fantasy-book';
@@ -154,6 +154,24 @@ describe('la lecture', () => {
     await openApp('/livre/bateau/2.0');
     expect(screen.getByRole('header', { name: 'Partie deux' })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Appel à la terre.' })).toBeOnTheScreen();
+  });
+
+  it('un titre long comme un résumé se lit en petit, et reste un titre', async () => {
+    const long = `Où l’on voit ${'la mer et encore '.repeat(12)}le vent`;
+    const readDocument = (name: string): unknown => {
+      const document = readBookDocument(name);
+      return name === 'book/bateau'
+        ? JSON.parse(JSON.stringify(document).replace('Du vent.', long))
+        : document;
+    };
+    if (READY.status !== 'ready') throw new Error('Bibliothèque absente.');
+    mockLibrary.state = { ...READY, library: { ...READY.library, readDocument } };
+    await openApp('/livre/bateau/1.1');
+    const size = (name: string) =>
+      StyleSheet.flatten(screen.getByRole('header', { name }).props.style).fontSize;
+    const usual = size('Qu’il faut ramer.');
+    await press('Partie une, chapitre II Chapitre suivant');
+    expect(size(long)).toBeLessThan(usual);
   });
 
   it('le chapitre suivant passe d’une partie à l’autre, et le dernier n’en a pas', async () => {
