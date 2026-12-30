@@ -46,7 +46,7 @@ celles du même évangile, à tour de rôle, d'un jour à l'autre. Sans aucune, 
 Du 28 décembre 2026 au 27 décembre 2027, le moteur donne **178 évangiles différents** ; 113 ne servent qu'une fois, et Matthieu 5, 13-19 revient
 17 fois. Le Vendredi et le Samedi saints n'ont pas d'évangile à part : leur texte est dans l'office entier du jour.
 
-**Écrites** : du 28 décembre 2026 au 31 janvier 2027, 35 méditations sur 18 évangiles. Aucune n'est relue.
+**Écrites** : du 28 décembre 2026 au 28 février 2027, 61 méditations sur 40 évangiles. Aucune n'est relue.
 
 ## Le format
 
@@ -70,7 +70,7 @@ Document `lectio/meditations` de la bibliothèque : un objet, une méditation pa
 - un verset de l'évangile n'est pas dans la Bible Fillion ; celui d'une réflexion est hors de l'évangile, ou ses mots `from` et `to` ne s'y
   trouvent pas une fois et une seule ;
 - **la parole d'un Père n'est pas dans la *Chaîne d'or* mot pour mot, à la place dite, ou elle y est sous un autre nom.** « […] » marque une
-  coupe, et les morceaux doivent se suivre dans le livre. Prise au milieu d'une phrase, une parole peut commencer par une majuscule et finir
+  coupe, et les morceaux doivent se suivre dans le livre ; elle ne se met ni au début ni à la fin. Prise au milieu d'une phrase, une parole peut commencer par une majuscule et finir
   par un point que le livre n'a pas. Rien d'autre ne change.
 
 L'app relit chaque champ. Une méditation à trous est laissée de côté, et le jour propose l'évangile.
