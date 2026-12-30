@@ -1,0 +1,16 @@
+{
+  "id": "livre-hexaemeron",
+  "name": "Les Homélies sur l'Hexaéméron de saint Basile, traduction de l'abbé Auger, d'après la Bibliothek der Kirchenväter",
+  "authors": [
+    "Saint Basile le Grand, évêque de Césarée (mort vers le 1er janvier 379)",
+    "Athanase Auger, traducteur (1734-1792)",
+    "Bibliothek der Kirchenväter, université de Fribourg (fichier)"
+  ],
+  "edition": "Homélies, discours et lettres choisis de saint Basile le Grand, nouvelle édition, F. Guyot, Lyon, 1827, d’après la Bibliothek der Kirchenväter, université de Fribourg ; 9 chapitres, relevé du 30 décembre 2026, texte sha256:f80a5831201cbb475ba04dda2a20cce73bc7f6b85ab5186716e4092393cdd757.",
+  "url": "https://bkv.unifr.ch/fr/works/cpg-2835/versions/homelies-sur-lhexaemeron",
+  "license": "Texte dit libre d'emploi par la Bibliothek der Kirchenväter, qui demande d'indiquer la provenance (https://bkv.unifr.ch/fr/about/copyrights) ; traduction du domaine public. Changé ici : la forme du fichier, et 517 fautes de copie, corrigées face aux images de l'édition de 1827",
+  "rightsStatus": "libre",
+  "proof": "Œuvre : le traducteur, Athanase Auger, est mort le 7 février 1792 (Wikidata Q2868978, qui renvoie à la BnF, 118895226, et à IdRef, 026696177 ; lu le 30 décembre 2026) ; elle est libre. Fichier : la page « Copyrights » de la Bibliothek der Kirchenväter, lue le 30 décembre 2026, dit que ses textes peuvent s'employer librement et demande d'en indiquer la provenance. L'app la nomme et donne son adresse dans « À propos de ce livre ». La source n'a changé que l'orthographe du livre imprimé.",
+  "digitalFile": "77 pages de bkv.unifr.ch, une par passage numéroté, prises à dix secondes l'une de l'autre, comme son robots.txt le demande ; les images de pages, qu'il ferme aux robots, n'ont pas été prises là. Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-hexaemeron/, hors du dépôt.",
+  "note": "Lecture automatique que la source n'avait pas relue. Vigilia l'a suivie mot à mot (47 743 mots) dans deux lectures des images des pages 355 à 525 de la même édition (archive.org, homliesdiscour00basi) : aucun passage des neuf homélies ne manque, et chaque mot que les deux lectures contredisent a été corrigé, ou regardé sur l'image. La dixième homélie du livre imprimé, sur la création de l'homme, n'est pas dans la source : « À propos de ce livre » le dit. Les sommaires et les notes du traducteur ne sont pas pris."
+}

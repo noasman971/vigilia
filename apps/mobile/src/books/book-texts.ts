@@ -105,6 +105,7 @@ const UNITS: Readonly<
   chapter: { name: 'chapitre', next: 'Chapitre suivant', previous: 'Chapitre précédent' },
   section: { name: 'partie', next: 'Partie suivante', previous: 'Partie précédente' },
   letter: { name: 'lettre', next: 'Lettre suivante', previous: 'Lettre précédente' },
+  homily: { name: 'homélie', next: 'Homélie suivante', previous: 'Homélie précédente' },
 };
 
 /** « Chapitre II », « Partie 2 ». */

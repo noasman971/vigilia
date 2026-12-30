@@ -22,7 +22,7 @@ export type BookChapterEntry = {
 };
 
 /** Ce que le livre numérote ; absent : des chapitres. */
-export type BookUnit = 'chapter' | 'section' | 'letter';
+export type BookUnit = 'chapter' | 'section' | 'letter' | 'homily';
 
 export type BookPart = {
   /** « Livre premier ». */

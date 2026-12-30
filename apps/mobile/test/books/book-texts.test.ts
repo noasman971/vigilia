@@ -104,6 +104,14 @@ describe('place d’un chapitre dans son livre', () => {
     expect(nameChapter(letters, '1.2')).toBe('Lettre au large');
     expect(nameNeighbour(letters.parts[0], 'next')).toBe('Lettre suivante');
   });
+
+  it('une homélie se nomme par son numéro', () => {
+    const chapters = [{ id: '1.3', number: 'III', title: 'Sur le vent' }];
+    const parts = [{ name: 'La mer', title: '', unit: 'homily' as const, chapters }];
+    expect(nameChapter({ ...book, parts }, '1.3')).toBe('La mer, homélie III');
+    expect(nameNeighbour(parts[0], 'next')).toBe('Homélie suivante');
+    expect(nameNeighbour(parts[0], 'previous')).toBe('Homélie précédente');
+  });
 });
 
 describe('faute d’impression corrigée par la source', () => {

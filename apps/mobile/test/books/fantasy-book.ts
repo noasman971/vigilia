@@ -91,6 +91,11 @@ const LETTERS: BookDocument = {
 const SPEECHES: BookDocument = {
   ...LETTER,
   title: 'Discours',
+  corrections: Array.from({ length: 45 }, (_, index) => ({
+    copied: `vagne ${index + 1}`,
+    shown: `vague ${index + 1}`,
+    page: index + 1,
+  })),
   parts: [
     {
       ...{ name: 'Premier discours', title: '' },

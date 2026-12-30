@@ -74,7 +74,7 @@ Tailles : le texte seul, d'après le dossier.
 | 1 | Justin, les deux *Apologies* | Genoude, 1837 | Wikisource | 0,16 Mo | `licence_ouverte` ; **dans l'app** |
 | 2 | Athanase, *Vie de saint Antoine* | Arnauld d'Andilly (1589-1674), éd. 1733, langue rajeunie par un inconnu | Fribourg | 0,16 Mo | `a_clarifier` ; **dans l'app d'essai** |
 | 2 | Justin, *Dialogue avec Tryphon* | Genoude, 1838 | Wikisource | 0,42 Mo | `licence_ouverte` ; **dans l'app** |
-| 2 | Basile, *Hexaéméron* | Auger (1734-1792), éd. 1827 | Fribourg | 0,33 Mo | `libre` |
+| 2 | Basile, *Hexaéméron*, neuf homélies | Auger (1734-1792), éd. 1827 | Fribourg | 0,27 Mo | `libre` ; **dans l'app** |
 | 2 | Augustin, *Les Confessions* | Moreau (1807-1881), 1864 | Fribourg | 0,72 Mo | `libre` |
 | 3 | Irénée, *Contre les hérésies* | Genoude, 1838 | Wikisource | 1,37 Mo | `licence_ouverte` |
 | 3 | Augustin, *La Cité de Dieu* | Saisset (1814-1863), 1869 | Fribourg | 2,60 Mo | `libre` |

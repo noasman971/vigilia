@@ -6,7 +6,6 @@ import type { BookCorrection } from '@vigilia/content-schema';
 
 export const ANTONY_CORRECTIONS: readonly BookCorrection[] = [
   { copied: 'esssayer', shown: 'essayer', page: 18 },
-  { copied: 'auparavant , quelle', shown: 'auparavant, quelle', page: 19 },
   { copied: 'je fuis assuré', shown: 'je suis assuré', page: 19 },
   { copied: 'il fera très', shown: 'il sera très', page: 19 },
   { copied: 'au dessus de son mérite', shown: 'au-dessous de son mérite', page: 20 },
@@ -20,7 +19,7 @@ export const ANTONY_CORRECTIONS: readonly BookCorrection[] = [
   { copied: 's’il y eut eu en cela', shown: 's’il y eût eu en cela', page: 25 },
   { copied: 'ce remord qui', shown: 'ce remords qui', page: 26 },
   { copied: 'avez été trompé par l’esprit', shown: 'avez été trompés par l’esprit', page: 27 },
-  { copied: 'fornication » ( ).', shown: 'fornication ».', page: 27 },
+  { copied: 'fornication » ().', shown: 'fornication ».', page: 27 },
   { copied: 'nouvelles force par', shown: 'nouvelles forces par', page: 27 },
   { copied: 'mépriserai tous les ennemis', shown: 'mépriserai tous mes ennemis', page: 27 },
   { copied: 'en lui, que à la moindre', shown: 'en lui, que sur la moindre', page: 28 },
