@@ -1,4 +1,5 @@
-/** Une page à demander pour faire un livre, sur l'un des deux sites qui les portent. Pur. */
+/** Une page à demander pour faire un livre, sur l'un des trois sites qui les portent. Pur. */
+import { describeGutenbergUrl, readGutenbergPage, type GutenbergPage } from './gutenberg-page.ts';
 import {
   describeKirchenvaterUrl,
   readKirchenvaterPage,
@@ -9,16 +10,20 @@ import { describeWikisourceUrl, readWikisourcePage, type WikisourcePage } from '
 
 export { listDivisions } from './kirchenvaeter-page.ts';
 
-export type BookPage = WikisourcePage | KirchenvaterPage;
+export type BookPage = WikisourcePage | KirchenvaterPage | GutenbergPage;
 
-export type BookSite = 'wikisource' | 'kirchenvaeter';
+export type BookSite = 'wikisource' | 'kirchenvaeter' | 'gutenberg';
 
 /** Où la demander : chaque site a son rythme et sa forme de réponse. */
-export const describeRequest = (page: BookPage): { readonly site: BookSite; readonly url: string } =>
-  'division' in page
-    ? { site: 'kirchenvaeter', url: describeKirchenvaterUrl(page) }
-    : { site: 'wikisource', url: describeWikisourceUrl(page) };
+export function describeRequest(page: BookPage): { readonly site: BookSite; readonly url: string } {
+  if ('division' in page) return { site: 'kirchenvaeter', url: describeKirchenvaterUrl(page) };
+  if ('ebook' in page) return { site: 'gutenberg', url: describeGutenbergUrl(page) };
+  return { site: 'wikisource', url: describeWikisourceUrl(page) };
+}
 
 /** @throws La réponse n'est pas la page attendue. */
-export const readPage = (answer: unknown, page: BookPage): readonly SourceBlock[] =>
-  'division' in page ? readKirchenvaterPage(answer, page) : readWikisourcePage(answer, page);
+export function readPage(answer: unknown, page: BookPage): readonly SourceBlock[] {
+  if ('division' in page) return readKirchenvaterPage(answer, page);
+  if ('ebook' in page) return readGutenbergPage(answer, page);
+  return readWikisourcePage(answer, page);
+}

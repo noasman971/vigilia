@@ -1,5 +1,5 @@
 /**
- * Page de Wikisource, en alinéas. Garde chaque mot du livre et ses italiques (⟦ ⟧, comme les commentaires de la Bible) ;
+ * Page de Wikisource, ou d'un autre site qui porte un livre, en alinéas. Garde chaque mot du livre et ses italiques (⟦ ⟧, comme les commentaires de la Bible) ;
  * laisse ce qui n'est pas dans son texte : en-tête du site, numéros des pages, appels de notes et liste des notes.
  * Un mot que la page imprimée coupe garde sa coupure (`CUT`). Une balise ou un signe inconnus arrêtent tout. Pur.
  */
@@ -22,9 +22,9 @@ export const CUT = '¬';
 const VOID_TAGS: ReadonlySet<string> = new Set(['br', 'hr', 'link', 'meta']);
 const BLOCK_TAGS: ReadonlySet<string> = new Set(['p', 'div', 'h2', 'h3', 'ul', 'ol', 'li']);
 const WORD_TAGS: ReadonlySet<string> = new Set(['span', 'a', 'i', 'b', 'sup', 'abbr', 'time', 'style']);
-/** Ce que le site ajoute au texte du livre. */
+/** Ce que le site ajoute au texte du livre, et les notes, avec leurs appels. */
 const OUTSIDE_TEXT =
-  /\b(?:ws-noexport|headertemplate|pagenum|reference|references|footnote-ref|footnotes)\b/u;
+  /\b(?:ws-noexport|headertemplate|pagenum|reference|references|footnote-ref|footnotes|footnote|fnanchor)\b/u;
 
 const PAGE_NUMBER = /\bpagenum\b/u;
 /** Trait de fin de ligne, collé à la fin d'un mot. */

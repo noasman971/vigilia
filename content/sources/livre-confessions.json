@@ -1,0 +1,16 @@
+{
+  "id": "livre-confessions",
+  "name": "Les Confessions de saint Augustin, traduction de Louis Moreau, transcrite par Laurent Vogel",
+  "authors": [
+    "Saint Augustin, évêque d'Hippone (mort le 28 août 430)",
+    "Louis Moreau, traducteur (1807-1881)",
+    "Laurent Vogel (transcription, d'après les images de la Bibliothèque nationale de France)"
+  ],
+  "edition": "Les Confessions de saint Augustin, évêque d’Hippone, traduction nouvelle, Ernest Flammarion, Paris, 1914 ; 278 chapitres, relevé du 30 décembre 2026, texte sha256:b417140817afcafac48ee2bd8979b342e32491bf2fc5a18d09fe8ded1bacfbe7.",
+  "url": "https://archive.org/details/lesconfessionsde00augu_0",
+  "license": "Domaine public. Changé ici : la forme du fichier, et 38 fautes de copie, corrigées face aux images d'une autre impression du même éditeur",
+  "rightsStatus": "libre",
+  "proof": "Œuvre : le traducteur, Louis Moreau, est mort le 21 août 1881 (BnF, notice FRBNF12418798, ark:/12148/cb12418798r ; IdRef 033308705 ; lu le 30 décembre 2026) ; elle est libre. Fichier : livre n° 67320 de Project Gutenberg, publié sans droits réservés. Sa licence (1.C, lue le 30 décembre 2026) laisse prendre, changer et diffuser un livre du domaine public, sans payer, à condition d'en ôter toute mention de Project Gutenberg : l'app ne nomme donc pas ce site et mène à l'image du livre imprimé ; cette fiche et la documentation le nomment. Le dossier de départ cite deux copies de cette traduction : celle de la Bibliothek der Kirchenväter (édition de 1864) et celle-ci (1914). Celle-ci est prise : elle nomme qui l'a transcrite, et garde les alinéas, les guillemets et les sommaires du livre imprimé.",
+  "digitalFile": "Une page : https://www.gutenberg.org/cache/epub/67320/pg67320-images.html (993 Ko, prise le 30 décembre 2026 ; le robots.txt du site ne ferme que sa recherche). Commande : npm run contenu:livres. Texte : content/private/bibliotheque/livre-confessions/, hors du dépôt.",
+  "note": "Vigilia a suivi le texte mot à mot (114 000 mots) dans deux lectures des images de l'autre impression (archive.org, lesconfessionsde00augu_0, pages 42 à 392 ; Boston College la date de 1900) : aucun passage des 13 livres et de leurs 278 chapitres ne manque. Les deux impressions diffèrent par quelques centaines de mots que l'éditeur a changés : ils restent ceux de 1914. Pas pris : la vie de saint Augustin par saint Possidius, et les notes, qui ne sont que des renvois."
+}

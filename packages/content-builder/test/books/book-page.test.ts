@@ -83,3 +83,41 @@ describe('page de la Bibliothek der Kirchenväter', () => {
     );
   });
 });
+
+describe('page de Project Gutenberg', () => {
+  const page = { ebook: 12, first: 'LIVRE PREMIER', after: 'TABLE' };
+  const answer = (text: string): string =>
+    `<html><style>p { margin: 0 }</style><body><section class="pg-header"><h2>Licence</h2></section><h2>PRÉFACE</h2>
+      <p>Avis.</p><h2 class="nobreak">LIVRE PREMIER</h2>${text}<div class="chapter"></div>
+      <h2 class="nobreak">TABLE</h2><table><tr><td>Livre premier</td></tr></table></body></html>`;
+
+  it('un livre tient dans une seule page', () => {
+    expect(describeRequest(page)).toEqual({
+      site: 'gutenberg',
+      url: 'https://www.gutenberg.org/cache/epub/12/pg12-images.html',
+    });
+  });
+
+  it('garde ce qui va du premier titre à la table, sans les notes ni leurs appels', () => {
+    const call = '<a class="fnanchor pginternal" href="#Footnote_1" id="FNanchor_1">[1]</a>';
+    const note =
+      '<div class="footnote"><p><a href="#FNanchor_1" class="pginternal"><span class="label">[1]</span></a> Ps. <small>XC</small>.</p></div>';
+    expect(
+      readPage(answer(`<h3 id="c1">I<br>\nLa mer.</h3><p>Elle est\ngrande${call}.</p>${note}`), page),
+    ).toEqual([
+      heading('LIVRE PREMIER'),
+      heading('I La mer.'),
+      { kind: 'paragraph', text: 'Elle est grande.' },
+    ]);
+  });
+
+  it('refuse une page sans ses deux titres, ou qui les a deux fois', () => {
+    expect(() => readPage('<html>Erreur</html>', page)).toThrow(
+      'Livre 12 : « LIVRE PREMIER » 0 fois en titre, 1 attendue.',
+    );
+    expect(() => readPage(answer('<h2>TABLE</h2>'), page)).toThrow(
+      'Livre 12 : « TABLE » 2 fois en titre, 1 attendue.',
+    );
+    expect(() => readPage(undefined, page)).toThrow('Livre 12 : réponse illisible.');
+  });
+});
