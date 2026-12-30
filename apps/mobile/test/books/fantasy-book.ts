@@ -86,6 +86,24 @@ const LETTERS: BookDocument = {
     },
   ],
 };
+/** Deux discours, dont les chapitres n'ont qu'un numéro. */
+const SPEECHES: BookDocument = {
+  ...LETTER,
+  title: 'Discours',
+  parts: [
+    {
+      ...{ name: 'Premier discours', title: '' },
+      chapters: [
+        { id: '1.1', number: 'I', title: '', start: 'Marins, le vent' },
+        { id: '1.2', number: 'II', title: '', start: 'Le port est loin' },
+      ],
+    },
+    {
+      ...{ name: 'Second discours', title: '' },
+      chapters: [{ id: '2.1', number: 'I', title: '', start: 'Encore un mot' }],
+    },
+  ],
+};
 const OLD_FATHER = { name: 'Saint Ancien', see: 'Évêque de l’île', dates: 'mort en 40', death: 40 };
 const summarize = ({ title, author, translator, father }: BookDocument) => ({
   title,
@@ -102,6 +120,10 @@ export const FATHER_DOCUMENTS: Readonly<Record<string, unknown>> = {
     phare: { ...summarize(LETTER), title: 'Le Phare', translator: null },
     ile: { title: 'De l’île', author: OLD_FATHER.name, translator: null, father: OLD_FATHER },
   },
+  'book/discours': SPEECHES,
+  'book/discours/1.1': chapter('Marins, le vent est fort.'),
+  'book/discours/1.2': chapter('Le port est loin.'),
+  'book/discours/2.1': chapter('Encore un mot.'),
   'book/lettres': LETTERS,
   'book/lettres/1.1': chapter('Salut à l’île.'),
   'book/lettres/1.2': chapter('Salut au large.'),

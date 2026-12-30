@@ -1,6 +1,13 @@
 /** Pères de l'Église dont un livre se lit dans l'app. Dates et sièges : sources dans `docs/livres.md`, « Les Pères de l'Église ». */
 import type { ChurchFather } from '@vigilia/content-schema';
 
+export const JUSTIN_MARTYR: ChurchFather = {
+  name: 'Saint Justin',
+  see: 'Philosophe',
+  dates: 'mort martyr à Rome, vers 165',
+  death: 165,
+};
+
 export const CYPRIAN_OF_CARTHAGE: ChurchFather = {
   name: 'Saint Cyprien',
   see: 'Évêque de Carthage',

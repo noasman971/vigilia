@@ -81,3 +81,15 @@ it('« À propos » dit les fautes de copie que Vigilia a corrigées, et leur pa
   await openApp('/livre/lettre/a-propos');
   expect(screen.queryByRole('header', { name: 'Fautes de copie corrigées' })).toBeNull();
 });
+
+it('un chapitre sans titre se nomme par son numéro, et la table montre ses premiers mots', async () => {
+  await openApp('/livre/discours');
+  expect(screen.getByRole('button', { name: 'Premier discours' })).toBeOnTheScreen();
+  expect(screen.getByText('Le port est loin…')).toBeOnTheScreen();
+  await press('Chapitre II, Le port est loin…');
+  expect(screen.getAllByRole('header')).toHaveLength(1);
+  expect(screen.getByRole('header', { name: 'Premier discours, chapitre II' })).toBeOnTheScreen();
+  expect(button('Premier discours, chapitre I Chapitre précédent')).toBeOnTheScreen();
+  await press('Second discours, chapitre I Chapitre suivant');
+  expect(screen.getByRole('header', { name: 'Second discours, chapitre I' })).toBeOnTheScreen();
+});

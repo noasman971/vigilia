@@ -3,8 +3,8 @@
  * dépôt est public. L'empreinte de la recette garde les mots. Ce qui manque au livre imprimé se dit à sa place. Pur.
  */
 import type { BookChapterEntry, BookLine, BookMisprint, BookPart, BookUnit } from '@vigilia/content-schema';
-import { foldWords, joinCutWords } from './book-words.ts';
-import { listSections } from './page-sections.ts';
+import { foldWords } from './book-words.ts';
+import { listSections, writeLines } from './page-sections.ts';
 import type { SplitBook } from './split-book.ts';
 import type { SourceBlock } from './wikisource-html.ts';
 
@@ -61,10 +61,7 @@ function readHeading(heading: string, expected: number, { name, opening }: Plann
 
 function readLines(id: string, blocks: readonly SourceBlock[], { gaps, cutWords }: SectionPlan): BookLine[] {
   if (!blocks.some(({ kind }) => kind === 'paragraph')) throw new Error(`Chapitre ${id} : aucun texte.`);
-  const lines = blocks.map(({ kind, text }): BookLine => {
-    const whole = joinCutWords(id, text, cutWords);
-    return kind === 'centered' ? { centered: whole } : whole;
-  });
+  const lines = writeLines(id, blocks, cutWords);
   return gaps.filter(({ chapter }) => chapter === id).reduce<BookLine[]>(addGap, lines);
 }
 

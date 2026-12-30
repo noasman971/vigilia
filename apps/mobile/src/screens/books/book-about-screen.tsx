@@ -1,6 +1,6 @@
 import type { BookDocument } from '@vigilia/content-schema';
 import { Linking, StyleSheet, View } from 'react-native';
-import { nameHands, readBookRights } from '../../books/book-texts';
+import { describeMisprint, nameHands, readBookRights } from '../../books/book-texts';
 import { useBookLibrary } from '../../library/library-context';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -61,7 +61,7 @@ function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocum
             <PageText>
               La source a corrigé ces mots du livre imprimé. L’app montre les mots corrigés.
             </PageText>
-            <Lines lines={misprints.map(({ printed, shown }) => `« ${printed} », corrigé en « ${shown} »`)} />
+            <Lines lines={misprints.map(describeMisprint)} />
           </View>
         </>
       )}

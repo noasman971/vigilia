@@ -4,6 +4,7 @@ import type {
   BookChapterEntry,
   BookDocument,
   BookLine,
+  BookMisprint,
   BookPart,
   BookSummary,
   BookUnit,
@@ -112,6 +113,9 @@ export function nameNumber({ unit = 'chapter' }: BookPart, number: string): stri
   return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${number}`;
 }
 
+/** Titre d'un chapitre dans la table ; ses premiers mots, « Le port est loin… », si le livre ne lui en donne pas. */
+export const nameEntry = ({ title, start = '' }: BookChapterEntry): string => title || `${start}…`;
+
 /** Ce que dit la touche qui mène à un chapitre de cette partie. */
 export const nameNeighbour = (part: BookPart | undefined, side: 'next' | 'previous'): string =>
   UNITS[part?.unit ?? 'chapter'][side];
@@ -135,4 +139,19 @@ export function nameChapter(book: BookDocument, id: string): string | null {
       ? dropFinalPeriod(entry.title)
       : `${UNITS[part.unit ?? 'chapter'].name} ${entry.number}`;
   return `${part.name}, ${own}`;
+}
+
+/** Un guillemet entre guillemets ne se lirait pas : il se nomme. */
+const QUOTE_MARKS: Readonly<Record<string, string>> = {
+  '«': 'Un guillemet ouvrant',
+  '»': 'Un guillemet fermant',
+};
+const quote = (words: string): string => QUOTE_MARKS[words] ?? `« ${words} »`;
+
+/** « « vant », corrigé en « vent » », « « XII. », ajouté » : ce que la source a changé au livre imprimé. */
+export function describeMisprint({ printed, shown }: BookMisprint): string {
+  const [before, after] = [printed.trim(), shown.trim()];
+  if (before === '') return `${quote(after)}, ajouté`;
+  if (after === '') return `${quote(before)}, ôté`;
+  return `${quote(before)}, corrigé en ${quote(after)}`;
 }

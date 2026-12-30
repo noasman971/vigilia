@@ -3,8 +3,8 @@
  * nombre d'alinéas de chaque introduction : une lettre ne peut pas perdre ses premiers mots sans que tout s'arrête. Pur.
  */
 import type { BookChapterEntry, BookLine, BookMisprint } from '@vigilia/content-schema';
-import { foldWords, joinCutWords } from './book-words.ts';
-import { listSections } from './page-sections.ts';
+import { foldWords } from './book-words.ts';
+import { listSections, writeLines } from './page-sections.ts';
 import type { SplitBook } from './split-book.ts';
 import type { SourceBlock } from './wikisource-html.ts';
 
@@ -46,7 +46,7 @@ export function splitLetters(blocks: readonly SourceBlock[], plan: LettersPlan):
     const letter = written.slice(start);
     const id = `1.${index + 1}`;
     entries.push({ id, number: null, title });
-    chapters[id] = letter.map(({ text }) => joinCutWords(id, text, plan.cutWords));
+    chapters[id] = writeLines(id, letter, plan.cutWords);
     misprints.push(...letter.flatMap((block) => block.misprints ?? []));
   }
   return { parts: [{ name: plan.name, title: '', unit: 'letter', chapters: entries }], chapters, misprints };

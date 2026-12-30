@@ -15,7 +15,10 @@ export type BookChapterEntry = {
   readonly id: string;
   /** « XXIV », comme le livre l'écrit ; `null` : sans numéro. */
   readonly number: string | null;
+  /** Vide : le livre ne lui en donne pas. */
   readonly title: string;
+  /** Premiers mots d'un chapitre sans titre : la table les montre à sa place. */
+  readonly start?: string;
 };
 
 /** Ce que le livre numérote ; absent : des chapitres. */

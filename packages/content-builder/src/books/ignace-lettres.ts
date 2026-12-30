@@ -23,7 +23,12 @@ export const IGNATIUS_LETTERS: BookRecipe = {
   source: 'livre-ignace-d-antioche',
   id: 'ignace-lettres',
   pages: LETTERS,
-  digest: 'f5d6accc109b2b9b19218a63cb85081c5cbc61afd5be5689591e8eecc78329bf',
+  corrections: [
+    { copied: 'le différents', shown: 'les différents', page: 267 },
+    { copied: 'si vous viviez', shown: 'si vous vivez', page: 267 },
+    { copied: 'plutôt des bêtes', shown: 'plutôt ces bêtes', page: 272 },
+  ],
+  digest: 'e148261ea8e5f5ba5aa5744c8d45b9484088685f7b01d6bc17e8b2cd819dc35e',
   about: {
     title: 'Lettres',
     author: IGNATIUS_OF_ANTIOCH.name,

@@ -1,7 +1,7 @@
 import type { BookChapterEntry, BookDocument, BookPart } from '@vigilia/content-schema';
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { nameChapter, nameNumber } from '../../books/book-texts';
+import { nameChapter, nameEntry, nameNumber } from '../../books/book-texts';
 import { useGoBack } from '../../navigation/use-go-back';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
@@ -137,7 +137,7 @@ function PartRows({ part, isAlone, current, isInitiallyOpen, onOpen }: PartRowsP
   ));
   if (isAlone) return <View>{rows}</View>;
   return (
-    <Fold title={part.name} text={part.title} isInitiallyOpen={isInitiallyOpen}>
+    <Fold title={part.name} text={part.title || undefined} isInitiallyOpen={isInitiallyOpen}>
       {rows}
     </Fold>
   );
@@ -156,7 +156,9 @@ type ChapterRowProps = {
   readonly onPress: () => void;
 };
 
-function ChapterRow({ chapter: { number, title }, part, isFirst, isCurrent, onPress }: ChapterRowProps) {
+function ChapterRow({ chapter, part, isFirst, isCurrent, onPress }: ChapterRowProps) {
+  const { number } = chapter;
+  const title = nameEntry(chapter);
   const { colors, shape } = useAppTheme();
   const { fontSize } = resolveTypeSize('small', shape.fontScale, shape.width);
   const name = number === null ? title : `${nameNumber(part, number)}, ${title}`;

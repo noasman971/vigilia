@@ -1,4 +1,6 @@
 /** Une page de livre, rangée sous ses titres. Pur. */
+import type { BookLine } from '@vigilia/content-schema';
+import { joinCutWords } from './book-words.ts';
 import type { SourceBlock } from './wikisource-html.ts';
 
 export type PageSection = { readonly heading: string; readonly blocks: readonly SourceBlock[] };
@@ -14,3 +16,14 @@ export function listSections(blocks: readonly SourceBlock[]): readonly PageSecti
   }
   return sections;
 }
+
+/** Lignes d'un chapitre, ses mots recollés. @throws Un mot coupé que `cutWords` ne nomme pas. */
+export const writeLines = (
+  id: string,
+  blocks: readonly SourceBlock[],
+  cutWords: readonly string[],
+): BookLine[] =>
+  blocks.map(({ kind, text }) => {
+    const whole = joinCutWords(id, text, cutWords);
+    return kind === 'centered' ? { centered: whole } : whole;
+  });

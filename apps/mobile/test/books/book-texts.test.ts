@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  describeMisprint,
   findChapter,
   listBooks,
   listFathers,
@@ -102,5 +103,18 @@ describe('place d’un chapitre dans son livre', () => {
     if (letters === null) throw new Error('Recueil inventé absent.');
     expect(nameChapter(letters, '1.2')).toBe('Lettre au large');
     expect(nameNeighbour(letters.parts[0], 'next')).toBe('Lettre suivante');
+  });
+});
+
+describe('faute d’impression corrigée par la source', () => {
+  it('dit les mots imprimés et les mots corrigés', () => {
+    expect(describeMisprint({ printed: 'vant', shown: 'vent' })).toBe('« vant », corrigé en « vent »');
+  });
+
+  it('dit ce que la source ajoute ou ôte, et nomme un guillemet', () => {
+    expect(describeMisprint({ printed: '', shown: 'XII.' })).toBe('« XII. », ajouté');
+    expect(describeMisprint({ printed: 'or,', shown: '' })).toBe('« or, », ôté');
+    expect(describeMisprint({ printed: '', shown: '\u00a0»' })).toBe('Un guillemet fermant, ajouté');
+    expect(describeMisprint({ printed: '«', shown: ' ' })).toBe('Un guillemet ouvrant, ôté');
   });
 });
