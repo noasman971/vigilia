@@ -50,6 +50,15 @@ describe('livre dont le titre de chaque chapitre suit son numéro', () => {
     expect(parts[0]?.chapters[0]).toEqual({ id: '1.0', number: null, title: 'Préface' });
   });
 
+  it('nomme prologue ce que le livre appelle ainsi', () => {
+    const [first, second] = PLAN.parts;
+    if (first === undefined || second === undefined) throw new Error('Deux parties attendues.');
+    const plan = { ...PLAN, parts: [{ ...first, opening: 'PROLOGUE.' }, second] };
+    const { parts, chapters } = split(BLOCKS.with(1, heading('PROLOGUE.')), plan);
+    expect(parts[0]?.chapters[0]).toEqual({ id: '1.0', number: null, title: 'Prologue' });
+    expect(chapters['1.0']).toEqual(['Avis au marin.']);
+  });
+
   it('garde chaque alinéa, et les fautes que la source corrige, titres compris', () => {
     const { chapters, misprints } = split();
     expect(chapters).toEqual({

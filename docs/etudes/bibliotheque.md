@@ -80,7 +80,7 @@ Tailles : le texte seul, d'après le dossier.
 | 3 | Augustin, *La Cité de Dieu* | Saisset (1814-1863), 1869 | Wikisource (livres I à XI) et Fribourg (XII à XXII) | 2,60 Mo | `licence_ouverte` ; **dans l'app** |
 | 4 | Jean Chrysostome, *Du sacerdoce* | Jean-Baptiste Jeannin (mort introuvable), 1863 | Fribourg | 0,28 Mo | `a_clarifier` ; **dans l'app d'essai** |
 | 4 | Jean Chrysostome, *Homélies sur Matthieu* | sous la direction de Jeannin, 1865 | Livres-mystiques, à comparer à Fribourg | 3,28 Mo | `a_clarifier` |
-| 4 | Augustin, *De la Trinité* | Duchassaing et Devoille, 1868 | Fribourg | 1,10 Mo | `a_clarifier` |
+| 4 | Augustin, *De la Trinité* | Duchassaing (mort introuvable) et Devoille (1807-1870), 1868 | Fribourg | 1,04 Mo | `a_clarifier` ; **dans l'app d'essai** |
 | 5 | Cyrille de Jérusalem, *Catéchèses* | Faivre, 1844 | Images de pages, Internet Archive | 1,78 Mo | `a_clarifier` |
 | 5 | Grégoire le Grand, *Dialogues*, livres I à III | Henry, 1855, édition abrégée | Images de pages, Internet Archive | 0,42 Mo | `a_clarifier` |
 | 5 | *Didachè*, anonyme | Sabatier (1858-1928), 1885 | Images de pages, Internet Archive | aucun texte | `libre` |

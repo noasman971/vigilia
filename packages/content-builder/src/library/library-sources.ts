@@ -69,6 +69,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'livre-contre-les-heresies', brings: 'Contre les hérésies de saint Irénée', isBook: true },
   { id: 'livre-cite-de-dieu', brings: 'la Cité de Dieu de saint Augustin', isBook: true },
   { id: 'livre-du-sacerdoce', brings: 'Du sacerdoce de saint Jean Chrysostome', isBook: true },
+  { id: 'livre-de-la-trinite', brings: 'De la Trinité de saint Augustin', isBook: true },
   { id: 'jours', brings: 'le nom français des jours' },
   { id: 'chapelets', brings: 'les chapelets, pas à pas' },
   { id: 'chapelet-documents', brings: 'les prières du chapelet et les passages des mystères' },

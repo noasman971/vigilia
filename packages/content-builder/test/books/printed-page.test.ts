@@ -8,14 +8,19 @@ describe('restes de la page imprimée', () => {
     expect(dropPageNumbers(blocks)).toEqual([paragraph('Il est dit (Jean, XIII, 35) deux (2) fois.')]);
   });
 
-  it('recoud les alinéas que le livre ne coupe pas, sans redire le guillemet, et refuse un début absent', () => {
-    const blocks = [paragraph('Ils se dirent :'), paragraph('« Venez, bâtissons »'), paragraph('Fin.')];
-    expect(joinParagraphs(blocks, ['Venez'])).toEqual([
-      paragraph('Ils se dirent : Venez, bâtissons »'),
+  it('recoud les alinéas que le livre ne coupe pas, sans redire le guillemet de chaque ligne, et refuse un début absent', () => {
+    const blocks = [paragraph('« Venez,'), paragraph('« bâtissons »'), paragraph('Fin.')];
+    expect(joinParagraphs(blocks, ['bâtissons'])).toEqual([
+      paragraph('« Venez, bâtissons »'),
       paragraph('Fin.'),
     ]);
     expect(() => joinParagraphs(blocks, ['Absent'])).toThrow(/Absent/u);
-    expect(() => joinParagraphs(blocks, ['Ils se'])).toThrow(/Ils se/u);
+    expect(() => joinParagraphs(blocks, ['Venez'])).toThrow(/Venez/u);
+  });
+
+  it('garde le guillemet qui ouvre une citation, quand le début le dit', () => {
+    const blocks = [paragraph('Ils se dirent :'), paragraph('« Venez, bâtissons »')];
+    expect(joinParagraphs(blocks, ['« Venez'])).toEqual([paragraph('Ils se dirent : « Venez, bâtissons »')]);
   });
 });
 

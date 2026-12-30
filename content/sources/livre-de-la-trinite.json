@@ -1,0 +1,18 @@
+{
+  "id": "livre-de-la-trinite",
+  "name": "De la Trinité de saint Augustin, traduction de MM. Duchassaing et Devoille, d'après la Bibliothek der Kirchenväter",
+  "authors": [
+    "Saint Augustin, évêque d'Hippone (mort en 430)",
+    "M. Duchassaing, traducteur des livres I à V (dates inconnues)",
+    "Augustin Devoille, traducteur des livres VI à XV (5 janvier 1807 – 28 septembre 1870)",
+    "Bibliothek der Kirchenväter, université de Fribourg (fichier)"
+  ],
+  "edition": "Œuvres complètes de saint Augustin, sous la direction de M. Raulx, tome douzième, L. Guérin et Cie, Bar-le-Duc, 1868, pages 345 à 573, d’après la Bibliothek der Kirchenväter, université de Fribourg ; 226 chapitres, relevé du 30 décembre 2026, texte sha256:5e50268588ae72dfbfdb7a8e560ade633f4669f5531722ca871474b420c8cf44.",
+  "url": "https://bkv.unifr.ch/fr/works/cpl-329/versions/de-la-trinite",
+  "license": "Texte dit libre d'emploi par la Bibliothek der Kirchenväter, qui demande d'indiquer la provenance (https://bkv.unifr.ch/fr/about/copyrights). Changé ici : la forme du fichier, et 655 fautes de copie, corrigées face aux pages imprimées",
+  "rightsStatus": "a_clarifier",
+  "proof": "Fichier : la page « Copyrights » de la Bibliothek der Kirchenväter, lue le 30 décembre 2026, dit que ses textes peuvent s'employer librement et demande d'en indiquer la provenance. Traducteurs : le livre les nomme, M. Duchassaing après le livre V et M. Devoille après le livre XV. Augustin Devoille est mort le 28 septembre 1870 (IdRef 03361203X). L'édition est de 1868 (page de titre vue) : un traducteur encore vivant en 1956 aurait eu plus de cent ans.",
+  "digitalFile": "240 pages de bkv.unifr.ch, prises à dix secondes l'une de l'autre, comme son robots.txt le demande ; les images de pages viennent de Wikimedia Commons (« Augustin - Œuvres complètes, éd. Raulx, tome XII.djvu »). Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-de-la-trinite/, hors du dépôt.",
+  "toProve": "la date de mort de M. Duchassaing. IdRef (196551331) ne la donne pas (lu le 30 décembre 2026). Au propriétaire : accepter la raison tirée de la date de l'édition.",
+  "note": "Les quinze livres, sans l'avertissement ni les arguments du traducteur. La copie de Fribourg est une lecture automatique, jamais relue : elle a été comparée, mot à mot, à deux lectures des pages imprimées, ses renvois aux notes du livre, et la longueur de chaque chapitre à une traduction anglaise entière (docs/livres.md)."
+}

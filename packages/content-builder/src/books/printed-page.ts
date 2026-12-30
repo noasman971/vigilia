@@ -42,7 +42,8 @@ export function dropPageRuns(
 }
 
 /**
- * Les alinéas que la copie coupe au milieu d'une phrase ou d'une citation, là où le livre continue. Un « y est le rappel de la ligne.
+ * Les alinéas que la copie coupe au milieu d'une phrase ou d'une citation, là où le livre continue. Un « y est le rappel de la ligne ;
+ * s'il ouvre une citation, le début donné le dit : « « Venez ».
  * @param starts Débuts des alinéas à recoudre au précédent, lus face à l'image de la page.
  * @throws Un début n'est pas une fois, et une seule, en tête d'un alinéa qui en suit un autre.
  */
@@ -52,13 +53,14 @@ export function joinParagraphs(
 ): readonly SourceBlock[] {
   const read = ({ text }: SourceBlock): string => text.replace(/^«\s*/u, '');
   return starts.reduce((all, start) => {
-    const found = all.filter((block) => read(block).startsWith(start));
+    const found = all.filter((block) => read(block).startsWith(read({ kind: 'paragraph', text: start })));
     const [block] = found;
     const index = block === undefined ? 0 : all.indexOf(block);
     const before = all[index - 1];
     if (block === undefined || found.length > 1 || before?.kind !== 'paragraph')
       throw new Error(`Alinéa « ${start} » : rien à recoudre, ou plusieurs.`);
-    const joined = { ...before, text: `${before.text.trimEnd()} ${read(block)}` };
+    const kept = before.text.trimEnd();
+    const joined = { ...before, text: `${kept} ${start.startsWith('«') ? block.text : read(block)}` };
     return [...all.slice(0, index - 1), joined, ...all.slice(index + 1)];
   }, blocks);
 }

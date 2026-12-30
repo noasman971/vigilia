@@ -29,6 +29,9 @@ export type ChapterPlan = {
   readonly cutWords: readonly string[];
 };
 
+/** Ce qui peut ouvrir une partie, et son nom dans la table ; toute autre ouverture est un avant-propos. */
+const OPENINGS: Readonly<Record<string, string>> = { 'PRÉFACE.': 'Préface', 'PROLOGUE.': 'Prologue' };
+
 const END: PageSection = { heading: 'fin du texte', blocks: [] };
 
 /** Ce que le découpage a déjà lu : il prend les titres dans l'ordre et garde chaque chapitre. */
@@ -96,7 +99,8 @@ function readOpening(
   if (opening === undefined) return [];
   if (typeof opening === 'string') keep(id, take(opening, `${name} : `));
   else chapters[id] = [opening];
-  return [{ id, number: null, title: opening === 'PRÉFACE.' ? 'Préface' : 'Avant-propos' }];
+  const title = typeof opening === 'string' ? OPENINGS[opening] : undefined;
+  return [{ id, number: null, title: title ?? 'Avant-propos' }];
 }
 
 /** @throws La page n'a pas les parties et les chapitres du plan, dans l'ordre. */
