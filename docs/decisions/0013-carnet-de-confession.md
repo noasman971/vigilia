@@ -7,7 +7,8 @@
 - **27 décembre 2026, décidé par Nadleycode** : sur la branche de sa maquette, le coffre du lot C2 garde l'examen, le cahier et la date de
   confession de ses écrans, et l'effacement (section 9) est codé (ADR 0015, « Examen, cahier et date de confession »). Les points de la
   section 13 restent ouverts.
-- **29 décembre 2026** : la clé d'Android (lot C6, en partie) est codée, jamais compilée (section 12, « État des lots »).
+- **29 décembre 2026** : la clé d'Android (lot C6, en partie) est codée, compilée et essayée à l'émulateur, jamais sur un vrai téléphone
+  (section 12, « État des lots »).
 - **28 décembre 2026** : dépassé par endroits, voir l'[ADR 0016](0016-le-melange-des-deux-versions.md) et les notes de ce jour
   (menace 14, lot C7, point 13).
 - Phase : 8, « Bible, confession et bibliothèque » (spécification, sections 1, 3, 6 et 7)
@@ -17,7 +18,8 @@
   [publication.md](../publication.md)
 
 Marques : **vérifié**, lu le 25 décembre 2026 dans le code publié ou une documentation officielle (section 15) ;
-**supposé** ; **pas testé**. Rien n'a été essayé sur un téléphone. À l'émulateur : l'aller et retour du lot C2 seulement (section 12).
+**supposé** ; **pas testé**. Rien n'a été essayé sur un téléphone. À l'émulateur : l'aller et retour
+du lot C2, et la clé d'Android dans une app compilée (section 12).
 
 ## 1. En bref
 
@@ -297,9 +299,9 @@ Seul « Effacer et recommencer » efface, après confirmation. Une erreur du té
 | Événement | La clé | Les notes |
 |---|---|---|
 | Empreinte ou visage ajouté, ôté | Reste : elle n'y est pas liée | Restent |
-| Code du téléphone changé | Reste (**supposé**) | Restent |
+| Code du téléphone changé | Android : reste (essayé à l'émulateur). iOS : reste (**supposé**) | Restent |
 | Code posé après la première note, iOS | Récrite hors des sauvegardes à l'ouverture suivante ; une ancienne sauvegarde la garde | Restent |
-| Code du téléphone ôté | Android : reste (**supposé**). iOS : perdue avec le choix (b) du point 14 (vérifié) | Android : restent. iOS : perdues avec (b), sauf si le carnet est resté ouvert et qu'une note s'écrit encore : l'app rend alors la clé au trousseau |
+| Code du téléphone ôté | Android : reste (essayé à l'émulateur). iOS : perdue avec le choix (b) du point 14 (vérifié) | Android : restent. iOS : perdues avec (b), sauf si le carnet est resté ouvert et qu'une note s'écrit encore : l'app rend alors la clé au trousseau |
 | Désinstallation, Android | Perdue (vérifié) | Perdues |
 | Désinstallation, iOS | Peut rester, seule (vérifié) | Perdues |
 | « Effacer les données » de l'app, dans les réglages d'Android | Perdue | Perdues |
@@ -651,7 +653,7 @@ Ce que ce lot a trouvé, à régler plus loin :
 | Carnet écrit par une version plus récente de l'app | « Indisponible », code `NEWER_FORMAT`, sans jamais proposer d'effacer | C5 : une phrase qui dise de mettre l'app à jour ; mots à valider |
 | Un build d'iPhone sans le module du lot C6 aurait un coffre, sans cache d'écran ni exclusion des sauvegardes | Le contrat le dit ; le coffre ne le refuse pas | C5 : refuser d'ouvrir |
 
-**C6, la clé d'Android seulement : codé le 29 décembre 2026, jamais compilé ni essayé sur un téléphone.** Le cache d'écran, le champ
+**C6, la clé d'Android seulement : codé, compilé et essayé à l'émulateur le 29 décembre 2026, jamais sur un vrai téléphone.** Le cache d'écran, le champ
 discret et l'exclusion des sauvegardes d'iOS, du même lot, ne sont pas commencés.
 
 | Fichier | Rôle |
@@ -679,24 +681,35 @@ discret et l'exclusion des sauvegardes d'iOS, du même lot, ne sont pas commenc�
   en clair dans les préférences, et « Effacer mes données » dirait effacé un coffre toujours là. L'effacement ôte alors les fichiers, et
   répond « pas fini » : la clé attend un build qui sache la détruire.
 - **Anciennes notes en clair** : `companion/diary-store.ts` les passe au coffre, sans changement. Essayé avec un faux Keystore et
-  des préférences en mémoire : notes relues, plus rien en clair dans la valeur gardée. Ce qu'il en reste dans les fichiers de la vraie
-  base des préférences et dans son journal, seul l'essai 3 le dira ; coupure à chaque étape de la première écriture, et panne : l'ancienne copie reste, et passe ensuite.
+  des préférences en mémoire : notes relues, plus rien en clair dans la valeur gardée ; coupure à chaque étape de la première écriture, et
+  panne : l'ancienne copie reste, et passe ensuite. Dans les fichiers de la vraie base des préférences, il n'en reste rien (essai 3).
 - **Ce que les tests ne voient pas** : la CI ne compile pas ce module. Ceux de Node emploient un faux Keystore, et `device-guard.test.ts` ne
   fait que lire le code Kotlin et vérifier qu'Expo le trouve.
 
-**À faire avant de dire « chiffré » sur Android**, sur un téléphone ou l'émulateur, avec une phrase inventée :
+**Essais sur une app Android compilée : faits le 29 décembre 2026, à l'émulateur seulement ; aucun vrai téléphone.** Émulateur « Android SDK
+built for arm64 », sur un Mac M1 : Android 16 (API 36, `BE2A.250530.026.D1`) et Android 11 (API 30, `RSR1.210722.013.A4`), images AOSP,
+sans Google. App « release » de Gradle, code raccourci par R8, textes publics seulement. L'app d'avant (`6398376`, sans le module) et
+celle d'après (`c1a2d61`) ont la même signature. Phrases inventées ; fichiers lus en root.
 
-| N° | Essai | État |
+| N° | Essai | Résultat |
 |---|---|---|
-| 1 | Écrire, arrêt forcé, rouvrir : la phrase est là | Pas fait |
-| 2 | Copier les fichiers de l'app : la phrase n'est nulle part (E2) | Pas fait ; l'outil est prêt |
-| 3 | Installer par-dessus une version qui gardait tout en clair | Pas fait |
-| 4 | Désinstaller, réinstaller, remettre l'ancien `vault.db` (E3) | Pas fait |
-| 5 | « Effacer mes données », puis remettre l'ancien `vault.db` (E7, E8b) | Pas fait |
-| 6 | Arrêter l'app pendant une écriture, puis pendant un effacement (E10) | Pas fait |
-| 7 | Ajouter une empreinte, changer le code, redémarrer | Pas fait |
-| 8 | Essai 1 en Release, et sur Android 11 ou plus ancien | Pas fait |
-| — | Manifeste fusionné par Gradle, avant et après : aucune permission de plus | Pas fait |
+| 1 | Écrire, arrêt forcé, rouvrir | **Passé**, Android 16 et 11 : la phrase est là. De même en « debug », sous Android 16, avec l'essai 2 |
+| 2 | Copier tous les fichiers de l'app (E2) | **Passé**, Android 16 et 11 : ni la phrase ni la clé dans aucun fichier, préférences comprises. Bloc de 4 124 octets, soit 4 096 et 28. Contrôle : la même recherche trouve la phrase, cachée exprès en hexadécimal. Le journal du téléphone n'a pas la phrase (Android 16) |
+| 3 | Installer par-dessus l'app qui gardait tout en clair | **Passé**. Android 16 : trois notes, une faute, son nombre et la date de confession sont là, et encore après un autre arrêt (faute et date posées dans la base de l'ancienne app, qui les montrait : l'examen n'est pas dans les textes publics). Android 11 : deux notes. Avant, la phrase se lisait telle quelle dans la base des préférences : c'est le contrôle. Après, plus rien n'en reste dans aucun fichier. App tuée pendant ce passage, 27 fois sous Android 16 et 6 sous Android 11, dont 15 quand le coffre était commencé et l'ancienne copie encore en clair : tout est passé à l'ouverture suivante |
+| 4 | Désinstaller, réinstaller, remettre l'ancien `vault.db` (E3, E8a) | **Passé**, Android 16 et 11 : « Examen et cahier illisibles ». Android 16 : lire et « Réessayer » ne changent pas un octet du fichier ; « Repartir de zéro » l'efface, et une note neuve se garde. Contrôle, sans désinstaller : le même fichier, ôté puis remis, s'ouvre |
+| 5 | « Effacer mes données », puis remettre l'ancien `vault.db` (E7, E8b) | **Passé**, Android 16 et 11 : plus de dossier `vault`, phrase nulle part. L'ancien fichier remis ne s'ouvre pas |
+| 6 | Tuer l'app (`kill -9`) pendant une écriture, puis pendant un effacement (E10) | **Passé**. Android 16 : 20 écritures coupées, dont 4 en pleine transaction, 9 premières notes et 8 effacements. Android 11 : 11 écritures, dont 4 en pleine transaction ; pas d'effacement coupé. La note coupée est gardée, ou absente ; les autres sont toutes là. Effacement coupé : tout est encore là, ou l'app le finit à l'ouverture suivante. **Pas essayé** : un téléphone qui s'éteint d'un coup |
+| 7 | Code posé, empreinte ajoutée, code changé, redémarrage, code ôté | **Passé**, Android 16 : les notes sont là à chaque étape, et une note écrite après le redémarrage se garde. Android 11 : de même, sans l'empreinte. **Pas essayé** : le visage |
+| 8 | Essai 1 en « release », et sur un vieil Android | **Passé** : les essais 1 à 7 sont en « release » ; ce qui est fait sous Android 11 est dit à chaque ligne |
+| — | Manifeste fusionné par Gradle, avant et après | **Identique**, permissions comprises. `allowBackup` à `false`, règles de transfert présentes, app non « debuggable » |
+
+- En plus : un `vault.db` emballé par une autre clé du Keystore est refusé, et dit illisible. Le code de refus du module survit donc à R8.
+- **Pas prouvé** : un vrai téléphone, dont la puce de sécurité peut répondre autrement qu'un émulateur ; une vraie panne du Keystore ; Android 7
+  à 10 et 12 à 15 ; une grande mise à jour du système ; le transfert entre deux téléphones (E9).
+- **Deux pièges de ces essais.** Un fichier remis en root doit reprendre l'étiquette SELinux du dossier (`chcon`), sinon l'app ne peut pas le
+  lire, et l'essai dit « fermés » au lieu d'« illisibles ». `uiautomator` ne voit que l'écran : compter les notes en faisant défiler.
+- La CI ne compile pas ce module : refaire ces essais quand il change, et à chaque montée du SDK.
+
 
 - `package.json` et `app.json` servent à T, C2 et C4 : ces lots ne se font jamais en même temps.
 - Relecture : **deux angles** pour C2, C3, C4 et C6 (cryptographie et vie privée) ; un tour ailleurs.
@@ -737,7 +750,7 @@ téléchargés (lot C0, section 12).
 **Pas prouvé**
 - Tout le comportement sur un vrai téléphone. Le lot T n'est prouvé que sur ses fichiers, le lot C1 que par des fonctions pures. Le
   lot C2 a passé son aller et retour à l'émulateur, dans Expo Go ; rien sur iPhone, où la clé ne tient qu'à des tests simulés.
-- Le module Android de la clé : il est écrit, jamais compilé ; la fréquence des pannes du Keystore n'est pas connue.
+- Le module Android de la clé, hors de l'émulateur (section 12) ; la fréquence des pannes du Keystore n'est pas connue.
 - Que lâcher la clé native efface sa mémoire : le système la reprend, rien ne dit qu'il la remet à zéro.
 - Le cache d'iOS posé avant l'image que prend le système.
 - Le respect, par chaque clavier, de la demande de ne pas apprendre.

@@ -85,7 +85,7 @@ class DeviceGuardModule : Module() {
     else -> throw DeviceGuardFailure()
   }
 
-  /** Liée ni à l'empreinte, ni au visage, ni au code : en ajouter ou en changer ne doit pas la détruire. À essayer. */
+  /** Liée ni à l'empreinte, ni au visage, ni au code : en ajouter ou en changer ne la détruit pas (ADR 0013, section 12). */
   private fun createKey(): SecretKey {
     val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, PROVIDER)
     generator.init(

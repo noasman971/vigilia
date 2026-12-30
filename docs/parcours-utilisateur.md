@@ -300,8 +300,8 @@ Depuis Découvrir, Moi (le cahier et le rappel) et la tuile « Examen ».
   vous avez choisi ». **Précis**, il nomme la confession, et l'église la plus proche si un lieu a été choisi. L'écran montre d'avance
   ce que le téléphone affichera.
 
-L'examen, le cahier et la date de la dernière confession vont dans un coffre chiffré ([vie-privee.md](vie-privee.md)). Sur Android, il
-est codé, pas encore essayé sur un téléphone. Une app qui n'a pas de quoi garder la clé dit, quand on ouvre l'examen ou le cahier, qu'ils
+L'examen, le cahier et la date de la dernière confession vont dans un coffre chiffré ([vie-privee.md](vie-privee.md)). Sur une app
+Android compilée, il est essayé à l'émulateur seulement. Une app qui n'a pas de quoi garder la clé dit, quand on ouvre l'examen ou le cahier, qu'ils
 ne sont pas chiffrés. Pas encore de verrou.
 
 ## Où se confesser
@@ -500,5 +500,6 @@ les « séries à ne pas casser » (question plus bas).
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), 1.1).
 - Phase 6 : vingt et un points, chacun avec deux options et une recommandation
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11). Le premier : le texte de l'Angélus.
-- Phase 8, confession : l'examen, le cahier et le rappel sont là ; le verrou reste à faire, et le coffre d'Android à essayer. Dix-huit points
+- Phase 8, confession : l'examen, le cahier et le rappel sont là ; le verrou reste à faire, et le coffre d'Android à essayer sur un vrai
+  téléphone. Dix-huit points
   ([ADR 0013](decisions/0013-carnet-de-confession.md), sections 8 et 13).

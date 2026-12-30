@@ -42,6 +42,7 @@ content/build/
 dist/
 /apps/*/build/
 /packages/*/build/
+/apps/mobile/modules/*/android/build/
 .expo/
 web-build/
 coverage/

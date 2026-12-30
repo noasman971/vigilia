@@ -21,7 +21,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Angélus et *Regina cæli* | Une seule page : celui du jour, l'autre à une touche. Le texte de l'Angélus manque à la base : sans la bibliothèque, le *Regina cæli* seul, sans choix |
 | Neuvaines | Une fête à venir, transfert compris, ou aucune ; les prières de chaque jour. L'écran dit le jour, d'après la date. Trois au plus ; finie, une neuvaine s'efface |
 | Lectio divina | La Bible en 260 jours, en quatre temps : lire, méditer, prier, contempler. Le plan de la bibliothèque, sinon celui que l'app calcule. Demande une Bible en français |
-| Confession | L'examen de conscience (avec la bibliothèque), « Se confesser pas à pas », le cahier, le rappel. L'examen, le cahier et la date de la dernière confession sont chiffrés ; pas prouvé sur une app Android compilée ([vie-privee.md](../../docs/vie-privee.md)) |
+| Confession | L'examen de conscience (avec la bibliothèque), « Se confesser pas à pas », le cahier, le rappel. L'examen, le cahier et la date de la dernière confession sont chiffrés ; sur une app Android compilée, essayé à l'émulateur seulement ([vie-privee.md](../../docs/vie-privee.md)) |
 | Où se confesser | Les églises proches et leurs horaires, un filtre pour la messe traditionnelle ([eglises.md](../../docs/eglises.md)). Avec la bibliothèque ; sans fond de carte aujourd'hui, donc la liste seule |
 | Livres, Les saints | L'étagère des livres et les vies de saints. Avec la bibliothèque |
 | Réglages | Lumière, texte, langue, messe, chapelet, confort, noms du pape et de l'évêque, diocèse ([dioceses.md](../../docs/dioceses.md)), sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer. Un réglage dont les textes manquent ne se montre pas |
@@ -41,7 +41,6 @@ Le design : [design-system.md](../../docs/design-system.md), [ADR 0015](../../do
 | Gestes de la messe, consignes du servant | 7 | Rien : ces réglages ne se montrent que si la bibliothèque a le missel. Son accord est à demander |
 | Français des heures | 7 | Rien |
 | Verrou du cahier, contenu caché dans l'aperçu des apps | 8 | Rien |
-| Coffre d'une app Android compilée | 8 | Codé (`modules/device-guard`), jamais compilé ni essayé ([vie-privee.md](../../docs/vie-privee.md)) |
 
 Un texte absent s'affiche absent. L'app n'en invente aucun.
 
@@ -153,6 +152,17 @@ sauvegardes et des transferts d'Android ; il reste le premier de la liste d'`app
 
 `modules/device-guard` est un module natif à nous, en Kotlin, pour Android seulement et sans aucune permission : une clé du Keystore, qui
 n'en sort pas, emballe celle du coffre. `npx expo run:android` le trouve seul. Expo Go ne l'a pas, et s'ouvre quand même.
+
+**Compiler l'app Android** (fait sur un Mac M1, le 29 décembre 2026 : JDK 17, plateforme 37.0, build-tools 36.0.0 et 37.0.0, NDK 27.1.12297006,
+CMake 3.22.1 ; `JAVA_HOME` et `ANDROID_HOME` les désignent). Compter 15 Go libres, et une demi-heure la première fois. Depuis `apps/mobile` :
+
+- `npx expo run:android` : app de développement, sur l'émulateur ou le téléphone branché (**pas essayé** : l'émulateur d'essai n'a reçu que
+  des apps compilées par Gradle) ;
+- `npx expo prebuild -p android --no-install`, puis, dans `android/`, `./gradlew :app:assembleRelease
+  -PreactNativeArchitectures=arm64-v8a` : app « release », sans Metro, signée par la clé d'essai de React Native. Jamais pour un store.
+
+Expo crée `android/`, que Git ignore, et change deux lignes de `package.json` (« android » et « ios ») : ne pas les committer. La CI ne
+compile pas l'app : un changement de `modules/device-guard` se compile et s'essaie à la main (ADR 0013, section 12, « État des lots »).
 
 Relire le manifeste sans compiler : copier l'app hors du dépôt, puis, depuis cette copie, `node ../node_modules/expo/bin/cli prebuild
 --platform android --no-install`, avec `EXPO_OFFLINE=1` et `EXPO_NO_TELEMETRY=1`. Sous Windows, `node_modules` se place **à côté** de
@@ -335,5 +345,6 @@ introuvable ; 1, trouvé ; 2, la recherche ne prouve rien. Jamais avec de vraies
 
 - **Vérifié le 3 décembre 2026** : l'app vide de la phase 0 s'ouvre dans Expo Go **58.0.6** sur l'AVD `Pixel_9`
   (Android 16). Expo Go venait de sa publication officielle (`github.com/expo/expo-go-releases`), SHA-256 contrôlé.
-- **Pas testé** : iOS (le poste de développement est sous Windows), un build hors d'Expo Go, le manifeste Android
-  final ([vie-privee.md](../../docs/vie-privee.md)).
+- **Vérifié le 29 décembre 2026** : l'app compilée par Gradle, « release », s'ouvre et garde l'examen et le cahier chiffrés à l'émulateur,
+  sous Android 16 et 11 ; son manifeste est relu ([ADR 0013](../../docs/decisions/0013-carnet-de-confession.md), section 12).
+- **Pas testé** : iOS (le poste de développement est sous Windows) ; une app Android compilée, sur un vrai téléphone.

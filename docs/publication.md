@@ -9,8 +9,8 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 | Étape | Outil | État |
 |---|---|---|
 | Développement | Expo Go (SDK 58) : `npm run android -w @vigilia/mobile` | **Vérifié le 3 décembre 2026**, avec l'app vide de la phase 0 : ouverte dans Expo Go 58.0.6 sur l'AVD `Pixel_9` (Android 16). Bundle Android produit par `npx expo export --platform android`. L'app de la phase 3 : [README de l'app](../apps/mobile/README.md) |
-| Build de développement | `expo-dev-client`, par EAS Build ou `npx expo run:android` | À venir, dès qu'un module natif absent d'Expo Go arrive |
-| Android local | Gradle, avec `JAVA_HOME` sur un JDK 17 ou plus | Sur la machine actuelle, `java` du PATH est une 1.8 : `JAVA_HOME` doit pointer vers un JDK récent |
+| Build de développement | `expo-dev-client`, par EAS Build ou `npx expo run:android` | À venir : `modules/device-guard` est absent d'Expo Go. En attendant, Gradle (ligne suivante) |
+| Android local | Gradle, avec `JAVA_HOME` sur un JDK 17 ou plus | **Fait le 29 décembre 2026** sur un Mac M1, « debug » et « release », pour l'émulateur ; signé par la clé d'essai, donc pas pour un store ([README de l'app](../apps/mobile/README.md)). Sur le poste Windows, `java` du PATH est une 1.8 : `JAVA_HOME` doit pointer vers un JDK récent |
 | iOS | EAS Build, dans le cloud (pas de Mac) | Demande un compte Apple Developer. **iOS n'est pas testé** |
 | Site | Astro, statique | Phase 11 |
 
@@ -65,11 +65,12 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 ### Vie privée et dons
 
 - [ ] Page de confidentialité relue par une personne compétente (voir [vie-privee.md](vie-privee.md)).
-- [ ] **Avant tout build Android diffusé** : le module qui garde la clé du coffre (ADR 0013, lot C6, `device-guard`), compilé, puis essayé.
-      Il est **codé, jamais compilé**. Sans lui, l'examen, le cahier et la date de confession restent en clair dans les préférences. À faire :
-      les huit essais de l'« État des lots » de l'ADR 0013, dont la mise à jour d'une app qui avait des notes en clair, en Release, et sur
-      Android 11 ou plus ancien ; et le manifeste comparé avant et après, sans permission de plus.
-- [ ] **Coffre essayé sur de vrais téléphones** : iPhone avec et sans code, nouvel iPhone, effacement.
+- [x] **Module qui garde la clé du coffre sur Android** (ADR 0013, lot C6, `device-guard`) : compilé, et essayé à l'émulateur sous Android 16
+      et 11, le 29 décembre 2026 ; manifeste identique avant et après, sans permission de plus. Sans lui, l'examen, le cahier et la date de
+      confession restent en clair dans les préférences. La CI ne le compile pas : refaire les essais de l'« État des lots » de l'ADR 0013 quand
+      il change, et à chaque montée du SDK.
+- [ ] **Coffre essayé sur de vrais téléphones** : iPhone avec et sans code, nouvel iPhone, effacement ; et, avant tout build Android diffusé,
+      les huit essais de l'ADR 0013 sur au moins un vrai téléphone Android.
 - [ ] **Horaires de Confessio** : l'app appelle `confessio.fr`, qui voit l'adresse IP. À dire dans la page de confidentialité et dans les
       formulaires des stores.
 - [ ] **Firebase**, venu avec `expo-notifications` : capture du réseau faite, choix confirmé par le propriétaire
