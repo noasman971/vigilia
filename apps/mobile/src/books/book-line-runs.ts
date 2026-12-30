@@ -18,7 +18,16 @@ function splitItalics(text: string): PrayerRun[] {
 }
 
 export function describeLine(line: BookLine): LineRuns {
-  if (typeof line !== 'string') return { isCentered: true, runs: splitItalics(line.centered) };
+  if (typeof line !== 'string') {
+    // Ces mots sont de l'app, non du livre : en rouge, comme une rubrique.
+    if ('missing' in line) {
+      return {
+        isCentered: true,
+        runs: [{ text: line.missing, face: RUN_STYLES.caption.face, tone: 'rubric' }],
+      };
+    }
+    return { isCentered: true, runs: splitItalics(line.centered) };
+  }
   const number = NUMBER.exec(line)?.[0] ?? '';
   const text = splitItalics(line.slice(number.length));
   return {

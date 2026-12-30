@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { describeLine } from '../../src/books/book-line-runs.ts';
+import { RUN_STYLES } from '../../src/prayer-text/runs.ts';
 
 const text = (line: Parameters<typeof describeLine>[0]) =>
   describeLine(line).runs.map(
@@ -22,6 +23,13 @@ describe('ligne d’un livre', () => {
   it('une date ou un mot au début n’est pas un numéro', () => {
     expect(text('Il y a 3 jours.')).toEqual([':Il y a 3 jours.']);
     expect(text('Ici.')).toEqual([':Ici.']);
+  });
+
+  it('un passage que l’édition n’a pas se dit en rouge : ces mots ne sont pas du livre', () => {
+    expect(describeLine({ missing: 'Il manque une page.' })).toEqual({
+      isCentered: true,
+      runs: [{ text: 'Il manque une page.', face: RUN_STYLES.caption.face, tone: 'rubric' }],
+    });
   });
 
   it('une ligne du milieu le reste', () => {

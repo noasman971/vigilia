@@ -19,7 +19,7 @@ const CLOSE = '⟧';
 /** Place où la page imprimée coupe un mot : la source y laisse le trait de fin de ligne. `split-book.ts` le recolle. */
 export const CUT = '¬';
 
-const VOID_TAGS: ReadonlySet<string> = new Set(['br', 'link', 'meta']);
+const VOID_TAGS: ReadonlySet<string> = new Set(['br', 'hr', 'link', 'meta']);
 const BLOCK_TAGS: ReadonlySet<string> = new Set(['p', 'div', 'h2', 'h3', 'ul', 'ol', 'li']);
 const WORD_TAGS: ReadonlySet<string> = new Set(['span', 'a', 'i', 'b', 'sup', 'abbr', 'time', 'style']);
 /** Ce que le site ajoute au texte du livre. */
@@ -32,7 +32,8 @@ const LINE_END_HYPHEN = /(?<=\p{L})-\s*$/u;
 const NAMED_SIGNS: Readonly<Record<string, string>> = { amp: '&', lt: '<', gt: '>', quot: '"' };
 
 function readSign(sign: string): string {
-  const code = /^&#(\d+);$/u.exec(sign)?.[1];
+  // « &#160; », ou « &#xa0; » : `Number` lit « 0xa0 ».
+  const code = /^&#(\d+|x[\da-f]+);$/iu.exec(sign)?.[1]?.replace(/^x/iu, '0x');
   const read = code === undefined ? NAMED_SIGNS[sign.slice(1, -1)] : String.fromCodePoint(Number(code));
   if (read === undefined) throw new Error(`Signe inconnu : ${sign}`);
   return read;
@@ -101,6 +102,7 @@ class PageReader {
   open(name: string, attributes: string): void {
     if (!this.#isKnown(name)) return;
     if (name === 'br') this.add(' ');
+    if (name === 'hr') this.endBlock();
     if (VOID_TAGS.has(name)) return;
     if (BLOCK_TAGS.has(name)) this.endBlock();
     if (this.#from !== undefined && readAttribute(attributes, 'id') === this.#from) this.hasStarted = true;

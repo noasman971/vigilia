@@ -3,7 +3,8 @@
  * chapitres, titres face à la table imprimée, numéros des alinéas, fin marquée du texte. Un écart arrête tout. Pur.
  */
 import type { BookChapterEntry, BookLine, BookMisprint, BookPart } from '@vigilia/content-schema';
-import { CUT, type SourceBlock } from './wikisource-html.ts';
+import { foldWords, joinCutWords } from './book-words.ts';
+import type { SourceBlock } from './wikisource-html.ts';
 
 export type BookPlan = {
   readonly parts: readonly {
@@ -54,17 +55,6 @@ function writeRoman(value: number): string {
   return roman;
 }
 
-/** Les mots seuls : ni majuscules, ni accents, que l'imprimeur omet sur une majuscule, ni ponctuation. */
-const foldWords = (text: string): string =>
-  text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/œ/gu, 'oe')
-    .replace(/æ/gu, 'ae')
-    .replace(/[^a-z0-9]+/gu, ' ')
-    .trim();
-
 const NUMBERED_HEADING = /^CHAPITRE (PREMIER|[IVXLC]+)\s?\.?$/u;
 const TABLE_ENTRY = /^CHAP\.\s?([IVXLC]+)\s?[.,:]\s?(?:—\s?)?(.+)$/iu;
 /** « 1. » ; le livre imprime parfois « 4 », « 2, » ou « I. ». */
@@ -113,16 +103,6 @@ function checkNumbering(id: string, lines: readonly BookLine[], { numbering }: B
   }
 }
 
-const CUT_WORD = new RegExp(`(\\p{L}+)${CUT}(\\p{L}+)`, 'gu');
-
-/** Recolle les mots coupés. @throws Le plan n'en nomme pas un. */
-const joinCutWords = (id: string, text: string, { cutWords }: BookPlan): string =>
-  text.replace(CUT_WORD, (_, start: string, end: string) => {
-    const word = [start + end, `${start}-${end}`].find((whole) => cutWords.includes(whole));
-    if (word !== undefined) return word;
-    throw new Error(`Chapitre ${id} : mot coupé par la page, « ${start}- ${end} », absent du plan.`);
-  });
-
 /** Texte d'un chapitre, sans son titre ni ce qui suit la fin du texte. */
 function readChapter(id: string, blocks: readonly SourceBlock[], plan: BookPlan) {
   const end = blocks.findIndex(({ kind, text }) => kind === 'centered' && plan.endOfText.test(text));
@@ -130,7 +110,7 @@ function readChapter(id: string, blocks: readonly SourceBlock[], plan: BookPlan)
   const kept = blocks.slice(0, end);
   if (!kept.some(({ kind }) => kind === 'paragraph')) throw new Error(`Chapitre ${id} : aucun texte.`);
   const lines = kept.map(({ kind, text }): BookLine => {
-    const whole = joinCutWords(id, text, plan);
+    const whole = joinCutWords(id, text, plan.cutWords);
     return kind === 'centered' ? { centered: whole } : whole;
   });
   checkNumbering(id, lines, plan);

@@ -2,8 +2,8 @@
 import { createHash } from 'node:crypto';
 import type { BookChapterDocument, BookDocument, BookSummary } from '@vigilia/content-schema';
 import * as z from 'zod';
-import { splitBook, type BookPlan } from './split-book.ts';
-import { readBlocks } from './wikisource-html.ts';
+import type { SplitBook } from './split-book.ts';
+import { readBlocks, type SourceBlock } from './wikisource-html.ts';
 
 export type BookRecipe = {
   /** Sa source : sa fiche, et son dossier dans la bibliothèque. */
@@ -16,8 +16,9 @@ export type BookRecipe = {
   readonly start: string;
   /** Empreinte du texte contrôlé : Wikisource se modifie, et rien n'entre dans l'app sans qu'on l'ait vu. */
   readonly digest: string;
-  readonly about: Pick<BookDocument, 'title' | 'author' | 'translator' | 'edition' | 'url' | 'leftOut'>;
-  readonly plan: BookPlan;
+  readonly about: Omit<BookDocument, 'date' | 'misprints' | 'parts'>;
+  /** Découpe la page en parties et en chapitres. @throws Ce n'est pas le livre attendu. */
+  readonly split: (blocks: readonly SourceBlock[]) => SplitBook;
 };
 
 export type BuiltBook = {
@@ -34,18 +35,18 @@ const VALIDATED = /class="ws-progress">V</u;
 
 /**
  * @param date Jour de la demande, « 2026-12-29 ».
- * @throws Réponse d'une autre forme, page non validée, livre qui n'est pas celui que le plan décrit.
+ * @throws Réponse d'une autre forme, page non validée, livre qui n'est pas celui que la recette décrit.
  */
-export function buildBook(answer: unknown, { id, start, about, plan }: BookRecipe, date: string): BuiltBook {
+export function buildBook(answer: unknown, { id, start, about, split }: BookRecipe, date: string): BuiltBook {
   const read = answerSchema.safeParse(answer);
   if (!read.success) throw new Error('Réponse de Wikisource illisible.');
   const { text } = read.data.parse;
   if (!VALIDATED.test(text)) throw new Error('Cette page de Wikisource n’est pas validée.');
-  const { parts, chapters, misprints } = splitBook(readBlocks(text, start), plan);
+  const { parts, chapters, misprints } = split(readBlocks(text, start));
   const name = `book/${id}`;
-  const { title, author, translator } = about;
+  const { title, author, translator, father } = about;
   return {
-    parts: { books: { [id]: { title, author, translator } } },
+    parts: { books: { [id]: { title, author, translator, ...(father && { father }) } } },
     documents: {
       [name]: { ...about, date, misprints, parts },
       ...Object.fromEntries(

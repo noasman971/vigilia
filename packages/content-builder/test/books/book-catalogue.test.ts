@@ -1,7 +1,8 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isPublishableRightsStatus } from '@vigilia/content-schema';
-import { BOOKS } from '../../src/books/book-catalogue.ts';
+import { BOOKS, chooseBooks } from '../../src/books/book-catalogue.ts';
+import { describeAddresses } from '../../src/books/wikisource-address.ts';
 import { LIBRARY_SOURCES } from '../../src/library/library-sources.ts';
 import { claimDocument } from '../../src/library/stored-sources.ts';
 import { DEFAULT_CONTENT_PATHS } from '../../src/paths.ts';
@@ -16,6 +17,27 @@ describe('catalogue des livres', () => {
     expect(LIBRARY_SOURCES.find(({ id }) => id === source)).toBeDefined();
     expect(LIBRARY_SOURCES.find(({ id }) => id === source)?.isVersioned).toBeUndefined();
     expect(digest).toMatch(/^[0-9a-f]{64}$/u);
+  });
+
+  it('nomme les livres à prendre, ou les prend tous', () => {
+    expect(chooseBooks([])).toBe(BOOKS);
+    expect(chooseBooks(['imitation']).map(({ id }) => id)).toEqual(['imitation']);
+    expect(() => chooseBooks(['bateau'])).toThrow('Livre inconnu : bateau. Livres connus : imitation');
+  });
+
+  it('un livre a son nom, son dossier et son adresse à lui', () => {
+    for (const read of [({ id }) => id, ({ source }) => source, ({ page }) => page] satisfies ((
+      book: (typeof BOOKS)[number],
+    ) => string)[]) {
+      expect(new Set(BOOKS.map(read)).size).toBe(BOOKS.length);
+    }
+  });
+
+  it('mène à la page de Wikisource et à son historique', () => {
+    expect(describeAddresses('Le Bateau/Tome 1 (é)')).toEqual({
+      url: 'https://fr.wikisource.org/wiki/Le_Bateau/Tome_1_(é)',
+      history: 'https://fr.wikisource.org/w/index.php?title=Le+Bateau%2FTome+1+%28%C3%A9%29&action=history',
+    });
   });
 
   it('un livre compte pour un document dans la liste des sources, quel que soit son nombre de chapitres', () => {

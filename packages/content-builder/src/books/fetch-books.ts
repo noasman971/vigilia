@@ -1,4 +1,4 @@
-// Script « contenu:livres » : npm run contenu:livres
+// Script « contenu:livres » : npm run contenu:livres ; un seul livre : npm run contenu:livres -- clement-corinthiens
 // Demande à Wikisource chaque livre du catalogue (CC BY-SA 4.0), une seule page par livre, le découpe en chapitres, et l'écrit dans
 // content/private/bibliotheque/, que Git ignore. S'arrête si le texte n'est plus celui qui fut contrôlé. Relancer ensuite
 // `npm run contenu:bibliotheque`.
@@ -7,7 +7,7 @@ import { createPoliteClient } from '../churches/polite-client.ts';
 import { exitWithError } from '../command-line.ts';
 import { describeError } from '../errors.ts';
 import { DEFAULT_CONTENT_PATHS, describeRepositoryPath } from '../paths.ts';
-import { BOOKS } from './book-catalogue.ts';
+import { chooseBooks } from './book-catalogue.ts';
 import { buildBook } from './build-book.ts';
 import { saveBook } from './save-book.ts';
 
@@ -17,7 +17,7 @@ const report = (line: string): void => console.log(line);
 
 async function fetchBooks(): Promise<void> {
   const client = createPoliteClient({ report });
-  for (const recipe of BOOKS) {
+  for (const recipe of chooseBooks(process.argv.slice(2))) {
     const query = new URLSearchParams({
       ...{ action: 'parse', format: 'json', formatversion: '2', prop: 'text' },
       page: recipe.page,

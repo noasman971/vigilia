@@ -60,6 +60,36 @@ Réserves :
 - **Confessions** : la fiche ne nomme pas le traducteur. À trouver.
 - **Somme** : même obstacle que les commentaires de la Bible (`docs/etudes/bible.md`).
 
+## Seize œuvres des Pères de l'Église
+
+Ajouté le 30 décembre 2026. Dossier réuni par un collaborateur, avec les sources de chaque texte ; rien de ce dossier n'entre dans Git. Dates des
+traducteurs : celles du dossier, contrôlées une à une dans la fiche de chaque livre quand il entre dans l'app. Un livre par PR, dans l'ordre des lots.
+Tailles : le texte seul, d'après le dossier.
+
+| Lot | Œuvre | Traduction, édition | Source du texte | Texte | Statut proposé |
+|---|---|---|---|---|---|
+| 1 | Clément de Rome, *Épître aux Corinthiens* | Genoude (1792-1849), 1837 | Wikisource | 0,07 Mo | `licence_ouverte` ; **dans l'app** ([livres.md](../livres.md)) |
+| 1 | Ignace d'Antioche, sept lettres | Genoude, 1837 | Wikisource | 0,08 Mo | `licence_ouverte` |
+| 1 | Cyprien, *De l'unité de l'Église* | Genoude, 1842 | Wikisource | 0,05 Mo | `licence_ouverte` |
+| 1 | Justin, les deux *Apologies* | Genoude, 1837 | Wikisource | 0,16 Mo | `licence_ouverte` |
+| 2 | Athanase, *Vie de saint Antoine* | Arnauld d'Andilly (1589-1674), éd. 1733 | Fribourg | 0,18 Mo | `libre` |
+| 2 | Justin, *Dialogue avec Tryphon* | Genoude, 1838 | Wikisource | 0,42 Mo | `licence_ouverte` |
+| 2 | Basile, *Hexaéméron* | Auger (1734-1792), éd. 1827 | Fribourg | 0,33 Mo | `libre` |
+| 2 | Augustin, *Les Confessions* | Moreau (1807-1881), 1864 | Fribourg | 0,72 Mo | `libre` |
+| 3 | Irénée, *Contre les hérésies* | Genoude, 1838 | Wikisource | 1,37 Mo | `licence_ouverte` |
+| 3 | Augustin, *La Cité de Dieu* | Saisset (1814-1863), 1869 | Fribourg | 2,60 Mo | `libre` |
+| 4 | Jean Chrysostome, *Du sacerdoce* | sous la direction de Jeannin, 1864 | Fribourg | 0,28 Mo | `a_clarifier` |
+| 4 | Jean Chrysostome, *Homélies sur Matthieu* | sous la direction de Jeannin, 1865 | Livres-mystiques, à comparer à Fribourg | 3,28 Mo | `a_clarifier` |
+| 4 | Augustin, *De la Trinité* | Duchassaing et Devoille, 1868 | Fribourg | 1,10 Mo | `a_clarifier` |
+| 5 | Cyrille de Jérusalem, *Catéchèses* | Faivre, 1844 | Images de pages, Internet Archive | 1,78 Mo | `a_clarifier` |
+| 5 | Grégoire le Grand, *Dialogues*, livres I à III | Henry, 1855, édition abrégée | Images de pages, Internet Archive | 0,42 Mo | `a_clarifier` |
+| 5 | *Didachè*, anonyme | Sabatier (1858-1928), 1885 | Images de pages, Internet Archive | aucun texte | `libre` |
+
+- **Fribourg** : la Bibliothek der Kirchenväter de l'université de Fribourg (`bkv.unifr.ch`). D'après le dossier, elle dit ses textes libres et demande
+  d'en nommer la provenance : à relire sur son site avant le premier livre du lot 2.
+- **`a_clarifier`** : la date de mort du traducteur n'est pas trouvée. Ces livres n'entreraient que dans l'app d'essai.
+- **Ensemble** : environ 12,8 Mo de textes, donc 14 Mo dans la base des livres, au rapport mesuré de 1,1 (22 Mo avant la base à part).
+
 ## Ce que l'écran devra faire (étape D2)
 
 | Besoin | Proposition |

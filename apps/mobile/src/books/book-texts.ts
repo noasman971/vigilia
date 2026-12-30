@@ -6,6 +6,8 @@ import type {
   BookLine,
   BookPart,
   BookSummary,
+  BookUnit,
+  ChurchFather,
 } from '@vigilia/content-schema';
 import type { Library } from '../library/library-types.ts';
 import { isRecord } from '../preferences/stored-json.ts';
@@ -27,6 +29,21 @@ export function listBooks(library: Documents): readonly ListedBook[] {
     id,
     ...book,
   }));
+}
+
+export type ListedFather = ChurchFather & { readonly books: readonly ListedBook[] };
+
+/** Pères de l'Église, du plus ancien au plus récent, chacun avec ses livres ; les autres livres n'y sont pas. */
+export function listFathers(books: readonly ListedBook[]): readonly ListedFather[] {
+  const fathers = new Map<string, ListedFather>();
+  for (const book of books) {
+    if (book.father === undefined) continue;
+    const { name } = book.father;
+    fathers.set(name, { ...book.father, books: [...(fathers.get(name)?.books ?? []), book] });
+  }
+  return [...fathers.values()].sort(
+    (one, other) => one.death - other.death || one.name.localeCompare(other.name),
+  );
 }
 
 /** « Thomas a Kempis, traduit par Félicité de Lamennais ». */
@@ -80,14 +97,40 @@ export function findChapter({ parts }: BookDocument, id: string): FoundChapter |
   };
 }
 
+/** Mots de l'app pour ce que le livre numérote. */
+const UNITS: Readonly<
+  Record<BookUnit, { readonly name: string; readonly next: string; readonly previous: string }>
+> = {
+  chapter: { name: 'chapitre', next: 'Chapitre suivant', previous: 'Chapitre précédent' },
+  section: { name: 'partie', next: 'Partie suivante', previous: 'Partie précédente' },
+};
+
+/** « Chapitre II », « Partie 2 ». */
+export function nameNumber({ unit = 'chapter' }: BookPart, number: string): string {
+  const { name } = UNITS[unit];
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${number}`;
+}
+
+/** Ce que dit la touche qui mène à un chapitre de cette partie. */
+export const nameNeighbour = (part: BookPart | undefined, side: 'next' | 'previous'): string =>
+  UNITS[part?.unit ?? 'chapter'][side];
+
 /** Un titre au milieu d'une phrase de l'app perd son point final. */
 const dropFinalPeriod = (title: string): string => title.replace(/\.$/u, '');
+
+/** Vrai pour une lettre qui s'ouvre sous son propre nom : l'écran ne le dit pas deux fois. */
+export const repeatsPartName = ({ name }: BookPart, { title }: BookChapterEntry): boolean =>
+  dropFinalPeriod(title) === name;
 
 /** « Livre premier, chapitre II » ; `null` : ce chapitre n'est pas dans ce livre. */
 export function nameChapter(book: BookDocument, id: string): string | null {
   const found = findChapter(book, id);
   if (found === null) return null;
   const { part, entry } = found;
-  const own = entry.number === null ? dropFinalPeriod(entry.title) : `chapitre ${entry.number}`;
+  if (repeatsPartName(part, entry)) return part.name;
+  const own =
+    entry.number === null
+      ? dropFinalPeriod(entry.title)
+      : `${UNITS[part.unit ?? 'chapter'].name} ${entry.number}`;
   return `${part.name}, ${own}`;
 }
