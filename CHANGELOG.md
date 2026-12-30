@@ -117,6 +117,13 @@ vrai téléphone.
   bloque plus le coffre, sauf pendant qu'il garde la clé ; un carnet écrit par une version plus récente n'est plus dit abîmé ; la
   taille du fichier ne trahit plus la plus longue page jamais écrite ; clé et texte en clair mis à zéro dès qu'ils ne servent plus.
   `docs/vie-privee.md` dit ce que voit quand même qui lit les fichiers du téléphone, et la limite de l'iPhone.
+- **La clé du coffre sur une app Android compilée** (29 décembre 2026, lot C6 en partie) : un module natif à nous, `device-guard`, la fait garder
+  par le Keystore, sans aucune permission. Compilé et essayé à l'émulateur, sous Android 16 et 11 (ADR 0013, section 12) ; jamais sur un vrai
+  téléphone : l'essayer avant de diffuser un build Android. Deux défauts corrigés avant qu'ils ne servent : une note pouvait être dite gardée avec une clé disparue, et un
+  effacement refusé se disait toujours « pas fini ». Un outil cherche une phrase témoin et la clé dans les fichiers d'un téléphone d'essai.
+- Quand le téléphone dit la clé perdue, l'écran conseille d'abord « Réessayer ». « Repartir de zéro » rouvre le coffre une dernière fois avant
+  d'effacer : une panne finie entre-temps ne fait plus perdre des notes qui se lisent.
+- Une app sans le module, sur un téléphone qui a déjà un coffre, le dit fermé : ni notes en clair à côté, ni « effacé » à tort.
 
 ### Corrigé
 

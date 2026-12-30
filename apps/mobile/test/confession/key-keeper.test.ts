@@ -133,15 +133,22 @@ describe('trousseau', () => {
 
 describe('ce qui garde la clé, selon le téléphone et le build', () => {
   test.each([
-    // Système, Expo Go, développement.
-    ['ios', false, false, 'phoneKey'],
-    ['ios', false, true, 'phoneKey'],
-    ['ios', true, true, 'trialOnly'],
-    ['android', false, false, 'missing'],
-    ['android', false, true, 'missing'],
-    ['android', true, false, 'missing'],
-    ['android', true, true, 'trialOnly'],
-  ] as const)('%s, Expo Go %s, développement %s : %s', (system, isExpoGo, isDevelopment, protection) => {
-    expect(findVaultProtection(system, isExpoGo, isDevelopment)).toBe(protection);
-  });
+    // Système, Expo Go, développement, module `device-guard`.
+    ['ios', false, false, false, 'phoneKey'],
+    ['ios', false, true, false, 'phoneKey'],
+    ['ios', true, true, false, 'trialOnly'],
+    ['android', false, false, true, 'phoneKey'],
+    ['android', false, true, true, 'phoneKey'],
+    ['android', false, false, false, 'missing'],
+    ['android', false, true, false, 'missing'],
+    ['android', true, false, false, 'missing'],
+    ['android', true, true, false, 'trialOnly'],
+    // Expo Go n'a jamais ce module. S'il l'avait, il ne garderait toujours pas une vraie note.
+    ['android', true, true, true, 'trialOnly'],
+  ] as const)(
+    '%s, Expo Go %s, développement %s, module %s : %s',
+    (system, isExpoGo, isDevelopment, hasDeviceGuard, protection) => {
+      expect(findVaultProtection(system, isExpoGo, isDevelopment, hasDeviceGuard)).toBe(protection);
+    },
+  );
 });

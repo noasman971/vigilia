@@ -22,7 +22,8 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   Les explications publiques sont de Dom Guéranger ; celles de la maquette restent privées, et les remplacent dans l'app d'essai (`standsInFor`).
 - **Pape nommé d'office** : Léon XIV, `REIGNING_POPE` (`preferences/settings.ts`), seul nom que l'app écrive en français. L'évêque selon la position : demandé le 29 décembre 2026, source à trouver.
 - **Examen, cahier et date de confession** : dans le coffre chiffré de l'ADR 0013, par `companion/diary-store.ts`. Les écrans passent par
-  `useDiary` et `changeDiary`, jamais par le coffre. Un build Android les garde encore en clair (lot C6).
+  `useDiary` et `changeDiary`, jamais par le coffre. App Android compilée : la clé vient de `modules/device-guard` (lot C6), essayé à l'émulateur le 29 décembre 2026, jamais sur un vrai téléphone.
+  La CI ne le compile pas : s'il change, refaire les essais de l'ADR 0013, section 12 (`apps/mobile/README.md`, « Compiler l'app Android »).
 - **Églises** : `docs/eglises.md`. Toutes celles de Confessio, même sans horaire, par morceaux (`churches/c<n>`). Un lieu d'OpenStreetMap sans communauté nommée reste dehors. La position ne quitte jamais le téléphone ; aucun lieu de la FSSPX dans l'app, ni carte ni liste (propriétaire, 28 décembre 2026).
 - **Diocèse et évêque du lieu** (propriétaire, 29 décembre 2026) : `docs/dioceses.md`. La France d'abord. `bishops.json` se tient à la main et se contrôle avant chaque version : une nomination n'est pas une prise de possession. Un prénom latin garde « N. » tant qu'il n'est pas relu par une personne (`review`). La Rochelle, sièges vacants, administrateurs : au propriétaire.
 

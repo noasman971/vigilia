@@ -300,8 +300,9 @@ Depuis Découvrir, Moi (le cahier et le rappel) et la tuile « Examen ».
   vous avez choisi ». **Précis**, il nomme la confession, et l'église la plus proche si un lieu a été choisi. L'écran montre d'avance
   ce que le téléphone affichera.
 
-L'examen, le cahier et la date de la dernière confession vont dans un coffre chiffré ([vie-privee.md](vie-privee.md)). Android ne l'a pas
-encore : quand on ouvre l'examen ou le cahier, l'app dit qu'ils ne sont pas chiffrés. Pas encore de verrou.
+L'examen, le cahier et la date de la dernière confession vont dans un coffre chiffré ([vie-privee.md](vie-privee.md)). Sur une app
+Android compilée, il est essayé à l'émulateur seulement. Une app qui n'a pas de quoi garder la clé dit, quand on ouvre l'examen ou le cahier, qu'ils
+ne sont pas chiffrés. Pas encore de verrou.
 
 ## Où se confesser
 
@@ -366,8 +367,8 @@ messe ; Moi ; les heures ; le chapelet ; le confort ; mes données ; à propos.
 | App construite sans aucune Bible | Le psautier latin seul, sans un mot ; la lectio divina n'est pas dans Découvrir |
 | App construite sans les églises | « Cette version de l'app n'a pas la liste des églises. » |
 | Examen et cahier qui ne s'ouvrent pas | « Ils ne s'ouvrent pas pour l'instant, et rien n'est effacé. », avec « Réessayer ». Ce qu'on ajoute reste à l'écran d'ici là |
-| Examen et cahier illisibles (clé perdue) | L'écran le dit, avec « Repartir de zéro », qui demande confirmation |
-| Téléphone sans coffre (Android) | « Sur ce téléphone, votre examen et votre cahier ne sont pas encore chiffrés. », une fois par ouverture de l'app |
+| Examen et cahier illisibles (clé perdue) | L'écran le dit, avec « Réessayer » : un vieil Android dit parfois perdue une clé qu'il a encore. Puis « Repartir de zéro », qui demande confirmation, et rouvre le coffre une dernière fois avant d'effacer |
+| App sans de quoi garder la clé (Android) | « Sur ce téléphone, votre examen et votre cahier ne sont pas encore chiffrés. », une fois par ouverture de l'app |
 | Changement que le téléphone n'a pas gardé | « Votre dernier changement n'est qu'à l'écran. Réessayez avant de fermer l'app. » |
 | Cahier plein | « Votre cahier est plein : 500 notes. », et la demande d'en supprimer une |
 | Marques de la Bible au complet | « Vous avez déjà 3 000 marques. Ôtez-en une pour en ajouter une autre. » |
@@ -499,5 +500,6 @@ les « séries à ne pas casser » (question plus bas).
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), 1.1).
 - Phase 6 : vingt et un points, chacun avec deux options et une recommandation
   ([ADR 0012](decisions/0012-devotions-et-rappels.md), section 11). Le premier : le texte de l'Angélus.
-- Phase 8, confession : l'examen, le cahier et le rappel sont là ; le verrou et le coffre d'Android restent à faire. Dix-huit points
+- Phase 8, confession : l'examen, le cahier et le rappel sont là ; le verrou reste à faire, et le coffre d'Android à essayer sur un vrai
+  téléphone. Dix-huit points
   ([ADR 0013](decisions/0013-carnet-de-confession.md), sections 8 et 13).

@@ -9,7 +9,7 @@ import type { LockSetting, PhoneSystem, VaultFailure } from './vault-session.ts'
 
 /** Seule chose que montre « Voir le détail ». */
 export type VaultCode =
-  /** Ce build n'a pas de quoi garder la clé (Android, avant le lot C6). */
+  /** Ce build n'a pas de quoi garder la clé (Android, sans le module `device-guard`). */
   | 'NO_KEEPER'
   /** Le téléphone n'a pas répondu à temps. */
   | 'SLOW'
@@ -103,16 +103,20 @@ export type EraseAnswer = 'erased' | 'unchanged' | 'unfinished';
 export type VaultProtection = 'phoneKey' | 'trialOnly' | 'missing';
 
 /**
- * Un build Android attend le module natif du lot C6. `expo-secure-store` n'y est pas (« expo.autolinking » de package.json),
- * et ne doit pas y venir : une panne du Keystore y fait effacer la clé par une simple lecture (section 6).
+ * Un build Android garde sa clé avec le module natif `device-guard` ; sans lui, rien. `expo-secure-store` n'y est pas
+ * (« expo.autolinking » de package.json), et ne doit pas y venir : une panne du Keystore y fait effacer la clé par une simple
+ * lecture (section 6).
+ * @param hasDeviceGuard Vrai si l'app a ce module. Expo Go ne l'a pas.
  */
 export function findVaultProtection(
   system: PhoneSystem,
   isExpoGo: boolean,
   isDevelopment: boolean,
+  hasDeviceGuard: boolean,
 ): VaultProtection {
   if (system === 'ios') return isExpoGo ? 'trialOnly' : 'phoneKey';
-  return isExpoGo && isDevelopment ? 'trialOnly' : 'missing';
+  if (isExpoGo) return isDevelopment ? 'trialOnly' : 'missing';
+  return hasDeviceGuard ? 'phoneKey' : 'missing';
 }
 
 export interface Vault<Content = Notebook> {

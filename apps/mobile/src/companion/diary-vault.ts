@@ -1,6 +1,5 @@
 /** Coffre de l'examen et du cahier, sur ce téléphone. Les tests des écrans le remplacent. */
-import { createDeviceVault } from '../confession/device-vault';
-import { createMissingVault } from '../confession/vault';
+import { createDeviceVault, createVaultWithoutKey } from '../confession/device-vault';
 import type { Vault } from '../confession/vault-port';
 import { DIARY_CONTENT, type DiarySecrets } from './diary-secrets';
 
@@ -11,6 +10,6 @@ export function createDiaryVault(): Vault<DiarySecrets> {
   } catch {
     // L'erreur d'origine s'oublie : elle peut en dire trop.
     console.warn('Coffre absent de ce téléphone.');
-    return createMissingVault();
+    return createVaultWithoutKey();
   }
 }

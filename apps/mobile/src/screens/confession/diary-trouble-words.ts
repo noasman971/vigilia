@@ -51,8 +51,8 @@ export const TROUBLE_NOTICES: Readonly<
   unreadable: {
     title: 'Examen et cahier illisibles',
     text:
-      'Ce téléphone ne peut plus lire votre examen, votre cahier ni la date de votre confession. Vous pouvez repartir de ' +
-      'zéro ; le reste de l’app ne change pas.',
+      'Ce téléphone n’arrive pas à lire votre examen, votre cahier ni la date de votre confession. Réessayez d’abord. Si ' +
+      'rien ne change, vous pouvez repartir de zéro ; le reste de l’app ne change pas.',
   },
   notErased: {
     title: 'Effacement à finir',

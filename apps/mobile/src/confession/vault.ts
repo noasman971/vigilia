@@ -146,10 +146,13 @@ async function readVault<Content>(parts: VaultParts<Content>): Promise<Found<Con
       held: { ...entry, wrapped: row?.wrappedKey ?? null, isKept: true },
     };
   }
+  // Clé emballée abîmée (Android) : elle est là, et ne s'ouvrira jamais. Le bloc non plus.
+  const refusedCode = stored.code !== null && isLasting(stored.code) ? stored.code : null;
   // Base illisible : la clé emballée est peut-être dedans, et l'app ne dit donc pas qu'elle manque.
-  const isKeyAbsent = entryText === null && rowCode === null;
-  const key: KeyReading = stored.code !== null ? 'failed' : isKeyAbsent ? 'absent' : 'read';
-  const boxCode = rowCode ?? opened?.code ?? null;
+  const isKeyAbsent = stored.code === null && entryText === null && rowCode === null;
+  const hasKeyFailed = stored.code !== null && refusedCode === null;
+  const key: KeyReading = hasKeyFailed ? 'failed' : isKeyAbsent ? 'absent' : 'read';
+  const boxCode = rowCode ?? refusedCode ?? opened?.code ?? null;
   const present: BoxReading = row === null ? 'absent' : 'present';
   const box: BoxReading = boxCode === null ? present : isLasting(boxCode) ? 'refused' : 'failed';
   const state = findVaultState(key, box);
@@ -231,12 +234,13 @@ export function createVault<Content = Notebook>(parts: VaultParts<Content>): Vau
   }
 
   /**
-   * Vrai si le téléphone n'a plus cette clé, carnet ouvert : sur iPhone, ôter le code du téléphone la détruit (point 14).
-   * L'app l'a encore, et peut la lui rendre ; à la fermeture, il serait trop tard. Une panne ne dit rien, et n'empêche pas
-   * d'écrire. Clé emballée : elle est dans la base, avec les notes.
+   * Vrai si le téléphone n'a plus cette clé, carnet ouvert. Une panne ne dit rien, et n'empêche pas d'écrire.
+   *
+   * iPhone : ôter le code du téléphone la détruit (point 14). L'app l'a encore, et la lui rend ; à la fermeture, il serait
+   * trop tard. Android : la clé du Keystore ne se rend pas. Tant que la base a une ligne, le gardien refuse d'en créer une
+   * autre (`KEY_ABSENT`) : la note n'est alors pas dite gardée, et rien ne s'écrit par-dessus les anciennes.
    */
   async function isKeyGone(held: HeldKey): Promise<boolean> {
-    if (held.wrapped !== null) return false;
     const { value: kept, code } = await settle('KEY_UNREAD', () => findKept(held, CHECK_LIMIT_MS));
     return kept === null && (code === null || isLasting(code));
   }
@@ -332,7 +336,9 @@ export function createVault<Content = Notebook>(parts: VaultParts<Content>): Vau
   async function eraseAll(): Promise<EraseAnswer> {
     const { code } = await settle('KEY_UNKEPT', () => keeper.forget());
     if (code !== null) {
-      const { value: entry } = await settle('KEY_UNREAD', () => keeper.read(null));
+      // Android : la clé emballée est dans la base. Sans elle, le gardien dirait « absente » une clé qui se lit encore.
+      const { value: row } = await settle('BASE_UNREAD', () => base.read());
+      const { value: entry } = await settle('KEY_UNREAD', () => keeper.read(row?.wrappedKey ?? null));
       return entry === null ? 'unfinished' : 'unchanged';
     }
     forget();
@@ -380,5 +386,21 @@ export function createMissingVault<Content = Notebook>(): Vault<Content> {
     setLock: refuse,
     close: () => Promise.resolve(),
     erase: () => Promise.resolve('erased'),
+  };
+}
+
+/**
+ * Coffre écrit par un autre build, que celui-ci n'a pas de quoi ouvrir. Fermé, et non « missing » : les notes suivantes iraient
+ * alors en clair dans les préférences, et l'app dirait effacé un coffre toujours là.
+ */
+export function createClosedVault<Content = Notebook>(base: VaultBase): Vault<Content> {
+  return {
+    ...createMissingVault<Content>(),
+    protection: 'phoneKey',
+    async erase() {
+      await settle('BASE_UNWRITTEN', () => base.remove());
+      // La clé reste : seul un build qui a de quoi la garder saura la détruire. La marque de l'effacement l'attend.
+      return 'unfinished';
+    },
   };
 }

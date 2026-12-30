@@ -13,12 +13,21 @@ import { DIARY_WORDS, START_AGAIN_ANSWERS, TROUBLE_NOTICES } from './diary-troub
 
 const NOTICE_MS = 6000;
 
+const sayRetried = () =>
+  say(readDiaryTrouble() === null ? DIARY_WORDS.retried : DIARY_WORDS.notRetried, NOTICE_MS);
+
 async function retry(): Promise<void> {
   await openDiary();
-  say(readDiaryTrouble() === null ? DIARY_WORDS.retried : DIARY_WORDS.notRetried, NOTICE_MS);
+  sayRetried();
 }
 
+/**
+ * Regarde encore une fois avant d'effacer : la panne qui faisait dire la clé « absente » a pu finir depuis. Tout ce qui n'est
+ * plus « illisible » se garde, une panne franche comprise.
+ */
 async function startAgain(): Promise<void> {
+  await openDiary();
+  if (readDiaryTrouble() !== 'unreadable') return sayRetried();
   say(START_AGAIN_ANSWERS[await eraseDiary()], NOTICE_MS);
 }
 
@@ -52,30 +61,33 @@ export function DiaryNotice() {
   );
 }
 
-/** Une version plus récente l'a écrit : rien à faire ici. */
+/**
+ * Réessayer, toujours : un vieil Android dit parfois « absente » une clé qu'il a encore (ADR 0013, section 6). Repartir de
+ * zéro ne vient qu'après. Une version plus récente l'a écrit : rien à faire ici.
+ */
 function WayOut({ trouble }: { readonly trouble: DiaryTrouble }) {
   const [isBusy, setBusy] = useState(false);
   if (trouble === 'newer') return null;
-  const isLost = trouble === 'unreadable';
   const tryAgain = async () => {
     setBusy(true);
     await retry();
     setBusy(false);
   };
   return (
-    <View style={styles.button}>
-      <PillButton
-        label={isLost ? DIARY_WORDS.startAgain : DIARY_WORDS.retry}
-        isDisabled={isBusy}
-        onPress={isLost ? askStartAgain : () => void tryAgain()}
-      />
+    <View style={styles.buttons}>
+      <PillButton label={DIARY_WORDS.retry} isDisabled={isBusy} onPress={() => void tryAgain()} />
+      {trouble === 'unreadable' && (
+        <PillButton label={DIARY_WORDS.startAgain} isDisabled={isBusy} onPress={askStartAgain} />
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  button: {
-    alignItems: 'flex-start',
+  buttons: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SPACE[3],
     marginHorizontal: SPACE[5],
     marginTop: SPACE[3],
     marginBottom: SPACE[4],

@@ -178,6 +178,45 @@ it('clé perdue : rien ne s’efface sans un second accord ; l’app dit un éch
   expect(diaryVault.kept).toContain(NOTE.text);
 });
 
+it('clé dite absente, puis retrouvée (panne d’un vieil Android) : « Réessayer » rend tout, sans rien effacer', async () => {
+  closeVault({ notebook: [NOTE] }, { state: 'keyLost', code: 'KEY_ABSENT' });
+  await openApp('/cahier');
+  expect(await screen.findByText(TROUBLE_NOTICES.unreadable.text)).toBeOnTheScreen();
+  await press(DIARY_WORDS.retry);
+  expect(await screen.findByText(DIARY_WORDS.notRetried)).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: DIARY_WORDS.startAgain })).toBeOnTheScreen();
+  diaryVault.failure = null;
+  await press(DIARY_WORDS.retry);
+  expect(await screen.findByText(NOTE.text)).toBeOnTheScreen();
+  expect(screen.queryByRole('button', { name: DIARY_WORDS.startAgain })).toBeNull();
+});
+
+it.each([
+  ['la panne est finie : tout revient', null, DIARY_WORDS.retried],
+  [
+    'le téléphone ne répond plus du tout : on ne sait rien de la clé',
+    { state: 'unavailable', code: 'KEY_UNREAD' },
+    DIARY_WORDS.notRetried,
+  ],
+])('« Repartir de zéro » regarde encore une fois avant d’effacer ; %s', async (_case, failure, words) => {
+  closeVault({ notebook: [NOTE] }, { state: 'keyLost', code: 'KEY_ABSENT' });
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  await openApp('/cahier');
+  await press(DIARY_WORDS.startAgain);
+  Object.assign(diaryVault, { failure });
+  const buttons = alert.mock.calls.at(-1)?.[2];
+  await act(async () => buttons?.find(({ text }) => text === DIARY_WORDS.startAgain)?.onPress?.());
+  expect(diaryVault.kept).toContain(NOTE.text);
+  expect(screen.getByText(words)).toBeOnTheScreen();
+  expect(screen.queryByText(NOTE.text) === null).toBe(failure !== null);
+});
+
+it('« illisible » conseille de réessayer avant de parler de repartir de zéro', () => {
+  const { text } = TROUBLE_NOTICES.unreadable;
+  expect(text.indexOf('Réessayez')).toBeGreaterThan(-1);
+  expect(text.indexOf('Réessayez')).toBeLessThan(text.indexOf('repartir de zéro'));
+});
+
 it('l’accueil ne dit rien du coffre', async () => {
   closeVault({ notebook: [NOTE] });
   await openApp('/');

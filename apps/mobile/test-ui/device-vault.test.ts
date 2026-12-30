@@ -13,6 +13,7 @@ import { createDeviceVault, deviceCipher } from '../src/confession/device-vault'
 import { NOTEBOOK_CONTENT } from '../src/confession/notebook';
 import { BOX_FORMAT, openBox } from '../src/confession/sealed-box';
 import androidBox from '../test/confession/android-box.json';
+import { createFakeDeviceGuard } from '../test/confession/fake-device-guard';
 import { createFakeSecureStore } from '../test/confession/fake-phone';
 
 const mockRoot = mkdtempSync(join(tmpdir(), 'vigilia-telephone-'));
@@ -21,7 +22,11 @@ afterAll(() => rmSync(mockRoot, { recursive: true, force: true }));
 jest.mock('expo', () => ({
   ...jest.requireActual('expo'),
   isRunningInExpoGo: jest.fn(() => false),
+  requireOptionalNativeModule: jest.fn((name: string) => (name === 'DeviceGuard' ? mockDeviceGuard : null)),
 }));
+
+/** Module natif d'Android : `null` quand l'app compilée ne l'a pas. */
+let mockDeviceGuard: ReturnType<typeof createFakeDeviceGuard>['guard'] | null = null;
 
 /** Clés natives créées, et si elles ont été lâchées. */
 const mockNativeKeys: { readonly bits: number; isReleased: boolean }[] = [];
@@ -130,6 +135,11 @@ const mockLoadSecureStore = jest.fn(() => {
 });
 jest.mock('expo-secure-store', () => mockLoadSecureStore());
 
+/** Le vrai : les tests des écrans le remplacent (`support/setup.ts`). */
+const { createDiaryVault } = jest.requireActual<typeof import('../src/companion/diary-vault')>(
+  '../src/companion/diary-vault',
+);
+
 const NOTEBOOK = { notes: { text: 'Une phrase neutre.', writtenOn: '2026-12-25' }, lastConfession: null };
 const askForCode = jest.fn(async () => true);
 const DIRECTORY = pathToFileURL(join(mockRoot, 'document', 'vault')).href;
@@ -139,7 +149,7 @@ beforeEach(() => {
   askForCode.mockImplementation(async () => true);
 });
 
-it('build Android, même de développement : indisponible, sans charger expo-secure-store ni ouvrir de base', async () => {
+it('build Android sans le module, même de développement : indisponible, sans charger expo-secure-store ni ouvrir de base', async () => {
   const vault = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
   expect(vault.protection).toBe('missing');
   expect(await vault.readLock()).toBe('unreadable');
@@ -156,6 +166,98 @@ it('Expo Go et iPhone : le trousseau se charge alors, et seulement alors', () =>
   const system = jest.replaceProperty(Platform, 'OS', 'ios');
   expect(() => createDeviceVault(NOTEBOOK_CONTENT, askForCode)).toThrow(/ExpoSecureStore/);
   system.restore();
+});
+
+describe('app Android compilée, avec le module', () => {
+  const android = createFakeDeviceGuard();
+  beforeEach(() => {
+    mockDeviceGuard = android.guard;
+    android.state.key = null;
+  });
+  afterEach(() => {
+    mockDeviceGuard = null;
+    rmSync(join(mockRoot, 'document'), { recursive: true, force: true });
+  });
+
+  it('écrire, relancer l’app, relire : la clé emballée est dans la base, et expo-secure-store ne se charge pas', async () => {
+    const vault = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
+    expect(vault.protection).toBe('phoneKey');
+    expect(await vault.open()).toEqual({ state: 'empty' });
+    expect(openDatabaseSync).not.toHaveBeenCalled();
+    expect(await vault.seal(NOTEBOOK)).toEqual({ isKept: true });
+    expect(await createDeviceVault(NOTEBOOK_CONTENT, askForCode).open()).toEqual({
+      state: 'readable',
+      notebook: NOTEBOOK,
+      isKeyInOldBackups: false,
+    });
+    for (const call of jest.mocked(openDatabaseSync).mock.calls) {
+      expect(call).toEqual(['vault.db', { useNewConnection: true }, DIRECTORY]);
+    }
+    expect(android.state.createdKeys).toBe(1);
+    expect(mockLoadSecureStore).not.toHaveBeenCalled();
+    expect(askForCode).not.toHaveBeenCalled();
+  });
+
+  it('build suivant sans le module : le coffre est dit fermé, jamais absent, et rien ne s’écrit', async () => {
+    const vault = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
+    await vault.open();
+    await vault.seal(NOTEBOOK);
+    mockDeviceGuard = null;
+    jest.mocked(openDatabaseSync).mockClear();
+    const closed = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
+    // « missing » enverrait les notes suivantes en clair dans les préférences.
+    expect(closed.protection).not.toBe('missing');
+    expect(await closed.open()).toEqual({ state: 'unavailable', code: 'NO_KEEPER' });
+    expect(await closed.seal(NOTEBOOK)).toEqual({ isKept: false, code: 'NO_KEEPER' });
+    expect(openDatabaseSync).not.toHaveBeenCalled();
+    mockDeviceGuard = android.guard;
+    expect(await createDeviceVault(NOTEBOOK_CONTENT, askForCode).open()).toMatchObject({
+      notebook: NOTEBOOK,
+    });
+  });
+
+  it('effacer sans le module : les fichiers partent, mais la clé reste, et l’app ne dit pas « effacé »', async () => {
+    const vault = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
+    await vault.open();
+    await vault.seal(NOTEBOOK);
+    mockDeviceGuard = null;
+    expect(await createDeviceVault(NOTEBOOK_CONTENT, askForCode).erase()).toBe('unfinished');
+    expect([android.state.key === null, existsSync(join(mockRoot, 'document', 'vault'))]).toEqual([
+      false,
+      false,
+    ]);
+    // Le build suivant, qui a le module, finit.
+    mockDeviceGuard = android.guard;
+    expect(await createDeviceVault(NOTEBOOK_CONTENT, askForCode).erase()).toBe('erased');
+    expect(android.state.key).toBeNull();
+  });
+
+  it('coffre qui ne peut même pas se créer : un ancien reste fermé ; sans ancien, tout reste comme avant', async () => {
+    const vault = createDeviceVault(DIARY_CONTENT, askForCode);
+    await vault.open();
+    await vault.seal({ faults: {}, lastConfession: '2026-12-20', notebook: [] });
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const fail = () =>
+      jest.mocked(Expo.requireOptionalNativeModule).mockImplementationOnce(() => {
+        throw new Error('panne');
+      });
+    fail();
+    expect(createDiaryVault().protection).not.toBe('missing');
+    rmSync(join(mockRoot, 'document'), { recursive: true, force: true });
+    fail();
+    expect(createDiaryVault().protection).toBe('missing');
+    expect(warn.mock.calls).toEqual([['Coffre absent de ce téléphone.'], ['Coffre absent de ce téléphone.']]);
+    warn.mockRestore();
+  });
+
+  it('effacer détruit la clé du Keystore et tout le dossier', async () => {
+    const vault = createDeviceVault(NOTEBOOK_CONTENT, askForCode);
+    await vault.open();
+    expect(await vault.seal(NOTEBOOK)).toEqual({ isKept: true });
+    expect(android.state.key).not.toBeNull();
+    expect(await vault.erase()).toBe('erased');
+    expect([android.state.key, existsSync(join(mockRoot, 'document', 'vault'))]).toEqual([null, false]);
+  });
 });
 
 describe('sur iPhone, un carnet entier', () => {
