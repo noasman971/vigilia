@@ -62,6 +62,46 @@ describe('livre aux chapitres numérotés dans le texte, sans titre', () => {
     );
   });
 
+  describe('numéros que le livre imprimé n’a pas, ou écrit mal', () => {
+    const DIALOGUE = [
+      heading('ENTRETIEN DU GARDIEN AVEC LE VENT.'),
+      paragraph('— Qui souffle ?'),
+      paragraph('II. — Moi, dit le vent.'),
+      paragraph('Il pleut.'),
+      paragraph('VI. Le port.'),
+      paragraph('V.Le quai.'),
+    ];
+    const part = {
+      ...{ name: 'Entretien avec le vent', heading: 'Entretien du gardien avec le vent', count: 5 },
+      ...{ startsUnnumbered: true, skipped: [3], misnumbered: { 4: 'VI' } },
+    };
+
+    it('garde les numéros du livre : le texte d’un numéro passé suit celui d’avant', () => {
+      const { parts, chapters } = split(DIALOGUE, { parts: [part], cutWords: [] });
+      expect(parts[0]?.name).toBe('Entretien avec le vent');
+      expect(parts[0]?.chapters.map(({ id, number }) => [id, number])).toEqual([
+        ['1.1', 'I'],
+        ['1.2', 'II'],
+        ['1.4', 'IV'],
+        ['1.5', 'V'],
+      ]);
+      expect(chapters).toEqual({
+        '1.1': ['— Qui souffle ?'],
+        '1.2': ['— Moi, dit le vent.', 'Il pleut.'],
+        '1.4': ['Le port.'],
+        '1.5': ['Le quai.'],
+      });
+    });
+
+    it('refuse un saut ou un numéro faux que le plan ne dit pas', () => {
+      const without = (changes: object) => () =>
+        split(DIALOGUE, { parts: [{ ...part, ...changes }], cutWords: [] });
+      expect(without({ skipped: [] })).toThrow('chapitre « VI » à la place de « III ».');
+      expect(without({ misnumbered: {} })).toThrow('chapitre « VI » à la place de « IV ».');
+      expect(without({ startsUnnumbered: false })).toThrow('texte avant le chapitre I.');
+    });
+  });
+
   it('refuse une partie absente, en trop ou déplacée', () => {
     expect(() => split(BLOCKS.slice(0, 5))).toThrow('1 partie, 2 attendues.');
     expect(() => split([...BLOCKS.slice(5), ...BLOCKS.slice(0, 5)])).toThrow(
