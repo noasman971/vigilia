@@ -93,10 +93,16 @@ it('un jour sans méditation le dit, et propose l’évangile', async () => {
   // Ouverte par son adresse, la page de prière ne montre ni trou ni erreur.
   await openApp('/lectio/jour?date=2027-01-06');
   expect(screen.getByText('Saint Matthieu 2, 1-12')).toBeOnTheScreen();
-  // Le Vendredi saint n'a pas d'évangile à part.
+});
+
+it('le Vendredi saint, sans évangile à part, ne promet pas de méditation', async () => {
+  const none = 'Pas de méditation pour ce jour.';
   await openApp('/lectio/jour?date=2027-03-26');
-  expect(screen.getByText('La méditation de ce jour n’est pas encore écrite.')).toBeOnTheScreen();
+  expect(screen.getByText(none)).toBeOnTheScreen();
   expect(screen.getByRole('button', { name: 'Lire l’évangile' })).toBeOnTheScreen();
+  jest.setSystemTime(new Date(2027, 2, 26, 12));
+  await openApp('/lectio');
+  expect(screen.getByText(none)).toBeOnTheScreen();
 });
 
 it('se prie du début à la fin, puis range la note, la résolution et le verset', async () => {

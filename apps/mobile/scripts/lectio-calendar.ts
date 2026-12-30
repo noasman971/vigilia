@@ -6,7 +6,7 @@ import type { DayMeditation } from '@vigilia/content-schema';
 import { GRAVURE_RATIOS } from '../src/gravures/gravure-names.ts';
 import { addDays } from '../src/liturgy/day-view.ts';
 import type { AppEngine } from '../src/liturgy/engine.ts';
-import { findShownMass } from '../src/liturgy/shown-mass.ts';
+import { findLectioMass } from '../src/screens/day-lectio/lectio-mass.ts';
 import { readLectioOfDay } from '../src/screens/day-lectio/lectio-of-day.ts';
 
 export type Period = { readonly from: string; readonly to: string };
@@ -51,7 +51,7 @@ export function listLectioDays(
   }
   return listDates(period).map((date) => {
     const { reference, meditation } = readLectioOfDay(engine, meditations, date);
-    const day = findShownMass(engine.plan(date))?.file ?? '';
+    const day = findLectioMass(engine.plan(date))?.file ?? '';
     const count = returns.get(reference ?? '') ?? 0;
     return { date, day, reference, returns: count, state: findState(reference, day, meditation), meditation };
   });

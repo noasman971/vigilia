@@ -6,8 +6,8 @@ import { addDays } from '../../liturgy/day-view.ts';
 import type { AppEngine } from '../../liturgy/engine.ts';
 import { readGospel, readGospelReference } from '../../liturgy/gospel.ts';
 import { describeGospelPlace, nameGospelBook } from '../../liturgy/gospel-name.ts';
-import { findShownMass } from '../../liturgy/shown-mass.ts';
 import { readVerseRanges } from '../gospel/bible-gospel.ts';
+import { findLectioMass } from './lectio-mass.ts';
 
 export type LectioOfDay = {
   readonly date: string;
@@ -30,9 +30,9 @@ export function nameGospel({ book, ranges }: Gospel): string {
   return `${nameGospelBook(book)} ${verses.join('; ')}`;
 }
 
-/** Évangile de la messe montrée d'abord, et son formulaire ; `null` : aucune messe. */
+/** Évangile de la messe du jour, et son formulaire ; `null` : aucune messe. */
 function readMassGospel(engine: AppEngine, date: string) {
-  const mass = findShownMass(engine.plan(date));
+  const mass = findLectioMass(engine.plan(date));
   if (mass === null) return null;
   const blocks = mass.isFullText ? null : readGospel(engine.mass(date, mass.massNumber));
   const place = blocks === null ? null : describeGospelPlace(readGospelReference(blocks));

@@ -44,9 +44,12 @@ inconnu, et n'écrit rien. Elle lit la bibliothèque d'essai : la refaire après
 celles du même évangile, à tour de rôle, d'un jour à l'autre. Sans aucune, l'app propose de lire l'évangile.
 
 Du 28 décembre 2026 au 27 décembre 2027, le moteur donne **178 évangiles différents** ; 113 ne servent qu'une fois, et Matthieu 5, 13-19 revient
-17 fois. Le Vendredi et le Samedi saints n'ont pas d'évangile à part : leur texte est dans l'office entier du jour.
+17 fois. Le Vendredi et le Samedi saints n'ont pas d'évangile à part : leur texte est dans l'office entier du jour. L'app n'y promet pas de méditation.
 
-**Écrites** : du 28 décembre 2026 au 28 février 2027, 61 méditations sur 40 évangiles. Aucune n'est relue.
+**Le Jeudi saint** a deux messes. L'app montre d'abord la messe chrismale, que l'évêque célèbre le matin (Marc 6, 7-13). La lectio prend celle du soir,
+la Cène du Seigneur : Jean 13, 1-15, et son oraison (`findLectioMass`, `lectio-mass.ts`).
+
+**Écrites** : du 28 décembre 2026 au 31 mars 2027, 90 méditations sur 69 évangiles. Aucune n'est relue.
 
 ## Le format
 

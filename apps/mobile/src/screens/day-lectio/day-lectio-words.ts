@@ -17,7 +17,13 @@ export const DAY_STEP_NAMES = DAY_STEPS.map(({ title }) => title);
 
 export const PRESENTATION =
   'Prier avec l’évangile de la messe du jour, celui du missel de 1962. On lit, on écoute, on répond.';
-export const NOT_WRITTEN = 'La méditation de ce jour n’est pas encore écrite.';
+
+/** Un jour sans méditation. Sans évangile à part (Vendredi et Samedi saints), aucune n'est promise. */
+export const writeNoMeditation = (reference: string | null): string =>
+  reference === null
+    ? 'Pas de méditation pour ce jour.'
+    : 'La méditation de ce jour n’est pas encore écrite.';
+
 /** Titre d'un jour qui n'a pas encore de méditation. */
 export const DAY_GOSPEL = 'L’évangile du jour';
 

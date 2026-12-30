@@ -10,7 +10,7 @@ import { PageHeader, PageText, ScrollPage } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { ActStage } from './act-stage';
 import { ContemplateStage } from './contemplate-stage';
-import { DAY_GOSPEL, NOT_WRITTEN } from './day-lectio-words';
+import { DAY_GOSPEL, writeNoMeditation } from './day-lectio-words';
 import { MeditateStage } from './meditate-stage';
 import { PrayStage } from './pray-stage';
 import { ReadStage } from './read-stage';
@@ -58,7 +58,7 @@ function NotWritten({ date, reference }: NotWrittenProps) {
   return (
     <ScrollPage bottom="alone" header={<PageHeader title={DAY_GOSPEL} />}>
       {reference !== null && <PageText>{reference}</PageText>}
-      <PageText>{NOT_WRITTEN}</PageText>
+      <PageText>{writeNoMeditation(reference)}</PageText>
       <ButtonLine>
         <PillButton
           isMain

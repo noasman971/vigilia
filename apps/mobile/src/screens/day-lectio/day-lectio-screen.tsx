@@ -15,7 +15,14 @@ import { NumberedSteps } from '../../ui/numbered-steps';
 import { PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { Row, RowDate, RowGroup } from '../../ui/rows';
 import { LectioHero } from '../lectio/lectio-hero';
-import { DAY_GOSPEL, DAY_STEPS, NOT_WRITTEN, PRESENTATION, SOURCES, writePill } from './day-lectio-words';
+import {
+  DAY_GOSPEL,
+  DAY_STEPS,
+  PRESENTATION,
+  SOURCES,
+  writeNoMeditation,
+  writePill,
+} from './day-lectio-words';
 import type { LectioOfDay } from './lectio-of-day';
 import { useLectioWeek } from './use-day-lectio';
 
@@ -75,7 +82,7 @@ function Hero({ lectio }: { readonly lectio: LectioOfDay }) {
         {...shared}
         gravure="cahier"
         title={DAY_GOSPEL}
-        text={NOT_WRITTEN}
+        text={writeNoMeditation(reference)}
         button="Lire l’évangile"
       />
     );
