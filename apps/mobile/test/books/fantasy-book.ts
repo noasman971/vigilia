@@ -48,5 +48,45 @@ export const BOOK_DOCUMENTS: Readonly<Record<string, unknown>> = {
   'book/bateau/2.1': chapter('Il est chaud.'),
 };
 
+/** Une lettre inventée d'un Père inventé : une seule partie, des sections, et un passage perdu. */
+const FATHER = { name: 'Saint Timon du Phare', see: 'Évêque du Phare', dates: 'mort vers 99', death: 99 };
+const LETTER: BookDocument = {
+  ...{ title: 'Lettre au port', author: FATHER.name, father: FATHER, translator: 'Une passagère' },
+  ...{ edition: 'Le Port, 1837', url: 'https://exemple.invalid/lettre', date: '2026-12-30' },
+  history: 'https://exemple.invalid/lettre?historique',
+  ...{ leftOut: [], misprints: [] },
+  parts: [
+    {
+      ...{ name: 'Lettre au port', title: '', unit: 'section' },
+      chapters: [
+        { id: '1.0', number: null, title: 'Lettre au port.' },
+        { id: '1.1', number: '1', title: 'Du départ.' },
+        { id: '1.2', number: '2', title: 'Du retour.' },
+      ],
+    },
+  ],
+};
+const OLD_FATHER = { name: 'Saint Ancien', see: 'Évêque de l’île', dates: 'mort en 40', death: 40 };
+const summarize = ({ title, author, translator, father }: BookDocument) => ({
+  title,
+  author,
+  translator,
+  father,
+});
+
+export const FATHER_DOCUMENTS: Readonly<Record<string, unknown>> = {
+  ...BOOK_DOCUMENTS,
+  books: {
+    ...(BOOK_DOCUMENTS.books as object),
+    lettre: summarize(LETTER),
+    phare: { ...summarize(LETTER), title: 'Le Phare', translator: null },
+    ile: { title: 'De l’île', author: OLD_FATHER.name, translator: null, father: OLD_FATHER },
+  },
+  'book/lettre': LETTER,
+  'book/lettre/1.0': chapter('Salut au port.'),
+  'book/lettre/1.1': chapter('Le vent souffle.'),
+  'book/lettre/1.2': chapter('Il ira au phare.', { missing: 'Il manque ici la page du phare.' }, 'Fin.'),
+};
+
 /** Bibliothèque qui n'a que ces documents. */
 export const readBookDocument = (name: string): unknown => BOOK_DOCUMENTS[name] ?? null;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildBook, type BookRecipe } from '../../src/books/build-book.ts';
+import { splitBook } from '../../src/books/split-book.ts';
 import { answerPage, BLOCKS, PLAN } from './fake-book.ts';
 
 const RECIPE: BookRecipe = {
@@ -16,7 +17,7 @@ const RECIPE: BookRecipe = {
     url: 'https://fr.wikisource.org/wiki/Le_Bateau',
     leftOut: ['Les remarques de la passagère.'],
   },
-  plan: PLAN,
+  split: (blocks) => splitBook(blocks, PLAN),
 };
 
 const build = (answer: unknown, recipe = RECIPE) => buildBook(answer, recipe, '2026-12-29');
@@ -45,6 +46,13 @@ describe('livre tiré d’une page de Wikisource', () => {
     expect(build(answerPage()).parts).toEqual({
       books: { bateau: { title: 'Le Bateau', author: 'Un marin', translator: 'Une passagère' } },
     });
+  });
+
+  it('nomme, dans la liste, le Père de l’Église qui l’a écrit', () => {
+    const father = { name: 'Le vieux marin', see: 'Gardien du phare', dates: 'mort vers 99', death: 99 };
+    const { parts, documents } = build(answerPage(), { ...RECIPE, about: { ...RECIPE.about, father } });
+    expect(parts.books.bateau?.father).toEqual(father);
+    expect(documents['book/bateau']).toMatchObject({ father });
   });
 
   it('refuse un livre que Wikisource ne dit pas validé', () => {

@@ -1,0 +1,17 @@
+{
+  "id": "livre-clement-de-rome",
+  "name": "Épître aux Corinthiens de saint Clément de Rome, traduction de Genoude, d'après Wikisource",
+  "authors": [
+    "Saint Clément de Rome (mort vers 99)",
+    "Antoine-Eugène de Genoude, traducteur (1792-1849)",
+    "Contributeurs de Wikisource (transcription)"
+  ],
+  "edition": "Les Pères de l’Église, tome premier, Sapia, Paris, 1837, pages 107 à 141 ; 6 chapitres, relevé du 30 décembre 2026, texte sha256:f6f0e84c484995726020d73d3a0f376364e46c83e4ea973c9e53d8041165a036.",
+  "url": "https://fr.wikisource.org/wiki/Les_Pères_de_l’Église/Tome_1/Épître_aux_Corinthiens_(saint_Clément)",
+  "license": "CC BY-SA 4.0 pour la transcription de Wikisource (https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ; œuvre du domaine public. Changé ici : la forme du fichier et le choix des parties, pas les mots",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Œuvre : le traducteur, Genoude, est mort le 19 avril 1849 (Wikidata Q2853923, qui renvoie à la BnF, 12214278f, et à IdRef, 03080082X ; lu le 30 décembre 2026), l'édition est de 1837 ; elle est libre. Transcription : le pied de page de Wikisource la donne sous CC BY-SA 4.0. Ceux qui l'ont faite sont nommés par l'historique de la page, que l'app ouvre depuis « À propos de ce livre ».",
+  "digitalFile": "Page « Les Pères de l’Église/Tome 1/Épître aux Corinthiens (saint Clément) » de fr.wikisource.org, version 14817079, dite validée. Ses 35 pages ont toutes été relues par deux personnes face au livre imprimé (lu le 30 décembre 2026). Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-clement-de-rome/, hors du dépôt.",
+  "toProve": "la compatibilité de CC BY-SA avec l’App Store.",
+  "note": "La lettre seule, sans les six notes du traducteur. Texte montré tel que Wikisource le donne, avec l'orthographe de 1837. Cette traduction n'a ni la fin du chapitre 57, ni les chapitres 58 à 63 : la feuille était perdue dans le seul manuscrit alors connu (Codex Alexandrinus) ; un autre, entier, fut trouvé en 1873 et publié en 1875 par Philothée Bryennios. L'app le dit à la place du passage, et n'y met aucun autre texte. Les chapitres 1 à 57, 64 et 65 ont été reconnus un à un dans la page (30 décembre 2026) ; le livre imprimé ne les numérote pas, et n'a que cinq titres. Wikisource corrige trois fautes d'impression, que l'app cite dans « À propos de ce livre »."
+}

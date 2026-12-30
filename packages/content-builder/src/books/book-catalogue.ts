@@ -1,5 +1,16 @@
 /** Livres que `npm run contenu:livres` va chercher. En ajouter un : sa fiche, sa ligne dans `library-sources.ts`, son plan ici. */
 import type { BookRecipe } from './build-book.ts';
+import { CLEMENT_TO_CORINTH } from './clement-corinthiens.ts';
 import { IMITATION } from './imitation.ts';
 
-export const BOOKS: readonly BookRecipe[] = [IMITATION];
+export const BOOKS: readonly BookRecipe[] = [IMITATION, CLEMENT_TO_CORINTH];
+
+/** Livres nommés sur la ligne de commande ; tous, si elle n'en nomme aucun. @throws Livre inconnu. */
+export function chooseBooks(ids: readonly string[]): readonly BookRecipe[] {
+  if (ids.length === 0) return BOOKS;
+  return ids.map((id) => {
+    const recipe = BOOKS.find((book) => book.id === id);
+    if (recipe !== undefined) return recipe;
+    throw new Error(`Livre inconnu : ${id}. Livres connus : ${BOOKS.map((book) => book.id).join(', ')}.`);
+  });
+}

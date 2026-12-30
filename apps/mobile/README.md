@@ -23,7 +23,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Lectio divina | La Bible en 260 jours, en quatre temps : lire, méditer, prier, contempler. Le plan de la bibliothèque, sinon celui que l'app calcule. Demande une Bible en français |
 | Confession | L'examen de conscience (avec la bibliothèque), « Se confesser pas à pas », le cahier, le rappel. L'examen, le cahier et la date de la dernière confession sont chiffrés ([vie-privee.md](../../docs/vie-privee.md)) |
 | Où se confesser | Les églises proches et leurs horaires, un filtre pour la messe traditionnelle ([eglises.md](../../docs/eglises.md)). Avec la bibliothèque ; sans fond de carte aujourd'hui, donc la liste seule |
-| Livres | Un livre entier, un chapitre par page, repris à la même ligne ; « À propos de ce livre » ([livres.md](../../docs/livres.md)). Dessous, l'étagère. Ils ont leur base, à côté de la bibliothèque |
+| Livres | Un livre entier, un chapitre par page, repris à la même ligne ; « À propos de ce livre » ([livres.md](../../docs/livres.md)). « Pères de l'Église » : leurs livres, par auteur (`/peres`). Dessous, l'étagère. Ils ont leur base, à côté de la bibliothèque |
 | Les saints | Les vies de saints. Avec la bibliothèque |
 | Réglages | Lumière, texte, langue, messe, chapelet, confort, noms du pape et de l'évêque, diocèse ([dioceses.md](../../docs/dioceses.md)), sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer. Un réglage dont les textes manquent ne se montre pas |
 

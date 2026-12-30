@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { buildBook, type BookRecipe } from '../../src/books/build-book.ts';
 import { saveBook } from '../../src/books/save-book.ts';
 import { resolveContentPaths } from '../../src/paths.ts';
+import { splitBook } from '../../src/books/split-book.ts';
 import { answerPage, PLAN } from './fake-book.ts';
 
 const DATE = '2026-12-29';
@@ -22,7 +23,7 @@ const RECIPE: BookRecipe = {
     url: 'https://fr.wikisource.org/wiki/Le_Bateau',
     leftOut: [],
   },
-  plan: PLAN,
+  split: (blocks) => splitBook(blocks, PLAN),
 };
 
 function prepareRepository() {

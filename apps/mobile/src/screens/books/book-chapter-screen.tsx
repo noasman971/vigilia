@@ -4,7 +4,14 @@ import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { announce } from '../../accessibility/announce';
-import { findChapter, nameChapter, readChapterLines, type FoundChapter } from '../../books/book-texts';
+import {
+  findChapter,
+  nameChapter,
+  nameNeighbour,
+  readChapterLines,
+  repeatsPartName,
+  type FoundChapter,
+} from '../../books/book-texts';
 import { useBookLibrary } from '../../library/library-context';
 import { PageTabs } from '../../navigation/page-tabs';
 import { useSettings } from '../../preferences/settings-context';
@@ -82,9 +89,11 @@ function ChapterPage({ id, book, chapter, lines, found, onOpenSettings }: Chapte
           scrollEventThrottle={SCROLL_THROTTLE}
           showsVerticalScrollIndicator={false}
         >
-          <AppText type="mass" heading style={styles.title}>
-            {found.entry.title}
-          </AppText>
+          {!repeatsPartName(found.part, found.entry) && (
+            <AppText type="mass" heading style={styles.title}>
+              {found.entry.title}
+            </AppText>
+          )}
           <BookLines lines={lines} places={places} />
           <Neighbours
             book={book}
@@ -108,16 +117,19 @@ type NeighboursProps = Pick<ChapterPageProps, 'book' | 'found'> & {
 
 /** Chapitre suivant et précédent, d'une partie à l'autre. */
 function Neighbours({ book, found: { previous, next }, onOpen }: NeighboursProps) {
-  const describe = (id: string | null, text: string) => {
-    const title = id === null ? undefined : findChapter(book, id)?.entry.title;
-    return id === null || title === undefined ? null : (
+  const describe = (id: string | null, side: 'next' | 'previous') => {
+    const place = id === null ? null : findChapter(book, id);
+    if (id === null || place === null) return null;
+    const { title } = place.entry;
+    const text = nameNeighbour(place.part, side);
+    return (
       <Row title={title} text={text} accessibilityLabel={`${title} ${text}`} onPress={() => onOpen(id)} />
     );
   };
   return (
     <RowGroup>
-      {describe(next, 'Chapitre suivant')}
-      {describe(previous, 'Chapitre précédent')}
+      {describe(next, 'next')}
+      {describe(previous, 'previous')}
     </RowGroup>
   );
 }

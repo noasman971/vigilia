@@ -1,7 +1,7 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Un seul livre pour l'instant : *L'Imitation de
-Jésus-Christ*, traduite par Lamennais. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Deux livres pour l'instant : *L'Imitation de
+Jésus-Christ*, traduite par Lamennais, et l'*Épître aux Corinthiens* de saint Clément de Rome, traduite par Genoude. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -16,10 +16,11 @@ Jésus-Christ*, traduite par Lamennais. Code : `apps/mobile/src/books/`, écrans
 
 | Écran | Adresse | Ce qu'on y fait |
 |---|---|---|
-| Livres | `/livres` | La liste : titre, auteur, traducteur. Au-dessus de l'étagère de l'app d'essai |
-| Table | `/livre/imitation` | « Commencer la lecture », puis « Reprendre la lecture » ; les parties se déplient ; « Vous en êtes là » marque le chapitre |
+| Livres | `/livres` | La liste : titre, auteur, traducteur. En tête, « Pères de l'Église », avec leur nombre de livres. Au-dessus de l'étagère de l'app d'essai |
+| Pères de l'Église | `/peres` | Chaque Père, du plus ancien au plus récent : nom, siège, dates, et ses livres |
+| Table | `/livre/imitation` | « Commencer la lecture », puis « Reprendre la lecture » ; les parties se déplient, sauf s'il n'y en a qu'une ; « Vous en êtes là » marque le chapitre |
 | Lecture | `/livre/imitation/3.21` | Un chapitre par page. En bas, le chapitre suivant et le précédent. En haut, la taille du texte, l'interligne et la lumière |
-| À propos | `/livre/imitation/a-propos` | Édition, lien, licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source |
+| À propos | `/livre/imitation/a-propos` | Édition, lien, historique de la page (qui a transcrit le texte), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source |
 
 - **Reprise** : la place est la première ligne visible, et la part déjà passée de cette ligne. Elle tient donc si la taille du texte change. Une
   place par livre, sans limite de temps. Gardée à l'ouverture d'un chapitre, à chaque arrêt de la page et quand l'app passe derrière une autre.
@@ -27,6 +28,7 @@ Jésus-Christ*, traduite par Lamennais. Code : `apps/mobile/src/books/`, écrans
   celle qu'on lit (vu sur l'iPhone simulé, tenu par un test).
 - Couper « Reprendre là où j'étais » oublie les places ; « Effacer mes données » aussi. Elles ne sont pas dans la sauvegarde
   ([vie-privee.md](vie-privee.md)).
+- **Un passage que l'édition n'a pas** se dit à sa place, en rouge : ces mots sont de l'app, pas du livre.
 - **Livre absent** (un clone, la CI) : il n'est pas dans la liste, et son adresse dit qu'il n'est pas dans cette version. Pendant
   leur installation, l'écran dit que les livres s'installent ; arrêtée, il dit pourquoi, avec « Réessayer ».
 
@@ -38,10 +40,11 @@ Trois sortes de documents, dans la base des livres. Types : `packages/content-sc
 
 | Document | Contenu |
 |---|---|
-| `books` | La liste : pour chaque livre, titre, auteur, traducteur. Chaque source y donne sa part (`parts`) |
+| `books` | La liste : pour chaque livre, titre, auteur, traducteur, et le Père de l'Église s'il en est un (`father`). Chaque source y donne sa part (`parts`) |
 | `book/<livre>` | Ce qu'est le livre (édition, lien, jour du relevé, ce qui n'y est pas, fautes corrigées par la source), ses parties et leurs chapitres |
-| `book/<livre>/<chapitre>` | Le texte d'un chapitre, un alinéa par ligne. ⟦ ⟧ : italiques du livre. `{ "centered": … }` : une ligne au milieu |
+| `book/<livre>/<chapitre>` | Le texte d'un chapitre, un alinéa par ligne. ⟦ ⟧ : italiques du livre. `{ "centered": … }` : une ligne au milieu. `{ "missing": … }` : une phrase de Vigilia, à la place d'un passage que l'édition n'a pas |
 
+- **Ce que le livre numérote** (`unit`) : des chapitres, sauf mention contraire. `section` : l'app dit « partie 2 », « Partie suivante ».
 - **Repère stable** : livre, chapitre, rang de l'alinéa : `imitation`, `3.21`, 4. Un chapitre sans numéro a le rang 0 de sa partie (`4.0`). Le
   livre est lié à une édition, dont l'empreinte est contrôlée : un rang ne bouge pas sans qu'on le sache. Une autre édition prendrait un
   autre nom.
@@ -71,11 +74,15 @@ Depuis le 30 décembre 2026, les livres ont leur base : `livres.sqlite`, livrée
 
 ## Aller chercher les livres : `npm run contenu:livres`
 
-Une requête par livre, à Wikisource. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
+Une requête par livre, à Wikisource ; un seul livre : `npm run contenu:livres -- clement-corinthiens`. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
 
 La commande lit la page, la découpe, et **s'arrête au moindre écart** : balise inconnue, nombre ou ordre des chapitres, titre qui n'a pas les
 mots de la table imprimée, numéros des alinéas, fin du texte non marquée, mot coupé par une page et absent de la liste. Ce que le livre
-imprimé fait de travers est écrit un par un dans la recette (`imitation.ts`).
+imprimé fait de travers est écrit un par un dans la recette, un fichier par livre (`src/books/<livre>.ts`).
+
+- **Deux découpages.** `splitBook` : un livre aux chapitres numérotés, avec sa table imprimée. `splitSections` : un livre sans table ; la recette donne la
+  forme et le nombre des titres, et la place de chaque passage manquant. Un titre absent, en trop ou déplacé arrête tout. Elle ne cite pas leurs mots, car le
+  dépôt est public : l'empreinte les garde.
 
 - **Texte contrôlé** : l'empreinte du résultat est dans la recette. Si Wikisource change le texte, la commande ne l'écrit pas : elle le range
   dans `.cache/livres/`, donne la nouvelle empreinte, et une personne compare avant de l'accepter.
@@ -88,11 +95,31 @@ octet de texte nu, depuis la base à part).
 | Livre | Texte | Dans la base |
 |---|---|---|
 | *L'Imitation de Jésus-Christ*, 115 chapitres | 357 Ko (fichier : 381 Ko) | 421 Ko, mesuré le 30 décembre 2026 (610 Ko avant la base à part) |
+| *Épître aux Corinthiens*, 6 parties | 69 Ko (fichier : 72 Ko) | 75 Ko, mesuré : la base passe de 421 à 496 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les quatre ensemble : environ 1,9 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
+Les cinq ensemble : environ 1,9 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
+
+## Les Pères de l'Église
+
+Seize œuvres, une par PR : tableau et droits dans [etudes/bibliotheque.md](etudes/bibliotheque.md). Leur liste est dans `src/books/fathers.ts` du constructeur. Un nom,
+un siège et une date ne s'y écrivent qu'avec leur source, ici.
+
+| Père | Siège | Dates | Sources, lues le 30 décembre 2026 |
+|---|---|---|---|
+| Saint Clément de Rome | Évêque de Rome | mort vers 99 | Wikipédia, « Première épître de Clément » ; Wikidata Q42887. Années de son pontificat discutées (« vers 92 » à « vers 98 ») : l'app ne les donne pas |
+
+### *Épître aux Corinthiens* de saint Clément
+
+- **Texte** : tome premier des *Pères de l'Église* de Genoude, 1837. Les 35 pages ont été relues par deux personnes sur Wikisource.
+- **Il manque la fin du chapitre 57 et les chapitres 58 à 63**, comme dans toute traduction d'avant 1875 : la feuille était perdue dans le Codex Alexandrinus,
+  seul manuscrit alors connu. Un autre, entier, fut trouvé en 1873 par Philothée Bryennios, et publié en 1875 (Wikipédia, « Codex Alexandrinus » et « Codex
+  Hierosolymitanus »). L'app le dit à la place du passage. Tous les autres chapitres y sont, reconnus un à un.
+- **Pas pris** : les six notes du traducteur.
+- **Découpage** : l'ouverture, puis les cinq titres du livre imprimé. Il ne numérote pas les chapitres : l'app non plus.
+- **Orthographe de 1837** gardée : « appaisent », « rejettant », « privilége ». Trois fautes d'impression corrigées par Wikisource.
 
 ## *L'Imitation* : ce qui n'y est pas, et les fautes qui restent
 
@@ -131,4 +158,7 @@ La liste n'est peut-être pas complète : une faute qui fait un autre mot juste 
 iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la liste, la table, la lecture, « À propos » ; les trois lumières ; texte
 à 200 % ; écran couché ; ce que lit le lecteur d'écran, dans l'arbre de l'app ; app fermée puis rouverte, même ligne à la même hauteur.
 
-**Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, le livre lu du début à la fin par une personne.
+Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
+passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand.
+
+**Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.

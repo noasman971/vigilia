@@ -2,15 +2,18 @@ import { describe, expect, it } from 'vitest';
 import {
   findChapter,
   listBooks,
+  listFathers,
   nameChapter,
   nameHands,
+  nameNeighbour,
   readBook,
   readBookRights,
   readChapterLines,
 } from '../../src/books/book-texts.ts';
-import { readBookDocument } from './fantasy-book.ts';
+import { FATHER_DOCUMENTS, readBookDocument } from './fantasy-book.ts';
 
 const library = { readDocument: readBookDocument };
+const fathers = { readDocument: (name: string) => FATHER_DOCUMENTS[name] ?? null };
 const empty = { readDocument: () => null };
 
 describe('livres de la bibliothèque', () => {
@@ -36,6 +39,18 @@ describe('livres de la bibliothèque', () => {
     expect(readBook(null, 'bateau')).toBeNull();
     expect(readChapterLines(library, 'bateau', '1.1')).toHaveLength(3);
     expect(readChapterLines(library, 'bateau', '9.9')).toBeNull();
+  });
+});
+
+describe('Pères de l’Église', () => {
+  it('range leurs livres par auteur, du plus ancien au plus récent, sans les autres livres', () => {
+    expect(
+      listFathers(listBooks(fathers)).map(({ name, books }) => [name, books.map(({ title }) => title)]),
+    ).toEqual([
+      ['Saint Ancien', ['De l’île']],
+      ['Saint Timon du Phare', ['Lettre au port', 'Le Phare']],
+    ]);
+    expect(listFathers(listBooks(library))).toEqual([]);
   });
 });
 
@@ -70,5 +85,15 @@ describe('place d’un chapitre dans son livre', () => {
     expect(nameChapter(book, '1.2')).toBe('Partie une, chapitre II');
     expect(nameChapter(book, '2.0')).toBe('Partie deux, Appel à la terre');
     expect(nameChapter(book, '7.1')).toBeNull();
+  });
+
+  it('une section se dit « partie », et une lettre qui s’ouvre sur son nom ne le dit pas deux fois', () => {
+    const letter = readBook(fathers, 'lettre');
+    if (letter === null) throw new Error('Lettre inventée absente.');
+    expect(nameChapter(letter, '1.1')).toBe('Lettre au port, partie 1');
+    expect(nameChapter(letter, '1.0')).toBe('Lettre au port');
+    expect(nameNeighbour(letter.parts[0], 'next')).toBe('Partie suivante');
+    expect(nameNeighbour(letter.parts[0], 'previous')).toBe('Partie précédente');
+    expect(nameNeighbour(book.parts[1], 'next')).toBe('Chapitre suivant');
   });
 });

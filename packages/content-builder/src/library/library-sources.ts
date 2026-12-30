@@ -58,6 +58,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'prieres', brings: 'les prières en français' },
   { id: 'saints', brings: 'les saints et l’étagère des livres' },
   { id: 'livre-imitation', brings: 'L’Imitation de Jésus-Christ', isBook: true },
+  { id: 'livre-clement-de-rome', brings: 'la lettre de saint Clément de Rome', isBook: true },
   { id: 'jours', brings: 'le nom français des jours' },
   { id: 'chapelets', brings: 'les chapelets, pas à pas' },
   { id: 'chapelet-documents', brings: 'les prières du chapelet et les passages des mystères' },

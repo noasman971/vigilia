@@ -5,9 +5,10 @@
 
 /**
  * Ligne d'un chapitre : un alinéa, ou une ligne au milieu de la page (qui parle, ou un titre). ⟦ ⟧ entourent une italique.
+ * `missing` : une phrase de Vigilia, à la place d'un passage que l'édition n'a pas.
  * Le rang d'une ligne dans son chapitre, avec le livre et le chapitre, la désigne : une place gardée s'en sert.
  */
-export type BookLine = string | { readonly centered: string };
+export type BookLine = string | { readonly centered: string } | { readonly missing: string };
 
 export type BookChapterEntry = {
   /** Partie et chapitre : « 1.24 » ; « 4.0 », ce qui ouvre une partie sans numéro. */
@@ -17,33 +18,53 @@ export type BookChapterEntry = {
   readonly title: string;
 };
 
+/** Ce que le livre numérote ; absent : des chapitres. */
+export type BookUnit = 'chapter' | 'section';
+
 export type BookPart = {
   /** « Livre premier ». */
   readonly name: string;
+  /** Vide : elle n'a pas de sous-titre. */
   readonly title: string;
+  readonly unit?: BookUnit;
   readonly chapters: readonly BookChapterEntry[];
 };
 
 /** Faute d'impression que la source a corrigée. */
 export type BookMisprint = { readonly printed: string; readonly shown: string };
 
+/** Père de l'Église, tel que l'écran « Pères de l'Église » le présente. Sources des dates : `docs/livres.md`. */
+export type ChurchFather = {
+  readonly name: string;
+  /** « Évêque de Rome ». */
+  readonly see: string;
+  /** « mort vers 99 ». */
+  readonly dates: string;
+  /** Année de sa mort, exacte ou non : elle range les Pères, et ne s'affiche pas. */
+  readonly death: number;
+};
+
 export type BookDocument = {
   readonly title: string;
   readonly author: string;
+  /** Absent : l'auteur n'est pas un Père de l'Église. */
+  readonly father?: ChurchFather;
   /** « Lamennais » ; `null` : livre écrit en français. */
   readonly translator: string | null;
   readonly edition: string;
   /** Page de la source. */
   readonly url: string;
+  /** Page qui nomme ceux qui ont transcrit le texte, si la source en a une. */
+  readonly history?: string;
   /** Jour où l'app l'a prise, « 2026-12-29 ». */
   readonly date: string;
-  /** Ce que l'édition contient et que l'app laisse : une phrase chacun. */
+  /** Ce que l'édition contient et que l'app laisse, et ce qui manque à l'édition : une phrase chacun. */
   readonly leftOut: readonly string[];
   readonly misprints: readonly BookMisprint[];
   readonly parts: readonly BookPart[];
 };
 
 /** Un livre dans la liste `books`, par son `id`. */
-export type BookSummary = Pick<BookDocument, 'title' | 'author' | 'translator'>;
+export type BookSummary = Pick<BookDocument, 'title' | 'author' | 'translator' | 'father'>;
 
 export type BookChapterDocument = { readonly lines: readonly BookLine[] };

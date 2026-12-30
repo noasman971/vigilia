@@ -22,6 +22,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Les Pères de l'Église** (30 décembre 2026) : un écran les range par auteur, avec leur siège et leurs dates. Premier livre : l'*Épître aux Corinthiens* de saint
+  Clément de Rome, traduite par Genoude (Wikisource, CC BY-SA 4.0). Le passage que cette édition n'a pas se dit à sa place (`docs/livres.md`).
 - **Une base à part pour les livres à lire** (30 décembre 2026) : un livre ajouté ne réinstalle plus les Bibles sur le téléphone, et prend un
   tiers de place en moins, sans un mot changé. Une installation arrêtée se dit sur l'écran « Livres », avec « Réessayer » (`docs/livres.md`).
 - **Lire un livre entier** (29 décembre 2026, issue 28) : *L'Imitation de Jésus-Christ*, traduite par Lamennais, d'après Wikisource. Table des chapitres,

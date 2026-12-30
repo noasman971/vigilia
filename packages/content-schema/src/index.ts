@@ -49,6 +49,8 @@ export type {
   BookChapterEntry,
   BookDocument,
   BookLine,
+  BookUnit,
+  ChurchFather,
   BookMisprint,
   BookPart,
   BookSummary,

@@ -1,0 +1,62 @@
+// Les livres des Pères de l'Église : leur écran, rangé par auteur, et ce que leurs livres ont de particulier. Tout est inventé.
+import { userEvent } from '@testing-library/react-native';
+import { screen } from 'expo-router/testing-library';
+import { Linking } from 'react-native';
+import { FATHER_DOCUMENTS } from '../test/books/fantasy-book';
+import { deliverBooks } from './support/library';
+import { openApp, takeReadyPhone } from './support/phone';
+
+deliverBooks({
+  ...{ bibles: [], books: [], readChapter: () => [], rosary: null },
+  ...{ rows: { all: () => [] }, close: () => undefined },
+  readDocument: (name) => FATHER_DOCUMENTS[name] ?? null,
+});
+beforeEach(() => void takeReadyPhone());
+
+const press = (name: string | RegExp) => userEvent.setup().press(screen.getByRole('button', { name }));
+const button = (name: string | RegExp) => screen.getByRole('button', { name });
+
+it('« Livres » y mène, et ne mêle pas leurs livres aux autres', async () => {
+  await openApp('/livres');
+  expect(button(/^Le Bateau/)).toBeOnTheScreen();
+  expect(screen.queryByText('Lettre au port')).toBeNull();
+  await press('Pères de l’Église 3 livres, rangés par auteur');
+  expect(screen).toHavePathname('/peres');
+});
+
+it('chaque Père a son nom, son siège, ses dates et ses livres', async () => {
+  await openApp('/peres');
+  expect(screen.getAllByRole('header').flatMap(({ props }) => props.children as string)).toEqual([
+    'Pères de l’Église',
+    'Saint Ancien',
+    'Saint Timon du Phare',
+  ]);
+  expect(screen.getByText('Évêque du Phare, mort vers 99.')).toBeOnTheScreen();
+  await press('Lettre au port Traduit par Une passagère');
+  expect(screen).toHavePathname('/livre/lettre');
+});
+
+it('un livre d’une seule partie montre ses sections sans les replier', async () => {
+  await openApp('/livre/lettre');
+  expect(screen.queryByRole('button', { expanded: true })).toBeNull();
+  await press('Partie 2, Du retour.');
+  expect(screen.getByRole('header', { name: 'Lettre au port, partie 2' })).toBeOnTheScreen();
+  expect(button('Du départ. Partie précédente')).toBeOnTheScreen();
+});
+
+it('un passage perdu se dit à sa place', async () => {
+  await openApp('/livre/lettre/1.2');
+  expect(screen.getByTestId('book-line-1')).toHaveTextContent('Il manque ici la page du phare.');
+});
+
+it('l’ouverture de la lettre ne dit son titre qu’une fois', async () => {
+  await openApp('/livre/lettre/1.0');
+  expect(screen.getAllByRole('header', { name: /^Lettre au port/ })).toHaveLength(1);
+});
+
+it('« À propos » mène à ceux qui ont transcrit le texte', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  await openApp('/livre/lettre/a-propos');
+  await userEvent.setup().press(screen.getByRole('link', { name: 'Voir qui a transcrit ce texte' }));
+  expect(open).toHaveBeenCalledWith('https://exemple.invalid/lettre?historique');
+});

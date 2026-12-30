@@ -106,12 +106,24 @@ export function BooksScreen() {
   );
 }
 
-/** Livres qui se lisent ici : leur titre, leur auteur et leur traducteur. */
+/** « 1 livre », « 3 livres ». */
+const countBooks = (count: number): string => `${count} livre${count > 1 ? 's' : ''}`;
+
+/** Livres qui se lisent ici : leur titre, leur auteur et leur traducteur. Ceux des Pères de l'Église ont leur écran. */
 function ReadableBooks({ books }: { readonly books: readonly ListedBook[] }) {
   const router = useRouter();
+  const others = books.filter(({ father }) => father === undefined);
+  const fatherCount = books.length - others.length;
   return (
     <RowGroup>
-      {books.map((book) => (
+      {fatherCount > 0 && (
+        <Row
+          title="Pères de l’Église"
+          text={`${countBooks(fatherCount)}, rangé${fatherCount > 1 ? 's' : ''} par auteur`}
+          onPress={() => router.navigate('/peres')}
+        />
+      )}
+      {others.map((book) => (
         <Row
           key={book.id}
           title={book.title}

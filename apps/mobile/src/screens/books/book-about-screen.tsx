@@ -23,22 +23,15 @@ const nameDate = (date: string): string => formatLongDate(date).replace(/^\S+ /u
 
 function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocument }) {
   const rights = readBookRights(useBookLibrary(), id);
-  const { edition, date, url, leftOut, misprints } = book;
+  const { edition, date, url, history, leftOut, misprints } = book;
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="À propos de ce livre" />}>
       <SectionTitle>{book.title}</SectionTitle>
       <View style={styles.lines}>
         <PageText>{`${endSentence(nameHands(book))} ${endSentence(edition)}`}</PageText>
         <PageText>{`Texte pris le ${nameDate(date)}.`}</PageText>
-        <Touchable
-          accessibilityRole="link"
-          onPress={() => void Linking.openURL(url).catch(() => undefined)}
-          style={styles.link}
-        >
-          <AppText type="ui" family={FONT.text} style={styles.underlined}>
-            Ouvrir la page de la source
-          </AppText>
-        </Touchable>
+        <SourceLink url={url}>Ouvrir la page de la source</SourceLink>
+        {history !== undefined && <SourceLink url={history}>Voir qui a transcrit ce texte</SourceLink>}
       </View>
       {rights !== null && (
         <>
@@ -69,6 +62,20 @@ function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocum
         </>
       )}
     </ScrollPage>
+  );
+}
+
+function SourceLink({ url, children }: { readonly url: string; readonly children: string }) {
+  return (
+    <Touchable
+      accessibilityRole="link"
+      onPress={() => void Linking.openURL(url).catch(() => undefined)}
+      style={styles.link}
+    >
+      <AppText type="ui" family={FONT.text} style={styles.underlined}>
+        {children}
+      </AppText>
+    </Touchable>
   );
 }
 

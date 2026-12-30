@@ -77,6 +77,8 @@ describe('lecture d’une page de Wikisource', () => {
 
   it('refuse une balise ou un signe qu’il ne connaît pas : rien ne se perd sans qu’on le sache', () => {
     expect(() => readBlocks('<p>Un <table><tr></tr></table></p>')).toThrow('Balise inconnue : table');
+    expect(readBlocks('<p>Il&#xa0;va &#x2014; l&#8217;île</p>')[0]?.text).toBe('Il\u00a0va — l’île');
+    expect(readBlocks('<div>Fin<hr />Début</div>').map(({ text }) => text)).toEqual(['Fin', 'Début']);
     expect(() => readBlocks('<p>Un &nimporte; mot</p>')).toThrow('Signe inconnu : &nimporte;');
   });
 });

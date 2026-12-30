@@ -1,7 +1,7 @@
 import type { BookChapterEntry, BookDocument, BookPart } from '@vigilia/content-schema';
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { nameChapter } from '../../books/book-texts';
+import { nameChapter, nameNumber } from '../../books/book-texts';
 import { useGoBack } from '../../navigation/use-go-back';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
@@ -66,6 +66,7 @@ function BookTable({ id, book }: BookTableProps) {
           <PartRows
             key={part.name}
             part={part}
+            isAlone={book.parts.length === 1}
             current={current}
             isInitiallyOpen={current === null ? index === 0 : hasChapter(part, current)}
             onOpen={openChapter}
@@ -115,23 +116,29 @@ function ReadButton({ label, text = null, onPress }: ReadButtonProps) {
 
 type PartRowsProps = {
   readonly part: BookPart;
+  /** Seule partie du livre : ses chapitres se montrent sans se replier. */
+  readonly isAlone: boolean;
   /** Chapitre où l'on en est. */
   readonly current: string | null;
   readonly isInitiallyOpen: boolean;
   readonly onOpen: (chapter: string) => void;
 };
 
-function PartRows({ part, current, isInitiallyOpen, onOpen }: PartRowsProps) {
+function PartRows({ part, isAlone, current, isInitiallyOpen, onOpen }: PartRowsProps) {
+  const rows = part.chapters.map((chapter, index) => (
+    <ChapterRow
+      key={chapter.id}
+      chapter={chapter}
+      part={part}
+      isFirst={isAlone && index === 0}
+      isCurrent={chapter.id === current}
+      onPress={() => onOpen(chapter.id)}
+    />
+  ));
+  if (isAlone) return <View>{rows}</View>;
   return (
     <Fold title={part.name} text={part.title} isInitiallyOpen={isInitiallyOpen}>
-      {part.chapters.map((chapter) => (
-        <ChapterRow
-          key={chapter.id}
-          chapter={chapter}
-          isCurrent={chapter.id === current}
-          onPress={() => onOpen(chapter.id)}
-        />
-      ))}
+      {rows}
     </Fold>
   );
 }
@@ -142,19 +149,27 @@ const NUMBER_WIDTH_EM = 4;
 
 type ChapterRowProps = {
   readonly chapter: BookChapterEntry;
+  readonly part: BookPart;
+  /** En haut de la carte : aucun filet au-dessus. */
+  readonly isFirst: boolean;
   readonly isCurrent: boolean;
   readonly onPress: () => void;
 };
 
-function ChapterRow({ chapter: { number, title }, isCurrent, onPress }: ChapterRowProps) {
+function ChapterRow({ chapter: { number, title }, part, isFirst, isCurrent, onPress }: ChapterRowProps) {
   const { colors, shape } = useAppTheme();
   const { fontSize } = resolveTypeSize('small', shape.fontScale, shape.width);
-  const name = number === null ? title : `Chapitre ${number}, ${title}`;
+  const name = number === null ? title : `${nameNumber(part, number)}, ${title}`;
   return (
     <Touchable
       accessibilityLabel={isCurrent ? `${name} ${HERE}` : name}
       onPress={onPress}
-      style={[styles.chapter, shape.isNarrow && styles.narrow, { borderColor: colors.hairline }]}
+      style={[
+        styles.chapter,
+        shape.isNarrow && styles.narrow,
+        { borderColor: colors.hairline },
+        isFirst && styles.first,
+      ]}
     >
       {number !== null && (
         <AppText
@@ -199,6 +214,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACE[3],
     borderTopWidth: STROKE.hair,
   },
+  first: { borderTopWidth: 0 },
   narrow: { flexDirection: 'column' },
   chapterWords: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
 });
