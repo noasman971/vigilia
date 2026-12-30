@@ -4,6 +4,7 @@ import { AUGUSTINE_CITY } from './augustin-cite.ts';
 import { AUGUSTINE_CONFESSIONS } from './augustin-confessions.ts';
 import { BASIL_ON_SIX_DAYS } from './basile-hexaemeron.ts';
 import type { BookRecipe } from './build-book.ts';
+import { CHRYSOSTOM_PRIESTHOOD } from './chrysostome-sacerdoce.ts';
 import { CLEMENT_TO_CORINTH } from './clement-corinthiens.ts';
 import { CYPRIAN_ON_UNITY } from './cyprien-unite.ts';
 import { IGNATIUS_LETTERS } from './ignace-lettres.ts';
@@ -24,6 +25,7 @@ export const BOOKS: readonly BookRecipe[] = [
   AUGUSTINE_CONFESSIONS,
   IRENAEUS_HERESIES,
   AUGUSTINE_CITY,
+  CHRYSOSTOM_PRIESTHOOD,
 ];
 
 /** Livres nommés sur la ligne de commande ; tous, si elle n'en nomme aucun. @throws Livre inconnu. */

@@ -1,9 +1,9 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Onze livres pour l'instant : *L'Imitation de
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Douze livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
 de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, *De l'unité de l'Église* de saint Cyprien et *Contre les hérésies* de saint Irénée, traduits par Genoude, les
-*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, et la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (app d'essai seulement). Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, et, dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly, et *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -97,7 +97,7 @@ La commande lit la page, la découpe, et **s'arrête au moindre écart** : balis
 mots de la table imprimée, numéros des alinéas, fin du texte non marquée, mot coupé par une page et absent de la liste. Ce que le livre
 imprimé fait de travers est écrit un par un dans la recette, un fichier par livre (`src/books/<livre>.ts`).
 
-- **Huit découpages.** `splitChapters` : un livre où le titre de chaque chapitre suit son numéro, au milieu de la page ; la recette donne le nombre de chapitres de chaque partie, ceux qui n'ont pas de titre, et la place de chaque passage manquant. `splitTitled` : un livre dont chaque partie a son sommaire, et chaque chapitre son titre ; la recette ne donne que le nom des parties et leur nombre de chapitres, l'empreinte garde les titres. `splitHomilies` : un recueil d'homélies dont la source fait une page par passage numéroté ; la recette donne le titre et le nombre de passages de chacune, et l'app garde leur numéro au milieu de la page. `splitHeaded` : une ouverture, puis des chapitres qui n'ont que leur numéro pour titre (« Chapitre II ») ; la recette donne leur nombre, et les numéros que la source écrit mal. `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
+- **Neuf découpages.** `splitChapters` : un livre où le titre de chaque chapitre suit son numéro, au milieu de la page ; la recette donne le nombre de chapitres de chaque partie, ceux qui n'ont pas de titre, et la place de chaque passage manquant. `splitTitled` : un livre dont chaque partie a son sommaire, et chaque chapitre son titre ; la recette ne donne que le nom des parties et leur nombre de chapitres, l'empreinte garde les titres. `splitHomilies` : un recueil d'homélies dont la source fait une page par passage numéroté ; la recette donne le titre et le nombre de passages de chacune, et l'app garde leur numéro au milieu de la page. `splitPassages` : la même source, pour un livre sans homélies ; un passage fait un chapitre, ses premiers mots tiennent lieu de titre, et la recette donne leur nombre dans chaque partie. `splitHeaded` : une ouverture, puis des chapitres qui n'ont que leur numéro pour titre (« Chapitre II ») ; la recette donne leur nombre, et les numéros que la source écrit mal. `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
   dernier, avec ceux que le livre imprimé passe ou écrit mal. `splitLetters` : un recueil, une page et un titre par lettre ; la recette compte les alinéas de l'introduction du traducteur, que l'app ne
   prend pas, pour qu'aucune lettre ne perde ses premiers mots. `splitBook` : un livre aux chapitres numérotés, avec sa table imprimée. `splitSections` : un livre sans table ; la recette donne la
   forme et le nombre des titres, et la place de chaque passage manquant. Un titre absent, en trop ou déplacé arrête tout. Elle ne cite pas leurs mots, car le
@@ -137,12 +137,13 @@ octet de texte nu, depuis la base à part).
 | *Les Confessions*, 278 chapitres | 660 Ko (fichier : 704 Ko) | 769 Ko, mesuré : la base d'essai passe de 1 822 à 2 591 Ko, la publique de 1 606 à 2 375 Ko |
 | *Contre les hérésies*, 168 chapitres et 4 avant-propos | 1 266 Ko (fichier : 1 335 Ko) | 1 381 Ko, mesuré : la base d'essai passe de 2 591 à 3 972 Ko, la publique de 2 375 à 3 756 Ko |
 | *La Cité de Dieu*, 661 chapitres et 4 préfaces | 2 360 Ko (fichier : 2 556 Ko) | 2 719 Ko, mesuré : la base d'essai passe de 3 972 à 6 691 Ko, la publique de 3 756 à 6 475 Ko |
+| *Du sacerdoce*, 64 passages | 257 Ko (fichier : 277 Ko) | 297 Ko, mesuré : la base d'essai passe de 6 691 à 6 988 Ko, la publique ne change pas |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les onze premiers, ceux que l'app a : 6,7 Mo dans la base d'essai, 6,5 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
+Les douze premiers, ceux que l'app a : 7,0 Mo dans la base d'essai, 6,5 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
 livres des Pères : il en reste environ 1,2 Mo (**calculé**).
 
 ## Les Pères de l'Église
@@ -159,6 +160,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 | Saint Cyprien | Évêque de Carthage | mort martyr le 14 septembre 258 | Wikipédia, « Cyprien de Carthage » ; Wikidata Q190240 |
 | Saint Athanase | Évêque d'Alexandrie | mort le 2 mai 373 | Wikipédia, « Athanase d'Alexandrie » ; Wikidata Q44024 |
 | Saint Basile le Grand | Évêque de Césarée | mort vers le 1er janvier 379 | Wikipédia, « Basile de Césarée » ; Wikidata Q44258 dit 378 ou 379 : l'année est discutée |
+| Saint Jean Chrysostome | Évêque de Constantinople | mort le 14 septembre 407 | *Catholic Encyclopedia*, « St. John Chrysostom » ; Wikidata Q43706 |
 | Saint Augustin | Évêque d'Hippone | mort le 28 août 430 | Wikidata Q8018, qui renvoie à la BnF (11889551s) et à IdRef (027280896) |
 
 ### *Épître aux Corinthiens* de saint Clément
@@ -293,6 +295,21 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Mots rajeunis par Fribourg** : « poëte » y est « poète ». « Antéchrist » y avait pris un accent que le livre n'a pas : « Antechrist » est remis.
 - **Pas pris** : l'argument en tête de chaque livre, et les notes du traducteur.
 
+### *Du sacerdoce* de saint Jean Chrysostome
+
+- **Texte** : *Œuvres complètes de saint Jean Chrysostome*, sous la direction de M. Jeannin, tome premier, 1863, pages 565 à 624, mis en ligne par Fribourg. Wikimedia Commons date ce volume de 1865 ; sa page de titre dit 1863.
+- **Traducteur** : « par J.-B. J***, professeur au collège de l'Immaculée-Conception de Saint-Dizier » (page 624), donc Jean-Baptiste Jeannin. Sa date de mort est introuvable (BnF cb30649449v, IdRef 264612574 et 067067719) :
+  statut `a_clarifier`, app d'essai seulement. La raison proposée au propriétaire est dans la fiche : l'édition est de 1863.
+- **Entier** : six livres et 64 passages (9, 8, 17, 9, 8, 13). Chacun a été mesuré face à une traduction anglaise entière (*Nicene and Post-Nicene Fathers*, première série, tome IX, ccel.org, lu le 30 décembre 2026) : ni le traducteur ni la copie
+  ne sautent un passage.
+- **Une copie lue à la machine**, plus propre que *La Cité de Dieu* : 146 corrections (`chrysostome-sacerdoce-corrections.ts`). « Quand tin » pour « Quand un », « pouvoir, lion » pour « pouvoir, non », « appris â ».
+- **Deux témoins** : l'édition de 1863, dont les images de Commons sont petites mais dont la lecture est bonne, et sa réimpression (Arras, 1887, archive.org « oeuvrescomplt01john »), page pour page, dont les images sont nettes. La première décide.
+  Là où elle a une faute d'impression que la seconde n'a plus (« comme le vaisseaux », « il l'assaillent », « II Timoth. XI » pour « II »), l'app suit la seconde.
+- **Treize alinéas** que la copie coupe après deux points, ou au bout d'une ligne, se recollent d'après une liste écrite. Les 56 numéros de page mêlés au texte s'ôtent (`printed-page.ts`).
+- **Mots rajeunis par Fribourg** : « collége », « privilége », « complétement » y ont l'accent d'aujourd'hui. « protége » et « piége » ont gardé celui du livre.
+- **Pas pris** : l'analyse en tête de chaque livre, et les notes du traducteur.
+- Le passage 8 du livre II commence au milieu d'une phrase, après deux points : la source y coupe, l'app aussi.
+
 ### *De l'unité de l'Église* de saint Cyprien
 
 - **Texte** : tome cinquième bis des *Pères de l'Église* de Genoude, 1842, pages 378 à 397. Deux personnes ont relu 19 des 20 pages, une seule la vingtième ; Wikisource
@@ -340,6 +357,6 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
-lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ». Puis *Contre les hérésies* : les Pères, la table, un passage absent, « À propos ». Puis *La Cité de Dieu* : les Pères, la table, un chapitre, un passage absent, « À propos ».
+lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ». Puis *Contre les hérésies* : les Pères, la table, un passage absent, « À propos ». Puis *La Cité de Dieu* : les Pères, la table, un chapitre, un passage absent, « À propos ». Puis *Du sacerdoce* : les Pères, la table, un passage, « À propos ».
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.

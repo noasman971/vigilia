@@ -30,6 +30,7 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   Puis *Contre les hérésies* de saint Irénée, traduit par Genoude (Wikisource) : cinq livres, 168 chapitres. Le traducteur saute des passages ; l'app dit les plus longs à leur place.
   Puis *La Cité de Dieu* de saint Augustin, traduite par Émile Saisset : vingt-deux livres, 661 chapitres. Les livres I à XI viennent de Wikisource, les livres XII à XXII de Fribourg, comparés mot à mot au livre imprimé.
   Dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (Bibliothek der Kirchenväter, Fribourg) ; « À savoir » dit que sa langue a été rajeunie.
+  Et *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin : six livres, 64 passages ; la date de mort du traducteur reste à trouver.
 - **Une base à part pour les livres à lire** (30 décembre 2026) : un livre ajouté ne réinstalle plus les Bibles sur le téléphone, et prend un
   tiers de place en moins, sans un mot changé. Une installation arrêtée se dit sur l'écran « Livres », avec « Réessayer » (`docs/livres.md`).
 - **Lire un livre entier** (29 décembre 2026, issue 28) : *L'Imitation de Jésus-Christ*, traduite par Lamennais, d'après Wikisource. Table des chapitres,

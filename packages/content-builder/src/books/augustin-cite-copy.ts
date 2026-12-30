@@ -2,14 +2,14 @@
  * Les livres XII à XXII de *La Cité de Dieu* viennent d'une copie lue à la machine : des restes de la page imprimée y sont mêlés au texte, un chapitre
  * y est coupé en deux. Ici, le texte du livre imprimé, sans changer un mot : une faute dans un mot se corrige à part, une à une. Pur.
  */
+import { dropPageNumbers } from './printed-page.ts';
 import { writeRoman } from './roman-numbers.ts';
 import type { SourceBlock } from './wikisource-html.ts';
 
 /** Une note de bas de page que la copie a versée dans le texte : ses premiers et ses derniers mots. */
 export type StrayNote = { readonly from: string; readonly to: string };
 
-/** Le numéro d'une page imprimée, ou l'appel d'une note. */
-const PAGE_REMAINS = / ?\(\d{3}\)| ?\[\^\d+\]/gu;
+const NOTE_CALL = / ?\[\^\d+\]/gu;
 
 /** Les fautes que la machine répète : l'espace après un signe, « l’ » lu « I’ », « Il » lu « II » (devant une minuscule : ce n'est pas un nombre). */
 const repairSigns = (text: string): string =>
@@ -83,28 +83,6 @@ function joinCutBlocks(blocks: readonly SourceBlock[]): readonly SourceBlock[] {
   return kept;
 }
 
-/**
- * Les alinéas que l'une ou l'autre copie coupe au milieu d'une phrase ou d'une citation, là où le livre continue. Un « y est le rappel de la ligne.
- * @param starts Débuts des alinéas à recoudre au précédent, lus face à l'image de la page.
- * @throws Un début n'est pas une fois, et une seule, en tête d'un alinéa qui en suit un autre.
- */
-export function joinParagraphs(
-  blocks: readonly SourceBlock[],
-  starts: readonly string[],
-): readonly SourceBlock[] {
-  const read = ({ text }: SourceBlock): string => text.replace(/^«\s*/u, '');
-  return starts.reduce((all, start) => {
-    const found = all.filter((block) => read(block).startsWith(start));
-    const [block] = found;
-    const index = block === undefined ? 0 : all.indexOf(block);
-    const before = all[index - 1];
-    if (block === undefined || found.length > 1 || before?.kind !== 'paragraph')
-      throw new Error(`Alinéa « ${start} » : rien à recoudre, ou plusieurs.`);
-    const joined = { ...before, text: `${before.text.trimEnd()} ${read(block)}` };
-    return [...all.slice(0, index - 1), joined, ...all.slice(index + 1)];
-  }, blocks);
-}
-
 /** @throws Un numéro est à plus d'un rang du sien : il manque des chapitres. */
 function numberChapters(blocks: readonly SourceBlock[]): readonly SourceBlock[] {
   let rank = 0;
@@ -125,9 +103,8 @@ export function repairCopy(
   blocks: readonly SourceBlock[],
   notes: readonly StrayNote[],
 ): readonly SourceBlock[] {
-  const clean = notes
-    .reduce(dropNote, blocks)
-    .map((block) => ({ ...block, text: dropLineQuotes(repairSigns(block.text.replace(PAGE_REMAINS, ''))) }))
+  const clean = dropPageNumbers(notes.reduce(dropNote, blocks))
+    .map((block) => ({ ...block, text: dropLineQuotes(repairSigns(block.text.replace(NOTE_CALL, ''))) }))
     .filter(({ text }) => /\p{L}/u.test(text));
   return numberChapters(joinCutBlocks(clean));
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { joinParagraphs, repairCopy } from '../../src/books/augustin-cite-copy.ts';
+import { repairCopy } from '../../src/books/augustin-cite-copy.ts';
 import type { SourceBlock } from '../../src/books/wikisource-html.ts';
 
 const heading = (text: string): SourceBlock => ({ kind: 'heading', text });
@@ -56,16 +56,6 @@ describe('repairCopy', () => {
       paragraph('« Alors Dieu dit : « Mon esprit restera ».'),
     ];
     expect(repair(...nested)).toEqual(nested);
-  });
-
-  it('recoud les alinéas que le livre ne coupe pas, sans redire le guillemet, et refuse un début absent', () => {
-    const blocks = [paragraph('Ils se dirent :'), paragraph('« Venez, bâtissons »'), paragraph('Fin.')];
-    expect(joinParagraphs(blocks, ['Venez'])).toEqual([
-      paragraph('Ils se dirent : Venez, bâtissons »'),
-      paragraph('Fin.'),
-    ]);
-    expect(() => joinParagraphs(blocks, ['Absent'])).toThrow(/Absent/u);
-    expect(() => joinParagraphs(blocks, ['Ils se'])).toThrow(/Ils se/u);
   });
 
   it('ôte un alinéa qui n’a pas un mot : un signe de la page que la machine a pris pour du texte', () => {
