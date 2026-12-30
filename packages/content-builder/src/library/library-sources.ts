@@ -60,6 +60,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'livre-imitation', brings: 'L’Imitation de Jésus-Christ', isBook: true },
   { id: 'livre-clement-de-rome', brings: 'la lettre de saint Clément de Rome', isBook: true },
   { id: 'livre-ignace-d-antioche', brings: 'les sept lettres de saint Ignace d’Antioche', isBook: true },
+  { id: 'livre-cyprien', brings: 'le livre de saint Cyprien', isBook: true },
   { id: 'jours', brings: 'le nom français des jours' },
   { id: 'chapelets', brings: 'les chapelets, pas à pas' },
   { id: 'chapelet-documents', brings: 'les prières du chapelet et les passages des mystères' },

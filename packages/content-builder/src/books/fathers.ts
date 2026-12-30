@@ -1,6 +1,13 @@
 /** Pères de l'Église dont un livre se lit dans l'app. Dates et sièges : sources dans `docs/livres.md`, « Les Pères de l'Église ». */
 import type { ChurchFather } from '@vigilia/content-schema';
 
+export const CYPRIAN_OF_CARTHAGE: ChurchFather = {
+  name: 'Saint Cyprien',
+  see: 'Évêque de Carthage',
+  dates: 'mort martyr le 14 septembre 258',
+  death: 258,
+};
+
 export const IGNATIUS_OF_ANTIOCH: ChurchFather = {
   name: 'Saint Ignace d’Antioche',
   see: 'Évêque d’Antioche',

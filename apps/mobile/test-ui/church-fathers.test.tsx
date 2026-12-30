@@ -73,3 +73,11 @@ it('un recueil nomme chaque lettre par son titre, et l’historique de chacune',
   await userEvent.setup().press(screen.getByRole('link', { name: 'Voir qui a transcrit : Lettre au large' }));
   expect(open).toHaveBeenCalledWith('https://exemple.invalid/large?historique');
 });
+
+it('« À propos » dit les fautes de copie que Vigilia a corrigées, et leur page', async () => {
+  await openApp('/livre/lettres/a-propos');
+  expect(screen.getByRole('header', { name: 'Fautes de copie corrigées' })).toBeOnTheScreen();
+  expect(screen.getByText('« à l’ile », corrigé en « à l’île », page 12')).toBeOnTheScreen();
+  await openApp('/livre/lettre/a-propos');
+  expect(screen.queryByRole('header', { name: 'Fautes de copie corrigées' })).toBeNull();
+});

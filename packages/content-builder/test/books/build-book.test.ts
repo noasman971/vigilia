@@ -63,13 +63,32 @@ describe('livre tiré d’une page de Wikisource', () => {
     expect(digest).toBe(build(answerPage()).digest);
     expect(() => buildBook([answerPage(first)], recipe, '2026-12-29')).toThrow('1 page reçue, 2 attendues');
     expect(() => buildBook([answerPage(first), answerPage(second, 'C')], recipe, '2026-12-29')).toThrow(
-      'Deux : cette page de Wikisource n’est pas validée.',
+      'Deux : cette page de Wikisource est notée « C », « V » attendu.',
     );
   });
 
   it('refuse un livre que Wikisource ne dit pas validé', () => {
-    expect(() => build(answerPage(BLOCKS, 'C'))).toThrow('pas validée');
+    expect(() => build(answerPage(BLOCKS, 'C'))).toThrow('notée « C »');
     expect(() => build({ error: { code: 'missingtitle' } })).toThrow('réponse de Wikisource illisible');
+  });
+
+  it('prend une page seulement corrigée si la recette le dit : quelqu’un l’a regardée', () => {
+    const pages = [{ page: 'Le Bateau', start: 'DEBUT', progress: 'C' as const }];
+    expect(build(answerPage(BLOCKS, 'C'), { ...RECIPE, pages }).digest).toBe(build(answerPage()).digest);
+    expect(() => build(answerPage(BLOCKS, 'V'), { ...RECIPE, pages })).toThrow('Le Bateau : cette page');
+  });
+
+  it('corrige une faute de copie à sa place, une seule fois, et la note', () => {
+    const corrections = [{ copied: 'Il soufle.', shown: 'Il souffle.', page: 7 }];
+    const copied = BLOCKS.map((block) =>
+      block.text === 'Il souffle.' ? { ...block, text: 'Il soufle.' } : block,
+    );
+    const { digest, documents } = build(answerPage(copied), { ...RECIPE, corrections });
+    expect(digest).toBe(build(answerPage()).digest);
+    expect(documents['book/bateau']).toMatchObject({ corrections });
+    expect(() => build(answerPage(), { ...RECIPE, corrections })).toThrow(
+      '« Il soufle. » : 0 fois dans le texte, une seule attendue.',
+    );
   });
 
   it('dit si le texte est celui qui fut contrôlé : un mot changé change l’empreinte, le jour non', () => {
