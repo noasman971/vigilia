@@ -20,7 +20,8 @@ it('« Livres » y mène, et ne mêle pas leurs livres aux autres', async () => 
   await openApp('/livres');
   expect(button(/^Le Bateau/)).toBeOnTheScreen();
   expect(screen.queryByText('Lettre au port')).toBeNull();
-  await press('Pères de l’Église 3 livres, rangés par auteur');
+  expect(screen.queryByText('La Marée')).toBeNull();
+  await press('Pères de l’Église 4 livres, rangés par auteur');
   expect(screen).toHavePathname('/peres');
 });
 
@@ -30,10 +31,18 @@ it('chaque Père a son nom, son siège, ses dates et ses livres', async () => {
     'Pères de l’Église',
     'Saint Ancien',
     'Saint Timon du Phare',
+    'Auteur inconnu',
   ]);
   expect(screen.getByText('Évêque du Phare, mort vers 99.')).toBeOnTheScreen();
   await press('Lettre au port Traduit par Une passagère');
   expect(screen).toHavePathname('/livre/lettre');
+});
+
+it('un livre ancien sans auteur connu a sa place, après les Pères, et n’est donné à personne', async () => {
+  await openApp('/peres');
+  expect(screen.getByText('Livre des premiers temps de l’Église, sans nom d’auteur.')).toBeOnTheScreen();
+  expect(button('La Marée Écrit vers l’an 90\u00a0; traduit par Une passagère')).toBeOnTheScreen();
+  expect(screen.queryByText(/apôtres/)).toBeNull();
 });
 
 it('un livre d’une seule partie montre ses sections sans les replier', async () => {

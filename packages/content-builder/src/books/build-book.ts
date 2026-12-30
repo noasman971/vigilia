@@ -50,9 +50,11 @@ export function buildBook(answers: readonly unknown[], recipe: BookRecipe, date:
   const blocks = pages.flatMap((page, index) => readPage(answers[index], page));
   const { parts, chapters, misprints } = split(corrections.reduce(correct, blocks));
   const name = `book/${id}`;
-  const { title, author, translator, father } = about;
+  const { title, author, translator, father, ancient } = about;
   return {
-    parts: { books: { [id]: { title, author, translator, ...(father && { father }) } } },
+    parts: {
+      books: { [id]: { title, author, translator, ...(father && { father }), ...(ancient && { ancient }) } },
+    },
     documents: {
       [name]: { ...about, date, misprints, ...(corrections.length > 0 && { corrections }), parts },
       ...Object.fromEntries(

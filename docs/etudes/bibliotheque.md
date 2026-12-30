@@ -83,7 +83,7 @@ Tailles : le texte seul, d'après le dossier.
 | 4 | Augustin, *De la Trinité* | Duchassaing et Devoille, 1868 | Fribourg | 1,10 Mo | `a_clarifier` |
 | 5 | Cyrille de Jérusalem, *Catéchèses* | Faivre, 1844 | Images de pages, Internet Archive | 1,78 Mo | `a_clarifier` |
 | 5 | Grégoire le Grand, *Dialogues*, livres I à III | Henry, 1855, édition abrégée | Images de pages, Internet Archive | 0,42 Mo | `a_clarifier` |
-| 5 | *Didachè*, anonyme | Sabatier (1858-1928), 1885 | Images de pages, Internet Archive | aucun texte | `libre` |
+| 5 | *Didachè*, anonyme | Sabatier (1858-1928), 1885 | Images de pages, Internet Archive | 0,02 Mo | `libre` ; **dans l'app** |
 
 - **Fribourg** : la Bibliothek der Kirchenväter de l'université de Fribourg (`bkv.unifr.ch`). Elle dit ses textes libres d'emploi et demande
   d'en nommer la provenance (lu sur son site le 30 décembre 2026). Elle ne dit pas toujours qui a retouché un texte : chaque livre se compare à une édition imprimée.

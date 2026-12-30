@@ -7,6 +7,7 @@ import type { BookRecipe } from './build-book.ts';
 import { CHRYSOSTOM_PRIESTHOOD } from './chrysostome-sacerdoce.ts';
 import { CLEMENT_TO_CORINTH } from './clement-corinthiens.ts';
 import { CYPRIAN_ON_UNITY } from './cyprien-unite.ts';
+import { DIDACHE } from './didache.ts';
 import { IGNATIUS_LETTERS } from './ignace-lettres.ts';
 import { IMITATION } from './imitation.ts';
 import { IRENAEUS_HERESIES } from './irenee-heresies.ts';
@@ -26,6 +27,7 @@ export const BOOKS: readonly BookRecipe[] = [
   IRENAEUS_HERESIES,
   AUGUSTINE_CITY,
   CHRYSOSTOM_PRIESTHOOD,
+  DIDACHE,
 ];
 
 /** Livres nommés sur la ligne de commande ; tous, si elle n'en nomme aucun. @throws Livre inconnu. */
