@@ -91,6 +91,7 @@ const LETTERS: BookDocument = {
 const SPEECHES: BookDocument = {
   ...LETTER,
   title: 'Discours',
+  otherSources: [{ of: 'Second discours', url: 'https://exemple.invalid/second' }],
   corrections: Array.from({ length: 45 }, (_, index) => ({
     copied: `vagne ${index + 1}`,
     shown: `vague ${index + 1}`,

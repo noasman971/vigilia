@@ -42,6 +42,14 @@ describe('livre dont le titre de chaque chapitre suit son numéro', () => {
     ]);
   });
 
+  it('garde le nom que le livre donne à ce qui ouvre une partie : une préface n’est pas un avant-propos', () => {
+    const [first, second] = PLAN.parts;
+    if (first === undefined || second === undefined) throw new Error('Deux parties attendues.');
+    const plan = { ...PLAN, parts: [{ ...first, opening: 'PRÉFACE.' }, second] };
+    const { parts } = split(BLOCKS.with(1, heading('PRÉFACE.')), plan);
+    expect(parts[0]?.chapters[0]).toEqual({ id: '1.0', number: null, title: 'Préface' });
+  });
+
   it('garde chaque alinéa, et les fautes que la source corrige, titres compris', () => {
     const { chapters, misprints } = split();
     expect(chapters).toEqual({
@@ -100,5 +108,13 @@ describe('livre dont le titre de chaque chapitre suit son numéro', () => {
     expect(() => split(BLOCKS.toSpliced(1, 0, paragraph('Un mot.')))).toThrow(
       'Livre premier : un texte suit son titre, et se perdrait.',
     );
+  });
+
+  it('lit un livre dont la page ne donne pas le titre, quand la source met chaque chapitre à part', () => {
+    const [first] = PLAN.parts;
+    if (first === undefined) throw new Error('Une partie attendue.');
+    const parts = [first, { name: 'Livre second', count: 1 }];
+    const without = BLOCKS.filter(({ text }) => text !== 'LIVRE SECOND.');
+    expect(split(without, { ...PLAN, parts })).toEqual(split());
   });
 });

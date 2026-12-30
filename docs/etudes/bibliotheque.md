@@ -77,7 +77,7 @@ Tailles : le texte seul, d'après le dossier.
 | 2 | Basile, *Hexaéméron*, neuf homélies | Auger (1734-1792), éd. 1827 | Fribourg | 0,27 Mo | `libre` ; **dans l'app** |
 | 2 | Augustin, *Les Confessions* | Moreau (1807-1881), éd. 1914 | Transcription de Laurent Vogel ([livres.md](../livres.md)) | 0,67 Mo | `libre` ; **dans l'app** |
 | 3 | Irénée, *Contre les hérésies* | Genoude, 1838 | Wikisource | 1,37 Mo | `licence_ouverte` ; **dans l'app** |
-| 3 | Augustin, *La Cité de Dieu* | Saisset (1814-1863), 1869 | Fribourg | 2,60 Mo | `libre` |
+| 3 | Augustin, *La Cité de Dieu* | Saisset (1814-1863), 1869 | Wikisource (livres I à XI) et Fribourg (XII à XXII) | 2,60 Mo | `licence_ouverte` ; **dans l'app** |
 | 4 | Jean Chrysostome, *Du sacerdoce* | sous la direction de Jeannin, 1864 | Fribourg | 0,28 Mo | `a_clarifier` |
 | 4 | Jean Chrysostome, *Homélies sur Matthieu* | sous la direction de Jeannin, 1865 | Livres-mystiques, à comparer à Fribourg | 3,28 Mo | `a_clarifier` |
 | 4 | Augustin, *De la Trinité* | Duchassaing et Devoille, 1868 | Fribourg | 1,10 Mo | `a_clarifier` |

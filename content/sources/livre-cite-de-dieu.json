@@ -1,0 +1,18 @@
+{
+  "id": "livre-cite-de-dieu",
+  "name": "La Cité de Dieu de saint Augustin, traduction d'Émile Saisset, d'après Wikisource et la Bibliothek der Kirchenväter",
+  "authors": [
+    "Saint Augustin, évêque d’Hippone (354-430)",
+    "Émile Saisset, traducteur (1814-1863)",
+    "Contributeurs de Wikisource (transcription des livres I à XI)",
+    "Bibliothek der Kirchenväter, université de Fribourg (copie des livres XII à XXII)"
+  ],
+  "edition": "Œuvres complètes de saint Augustin, sous la direction de M. Raulx, tome treizième, L. Guérin et Cie, Bar-le-Duc, 1869. Livres I à XI d’après Wikisource, livres XII à XXII d’après la Bibliothek der Kirchenväter, université de Fribourg ; 665 chapitres, relevé du 30 décembre 2026, texte sha256:88e0f4fce787c67e4476f6f46a08d990c02af1f190951625ced0048430f6830e.",
+  "url": "https://fr.wikisource.org/wiki/La_Cité_de_Dieu_(Augustin)",
+  "license": "Livres I à XI : CC BY-SA 4.0 pour la transcription de Wikisource (https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Livres XII à XXII : textes que Fribourg dit libres de droits, avec sa provenance à indiquer (https://bkv.unifr.ch/fr/about/copyrights). Œuvre du domaine public. Changé ici : la forme du fichier, le choix des parties, les titres écrits en minuscules, et 1 040 fautes de copie, corrigées face aux images des pages",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Œuvre : le traducteur, Émile Saisset, est mort le 27 décembre 1863 (Wikidata Q3588744, BnF 12377951g, IdRef 032825161 ; lu le 30 décembre 2026), l'édition est de 1869 ; elle est libre. Transcription des livres I à XI : le pied de page de Wikisource la donne sous CC BY-SA 4.0. Ceux qui l'ont faite sont nommés par l'historique de chaque page, que l'app ouvre depuis « À propos de ce livre ». Livres XII à XXII : la page « copyrights » de la Bibliothek der Kirchenväter (lue le 30 décembre 2026).",
+  "digitalFile": "6 demandes à fr.wikisource.org (fichier « Augustin - Œuvres complètes, éd. Raulx, tome XIII.djvu », images 11 à 256 : 179 pages dites validées et 67 corrigées, lu le 30 décembre 2026), et 343 pages de bkv.unifr.ch, une par chapitre, prises à dix secondes l’une de l’autre, comme son robots.txt le demande ; les images de pages viennent de Wikimedia Commons. Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-cite-de-dieu/, hors du dépôt.",
+  "toProve": "la compatibilité de CC BY-SA avec l’App Store.",
+  "note": "Les vingt-deux livres, sans l'argument en tête de chacun ni les notes du traducteur. La copie de Fribourg est une lecture automatique, jamais relue : elle a été comparée, mot à mot, à deux lectures des images du livre imprimé. Le traducteur resserre souvent ; deux passages qu'il saute au livre XV sont dits à leur place (docs/livres.md)."
+}

@@ -72,6 +72,8 @@ export type BookDocument = {
   readonly edition: string;
   /** Page de la source. */
   readonly url: string;
+  /** Pages des autres sites, si le livre vient de plusieurs, et la partie qu'il a prise à chacun. Absent : une seule source. */
+  readonly otherSources?: readonly { readonly of: string; readonly url: string }[];
   /** Pages qui nomment ceux qui ont transcrit le texte ; vide : la source n'en a pas. */
   readonly histories: readonly BookHistory[];
   /** Jour où l'app l'a prise, « 2026-12-29 ». */

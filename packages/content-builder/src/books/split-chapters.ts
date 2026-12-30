@@ -11,10 +11,10 @@ import { readTitle } from './split-titled.ts';
 import type { SourceBlock } from './wikisource-html.ts';
 
 export type ChapteredPart = {
-  /** Son titre dans la page : « LIVRE PREMIER. ». */
-  readonly heading: string;
+  /** Son titre dans la page : « LIVRE PREMIER. » ; absent si la source, qui met chaque chapitre à part, ne le donne pas. */
+  readonly heading?: string;
   readonly name: string;
-  /** Titre de son avant-propos dans la page, ou la phrase qui dit qu'il manque à l'édition ; absent : l'œuvre n'en a pas. */
+  /** Titre de son avant-propos ou de sa préface dans la page, ou la phrase qui dit qu'il manque à l'édition ; absent : l'œuvre n'en a pas. */
   readonly opening?: string | { readonly missing: string };
   /** Nombre de chapitres. */
   readonly count: number;
@@ -96,14 +96,14 @@ function readOpening(
   if (opening === undefined) return [];
   if (typeof opening === 'string') keep(id, take(opening, `${name} : `));
   else chapters[id] = [opening];
-  return [{ id, number: null, title: 'Avant-propos' }];
+  return [{ id, number: null, title: opening === 'PRÉFACE.' ? 'Préface' : 'Avant-propos' }];
 }
 
 /** @throws La page n'a pas les parties et les chapitres du plan, dans l'ordre. */
 export function splitChapters(blocks: readonly SourceBlock[], plan: ChapterPlan): SplitBook {
   const reader = openReader(blocks, plan);
   const parts = plan.parts.map((part, index): BookPart => {
-    if (reader.take(part.heading).length > 0) {
+    if (part.heading !== undefined && reader.take(part.heading).length > 0) {
       throw new Error(`${part.name} : un texte suit son titre, et se perdrait.`);
     }
     const opening = readOpening(reader, `${index + 1}.0`, part);
