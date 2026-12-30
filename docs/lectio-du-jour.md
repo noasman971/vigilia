@@ -28,12 +28,25 @@ dialogue avec le Christ, une résolution. Aucun texte d'un autre site n'y est re
 - Aucune référence au nouveau calendrier.
 - Une méditation se range par évangile et par formulaire de messe (« Tempora/Nat30 »), jamais par date : elle ressert chaque année.
 - Un évangile qui revient souvent a plusieurs méditations.
+- Rien sur le saint du jour dans une méditation : la même servira un autre jour, à une autre fête du même évangile.
+
+**Avant d'écrire un mois**, recompter avec le moteur :
+
+```
+npm run contenu:lectio -- --mois 2027-02          # ou --from 2026-12-28 --to 2027-01-31
+```
+
+Une ligne par jour : la messe (à écrire dans `days`), l'évangile, combien de jours l'ont dans l'année qui suit, et la méditation que l'app y
+montrerait : écrite pour ce jour, reprise d'un autre, ou à écrire. La commande choisit comme l'app (`readLectioOfDay`), dit un nom de gravure
+inconnu, et n'écrit rien. Elle lit la bibliothèque d'essai : la refaire après chaque fichier ajouté.
 
 **Laquelle se montre** (`chooseMeditation`, `apps/mobile/src/companion/day-meditations.ts`) : celle écrite pour la messe du jour ; sinon une de
 celles du même évangile, à tour de rôle, d'un jour à l'autre. Sans aucune, l'app propose de lire l'évangile.
 
 Du 28 décembre 2026 au 27 décembre 2027, le moteur donne **178 évangiles différents** ; 113 ne servent qu'une fois, et Matthieu 5, 13-19 revient
 17 fois. Le Vendredi et le Samedi saints n'ont pas d'évangile à part : leur texte est dans l'office entier du jour.
+
+**Écrites** : du 28 décembre 2026 au 31 janvier 2027, 35 méditations sur 18 évangiles. Aucune n'est relue.
 
 ## Le format
 
@@ -63,6 +76,13 @@ Document `lectio/meditations` de la bibliothèque : un objet, une méditation pa
 L'app relit chaque champ. Une méditation à trous est laissée de côté, et le jour propose l'évangile.
 
 Aucun contrôle ne juge ce que dit une réflexion. Seul un prêtre le peut.
+
+## Au propriétaire
+
+**Le 25 janvier, conversion de saint Paul.** Le moteur donne Luc 12, 32-34, comme Divinum Officium : `missa/Latin/Sancti/01-25r` prend
+l'évangile du commun, `Commune/C5-1`. Mais l'office du même jour, chez Divinum Officium, lit une homélie sur Matthieu 19, 27-29. Quel évangile
+porte le missel de 1962 ? À vérifier dans un missel imprimé ; rien n'est corrigé ici. Le 25 juin et le 26 novembre ont Matthieu 19, 27-29 : une méditation
+écrite pour eux servirait aussi ce jour-là.
 
 ## Ce que garde le téléphone
 
