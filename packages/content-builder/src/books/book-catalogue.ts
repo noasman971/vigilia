@@ -1,5 +1,6 @@
 /** Livres que `npm run contenu:livres` va chercher. En ajouter un : sa fiche, sa ligne dans `library-sources.ts`, son plan ici. */
 import { ATHANASIUS_ON_ANTONY } from './athanase-antoine.ts';
+import { AUGUSTINE_CITY } from './augustin-cite.ts';
 import { AUGUSTINE_CONFESSIONS } from './augustin-confessions.ts';
 import { BASIL_ON_SIX_DAYS } from './basile-hexaemeron.ts';
 import type { BookRecipe } from './build-book.ts';
@@ -22,6 +23,7 @@ export const BOOKS: readonly BookRecipe[] = [
   BASIL_ON_SIX_DAYS,
   AUGUSTINE_CONFESSIONS,
   IRENAEUS_HERESIES,
+  AUGUSTINE_CITY,
 ];
 
 /** Livres nommés sur la ligne de commande ; tous, si elle n'en nomme aucun. @throws Livre inconnu. */

@@ -11,7 +11,12 @@ import { describeAddresses } from './wikisource-address.ts';
 
 const TOME = 'Les Pères de l’Église/Tome 3';
 
-type VolumePart = ChapteredPart & { readonly page: string; readonly from: number; readonly to: number };
+type VolumePart = ChapteredPart & {
+  readonly heading: string;
+  readonly page: string;
+  readonly from: number;
+  readonly to: number;
+};
 
 const PARTS: readonly VolumePart[] = [
   {

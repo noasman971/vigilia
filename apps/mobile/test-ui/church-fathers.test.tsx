@@ -82,6 +82,15 @@ it('« À propos » dit les fautes de copie que Vigilia a corrigées, et leur pa
   expect(screen.queryByRole('header', { name: 'Fautes de copie corrigées' })).toBeNull();
 });
 
+it('« À propos » ouvre aussi la page du second site, quand un livre vient de deux', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  await openApp('/livre/discours/a-propos');
+  await userEvent
+    .setup()
+    .press(screen.getByRole('link', { name: 'Ouvrir la page de la source : Second discours' }));
+  expect(open).toHaveBeenCalledWith('https://exemple.invalid/second');
+});
+
 it('une longue liste de fautes de copie dit leur nombre, et se déplie quand on le demande', async () => {
   await openApp('/livre/discours/a-propos');
   expect(screen.getByRole('header', { name: 'Fautes de copie corrigées' })).toBeOnTheScreen();

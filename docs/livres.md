@@ -1,9 +1,9 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Dix livres pour l'instant : *L'Imitation de
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Onze livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
 de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, *De l'unité de l'Église* de saint Cyprien et *Contre les hérésies* de saint Irénée, traduits par Genoude, les
-*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, et la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (app d'essai seulement). Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, et la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (app d'essai seulement). Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -112,6 +112,10 @@ imprimé fait de travers est écrit un par un dans la recette, un fichier par li
 - **Une copie lue à la machine et jamais relue** (l'*Hexaéméron*, 30 décembre 2026) demande plus : deux lectures de l'image, celle de macOS et celle d'archive.org. Un mot que les deux
   contredisent est une faute ; un mot qu'une seule contredit, un mot inconnu, une ponctuation ou un accent où les deux s'accordent contre la copie se regardent un à un. Un passage imprimé absent de
   la copie se voit aussi : ses mots restent sans pendant.
+- **Ce que ces deux lectures ne voient pas** (*La Cité de Dieu*, 30 décembre 2026) : une faute qui fait un autre mot français (« dam », « quo », « eu »), sur une page mal imprimée où aucune des deux ne lit juste. Trois passes de
+  plus : les mots rares de la copie, comptés dans tous les livres ; le dictionnaire du poste ; les capitales au milieu d'un mot (« célIbat »).
+- **Dernière passe, sur le texte fini** (même livre, même jour) : il est comparé d'un bout à l'autre à la lecture des images, et l'on ne regarde que les écarts entre deux mots français, les mots coupés ou collés, et les fins
+  de mot redites. Vingt-six fautes de plus : « leur en verra » pour « leur enverra », « du mensonge songe », « la table » pour « la fable ». À faire pour chaque livre qui vient.
 - **Page « corrigée »** (`progress: 'C'`) : Wikisource ne la dit pas encore « validée ». La recette doit le dire, et la fiche dire qui a relu chaque page.
 - **Texte contrôlé** : l'empreinte du résultat est dans la recette. Si Wikisource change le texte, la commande ne l'écrit pas : elle le range
   dans `.cache/livres/`, donne la nouvelle empreinte, et une personne compare avant de l'accepter.
@@ -132,12 +136,14 @@ octet de texte nu, depuis la base à part).
 | *Homélies sur l'Hexaéméron*, 9 homélies | 274 Ko (fichier : 310 Ko) | 316 Ko, mesuré : la base d'essai passe de 1 506 à 1 822 Ko, la publique de 1 291 à 1 606 Ko |
 | *Les Confessions*, 278 chapitres | 660 Ko (fichier : 704 Ko) | 769 Ko, mesuré : la base d'essai passe de 1 822 à 2 591 Ko, la publique de 1 606 à 2 375 Ko |
 | *Contre les hérésies*, 168 chapitres et 4 avant-propos | 1 266 Ko (fichier : 1 335 Ko) | 1 381 Ko, mesuré : la base d'essai passe de 2 591 à 3 972 Ko, la publique de 2 375 à 3 756 Ko |
+| *La Cité de Dieu*, 661 chapitres et 4 préfaces | 2 360 Ko (fichier : 2 556 Ko) | 2 719 Ko, mesuré : la base d'essai passe de 3 972 à 6 691 Ko, la publique de 3 756 à 6 475 Ko |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les treize ensemble : environ 5,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
+Les onze premiers, ceux que l'app a : 6,7 Mo dans la base d'essai, 6,5 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
+livres des Pères : il en reste environ 1,2 Mo (**calculé**).
 
 ## Les Pères de l'Église
 
@@ -269,6 +275,24 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Les titres des chapitres et le résumé de chaque livre** sont de l'édition, pas de saint Augustin. L'app le dit, sous « À savoir ».
 - **Pas pris** : la vie du saint par saint Possidius, et les notes, qui ne sont que des renvois.
 
+### *La Cité de Dieu* de saint Augustin
+
+- **Texte** : *Œuvres complètes de saint Augustin*, sous la direction de M. Raulx, tome treizième, 1869. Traducteur : Émile Saisset (16 septembre 1814 – 27 décembre 1863 ; BnF 12377951g). Statut `licence_ouverte`.
+- **Deux sources pour un livre.** Wikisource n'a transcrit que les livres I à XI ; les livres XII à XXII viennent de Fribourg, qui a mis la même édition en ligne. Une recette peut donc mêler les deux genres de pages (`augustin-cite.ts`),
+  et « À propos » mène à l'une et à l'autre (`otherSources`).
+- **Entier** : vingt-deux livres, 661 chapitres et quatre préfaces, comme la table du livre imprimé. Chaque mot a été suivi dans deux lectures des images : aucun passage du livre ne manque.
+- **La moitié de Fribourg a été lue à la machine, sans relecture** : « auges » pour « anges », « saris » pour « sans », « de heur propre » pour « de leur propre », des points au milieu des phrases, des alinéas coupés là où le livre change de
+  page. 1 040 corrections, chacune face à son image (`augustin-cite-corrections.ts`), dont 42 dans les onze livres de Wikisource, que ce site dit pourtant relus : « cette houle » pour « cette honte », « en révélant la nature humaine » pour « en revêtant ».
+- **Coupures de la copie** : un alinéa qui commence par une minuscule, ou qui suit un alinéa sans ponctuation, se recolle au précédent ; un titre de chapitre tombé au milieu d'une phrase se remet à sa place ; une note du
+  traducteur glissée dans le texte s'ôte (`augustin-cite-copy.ts`). Sept alinéas, coupés au bout d'une page ou dans une citation, se recollent d'après une liste écrite. Chaque numéro de chapitre est contrôlé.
+- **Guillemets de ligne** : l'imprimeur en met un au début de chaque ligne d'une citation. La copie en laissait une centaine au milieu des phrases : ils s'ôtent. Un guillemet que le livre ne ferme pas reste ouvert.
+- **Titres** : l'édition les imprime en capitales, souvent sans accents. L'app les écrit en minuscules, avec leurs accents. Les noms propres sont dans une liste (`augustin-cite-titles.ts`) ; les 661 titres ont été relus.
+- **La traduction est libre.** La longueur de chaque chapitre a été comparée à une traduction anglaise entière (Dods, *Nicene and Post-Nicene Fathers*, première série, tome II, ccel.org, lu le 30 décembre 2026) : aucun chapitre ne
+  manque, mais Saisset resserre souvent. Deux développements entiers sautés, au livre XV, chapitres XIII et XVI, absents aussi du livre imprimé : l'app le dit à leur place.
+- **Fautes de l'imprimeur, gardées et dites** : « les sages de la grace » (livre VII, titre du chapitre XXV, pour « Grèce ») ; « De la juste damnation » (livre XIX, titre du chapitre XVI, qui parle de la juste autorité).
+- **Mots rajeunis par Fribourg** : « poëte » y est « poète ». « Antéchrist » y avait pris un accent que le livre n'a pas : « Antechrist » est remis.
+- **Pas pris** : l'argument en tête de chaque livre, et les notes du traducteur.
+
 ### *De l'unité de l'Église* de saint Cyprien
 
 - **Texte** : tome cinquième bis des *Pères de l'Église* de Genoude, 1842, pages 378 à 397. Deux personnes ont relu 19 des 20 pages, une seule la vingtième ; Wikisource
@@ -316,6 +340,6 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
-lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ». Puis *Contre les hérésies* : les Pères, la table, un passage absent, « À propos ».
+lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ». Puis *Contre les hérésies* : les Pères, la table, un passage absent, « À propos ». Puis *La Cité de Dieu* : les Pères, la table, un chapitre, un passage absent, « À propos ».
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.
