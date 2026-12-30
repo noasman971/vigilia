@@ -33,6 +33,14 @@ export type BookPart = {
 /** Faute d'impression que la source a corrigée. */
 export type BookMisprint = { readonly printed: string; readonly shown: string };
 
+/** Faute de copie de la source, corrigée face à l'image de la page imprimée. */
+export type BookCorrection = {
+  readonly copied: string;
+  readonly shown: string;
+  /** Page du livre imprimé. */
+  readonly page: number;
+};
+
 /** Père de l'Église, tel que l'écran « Pères de l'Église » le présente. Sources des dates : `docs/livres.md`. */
 export type ChurchFather = {
   readonly name: string;
@@ -68,6 +76,8 @@ export type BookDocument = {
   /** Ce que l'édition contient et que l'app laisse, et ce qui manque à l'édition : une phrase chacun. */
   readonly leftOut: readonly string[];
   readonly misprints: readonly BookMisprint[];
+  /** Absent : l'app n'a rien corrigé elle-même. */
+  readonly corrections?: readonly BookCorrection[];
   readonly parts: readonly BookPart[];
 };
 

@@ -23,7 +23,7 @@ const nameDate = (date: string): string => formatLongDate(date).replace(/^\S+ /u
 
 function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocument }) {
   const rights = readBookRights(useBookLibrary(), id);
-  const { edition, date, url, histories, leftOut, misprints } = book;
+  const { edition, date, url, histories, leftOut, misprints, corrections = [] } = book;
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="À propos de ce livre" />}>
       <SectionTitle>{book.title}</SectionTitle>
@@ -62,6 +62,21 @@ function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocum
               La source a corrigé ces mots du livre imprimé. L’app montre les mots corrigés.
             </PageText>
             <Lines lines={misprints.map(({ printed, shown }) => `« ${printed} », corrigé en « ${shown} »`)} />
+          </View>
+        </>
+      )}
+      {corrections.length > 0 && (
+        <>
+          <SectionTitle>Fautes de copie corrigées</SectionTitle>
+          <View style={styles.lines}>
+            <PageText>
+              La source a mal copié ces mots. Vigilia les a corrigés en regardant l’image du livre imprimé.
+            </PageText>
+            <Lines
+              lines={corrections.map(
+                ({ copied, shown, page }) => `« ${copied} », corrigé en « ${shown} », page ${page}`,
+              )}
+            />
           </View>
         </>
       )}

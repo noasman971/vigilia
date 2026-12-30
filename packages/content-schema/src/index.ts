@@ -51,6 +51,7 @@ export type {
   BookLine,
   BookUnit,
   ChurchFather,
+  BookCorrection,
   BookMisprint,
   BookPart,
   BookSummary,

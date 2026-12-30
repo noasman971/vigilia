@@ -1,0 +1,17 @@
+{
+  "id": "livre-cyprien",
+  "name": "De l'unité de l'Église de saint Cyprien, traduction de Genoude, d'après Wikisource",
+  "authors": [
+    "Saint Cyprien, évêque de Carthage (mort le 14 septembre 258)",
+    "Antoine-Eugène de Genoude, traducteur (1792-1849)",
+    "Contributeurs de Wikisource (transcription)"
+  ],
+  "edition": "Les Pères de l’Église, tome cinquième bis, Adrien Le Clère et Sapia, Paris, 1842, pages 378 à 397 ; 1 chapitres, relevé du 30 décembre 2026, texte sha256:891264aa838163cd61fdf8d5b90bff158628d2ea56dd726309530f3793312bca.",
+  "url": "https://fr.wikisource.org/wiki/Les_Pères_de_l’Église/Tome_5_bis/Unité_de_l’Église_(saint_Cyprien)",
+  "license": "CC BY-SA 4.0 pour la transcription de Wikisource (https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ; œuvre du domaine public. Changé ici : la forme du fichier, et un mot mal copié, « héres », corrigé en « héros » face à la page 395",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Œuvre : le traducteur, Genoude, est mort le 19 avril 1849 (Wikidata Q2853923, qui renvoie à la BnF, 12214278f, et à IdRef, 03080082X ; lu le 30 décembre 2026), l'édition est de 1842 ; elle est libre. Transcription : le pied de page de Wikisource la donne sous CC BY-SA 4.0. Ceux qui l'ont faite sont nommés par l'historique de la page, que l'app ouvre depuis « À propos de ce livre ».",
+  "digitalFile": "Page « Les Pères de l’Église/Tome 5 bis/Unité de l’Église (saint Cyprien) » de fr.wikisource.org, version 3828530, dite « corrigée », pas encore « validée ». Pourtant, de ses 20 pages, deux personnes en ont relu 19 face au livre imprimé, et une seule la vingtième (lu le 30 décembre 2026). Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-cyprien/, hors du dépôt.",
+  "toProve": "la compatibilité de CC BY-SA avec l’App Store.",
+  "note": "Le traité entier, d'un seul tenant : le livre imprimé ne le divise pas, et n'a pas de note. Texte montré tel que Wikisource le donne, avec l'orthographe de 1842. Rien n'y manque : les 27 chapitres des éditions d'aujourd'hui ont été cherchés un à un dans la page (30 décembre 2026). Un mot mal copié est corrigé face à l'image de la page 395, où une tache couvre une lettre ; Wikisource corrige une faute d'impression. L'app cite les deux dans « À propos de ce livre »."
+}

@@ -71,6 +71,7 @@ const LETTER: BookDocument = {
 const LETTERS: BookDocument = {
   ...LETTER,
   title: 'Lettres',
+  corrections: [{ copied: 'à l’ile', shown: 'à l’île', page: 12 }],
   histories: [
     { of: 'Lettre à l’île', url: 'https://exemple.invalid/ile?historique' },
     { of: 'Lettre au large', url: 'https://exemple.invalid/large?historique' },

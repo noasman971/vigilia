@@ -1,7 +1,7 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Trois livres pour l'instant : *L'Imitation de
-Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome et les *Lettres* de saint Ignace d'Antioche, traduites par Genoude. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Quatre livres pour l'instant : *L'Imitation de
+Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome les *Lettres* de saint Ignace d'Antioche et *De l'unité de l'Église* de saint Cyprien, traduits par Genoude. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -20,7 +20,7 @@ Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Cl
 | Pères de l'Église | `/peres` | Chaque Père, du plus ancien au plus récent : nom, siège, dates, et ses livres |
 | Table | `/livre/imitation` | « Commencer la lecture », puis « Reprendre la lecture » ; les parties se déplient, sauf s'il n'y en a qu'une ; « Vous en êtes là » marque le chapitre |
 | Lecture | `/livre/imitation/3.21` | Un chapitre par page. En bas, le chapitre suivant et le précédent. En haut, la taille du texte, l'interligne et la lumière |
-| À propos | `/livre/imitation/a-propos` | Édition, lien, historique de chaque page de la source (qui a transcrit le texte, `histories`), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source |
+| À propos | `/livre/imitation/a-propos` | Édition, lien, historique de chaque page de la source (qui a transcrit le texte, `histories`), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source, fautes de copie corrigées par Vigilia |
 
 - **Reprise** : la place est la première ligne visible, et la part déjà passée de cette ligne. Elle tient donc si la taille du texte change. Une
   place par livre, sans limite de temps. Gardée à l'ouverture d'un chapitre, à chaque arrêt de la page et quand l'app passe derrière une autre.
@@ -86,6 +86,9 @@ imprimé fait de travers est écrit un par un dans la recette, un fichier par li
   forme et le nombre des titres, et la place de chaque passage manquant. Un titre absent, en trop ou déplacé arrête tout. Elle ne cite pas leurs mots, car le
   dépôt est public : l'empreinte les garde.
 
+- **Faute de copie** : elle se corrige sur l'image de la page imprimée, jamais de mémoire. La recette en donne les mots copiés, les mots justes et la page
+  (`corrections`) ; le passage doit être une seule fois dans le texte, sinon tout s'arrête. « À propos » la montre.
+- **Page « corrigée »** (`progress: 'C'`) : Wikisource ne la dit pas encore « validée ». La recette doit le dire, et la fiche dire qui a relu chaque page.
 - **Texte contrôlé** : l'empreinte du résultat est dans la recette. Si Wikisource change le texte, la commande ne l'écrit pas : elle le range
   dans `.cache/livres/`, donne la nouvelle empreinte, et une personne compare avant de l'accepter.
 - **Mots coupés par la page imprimée** : la source garde le trait de fin de page (« Évan- gile »). Neuf mots, recollés d'après une liste écrite.
@@ -99,11 +102,12 @@ octet de texte nu, depuis la base à part).
 | *L'Imitation de Jésus-Christ*, 115 chapitres | 357 Ko (fichier : 381 Ko) | 421 Ko, mesuré le 30 décembre 2026 (610 Ko avant la base à part) |
 | *Épître aux Corinthiens*, 6 parties | 69 Ko (fichier : 72 Ko) | 75 Ko, mesuré : la base passe de 421 à 496 Ko |
 | *Lettres* de saint Ignace, 7 lettres | 71 Ko (fichier : 75 Ko) | 78 Ko, mesuré : la base passe de 496 à 574 Ko |
+| *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les six ensemble : environ 2 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
+Les sept ensemble : environ 2 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
 
 ## Les Pères de l'Église
 
@@ -114,6 +118,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 |---|---|---|---|
 | Saint Clément de Rome | Évêque de Rome | mort vers 99 | Wikipédia, « Première épître de Clément » ; Wikidata Q42887. Années de son pontificat discutées (« vers 92 » à « vers 98 ») : l'app ne les donne pas |
 | Saint Ignace d'Antioche | Évêque d'Antioche | mort martyr à Rome, vers 107 ou 113 | Wikipédia, « Ignace d'Antioche » (« probablement en 107 ou 113 ») ; Wikidata Q44170 dit 108 |
+| Saint Cyprien | Évêque de Carthage | mort martyr le 14 septembre 258 | Wikipédia, « Cyprien de Carthage » ; Wikidata Q190240 |
 
 ### *Épître aux Corinthiens* de saint Clément
 
@@ -135,6 +140,14 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Neuf fautes d'impression** corrigées par Wikisource dans les lettres. Aucune faute de copie trouvée par la recherche de mots inconnus ; « secrettement » et
   « envoye » sont bien dans le livre imprimé (images des pages 284 et 285).
 - **Le même texte que le dossier** : les 235 alinéas y sont, mot pour mot.
+
+### *De l'unité de l'Église* de saint Cyprien
+
+- **Texte** : tome cinquième bis des *Pères de l'Église* de Genoude, 1842, pages 378 à 397. Deux personnes ont relu 19 des 20 pages, une seule la vingtième ; Wikisource
+  dit pourtant le livre « corrigé », pas « validé » (lu le 30 décembre 2026).
+- **Entier et d'un seul tenant** : le livre imprimé ne le divise pas, l'app non plus. Les 27 chapitres des éditions d'aujourd'hui y ont été cherchés un à un.
+- **Une faute de copie corrigée** : « héres », pour « héros » (image de la page 395, où une tache couvre une lettre). Une faute d'impression corrigée par Wikisource.
+- **Le même texte que le dossier**, à ce mot près.
 
 ## *L'Imitation* : ce qui n'y est pas, et les fautes qui restent
 
@@ -175,6 +188,6 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
-lettre, « À propos ».
+lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ».
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.
