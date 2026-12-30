@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import { describeRequest, listDivisions, readPage } from '../../src/books/book-page.ts';
+import { answerPage, heading } from './fake-book.ts';
+
+const WORK = 'cpg-1/versions/le-bateau';
+
+/** Page de Fribourg pour une division inventée. */
+const answerDivision = (text: string): string =>
+  `<html><script>if (1 < 2) {}</script><div class="detail-view-header">Un marin<br/></div>
+    <div class="">
+      ${text}
+    </div>
+    <div class="ornament"><img src="/img/pattern.png" /></div><footer>© 2026 &copy;</footer></html>`;
+
+describe('page de Wikisource', () => {
+  const page = { page: 'Le Bateau/Texte (é)', start: 'DEBUT' };
+
+  it('se demande à son API, et se lit à partir de son titre', () => {
+    expect(describeRequest(page)).toEqual({
+      site: 'wikisource',
+      url: 'https://fr.wikisource.org/w/api.php?action=parse&format=json&formatversion=2&prop=text&page=Le+Bateau%2FTexte+%28%C3%A9%29',
+    });
+    expect(readPage(answerPage(), page)[0]).toEqual(heading('PARTIE UNE.'));
+  });
+});
+
+describe('page de la Bibliothek der Kirchenväter', () => {
+  const [page] = listDivisions(WORK, 2, 4);
+  if (page === undefined) throw new Error('Aucune page.');
+
+  it('chaque division a la sienne, à la suite', () => {
+    expect(listDivisions(WORK, 2, 4).map((one) => describeRequest(one))).toEqual(
+      [2, 3, 4].map((number) => ({
+        site: 'kirchenvaeter',
+        url: `https://bkv.unifr.ch/fr/works/${WORK}/divisions/${number}`,
+      })),
+    );
+  });
+
+  it('ne garde que le texte du livre, sans ce que le site met autour', () => {
+    expect(
+      readPage(answerDivision('<h2>Chapitre I</h2>\n<p>Il <i>souffle</i>.</p><p>Il pleut.</p>'), page),
+    ).toEqual([
+      { kind: 'heading', text: 'Chapitre I' },
+      { kind: 'paragraph', text: 'Il ⟦souffle⟧.' },
+      { kind: 'paragraph', text: 'Il pleut.' },
+    ]);
+  });
+
+  it('laisse les notes que le site range sous le texte, et leurs appels', () => {
+    const call = '<sup id="fnref1:2"><a href="#fn:2" class="footnote-ref">1</a></sup>';
+    const notes =
+      '<div class="footnotes"><hr /><ol><li id="fn:2"><p>Un navire.&#160;<a href="#fnref1:2" rev="footnote" class="footnote-backref">&#8617;</a></p></li></ol></div>';
+    expect(readPage(answerDivision(`<p>Le bateau${call}. Il part.</p>${notes}`), page)).toEqual([
+      { kind: 'paragraph', text: 'Le bateau. Il part.' },
+    ]);
+  });
+
+  it('refuse une page sans texte, ou d’une autre forme', () => {
+    expect(() => readPage('<html>Erreur</html>', page)).toThrow(
+      `${WORK}/divisions/2 : page sans texte, ou d’une autre forme.`,
+    );
+    expect(() => readPage(answerDivision(''), page)).toThrow('page sans texte');
+    expect(() => readPage(answerDivision('<p><blink>Il pleut.</blink></p>'), page)).toThrow(
+      'Balise inconnue',
+    );
+  });
+});

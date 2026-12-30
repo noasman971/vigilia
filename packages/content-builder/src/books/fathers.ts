@@ -8,6 +8,13 @@ export const JUSTIN_MARTYR: ChurchFather = {
   death: 165,
 };
 
+export const ATHANASIUS_OF_ALEXANDRIA: ChurchFather = {
+  name: 'Saint Athanase',
+  see: 'Évêque d’Alexandrie',
+  dates: 'mort le 2 mai 373',
+  death: 373,
+};
+
 export const CYPRIAN_OF_CARTHAGE: ChurchFather = {
   name: 'Saint Cyprien',
   see: 'Évêque de Carthage',
