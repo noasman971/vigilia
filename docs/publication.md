@@ -74,7 +74,7 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
       ([ADR 0012](decisions/0012-devotions-et-rappels.md), point 12).
 - [ ] **Chiffrement** : formalités d'export des stores (ADR 0013, section 11).
 - [ ] **Avant tout build iOS** : sauvegarde iCloud réglée. La base des préférences est dans Documents, que cette
-      sauvegarde copie (lu dans `expo-sqlite`, pas testé). L'exclure, ou changer « Tout reste sur ce téléphone. » sur iOS.
+      sauvegarde copie (supposé ; vérifié sur un iPhone simulé : rien ne marque ce dossier « à exclure » ; [proposition](etudes/sauvegarde-iphone.md)). L'exclure, ou changer « Tout reste sur ce téléphone. » sur iOS.
 - [ ] **Avant de diffuser un build Android** : transfert direct essayé entre deux téléphones. `allowBackup` à `false` ne l'empêche pas
       sous Android 12 et suivants. Nos règles sont codées, pas essayées ([ADR 0013](decisions/0013-carnet-de-confession.md), lot T, essai E9).
 - [ ] Carnet de confession : formalités du chiffrement (Apple, Google, ANSSI) réglées par le propriétaire, et essais de fin
