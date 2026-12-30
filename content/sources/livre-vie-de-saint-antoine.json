@@ -1,0 +1,18 @@
+{
+  "id": "livre-vie-de-saint-antoine",
+  "name": "La Vie de saint Antoine de saint Athanase, d'après la traduction d'Arnauld d'Andilly, Bibliothek der Kirchenväter",
+  "authors": [
+    "Saint Athanase, évêque d'Alexandrie (mort en 373)",
+    "Robert Arnauld d'Andilly, traducteur (1589-1674)",
+    "Une main inconnue, qui a rajeuni la langue",
+    "Bibliothek der Kirchenväter, université de Fribourg (fichier)"
+  ],
+  "edition": "Les Vies des saints Pères des déserts, Louis Josse, Paris, 1733, d’après la Bibliothek der Kirchenväter, université de Fribourg ; 95 chapitres, relevé du 30 décembre 2026, texte sha256:b1a7164d5668ce54f748d41ed74cbfcbb44d9186132a9c6cec5bc30cb20a4ae4.",
+  "url": "https://bkv.unifr.ch/fr/works/cpg-2101/versions/la-vie-de-sainte-antoine",
+  "license": "Texte dit libre d'emploi par la Bibliothek der Kirchenväter, qui demande d'indiquer la provenance (https://bkv.unifr.ch/fr/about/copyrights) ; traduction du domaine public. Changé ici : la forme du fichier, et 132 fautes de copie, corrigées face aux images d'une édition de 1736",
+  "rightsStatus": "a_clarifier",
+  "proof": "Œuvre : le traducteur, Robert Arnauld d'Andilly, est mort le 27 septembre 1674 (Wikidata Q1407571, qui renvoie à la BnF, 118891610, et à IdRef, 02669123X ; lu le 30 décembre 2026) ; elle est libre. Fichier : la page « Copyrights » de la Bibliothek der Kirchenväter, lue le 30 décembre 2026, dit que ses textes peuvent s'employer librement et demande d'en indiquer la provenance. L'app la nomme et donne son adresse dans « À propos de ce livre ».",
+  "digitalFile": "95 pages de bkv.unifr.ch, une par chapitre, prises à dix secondes l'une de l'autre, comme son robots.txt le demande ; les images de pages, qu'il ferme aux robots, n'ont pas été prises là. Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-vie-de-saint-antoine/, hors du dépôt.",
+  "toProve": "qui a rajeuni la langue d'Arnauld d'Andilly, et quand. Ce travail peut avoir ses propres droits ; la Bibliothek der Kirchenväter donne le texte pour libre sans le nommer.",
+  "note": "Texte montré tel que la Bibliothek der Kirchenväter le donne : la langue en est rajeunie, ce que « À propos de ce livre » dit. Il a été comparé mot à mot aux images des pages 18 à 122 de l'édition de 1736 (Josse et Delespine, tome premier ; archive.org, LesViesDesSaintsPeresDesDeeserts) : aucun passage ne manque ; les titres des trente-trois chapitres imprimés n'y sont pas. Trois numéros de chapitre mal écrits par la source (« IXL », « IL », « IXC ») se lisent XXXIX, XLIX et LXXXIX dans l'app."
+}

@@ -19,6 +19,11 @@ export type PoliteRequest = {
 
 export type PoliteClient = { readonly readJson: (request: PoliteRequest) => Promise<unknown> };
 
+/** Il sait aussi rendre une page telle quelle, pour un site qui n'a pas d'API. */
+export type PolitePageClient = PoliteClient & {
+  readonly readText: (request: PoliteRequest) => Promise<string>;
+};
+
 export type PoliteClientParts = {
   readonly fetch: (url: string, init: RequestInit) => Promise<Response>;
   readonly wait: (milliseconds: number) => Promise<void>;
@@ -48,7 +53,22 @@ class PassingError extends Error {
   }
 }
 
-async function ask({ fetch: send }: PoliteClientParts, request: PoliteRequest): Promise<unknown> {
+/** Forme demandée, et lecture de la réponse. */
+type AnswerForm<Answer> = {
+  readonly accept: string;
+  readonly read: (response: Response) => Promise<Answer>;
+};
+const JSON_ANSWER: AnswerForm<unknown> = {
+  accept: 'application/json',
+  read: async (response) => (await response.json()) as unknown,
+};
+const PAGE_ANSWER: AnswerForm<string> = { accept: 'text/html', read: (response) => response.text() };
+
+async function ask<Answer>(
+  { fetch: send }: PoliteClientParts,
+  request: PoliteRequest,
+  { accept, read }: AnswerForm<Answer>,
+): Promise<Answer> {
   const { url, body, timeoutMs = PACE.timeoutMs } = request;
   let response: Response;
   try {
@@ -56,13 +76,13 @@ async function ask({ fetch: send }: PoliteClientParts, request: PoliteRequest): 
       method: body === undefined ? 'GET' : 'POST',
       headers: {
         'user-agent': USER_AGENT,
-        accept: 'application/json',
+        accept,
         ...(body === undefined ? {} : { 'content-type': 'application/x-www-form-urlencoded' }),
       },
       ...(body === undefined ? {} : { body }),
       signal: AbortSignal.timeout(timeoutMs),
     });
-    if (response.ok) return (await response.json()) as unknown;
+    if (response.ok) return await read(response);
   } catch (error) {
     throw new PassingError(describeError(error));
   }
@@ -74,14 +94,17 @@ async function ask({ fetch: send }: PoliteClientParts, request: PoliteRequest): 
 /** Client qui fait la queue : une demande n'est envoyée que quand la précédente a sa réponse. */
 export function createPoliteClient(
   given: Pick<PoliteClientParts, 'report'> & Partial<PoliteClientParts>,
-): PoliteClient {
+): PolitePageClient {
   const parts: PoliteClientParts = { ...realParts, ...given };
   let last: Promise<unknown> = Promise.resolve();
-  const askUntilAnswered = async (request: PoliteRequest): Promise<unknown> => {
+  const askUntilAnswered = async <Answer>(
+    request: PoliteRequest,
+    form: AnswerForm<Answer>,
+  ): Promise<Answer> => {
     for (let attempt = 1; ; attempt++) {
       await parts.wait(parts.pauseMs);
       try {
-        return await ask(parts, request);
+        return await ask(parts, request, form);
       } catch (error) {
         if (!(error instanceof PassingError)) throw error;
         if (attempt === PACE.tries) throw new Error(`${request.url} : ${error.message}.`, { cause: error });
@@ -91,11 +114,13 @@ export function createPoliteClient(
       }
     }
   };
+  const queue = <Answer>(request: PoliteRequest, form: AnswerForm<Answer>): Promise<Answer> => {
+    const answer = last.then(() => askUntilAnswered(request, form));
+    last = answer.catch(() => undefined);
+    return answer;
+  };
   return {
-    readJson: (request) => {
-      const answer = last.then(() => askUntilAnswered(request));
-      last = answer.catch(() => undefined);
-      return answer;
-    },
+    readJson: (request) => queue(request, JSON_ANSWER),
+    readText: (request) => queue(request, PAGE_ANSWER),
   };
 }

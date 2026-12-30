@@ -23,7 +23,8 @@ const VOID_TAGS: ReadonlySet<string> = new Set(['br', 'hr', 'link', 'meta']);
 const BLOCK_TAGS: ReadonlySet<string> = new Set(['p', 'div', 'h2', 'h3', 'ul', 'ol', 'li']);
 const WORD_TAGS: ReadonlySet<string> = new Set(['span', 'a', 'i', 'b', 'sup', 'abbr', 'time', 'style']);
 /** Ce que le site ajoute au texte du livre. */
-const OUTSIDE_TEXT = /\b(?:ws-noexport|headertemplate|pagenum|reference|references)\b/u;
+const OUTSIDE_TEXT =
+  /\b(?:ws-noexport|headertemplate|pagenum|reference|references|footnote-ref|footnotes)\b/u;
 
 const PAGE_NUMBER = /\bpagenum\b/u;
 /** Trait de fin de ligne, collé à la fin d'un mot. */

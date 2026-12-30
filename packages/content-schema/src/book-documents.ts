@@ -76,6 +76,8 @@ export type BookDocument = {
   readonly histories: readonly BookHistory[];
   /** Jour où l'app l'a prise, « 2026-12-29 ». */
   readonly date: string;
+  /** Ce qu'il faut savoir de ce texte avant de s'y fier : une phrase de Vigilia chacun. Absent : rien. */
+  readonly notices?: readonly string[];
   /** Ce que l'édition contient et que l'app laisse, et ce qui manque à l'édition : une phrase chacun. */
   readonly leftOut: readonly string[];
   readonly misprints: readonly BookMisprint[];

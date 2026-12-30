@@ -23,7 +23,7 @@ const nameDate = (date: string): string => formatLongDate(date).replace(/^\S+ /u
 
 function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocument }) {
   const rights = readBookRights(useBookLibrary(), id);
-  const { edition, date, url, histories, leftOut, misprints, corrections = [] } = book;
+  const { edition, date, url, histories, notices = [], leftOut, misprints, corrections = [] } = book;
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="À propos de ce livre" />}>
       <SectionTitle>{book.title}</SectionTitle>
@@ -37,6 +37,12 @@ function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocum
           </SourceLink>
         ))}
       </View>
+      {notices.length > 0 && (
+        <>
+          <SectionTitle>À savoir</SectionTitle>
+          <Lines lines={notices} />
+        </>
+      )}
       {rights !== null && (
         <>
           <SectionTitle>Licence</SectionTitle>

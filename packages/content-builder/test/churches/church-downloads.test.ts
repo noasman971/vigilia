@@ -122,6 +122,12 @@ describe('createPoliteClient', () => {
     expect(waits).toEqual([7, 60_000, 7, 10_000, 7]);
   });
 
+  it('donne aussi une page telle quelle, sans la lire', async () => {
+    const { client, sent } = createClient([]);
+    expect(await client.readText({ url: 'https://site.example/page' })).toBe('[200]');
+    expect(sent[0]?.init.headers).toMatchObject({ accept: 'text/html' });
+  });
+
   it('n’envoie qu’une requête à la fois, sous un nom générique', async () => {
     const { client, sent, countMost } = createClient([]);
     const urls = ['a', 'b', 'c'].map((name) => `https://api.example/${name}`);

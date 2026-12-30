@@ -1,5 +1,5 @@
 // Script « contenu:livres » : npm run contenu:livres ; un seul livre : npm run contenu:livres -- clement-corinthiens
-// Demande à Wikisource les pages de chaque livre du catalogue (CC BY-SA 4.0), découpe le livre en chapitres, et l'écrit dans
+// Demande à Wikisource (CC BY-SA 4.0) ou à la Bibliothek der Kirchenväter les pages de chaque livre du catalogue, découpe le livre en chapitres, et l'écrit dans
 // content/private/bibliotheque/, que Git ignore. S'arrête si le texte n'est plus celui qui fut contrôlé. Relancer ensuite
 // `npm run contenu:bibliotheque`.
 import { statSync } from 'node:fs';
@@ -8,26 +8,25 @@ import { exitWithError } from '../command-line.ts';
 import { describeError } from '../errors.ts';
 import { DEFAULT_CONTENT_PATHS, describeRepositoryPath } from '../paths.ts';
 import { chooseBooks } from './book-catalogue.ts';
+import { describeRequest, type BookSite } from './book-page.ts';
 import { buildBook } from './build-book.ts';
 import { saveBook } from './save-book.ts';
-
-const API = 'https://fr.wikisource.org/w/api.php';
-
-/** Wikisource refuse les demandes trop rapprochées. */
-const PAUSE_MS = 3000;
 
 const report = (line: string): void => console.log(line);
 
 async function fetchBooks(): Promise<void> {
-  const client = createPoliteClient({ report, pauseMs: PAUSE_MS });
+  // Wikisource refuse les demandes trop rapprochées ; Fribourg écrit ses dix secondes dans son `robots.txt`.
+  const wikisource = createPoliteClient({ report, pauseMs: 3000 });
+  const kirchenvaeter = createPoliteClient({ report, pauseMs: 10_000 });
+  const readAnswer: Readonly<Record<BookSite, (url: string) => Promise<unknown>>> = {
+    wikisource: (url) => wikisource.readJson({ url }),
+    kirchenvaeter: (url) => kirchenvaeter.readText({ url }),
+  };
   for (const recipe of chooseBooks(process.argv.slice(2))) {
     const answers: unknown[] = [];
-    for (const { page } of recipe.pages) {
-      const query = new URLSearchParams({
-        ...{ action: 'parse', format: 'json', formatversion: '2', prop: 'text' },
-        page,
-      });
-      answers.push(await client.readJson({ url: `${API}?${query.toString()}` }));
+    for (const page of recipe.pages) {
+      const { site, url } = describeRequest(page);
+      answers.push(await readAnswer[site](url));
     }
     const date = new Date().toISOString().slice(0, 10);
     const path = saveBook(DEFAULT_CONTENT_PATHS, recipe, buildBook(answers, recipe, date), date);

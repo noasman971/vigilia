@@ -1,8 +1,9 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Six livres pour l'instant : *L'Imitation de
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Sept livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
-de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, et *De l'unité de l'Église* de saint Cyprien, traduits par Genoude. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, et *De l'unité de l'Église* de saint Cyprien, traduits par Genoude, et la *Vie de
+saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (app d'essai seulement). Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -21,7 +22,7 @@ de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* d
 | Pères de l'Église | `/peres` | Chaque Père, du plus ancien au plus récent : nom, siège, dates, et ses livres |
 | Table | `/livre/imitation` | « Commencer la lecture », puis « Reprendre la lecture » ; les parties se déplient, sauf s'il n'y en a qu'une ; « Vous en êtes là » marque le chapitre |
 | Lecture | `/livre/imitation/3.21` | Un chapitre par page. En bas, le chapitre suivant et le précédent. En haut, la taille du texte, l'interligne et la lumière |
-| À propos | `/livre/imitation/a-propos` | Édition, lien, historique de chaque page de la source (qui a transcrit le texte, `histories`), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source, fautes de copie corrigées par Vigilia |
+| À propos | `/livre/imitation/a-propos` | Édition, lien, ce qu'il faut savoir du texte avant de s'y fier (« À savoir », `notices`), historique de chaque page de la source (qui a transcrit le texte, `histories`), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source, fautes de copie corrigées par Vigilia |
 
 - **Reprise** : la place est la première ligne visible, et la part déjà passée de cette ligne. Elle tient donc si la taille du texte change. Une
   place par livre, sans limite de temps. Gardée à l'ouverture d'un chapitre, à chaque arrêt de la page et quand l'app passe derrière une autre.
@@ -77,13 +78,20 @@ Depuis le 30 décembre 2026, les livres ont leur base : `livres.sqlite`, livrée
 
 ## Aller chercher les livres : `npm run contenu:livres`
 
-Une requête par page de Wikisource, trois secondes entre deux (il refuse les demandes trop rapprochées) ; un seul livre : `npm run contenu:livres -- clement-corinthiens`. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
+Deux sources, une requête par page (`src/books/book-page.ts`) :
+
+- **Wikisource**, trois secondes entre deux : il refuse les demandes trop rapprochées.
+- **Bibliothek der Kirchenväter**, université de Fribourg (`bkv.unifr.ch`), dix secondes entre deux : son `robots.txt` le demande. Elle dit ses textes libres d'emploi et
+  demande d'en indiquer la provenance (https://bkv.unifr.ch/fr/about/copyrights, lu le 30 décembre 2026). Le même `robots.txt` ferme aux programmes ses images
+  de pages et ses fichiers : ne jamais les prendre là. Un chapitre par page ; un livre de cent chapitres demande un quart d'heure. Ses notes, rangées sous le texte, ne se prennent pas.
+
+Un seul livre : `npm run contenu:livres -- clement-corinthiens`. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
 
 La commande lit la page, la découpe, et **s'arrête au moindre écart** : balise inconnue, nombre ou ordre des chapitres, titre qui n'a pas les
 mots de la table imprimée, numéros des alinéas, fin du texte non marquée, mot coupé par une page et absent de la liste. Ce que le livre
 imprimé fait de travers est écrit un par un dans la recette, un fichier par livre (`src/books/<livre>.ts`).
 
-- **Quatre découpages.** `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
+- **Cinq découpages.** `splitHeaded` : une ouverture, puis des chapitres qui n'ont que leur numéro pour titre (« Chapitre II ») ; la recette donne leur nombre, et les numéros que la source écrit mal. `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
   dernier, avec ceux que le livre imprimé passe ou écrit mal. `splitLetters` : un recueil, une page et un titre par lettre ; la recette compte les alinéas de l'introduction du traducteur, que l'app ne
   prend pas, pour qu'aucune lettre ne perde ses premiers mots. `splitBook` : un livre aux chapitres numérotés, avec sa table imprimée. `splitSections` : un livre sans table ; la recette donne la
   forme et le nombre des titres, et la place de chaque passage manquant. Un titre absent, en trop ou déplacé arrête tout. Elle ne cite pas leurs mots, car le
@@ -93,7 +101,8 @@ imprimé fait de travers est écrit un par un dans la recette, un fichier par li
   (`corrections`) ; le passage doit être une seule fois dans le texte, sinon tout s'arrête. « À propos » la montre.
 - **Comment on les cherche** : l'image de chaque page est relue par le lecteur de texte de macOS, sur le poste, puis comparée mot à mot à la copie de Wikisource. Une
   personne ou l'agent regarde sur l'image chaque mot qui diffère. Un accent ou une ponctuation mal copiés ne se voient pas ainsi. Fait pour les livres de saint Clément, de saint Ignace,
-  de saint Cyprien et de saint Justin (les deux, 30 décembre 2026) ; pas pour *L'Imitation*.
+  de saint Cyprien, de saint Justin et de saint Athanase (30 décembre 2026) ; pas pour *L'Imitation*. Le livre de saint Athanase a aussi été relu en entier, par
+  un second agent : une faute qui fait un autre mot juste (« changer des psaumes ») ne se voit qu'ainsi.
 - **Page « corrigée »** (`progress: 'C'`) : Wikisource ne la dit pas encore « validée ». La recette doit le dire, et la fiche dire qui a relu chaque page.
 - **Texte contrôlé** : l'empreinte du résultat est dans la recette. Si Wikisource change le texte, la commande ne l'écrit pas : elle le range
   dans `.cache/livres/`, donne la nouvelle empreinte, et une personne compare avant de l'accepter.
@@ -110,12 +119,13 @@ octet de texte nu, depuis la base à part).
 | *Lettres* de saint Ignace, 7 lettres | 71 Ko (fichier : 75 Ko) | 78 Ko, mesuré : la base passe de 496 à 574 Ko |
 | *Apologies* de saint Justin, 83 chapitres | 156 Ko (fichier : 172 Ko) | 192 Ko, mesuré : la base passe de 624 à 816 Ko |
 | *Dialogue avec Tryphon* de saint Justin, 136 chapitres | 417 Ko (fichier : 444 Ko) | 475 Ko, mesuré : la base passe de 816 à 1 291 Ko |
+| *Vie de saint Antoine*, préface et 94 chapitres | 165 Ko (fichier : 191 Ko) | 215 Ko, mesuré : la base d'essai passe de 1 291 à 1 506 Ko |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les neuf ensemble : environ 2,7 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
+Les dix ensemble : environ 2,9 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
 
 ## Les Pères de l'Église
 
@@ -128,6 +138,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 | Saint Ignace d'Antioche | Évêque d'Antioche | mort martyr à Rome, vers 107 ou 113 | Wikipédia, « Ignace d'Antioche » (« probablement en 107 ou 113 ») ; Wikidata Q44170 dit 108 |
 | Saint Justin | Philosophe ; il n'eut pas de siège | mort martyr à Rome, vers 165 | Wikipédia, « Justin de Naplouse » ; Wikidata Q185117 |
 | Saint Cyprien | Évêque de Carthage | mort martyr le 14 septembre 258 | Wikipédia, « Cyprien de Carthage » ; Wikidata Q190240 |
+| Saint Athanase | Évêque d'Alexandrie | mort le 2 mai 373 | Wikipédia, « Athanase d'Alexandrie » ; Wikidata Q44024 |
 
 ### *Épître aux Corinthiens* de saint Clément
 
@@ -172,6 +183,22 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Pas pris** : la préface du tome, et la seule note du traducteur, page 72.
 - **Huit fautes de copie** corrigées face aux images des pages 30, 34, 40, 62, 111, 122, 146 et 178. L'une changeait le sens : « et bon plus », pour « et non plus ».
 - **123 corrections** faites par Wikisource au livre imprimé ; « À propos » les donne toutes. Il écrit « Sodôme » partout.
+
+### *Vie de saint Antoine* de saint Athanase
+
+- **Texte** : Bibliothek der Kirchenväter, 95 pages, relevé du 30 décembre 2026. Elle cite l'édition de 1733 des *Vies des saints Pères des déserts* d'Arnauld d'Andilly.
+- **Ce n'est pas le livre imprimé, mot pour mot** : quelqu'un en a rajeuni la langue, et ne se nomme pas (« étoit » devient « était », mais aussi « divers moyens »
+  « diverses tactiques »). La source ne le dit pas. L'app le dit, sous « À savoir ».
+- **Droits `a_clarifier`** : Arnauld d'Andilly est mort en 1674, mais ce rajeunissement peut avoir ses propres droits. Le livre reste dans l'app d'essai ; au propriétaire de
+  dire si la page « Copyrights » de Fribourg lui suffit.
+- **Rien ne manque** : les 28 920 mots ont été suivis, du premier au dernier, dans les images des pages 18 à 122 de l'édition de 1736 (Josse et Delespine, tome premier ;
+  archive.org, `LesViesDesSaintsPeresDesDeeserts`). La source laisse les titres des trente-trois chapitres imprimés, et suit les 94 chapitres des éditions
+  d'aujourd'hui. Elle écrit mal trois numéros (« IXL », « IL », « IXC ») : l'app montre XXXIX, XLIX et LXXXIX.
+- **132 fautes de copie corrigées**, chacune face à sa page (`src/books/athanase-corrections.ts`). Plusieurs changeaient le sens : « au dessus de son mérite » pour « au-dessous », « l'esprit
+  d'Elie » pour « d'Elisée », « il pouvait en empêcher les autres » pour « il ne pouvait ». La règle : une correction rend le mot, ou la forme, du livre imprimé.
+- **Ce qui reste** : une quinzaine de fautes d'accord, d'accent ou d'élision que la page ne tranche pas (« charité que Dieu a témoigné », « quatre-vingt ans »), ou que le livre
+  imprimé a aussi (« sans dessus dessous »). Les renvois à la Bible viennent de la source, et quelques-uns semblent faux (« Ps 28, 3 » pour Ps 26, 3) : pas contrôlés.
+- **Pas pris** : la seule note de la source, au chapitre LXVII.
 
 ### *De l'unité de l'Église* de saint Cyprien
 
@@ -220,6 +247,6 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
-lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ».
+lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ».
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.

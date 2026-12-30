@@ -17,6 +17,16 @@ export function listSections(blocks: readonly SourceBlock[]): readonly PageSecti
   return sections;
 }
 
+/** Longueur des premiers mots, qui tiennent lieu de titre dans la table. */
+const START_LENGTH = 50;
+
+/** Premiers mots, sans couper un mot ni finir sur un signe. */
+export function readStart(line: BookLine | undefined): string {
+  const text = typeof line === 'string' ? line.replace(/[⟦⟧]/gu, '') : '';
+  const cut = text.length > START_LENGTH ? text.slice(0, text.lastIndexOf(' ', START_LENGTH)) : text;
+  return cut.replace(/[\s.,;:!?»]+$/u, '');
+}
+
 /** Lignes d'un chapitre, ses mots recollés. @throws Un mot coupé que `cutWords` ne nomme pas. */
 export const writeLines = (
   id: string,

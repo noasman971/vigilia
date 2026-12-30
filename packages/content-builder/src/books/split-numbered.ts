@@ -4,7 +4,7 @@
  */
 import type { BookChapterEntry, BookLine, BookMisprint, BookPart } from '@vigilia/content-schema';
 import { foldWords } from './book-words.ts';
-import { listSections, writeLines, type PageSection } from './page-sections.ts';
+import { listSections, readStart, writeLines, type PageSection } from './page-sections.ts';
 import { writeRoman } from './roman-numbers.ts';
 import type { SplitBook } from './split-book.ts';
 import type { SourceBlock } from './wikisource-html.ts';
@@ -30,16 +30,6 @@ export type NumberedPlan = {
 };
 
 const NUMBER = /^([IVXLC]+)\.\s*/u;
-/** Longueur des premiers mots, qui tiennent lieu de titre dans la table. */
-const START_LENGTH = 50;
-
-/** Premiers mots, sans couper un mot ni finir sur un signe. */
-function readStart(line: BookLine | undefined): string {
-  const text = typeof line === 'string' ? line.replace(/[⟦⟧]/gu, '') : '';
-  const cut = text.length > START_LENGTH ? text.slice(0, text.lastIndexOf(' ', START_LENGTH)) : text;
-  return cut.replace(/[\s.,;:!?»]+$/u, '');
-}
-
 const count = (number: number, word: string): string => `${number} ${word}${number > 1 ? 's' : ''}`;
 
 type NumberedChapter = { readonly rank: number; readonly blocks: readonly SourceBlock[] };

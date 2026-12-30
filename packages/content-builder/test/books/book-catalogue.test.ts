@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isPublishableRightsStatus } from '@vigilia/content-schema';
 import { BOOKS, chooseBooks } from '../../src/books/book-catalogue.ts';
+import { describeRequest } from '../../src/books/book-page.ts';
 import { describeAddresses } from '../../src/books/wikisource-address.ts';
 import { LIBRARY_SOURCES } from '../../src/library/library-sources.ts';
 import { claimDocument } from '../../src/library/stored-sources.ts';
@@ -11,9 +12,12 @@ import { loadTextSources } from '../../src/text-sources.ts';
 describe('catalogue des livres', () => {
   const sheets = loadTextSources(join(DEFAULT_CONTENT_PATHS.sourcesDirectory));
 
-  it.each(BOOKS)('$id : une fiche publiable, et aucun texte dans le dépôt', ({ source, digest }) => {
+  it.each(BOOKS)('$id : une fiche, et aucun texte dans le dépôt', ({ source, digest }) => {
     const sheet = sheets.find(({ id }) => id === source);
-    expect(sheet && isPublishableRightsStatus(sheet.rightsStatus)).toBe(true);
+    expect(sheet).toBeDefined();
+    // Un livre aux droits incertains reste dans l'app d'essai : sa fiche dit ce qui manque.
+    const isPublishable = sheet !== undefined && isPublishableRightsStatus(sheet.rightsStatus);
+    expect(isPublishable || (sheet?.rightsStatus === 'a_clarifier' && sheet.toProve)).toBeTruthy();
     expect(LIBRARY_SOURCES.find(({ id }) => id === source)).toBeDefined();
     expect(LIBRARY_SOURCES.find(({ id }) => id === source)?.isVersioned).toBeUndefined();
     expect(digest).toMatch(/^[0-9a-f]{64}$/u);
@@ -29,7 +33,7 @@ describe('catalogue des livres', () => {
     for (const names of [
       BOOKS.map(({ id }) => id),
       BOOKS.map(({ source }) => source),
-      BOOKS.flatMap(({ pages }) => pages.map(({ page }) => page)),
+      BOOKS.flatMap(({ pages }) => pages.map((page) => describeRequest(page).url)),
     ]) {
       expect(new Set(names).size).toBe(names.length);
     }
