@@ -54,6 +54,7 @@ prie en latin ; l'onglet Bible montre le psautier (« La bibliothèque », plus 
 | `npm run contenu:bibliotheque` | Bibliothèque publique, `content/build/bibliotheque.sqlite`, assemblée depuis `content/bibliotheque` et `content/private/bibliotheque` : sources `libre` et `licence_ouverte` seulement ; dit ce qui manque ; ne télécharge jamais | non | non |
 | `npm run contenu:bibliotheque -- --prive` | La même, avec toutes les sources, `content/private/bibliotheque.sqlite` : **jamais diffusée** | non | non |
 | `npm run contenu:eglises` | Relève les horaires de Confessio et les messes traditionnelles d'OpenStreetMap (ODbL 1.0), lentement, dans `content/private/bibliotheque/` ; relancer ensuite `contenu:bibliotheque` ; détail : [eglises.md](eglises.md) | oui | non |
+| `npm run contenu:lectio -- --mois 2027-02` | Dit, jour par jour, l'évangile de la messe et la méditation que l'app y montrerait, ou qu'elle reste à écrire ; n'écrit rien ; détail : [lectio-du-jour.md](lectio-du-jour.md) | non | oui |
 | `npm run contenu:dioceses` | Demande à OpenStreetMap les limites des diocèses de France (ODbL 1.0), écrit la liste des évêques, et dit les différences avec Wikidata ; relancer ensuite `contenu:bibliotheque` ; détail : [dioceses.md](dioceses.md) | oui | non |
 | `npm run test:contenu` | Tests de la base publique, et du code qui la lit (moteur, app) | non | **oui** |
 | `npm run test:ui` | Tests des écrans de l'app (Jest) | non | **oui** |
