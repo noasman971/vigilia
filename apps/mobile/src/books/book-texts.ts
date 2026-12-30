@@ -47,6 +47,10 @@ export function listFathers(books: readonly ListedBook[]): readonly ListedFather
   );
 }
 
+/** Livre de l'Église ancienne : d'un Père, ou d'un auteur inconnu. L'écran « Pères de l'Église » le montre, et lui seul. */
+export const isAncient = ({ father, ancient }: BookSummary): boolean =>
+  father !== undefined || ancient !== undefined;
+
 /** « Thomas a Kempis, traduit par Félicité de Lamennais ». */
 export const nameHands = ({ author, translator }: BookSummary): string =>
   translator === null ? author : `${author}, traduit par ${translator}`;

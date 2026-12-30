@@ -1,7 +1,7 @@
 import { useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
 import { PixelRatio, StyleSheet, View } from 'react-native';
-import { listBooks, nameHands, type ListedBook } from '../../books/book-texts';
+import { isAncient, listBooks, nameHands, type ListedBook } from '../../books/book-texts';
 import type { ShelfBook } from '../../companion/texts';
 import { useDevotions } from '../../companion/use-texts';
 import { useBookLibrary, useBookLibraryState, useLibrary } from '../../library/library-context';
@@ -109,10 +109,10 @@ export function BooksScreen() {
 /** « 1 livre », « 3 livres ». */
 const countBooks = (count: number): string => `${count} livre${count > 1 ? 's' : ''}`;
 
-/** Livres qui se lisent ici : leur titre, leur auteur et leur traducteur. Ceux des Pères de l'Église ont leur écran. */
+/** Livres qui se lisent ici : leur titre, leur auteur et leur traducteur. Ceux des Pères de l'Église, et d'un auteur ancien inconnu, ont leur écran. */
 function ReadableBooks({ books }: { readonly books: readonly ListedBook[] }) {
   const router = useRouter();
-  const others = books.filter(({ father }) => father === undefined);
+  const others = books.filter((book) => !isAncient(book));
   const fatherCount = books.length - others.length;
   return (
     <RowGroup>

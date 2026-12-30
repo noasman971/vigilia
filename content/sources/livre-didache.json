@@ -1,0 +1,16 @@
+{
+  "id": "livre-didache",
+  "name": "La Didachè, d'un auteur inconnu, traduction de Paul Sabatier, d'après les images d'Internet Archive",
+  "authors": [
+    "Anonyme (écrit au Ier siècle, ou au début du IIe)",
+    "Paul Sabatier, traducteur (1858-1928)",
+    "Google et la bibliothèque Bodléienne d'Oxford (images des pages), Internet Archive (lecture automatique)"
+  ],
+  "edition": "La Didachè, ou l’Enseignement des douze apôtres, Fischbacher, Paris, 1885, pages 23 à 67 ; 16 chapitres, relevé du 30 décembre 2026, texte sha256:2891616bb7c62d4ae936cb42a69d01f590afdd146f6825744c766be36888ddd6.",
+  "url": "https://archive.org/details/gdidahtnibpostl00didagoog",
+  "license": "Traduction du domaine public. Changé ici : la forme du texte, et 78 fautes de la lecture automatique, corrigées face aux images des pages",
+  "rightsStatus": "libre",
+  "proof": "Œuvre : le traducteur, Paul Sabatier, est mort le 5 mars 1928 (Wikipédia, « Paul Sabatier (theologian) », qui renvoie à la BnF ; Wikidata Q885424 ; Encyclopædia Universalis, « Sabatier Paul (1858-1928) » ; lus le 30 décembre 2026) ; elle est libre. Page de titre : Paris, Librairie Fischbacher, 1885. Images : fiche d'Internet Archive, « NOT_IN_COPYRIGHT », numérisation de Google d'après l'exemplaire d'Oxford. La reproduction fidèle d'un livre du domaine public ne crée pas de droit nouveau ; Vigilia ne reprend que les mots, relus face aux images. À vérifier par le propriétaire.",
+  "digitalFile": "Un fichier d'Internet Archive (gdidahtnibpostl00didagoog_djvu.xml, 2,9 Mo) : la lecture automatique, avec la place de chaque mot. PDF des images : 187 pages, sha256 355ed5722836b6ba02bf04c04754cd660cadbe71fd112ef7e814f3a6ef022091. Commande : npm run contenu:livres -- didache. Textes : content/private/bibliotheque/livre-didache/, hors du dépôt.",
+  "note": "Les seize chapitres de la traduction, pages 23 à 67 du livre (34 à 78 du PDF). Trois lectures comparées mot à mot : celle d'Internet Archive, celle de Tesseract, et celle de l'agent sur l'image de chaque page. Ni le grec, ni les notes, ni l'introduction, ni l'étude du traducteur. L'app dit « Anonyme » et ne donne pas le livre aux apôtres."
+}

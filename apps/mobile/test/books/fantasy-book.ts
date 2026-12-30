@@ -126,6 +126,10 @@ export const FATHER_DOCUMENTS: Readonly<Record<string, unknown>> = {
     lettre: summarize(LETTER),
     phare: { ...summarize(LETTER), title: 'Le Phare', translator: null },
     ile: { title: 'De l’île', author: OLD_FATHER.name, translator: null, father: OLD_FATHER },
+    maree: {
+      ...{ title: 'La Marée', author: 'Anonyme', translator: 'Une passagère' },
+      ancient: { written: 'écrit vers l’an 90' },
+    },
   },
   'book/discours': SPEECHES,
   'book/discours/1.1': chapter('Marins, le vent est fort.'),

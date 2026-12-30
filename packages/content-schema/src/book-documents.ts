@@ -55,6 +55,12 @@ export type ChurchFather = {
   readonly death: number;
 };
 
+/** Livre de l'Église ancienne dont l'auteur est inconnu : l'écran « Pères de l'Église » le range à part. Source de la date : `docs/livres.md`. */
+export type AncientBook = {
+  /** « écrit vers la fin du Ier siècle ». */
+  readonly written: string;
+};
+
 /** Historique d'une page de la source. */
 export type BookHistory = {
   /** Partie du livre qu'elle porte ; `null` : tout le livre. */
@@ -67,6 +73,8 @@ export type BookDocument = {
   readonly author: string;
   /** Absent : l'auteur n'est pas un Père de l'Église. */
   readonly father?: ChurchFather;
+  /** Absent : l'auteur est connu, ou le livre n'est pas de l'Église ancienne. */
+  readonly ancient?: AncientBook;
   /** « Lamennais » ; `null` : livre écrit en français. */
   readonly translator: string | null;
   readonly edition: string;
@@ -89,6 +97,6 @@ export type BookDocument = {
 };
 
 /** Un livre dans la liste `books`, par son `id`. */
-export type BookSummary = Pick<BookDocument, 'title' | 'author' | 'translator' | 'father'>;
+export type BookSummary = Pick<BookDocument, 'title' | 'author' | 'translator' | 'father' | 'ancient'>;
 
 export type BookChapterDocument = { readonly lines: readonly BookLine[] };

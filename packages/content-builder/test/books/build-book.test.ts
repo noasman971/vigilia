@@ -23,6 +23,17 @@ const RECIPE: BookRecipe = {
 const build = (answer: unknown, recipe = RECIPE) => buildBook([answer], recipe, '2026-12-29');
 
 describe('livre tiré d’une page de Wikisource', () => {
+  it('dit dans la liste qu’un livre ancien n’a pas d’auteur connu', () => {
+    const ancient = { written: 'écrit vers l’an 90' };
+    const { parts } = build(answerPage(), {
+      ...RECIPE,
+      about: { ...RECIPE.about, author: 'Anonyme', ancient },
+    });
+    expect(parts.books.bateau).toEqual({
+      ...{ title: 'Le Bateau', author: 'Anonyme', translator: 'Une passagère', ancient },
+    });
+  });
+
   it('fait un document pour la table, et un par chapitre', () => {
     const { documents } = build(answerPage());
     expect(Object.keys(documents)).toEqual([
