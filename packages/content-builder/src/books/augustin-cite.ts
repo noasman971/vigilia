@@ -3,13 +3,14 @@
  * qui a lu la même édition à la machine, sans la relire : Vigilia l'a comparée, mot à mot, aux images du livre imprimé (`docs/livres.md`).
  */
 import { arrangeCity } from './augustin-cite-blocks.ts';
-import { joinParagraphs, repairCopy, type StrayNote } from './augustin-cite-copy.ts';
+import { repairCopy, type StrayNote } from './augustin-cite-copy.ts';
 import { CITY_CORRECTIONS } from './augustin-cite-corrections.ts';
 import { CITY_TITLE_WORDS } from './augustin-cite-titles.ts';
 import { listDivisions } from './book-page.ts';
 import type { BookGap } from './book-gaps.ts';
 import type { BookRecipe } from './build-book.ts';
 import { AUGUSTINE_OF_HIPPO } from './fathers.ts';
+import { joinParagraphs } from './printed-page.ts';
 import { writeRoman } from './roman-numbers.ts';
 import { splitChapters, type ChapteredPart } from './split-chapters.ts';
 import { describeAddresses } from './wikisource-address.ts';

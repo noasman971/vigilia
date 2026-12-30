@@ -22,6 +22,13 @@ export const AUGUSTINE_OF_HIPPO: ChurchFather = {
   death: 430,
 };
 
+export const JOHN_CHRYSOSTOM: ChurchFather = {
+  name: 'Saint Jean Chrysostome',
+  see: 'Évêque de Constantinople',
+  dates: 'mort le 14 septembre 407',
+  death: 407,
+};
+
 export const BASIL_OF_CAESAREA: ChurchFather = {
   name: 'Saint Basile le Grand',
   see: 'Évêque de Césarée',

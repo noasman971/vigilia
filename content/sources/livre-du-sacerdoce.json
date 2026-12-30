@@ -1,0 +1,17 @@
+{
+  "id": "livre-du-sacerdoce",
+  "name": "Du sacerdoce de saint Jean Chrysostome, traduction de J.-B. Jeannin, d'après la Bibliothek der Kirchenväter",
+  "authors": [
+    "Saint Jean Chrysostome, évêque de Constantinople (mort en 407)",
+    "Jean-Baptiste Jeannin, traducteur, professeur au collège de l'Immaculée-Conception de Saint-Dizier (dates inconnues)",
+    "Bibliothek der Kirchenväter, université de Fribourg (fichier)"
+  ],
+  "edition": "Œuvres complètes de saint Jean Chrysostome, traduites sous la direction de M. Jeannin, tome premier, L. Guérin et Cie, Bar-le-Duc, 1863, pages 565 à 624, d’après la Bibliothek der Kirchenväter, université de Fribourg ; 64 chapitres, relevé du 30 décembre 2026, texte sha256:68ab35e246378247e91b7d756e62c47fae17c1d10f50d13a196cf4e6c62b5778.",
+  "url": "https://bkv.unifr.ch/fr/works/cpg-4316/versions/traite-du-sacerdoce",
+  "license": "Texte dit libre d'emploi par la Bibliothek der Kirchenväter, qui demande d'indiquer la provenance (https://bkv.unifr.ch/fr/about/copyrights). Changé ici : la forme du fichier, et 146 fautes de copie, corrigées face aux pages imprimées",
+  "rightsStatus": "a_clarifier",
+  "proof": "Fichier : la page « Copyrights » de la Bibliothek der Kirchenväter, lue le 30 décembre 2026, dit que ses textes peuvent s'employer librement et demande d'en indiquer la provenance. Traducteur : la page 624 du livre dit « par J.-B. J***, professeur au collège de l'Immaculée-Conception de Saint-Dizier », et la page de titre donne cette charge à M. Jeannin. L'édition est de 1863 : un traducteur encore vivant en 1956 aurait eu plus de cent ans.",
+  "digitalFile": "64 pages de bkv.unifr.ch, une par passage, prises à dix secondes l'une de l'autre, comme son robots.txt le demande ; les images de pages viennent d'archive.org (oeuvrescomplt01john, réimpression de 1887) et de Wikimedia Commons (édition de 1863). Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-du-sacerdoce/, hors du dépôt.",
+  "toProve": "la date de mort de Jean-Baptiste Jeannin. Ni la BnF (cb30649449v) ni IdRef (264612574 et 067067719) ne la donnent (lu le 30 décembre 2026). Au propriétaire : accepter la raison tirée de la date de l'édition.",
+  "note": "Les six livres, sans les analyses du traducteur ni ses notes. La copie de Fribourg est une lecture automatique, jamais relue : elle a été comparée, mot à mot, à deux lectures des pages imprimées, et la longueur de chaque passage à une traduction anglaise entière (docs/livres.md)."
+}
