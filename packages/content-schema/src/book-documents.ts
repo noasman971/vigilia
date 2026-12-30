@@ -19,7 +19,7 @@ export type BookChapterEntry = {
 };
 
 /** Ce que le livre numérote ; absent : des chapitres. */
-export type BookUnit = 'chapter' | 'section';
+export type BookUnit = 'chapter' | 'section' | 'letter';
 
 export type BookPart = {
   /** « Livre premier ». */
@@ -44,6 +44,13 @@ export type ChurchFather = {
   readonly death: number;
 };
 
+/** Historique d'une page de la source. */
+export type BookHistory = {
+  /** Partie du livre qu'elle porte ; `null` : tout le livre. */
+  readonly of: string | null;
+  readonly url: string;
+};
+
 export type BookDocument = {
   readonly title: string;
   readonly author: string;
@@ -54,8 +61,8 @@ export type BookDocument = {
   readonly edition: string;
   /** Page de la source. */
   readonly url: string;
-  /** Page qui nomme ceux qui ont transcrit le texte, si la source en a une. */
-  readonly history?: string;
+  /** Pages qui nomment ceux qui ont transcrit le texte ; vide : la source n'en a pas. */
+  readonly histories: readonly BookHistory[];
   /** Jour où l'app l'a prise, « 2026-12-29 ». */
   readonly date: string;
   /** Ce que l'édition contient et que l'app laisse, et ce qui manque à l'édition : une phrase chacun. */

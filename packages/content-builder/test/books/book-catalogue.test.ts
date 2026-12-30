@@ -26,17 +26,36 @@ describe('catalogue des livres', () => {
   });
 
   it('un livre a son nom, son dossier et son adresse à lui', () => {
-    for (const read of [({ id }) => id, ({ source }) => source, ({ page }) => page] satisfies ((
-      book: (typeof BOOKS)[number],
-    ) => string)[]) {
-      expect(new Set(BOOKS.map(read)).size).toBe(BOOKS.length);
+    for (const names of [
+      BOOKS.map(({ id }) => id),
+      BOOKS.map(({ source }) => source),
+      BOOKS.flatMap(({ pages }) => pages.map(({ page }) => page)),
+    ]) {
+      expect(new Set(names).size).toBe(names.length);
     }
   });
 
   it('mène à la page de Wikisource et à son historique', () => {
     expect(describeAddresses('Le Bateau/Tome 1 (é)')).toEqual({
       url: 'https://fr.wikisource.org/wiki/Le_Bateau/Tome_1_(é)',
-      history: 'https://fr.wikisource.org/w/index.php?title=Le+Bateau%2FTome+1+%28%C3%A9%29&action=history',
+      histories: [
+        {
+          of: null,
+          url: 'https://fr.wikisource.org/w/index.php?title=Le+Bateau%2FTome+1+%28%C3%A9%29&action=history',
+        },
+      ],
+    });
+  });
+
+  it('un livre de plusieurs pages mène à leur table, et à l’historique de chacune', () => {
+    expect(describeAddresses('Le Bateau', [{ title: 'Lettre une', page: 'Le Bateau/Une' }])).toEqual({
+      url: 'https://fr.wikisource.org/wiki/Le_Bateau',
+      histories: [
+        {
+          of: 'Lettre une',
+          url: 'https://fr.wikisource.org/w/index.php?title=Le+Bateau%2FUne&action=history',
+        },
+      ],
     });
   });
 

@@ -28,8 +28,7 @@ const PLAN: SectionPlan = {
 export const CLEMENT_TO_CORINTH: BookRecipe = {
   source: 'livre-clement-de-rome',
   id: 'clement-corinthiens',
-  page: PAGE,
-  start: 'ÉPÎTRE_AUX_CORINTHIENS.',
+  pages: [{ page: PAGE, start: 'ÉPÎTRE_AUX_CORINTHIENS.' }],
   digest: 'f6f0e84c484995726020d73d3a0f376364e46c83e4ea973c9e53d8041165a036',
   about: {
     title: 'Épître aux Corinthiens',

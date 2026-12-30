@@ -7,6 +7,7 @@ const BOOK: BookDocument = {
   translator: 'Une passagère',
   edition: 'Le Port, 1890',
   url: 'https://exemple.invalid/bateau',
+  histories: [],
   date: '2026-12-29',
   leftOut: ['Les remarques de la passagère.'],
   misprints: [{ printed: 'vant', shown: 'vent' }],
@@ -53,7 +54,7 @@ const FATHER = { name: 'Saint Timon du Phare', see: 'Évêque du Phare', dates: 
 const LETTER: BookDocument = {
   ...{ title: 'Lettre au port', author: FATHER.name, father: FATHER, translator: 'Une passagère' },
   ...{ edition: 'Le Port, 1837', url: 'https://exemple.invalid/lettre', date: '2026-12-30' },
-  history: 'https://exemple.invalid/lettre?historique',
+  histories: [{ of: null, url: 'https://exemple.invalid/lettre?historique' }],
   ...{ leftOut: [], misprints: [] },
   parts: [
     {
@@ -62,6 +63,24 @@ const LETTER: BookDocument = {
         { id: '1.0', number: null, title: 'Lettre au port.' },
         { id: '1.1', number: '1', title: 'Du départ.' },
         { id: '1.2', number: '2', title: 'Du retour.' },
+      ],
+    },
+  ],
+};
+/** Un recueil : une lettre par page de la source. */
+const LETTERS: BookDocument = {
+  ...LETTER,
+  title: 'Lettres',
+  histories: [
+    { of: 'Lettre à l’île', url: 'https://exemple.invalid/ile?historique' },
+    { of: 'Lettre au large', url: 'https://exemple.invalid/large?historique' },
+  ],
+  parts: [
+    {
+      ...{ name: 'Lettres', title: '', unit: 'letter' },
+      chapters: [
+        { id: '1.1', number: null, title: 'Lettre à l’île' },
+        { id: '1.2', number: null, title: 'Lettre au large' },
       ],
     },
   ],
@@ -82,6 +101,9 @@ export const FATHER_DOCUMENTS: Readonly<Record<string, unknown>> = {
     phare: { ...summarize(LETTER), title: 'Le Phare', translator: null },
     ile: { title: 'De l’île', author: OLD_FATHER.name, translator: null, father: OLD_FATHER },
   },
+  'book/lettres': LETTERS,
+  'book/lettres/1.1': chapter('Salut à l’île.'),
+  'book/lettres/1.2': chapter('Salut au large.'),
   'book/lettre': LETTER,
   'book/lettre/1.0': chapter('Salut au port.'),
   'book/lettre/1.1': chapter('Le vent souffle.'),

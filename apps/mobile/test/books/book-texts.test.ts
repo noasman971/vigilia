@@ -96,4 +96,11 @@ describe('place d’un chapitre dans son livre', () => {
     expect(nameNeighbour(letter.parts[0], 'previous')).toBe('Partie précédente');
     expect(nameNeighbour(book.parts[1], 'next')).toBe('Chapitre suivant');
   });
+
+  it('dans un recueil, une lettre se nomme par son titre', () => {
+    const letters = readBook(fathers, 'lettres');
+    if (letters === null) throw new Error('Recueil inventé absent.');
+    expect(nameChapter(letters, '1.2')).toBe('Lettre au large');
+    expect(nameNeighbour(letters.parts[0], 'next')).toBe('Lettre suivante');
+  });
 });

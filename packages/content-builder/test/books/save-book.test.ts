@@ -12,8 +12,7 @@ const DATE = '2026-12-29';
 const RECIPE: BookRecipe = {
   source: 'livre-bateau',
   id: 'bateau',
-  page: 'Le Bateau/Texte entier',
-  start: 'DEBUT',
+  pages: [{ page: 'Le Bateau/Texte entier', start: 'DEBUT' }],
   digest: '',
   about: {
     title: 'Le Bateau',
@@ -21,6 +20,7 @@ const RECIPE: BookRecipe = {
     translator: null,
     edition: 'Le Port, 1890',
     url: 'https://fr.wikisource.org/wiki/Le_Bateau',
+    histories: [],
     leftOut: [],
   },
   split: (blocks) => splitBook(blocks, PLAN),
@@ -38,7 +38,7 @@ function prepareRepository() {
 describe('livre écrit dans la bibliothèque', () => {
   it('écrit ses documents hors du dépôt, et ses nombres dans sa fiche', () => {
     const { paths, sheet, texts } = prepareRepository();
-    const book = buildBook(answerPage(), RECIPE, DATE);
+    const book = buildBook([answerPage()], RECIPE, DATE);
     saveBook(paths, { ...RECIPE, digest: book.digest }, book, DATE);
     expect(JSON.parse(readFileSync(texts, 'utf8'))).toEqual({
       documents: book.documents,
@@ -52,7 +52,7 @@ describe('livre écrit dans la bibliothèque', () => {
   it('un texte changé depuis son contrôle n’entre pas : il se compare d’abord', () => {
     const { root, paths, sheet, texts } = prepareRepository();
     const before = readFileSync(sheet, 'utf8');
-    const book = buildBook(answerPage(), RECIPE, DATE);
+    const book = buildBook([answerPage()], RECIPE, DATE);
     expect(() => saveBook(paths, { ...RECIPE, digest: 'a'.repeat(64) }, book, DATE)).toThrow(
       'Le Bateau : ce n’est plus le texte contrôlé.',
     );

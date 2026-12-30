@@ -103,6 +103,7 @@ const UNITS: Readonly<
 > = {
   chapter: { name: 'chapitre', next: 'Chapitre suivant', previous: 'Chapitre précédent' },
   section: { name: 'partie', next: 'Partie suivante', previous: 'Partie précédente' },
+  letter: { name: 'lettre', next: 'Lettre suivante', previous: 'Lettre précédente' },
 };
 
 /** « Chapitre II », « Partie 2 ». */
@@ -122,12 +123,13 @@ const dropFinalPeriod = (title: string): string => title.replace(/\.$/u, '');
 export const repeatsPartName = ({ name }: BookPart, { title }: BookChapterEntry): boolean =>
   dropFinalPeriod(title) === name;
 
-/** « Livre premier, chapitre II » ; `null` : ce chapitre n'est pas dans ce livre. */
+/** « Livre premier, chapitre II », « Lettre au port » ; `null` : ce chapitre n'est pas dans ce livre. */
 export function nameChapter(book: BookDocument, id: string): string | null {
   const found = findChapter(book, id);
   if (found === null) return null;
   const { part, entry } = found;
-  if (repeatsPartName(part, entry)) return part.name;
+  // Une lettre se nomme par son titre : « Lettres » ne dirait rien de plus.
+  if (repeatsPartName(part, entry) || part.unit === 'letter') return dropFinalPeriod(entry.title);
   const own =
     entry.number === null
       ? dropFinalPeriod(entry.title)

@@ -1,0 +1,17 @@
+{
+  "id": "livre-ignace-d-antioche",
+  "name": "Lettres de saint Ignace d'Antioche, traduction de Genoude, d'après Wikisource",
+  "authors": [
+    "Saint Ignace d’Antioche (mort vers 107 ou 113)",
+    "Antoine-Eugène de Genoude, traducteur (1792-1849)",
+    "Contributeurs de Wikisource (transcription)"
+  ],
+  "edition": "Les Pères de l’Église, tome premier, Sapia, Paris, 1837, pages 251 à 290 ; 7 chapitres, relevé du 30 décembre 2026, texte sha256:f5d6accc109b2b9b19218a63cb85081c5cbc61afd5be5689591e8eecc78329bf.",
+  "url": "https://fr.wikisource.org/wiki/Les_Pères_de_l’Église/Tome_1",
+  "license": "CC BY-SA 4.0 pour la transcription de Wikisource (https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ; œuvre du domaine public. Changé ici : la forme du fichier et le choix des parties, pas les mots",
+  "rightsStatus": "licence_ouverte",
+  "proof": "Œuvre : le traducteur, Genoude, est mort le 19 avril 1849 (Wikidata Q2853923, qui renvoie à la BnF, 12214278f, et à IdRef, 03080082X ; lu le 30 décembre 2026), l'édition est de 1837 ; elle est libre. Transcription : le pied de page de Wikisource la donne sous CC BY-SA 4.0. Ceux qui l'ont faite sont nommés par l'historique de chaque page, que l'app ouvre depuis « À propos de ce livre ».",
+  "digitalFile": "Sept pages de fr.wikisource.org, « Les Pères de l’Église/Tome 1/Épître aux Éphésiens (saint Ignace) » et les six suivantes, toutes dites validées : versions 3493883, 3493888, 3493890, 3493892, 3496074, 3496076 et 3493952. Mais, des 43 pages du livre imprimé, une seule personne a relu 41, deux personnes 2 (lu le 30 décembre 2026). Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-ignace-d-antioche/, hors du dépôt.",
+  "toProve": "la compatibilité de CC BY-SA avec l’App Store.",
+  "note": "Les sept lettres, dans l'ordre du livre imprimé, sans les introductions ni les neuf notes du traducteur. Texte montré tel que Wikisource le donne, avec l'orthographe de 1837. Rien n'y manque : les 91 chapitres des éditions d'aujourd'hui ont été cherchés un à un dans les pages (30 décembre 2026) ; le livre imprimé ne les numérote pas. Wikisource corrige des fautes d'impression, que l'app cite dans « À propos de ce livre »."
+}

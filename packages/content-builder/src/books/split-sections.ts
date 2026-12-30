@@ -4,6 +4,7 @@
  */
 import type { BookChapterEntry, BookLine, BookMisprint, BookPart, BookUnit } from '@vigilia/content-schema';
 import { foldWords, joinCutWords } from './book-words.ts';
+import { listSections } from './page-sections.ts';
 import type { SplitBook } from './split-book.ts';
 import type { SourceBlock } from './wikisource-html.ts';
 
@@ -35,19 +36,6 @@ export type SectionPlan = {
   /** Mots que la page imprimée coupe, entiers. */
   readonly cutWords: readonly string[];
 };
-
-type FoundSection = { readonly heading: string; readonly blocks: SourceBlock[] };
-
-function listSections(blocks: readonly SourceBlock[]): FoundSection[] {
-  const sections: FoundSection[] = [];
-  for (const block of blocks) {
-    const open = sections.at(-1);
-    if (block.kind === 'heading') sections.push({ heading: block.text, blocks: [] });
-    else if (open === undefined) throw new Error(`Texte avant le premier titre : ${block.text.slice(0, 60)}`);
-    else open.blocks.push(block);
-  }
-  return sections;
-}
 
 function addGap(lines: readonly BookLine[], { chapter, after, note }: BookGap): BookLine[] {
   const places = lines.flatMap((line, index) =>
@@ -82,7 +70,7 @@ function readLines(id: string, blocks: readonly SourceBlock[], { gaps, cutWords 
 
 /** @throws Le livre n'est pas celui que le plan décrit. */
 export function splitSections(blocks: readonly SourceBlock[], plan: SectionPlan): SplitBook {
-  const found = listSections(blocks);
+  const found = [...listSections(blocks)];
   const chapters: Record<string, readonly BookLine[]> = {};
   const misprints: BookMisprint[] = [];
   const parts = plan.parts.map((part, index): BookPart => {
