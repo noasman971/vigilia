@@ -1,5 +1,5 @@
 /**
- * Les livres XII à XXII de *La Cité de Dieu* viennent d'une copie lue à la machine : des restes de la page imprimée y sont mêlés au texte, un chapitre
+ * Les livres XII à XXII de *La Cité de Dieu*, et tout *De la Trinité*, viennent d'une copie lue à la machine : des restes de la page imprimée y sont mêlés au texte, un chapitre
  * y est coupé en deux. Ici, le texte du livre imprimé, sans changer un mot : une faute dans un mot se corrige à part, une à une. Pur.
  */
 import { dropPageNumbers } from './printed-page.ts';
@@ -16,7 +16,7 @@ const repairSigns = (text: string): string =>
   text
     .replace(/(?<=[\p{Ll}»][.?!])(?=\p{Lu})|(?<=[\p{Ll}»],)(?=\p{Ll})/gu, ' ')
     .replace(/(?<!\p{L})I’(?=\p{L})/gu, 'l’')
-    .replace(/(?<!\p{L})II(?= \p{Ll})/gu, 'Il');
+    .replace(/(?<!\p{L})II(?= \p{Ll})(?! et suiv)/gu, 'Il');
 
 const countSigns = (text: string, sign: string): number => text.split(sign).length - 1;
 
