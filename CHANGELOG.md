@@ -22,6 +22,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Comprendre chaque heure de l'office** (30 décembre 2026) : sous le nom de l'heure, un lien vers une page courte. Quand, pourquoi, ce qu'on y
+  prie, ce qu'en dit saint Cyprien, deux versets à ouvrir dans la Bible ; et une page générale, « Les huit heures ». Dans l'app d'essai
+  seulement : ces textes sont d'une IA et attendent un prêtre (`docs/parcours-utilisateur.md`, « Comprendre une heure »).
 - **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905, le canon d'un paroissien de 1913 et
   le propre du *Missel des fidèles* de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3320 textes. Restent en
   latin saint Joseph au canon, ajouté en 1962, le *Communicántes* et le *Hanc ígitur* des grandes fêtes et de leurs octaves, et les fêtes

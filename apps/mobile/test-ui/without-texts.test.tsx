@@ -100,6 +100,20 @@ it('l’évangile : le latin, son passage en français, et la messe à un appui'
   expect(screen).toHavePathname('/messe');
 });
 
+it('l’office, sans les explications des heures : ni lien, ni entrée dans la recherche', async () => {
+  await openApp('/office');
+  expect(screen.getByRole('header', { name: 'Sexte' })).toBeOnTheScreen();
+  expect(screen.queryByRole('button', { name: /^Comprendre/ })).toBeNull();
+  await screen.unmount();
+  await openApp('/recherche');
+  await userEvent.setup().type(screen.getByLabelText('Chercher dans l’app'), 'heures');
+  expect(screen.queryByRole('button', { name: /^Les huit heures/ })).toBeNull();
+  await screen.unmount();
+  // Une adresse gardée d'une autre version de l'app le dit, au lieu d'une page vide.
+  await openApp('/office/comprendre?heure=tierce');
+  expect(screen.getByText('Cette explication n’est pas dans cette version de l’app.')).toBeOnTheScreen();
+});
+
 describe('chercher', () => {
   it('une prière, une heure, un chapelet par leur nom', async () => {
     await openApp('/recherche');

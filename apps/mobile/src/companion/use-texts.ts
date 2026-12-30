@@ -7,6 +7,7 @@ import { useMemo } from 'react';
 import { useContentState } from '../content/content-context';
 import { useLibrary } from '../library/library-context';
 import { useSettings } from '../preferences/settings-context';
+import { readHourGuides } from './hour-guides';
 import { chooseLectioBible, getLectioPlan } from './lectio-plan';
 import { readMassWords } from './mass-words';
 import { completeDevotions, NO_DEVOTIONS, readPublicDevotions } from './public-devotions';
@@ -71,4 +72,10 @@ export function useDayWords() {
 export function useMassWords() {
   const library = useLibrary();
   return useMemo(() => readMassWords(library), [library]);
+}
+
+/** Ce qu'est chaque heure de l'office ; `null` : rien ne le propose. */
+export function useHourGuides() {
+  const library = useLibrary();
+  return useMemo(() => readHourGuides(library), [library]);
 }

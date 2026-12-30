@@ -133,6 +133,13 @@ describe('assemblage', () => {
     expect(() => assemble('private')).toThrow(/missel\/abime\.json/);
   });
 
+  test('les explications des heures : une page à trous arrête la construction, et dit où', () => {
+    write('prieres', 'heures.json', {
+      documents: { 'office/hours': { general: {}, hours: {}, sources: {} } },
+    });
+    expect(assemble).toThrow(/office\/hours : forme inattendue \(.*hours\.matins/u);
+  });
+
   test('mêmes sources, mêmes octets', () => {
     const first = readFileSync(assemble());
     expect(readFileSync(assemble()).equals(first)).toBe(true);

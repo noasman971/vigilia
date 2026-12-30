@@ -25,6 +25,9 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
   `useDiary` et `changeDiary`, jamais par le coffre. Un build Android les garde encore en clair (lot C6).
 - **Églises** : `docs/eglises.md`. Toutes celles de Confessio, même sans horaire, par morceaux (`churches/c<n>`). Un lieu d'OpenStreetMap sans communauté nommée reste dehors. La position ne quitte jamais le téléphone ; aucun lieu de la FSSPX dans l'app, ni carte ni liste (propriétaire, 28 décembre 2026).
 - **Diocèse et évêque du lieu** (propriétaire, 29 décembre 2026) : `docs/dioceses.md`. La France d'abord. `bishops.json` se tient à la main et se contrôle avant chaque version : une nomination n'est pas une prise de possession. Un prénom latin garde « N. » tant qu'il n'est pas relu par une personne (`review`). La Rochelle, sièges vacants, administrateurs : au propriétaire.
+- **Comprendre une heure** (30 décembre 2026) : `/office/comprendre`, neuf pages d'un document privé, `office/hours` (fiche `comprendre-les-heures`, `a_clarifier`).
+  Forme : `content-schema/src/hour-guides.ts`, contrôlée à l'assemblage (`document-shapes.ts`), relue par l'app (`companion/hour-guides.ts`). Au propriétaire :
+  admettre ces textes, et dire s'il faut écrire les exceptions (`docs/office.md`, 10.4).
 
 **Phase 8 préparée, carnet de confession** (25 décembre 2026), branche `feature/phase-8-carnet` : ADR 0013, proposé ; lots T (règles de transfert d'Android) et C1 (logique pure, `src/confession/`) codés, montrés nulle part, jamais essayés sur un
 téléphone. **Point 1 décidé par le propriétaire le 25 décembre 2026 : chiffrement du téléphone (AES-GCM, `expo-crypto`), plus SQLCipher.** Suite : C2, puis C3 et

@@ -53,6 +53,9 @@ export type {
   StoredDiocese,
 } from './diocese-documents.ts';
 
+export { HOUR_GUIDES_DOCUMENT, hourGuidesSchema } from './hour-guides.ts';
+export type { HourGuide, HourGuides, VerseReference } from './hour-guides.ts';
+
 export { CALENDAR_SECTION_PATTERN } from './engine-data.ts';
 export type {
   CalendarData,

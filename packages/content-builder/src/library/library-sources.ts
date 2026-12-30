@@ -60,6 +60,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'chapelet-documents', brings: 'les prières du chapelet et les passages des mystères' },
   { id: 'meditations-chapelet', brings: 'les méditations des mystères', isVersioned: true },
   { id: 'examen', brings: 'l’examen de conscience' },
+  { id: 'comprendre-les-heures', brings: 'l’explication de chaque heure de l’office' },
   { id: 'lectio', brings: 'le plan de lectio divina' },
   { id: 'messe-barroux', brings: 'le français, les gestes et les notes de la messe' },
   {

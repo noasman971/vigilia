@@ -40,6 +40,10 @@ const PLACES: readonly AppEntry[] = [
     words: 'bible lecture méditer plan',
   },
   { title: 'L’évangile du jour', kind: 'Aujourd’hui', href: '/evangile', words: '' },
+  {
+    ...{ title: 'Les huit heures', kind: 'Office', href: '/office/comprendre' },
+    words: 'comprendre expliquer bréviaire office divin',
+  },
   { title: 'Examen de conscience', kind: 'Confession', href: '/examen', words: 'péché faute commandements' },
   { title: 'Se confesser pas à pas', kind: 'Confession', href: '/examen/guide', words: 'prêtre absolution' },
   { title: 'Où se confesser', kind: 'Confession', href: '/eglises', words: 'église prêtre horaires' },

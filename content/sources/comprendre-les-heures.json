@@ -1,0 +1,16 @@
+{
+  "id": "comprendre-les-heures",
+  "name": "Comprendre les huit heures de l’office",
+  "authors": [
+    "Claude, une IA (explications, à la demande de Nadleycode)",
+    "Saint Cyprien, traduit par Genoude (citations)"
+  ],
+  "edition": "Neuf textes courts, écrits en décembre 2026 : une page générale et une page par heure. Citations : saint Cyprien, De l’oraison dominicale, traduction de Genoude (mort en 1849), Les Pères de l’Église, tome 5 bis, 1842, p. 420 et 421.",
+  "url": "https://commons.wikimedia.org/wiki/File:Genoude_-_Les_P%C3%A8res_de_l%27Eglise,_vol._5_bis.djvu",
+  "license": "Explications : sans licence écrite. Citations : domaine public (traducteur mort en 1849).",
+  "rightsStatus": "a_clarifier",
+  "proof": "Explications demandées et données au projet par Nadleycode, le 30 décembre 2026. Citations relues ce jour-là face aux images des pages 420 et 421 du livre imprimé (pages 500 et 501 du fichier de Wikimedia Commons) : les huit sont celles du livre.",
+  "digitalFile": "Textes : content/private/bibliotheque/comprendre-les-heures/, hors du dépôt.",
+  "toProve": "La relecture par un prêtre, une licence pour les explications, et l’accord du propriétaire pour les mettre dans le dépôt et dans l’app publique.",
+  "note": "Deux coquilles de l’imprimé sont corrigées dans les citations : « résurfection » (résurrection) et « eufants » (enfants). Trois citations commencent ou finissent au milieu d’une phrase : Prime s’arrête avant « ; dès le matin je répandrai mon âme », Vêpres ôte « Car, » et Complies « Et même, lorsque la nuit […] remplacera le jour, ». Aucun verset n’est recopié : sa place seulement, et l’app le lit dans la Bible Fillion (fiche bible-fillion). Chaque page dit en bas que ces textes sont d’une IA et à relire par un prêtre."
+}

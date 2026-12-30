@@ -1,6 +1,8 @@
+import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusIfChosen } from '../../accessibility/chosen-page';
+import { useHourGuides } from '../../companion/use-texts';
 import { LITTLE_OFFICE_TITLE, type OfficeBook } from '../../liturgy/office-book';
 import { usePhoneHour, useToday } from '../../liturgy/use-today';
 import { useReadingColumn, useTitleFit } from '../../reading/use-reading-column';
@@ -13,10 +15,12 @@ import { formatLongDate } from '../../ui/liturgical-words';
 import { PAGE_MARGIN } from '../../ui/page';
 import { Segments } from '../../ui/segments';
 import { resolvePageTitle } from '../../ui/title-size';
+import { Touchable } from '../../ui/touchable';
 import { YearNotice } from '../../ui/year-notice';
 import { useHourChoice } from './hour-choice';
 import { HourCover } from './hour-cover';
 import { HourGrid } from './hour-grid';
+import { linkToGuide } from './hour-guide-address';
 import type { HourHeading, SaidOffice } from './hour-heading';
 import { formatHourKey, type HourAddress } from './hour-place';
 import { findOtherDay } from './hour-request';
@@ -50,6 +54,7 @@ export function HourHeadingView({ heading }: { readonly heading: HourHeading }) 
       <HourTitle shown={heading} />
       {book === 'little-office' && <LittleOfficeLine />}
       {office !== null && <OfficeLines office={office} />}
+      {book === 'day' && <GuideLink shown={heading} />}
       <YearNotice isVerified={heading.isVerifiedYear} />
     </View>
   );
@@ -154,10 +159,25 @@ function OfficeLines({ office }: { readonly office: SaidOffice }) {
   );
 }
 
+/** « Comprendre Tierce », discret comme « Introduction » dans la Bible ; rien si l'app n'a pas ces textes. */
+function GuideLink({ shown: { hour, date } }: { readonly shown: HourAddress }) {
+  const router = useRouter();
+  if (useHourGuides() === null) return null;
+  return (
+    <Touchable onPress={() => router.navigate(linkToGuide({ hour, date }))} style={styles.guide}>
+      <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.underlined}>
+        {`Comprendre ${nameHour(hour)}`}
+      </AppText>
+    </Touchable>
+  );
+}
+
 const styles = StyleSheet.create({
   // La page de lecture laisse un blanc en haut de son texte : la gravure le reprend.
   head: { marginTop: -SPACE[3] },
   hours: { gap: SPACE[2], paddingTop: SPACE[4], paddingBottom: SPACE[4] },
   titleRow: { flexDirection: 'row', alignItems: 'center', minHeight: TARGET.normal },
   title: { flexGrow: 1, flexShrink: 1 },
+  guide: { alignSelf: 'flex-start' },
+  underlined: { textDecorationLine: 'underline' },
 });

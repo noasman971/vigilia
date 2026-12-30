@@ -276,6 +276,7 @@ dans la bibliothèque d'essai seulement (`-- --prive`).
 | `prieres` | Prières en français et en latin | `a_clarifier` | Relecture par un prêtre, l'origine de chaque traduction, un livre pour le latin de sept prières |
 | `saints` | Vies de saints et étagère des livres | `a_clarifier` | Relecture par un prêtre ; deux vies parlent d'une année précise |
 | `jours` | Nom français des jours, versets et évangiles | `a_clarifier` | Relecture par un prêtre, et que rien ne vienne du site Missel.fr |
+| `comprendre-les-heures` | Explication des huit heures de l'office, écrite par une IA, avec huit citations de saint Cyprien | `a_clarifier` | Relecture par un prêtre, une licence, et l'accord du propriétaire pour la rendre publique |
 | `examen` | Examen de conscience | `a_clarifier` | Relecture par un prêtre |
 | `peres-duyck` | La Chaîne d'or, version revue par Charles Duyck | `a_clarifier` | L'accord de Charles Duyck, ou de ses ayants droit |
 | `eglises-montreal` | Quatre églises de Montréal | `a_clarifier` | Les heures, à relever sur les sites des paroisses |

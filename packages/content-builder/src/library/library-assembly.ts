@@ -14,6 +14,7 @@ import { isPublishableRightsStatus, type TextSource } from '@vigilia/content-sch
 import type { ContentPaths } from '../paths.ts';
 import { loadTextSources } from '../text-sources.ts';
 import { removeChurchEmails } from './church-emails.ts';
+import { checkDocumentShapes } from './document-shapes.ts';
 import {
   insertBibles,
   insertBooks,
@@ -212,7 +213,7 @@ function readSources(assembly: LibraryAssembly) {
  * Assemble une bibliothèque. Sans textes, elle est valide et vide ; dans un clone, elle a ceux du dépôt.
  * @returns Le chemin du fichier écrit.
  * @throws Fiche fautive, fiche absente d'une Bible du propriétaire, dossier inconnu ou non admis dans le dépôt, source dans les
- *   deux dossiers, fichier d'une autre forme, texte donné deux fois, base différente de ses sources : l'ancienne bibliothèque
+ *   deux dossiers, fichier ou document d'une autre forme, texte donné deux fois, base différente de ses sources : l'ancienne bibliothèque
  *   reste en place.
  */
 export function assembleLibrary(assembly: LibraryAssembly): string {
@@ -224,6 +225,7 @@ export function assembleLibrary(assembly: LibraryAssembly): string {
   }
   const bibles = collectBibles(entered);
   const { documents, claims } = collectDocuments(entered);
+  checkDocumentShapes(documents);
   const sources = entered.map(({ id, sheet }) => describeSource(sheet, claims.get(id)));
   const path = kind === 'private' ? paths.privateLibrary : paths.publicLibrary;
   let verseCounts: ReadonlyMap<string, number> = new Map();
