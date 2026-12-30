@@ -3,8 +3,8 @@ import { readDayMeditations } from '../../companion/day-meditations';
 import { readPrintedFrench } from '../../companion/mass-words';
 import { useLibrary } from '../../library/library-context';
 import { useEngineIfReady } from '../../liturgy/engine-context';
-import { findShownMass } from '../../liturgy/shown-mass';
 import { readCollect, type Collect } from './collect';
+import { findLectioMass } from './lectio-mass';
 import { listWeek, readLectioOfDay, type LectioOfDay } from './lectio-of-day';
 
 /** Méditations de l'app ; vide : la lectio du jour n'y est pas, et seul le plan de 260 jours se montre. */
@@ -45,7 +45,7 @@ export function useCollect(date: string): Collect | null {
   return useMemo(() => {
     if (engine === null) return null;
     try {
-      const mass = findShownMass(engine.plan(date));
+      const mass = findLectioMass(engine.plan(date));
       if (mass === null) return null;
       return readCollect(engine.mass(date, mass.massNumber), readPrintedFrench(library));
     } catch (error) {
