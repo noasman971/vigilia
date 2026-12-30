@@ -1,6 +1,15 @@
 // Les deux vraies bibliothèques. Ni la CI ni un clone n'ont content/private : sans lui, ces tests se sautent, en le disant,
 // sauf celui du clone, qui a les textes du dépôt. Aucun texte n'est cité : des nombres et des noms de sources seulement.
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -57,9 +66,12 @@ function assemble(kind: LibraryKind, changes: Partial<typeof PATHS> = {}) {
     ...PATHS,
     publicLibrary: join(directory, 'publique.sqlite'),
     privateLibrary: join(directory, 'privee.sqlite'),
+    publicBooks: join(directory, 'livres-publics.sqlite'),
+    privateBooks: join(directory, 'livres-prives.sqlite'),
     ...changes,
   };
-  return { path: assembleLibrary({ paths, kind, report: (line) => lines.push(line) }), lines };
+  const { library, books } = assembleLibrary({ paths, kind, report: (line) => lines.push(line) });
+  return { path: library, books, lines };
 }
 
 function readRows(path: string, sql: string): unknown[][] {
@@ -165,6 +177,23 @@ describe.skipIf(isMissing)('bibliothèque privée', { timeout: 300_000 }, () => 
   test('deux assemblages, les mêmes octets', () => {
     // Comparés en oui ou non : un échec n'affiche ni texte ni octets.
     expect(readFileSync(assemble('private').path).equals(readFileSync(path))).toBe(true);
+  });
+});
+
+const BOOK_SOURCE_IDS = LIBRARY_SOURCES.filter(({ isBook }) => isBook).map(({ id }) => id);
+const isWithoutBooks = !BOOK_SOURCE_IDS.some(hasFolder);
+
+describe.skipIf(isWithoutBooks)('livres à lire', { timeout: 300_000 }, () => {
+  test('dans leur base et dans elle seule ; petite, et publiable pour ce que disent les fiches', () => {
+    for (const kind of ['private', 'public'] as const) {
+      const { path, books } = assemble(kind);
+      const named = "SELECT name FROM documents WHERE name = 'books' OR name LIKE 'book/%'";
+      expect(readColumn(path, named)).toEqual([]);
+      expect(readColumn(books, named).length).toBeGreaterThan(1);
+      const [words] = readColumn(books, 'SELECT sum(length(CAST(content AS BLOB))) FROM documents');
+      expect(statSync(books).size / Number(words)).toBeLessThan(1.15);
+      if (kind === 'public') expect(listProblems(books)).toEqual([]);
+    }
   });
 });
 

@@ -14,13 +14,17 @@ function describeSummary(report: RightsVerificationReport): string {
     report.publicLibrary === null
       ? 'bibliothèque publique non construite'
       : `bibliothèque publique : ${report.publicLibrary.verseCount} versets et ${report.publicLibrary.documentCount} document(s) contrôlés`;
+  const books =
+    report.publicBooks === null
+      ? 'livres publics non construits'
+      : `livres publics : ${report.publicBooks.documentCount} document(s) contrôlés`;
   const dependencies =
     report.dependencyCount === null
       ? 'pas de package-lock.json'
       : `${report.dependencyCount} licence(s) de dépendances npm contrôlée(s)`;
   return (
     `${report.sourceCount} fiche(s) de source, ${report.declaredAssetCount} actif(s) déclaré(s), ` +
-    `${report.checkedFileCount} fichier(s) contrôlé(s), ${publicDatabase}, ${library}, ${dependencies}.`
+    `${report.checkedFileCount} fichier(s) contrôlé(s), ${publicDatabase}, ${library}, ${books}, ${dependencies}.`
   );
 }
 

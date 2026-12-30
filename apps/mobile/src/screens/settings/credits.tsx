@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { useLibrary } from '../../library/library-context';
+import { useBookLibrary, useLibrary } from '../../library/library-context';
 import { LatinSource } from '../../sheets/source-sheet';
 import { describeTextVersion, type ContentFacts } from '../../sheets/text-provenance';
 import { SPACE } from '../../theme/tokens';
@@ -11,7 +11,7 @@ import { FONT_LICENSE_TEXT, FONT_LICENSE_TITLE } from './font-license';
 
 /** Feuille « Sources et licences » : textes d'après la base, puis polices, dessins et code. */
 export function Credits({ facts }: { readonly facts: ContentFacts }) {
-  const library = useLibrary();
+  const libraries = [useLibrary(), useBookLibrary()];
   return (
     <View style={styles.sections}>
       <View style={styles.lines}>
@@ -23,7 +23,7 @@ export function Credits({ facts }: { readonly facts: ContentFacts }) {
         ))}
         <Detail>{describeTextVersion(facts)}</Detail>
       </View>
-      {readLibraryCredits(library).map(({ id, name, lines, url }) => (
+      {libraries.flatMap(readLibraryCredits).map(({ id, name, lines, url }) => (
         <View key={id} style={styles.lines}>
           <AppText type="ui">{name}</AppText>
           {lines.map((line) => (

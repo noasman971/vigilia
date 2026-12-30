@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { listBooks } from '../../books/book-texts';
 import { nameDay } from '../../companion/texts';
 import { useDayWords, useDevotions } from '../../companion/use-texts';
-import { useLibrary } from '../../library/library-context';
+import { useBookLibrary } from '../../library/library-context';
 import { useTodayView } from '../../liturgy/use-today-view';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE } from '../../theme/tokens';
@@ -73,7 +73,7 @@ function PartTiles() {
   const router = useRouter();
   const lectio = useLectioSummary();
   const { saints, shelf } = useDevotions();
-  const books = listBooks(useLibrary());
+  const books = listBooks(useBookLibrary());
   const [hasBooks, hasSaints] = [shelf.length > 0 || books.length > 0, saints.length > 0];
   const grounds = {
     brown: useSectionGround('brown'),

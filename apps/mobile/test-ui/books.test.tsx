@@ -15,10 +15,11 @@ jest.mock('expo-keep-awake', () => ({
   deactivateKeepAwake: async () => undefined,
 }));
 
-/** Bibliothèque du téléphone, que le test fait avancer. Le reste du module est le vrai code. */
+/** Base des livres du téléphone, que le test fait avancer. Le reste du module est le vrai code. */
 const mockLibrary = {
   state: { status: 'installing', receivedBytes: 0, totalBytes: null } as LibraryState,
   listeners: new Set<() => void>(),
+  retry: jest.fn(),
 };
 jest.mock('../src/library/library-context', () => {
   const { createElement, useSyncExternalStore } = jest.requireActual<typeof import('react')>('react');
@@ -31,7 +32,8 @@ jest.mock('../src/library/library-context', () => {
   };
   function LibraryProvider({ children }: { readonly children: ReactNode }) {
     const state = useSyncExternalStore(subscribe, () => mockLibrary.state);
-    return createElement(actual.LibraryValueProvider, { state, children });
+    const { retry } = mockLibrary;
+    return createElement(actual.LibraryValueProvider, { base: 'books', state, retry, children });
   }
   return { ...actual, LibraryProvider };
 });
@@ -48,6 +50,7 @@ const READY: LibraryState = {
 beforeEach(() => {
   takeReadyPhone();
   mockLibrary.state = READY;
+  mockLibrary.retry.mockClear();
 });
 afterEach(() => jest.restoreAllMocks());
 
@@ -280,6 +283,31 @@ it('pendant l’installation, un livre n’est pas dit absent ; il s’ouvre ens
     for (const notify of mockLibrary.listeners) notify();
   });
   expect(screen.getByRole('header', { name: 'Le Bateau' })).toBeOnTheScreen();
+});
+
+describe('installation arrêtée : elle ne passe pas pour un livre absent', () => {
+  const STOPPED = { status: 'failed', detail: 'Échec : no-space' } as const;
+
+  it.each([
+    ['/livres', 'no-space', 'Il manque de la place pour installer les livres.'],
+    ['/livre/bateau', 'no-space', 'Il manque de la place pour installer les livres.'],
+    ['/livre/bateau/1.1', 'damaged', 'Les livres n’ont pas pu être installés.'],
+  ] as const)('%s, %s', async (url, reason, words) => {
+    mockLibrary.state = { ...STOPPED, reason, missingMegabytes: 12 };
+    await openApp(url);
+    expect(screen.getByText(words)).toBeOnTheScreen();
+    expect(screen.queryByText(/dans cette version de l’app/)).toBeNull();
+    await press('Réessayer');
+    expect(mockLibrary.retry).toHaveBeenCalledTimes(1);
+  });
+
+  it('une app construite sans livres le dit simplement', async () => {
+    const detail = "L'app a été construite sans bibliothèque (livres.db).";
+    mockLibrary.state = { ...STOPPED, reason: 'unreadable', detail };
+    await openApp('/livres');
+    expect(screen.getByText('Les livres ne sont pas dans cette version de l’app.')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Réessayer' })).toBeNull();
+  });
 });
 
 it('« À propos de ce livre » dit l’édition, la licence, ce qui reste à vérifier, ce qui manque et les fautes corrigées', async () => {

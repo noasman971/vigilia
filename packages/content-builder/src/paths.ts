@@ -45,6 +45,10 @@ export type ContentPaths = {
   publicLibrary: string;
   /** Bibliothèque entière, pour l'essai du propriétaire. Jamais diffusée ni versionnée. */
   privateLibrary: string;
+  /** Livres à lire publiables, dans leur base (docs/livres.md). Ignorée par Git. */
+  publicBooks: string;
+  /** Tous les livres à lire, pour l'essai du propriétaire. Jamais diffusés ni versionnés. */
+  privateBooks: string;
   /** Textes de la bibliothèque admis dans le dépôt, un dossier par source : `isVersioned` dans library-sources.ts. */
   versionedLibraryTexts: string;
   /** Autres textes de la bibliothèque, un dossier par source. Ignorés par Git, jamais versionnés (ADR 0016). */
@@ -71,6 +75,8 @@ export function resolveContentPaths(repositoryRoot: string): ContentPaths {
     privateDatabase: join(repositoryRoot, 'content', 'private', 'prive.sqlite'),
     publicLibrary: join(repositoryRoot, 'content', 'build', 'bibliotheque.sqlite'),
     privateLibrary: join(repositoryRoot, 'content', 'private', 'bibliotheque.sqlite'),
+    publicBooks: join(repositoryRoot, 'content', 'build', 'livres.sqlite'),
+    privateBooks: join(repositoryRoot, 'content', 'private', 'livres.sqlite'),
     versionedLibraryTexts: join(repositoryRoot, 'content', 'bibliotheque'),
     privateLibraryTexts: join(repositoryRoot, 'content', 'private', 'bibliotheque'),
     divinumOfficiumCache: join(repositoryRoot, '.cache', 'divinum-officium'),

@@ -26,7 +26,7 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 - **Églises** : `docs/eglises.md`. Toutes celles de Confessio, même sans horaire, par morceaux (`churches/c<n>`). Un lieu d'OpenStreetMap sans communauté nommée reste dehors. La position ne quitte jamais le téléphone ; aucun lieu de la FSSPX dans l'app, ni carte ni liste (propriétaire, 28 décembre 2026).
 - **Diocèse et évêque du lieu** (propriétaire, 29 décembre 2026) : `docs/dioceses.md`. La France d'abord. `bishops.json` se tient à la main et se contrôle avant chaque version : une nomination n'est pas une prise de possession. Un prénom latin garde « N. » tant qu'il n'est pas relu par une personne (`review`). La Rochelle, sièges vacants, administrateurs : au propriétaire.
 
-- **Livres à lire** (issue 28, 29 décembre 2026) : `docs/livres.md`. *L'Imitation* seule, tirée de Wikisource par `contenu:livres`, hors de Git. Une recette par livre
+- **Livres à lire** (issue 28, 29 décembre 2026) : `docs/livres.md`. *L'Imitation* seule, tirée de Wikisource par `contenu:livres`, hors de Git. **Leur base est à part** (30 décembre 2026) : `livres.sqlite`, sources marquées `isBook`, lue par `useBookLibrary` et jamais par `useLibrary`. Une recette par livre
   (`content-builder/src/books/`), empreinte du texte contrôlée. Une quarantaine de fautes de la transcription restent, montrées telles quelles : à corriger sur
   Wikisource, jamais ici. Écran recouvert : iOS lui envoie `onMomentumScrollEnd` ; ne garder une place que si la page est devant (`use-chapter-place.ts`).
 
@@ -436,6 +436,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 | Fiches de sources, manifeste des actifs | `content/sources/*.json` (`do-latin`, `do-french`, `assets.json`) | suivi |
 | Textes de la bibliothèque admis dans le dépôt (jamais aussi dans `content/private/bibliotheque/`) | `content/bibliotheque/` | suivi |
 | Base publique et son rapport | `content/build/public.sqlite`, `public-report.json` | ignoré |
+| Bibliothèque et livres à lire (`isBook`), publics et privés | `content/build/` et `content/private/` : `bibliotheque.sqlite`, `livres.sqlite` | ignoré |
 | Base privée (français) et son rapport | `content/private/prive.sqlite`, `prive-report.json` | ignoré, jamais diffusé |
 | Bases de la phase 0 (ne pas supprimer) | `.cache/reference/public-phase-0.sqlite`, `prive-phase-0.sqlite` | ignoré |
 | Copies de référence de la phase 2 (plan, section 0.3) | `.cache/reference/public-phase-1.sqlite`, `public-p04.sqlite` (et `prive-…`) | ignoré |

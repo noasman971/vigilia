@@ -14,6 +14,8 @@ export type LibrarySource = {
   readonly credit?: string;
   /** Texte de remplacement : il n'entre que si cette autre source n'est pas entrée. */
   readonly standsInFor?: string;
+  /** Livre à lire (`contenu:livres`) : ses textes vont dans la base des livres, à part des Bibles. */
+  readonly isBook?: true;
   /**
    * Le propriétaire a admis ses textes dans le dépôt public. Liste blanche : `verifier-droits` refuse tout autre dossier de
    * content/bibliotheque, et .gitignore nomme les mêmes (un test compare les deux).
@@ -55,7 +57,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   },
   { id: 'prieres', brings: 'les prières en français' },
   { id: 'saints', brings: 'les saints et l’étagère des livres' },
-  { id: 'livre-imitation', brings: 'L’Imitation de Jésus-Christ' },
+  { id: 'livre-imitation', brings: 'L’Imitation de Jésus-Christ', isBook: true },
   { id: 'jours', brings: 'le nom français des jours' },
   { id: 'chapelets', brings: 'les chapelets, pas à pas' },
   { id: 'chapelet-documents', brings: 'les prières du chapelet et les passages des mystères' },

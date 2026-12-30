@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-nat
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { announce } from '../../accessibility/announce';
 import { findChapter, nameChapter, readChapterLines, type FoundChapter } from '../../books/book-texts';
-import { useLibrary } from '../../library/library-context';
+import { useBookLibrary } from '../../library/library-context';
 import { PageTabs } from '../../navigation/page-tabs';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
@@ -31,7 +31,7 @@ export function BookChapterScreen({ id, chapter }: BookChapterScreenProps) {
   const { settings } = useSettings();
   const [isSetting, setSetting] = useState(false);
   const book = useBook(id);
-  const lines = readChapterLines(useLibrary(), id, chapter);
+  const lines = readChapterLines(useBookLibrary(), id, chapter);
   const found = book === null ? null : findChapter(book, chapter);
   useScreenAwake(settings.keepAwake, useId());
   if (book === null) return <MissingBook>{MISSING.book}</MissingBook>;

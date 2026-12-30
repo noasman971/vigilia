@@ -1,14 +1,29 @@
-import { useLibraryState } from '../../library/library-context';
+import { useBookLibraryState } from '../../library/library-context';
 import { PageHeader, PageText, ScrollPage } from '../../ui/page';
+import { InstallNotice, isInstallStopped, type NoticeWords } from '../installation/install-notice';
 
-const INSTALLING = 'Les livres s’installent sur votre téléphone.';
+const WORDS: NoticeWords = {
+  installing: 'Les livres s’installent sur votre téléphone.',
+  noSpace: 'Il manque de la place pour installer les livres.',
+  failed: 'Les livres n’ont pas pu être installés.',
+};
 
-/** Livre ou chapitre absent : l'app le dit, et ne montre rien d'autre à la place. Pendant l'installation, il n'est pas absent. */
+/** Livres en cours d'installation, ou arrêtés. */
+export function BooksNotice() {
+  const { state, retry } = useBookLibraryState();
+  return <InstallNotice state={state} retry={retry} words={WORDS} />;
+}
+
+/** Livre ou chapitre absent : l'app le dit, et ne montre rien d'autre à la place. Pas encore installé, il n'est pas absent. */
 export function MissingBook({ children }: { readonly children: string }) {
-  const { state } = useLibraryState();
+  const { state } = useBookLibraryState();
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="Livres" />}>
-      <PageText>{state.status === 'installing' ? INSTALLING : children}</PageText>
+      {isInstallStopped(state) ? (
+        <BooksNotice />
+      ) : (
+        <PageText>{state.status === 'installing' ? WORDS.installing : children}</PageText>
+      )}
     </ScrollPage>
   );
 }

@@ -28,13 +28,13 @@ Jésus-Christ*, traduite par Lamennais. Code : `apps/mobile/src/books/`, écrans
 - Couper « Reprendre là où j'étais » oublie les places ; « Effacer mes données » aussi. Elles ne sont pas dans la sauvegarde
   ([vie-privee.md](vie-privee.md)).
 - **Livre absent** (un clone, la CI) : il n'est pas dans la liste, et son adresse dit qu'il n'est pas dans cette version. Pendant
-  l'installation de la bibliothèque, l'écran dit que les livres s'installent.
+  leur installation, l'écran dit que les livres s'installent ; arrêtée, il dit pourquoi, avec « Réessayer ».
 
 Pas encore : surligner, annoter, partager, chercher dans un livre. L'issue 28 les laisse pour une autre demande.
 
 ## Le format d'un livre
 
-Trois sortes de documents dans la bibliothèque, la seconde base de l'app. Types : `packages/content-schema/src/book-documents.ts`.
+Trois sortes de documents, dans la base des livres. Types : `packages/content-schema/src/book-documents.ts`.
 
 | Document | Contenu |
 |---|---|
@@ -45,9 +45,29 @@ Trois sortes de documents dans la bibliothèque, la seconde base de l'app. Types
 - **Repère stable** : livre, chapitre, rang de l'alinéa : `imitation`, `3.21`, 4. Un chapitre sans numéro a le rang 0 de sa partie (`4.0`). Le
   livre est lié à une édition, dont l'empreinte est contrôlée : un rang ne bouge pas sans qu'on le sache. Une autre édition prendrait un
   autre nom.
-- **Pourquoi dans la bibliothèque**, et non dans un fichier à part comme le proposait l'étude : elle porte déjà des textes CC BY-SA, chacun
-  avec sa fiche, sa licence affichée et son contrôle des droits. Un livre n'y demande aucun changement de schéma, et s'ôte seul. Un
-  fichier de plus aurait demandé une installation, un contrôle et une version de plus.
+
+## Une base à part
+
+Depuis le 30 décembre 2026, les livres ont leur base : `livres.sqlite`, livrée sous `livres.db`. Avant, ils étaient dans la bibliothèque.
+
+- **Pourquoi.** Une base se remplace entière quand un seul de ses octets change. Avec les Bibles, chaque livre ajouté aurait fait
+  réinstaller 120 Mo sur le téléphone. Seule la base des livres se réinstalle maintenant.
+- **Même schéma, même code, mêmes règles** que la bibliothèque : fiche, statut, document `sources`, versions publique et privée,
+  `verifier-droits`. Une source y va si `library-sources.ts` la marque `isBook`. La construction refuse un livre dans la bibliothèque, et
+  un autre texte dans la base des livres : l'app ne l'y chercherait pas.
+- **Moins de place.** Un chapitre se range sur des pages entières, et le bout de la dernière est perdu. Avec les pages ordinaires de SQLite
+  (4 096 octets), *L'Imitation* prenait 1,6 octet par octet de texte ; avec les plus petites (512), 1,1. Pas un mot ne change.
+
+| Taille des pages | *L'Imitation*, 379 Ko de textes | Rapport |
+|---|---|---|
+| 4 096 octets, celle de la bibliothèque | 618 Ko | 1,63 |
+| 1 024 octets | 437 Ko | 1,16 |
+| **512 octets, celle des livres** | 414 Ko | 1,09 |
+
+- **Le prix** : un texte se lit quatre fois moins vite, soit 0,14 ms au lieu de 0,03 (Mac M1, mesuré sur toute la bibliothèque). Un écran ne lit
+  qu'un chapitre à la fois. La bibliothèque garde ses pages : plus petites, elles la ralentiraient et ne lui feraient rien gagner (− 6 % au mieux).
+- **Dans l'app** : `useBookLibrary` (`library/library-context.tsx`). Chaque base s'installe de son côté ; si celle des livres s'arrête,
+  l'écran le dit et propose de réessayer, et les Bibles s'ouvrent quand même.
 
 ## Aller chercher les livres : `npm run contenu:livres`
 
@@ -62,16 +82,17 @@ imprimé fait de travers est écrit un par un dans la recette (`imitation.ts`).
 - **Mots coupés par la page imprimée** : la source garde le trait de fin de page (« Évan- gile »). Neuf mots, recollés d'après une liste écrite.
 
 **Tailles** (29 décembre 2026). *L'Imitation* est mesurée en entier. Pour les trois autres livres accordés, le texte est mesuré sur les pages de
-Wikisource, préfaces comprises et notes ôtées ; leur place dans la base est **calculée** avec le rapport de *L'Imitation* (1,7).
+Wikisource, préfaces comprises et notes ôtées ; leur place dans la base est **calculée** avec le rapport de *L'Imitation* (1,2 octet par
+octet de texte nu, depuis la base à part).
 
 | Livre | Texte | Dans la base |
 |---|---|---|
-| *L'Imitation de Jésus-Christ*, 115 chapitres | 357 Ko (fichier : 381 Ko) | 610 Ko, mesuré |
-| *Introduction à la vie dévote* | 612 Ko | environ 1,0 Mo |
-| *Le Combat spirituel* | 343 Ko | environ 0,6 Mo |
-| *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,5 Mo |
+| *L'Imitation de Jésus-Christ*, 115 chapitres | 357 Ko (fichier : 381 Ko) | 421 Ko, mesuré le 30 décembre 2026 (610 Ko avant la base à part) |
+| *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
+| *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
+| *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les quatre ensemble : environ 2,7 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
+Les quatre ensemble : environ 1,9 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
 
 ## *L'Imitation* : ce qui n'y est pas, et les fautes qui restent
 

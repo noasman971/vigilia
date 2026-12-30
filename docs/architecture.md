@@ -145,8 +145,12 @@ content/build/bibliotheque.sqlite       bibliothèque publique : « libre » et 
 apps/mobile/assets/content/bibliotheque.db    ignorée par Git, livrée avec l'app
    │  installation sur le téléphone, contrôlée par MD5
    ▼
-src/library/ : useLibrary()             Bible, messe, prières, chapelets, églises, livres
+src/library/ : useLibrary()             Bible, messe, prières, chapelets, églises
 ```
+
+**Les livres à lire ont leur base** (30 décembre 2026) : `livres.sqlite`, puis `livres.db`, lue par `useBookLibrary()`. Même chemin, même schéma,
+mêmes contrôles, écrite par la même commande. Un livre ajouté ne réinstalle donc pas les Bibles. Raisons et mesures :
+[livres.md](livres.md), « Une base à part ».
 
 **Dix sources seulement sont dans le dépôt** (ADR 0016, notes du 28 et du 29 décembre 2026) : les Bibles Fillion, Crampon (1894) et
 Glaire, les deux parts de la Chaîne d'or, les méditations du chapelet, les explications de la messe par Dom Guéranger et le français de la messe, de trois vieux livres. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.
@@ -168,16 +172,16 @@ le propriétaire a remis en fichiers (`content/private/bibles`, `content/private
 - **Document `sources`** : la base dit elle-même d'où vient chaque texte. L'app en fait « Sources et licences ».
 - **Dans un clone et en CI** : la bibliothèque n'a que les textes du dépôt. L'app garde le même dessin ; pour le reste, elle prend les
   textes de la base publique. Sans aucun texte, la bibliothèque serait valide et vide, et l'app se construirait encore.
-- **Droits** : `verifier-droits` contrôle `content/build/bibliotheque.sqlite` : statut de chaque source d'après sa fiche, et aucun
+- **Droits** : `verifier-droits` contrôle `content/build/bibliotheque.sqlite` et `livres.sqlite` : statut de chaque source d'après sa fiche, et aucun
   texte sans source. **Pas** la copie déjà dans l'app : voir [publication.md](publication.md).
 
 Dans l'app (`apps/mobile/src/library/`) :
 
 | Fichier | Rôle |
 |---|---|
-| `device-library.ts` | L'actif livré avec l'app. Absent, il n'arrête pas Metro |
-| `library-context.tsx` | `useLibrary()` rend la bibliothèque, ou `null` ; `useLibraryState()` dit où en est l'installation, et `retry` la relance |
-| `open-library.ts` | Nom du fichier installé (`bibliotheque-<MD5>.db`), place demandée (160 Mo) ; ouverture en lecture seule, version contrôlée ; garde 40 chapitres en mémoire |
+| `device-library.ts` | Les deux actifs livrés avec l'app, bibliothèque et livres. Absents, ils n'arrêtent pas Metro |
+| `library-context.tsx` | `useLibrary()` rend la bibliothèque, ou `null` ; `useLibraryState()` dit où en est l'installation, et `retry` la relance. `useBookLibrary()` et `useBookLibraryState()` : les mêmes, pour les livres à lire |
+| `open-library.ts` | Nom du fichier installé (`bibliotheque-<MD5>.db`), place demandée (160 Mo ; livres : 30 Mo) ; ouverture en lecture seule, version contrôlée ; garde 40 chapitres en mémoire |
 | `rosary-texts.ts`, `read-fields.ts` | Textes du chapelet, contrôlés champ par champ : un document incomplet est refusé en entier |
 | `psalm-numbers.ts` | Numéros des psaumes, de la Vulgate à l'hébreu et retour |
 

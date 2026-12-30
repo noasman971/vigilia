@@ -28,7 +28,7 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
 - [ ] `npm run verifier-droits` vert, en local et en CI.
 - [ ] **L'app exportée porte la bonne bibliothèque.** Lancer `npm run contenu:bibliotheque`, lire ce qu'elle dit manquer, puis
       `npm run contenu:app -- --publique` juste avant l'export ou le build. `verifier-droits` contrôle
-      `content/build/bibliotheque.sqlite`, pas la copie de l'app (`apps/mobile/assets/content/bibliotheque.db`).
+      `content/build/bibliotheque.sqlite`, pas la copie de l'app (`apps/mobile/assets/content/bibliotheque.db`). De même pour `livres.sqlite` et `livres.db`.
       Depuis `apps/mobile`, `node scripts/measure-export.mjs dist --check` ouvre chaque base de l'export et refuse toute base qui
       n'est pas publique. Le lancer après chaque export fait à la main.
 - [ ] **Bibliothèque publique relue** : elle n'a que les sources `libre` et `licence_ouverte`. Pour en ajouter une, prouver ce que

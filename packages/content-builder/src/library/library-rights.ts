@@ -1,4 +1,5 @@
-/** Contrôle des droits de la bibliothèque publique, pour « npm run verifier-droits ». */
+/** Contrôle des droits de la bibliothèque publique et de la base des livres, pour « npm run verifier-droits ». */
+import { basename } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import {
   LIBRARY_DATABASE_SCHEMA,
@@ -17,10 +18,12 @@ import {
   type StoredSource,
 } from './stored-sources.ts';
 
-const LABEL = 'content/build/bibliotheque.sqlite';
 const REMEDY = 'Reconstruis-la : npm run contenu:bibliotheque.';
 
-const describeProblem = (problem: string): string => `${LABEL} : ${problem}. ${REMEDY}`;
+/** Nom d'une base dans les messages : « content/build/livres.sqlite ». */
+const nameBase = (path: string): string => `content/build/${basename(path)}`;
+const describeProblem = (path: string, problem: string): string =>
+  `${nameBase(path)} : ${problem}. ${REMEDY}`;
 
 /** Problèmes trouvés, et ce que la bibliothèque contient ; la liste de ses sources n'est pas un document de plus. */
 export type LibraryRightsReport = {
@@ -113,16 +116,20 @@ const stopCheck = (problems: readonly string[]): LibraryRightsReport => ({
 function listLayoutProblems(database: DatabaseSync, path: string): string[] {
   const version = readPragmaNumber(database, 'user_version');
   if (version !== LIBRARY_DATABASE_SCHEMA_VERSION) {
-    return [describeProblem(`schéma version ${version}, attendu ${LIBRARY_DATABASE_SCHEMA_VERSION}`)];
+    return [describeProblem(path, `schéma version ${version}, attendu ${LIBRARY_DATABASE_SCHEMA_VERSION}`)];
   }
-  const checked = { database, path, label: LABEL, remedy: REMEDY };
+  const checked = { database, path, label: nameBase(path), remedy: REMEDY };
   return [
     ...checkSchemaObjects(checked, { sql: LIBRARY_DATABASE_SCHEMA, version }),
     ...checkStorageLayout(checked),
   ];
 }
 
-function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]): LibraryRightsReport {
+function checkOpenLibrary(
+  database: DatabaseSync,
+  path: string,
+  sources: readonly TextSource[],
+): LibraryRightsReport {
   const kind = metadataSchema.parse(database.prepare("SELECT value FROM metadata WHERE name = 'kind'").get());
   const verses = verseRowsSchema.parse(
     database
@@ -148,15 +155,15 @@ function checkOpenLibrary(database: DatabaseSync, sources: readonly TextSource[]
         ),
       ...checkStoredSources(stored, sources),
       ...checkDocuments(names, stored),
-    ].map(describeProblem),
+    ].map((problem) => describeProblem(path, problem)),
     verseCount: verses.reduce((total, { verses: count }) => total + count, 0),
     documentCount: names.length,
   };
 }
 
 /**
- * Contrôle content/build/bibliotheque.sqlite : genre public, rien sans fiche au statut publiable, rien hors des tables.
- * @param path Fichier de la bibliothèque.
+ * Contrôle une base de textes, content/build/bibliotheque.sqlite ou livres.sqlite : genre public, rien sans fiche au statut publiable, rien hors des tables.
+ * @param path Fichier de la base.
  * @param sources Fiches valides de content/sources.
  */
 export function checkPublicLibrary(path: string, sources: readonly TextSource[]): LibraryRightsReport {
@@ -164,9 +171,9 @@ export function checkPublicLibrary(path: string, sources: readonly TextSource[])
   try {
     database = new DatabaseSync(path, { readOnly: true });
     const layoutProblems = listLayoutProblems(database, path);
-    return layoutProblems.length > 0 ? stopCheck(layoutProblems) : checkOpenLibrary(database, sources);
+    return layoutProblems.length > 0 ? stopCheck(layoutProblems) : checkOpenLibrary(database, path, sources);
   } catch (error) {
-    return stopCheck([describeProblem(`bibliothèque illisible (${describeError(error)})`)]);
+    return stopCheck([describeProblem(path, `bibliothèque illisible (${describeError(error)})`)]);
   } finally {
     database?.close();
   }

@@ -16,6 +16,8 @@ import { parseRosaryTexts } from './rosary-texts.ts';
  * sans le français de la messe ni le fond de carte ; le reste est de la marge.
  */
 export const LIBRARY_IDENTITY: DatabaseIdentity = { prefix: 'bibliotheque', requiredBytes: 160_000_000 };
+/** Livres à lire : environ 14 Mo une fois les seize œuvres des Pères entrées ; le reste est de la marge. */
+export const BOOKS_IDENTITY: DatabaseIdentity = { prefix: 'livres', requiredBytes: 30_000_000 };
 
 /**
  * Version lue par ce code. Recopiée, car l'index de content-schema charge zod, inutile et lourd dans l'app ;

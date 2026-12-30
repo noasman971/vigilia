@@ -133,6 +133,13 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
 
   const PUBLIC = 'content/build/bibliotheque.sqlite';
   const PRIVATE = 'content/private/bibliotheque.sqlite';
+  const PUBLIC_BOOKS = 'content/build/livres.sqlite';
+  const PRIVATE_BOOKS = 'content/private/livres.sqlite';
+
+  /** Les deux bases de l'essai : l'une ne se copie pas sans l'autre. */
+  const buildPrivate = (options: Parameters<typeof buildLibrary>[1]) => {
+    for (const path of [PRIVATE, PRIVATE_BOOKS]) buildLibrary(path, options);
+  };
 
   function run(...options: string[]) {
     const { status, stdout, stderr } = spawnSync(process.execPath, [at(COPIED[0] ?? ''), ...options], {
@@ -160,7 +167,11 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
       const { status, stdout } = run();
       expect(status).toBe(0);
       expect(stdout).toContain('Bibliothèque vide (pour la remplir : npm run contenu:bibliotheque)');
-      expect(readdirSync(dirname(installed())).sort()).toEqual(['bibliotheque.db', 'contenu.db']);
+      expect(readdirSync(dirname(installed())).sort()).toEqual([
+        'bibliotheque.db',
+        'contenu.db',
+        'livres.db',
+      ]);
       const library = openInstalled();
       expect(library).toMatchObject({ bibles: [], books: [], rosary: null });
       library.close();
@@ -177,7 +188,7 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
   describe('sans option : la version publique', () => {
     test('copiée telle quelle', () => {
       buildLibrary(PUBLIC);
-      buildLibrary(PRIVATE, { kind: 'private' });
+      buildPrivate({ kind: 'private' });
       expect(run().status).toBe(0);
       expect(readInstalled()).toEqual(readFileSync(at(PUBLIC)));
     });
@@ -219,7 +230,7 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
     });
 
     test('jamais par-dessus les textes privés de l’essai : elle refuse, et dit quoi lancer', () => {
-      buildLibrary(PRIVATE, { kind: 'private' });
+      buildPrivate({ kind: 'private' });
       buildLibrary(PUBLIC);
       expect(run('--prive').status).toBe(0);
       const before = readInstalled();
@@ -241,7 +252,7 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
   describe('--prive : l’essai du propriétaire', () => {
     test('copie la version de content/private, et elle seule, quels que soient ses statuts', () => {
       buildLibrary(PUBLIC);
-      buildLibrary(PRIVATE, { kind: 'private', bibleStatus: 'a_clarifier', sourceStatus: 'a_clarifier' });
+      buildPrivate({ kind: 'private', bibleStatus: 'a_clarifier', sourceStatus: 'a_clarifier' });
       expect(run('--prive')).toMatchObject({
         status: 0,
         stdout: expect.stringContaining('Bibliothèque privée'),
@@ -258,7 +269,7 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
     });
 
     test('n’ouvre pas la porte à une base de contenu privée', () => {
-      buildLibrary(PRIVATE, { kind: 'private' });
+      buildPrivate({ kind: 'private' });
       buildSource({ kind: 'private' });
       expect(run('--prive')).toMatchObject({
         status: 1,
@@ -270,7 +281,7 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
 
   describe('--publique : revenir à ce qui se diffuse', () => {
     beforeEach(() => {
-      buildLibrary(PRIVATE, { kind: 'private' });
+      buildPrivate({ kind: 'private' });
       expect(run('--prive').status).toBe(0);
       expect(readInstalled().includes(PRIVATE_WORDS)).toBe(true);
     });
@@ -290,11 +301,63 @@ describe('bibliothèque', { timeout: 60_000 }, () => {
     });
   });
 
+  describe('livres à lire, dans leur base', () => {
+    const books = () => at('apps/mobile/assets/content/livres.db');
+
+    test('chaque version prend la sienne', () => {
+      for (const path of [PUBLIC, PUBLIC_BOOKS]) buildLibrary(path);
+      buildPrivate({ kind: 'private' });
+      expect(run()).toMatchObject({ status: 0, stdout: expect.stringContaining('Livres publics') });
+      expect(readFileSync(books())).toEqual(readFileSync(at(PUBLIC_BOOKS)));
+      expect(run('--prive')).toMatchObject({ status: 0, stdout: expect.stringContaining('Livres privés') });
+      expect(readFileSync(books())).toEqual(readFileSync(at(PRIVATE_BOOKS)));
+    });
+
+    test('un livre ajouté ne fait pas recopier la bibliothèque : le téléphone garde ses Bibles', () => {
+      for (const path of [PUBLIC, PUBLIC_BOOKS]) buildLibrary(path);
+      run();
+      utimesSync(installed(), 1, 1);
+      buildLibrary(PUBLIC_BOOKS, { bibleStatus: 'licence_ouverte' });
+      expect(run().status).toBe(0);
+      expect(statSync(installed()).mtimeMs).toBe(1000);
+      expect(readFileSync(books())).toEqual(readFileSync(at(PUBLIC_BOOKS)));
+    });
+
+    test('une base fautive arrête tout : pas de Bibles d’une version avec les livres d’une autre', () => {
+      buildLibrary(PUBLIC);
+      buildLibrary(PUBLIC_BOOKS, { sourceStatus: 'a_clarifier' });
+      const { status, stderr } = run();
+      expect(status).toBe(1);
+      expect(stderr).toMatch(/Livres refusés : textes au statut « a_clarifier »/);
+      expect([existsSync(installed()), existsSync(books())]).toEqual([false, false]);
+    });
+
+    test('des livres privés dans l’app se gardent comme les Bibles privées', () => {
+      buildLibrary(PRIVATE_BOOKS, { kind: 'private' });
+      buildLibrary(PRIVATE);
+      mkdirSync(dirname(books()), { recursive: true });
+      copyFileSync(at(PRIVATE_BOOKS), books());
+      const { status, stderr } = run();
+      expect(status).toBe(1);
+      expect(stderr).toContain('npm run start:prive');
+      expect(run('--publique').status).toBe(0);
+      expect(readFileSync(books()).includes(PRIVATE_WORDS)).toBe(false);
+    });
+
+    test('--prive sans leur base : dit quoi lancer, et ne copie rien', () => {
+      buildLibrary(PRIVATE, { kind: 'private' });
+      const { status, stderr } = run('--prive');
+      expect(status).toBe(1);
+      expect(stderr).toContain('Livres privés absents');
+      expect(existsSync(installed())).toBe(false);
+    });
+  });
+
   test.each([
     ['les deux options à la fois', ['--prive', '--publique'], /se contredisent/],
     ['une option mal écrite', ['--privee'], /Option inconnue : --privee/],
   ])('%s : refusé, sans rien copier', (_label, options, message) => {
-    buildLibrary(PRIVATE, { kind: 'private' });
+    buildPrivate({ kind: 'private' });
     const { status, stderr } = run(...options);
     expect(status).toBe(1);
     expect(stderr).toMatch(message);

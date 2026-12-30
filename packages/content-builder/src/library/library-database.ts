@@ -69,6 +69,8 @@ export type LibraryFileRequest = {
   /** Fichier à écrire ou à remplacer. */
   readonly path: string;
   readonly kind: LibraryKind;
+  /** Octets d'une page, puissance de deux à partir de 512. Petite, elle perd moins de place au bout d'un texte, et se lit moins vite. */
+  readonly pageSize: number;
   /** Met les textes dans les tables vides. */
   readonly fill: (database: DatabaseSync) => void;
   /** Contrôle la base finie ; s'il lève une erreur, l'ancien fichier reste en place. */
@@ -76,12 +78,14 @@ export type LibraryFileRequest = {
 };
 
 /** Écrit une bibliothèque. Ni date ni chemin dans la base : mêmes sources, mêmes octets. */
-export function writeLibraryFile({ path, kind, fill, check }: LibraryFileRequest): void {
+export function writeLibraryFile({ path, kind, pageSize, fill, check }: LibraryFileRequest): void {
   const temporaryPath = `${path}.tmp`;
   mkdirSync(dirname(path), { recursive: true });
   rmSync(temporaryPath, { force: true });
   const database = new DatabaseSync(temporaryPath);
   try {
+    // Avant la première table : SQLite ne la change plus ensuite.
+    database.exec(`PRAGMA page_size = ${pageSize}`);
     // Fichier provisoire : sans journal, un arrêt laisse seulement un fichier à jeter.
     database.exec('PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF; BEGIN');
     database.exec(LIBRARY_DATABASE_SCHEMA);

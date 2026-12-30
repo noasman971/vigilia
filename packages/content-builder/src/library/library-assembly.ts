@@ -5,6 +5,8 @@
  * - « public » : les sources au statut publiable, et rien d'autre. C'est la seule qui se diffuse.
  * - « private » : toutes, et les textes donnés par le propriétaire (owner-texts.ts). Pour un essai sur son téléphone.
  *
+ * Deux bases, au même schéma : les livres à lire (`isBook`) ont la leur. En ajouter un ne réinstalle pas les Bibles.
+ *
  * Ne télécharge rien. Ne change aucun mot ; des annuaires d'églises seuls, ôte les adresses électroniques (church-emails.ts).
  */
 import type { DatabaseSync } from 'node:sqlite';
@@ -37,7 +39,7 @@ import { readOwnerTexts, type OwnerTexts } from './owner-texts.ts';
 import { claimDocument, describeSource, SOURCES_DOCUMENT } from './stored-sources.ts';
 
 export type LibraryAssembly = {
-  /** Lus : les fiches, content/bibliotheque et content/private. Écrit : `publicLibrary` ou `privateLibrary`. */
+  /** Lus : les fiches, content/bibliotheque et content/private. Écrit : `publicLibrary` et `publicBooks`, ou les privées. */
   readonly paths: ContentPaths;
   readonly kind: LibraryKind;
   /** Reçoit chaque ligne du compte rendu. */
@@ -186,11 +188,16 @@ function* listBooks(
   }
 }
 
-function describeTotals(kind: LibraryKind, entered: readonly EnteredSource[], documentCount: number): string {
-  const totals = `${entered.length} sources, ${documentCount} documents.`;
+function describeTotals(
+  name: string,
+  kind: LibraryKind,
+  entered: readonly EnteredSource[],
+  documentCount: number,
+): string {
+  const totals = `${name} : ${entered.length} sources, ${documentCount} documents.`;
   if (kind === 'public') return totals;
   const closed = entered.filter(({ sheet }) => !isPublishableRightsStatus(sheet.rightsStatus));
-  return `${totals} ${closed.length} sources sans droit de publication : ne pas diffuser cette bibliothèque.`;
+  return `${totals} ${closed.length} sources sans droit de publication : ne pas diffuser cette base.`;
 }
 
 /** Sources de cette bibliothèque, et de quoi relire les textes du propriétaire. */
@@ -208,24 +215,48 @@ function readSources(assembly: LibraryAssembly) {
   return { entered, missing, check: owner.check };
 }
 
-/**
- * Assemble une bibliothèque. Sans textes, elle est valide et vide ; dans un clone, elle a ceux du dépôt.
- * @returns Le chemin du fichier écrit.
- * @throws Fiche fautive, fiche absente d'une Bible du propriétaire, dossier inconnu ou non admis dans le dépôt, source dans les
- *   deux dossiers, fichier d'une autre forme, texte donné deux fois, base différente de ses sources : l'ancienne bibliothèque
- *   reste en place.
- */
-export function assembleLibrary(assembly: LibraryAssembly): string {
-  const { paths, kind, report } = assembly;
-  const { entered, missing, check } = readSources(assembly);
-  for (const { id, brings } of missing) {
-    if (entered.some((source) => source.id === id)) continue;
-    report(`Il manque ${brings} (${id}) : pas de textes sur ce poste.`);
+/** Base à écrire : la bibliothèque, ou celle des livres à lire. */
+type BasePlan = {
+  /** « Bibliothèque », pour le compte rendu. */
+  readonly name: string;
+  readonly path: string;
+  readonly pageSize: number;
+  readonly entered: readonly EnteredSource[];
+  /** Dernier contrôle, une fois la base écrite. */
+  readonly check: (database: DatabaseSync) => void;
+};
+
+/** Taille ordinaire de SQLite : les Bibles se lisent par chapitres entiers, et se cherchent. */
+const LIBRARY_PAGE_SIZE = 4096;
+/** Un chapitre d'un livre se lit seul : 1,1 octet par octet de texte, contre 1,6 dans une page ordinaire (docs/livres.md). */
+const BOOKS_PAGE_SIZE = 512;
+
+/** « books » et « book/… » : ce que l'app cherche dans la base des livres, et là seulement. */
+const isBookDocument = (name: string): boolean => /^books?(?:\/|$)/u.test(name);
+
+/** @throws Un livre donné par une source qui n'en est pas un, un autre texte donné par un livre : l'app ne le trouverait pas. */
+function assertRightBase({ id, files }: EnteredSource, isBook: boolean): void {
+  for (const { bible, verses, documents = {}, parts = {} } of files) {
+    if (isBook && (bible ?? verses) !== undefined) {
+      throw new Error(`${id} : une Bible n'entre pas dans la base des livres.`);
+    }
+    const lost = [...Object.keys(documents), ...Object.keys(parts)].find(
+      (name) => isBookDocument(name) !== isBook,
+    );
+    if (lost === undefined) continue;
+    const place = isBook ? 'n’entre pas dans la base des livres' : 'n’entre que dans la base des livres';
+    throw new Error(`${id} : « ${lost} » ${place} (\`isBook\`, library-sources.ts).`);
   }
+}
+
+/** Écrit une base, et le dit. */
+function writeBase(
+  { kind, report }: LibraryAssembly,
+  { name, path, pageSize, entered, check }: BasePlan,
+): void {
   const bibles = collectBibles(entered);
   const { documents, claims } = collectDocuments(entered);
   const sources = entered.map(({ id, sheet }) => describeSource(sheet, claims.get(id)));
-  const path = kind === 'private' ? paths.privateLibrary : paths.publicLibrary;
   let verseCounts: ReadonlyMap<string, number> = new Map();
   const fill = (database: DatabaseSync) => {
     const books = bibles.length === 0 ? [] : readBibleBooks();
@@ -242,7 +273,43 @@ export function assembleLibrary(assembly: LibraryAssembly): string {
     }
     check(database);
   };
-  writeLibraryFile({ path, kind, fill, check: checkAll });
-  report(describeTotals(kind, entered, documents.length));
-  return path;
+  writeLibraryFile({ path, kind, pageSize, fill, check: checkAll });
+  report(describeTotals(name, kind, entered, documents.length));
+}
+
+/** Chemins des deux bases écrites. */
+export type AssembledLibrary = { readonly library: string; readonly books: string };
+
+/**
+ * Assemble la bibliothèque et la base des livres. Sans textes, elles sont valides et vides ; dans un clone, elles ont ceux du
+ * dépôt.
+ * @throws Fiche fautive, fiche absente d'une Bible du propriétaire, dossier inconnu ou non admis dans le dépôt, source dans les
+ *   deux dossiers, fichier d'une autre forme, texte donné deux fois ou dans la mauvaise base, base différente de ses sources :
+ *   l'ancienne reste en place.
+ */
+export function assembleLibrary(assembly: LibraryAssembly): AssembledLibrary {
+  const { paths, kind, report, catalogue = LIBRARY_SOURCES } = assembly;
+  const { entered, missing, check } = readSources(assembly);
+  for (const { id, brings } of missing) {
+    if (entered.some((source) => source.id === id)) continue;
+    report(`Il manque ${brings} (${id}) : pas de textes sur ce poste.`);
+  }
+  const bookIds = new Set(catalogue.filter(({ isBook }) => isBook).map(({ id }) => id));
+  for (const source of entered) assertRightBase(source, bookIds.has(source.id));
+  const isPrivate = kind === 'private';
+  const library: BasePlan = {
+    ...{ name: 'Bibliothèque', path: isPrivate ? paths.privateLibrary : paths.publicLibrary },
+    ...{ pageSize: LIBRARY_PAGE_SIZE, entered: entered.filter(({ id }) => !bookIds.has(id)), check },
+  };
+  const books: BasePlan = {
+    ...{ name: 'Livres', path: isPrivate ? paths.privateBooks : paths.publicBooks },
+    ...{
+      pageSize: BOOKS_PAGE_SIZE,
+      entered: entered.filter(({ id }) => bookIds.has(id)),
+      check: () => undefined,
+    },
+  };
+  writeBase(assembly, library);
+  writeBase(assembly, books);
+  return { library: library.path, books: books.path };
 }

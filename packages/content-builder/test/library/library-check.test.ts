@@ -42,6 +42,7 @@ function writeContent(path: string, runCheck: (database: DatabaseSync) => void, 
   writeLibraryFile({
     path,
     kind: 'private',
+    pageSize: 4096,
     fill: (database) => {
       insertBibles(
         database,

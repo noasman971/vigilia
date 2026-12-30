@@ -8,6 +8,10 @@
  *   content/private, avec tous les textes (« npm run contenu:bibliotheque -- --prive ») : pour un essai sur son propre
  *   téléphone, jamais pour une app diffusée. Une fois en place, un lancement sans option est refusé : il l'effacerait.
  *   « --publique » remet la bibliothèque publique.
+ * - livres.sqlite, les livres à lire, vers assets/content/livres.db, avec les mêmes règles : une base à part, pour qu'un livre
+ *   ajouté ne réinstalle pas les Bibles sur le téléphone.
+ *
+ * Tout se contrôle avant la première copie : l'app n'a jamais les Bibles d'une version et les livres d'une autre.
  *
  * Lancé avant « expo start » et avant tout « expo export » : sans ces fichiers, Metro échoue sans dire quoi
  * faire.
@@ -24,7 +28,23 @@ import { fileURLToPath } from 'node:url';
 const toPath = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 const SCHEMA_FILE = toPath('../../../packages/content-schema/src/database-schema.ts');
 const LIBRARY_SCHEMA_FILE = toPath('../../../packages/content-schema/src/library-schema.ts');
-const LIBRARY_DESTINATION = toPath('../assets/content/bibliotheque.db');
+/** Bases de textes, au même schéma, et leurs mots dans les messages : [publique, privée]. */
+const TEXT_BASES = [
+  {
+    file: 'bibliotheque',
+    names: ['Bibliothèque publique', 'Bibliothèque privée'],
+    empty: 'Bibliothèque vide',
+    refused: 'Bibliothèque refusée',
+    missing: 'Bibliothèque privée absente',
+  },
+  {
+    file: 'livres',
+    names: ['Livres publics', 'Livres privés'],
+    empty: 'Aucun livre',
+    refused: 'Livres refusés',
+    missing: 'Livres privés absents',
+  },
+].map((base) => ({ ...base, destination: toPath(`../assets/content/${base.file}.db`) }));
 
 const OPTIONS = ['--prive', '--publique'];
 /** Recopiés de packages/content-schema/src/rights-status.ts, que Node 22.14 ne charge pas ; un test les compare. */
@@ -106,7 +126,7 @@ function copyDatabase(from, to, label) {
   console.log(`${label} : copie faite, ${statSync(to).size} octets.`);
 }
 
-/** Bibliothèque valide et vide : les écrans disent ce qui manque. */
+/** Base valide et vide : les écrans disent ce qui manque. */
 function createEmptyLibrary(path) {
   mkdirSync(dirname(path), { recursive: true });
   rmSync(path, { force: true });
@@ -120,7 +140,7 @@ function createEmptyLibrary(path) {
   }
 }
 
-/** Statuts des Bibles et des sources d'une bibliothèque. */
+/** Statuts des Bibles et des sources d'une base. */
 function readLibraryStatuses(path) {
   const database = new DatabaseSync(path, { readOnly: true });
   try {
@@ -134,41 +154,39 @@ function readLibraryStatuses(path) {
 }
 
 /** Refuse un texte sans droit de publication : une bibliothèque « publique » a pu être faite avec d'autres règles. */
-function assertPublishableTexts(path, rebuildCommand) {
+function assertPublishableTexts(path, refused, rebuildCommand) {
   const closed = readLibraryStatuses(path).filter((status) => !PUBLISHABLE_RIGHTS_STATUSES.includes(status));
   if (closed.length === 0) return;
   const statuses = [...new Set(closed)].map((status) => `« ${status} »`).join(', ');
-  throw new Error(
-    `Bibliothèque refusée : textes au statut ${statuses} (${path}). Relancez : ${rebuildCommand}`,
-  );
+  throw new Error(`${refused} : textes au statut ${statuses} (${path}). Relancez : ${rebuildCommand}`);
 }
 
-/** Refuse une bibliothèque d'un autre schéma, et une bibliothèque privée sans « --prive ». */
-function assertLibrary(path, rebuildCommand) {
+/** Refuse une base d'un autre schéma, et une base privée sans « --prive ». */
+function assertLibrary(path, refused, rebuildCommand) {
   const { kind, version } = describeDatabase(path, 'kind');
   if (kind !== 'public' && !(kind === 'private' && isPrivate)) {
-    throw new Error(`Bibliothèque refusée : genre « ${kind} », attendu « public » (${path}).`);
+    throw new Error(`${refused} : genre « ${kind} », attendu « public » (${path}).`);
   }
   const expected = readLibraryVersion();
   if (version !== expected) {
-    throw new Error(`Bibliothèque au schéma ${version}, attendu ${expected}. Relancez : ${rebuildCommand}`);
+    throw new Error(`${refused} : schéma ${version}, attendu ${expected}. Relancez : ${rebuildCommand}`);
   }
-  if (kind === 'public') assertPublishableTexts(path, rebuildCommand);
+  if (kind === 'public') assertPublishableTexts(path, refused, rebuildCommand);
 }
 
-/** Vrai si l'app a déjà la bibliothèque privée. Un fichier illisible n'est pas à garder. */
-function isPrivateLibraryInstalled() {
-  if (!existsSync(LIBRARY_DESTINATION)) return false;
+/** Vrai si l'app a déjà cette base en version privée. Un fichier illisible n'est pas à garder. */
+function isPrivateInstalled({ destination }) {
+  if (!existsSync(destination)) return false;
   try {
-    return describeDatabase(LIBRARY_DESTINATION, 'kind').kind === 'private';
+    return describeDatabase(destination, 'kind').kind === 'private';
   } catch {
     return false;
   }
 }
 
 /** Refuse d'effacer les textes de l'essai privé sans qu'on le demande. */
-function assertPrivateLibraryKept() {
-  if (isPrivate || isPublicForced || !isPrivateLibraryInstalled()) return;
+function assertPrivateTextsKept() {
+  if (isPrivate || isPublicForced || !TEXT_BASES.some(isPrivateInstalled)) return;
   throw new Error(
     [
       "L'app a la bibliothèque privée (toutes les Bibles, les méditations) : ce lancement l'effacerait. Elle reste en place.",
@@ -178,30 +196,40 @@ function assertPrivateLibraryKept() {
   );
 }
 
-function copyLibrary() {
-  assertPrivateLibraryKept();
-  const library = toPath(`../../../content/${isPrivate ? 'private' : 'build'}/bibliotheque.sqlite`);
+/**
+ * Contrôle une base de textes.
+ * @returns La copie à faire, une fois toutes les bases contrôlées.
+ */
+function planCopy({ file, names, empty, refused, missing, destination }) {
+  const path = toPath(`../../../content/${isPrivate ? 'private' : 'build'}/${file}.sqlite`);
   const rebuildCommand = `npm run contenu:bibliotheque${isPrivate ? ' -- --prive' : ''}`;
-  if (existsSync(library)) {
-    assertLibrary(library, rebuildCommand);
-    copyDatabase(library, LIBRARY_DESTINATION, `Bibliothèque ${isPrivate ? 'privée' : 'publique'}`);
-    return;
+  if (existsSync(path)) {
+    assertLibrary(path, refused, rebuildCommand);
+    return () => copyDatabase(path, destination, names[isPrivate ? 1 : 0]);
   }
-  if (isPrivate) throw new Error(`Bibliothèque privée absente. Lancez d'abord : ${rebuildCommand}`);
-  const empty = `${LIBRARY_DESTINATION}.vide`;
-  createEmptyLibrary(empty);
-  try {
-    copyDatabase(empty, LIBRARY_DESTINATION, `Bibliothèque vide (pour la remplir : ${rebuildCommand})`);
-  } finally {
-    rmSync(empty, { force: true });
-  }
+  if (isPrivate) throw new Error(`${missing}. Lancez d'abord : ${rebuildCommand}`);
+  return () => {
+    const temporary = `${destination}.vide`;
+    createEmptyLibrary(temporary);
+    try {
+      copyDatabase(temporary, destination, `${empty} (pour la remplir : ${rebuildCommand})`);
+    } finally {
+      rmSync(temporary, { force: true });
+    }
+  };
+}
+
+function planTextCopies() {
+  assertPrivateTextsKept();
+  return TEXT_BASES.map(planCopy);
 }
 
 try {
   assertOptions();
   assertPublishable(source);
+  const textCopies = paths.length === 0 ? planTextCopies() : [];
   copyDatabase(source, destination, "Base de l'app");
-  if (paths.length === 0) copyLibrary();
+  for (const copy of textCopies) copy();
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;

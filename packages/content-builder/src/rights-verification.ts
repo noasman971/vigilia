@@ -114,6 +114,8 @@ export type RightsVerificationReport = {
   temporalSubstitutionCount: number | null;
   /** Bibliothèque publique, ou `null` si elle n'est pas construite. */
   publicLibrary: LibraryRightsReport | null;
+  /** Base publique des livres à lire, ou `null` si elle n'est pas construite. */
+  publicBooks: LibraryRightsReport | null;
   /** Nombre de paquets npm contrôlés, ou `null` sans package-lock.json. */
   dependencyCount: number | null;
 };
@@ -713,9 +715,9 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
   const publicDatabase = existsSync(paths.publicDatabase)
     ? checkPublicDatabase(paths.publicDatabase, sourceReading.sources, readPublicDatabaseRules(paths))
     : null;
-  const publicLibrary = existsSync(paths.publicLibrary)
-    ? checkPublicLibrary(paths.publicLibrary, sourceReading.sources)
-    : null;
+  const [publicLibrary = null, publicBooks = null] = [paths.publicLibrary, paths.publicBooks].map((path) =>
+    existsSync(path) ? checkPublicLibrary(path, sourceReading.sources) : null,
+  );
   const dependencies = checkDependencyLicenses(paths.npmLockfile);
   return {
     problems: [
@@ -726,6 +728,7 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
       ...checkDeclaredAssets(repositoryRoot, manifest.assets),
       ...(publicDatabase?.problems ?? []),
       ...(publicLibrary?.problems ?? []),
+      ...(publicBooks?.problems ?? []),
       ...dependencies.problems,
     ],
     sourceCount: sourceReading.sources.length,
@@ -736,6 +739,7 @@ export function verifyRights(repositoryRoot: string): RightsVerificationReport {
     languageCheckedTitleCount: publicDatabase?.languageCheckedTitleCount ?? null,
     temporalSubstitutionCount: publicDatabase?.temporalSubstitutionCount ?? null,
     publicLibrary,
+    publicBooks,
     dependencyCount: dependencies.checkedPackageCount,
   };
 }
