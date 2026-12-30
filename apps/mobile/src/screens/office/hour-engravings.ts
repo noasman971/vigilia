@@ -33,7 +33,8 @@ export const HOUR_GRAVURES: Readonly<Record<OfficeHour, GravureName>> = {
   compline: 'nuit',
 };
 
-const FOCUS: Partial<Readonly<Record<GravureName, FramePoint>>> = {
+/** Ce qu'il faut garder de chacune dans un cadre plus bas qu'elle ; sans lui, le milieu. */
+export const HOUR_FOCUS: Partial<Readonly<Record<GravureName, FramePoint>>> = {
   matin: [50, 45],
   matinee: [50, 70],
   midi: [50, 40],
@@ -109,7 +110,7 @@ function createEngraving(
   name: GravureName,
   color: LiturgicalColor | null,
 ): EngravingBlock {
-  const focus = FOCUS[name];
+  const focus = HOUR_FOCUS[name];
   return {
     ...{ id: `${partId}-engraving-${name}`, partId, isPartTitle: false, kind: 'engraving', name, color },
     ...(focus === undefined ? {} : { focus }),

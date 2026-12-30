@@ -159,6 +159,24 @@ valider.
   source ».
 - La date ouvre le calendrier. Le calendrier ne mène encore qu'à la messe d'un jour.
 
+### Comprendre une heure
+
+Sous le nom de l'heure et de l'office, un lien discret, « Comprendre Tierce », comme « Introduction » dans la Bible. Jamais une page
+imposée : on peut prier sans l'ouvrir. Demandé par Nadleycode le 30 décembre 2026.
+
+- **La page d'une heure**, dans cet ordre : sa gravure et une phrase ; « Quand ? » ; « Pourquoi cette heure ? » ; « Ce qu'on y prie » ;
+  « Un Père de l'Église en parle » (saint Cyprien) ; « Dans la Bible », où chaque verset s'ouvre à sa place ; « Prier Tierce » ; « Lire
+  aussi » ; « D'où viennent ces textes ».
+- **La page générale**, « Les huit heures », mène aux huit autres. Elle se trouve aussi par « Chercher ».
+- **Adresse** : `/office/comprendre?heure=tierce&date=2026-12-23` ; sans heure, la page générale. Le jour ne change rien à la page :
+  « Prier None » ouvre None ce jour-là. D'une page à l'autre, l'une remplace l'autre : « Retour » ramène à l'heure.
+- **Les textes** sont un document de la bibliothèque (`office/hours`, fiche `comprendre-les-heures`), hors du dépôt : écrits par une IA,
+  pas encore relus par un prêtre, et chaque page le dit en bas. Sans lui, ni lien ni entrée dans la recherche. Un document à trous
+  arrête la construction de la bibliothèque, et l'app le refuse en entier.
+- **Les versets** ne sont pas recopiés : leur place seulement, lue dans la Bible Fillion.
+- **Pas au Petit Office** : il n'a pas d'explication pour l'instant.
+- Ce que ces pages disent est vrai d'un jour ordinaire : les exceptions sont dans `docs/office.md`, 10.4.
+
 **L'heure du moment**, à l'horloge du téléphone. Une commodité d'affichage, pas une règle liturgique : chaque heure
 s'ouvre à tout moment. **À valider par le propriétaire.**
 

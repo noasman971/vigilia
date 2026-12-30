@@ -1256,6 +1256,25 @@ n'a pas de liste de ces jours : les mots de la [Rule] (11) et trois sections (`[
 - Ces nombres disent que le moteur fait comme DO, jamais que DO a raison. Ce que ces jours prennent à un autre jour est
   contrôlé à part, texte contre texte, d'après les *Variationes* (`special-days.test.ts`, seconde partie).
 
+### 10.4 Ce que « Comprendre Tierce » dit de ces jours
+
+Les neuf pages (`docs/parcours-utilisateur.md`, « Comprendre une heure ») disent l'heure d'un jour ordinaire. Comparées aux heures que
+rend le moteur, chaque jour de 2026, 2027 et 2030 [script jetable, 30 décembre 2026] : tout est juste, sauf ces jours-là. Rien n'est
+corrigé : au propriétaire et au prêtre qui relira de dire s'il faut l'écrire.
+
+| Ce que dit la page | Jours où ce n'est pas vrai |
+|---|---|
+| Une hymne, à toutes les heures | Triduum ; Pâques et son octave ; 2 novembre ; et, à Matines, l'Épiphanie |
+| Une courte lecture (et sa réponse) | Triduum ; Pâques et son octave, première lecture de Complies exceptée ; 2 novembre |
+| Matines : le psaume 94 pour commencer | Triduum : il ne se dit pas. Épiphanie : il se dit au IIIe nocturne |
+| Prime : le martyrologe | Triduum |
+| Prime : une prière pour le travail du jour | Triduum ; 2 novembre |
+| Prime : trois psaumes | La Trinité a de plus le symbole de S. Athanase |
+| Complies : l'examen, le *Confíteor*, l'antienne à la Vierge | Triduum et 2 novembre : l'heure est écrite en entier, avec le *Confíteor*, sans la lecture ni l'antienne |
+
+Le reste ne change jamais : cinq psaumes à Laudes, dont un cantique de l'Ancien Testament, cinq à Vêpres, trois à Tierce, Sexte et None,
+le *Benedíctus*, le *Magníficat* et l'oraison. « À partir de 14 heures, pour une bonne raison » : CR n. 144, à vérifier sur l'édition latine.
+
 ## 11. Mots de la [Rule]
 
 DO lit la [Rule] par des expressions sans ancre : « Omit Preces » contient « Preces », `1 nocturn` se trouve dans
