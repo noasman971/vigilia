@@ -1,5 +1,5 @@
 // Script « contenu:livres » : npm run contenu:livres ; un seul livre : npm run contenu:livres -- clement-corinthiens
-// Demande à Wikisource (CC BY-SA 4.0) ou à la Bibliothek der Kirchenväter les pages de chaque livre du catalogue, découpe le livre en chapitres, et l'écrit dans
+// Demande à Wikisource (CC BY-SA 4.0), à la Bibliothek der Kirchenväter ou à Project Gutenberg les pages de chaque livre du catalogue, découpe le livre en chapitres, et l'écrit dans
 // content/private/bibliotheque/, que Git ignore. S'arrête si le texte n'est plus celui qui fut contrôlé. Relancer ensuite
 // `npm run contenu:bibliotheque`.
 import { statSync } from 'node:fs';
@@ -18,9 +18,12 @@ async function fetchBooks(): Promise<void> {
   // Wikisource refuse les demandes trop rapprochées ; Fribourg écrit ses dix secondes dans son `robots.txt`.
   const wikisource = createPoliteClient({ report, pauseMs: 3000 });
   const kirchenvaeter = createPoliteClient({ report, pauseMs: 10_000 });
+  // Une seule page par livre.
+  const gutenberg = createPoliteClient({ report, pauseMs: 3000 });
   const readAnswer: Readonly<Record<BookSite, (url: string) => Promise<unknown>>> = {
     wikisource: (url) => wikisource.readJson({ url }),
     kirchenvaeter: (url) => kirchenvaeter.readText({ url }),
+    gutenberg: (url) => gutenberg.readText({ url }),
   };
   for (const recipe of chooseBooks(process.argv.slice(2))) {
     const answers: unknown[] = [];

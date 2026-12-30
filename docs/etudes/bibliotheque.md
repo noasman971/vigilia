@@ -37,7 +37,7 @@ restent sans doute ; celles de l'*Imitation* sont listées dans [livres.md](../l
 | *Le Combat spirituel* [4] | Laurent Scupoli ; trad. J. Brignon (1620-1712) | 1703 | Validé | `licence_ouverte` |
 | *Catéchisme du concile de Trente* [5] | Trad. E. Marbeau (1845-1921) | Desclée, 1905 | À corriger | `a_clarifier` |
 | *Histoire d'une âme* [6] | Sainte Thérèse de l'Enfant-Jésus (1873-1897) | 1912 | À corriger | `a_clarifier` |
-| *Les Confessions* [7] | Saint Augustin ; éd. Poujoulat et Raulx | Guérin, 1864 | À corriger | `a_clarifier` |
+| *Les Confessions* [7] | Saint Augustin ; éd. Poujoulat et Raulx | Guérin, 1864 | À corriger ; l'app a une autre copie (plus bas) | `a_clarifier` |
 | *Exercices spirituels* [8] | Saint Ignace de Loyola ; trad. A. Vatier | Anvers, 1673 | À corriger | `a_clarifier` |
 | *De imitatione Christi*, latin [9] | Thomas a Kempis | **Pas trouvé** | Pas indiqué | `a_clarifier` |
 | Catéchisme de saint Pie X, français | — | — | **Pas trouvé** | — |
@@ -57,7 +57,7 @@ Réserves :
 - **Histoire d'une âme** : le texte de 1912 fut préparé par le carmel de Lisieux. Mère Agnès de Jésus est morte en
   1951 [10]. Si elle compte comme coauteur, la protection s'est finie le 31 décembre 2021 (calcul).
 - **Imitation en latin** : la page de discussion renvoie à The Latin Library, sans nommer d'édition [9].
-- **Confessions** : la fiche ne nomme pas le traducteur. À trouver.
+- **Confessions** : la fiche ne nomme pas le traducteur. L'app prend une autre édition, traduite par Louis Moreau.
 - **Somme** : même obstacle que les commentaires de la Bible (`docs/etudes/bible.md`).
 
 ## Seize œuvres des Pères de l'Église
@@ -75,7 +75,7 @@ Tailles : le texte seul, d'après le dossier.
 | 2 | Athanase, *Vie de saint Antoine* | Arnauld d'Andilly (1589-1674), éd. 1733, langue rajeunie par un inconnu | Fribourg | 0,16 Mo | `a_clarifier` ; **dans l'app d'essai** |
 | 2 | Justin, *Dialogue avec Tryphon* | Genoude, 1838 | Wikisource | 0,42 Mo | `licence_ouverte` ; **dans l'app** |
 | 2 | Basile, *Hexaéméron*, neuf homélies | Auger (1734-1792), éd. 1827 | Fribourg | 0,27 Mo | `libre` ; **dans l'app** |
-| 2 | Augustin, *Les Confessions* | Moreau (1807-1881), 1864 | Fribourg | 0,72 Mo | `libre` |
+| 2 | Augustin, *Les Confessions* | Moreau (1807-1881), éd. 1914 | Transcription de Laurent Vogel ([livres.md](../livres.md)) | 0,67 Mo | `libre` ; **dans l'app** |
 | 3 | Irénée, *Contre les hérésies* | Genoude, 1838 | Wikisource | 1,37 Mo | `licence_ouverte` |
 | 3 | Augustin, *La Cité de Dieu* | Saisset (1814-1863), 1869 | Fribourg | 2,60 Mo | `libre` |
 | 4 | Jean Chrysostome, *Du sacerdoce* | sous la direction de Jeannin, 1864 | Fribourg | 0,28 Mo | `a_clarifier` |

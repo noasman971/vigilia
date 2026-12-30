@@ -1,9 +1,9 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Huit livres pour l'instant : *L'Imitation de
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Neuf livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
 de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, et *De l'unité de l'Église* de saint Cyprien, traduits par Genoude, les
-*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, et la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (app d'essai seulement). Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, et la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (app d'essai seulement). Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -78,13 +78,16 @@ Depuis le 30 décembre 2026, les livres ont leur base : `livres.sqlite`, livrée
 
 ## Aller chercher les livres : `npm run contenu:livres`
 
-Deux sources, une requête par page (`src/books/book-page.ts`) :
+Trois sources, une requête par page (`src/books/book-page.ts`) :
 
 - **Wikisource**, trois secondes entre deux : il refuse les demandes trop rapprochées.
 - **Bibliothek der Kirchenväter**, université de Fribourg (`bkv.unifr.ch`), dix secondes entre deux : son `robots.txt` le demande. Elle dit ses textes libres d'emploi et
   demande d'en indiquer la provenance (https://bkv.unifr.ch/fr/about/copyrights, lu le 30 décembre 2026). Le même `robots.txt` ferme aux programmes ses images
   de pages et ses fichiers : ne jamais les prendre là. Un chapitre par page ; un livre de cent chapitres demande un quart d'heure. Ses notes, rangées sous le texte, ne se prennent pas.
   Ses textes sont tapés à la machine : la lecture leur rend l'apostrophe et le « œ » du livre imprimé, et ôte le blanc devant une virgule, sans toucher à un mot (`restoreSigns`).
+- **Project Gutenberg** : une seule page porte le livre entier. Son `robots.txt` ne ferme que sa recherche. Un livre du domaine public s'y prend, se change et se diffuse sans payer, à condition
+  d'ôter toute mention du site (licence jointe à chaque livre, 1.C, lue le 30 décembre 2026) : **l'app ne le nomme donc jamais**. Elle nomme qui a transcrit le livre, et mène à l'image du livre imprimé. La fiche
+  dit d'où vient le fichier, dans les champs que l'app ne lit pas (`proof`, `digitalFile`).
 
 Un seul livre : `npm run contenu:livres -- clement-corinthiens`. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
 
@@ -92,7 +95,7 @@ La commande lit la page, la découpe, et **s'arrête au moindre écart** : balis
 mots de la table imprimée, numéros des alinéas, fin du texte non marquée, mot coupé par une page et absent de la liste. Ce que le livre
 imprimé fait de travers est écrit un par un dans la recette, un fichier par livre (`src/books/<livre>.ts`).
 
-- **Six découpages.** `splitHomilies` : un recueil d'homélies dont la source fait une page par passage numéroté ; la recette donne le titre et le nombre de passages de chacune, et l'app garde leur numéro au milieu de la page. `splitHeaded` : une ouverture, puis des chapitres qui n'ont que leur numéro pour titre (« Chapitre II ») ; la recette donne leur nombre, et les numéros que la source écrit mal. `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
+- **Sept découpages.** `splitTitled` : un livre dont chaque partie a son sommaire, et chaque chapitre son titre ; la recette ne donne que le nom des parties et leur nombre de chapitres, l'empreinte garde les titres. `splitHomilies` : un recueil d'homélies dont la source fait une page par passage numéroté ; la recette donne le titre et le nombre de passages de chacune, et l'app garde leur numéro au milieu de la page. `splitHeaded` : une ouverture, puis des chapitres qui n'ont que leur numéro pour titre (« Chapitre II ») ; la recette donne leur nombre, et les numéros que la source écrit mal. `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
   dernier, avec ceux que le livre imprimé passe ou écrit mal. `splitLetters` : un recueil, une page et un titre par lettre ; la recette compte les alinéas de l'introduction du traducteur, que l'app ne
   prend pas, pour qu'aucune lettre ne perde ses premiers mots. `splitBook` : un livre aux chapitres numérotés, avec sa table imprimée. `splitSections` : un livre sans table ; la recette donne la
   forme et le nombre des titres, et la place de chaque passage manquant. Un titre absent, en trop ou déplacé arrête tout. Elle ne cite pas leurs mots, car le
@@ -102,7 +105,7 @@ imprimé fait de travers est écrit un par un dans la recette, un fichier par li
   (`corrections`) ; le passage doit être une seule fois dans le texte, sinon tout s'arrête. « À propos » la montre.
 - **Comment on les cherche** : l'image de chaque page est relue par le lecteur de texte de macOS, sur le poste, puis comparée mot à mot à la copie de Wikisource. Une
   personne ou l'agent regarde sur l'image chaque mot qui diffère. Un accent ou une ponctuation mal copiés ne se voient pas ainsi. Fait pour les livres de saint Clément, de saint Ignace,
-  de saint Cyprien, de saint Justin et de saint Athanase (30 décembre 2026) ; pas pour *L'Imitation*. Le livre de saint Athanase a aussi été relu en entier, par
+  de saint Cyprien, de saint Justin, de saint Athanase et de saint Augustin (30 décembre 2026) ; pas pour *L'Imitation*. Le livre de saint Athanase a aussi été relu en entier, par
   un second agent : une faute qui fait un autre mot juste (« changer des psaumes ») ne se voit qu'ainsi.
 - **Une copie lue à la machine et jamais relue** (l'*Hexaéméron*, 30 décembre 2026) demande plus : deux lectures de l'image, celle de macOS et celle d'archive.org. Un mot que les deux
   contredisent est une faute ; un mot qu'une seule contredit, un mot inconnu, une ponctuation ou un accent où les deux s'accordent contre la copie se regardent un à un. Un passage imprimé absent de
@@ -125,12 +128,13 @@ octet de texte nu, depuis la base à part).
 | *Dialogue avec Tryphon* de saint Justin, 136 chapitres | 417 Ko (fichier : 444 Ko) | 475 Ko, mesuré : la base passe de 816 à 1 291 Ko |
 | *Vie de saint Antoine*, préface et 94 chapitres | 165 Ko (fichier : 191 Ko) | 215 Ko, mesuré : la base d'essai passe de 1 291 à 1 506 Ko |
 | *Homélies sur l'Hexaéméron*, 9 homélies | 274 Ko (fichier : 310 Ko) | 316 Ko, mesuré : la base d'essai passe de 1 506 à 1 822 Ko, la publique de 1 291 à 1 606 Ko |
+| *Les Confessions*, 278 chapitres | 660 Ko (fichier : 704 Ko) | 769 Ko, mesuré : la base d'essai passe de 1 822 à 2 591 Ko, la publique de 1 606 à 2 375 Ko |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les dix ensemble : environ 2,9 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
+Les douze ensemble : environ 4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laisse 7,3 Mo.
 
 ## Les Pères de l'Église
 
@@ -145,6 +149,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 | Saint Cyprien | Évêque de Carthage | mort martyr le 14 septembre 258 | Wikipédia, « Cyprien de Carthage » ; Wikidata Q190240 |
 | Saint Athanase | Évêque d'Alexandrie | mort le 2 mai 373 | Wikipédia, « Athanase d'Alexandrie » ; Wikidata Q44024 |
 | Saint Basile le Grand | Évêque de Césarée | mort vers le 1er janvier 379 | Wikipédia, « Basile de Césarée » ; Wikidata Q44258 dit 378 ou 379 : l'année est discutée |
+| Saint Augustin | Évêque d'Hippone | mort le 28 août 430 | Wikidata Q8018, qui renvoie à la BnF (11889551s) et à IdRef (027280896) |
 
 ### *Épître aux Corinthiens* de saint Clément
 
@@ -219,6 +224,20 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Pas pris** : les sommaires et les notes du traducteur. Il y dit avoir laissé quelques exemples du grec (page 399) et une petite phrase (page 499) : l'app le redit. Il y relève aussi des erreurs de saint
   Basile sur le ciel et les animaux.
 
+### *Les Confessions* de saint Augustin
+
+- **Texte** : livre n° 67320 de Project Gutenberg, transcrit par Laurent Vogel d'après les images de la BnF ; édition Flammarion, 1914. Traducteur : Louis Moreau (1807-1881). Statut `libre`. Le dossier de départ
+  cite aussi la copie de Fribourg (édition de 1864).
+- **Entier** : treize livres, 278 chapitres, dans l'ordre. Leurs 114 000 mots ont été suivis dans deux lectures des images d'une autre impression du même éditeur (archive.org, `lesconfessionsde00augu_0` ; Boston
+  College la date de 1900) : aucun passage ne manque.
+- **Les deux impressions diffèrent** par quelques centaines de mots que l'éditeur a changés (« emporté par la frénésie », « livré sans réserve à la frénésie »). Ceux de 1914 restent : l'image de 1914 n'a pas été vue. Seule une faute
+  évidente se corrige, avec le mot que l'autre impression donne.
+- **38 fautes corrigées**, chacune face à son image (`src/books/augustin-corrections.ts`) : des lettres (« Mais commet le », « taire un larcin » pour « faire »), un mot oublié (« jusqu'à ce j'eusse »), neuf guillemets en trop ou absents, et cinq
+  capitales de titres (« saint-esprit »). Les pages citées sont celles de l'autre impression.
+- **Laissé** : « Qu'aimai-je donc » (l'autre impression dit « Qu'aimé-je »), et des guillemets que les deux impressions ne ferment pas : ce peut être le livre.
+- **Les titres des chapitres et le résumé de chaque livre** sont de l'édition, pas de saint Augustin. L'app le dit, sous « À savoir ».
+- **Pas pris** : la vie du saint par saint Possidius, et les notes, qui ne sont que des renvois.
+
 ### *De l'unité de l'Église* de saint Cyprien
 
 - **Texte** : tome cinquième bis des *Pères de l'Église* de Genoude, 1842, pages 378 à 397. Deux personnes ont relu 19 des 20 pages, une seule la vingtième ; Wikisource
@@ -266,6 +285,6 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
-lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées.
+lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ».
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.

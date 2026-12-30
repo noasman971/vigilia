@@ -1,0 +1,46 @@
+/**
+ * Fautes de copie des *Confessions*, corrigées une à une face à l'image de la page (une autre impression du même éditeur, dont ce sont les numéros). Les
+ * deux impressions diffèrent aussi par des mots que l'éditeur a changés exprès : seule une faute évidente est ici, avec le mot que l'image donne.
+ */
+import type { BookCorrection } from '@vigilia/content-schema';
+
+export const CONFESSIONS_CORRECTIONS: readonly BookCorrection[] = [
+  { copied: '«\u202fNon, je ne conteste', shown: 'Non, je ne conteste', page: 47 },
+  { copied: 'défendue pas vous', shown: 'défendue par vous', page: 91 },
+  { copied: 'à la morts d’un', shown: 'à la mort d’un', page: 105 },
+  { copied: 'en la reconnaissent', shown: 'en la reconnaissant', page: 120 },
+  { copied: 'qu’il il en est', shown: 'qu’il en est', page: 124 },
+  { copied: 'la main qu’il allait', shown: 'la main qui allait', page: 158 },
+  { copied: 'ces long jours', shown: 'ces longs jours', page: 188 },
+  { copied: 'Ce qu’il ma dit', shown: 'Ce qu’il me dit', page: 189 },
+  { copied: 'qui est «\u202fressuscité', shown: 'qui est ressuscité', page: 193 },
+  { copied: 'serviteurs, à qui le royaume', shown: 'serviteurs, «\u202fà qui le royaume', page: 199 },
+  { copied: 'taire un larcin', shown: 'faire un larcin', page: 205 },
+  { copied: 'diversité de volonté qui', shown: 'diversité de volontés qui', page: 206 },
+  { copied: 'jusqu’à ce j’eusse', shown: 'jusqu’à ce que j’eusse', page: 206 },
+  { copied: 'II vit au séjour', shown: 'Il vit au séjour', page: 215 },
+  { copied: 'je cherche «\u202fvotre visage', shown: 'je cherche votre visage', page: 215 },
+  { copied: 'que le «\u202fSeigneur a exalté', shown: 'que le Seigneur a exalté', page: 218 },
+  { copied: 'eut-il fléchi nos', shown: 'eut-elle fléchi nos', page: 220 },
+  { copied: 'témoigné sa censée', shown: 'témoigné sa pensée', page: 231 },
+  { copied: 'autre choses que', shown: 'autre chose que', page: 235 },
+  { copied: 'qui «\u202fn’ont pas la raison', shown: 'qui n’ont pas la raison', page: 245 },
+  { copied: 'Mais commet le', shown: 'Mais comment le', page: 256 },
+  { copied: 'là voici', shown: 'la voici', page: 258 },
+  { copied: 'Vous n’avez enseigné à', shown: 'Vous m’avez enseigné à', page: 268 },
+  { copied: 'Jésus-christ seul', shown: 'Jésus-Christ seul', page: 285 },
+  { copied: 'avec ceux qui la mangent', shown: '«\u202favec ceux qui la mangent', page: 287 },
+  { copied: 'vous «\u202fêtes toujours', shown: 'vous êtes toujours', page: 299 },
+  { copied: 'ce qui n’es pas encore', shown: 'ce qui n’est pas encore', page: 304 },
+  { copied: 'médiateur en votre unité', shown: 'médiateur entre votre unité', page: 315 },
+  { copied: 'lui est venu la pensée', shown: 'lui est venue la pensée', page: 316 },
+  { copied: 'de sa sa volonté', shown: 'de sa volonté', page: 329 },
+  { copied: 'sens à l’écriture', shown: 'sens à l’Écriture', page: 334 },
+  { copied: 'paroles de la genèse', shown: 'paroles de la Genèse', page: 336 },
+  { copied: 'De la trinité.', shown: 'De la Trinité.', page: 354 },
+  { copied: 'du saint-esprit.', shown: 'du Saint-Esprit.', page: 355 },
+  { copied: 'Je connaît que', shown: 'Je connais que', page: 359 },
+  { copied: 'comme «\u202fun livre', shown: 'comme un livre', page: 363 },
+  { copied: 'J’ai ressent une', shown: 'J’ai ressenti une', page: 381 },
+  { copied: 'd’une manière créée', shown: 'd’une matière créée', page: 389 },
+];
