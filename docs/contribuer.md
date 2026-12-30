@@ -51,14 +51,14 @@ prie en latin ; l'onglet Bible montre le psautier (« La bibliothèque », plus 
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée | oui, la première fois | non |
 | `npm run contenu:construire` | Base publique et `public-report.json` ; ne télécharge jamais | non | la produit |
 | `npm run contenu:construire -- --prive` | Base privée et `prive-report.json` : **jamais diffusée** | non | la produit |
-| `npm run contenu:bibliotheque` | Bibliothèque publique, `content/build/bibliotheque.sqlite`, assemblée depuis `content/bibliotheque` et `content/private/bibliotheque` : sources `libre` et `licence_ouverte` seulement ; dit ce qui manque ; ne télécharge jamais | non | non |
-| `npm run contenu:bibliotheque -- --prive` | La même, avec toutes les sources, `content/private/bibliotheque.sqlite` : **jamais diffusée** | non | non |
+| `npm run contenu:bibliotheque` | Bibliothèque publique, `content/build/bibliotheque.sqlite`, et livres à lire, `livres.sqlite`, assemblés depuis `content/bibliotheque` et `content/private/bibliotheque` : sources `libre` et `licence_ouverte` seulement ; dit ce qui manque ; ne télécharge jamais | non | non |
+| `npm run contenu:bibliotheque -- --prive` | La même, avec toutes les sources, dans `content/private` : **jamais diffusée** | non | non |
 | `npm run contenu:eglises` | Relève les horaires de Confessio et les messes traditionnelles d'OpenStreetMap (ODbL 1.0), lentement, dans `content/private/bibliotheque/` ; relancer ensuite `contenu:bibliotheque` ; détail : [eglises.md](eglises.md) | oui | non |
 | `npm run contenu:dioceses` | Demande à OpenStreetMap les limites des diocèses de France (ODbL 1.0), écrit la liste des évêques, et dit les différences avec Wikidata ; relancer ensuite `contenu:bibliotheque` ; détail : [dioceses.md](dioceses.md) | oui | non |
 | `npm run contenu:livres` | Demande à Wikisource les livres à lire (CC BY-SA 4.0), une requête par livre, dans `content/private/bibliotheque/` ; s'arrête si le texte n'est plus celui qui fut contrôlé ; relancer ensuite `contenu:bibliotheque` ; détail : [livres.md](livres.md) | oui | non |
 | `npm run test:contenu` | Tests de la base publique, et du code qui la lit (moteur, app) | non | **oui** |
 | `npm run test:ui` | Tests des écrans de l'app (Jest) | non | **oui** |
-| `npm run contenu:app` | Copie la base et la bibliothèque publiques dans les actifs de l'app (`apps/mobile/assets/content/contenu.db`, `bibliotheque.db`, jamais versionnés) ; sans bibliothèque construite, en met une vide ; lancé seul par `start`, `android` et `ios` de l'app | non | **oui** |
+| `npm run contenu:app` | Copie la base, la bibliothèque et les livres publics dans les actifs de l'app (`apps/mobile/assets/content/contenu.db`, `bibliotheque.db`, `livres.db`, jamais versionnés) ; sans bibliothèque construite, en met une vide ; lancé seul par `start`, `android` et `ios` de l'app | non | **oui** |
 | `npm run contenu:app -- --prive` | Le même, avec la bibliothèque **privée** : pour un essai sur son propre téléphone | non | **oui** |
 | `npm run contenu:app -- --publique` | Remet la bibliothèque publique à la place de la privée | non | **oui** |
 | `npm run contenu:comparer` | Compare la base au moteur Perl de Divinum Officium ; rapports dans `.cache/reference/fidelity` ; `-- --check` en CI (écarts classés, nombres et textes marqués de `tools/reference/expected-counts.json`) ; `-- --update-expected-counts` après un changement voulu | non | **oui** |

@@ -29,7 +29,7 @@ let paths: ContentPaths;
 let lines: string[];
 
 const build = (kind: LibraryKind, where: ContentPaths = paths) =>
-  assembleLibrary({ paths: where, kind, report: (line) => lines.push(line) });
+  assembleLibrary({ paths: where, kind, report: (line) => lines.push(line) }).library;
 
 /** Tables de la base, lues sans le code de l'app. */
 function readLibrary(path: string) {
@@ -142,7 +142,7 @@ describe('construction refusée : l’ancien fichier reste, et rien d’autre', 
     expect(() => build('private')).toThrow(message);
     expect(readFileSync(paths.privateLibrary).equals(before)).toBe(true);
     const others = readdirSync(dirname(paths.privateLibrary)).filter((name) => name.includes('.sqlite'));
-    expect(others).toEqual(['bibliotheque.sqlite']);
+    expect(others.sort()).toEqual(['bibliotheque.sqlite', 'livres.sqlite']);
   }
 
   test('fiche absente : le message dit laquelle', () => {

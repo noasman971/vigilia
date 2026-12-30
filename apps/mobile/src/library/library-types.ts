@@ -54,6 +54,12 @@ export type BibleVerse = {
   readonly endsParagraph: boolean;
 };
 
+/**
+ * Les deux bases de textes, au même schéma : la bibliothèque, et les livres à lire. Un livre ajouté ne réinstalle ainsi pas les
+ * Bibles (docs/livres.md, « Une base à part »).
+ */
+export type TextBase = 'library' | 'books';
+
 /** Bibliothèque ouverte. */
 export type Library = {
   /** Bibles présentes, dans l'ordre du choix ; vide : aucune. */

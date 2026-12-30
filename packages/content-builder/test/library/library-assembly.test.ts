@@ -59,7 +59,7 @@ afterEach(() => rmSync(paths.repositoryRoot, { recursive: true, force: true }));
 
 const assemble = (kind: LibraryKind = 'public') => {
   lines = [];
-  return assembleLibrary({ paths, kind, report: (line) => lines.push(line), catalogue: CATALOGUE });
+  return assembleLibrary({ paths, kind, report: (line) => lines.push(line), catalogue: CATALOGUE }).library;
 };
 
 function read(path: string) {
@@ -112,7 +112,8 @@ describe('assemblage', () => {
       // Un document fait par deux sources.
       devotions: { prayers: ['Prière'], saints: ['Saint'] },
     });
-    expect(lines.at(-1)).toContain('1 sources sans droit de publication : ne pas diffuser');
+    // La dernière ligne est celle des livres.
+    expect(lines.at(-2)).toContain('1 sources sans droit de publication : ne pas diffuser');
   });
 
   test('la publique ne prend que les sources publiables ; des autres, pas un octet', () => {

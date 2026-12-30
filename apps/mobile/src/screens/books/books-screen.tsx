@@ -4,7 +4,7 @@ import { PixelRatio, StyleSheet, View } from 'react-native';
 import { listBooks, nameHands, type ListedBook } from '../../books/book-texts';
 import type { ShelfBook } from '../../companion/texts';
 import { useDevotions } from '../../companion/use-texts';
-import { useLibrary } from '../../library/library-context';
+import { useBookLibrary, useBookLibraryState, useLibrary } from '../../library/library-context';
 import type { BibleId } from '../../library/library-types';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
@@ -17,6 +17,8 @@ import { CoverHeader, PageText, ScrollPage } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { Touchable } from '../../ui/touchable';
+import { isInstallStopped } from '../installation/install-notice';
+import { BooksNotice } from './missing-book';
 import { BINDING, describeShelf, LINE, SHELF_GAP, SHELF_MARGIN, type Shelf } from './shelf-sizes';
 
 /** Livres que l'app a déjà : le bouton les ouvre. */
@@ -35,9 +37,10 @@ const GILT_LINE = '#f1dfb455';
 /** « Livres » : une étagère, reliures de face. */
 export function BooksScreen() {
   const { shelf: allBooks } = useDevotions();
-  const library = useLibrary();
-  const bibles = library?.bibles ?? [];
-  const readable = listBooks(library);
+  const bibles = useLibrary()?.bibles ?? [];
+  const readable = listBooks(useBookLibrary());
+  const { state } = useBookLibraryState();
+  const areAbsent = state.status !== 'installing' && !isInstallStopped(state);
   const shelf = allBooks.filter(({ id }) => {
     const needed = BIBLES[id];
     return needed === undefined || bibles.some((bible) => bible.id === needed);
@@ -51,8 +54,9 @@ export function BooksScreen() {
       <ScrollPage bottom="alone" isFullBleed>
         <CoverHeader title="Livres" gravure="livres" focus={[50, 45]} ground={useSectionGround('red')} />
         <View style={styles.content}>
+          <BooksNotice />
           {readable.length > 0 && <ReadableBooks books={readable} />}
-          {shelf.length === 0 && readable.length === 0 && (
+          {areAbsent && shelf.length === 0 && readable.length === 0 && (
             <PageText>Les livres ne sont pas dans cette version de l’app.</PageText>
           )}
         </View>

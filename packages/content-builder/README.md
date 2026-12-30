@@ -14,8 +14,8 @@ Schéma, tri du contenu et contrôle de langue : `docs/decisions/0007-schema-def
 | `npm run contenu:sources -- --prive` | Ajoute le français (droits non clarifiés), pour la base privée. Jamais en CI. |
 | `npm run contenu:construire` | Produit `content/build/public.sqlite` (publiable) et `content/build/public-report.json`. Ne télécharge jamais. |
 | `npm run contenu:construire -- --prive` | Produit `content/private/prive.sqlite` et `prive-report.json` : avec le français aux droits non clarifiés. **Jamais diffusée ni versionnée.** |
-| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite` : les sources de `content/bibliotheque` et de `content/private/bibliotheque` au statut publiable. Dit ce qui manque et ce qui reste dehors. Dans un clone et en CI : les textes du dépôt seulement. Ne télécharge jamais. |
-| `npm run contenu:bibliotheque -- --prive` | Produit `content/private/bibliotheque.sqlite` : toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée ni versionnée.** |
+| `npm run contenu:bibliotheque` | Produit `content/build/bibliotheque.sqlite`, et `livres.sqlite` pour les livres à lire : les sources de `content/bibliotheque` et de `content/private/bibliotheque` au statut publiable. Dit ce qui manque et ce qui reste dehors. Dans un clone et en CI : les textes du dépôt seulement. Ne télécharge jamais. |
+| `npm run contenu:bibliotheque -- --prive` | Produit les mêmes dans `content/private` : toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée ni versionnée.** |
 | `npm run contenu:eglises` | Refait les relevés de Confessio et d'OpenStreetMap dans `content/private/bibliotheque` (réseau). Règles : `docs/eglises.md`. |
 | `npm run contenu:dioceses` | Refait les limites des diocèses et la liste des évêques dans `content/private/bibliotheque`, puis compare à Wikidata (réseau). Règles : `docs/dioceses.md`. |
 | `npm run contenu:livres` | Va chercher les livres à lire dans Wikisource, les découpe en chapitres et les écrit dans `content/private/bibliotheque` (réseau). Règles : `docs/livres.md`. |
@@ -236,10 +236,10 @@ Mesures : `docs/modele-de-donnees.md`, « La bibliothèque ».
   - contient un texte latin ou un titre du calendrier déclenché par le contrôle de langue, hors des
     exceptions de `language-check-exceptions.json` (`exceptions` pour les textes, `calendarTitles` pour
     les titres ; une exception qui ne vise rien est aussi un problème) ;
-- `content/build/bibliotheque.sqlite` existe et : est illisible, d'un autre schéma, ou garde des pages libres ou des octets de trop
-  (`src/database-layout.ts`, commun aux deux bases) ; n'est pas du genre `public` ; a une Bible, une
+- `content/build/bibliotheque.sqlite` ou `livres.sqlite` existe et : est illisible, d'un autre schéma, ou garde des pages libres ou des octets de trop
+  (`src/database-layout.ts`, commun à toutes les bases) ; n'est pas du genre `public` ; a une Bible, une
   source ou un document sans fiche publiable, une source citée autrement que sa fiche, ou des versets d'une Bible inconnue. La copie de
-  l'app (`apps/mobile/assets/content/bibliotheque.db`) n'est **pas** contrôlée ;
+  l'app (`apps/mobile/assets/content/bibliotheque.db`, `livres.db`) n'est **pas** contrôlée ;
 - `package-lock.json` existe et un paquet n'a pas de licence, a une licence illisible, ou n'est sous
   GPL, AGPL ou LGPL sans autre option (`src/dependency-licenses.ts`).
 

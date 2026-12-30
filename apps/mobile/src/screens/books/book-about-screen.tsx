@@ -1,7 +1,7 @@
 import type { BookDocument } from '@vigilia/content-schema';
 import { Linking, StyleSheet, View } from 'react-native';
 import { nameHands, readBookRights } from '../../books/book-texts';
-import { useLibrary } from '../../library/library-context';
+import { useBookLibrary } from '../../library/library-context';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
@@ -22,7 +22,7 @@ const endSentence = (text: string): string => (/[.!?]$/u.test(text) ? text : `${
 const nameDate = (date: string): string => formatLongDate(date).replace(/^\S+ /u, '');
 
 function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocument }) {
-  const rights = readBookRights(useLibrary(), id);
+  const rights = readBookRights(useBookLibrary(), id);
   const { edition, date, url, leftOut, misprints } = book;
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="À propos de ce livre" />}>

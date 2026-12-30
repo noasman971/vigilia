@@ -23,7 +23,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Lectio divina | La Bible en 260 jours, en quatre temps : lire, méditer, prier, contempler. Le plan de la bibliothèque, sinon celui que l'app calcule. Demande une Bible en français |
 | Confession | L'examen de conscience (avec la bibliothèque), « Se confesser pas à pas », le cahier, le rappel. L'examen, le cahier et la date de la dernière confession sont chiffrés ([vie-privee.md](../../docs/vie-privee.md)) |
 | Où se confesser | Les églises proches et leurs horaires, un filtre pour la messe traditionnelle ([eglises.md](../../docs/eglises.md)). Avec la bibliothèque ; sans fond de carte aujourd'hui, donc la liste seule |
-| Livres | Un livre entier, un chapitre par page, repris à la même ligne ; « À propos de ce livre » ([livres.md](../../docs/livres.md)). Dessous, l'étagère. Avec la bibliothèque |
+| Livres | Un livre entier, un chapitre par page, repris à la même ligne ; « À propos de ce livre » ([livres.md](../../docs/livres.md)). Dessous, l'étagère. Ils ont leur base, à côté de la bibliothèque |
 | Les saints | Les vies de saints. Avec la bibliothèque |
 | Réglages | Lumière, texte, langue, messe, chapelet, confort, noms du pape et de l'évêque, diocèse ([dioceses.md](../../docs/dioceses.md)), sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer. Un réglage dont les textes manquent ne se montre pas |
 
@@ -69,7 +69,7 @@ Guide pas à pas pour un vrai téléphone, avec le mode avion et la liste d'essa
 Avant ces commandes, couper les statistiques d'usage de l'outil d'Expo : `$env:EXPO_NO_TELEMETRY = "1"`.
 
 Au premier lancement, l'app copie ses textes dans le téléphone et les contrôle. Il faut environ 30 Mo libres. Si elle est livrée
-avec la bibliothèque, elle la copie ensuite ; elle demande alors 160 Mo libres.
+avec la bibliothèque, elle la copie ensuite, avec les livres à lire ; elle demande alors 160 Mo libres.
 
 ### « Base absente »
 
@@ -125,7 +125,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `sheets/` | Feuilles du bas communes à plusieurs écrans : liste des parties, source d'un texte, réglages de lecture (interligne compris, à la messe aussi), signaler une erreur. `reading-controls.tsx` : la barre de lecture et sa liste |
 | `gravures/` | Quelle gravure pour un jour, une heure, un évangile ; la dessiner à l'encre voulue. `gravure-names.ts` et `gravure-files.ts` sont écrits par un script |
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |
-| `library/` | La bibliothèque, seconde base : l'installer, l'ouvrir, y lire Bibles et documents ([architecture.md](../../docs/architecture.md), « La bibliothèque ») |
+| `library/` | La bibliothèque et les livres à lire, chacun dans sa base : les installer, les ouvrir, y lire Bibles et documents ([architecture.md](../../docs/architecture.md), « La bibliothèque ») |
 | `companion/` | Les textes que les écrans montrent : ceux de la bibliothèque, sinon ceux de la base publique (`use-texts.ts`, `public-devotions.ts`, `public-rosaries.ts`) ; plan de la lectio (`lectio-plan.ts`) ; examen, cahier, lectio et rappel gardés sur le téléphone (`diary.ts`, `diary-store.ts`, `diary-vault.ts`) |
 | `churches/` | Églises : lecture de l'annuaire, distance, prochaine confession, carte, horaires demandés à Confessio (`confessio-update.ts`), lieux écartés (`excluded-places.ts`) ([eglises.md](../../docs/eglises.md)) |
 | `dioceses/` | Diocèse où l'on est, son évêque, et les noms que le canon dit ([dioceses.md](../../docs/dioceses.md)) |

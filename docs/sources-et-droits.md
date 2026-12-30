@@ -103,7 +103,7 @@ Il échoue (code 1) si :
     sans exception notée ;
   - `divinum-officium.json` ou `language-check-exceptions.json` est illisible, ou une exception ne
     vise aucun texte ni aucun titre de la base ;
-- `content/build/bibliotheque.sqlite` existe et :
+- `content/build/bibliotheque.sqlite` ou `content/build/livres.sqlite` existe et :
   - est illisible, ou n'est pas au schéma courant, version 1 ;
   - a une table en plus, en moins ou différente, des pages libres, ou des octets de trop, comme la base publique ;
   - n'a pas le genre `public` dans `metadata` ;

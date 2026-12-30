@@ -27,7 +27,7 @@ afterEach(() => {
 
 /** Construit la bibliothèque, et l'ouvre comme le téléphone. */
 function buildAndOpen(kind: 'public' | 'private'): Library {
-  const path = assembleLibrary({ paths, kind, report: () => undefined });
+  const { library: path } = assembleLibrary({ paths, kind, report: () => undefined });
   library = createOpenLibrary(createNodeConnection(new DatabaseSync(path, { readOnly: true })), 'construite');
   return library;
 }
