@@ -13,6 +13,7 @@ import { CalendarCard } from './calendar-card';
 import { useCalendarRequest } from './use-calendar-request';
 import { DayChange } from './day-change';
 import { DayHero } from './day-hero';
+import { DayQuote } from './day-quote';
 import { DayVerse } from './day-verse';
 import { MomentSection, TodaySection, TomorrowSection } from './day-sections';
 import { QuickTiles } from './quick-tiles';
@@ -57,6 +58,7 @@ function DayPage({ today, day }: DayPageProps) {
       <DayChange date={date}>
         <DayVerse today={day} />
         <TodaySection today={day} isToday={isToday} />
+        <DayQuote date={date} />
         <MomentSection date={date} />
         {day.tomorrow !== null && <TomorrowSection day={day.tomorrow} isTomorrow={isToday} />}
       </DayChange>
