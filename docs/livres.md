@@ -148,8 +148,8 @@ octet de texte nu, depuis la base à part).
 | *La Didachè*, 16 chapitres | 18 Ko (fichier : 25 Ko) | 30 Ko, mesuré : la base d'essai passe de 6 988 à 7 017 Ko, la publique de 6 475 à 6 505 Ko |
 | *Les Dialogues*, trois livres, 82 chapitres et 3 préfaces | 309 Ko (fichier : 328 Ko) | 350 Ko, mesuré : la base d'essai passe de 7 017 à 7 367 Ko, la publique de 6 505 à 6 855 Ko |
 | *Les Catéchèses*, procatéchèse et 23 catéchèses | 778 Ko (fichier : 789 Ko) | 800 Ko, mesuré : la base d'essai passe de 7 367 à 8 168 Ko, la publique de 6 855 à 7 655 Ko |
-| *De la Trinité*, 222 chapitres et 4 préfaces | 1041 Ko (fichier : 1 122 Ko) | 1 179 Ko, mesuré : la base d'essai passe de 8 168 à 9 347 Ko, la publique ne change pas (rangs **calculés** à la réunion des deux branches) |
-| *Homélies sur saint Matthieu*, 90 homélies | 3 177 Ko (fichier : 3 419 Ko) | 3 468 Ko, mesuré : la base d'essai passe de 9 347 à 12 815 Ko, la publique ne change pas (rangs **calculés** à la réunion des deux branches) |
+| *De la Trinité*, 222 chapitres et 4 préfaces | 1041 Ko (fichier : 1 122 Ko) | 1 179 Ko, mesuré : la base d'essai passe de 8 168 à 9 347 Ko, la publique ne change pas (base entière mesurée à la réunion des deux branches : 12 815 872 octets) |
+| *Homélies sur saint Matthieu*, 90 homélies | 3 177 Ko (fichier : 3 419 Ko) | 3 468 Ko, mesuré : la base d'essai passe de 9 347 à 12 815 Ko, la publique ne change pas (base entière mesurée à la réunion des deux branches : 12 815 872 octets) |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
