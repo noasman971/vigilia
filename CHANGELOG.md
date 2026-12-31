@@ -127,6 +127,10 @@ vrai téléphone.
 
 ### Corrigé
 
+- **Alerte de sécurité du paquet `ws`** (30 décembre 2026 ; GHSA-w7p6-25gg-jppr et GHSA-rx28-c24h-x234) : 8.23.1 passe à 8.23.4, et 7.5.14 à 7.5.16. Il ne sert qu'aux outils de
+  développement d'Expo et de React Native. Rien d'autre ne change.
+- **Alerte de sécurité du paquet `js-yaml`** (30 décembre 2026 ; GHSA-2xrw-5p2q-h55j) : 4.3.2 passe à 4.3.3. Il ne sert qu'aux outils d'Expo et à ESLint. Rien d'autre
+  ne change.
 - **VoiceOver ne lit plus de mots anglais** (29 décembre 2026) : sur iPhone, React Native ajoutait « radio button, checked », « checkbox »,
   « expanded » et « busy » aux touches de l'app. Elles se disent maintenant avec les mots d'iOS, et « ouvert » ou « fermé ». Lu sur un iPhone simulé,
   jamais écouté sur un vrai (`docs/etudes/essai-iphone.md`).
