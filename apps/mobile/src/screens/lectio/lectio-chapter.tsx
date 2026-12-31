@@ -7,6 +7,8 @@ import { Engraving } from '../../gravures/engraving';
 import { GRAVURE_RATIOS } from '../../gravures/gravure-names';
 import { useLibrary } from '../../library/library-context';
 import type { BibleVerse, Book } from '../../library/library-types';
+import { useReadKey } from '../../listening/read-aloud-context';
+import { findReadVerse } from '../../listening/spoken-text';
 import { isPortrait } from '../../personal/personal-session';
 import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
 import { useAppTheme } from '../../theme/app-theme';
@@ -20,6 +22,7 @@ import { splitFlow } from '../bible/chapter-flow-runs';
 import type { HighlightColor } from '../bible/bible-notes';
 import { nameChapter } from '../bible/reference';
 import { useChapterComments } from '../bible/use-chapter-comments';
+import { nameLectioChapter } from './lectio-listening';
 import { readKeptVerse, writeKeptVerse } from './lectio-words';
 
 const SIDE = SPACE[5] + 2;
@@ -37,6 +40,7 @@ type LectioChapterProps = {
 /** Un chapitre à lire : sa gravure, son titre, son texte ; le verset touché se garde pour la méditation. */
 export function LectioChapter({ plan, day, book, chapter, onComment }: LectioChapterProps) {
   const library = useLibrary();
+  const readKey = useReadKey();
   const { shape, name: theme } = useAppTheme();
   const { ink } = useSectionGround('brown');
   const { lectio } = useDiary();
@@ -82,6 +86,7 @@ export function LectioChapter({ plan, day, book, chapter, onComment }: LectioCha
               chosen={NONE}
               colors={colors}
               noted={NONE}
+              readVerse={findReadVerse(readKey, nameLectioChapter(book.id, chapter))}
               onToggle={(verse) =>
                 changeDiary((diary) => toggleKeptVerse(diary, day, writeKeptVerse(book.id, chapter, verse)))
               }

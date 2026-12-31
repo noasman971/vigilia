@@ -32,6 +32,8 @@ type BookLinesProps = {
   /** Références à la Bible écrites dans ce chapitre. */
   readonly references: readonly WrittenReference[];
   readonly onOpenLink: (link: WrittenReference) => void;
+  /** Clé de la phrase que la voix lit. */
+  readonly read?: string | null;
 };
 
 /** Range par alinéa : un surlignage nouveau ne refait que le sien. */
@@ -54,7 +56,7 @@ function groupReferences(
 /** Texte d'un chapitre : la taille du réglage, et des lignes jamais trop longues. */
 export function BookLines(props: BookLinesProps) {
   const { lines, places, found = null, chosen, highlights, notes, onToggle } = props;
-  const { references, onOpenLink } = props;
+  const { references, onOpenLink, read = null } = props;
   const { settings } = useSettings();
   const { shape } = useAppTheme();
   const isSpoken = useAccessibilityFlag('screenReaderChanged', false);
@@ -78,6 +80,7 @@ export function BookLines(props: BookLinesProps) {
             links={linked.get(index) ?? NONE}
             words={found?.line === index ? found.words : NO_WORDS}
             chosen={listChosen(index)}
+            read={read?.startsWith(`${index}.`) === true ? read : null}
             highlights={painted.get(index) ?? NONE}
             noted={noted.get(index) ?? NONE}
           />

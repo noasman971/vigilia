@@ -122,6 +122,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 |---|---|
 | `app/` | Routes d'Expo Router. Une route ne fait que poser son écran ; `_layout.tsx` pose les fournisseurs, dans l'ordre. `+native-intent.ts` dit où ouvrir l'app, `+not-found.tsx` renvoie une adresse inconnue à l'accueil |
 | `screens/` | Un dossier par écran : `today` (l'accueil), `bible`, `discover` (Découvrir et le temps liturgique), `mass`, `me` (Moi et le profil), `office`, `gospel`, `feasts`, `calendar`, `search`, `settings`, `prayers`, `moment` (prières du matin et du soir), `rosary` (grains, gestes et mesures dans des `.ts` purs), `lectio`, `confession` (examen, cahier, rappel), `churches` (Où se confesser), `books`, `saints`, `installation` |
+| `listening/` | Lecture à voix haute : phrases du texte montré, choix de la voix, lecteur, commandes ([ecoute.md](../../docs/ecoute.md)) |
 | `sheets/` | Feuilles du bas communes à plusieurs écrans : liste des parties, source d'un texte, réglages de lecture (interligne compris, à la messe aussi), signaler une erreur. `reading-controls.tsx` : la barre de lecture et sa liste |
 | `gravures/` | Quelle gravure pour un jour, une heure, un évangile ; la dessiner à l'encre voulue. `gravure-names.ts` et `gravure-files.ts` sont écrits par un script |
 | `content/` | Installer la base de contenu, l'ouvrir, dire où elle en est |

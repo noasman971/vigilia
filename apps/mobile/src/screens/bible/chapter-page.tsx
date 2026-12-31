@@ -12,6 +12,10 @@ import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-nat
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { BookId } from '../../library/library-types';
 import type { GravureName } from '../../gravures/gravure-names';
+import { ListeningPanel } from '../../listening/listening-panel';
+import { PageGuideProvider } from '../../listening/read-aloud-context';
+import { findReadVerse } from '../../listening/spoken-text';
+import type { Listening } from '../../listening/use-listening';
 import { useBottomSpace } from '../../navigation/use-bottom-space';
 import { SHORT_PAGE_BLOCKS, useStagedPage } from '../../reading/use-staged-page';
 import { SPACE } from '../../theme/tokens';
@@ -36,6 +40,7 @@ import { findNeighbour, type Opening } from './opening';
 import { nameChapter, nameChapterAlone, pickVerses } from './reference';
 import { PSALMS } from './shelf';
 import { useBibleNotes } from './use-bible-notes';
+import { VERSE_PLACE } from './use-bible-listening';
 import { useChapterComments, type ChapterComments } from './use-chapter-comments';
 import { createVersePlaces } from './verse-places';
 
@@ -65,6 +70,7 @@ type ChapterPageProps = {
   readonly samePlaces: SamePlaces;
   readonly header: ReactNode;
   readonly onOpen: (book: BookId, chapter: number) => void;
+  readonly listening: Listening;
   /** D'où vient ce chapitre ; `null` : il est là, sans mouvement. */
   readonly arrival: ChapterArrival | null;
 };
@@ -89,7 +95,8 @@ function describeArrival(arrival: ChapterArrival | null, rank: 0 | 1 | 2): Entra
 
 /** Un chapitre entier. À monter de neuf pour chaque chapitre : la page repart d'en haut, sans verset choisi. */
 export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
-  const { opening, second, samePlaces, onOpen } = props;
+  const { opening, second, samePlaces, onOpen, listening } = props;
+  const { scroll } = listening;
   const { reading, book, chapter } = opening;
   const { top } = useSafeAreaInsets();
   const { tabSpace } = useBottomSpace();
@@ -100,7 +107,10 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
   const target = verses.findLast(({ number }) => number <= (opening.verse ?? 0))?.number ?? null;
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [places] = useState(() => createVersePlaces(target));
-  useLayoutEffect(() => places.attach(scrollRef.current), [places]);
+  useLayoutEffect(() => {
+    scroll.attach(scrollRef.current);
+    places.attach(scrollRef.current);
+  }, [places, scroll]);
   const { isWhole } = useStagedPage(target !== null || verses.length <= SHORT_PAGE_BLOCKS);
   useImperativeHandle(ref, () => ({ readTopVerse: places.readTopVerse }), [places]);
   const comments = useChapterComments({ bible: reading.bible.id, book, chapter }, verses);
@@ -117,64 +127,74 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
   const isChoosing = picked.length > 0;
   return (
     <Screen>
-      <View style={[styles.fill, { paddingTop: top }]}>
-        {header}
-        <ScrollView
-          ref={scrollRef}
-          style={styles.fill}
-          // Le panneau tient déjà la place des onglets.
-          contentContainerStyle={{ paddingBottom: SPACE[7] + (isChoosing ? 0 : tabSpace) }}
-          onScroll={({ nativeEvent }) => places.noteScroll(nativeEvent.contentOffset.y)}
-          scrollEventThrottle={SCROLL_THROTTLE}
-          showsVerticalScrollIndicator={false}
-        >
-          <LibraryNotice />
-          <ChapterHead opening={opening} comments={comments} arrival={props.arrival} />
-          {verses.length === 0 ? (
-            <PageText>Ce chapitre n’a pas pu s’ouvrir.</PageText>
-          ) : (
-            <ChapterText
-              {...props}
-              verses={verses}
-              isWhole={isWhole}
-              chosen={chosen}
-              colors={listHighlights(notes, samePlaces.verses)}
-              noted={new Set(listNotes(notes, samePlaces.verses).flatMap((note) => note.verses))}
-              places={places}
-              comments={comments}
-              onComment={openComment}
-              onChoose={setChosen}
-              entrance={describeArrival(props.arrival, 2)}
+      <PageGuideProvider follow={listening.follow} commands={listening.commands}>
+        <View style={[styles.fill, { paddingTop: top }]}>
+          {header}
+          <ScrollView
+            ref={scrollRef}
+            style={styles.fill}
+            // Le panneau tient déjà la place des onglets.
+            contentContainerStyle={{
+              paddingBottom: SPACE[7] + (isChoosing || listening.isOpen ? 0 : tabSpace),
+            }}
+            onScroll={(event) => {
+              scroll.onScroll(event);
+              places.noteScroll(event.nativeEvent.contentOffset.y);
+            }}
+            onScrollBeginDrag={scroll.onScrollBeginDrag}
+            scrollEventThrottle={SCROLL_THROTTLE}
+            showsVerticalScrollIndicator={false}
+          >
+            <LibraryNotice />
+            <ChapterHead opening={opening} comments={comments} arrival={props.arrival} />
+            {verses.length === 0 ? (
+              <PageText>Ce chapitre n’a pas pu s’ouvrir.</PageText>
+            ) : (
+              <ChapterText
+                {...props}
+                verses={verses}
+                isWhole={isWhole}
+                chosen={chosen}
+                colors={listHighlights(notes, samePlaces.verses)}
+                noted={new Set(listNotes(notes, samePlaces.verses).flatMap((note) => note.verses))}
+                places={places}
+                comments={comments}
+                onComment={openComment}
+                onChoose={setChosen}
+                readVerse={findReadVerse(listening.readKey, VERSE_PLACE)}
+                entrance={describeArrival(props.arrival, 2)}
+              />
+            )}
+            {isWhole && second !== null && !second.isVerseByVerse && (
+              <SecondChapters opening={opening} second={second} />
+            )}
+            {isWhole && <ChapterLinks opening={opening} />}
+            {isWhole && <Neighbours opening={opening} onOpen={onOpen} />}
+          </ScrollView>
+          {isChoosing && (
+            <ChosenVerses
+              opening={opening}
+              places={samePlaces.verses}
+              verses={picked}
+              onComment={comments.isAvailable ? openComment : undefined}
+              onClose={() => setChosen(NO_VERSE)}
             />
           )}
-          {isWhole && second !== null && !second.isVerseByVerse && (
-            <SecondChapters opening={opening} second={second} />
+          <ListeningPanel isCovered={isChoosing} listening={listening} />
+          {commentedVerse !== null && (
+            <CommentarySheet
+              visible={isCommenting}
+              bible={reading.bible.id}
+              book={book}
+              chapter={chapter}
+              verse={commentedVerse}
+              verses={verses}
+              onVerse={setCommentedVerse}
+              onClose={() => setCommenting(false)}
+            />
           )}
-          {isWhole && <ChapterLinks opening={opening} />}
-          {isWhole && <Neighbours opening={opening} onOpen={onOpen} />}
-        </ScrollView>
-        {isChoosing && (
-          <ChosenVerses
-            opening={opening}
-            places={samePlaces.verses}
-            verses={picked}
-            onComment={comments.isAvailable ? openComment : undefined}
-            onClose={() => setChosen(NO_VERSE)}
-          />
-        )}
-        {commentedVerse !== null && (
-          <CommentarySheet
-            visible={isCommenting}
-            bible={reading.bible.id}
-            book={book}
-            chapter={chapter}
-            verse={commentedVerse}
-            verses={verses}
-            onVerse={setCommentedVerse}
-            onClose={() => setCommenting(false)}
-          />
-        )}
-      </View>
+        </View>
+      </PageGuideProvider>
     </Screen>
   );
 }

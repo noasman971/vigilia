@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { LanguageChips } from '../../companion/language-chips';
 import { TwoTongues } from '../../companion/prayer-words';
 import { findPrayer, hasTwoTongues, type CompanionPrayer } from '../../companion/texts';
+import { usePrayerListening } from '../../companion/use-prayer-listening';
 import { useDevotions } from '../../companion/use-texts';
 import { ANGELUS_ID, chooseAngelus, REGINA_CAELI_ID, type AngelusChoice } from '../../devotions/angelus';
 import { getPrayer } from '../../devotions/prayer-catalogue';
@@ -31,12 +32,14 @@ export function AngelusPage({ first }: { readonly first?: AngelusChoice }) {
   const [asked, setAsked] = useState(first);
   const choice = asked ?? chooseAngelus(today);
   const shown = choice === ANGELUS_ID ? angelus : null;
+  const listening = usePrayerListening('priere/angelus', shown === null ? [] : [shown]);
   return (
     <PrayerFrame
       title={shown?.title ?? REGINA_CAELI.title}
       picture={{ gravure: 'cloche', section: 'gold' }}
       prayers={shown === null ? [REGINA_CAELI] : []}
       favourite={ANGELUS_FAVOURITE}
+      listening={listening}
       choice={
         angelus !== null && (
           <>
@@ -51,7 +54,7 @@ export function AngelusPage({ first }: { readonly first?: AngelusChoice }) {
       {shown === null ? (
         <PrayerBody prayers={[REGINA_CAELI]} hasTitles={false} />
       ) : (
-        <TwoTongues latin={shown.latin} french={shown.french} />
+        <TwoTongues latin={shown.latin} french={shown.french} place={shown.id} />
       )}
     </PrayerFrame>
   );

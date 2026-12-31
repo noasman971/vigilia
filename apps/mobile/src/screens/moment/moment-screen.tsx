@@ -4,8 +4,11 @@ import { StyleSheet, View } from 'react-native';
 import { LanguageChips } from '../../companion/language-chips';
 import { TwoTongues } from '../../companion/prayer-words';
 import { findPrayer, hasTwoTongues } from '../../companion/texts';
+import { usePrayerListening } from '../../companion/use-prayer-listening';
 import { useDevotions, useExamination } from '../../companion/use-texts';
 import { useFavourite, useLightCandle } from '../../personal/use-personal';
+import { ListenButton } from '../../listening/listen-button';
+import { ListenedPage } from '../../listening/listened-page';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
 import { SPACE } from '../../theme/tokens';
@@ -14,7 +17,7 @@ import { useSectionGround } from '../../theme/use-ground';
 import { AppText } from '../../ui/app-text';
 import { ButtonLine, WIDE_BUTTON } from '../../ui/button-line';
 import { Fold } from '../../ui/fold';
-import { PageHeader, ScrollPage, SectionTitle } from '../../ui/page';
+import { PageHeader, SectionTitle } from '../../ui/page';
 import { PictureFigure } from '../../ui/picture-cards';
 import { Chips, PillButton, RoundButton } from '../../ui/pills';
 import { RowGroup } from '../../ui/rows';
@@ -40,11 +43,13 @@ export function MomentScreen({ moment }: { readonly moment: string }) {
   });
   const [main, more] = isEvening ? devotions.evening : devotions.morning;
   const find = (id: string) => findPrayer(devotions, id) ?? [];
+  const listening = usePrayerListening(`moment/${moment}`, main.flatMap(find));
   return (
-    <ScrollPage
-      bottom="alone"
+    <ListenedPage
+      listening={listening}
       header={
         <PageHeader title={isEvening ? 'Prière du soir' : 'Prière du matin'}>
+          <ListenButton listening={listening} />
           <RoundButton icon="heart" label="Favori" isActive={isKept} onPress={toggle} />
         </PageHeader>
       }
@@ -58,7 +63,7 @@ export function MomentScreen({ moment }: { readonly moment: string }) {
             <AppText type="ui" family={FONT.titleSemiBold} heading>
               {title}
             </AppText>
-            <TwoTongues latin={latin} french={french} />
+            <TwoTongues latin={latin} french={french} place={id} />
           </View>
         ))}
       </View>
@@ -81,7 +86,7 @@ export function MomentScreen({ moment }: { readonly moment: string }) {
           />
         </ButtonLine>
       )}
-    </ScrollPage>
+    </ListenedPage>
   );
 }
 

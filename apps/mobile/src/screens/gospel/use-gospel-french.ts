@@ -11,7 +11,7 @@ import type { GospelContent } from './gospel-content';
 /** Français de l'évangile. `bible` : celle d'où il vient, à nommer ; `null` : c'est celui du missel. */
 export type GospelFrench = MissalGospel & { readonly bible: Bible | null };
 
-type GospelInFrench = {
+export type GospelInFrench = {
   /** Où le lire dans une Bible ; `null` : la référence ne se lit pas, ou ce jour n'a pas d'évangile à part. */
   readonly place: GospelPlace | null;
   readonly french: GospelFrench | null;

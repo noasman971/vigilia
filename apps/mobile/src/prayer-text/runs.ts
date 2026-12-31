@@ -13,6 +13,8 @@ export type RunTone = 'ink' | 'inkSoft' | 'rubric' | 'dropCap';
 /** Morceau de texte prêt à dessiner. */
 export interface PrayerRun extends StyledRun {
   readonly tone: RunTone;
+  /** Vrai : la phrase que la voix lit. */
+  readonly isRead?: boolean;
 }
 
 /** Style d'un morceau, sans son texte. */
@@ -178,7 +180,8 @@ export function styleAfterDropCap(runs: readonly PrayerRun[]): PrayerRun[] {
   if (word === '' || !hasSmallCaps(word))
     return [{ ...first, text: first.text.replace(/^ /, '') }, ...others];
   const suite = { ...first, text: first.text.slice(word.length) };
-  return [{ ...RUN_STYLES.smallCaps, text: word }, ...(suite.text === '' ? [] : [suite]), ...others];
+  const opening: PrayerRun = { ...RUN_STYLES.smallCaps, text: word, isRead: first.isRead };
+  return [opening, ...(suite.text === '' ? [] : [suite]), ...others];
 }
 
 /** Très grand texte : pas de lettrine, la première lettre en gras et dans sa couleur. */
@@ -191,5 +194,6 @@ export const styleBoldInitial = (runs: readonly PrayerRun[], tone: RunTone): Pra
 export const hasSameStyle = (one: RunStyle, other: RunStyle): boolean =>
   one.face === other.face &&
   one.tone === other.tone &&
+  one.isRead === other.isRead &&
   one.sizeRatio === other.sizeRatio &&
   one.letterSpacingEm === other.letterSpacingEm;

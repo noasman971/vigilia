@@ -1,4 +1,5 @@
 import { StyleSheet, Text, type TextProps, type TextStyle } from 'react-native';
+import { describeRead } from '../theme/read-mark';
 import { useAppTheme } from '../theme/app-theme';
 import type { ThemeColors } from '../theme/tokens';
 import { FONT, type FontFamily } from '../theme/typography';
@@ -22,6 +23,7 @@ export function createRunStyle(run: RunStyle, metrics: PrayerMetrics, colors: Th
   const size = metrics.size * (run.sizeRatio ?? 1);
   return {
     color: colors[run.tone],
+    ...(run.isRead === true && describeRead(colors, run.tone)),
     fontFamily: FAMILIES[run.face],
     fontSize: toStyleSize(size, metrics),
     letterSpacing: size * (run.letterSpacingEm ?? 0),

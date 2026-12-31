@@ -20,10 +20,12 @@ import { linkToPassage } from '../bible/bible-address';
 import { CommentingBooks } from '../links/commenting-books';
 import type { GospelContent } from './gospel-content';
 import { GospelWords } from './gospel-words';
-import { useGospelFrench } from './use-gospel-french';
+import type { GospelInFrench } from './use-gospel-french';
 
 type CompanionGospelProps = {
   readonly gospel: GospelContent;
+  /** Son français, et où le lire dans une Bible. */
+  readonly translation: GospelInFrench;
   readonly date: string;
   readonly onChooseMass: (massNumber: number) => void;
 };
@@ -42,13 +44,13 @@ const READ_IN: Readonly<Record<GospelContent['celebration'], string>> = {
 };
 
 /** L'évangile d'un jour : sa gravure, sa fête, son texte en latin et en français, puis la messe et la Bible. */
-export function CompanionGospel({ gospel, date, onChooseMass }: CompanionGospelProps) {
+export function CompanionGospel({ gospel, translation, date, onChooseMass }: CompanionGospelProps) {
   const router = useRouter();
   const { settings } = useSettings();
   const { name: themeName } = useAppTheme();
   const { ink } = useSectionGround('red');
   const { gravure, blocks, day, choices, massNumber, celebration } = gospel;
-  const { place, french, bibleId } = useGospelFrench(gospel);
+  const { place, french, bibleId } = translation;
   const messe = choices.length === 0 || massNumber === null ? {} : { messe: String(massNumber) };
   // « Église » n'a aucune image : le cadre y laisserait un blanc.
   const hasPicture = settings.showEngravings && themeName !== 'church';

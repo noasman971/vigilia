@@ -1,4 +1,7 @@
 import { StyleSheet, View, type TextStyle } from 'react-native';
+import type { Sentence } from '../../books/sentences';
+import { ReadParagraph } from '../../listening/read-aloud-context';
+import { markReadRuns, nameFrenchParagraph } from '../../listening/spoken-text';
 import { DropCapParagraph } from '../../prayer-text/drop-cap-paragraph';
 import { FACES } from '../../prayer-text/font-metrics.generated';
 import { measureRuns } from '../../prayer-text/line-breaker';
@@ -88,23 +91,32 @@ function FrenchText({ block }: { readonly block: BlockOf<'french'> }) {
   const { form, sign, paragraphs, isAlone } = block;
   const indent = form === 'signed' && !isAlone ? SIGNED_INDENT_EM * size : 0;
   return paragraphs.map((text, index) => (
-    <View key={index} style={{ marginLeft: indent, marginTop: index === 0 ? 0 : PARAGRAPH_SPACE_EM * size }}>
-      {isAlone ? (
-        <LoneParagraph form={form} sign={index === 0 ? sign : null} text={text} isFirst={index === 0} />
-      ) : (
-        <SoftText text={text} form={form} isSoft isFirst={index === 0} />
-      )}
-    </View>
+    <ReadParagraph
+      key={index}
+      place={nameFrenchParagraph(block.id, index)}
+      length={text.length}
+      style={{ marginLeft: indent, marginTop: index === 0 ? 0 : PARAGRAPH_SPACE_EM * size }}
+    >
+      {(read) =>
+        isAlone ? (
+          <LoneParagraph {...{ form, text, read }} sign={index === 0 ? sign : null} isFirst={index === 0} />
+        ) : (
+          <SoftText {...{ form, text, read }} isSoft isFirst={index === 0} />
+        )
+      }
+    </ReadParagraph>
   ));
 }
 
 type LoneParagraphProps = Pick<BlockOf<'french'>, 'form' | 'sign'> & {
   readonly text: string;
   readonly isFirst: boolean;
+  /** Phrase que la voix lit ; `null` : aucune. */
+  readonly read: Sentence | null;
 };
 
-function LoneParagraph({ form, sign, text, isFirst }: LoneParagraphProps) {
-  const runs = readFrenchRuns(text);
+function LoneParagraph({ form, sign, text, isFirst, read }: LoneParagraphProps) {
+  const runs = markReadRuns(readFrenchRuns(text), read);
   if (form === 'signed' && sign !== null) return <SignedLine sign={sign} runs={runs} />;
   if (form === 'cap' && isFirst && canOpenWithDropCap(runs))
     return <DropCapParagraph runs={runs} cap={FRENCH_CAP} />;
@@ -119,16 +131,18 @@ type SoftTextProps = {
   readonly isSoft: boolean;
   readonly isFirst: boolean;
   readonly form?: BlockOf<'french'>['form'];
+  /** Phrase que la voix lit. */
+  readonly read?: Sentence | null;
 };
 
-function SoftText({ text, isSoft, form = 'text' }: SoftTextProps) {
+function SoftText({ text, isSoft, form = 'text', read = null }: SoftTextProps) {
   if (form === 'caption') return <CaptionLine runs={readFrenchRuns(text, RUN_STYLES.caption)} />;
   if (form === 'consecration') {
     const base: RunStyle = { ...RUN_STYLES.consecration, tone: 'inkSoft' };
     return <RunText runs={readFrenchRuns(text, base)} base={base} leading={1.5} style={styles.centered} />;
   }
   const base = isSoft ? SOFT : RUN_STYLES.text;
-  return <RunText runs={readFrenchRuns(text, base)} base={base} />;
+  return <RunText runs={markReadRuns(readFrenchRuns(text, base), read)} base={base} />;
 }
 
 type NoteTextProps = {

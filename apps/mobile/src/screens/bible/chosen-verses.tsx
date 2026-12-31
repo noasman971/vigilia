@@ -4,6 +4,7 @@ import Animated from 'react-native-reanimated';
 import { copyText } from '../../device/clipboard-port';
 import { useAppTheme } from '../../theme/app-theme';
 import { say } from '../../ui/brief-notice';
+import { describePanelMove } from '../../ui/panel-move';
 import {
   findNote,
   listHighlights,
@@ -14,7 +15,6 @@ import {
 } from './bible-notes';
 import { linkToNote } from './bible-address';
 import type { Opening } from './opening';
-import { describePanelMove } from './panel-move';
 import { formatReference, quoteVerses } from './reference';
 import { ShareSheet } from './share-sheet';
 import type { ReadVerse } from './shelf';

@@ -13,6 +13,9 @@ export const PRAYER_SIZES = [16, 18, 20, 22, 25, 28, 32, 36, 40] as const;
 /** Interlignes du texte prié. */
 export const LEADINGS = { tight: 1.3, normal: 1.5, wide: 1.8 } as const;
 
+/** Vitesses de la lecture à voix haute ; 1 : celle du téléphone. */
+export const LISTENING_RATES = [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5] as const;
+
 /** Choix fermés : la première valeur de chaque liste n'est pas forcément celle de départ. */
 export const SETTING_CHOICES = {
   theme: ['light', 'dark', 'church', 'system'],
@@ -24,6 +27,7 @@ export const SETTING_CHOICES = {
   bars: ['hide', 'stay'],
   rosaryForm: ['simple', 'full'],
   rosaryLanguage: ['latin', 'french', 'both'],
+  listeningRate: LISTENING_RATES,
 } as const;
 
 /** Nom latin saisi sous deux formes ; l'app ne décline rien. Vide : le texte garde « N. ». */
@@ -74,6 +78,10 @@ export type AppSettings = {
   /** Les mystères lumineux (2002) sont proposés. Faux : l’app n’en parle pas. */
   readonly showLuminousMysteries: boolean;
   readonly resumeReading: boolean;
+  /** Vitesse de la lecture à voix haute. */
+  readonly listeningRate: (typeof LISTENING_RATES)[number];
+  /** Vrai : la voix s'arrête à la fin du chapitre. Faux : le suivant s'enchaîne. */
+  readonly stopsAtChapterEnd: boolean;
   readonly popeName: NameForms;
   /** Nom saisi à la main : il passe avant celui du diocèse. */
   readonly bishopName: NameForms;
@@ -124,6 +132,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   rosaryLanguage: 'both',
   showLuminousMysteries: false,
   resumeReading: true,
+  listeningRate: 1,
+  stopsAtChapterEnd: false,
   popeName: REIGNING_POPE.latin,
   bishopName: { accusative: '', ablative: '' },
   dioceseId: null,

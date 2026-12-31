@@ -8,6 +8,7 @@ import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
 import { toStyleSize } from '../../prayer-text/prayer-size';
 import { createRunStyle } from '../../prayer-text/run-text';
 import { RUN_STYLES } from '../../prayer-text/runs';
+import { describeRead } from '../../theme/read-mark';
 import { useAppTheme } from '../../theme/app-theme';
 import { Icon } from '../../ui/icon';
 import type { HighlightColor } from '../bible/bible-notes';
@@ -22,6 +23,8 @@ type BookTextProps = {
   readonly chosen: ReadonlySet<string>;
   /** Places où commence un passage noté : une plume se met en marge. */
   readonly noted?: readonly number[];
+  /** Clé de la phrase que la voix lit. */
+  readonly read?: string | null;
   /** Sans lui, rien ne se touche. */
   readonly onToggle?: (sentence: TextSpan) => void;
   readonly onOpenLink?: (link: WrittenReference) => void;
@@ -34,7 +37,15 @@ const NO_PLACES: readonly number[] = [];
  * Alinéa d'un livre. Chaque phrase se choisit ; une référence à la Bible s'ouvre ; un mot cherché porte le souligné d'une phrase choisie. `suppressHighlighting` : sans
  * lui, iOS couvre de gris le texte sous le doigt.
  */
-export function BookText({ pieces, chosen, noted = NO_PLACES, onToggle, onOpenLink, style }: BookTextProps) {
+export function BookText({
+  pieces,
+  chosen,
+  noted = NO_PLACES,
+  read = null,
+  onToggle,
+  onOpenLink,
+  style,
+}: BookTextProps) {
   const metrics = usePrayerMetrics();
   const { colors } = useAppTheme();
   const [tops, setTops] = useState<readonly number[]>([]);
@@ -57,7 +68,7 @@ export function BookText({ pieces, chosen, noted = NO_PLACES, onToggle, onOpenLi
         ]}
       >
         {pieces.map((piece, index) => (
-          <Piece key={index} {...{ piece, chosen, onToggle, onOpenLink }} />
+          <Piece key={index} {...{ piece, chosen, read, onToggle, onOpenLink }} />
         ))}
       </Text>
       {noted.length > 0 &&
@@ -70,7 +81,9 @@ export function BookText({ pieces, chosen, noted = NO_PLACES, onToggle, onOpenLi
   );
 }
 
-type PieceProps = Pick<BookTextProps, 'chosen' | 'onToggle' | 'onOpenLink'> & { readonly piece: BookPiece };
+type PieceProps = Pick<BookTextProps, 'chosen' | 'read' | 'onToggle' | 'onOpenLink'> & {
+  readonly piece: BookPiece;
+};
 
 /** Ce qu'un appui fait : ouvrir la référence, sinon choisir la phrase. */
 function selectPress({ piece: { sentence, link }, onToggle, onOpenLink }: PieceProps) {
@@ -82,10 +95,13 @@ function Piece(props: PieceProps) {
   const {
     piece: { run, sentence, color },
     chosen,
+    read,
   } = props;
   const metrics = usePrayerMetrics();
   const { name: theme, colors } = useAppTheme();
-  const isChosen = sentence !== null && chosen.has(formatSpan(sentence));
+  const key = sentence === null ? null : formatSpan(sentence);
+  const isChosen = key !== null && chosen.has(key);
+  const isRead = key !== null && key === read;
   const tone = color === null ? run.tone : pickInkOnWash(run.tone, theme);
   return (
     <Text
@@ -96,6 +112,7 @@ function Piece(props: PieceProps) {
         createRunStyle({ ...run, tone }, metrics, colors),
         (isChosen || run.isFound === true) && describeChosen(colors),
         color !== null && { backgroundColor: describeWash(color, theme) },
+        isRead && describeRead(colors, run.tone),
       ]}
     >
       {run.text}

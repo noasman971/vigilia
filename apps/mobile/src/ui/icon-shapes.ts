@@ -88,6 +88,14 @@ export const ICON_SHAPES = {
   ],
   minus: [{ d: 'M5 12h14' }],
   plus: [{ d: 'M5 12h14M12 5v14' }],
+  listen: [
+    { d: 'M4 9.5h3.500l5-4.500v14l-5-4.500H4z' },
+    { d: 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11' },
+  ],
+  play: [{ d: 'M8 5.500l11 6.500-11 6.500z', fill: 'always' }],
+  pause: [{ d: 'M9 6v12M15 6v12', strokeWidth: 3 }],
+  previousSentence: [{ d: 'M18 6.500v11L9 12z', fill: 'always' }, { d: 'M6.5 6.500v11' }],
+  nextSentence: [{ d: 'M6 6.500v11L15 12z', fill: 'always' }, { d: 'M17.5 6.500v11' }],
 } as const satisfies Readonly<Record<string, readonly IconShape[]>>;
 
 /** Nom d'une icône. */

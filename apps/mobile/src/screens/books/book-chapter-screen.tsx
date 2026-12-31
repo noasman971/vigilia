@@ -1,6 +1,15 @@
 import type { BookDocument, BookLine, CommentedPassage, WrittenReference } from '@vigilia/content-schema';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { announce } from '../../accessibility/announce';
@@ -23,6 +32,13 @@ import {
   repeatsPartName,
   type FoundChapter,
 } from '../../books/book-texts';
+import type { LinePlaces } from '../../books/line-places';
+import { ListenButton } from '../../listening/listen-button';
+import { ListeningPanel } from '../../listening/listening-panel';
+import type { ListenedText } from '../../listening/player';
+import { PageGuideProvider } from '../../listening/read-aloud-context';
+import { findFirstUnit, listBookUnits } from '../../listening/spoken-text';
+import { useListening } from '../../listening/use-listening';
 import { useBookLibrary } from '../../library/library-context';
 import { readBookLinks } from '../../links/link-tables';
 import { PageTabs } from '../../navigation/page-tabs';
@@ -30,8 +46,8 @@ import { useGoBack } from '../../navigation/use-go-back';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
 import { useAppTheme } from '../../theme/app-theme';
-import { SPACE } from '../../theme/tokens';
-import { FONT } from '../../theme/typography';
+import { SPACE, TARGET } from '../../theme/tokens';
+import { FONT, resolveTypeSize } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
 import { PageHeader } from '../../ui/page';
 import { RoundButton } from '../../ui/pills';
@@ -100,6 +116,8 @@ type ChapterPageProps = BookChapterScreenProps & {
   readonly onOpenSettings: () => void;
 };
 
+const nameListenedChapter = (book: string, chapter: string): string => `livre/${book}/${chapter}`;
+
 const NO_SENTENCE: ReadonlySet<string> = new Set();
 
 /** Ce que le lecteur a gardé dans ce chapitre, et les phrases qu'il vient de choisir. */
@@ -137,6 +155,32 @@ function useChapterReferences(book: string, chapter: string) {
   return { references: links?.references ?? NO_REFERENCE, comments: links?.comments ?? null, open };
 }
 
+type ListenedChapter = Pick<ChapterPageProps, 'id' | 'chapter' | 'lines' | 'found'> & {
+  readonly places: LinePlaces;
+};
+
+/** Écoute du chapitre, à partir de la ligne en haut de l'écran. Le chapitre suivant s'enchaîne. */
+function useChapterListening({ id, chapter, lines, found, places }: ListenedChapter) {
+  const router = useRouter();
+  const { next } = found;
+  const text = useMemo<ListenedText>(
+    () => ({
+      id: nameListenedChapter(id, chapter),
+      language: 'fr',
+      units: listBookUnits(lines),
+      next:
+        next === null
+          ? null
+          : {
+              id: nameListenedChapter(id, next),
+              open: () => router.setParams(linkToNextChapter(next)),
+            },
+    }),
+    [id, chapter, lines, next, router],
+  );
+  return useListening(text, () => findFirstUnit(text.units, places.readTop()));
+}
+
 /** À monter de neuf pour chaque chapitre : la page repart de sa place, sans phrase choisie. */
 function ChapterPage(props: ChapterPageProps) {
   const { id, book, chapter, lines, found, credit, asked, isFromList, onOpenSettings } = props;
@@ -150,63 +194,81 @@ function ChapterPage(props: ChapterPageProps) {
   const here = useMemo(() => ({ book: id, chapter, edition: digestChapter(lines) }), [id, chapter, lines]);
   const marks = useChapterMarks(here);
   const links = useChapterReferences(id, chapter);
+  const listening = useChapterListening({ id, chapter, lines, found, places });
+  const { scroll } = listening;
   const page = useRef<ScrollViewInstance>(null);
-  useLayoutEffect(() => places.attach(page.current), [places]);
+  useLayoutEffect(() => {
+    scroll.attach(page.current);
+    places.attach(page.current);
+  }, [places, scroll]);
+  // La voix fait avancer la page : la place du lecteur avance avec elle.
+  useEffect(() => {
+    if (listening.readKey !== null) keep();
+  }, [listening.readKey, keep]);
   return (
     <Screen>
-      <View style={[styles.fill, { paddingTop: top }]}>
-        <ChapterHeader
-          title={(found.entry.number === null ? null : nameChapter(book, chapter)) ?? found.part.name}
-          onBack={() =>
-            isFromList ? goBack() : router.dismissTo({ pathname: '/livre/[livre]', params: { livre: id } })
-          }
-        >
-          <ChapterButtons place={here} isBookmarked={marks.isBookmarked} onOpenSettings={onOpenSettings} />
-        </ChapterHeader>
-        <ScrollView
-          ref={page}
-          testID="book-page"
-          style={styles.fill}
-          contentContainerStyle={styles.page}
-          onScroll={({ nativeEvent }) => places.noteScroll(nativeEvent.contentOffset.y)}
-          onScrollEndDrag={keep}
-          onMomentumScrollEnd={keep}
-          scrollEventThrottle={SCROLL_THROTTLE}
-          showsVerticalScrollIndicator={false}
-        >
-          {found.entry.title !== '' && !repeatsPartName(found.part, found.entry) && (
-            <ChapterTitle title={found.entry.title} comments={links.comments} />
-          )}
-          <BookLines
-            {...{ lines, places }}
-            found={asked}
-            chosen={marks.chosen}
-            highlights={marks.highlights}
-            notes={marks.notes}
-            onToggle={marks.toggle}
-            references={links.references}
-            onOpenLink={links.open}
-          />
-          <Neighbours
-            book={book}
-            found={found}
-            onOpen={(next) => {
-              router.setParams(linkToNextChapter(next));
-              const name = nameChapter(book, next);
-              if (name !== null) announce(name);
+      <PageGuideProvider follow={listening.follow} commands={listening.commands}>
+        <View style={[styles.fill, { paddingTop: top }]}>
+          <ChapterHeader
+            title={(found.entry.number === null ? null : nameChapter(book, chapter)) ?? found.part.name}
+            onBack={() =>
+              isFromList ? goBack() : router.dismissTo({ pathname: '/livre/[livre]', params: { livre: id } })
+            }
+          >
+            <ListenButton listening={listening} />
+            <ChapterButtons place={here} isBookmarked={marks.isBookmarked} onOpenSettings={onOpenSettings} />
+          </ChapterHeader>
+          <ScrollView
+            ref={page}
+            testID="book-page"
+            style={styles.fill}
+            contentContainerStyle={styles.page}
+            onScroll={(event) => {
+              scroll.onScroll(event);
+              places.noteScroll(event.nativeEvent.contentOffset.y);
             }}
-          />
-        </ScrollView>
-        {marks.spans.length > 0 && (
-          <ChosenSentences
-            {...{ place: here, lines }}
-            source={describeSource(book, chapter, credit)}
-            spans={marks.spans}
-            onClose={marks.clear}
-          />
-        )}
-        <PageTabs />
-      </View>
+            onScrollBeginDrag={scroll.onScrollBeginDrag}
+            onScrollEndDrag={keep}
+            onMomentumScrollEnd={keep}
+            scrollEventThrottle={SCROLL_THROTTLE}
+            showsVerticalScrollIndicator={false}
+          >
+            {found.entry.title !== '' && !repeatsPartName(found.part, found.entry) && (
+              <ChapterTitle title={found.entry.title} comments={links.comments} />
+            )}
+            <BookLines
+              {...{ lines, places }}
+              found={asked}
+              chosen={marks.chosen}
+              highlights={marks.highlights}
+              notes={marks.notes}
+              onToggle={marks.toggle}
+              references={links.references}
+              onOpenLink={links.open}
+              read={listening.readKey}
+            />
+            <Neighbours
+              book={book}
+              found={found}
+              onOpen={(next) => {
+                router.setParams(linkToNextChapter(next));
+                const name = nameChapter(book, next);
+                if (name !== null) announce(name);
+              }}
+            />
+          </ScrollView>
+          {marks.spans.length > 0 && (
+            <ChosenSentences
+              {...{ place: here, lines }}
+              source={describeSource(book, chapter, credit)}
+              spans={marks.spans}
+              onClose={marks.clear}
+            />
+          )}
+          <ListeningPanel hasTabsBelow isCovered={marks.spans.length > 0} listening={listening} />
+          <PageTabs />
+        </View>
+      </PageGuideProvider>
     </Screen>
   );
 }
@@ -243,10 +305,16 @@ type ChapterHeaderProps = {
   readonly children: ReactNode;
 };
 
-/** Titre et boutons ; en très grand texte, les boutons passent dessous : à côté, le titre sortirait de l'écran. */
+/** « Retour », quatre boutons et les blancs de l'en-tête, en dp ; largeur d'une lettre du titre, en part du corps. */
+const AROUND_TITLE = 5 * TARGET.normal + 5 * SPACE[1] + 2 * SPACE[2];
+const LETTER_EM = 0.62;
+
+/** Titre et boutons. Si un mot du titre se couperait à côté des boutons (très grand texte, « vingt-deuxième »), ils passent dessous. */
 function ChapterHeader({ title, onBack, children }: ChapterHeaderProps) {
   const { shape } = useAppTheme();
-  if (!shape.isNarrow) {
+  const { fontSize } = resolveTypeSize('block', shape.fontScale, shape.width);
+  const longestWord = Math.max(...title.split(' ').map((word) => word.length));
+  if (!shape.isNarrow && longestWord * LETTER_EM * fontSize <= shape.width - AROUND_TITLE) {
     return (
       <PageHeader title={title} onBack={onBack}>
         {children}

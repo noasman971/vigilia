@@ -31,6 +31,8 @@ export type SettingGroup = {
 };
 
 const YES_NO: SwitchWords = { onText: 'Oui', offText: 'Non' };
+/** Les mêmes mots dans la feuille « Écoute ». */
+export const CHAPTER_END_WORDS = { label: 'Écoute : s’arrêter à la fin du chapitre', ...YES_NO } as const;
 
 /** Textes de la bibliothèque dont dépendent des réglages. */
 export type SettingTexts = {
@@ -127,6 +129,7 @@ const SETTING_GROUPS: readonly SettingGroup[] = [
         offText: 'Comme le téléphone',
       },
       { kind: 'switch', key: 'resumeReading', label: 'Reprendre là où j’étais', ...YES_NO },
+      { kind: 'switch', key: 'stopsAtChapterEnd', ...CHAPTER_END_WORDS },
     ],
   },
 ];
@@ -160,6 +163,7 @@ export const OTHER_GROUPS: readonly SettingGroup[] = SETTING_GROUPS.map((group) 
 
 /** Réglages que l'écran ne montre pas : sans effet aujourd'hui, ou choisis ailleurs. */
 export const HIDDEN_SETTINGS = {
+  listeningRate: 'Choisie pendant l’écoute, dans la feuille « Écoute ».',
   rosaryLanguage: 'Sans effet : le chapelet suit la langue des prières (`language`).',
   dioceseId: 'Choisi sur l’écran « Diocèse », ou trouvé par la position : la ligne « Diocèse » le montre.',
   followsPosition: 'Suit ce même écran : « Selon ma position » l’allume, un diocèse choisi l’éteint.',

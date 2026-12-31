@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { announce } from '../../accessibility/announce';
 import type { BibleId, BookId } from '../../library/library-types';
+import { ListenButton } from '../../listening/listen-button';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
 import { PageHeader, PageText, ScrollPage } from '../../ui/page';
@@ -23,6 +24,7 @@ import type { SecondText } from './chapter-text';
 import { placeOf, resolveOpening, type Opening } from './opening';
 import { nameChapter } from './reference';
 import { selectReading, type Reading, type Shelf } from './shelf';
+import { useBibleListening } from './use-bible-listening';
 import { changeBibleNotes, useBibleNotes } from './use-bible-notes';
 import { useShelf } from './use-shelf';
 import { nameVersions } from './version-name';
@@ -98,6 +100,12 @@ function OpenBible({ shelf, opening, call }: OpenBibleProps) {
   useKeptPlace(opening);
   const arrival = useArrival(shelf, opening);
 
+  const listening = useBibleListening({
+    opening,
+    readTopVerse: () => page.current?.readTopVerse() ?? null,
+    onOpen: (next) => show(reading, next.book.id, next.chapter, null),
+  });
+
   const openSheet = (kind: SheetState['kind']) => setSheet({ kind, isOpen: true });
   // Le contenu reste le même pendant que la feuille s'en va.
   const closeSheet = () => setSheet(({ kind }) => ({ kind, isOpen: false }));
@@ -138,11 +146,13 @@ function OpenBible({ shelf, opening, call }: OpenBibleProps) {
         layout={notes.layout}
         samePlaces={samePlaces}
         arrival={arrival}
+        listening={listening}
         onOpen={openChapter}
         header={
           <BibleHeader
             chapterName={chapterName}
             versionName={nameVersions(reading.bible, second?.reading.bible ?? null)}
+            listenButton={<ListenButton listening={listening} />}
             isBookmarked={hasBookmark(notes, samePlaces.chapter)}
             onSearch={() => router.navigate('/bible/recherche')}
             onOptions={() => openSheet('options')}

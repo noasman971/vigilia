@@ -217,6 +217,7 @@ Windows en local, celui de l'image `ubuntu-latest` en CI) et ses modules du cœu
 | `expo-router` | `~58.1.2` | 58.1.2 | MIT |
 | `expo-secure-store` | `~58.0.4` | 58.0.4 | MIT. Hors des builds Android (ADR 0013, section 6) |
 | `expo-sharing` | `~58.0.25` | 58.0.25 | MIT |
+| `expo-speech` | `~58.0.4` | 58.0.4 | MIT |
 | `expo-splash-screen` | `~58.0.16` | 58.0.16 | MIT |
 | `expo-sqlite` | `~58.0.20` | 58.0.20 | MIT |
 | `expo-status-bar` | `~58.0.6` | 58.0.6 | MIT |

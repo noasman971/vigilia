@@ -72,6 +72,8 @@ type ChapterTextProps = {
   /** Commentaires du chapitre : une bulle suit chaque passage expliqué. */
   readonly comments: ChapterComments;
   readonly onComment: (verse: number) => void;
+  /** Verset que la voix lit. */
+  readonly readVerse: number | null;
   readonly onChoose: (edit: (chosen: ReadonlySet<number>) => ReadonlySet<number>) => void;
   readonly entrance?: EntranceFrom | null;
 };
@@ -111,6 +113,7 @@ export function ChapterText(props: ChapterTextProps) {
               colors={props.colors}
               noted={props.noted}
               places={places}
+              readVerse={props.readVerse}
               onToggle={toggle}
             />
           ))
@@ -153,6 +156,7 @@ function VerseLines(props: VerseLinesProps) {
             color={colors.get(verse.number) ?? null}
             hasNote={noted.has(verse.number)}
             places={places}
+            isRead={verse.number === props.readVerse}
             onToggle={onToggle}
             mark={props.comments.marks.get(verse.number)}
             onComment={props.onComment}

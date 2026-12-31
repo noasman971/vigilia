@@ -220,6 +220,7 @@ un script le 28 décembre 2026 ; les autres sont du 26 :
 app/                                                    routes : adresse, écran, fournisseurs
 screens/  sheets/                                       écrans et feuilles : ce qui se montre, ce qu'un geste fait
 reading/  prayer-text/  light/  navigation/  ui/        dessin commun : page de lecture, texte, lampe, barres, pièces
+listening/                                              lecture à voix haute : phrases, voix, lecteur, commandes
 companion/                                              textes que les écrans montrent, examen, cahier, lectio
 liturgy/  devotions/  search/  content/  preferences/   données : jour et messe, prières, recherche, base, réglages
 library/  personal/  churches/  confession/             données : bibliothèque, écran « Moi », églises, coffre chiffré
@@ -228,7 +229,7 @@ liturgy-engine  content-reader  text-markup             paquets @vigilia/*, part
 ```
 
 `theme/`, `layout/` et `accessibility/` servent à tout ce qui se dessine. `gravures/` : les images, et le choix de celle d'un jour
-ou d'une heure. `device/` touche le téléphone : vibrations, presse-papiers, position, image à partager.
+ou d'une heure. `device/` touche le téléphone : vibrations, presse-papiers, position, image à partager, voix (`speech-port.ts`).
 
 La logique est à part du dessin : un module pur reçoit fichiers, base et horloge en argument, et n'importe ni React
 Native ni Expo. Node le teste sans téléphone.
@@ -263,6 +264,7 @@ Native ni Expo. Node le teste sans téléphone.
 | Un chapitre de la Bible | `library/open-library.ts`, puis `screens/bible/shelf.ts`, `chapter-match.ts` et `verse-groups.ts` | Les versets d'une Bible, ou de deux qui se répondent. Pas de marques à lire : le texte est montré tel quel |
 | Couper les lignes | `prayer-text/line-breaker.ts` | Fins de ligne à côté d'une lettrine, d'après les largeurs lues dans les polices |
 | Dessiner | `reading/reading-page.tsx`, `prayer-text/prayer-block-view.tsx` | Un bloc par enfant du défilement ; langue `la` déclarée. Une longue messe se monte en deux temps, son début puis le reste (`screens/mass/use-staged-page.ts`), sauf si une place est à reprendre |
+| Faire écouter | `listening/spoken-text.ts`, `player.ts`, `voices.ts`, puis `device/speech-port.ts` | Les phrases du texte montré, chacune avec sa place : la voix du téléphone les dit une par une, la page les marque ([ecoute.md](ecoute.md)) |
 | Dire la source | `sheets/text-provenance.ts` | Fichier, section, édition, licence et relecture, lus dans la base |
 
 Lire les marques ne perd rien : `rawOf` rend le texte reçu, au caractère près. Un test le vérifie sur toute la base

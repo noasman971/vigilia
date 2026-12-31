@@ -12,6 +12,7 @@ import { AppText } from '../../ui/app-text';
 import type { CompanionBlock, FrenchForm } from '../mass/accompany';
 import { CompanionBlockView } from '../mass/companion-block-view';
 import { readFrenchWords } from '../mass/companion-text';
+import { nameGospelBlock, splitGospelLines } from './gospel-listening';
 import type { GospelFrench } from './use-gospel-french';
 
 /** Blanc au-dessus d'un texte français, en part de son corps. */
@@ -80,8 +81,8 @@ const createFrenchBlock = (
   paragraphs: readonly string[],
   isAlone: boolean,
 ): CompanionBlock => ({
-  ...{ id: `gospel-${form}-fr`, partId: 'gospel', isPartTitle: false, kind: 'french', form, sign: null },
-  ...{ paragraphs: paragraphs.flatMap((text) => text.split('\n')), isAlone, spaceBefore: FRENCH_SPACE_EM },
+  ...{ id: nameGospelBlock(form), partId: 'gospel', isPartTitle: false, kind: 'french', form, sign: null },
+  ...{ paragraphs: splitGospelLines(paragraphs), isAlone, spaceBefore: FRENCH_SPACE_EM },
   spoken: paragraphs.map(readFrenchWords).join(' '),
 });
 

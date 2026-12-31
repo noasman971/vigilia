@@ -295,6 +295,18 @@ Règles et format : [livres.md](livres.md).
   en haut, garde le chapitre. Tout se retrouve dans « Mes versets », côté « Livres ».
 - **« À propos de ce livre »**, au bout de la table : édition, licence, source, ce qui n'y est pas.
 
+## Écouter
+
+« Écouter », un haut-parleur en haut de la page : un chapitre de livre ou de la Bible, l'évangile du jour, la lectio (lire et méditer), une prière en français.
+Règles et limites : [ecoute.md](ecoute.md).
+
+- **Les commandes** sont au bas de la page : vitesse, phrase d'avant, pause ou reprise, phrase d'après, arrêt. La vitesse ouvre une feuille, avec « S'arrêter à
+  la fin du chapitre ».
+- **La phrase lue** est sur un fond plus foncé, et la page la suit. Un doigt qui fait défiler la page l'en délivre, jusqu'à la prochaine commande.
+- Dans un livre et dans la Bible, la lecture part de ce qui est à l'écran, et le chapitre suivant s'enchaîne.
+- Quitter la page arrête la voix. Un appel, une autre app ou l'écran verrouillé la mettent en pause.
+- Sans voix française dans le téléphone, l'app dit comment en installer une. Le latin n'a de bouton que si le téléphone a une voix latine.
+
 ## Lectio divina
 
 Si l'app a une Bible en français. Une lecture de la Bible en 260 jours, sans date : « Rien ne presse ». Un jour manqué ne se dit pas.
@@ -365,6 +377,7 @@ messe ; Moi ; les heures ; le chapelet ; le confort ; mes données ; à propos.
   position. « Non merci », ou un refus : elle ne redemande plus d'elle-même. Réglages
   montre le diocèse et son évêque ; la liste le change, « Selon ma position » le retrouve. Un nom écrit à la main l'emporte
   ([dioceses.md](dioceses.md)).
+- **« Écoute : s'arrêter à la fin du chapitre »**, dans « Confort », sur « Non » au départ. La vitesse se règle pendant l'écoute.
 - « Mystères lumineux », sur « Non » au départ. Tant qu'il y reste, l'app n'en parle nulle part ailleurs.
 
 ## États

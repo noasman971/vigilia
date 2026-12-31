@@ -6,9 +6,11 @@ import { AppState, StyleSheet } from 'react-native';
 import type { WindowSize } from '../src/layout/screen-shape';
 import { loadSettings } from '../src/preferences/stored-settings';
 import { changeBibleNotes } from '../src/screens/bible/use-bible-notes';
+import { COLORS } from '../src/theme/tokens';
 import { FONT } from '../src/theme/typography';
 import { createFantasyLibrary, writeVerse } from '../test/screens/bible/fantasy-bibles';
 import { COMPANION_DOCUMENTS } from './support/companion-documents';
+import { finishSentence, listSaid, phoneVoice, takeSilentPhone } from './support/fake-speech';
 import { deliverLibrary } from './support/library';
 import { openApp, preferences, takeReadyPhone } from './support/phone';
 
@@ -53,6 +55,30 @@ it('en tête, la date et la fête ; puis l’annonce, la lettrine, et le frança
   expect(queryCapital()).toHaveLength(1);
   expect(screen.getByText('Saint Luc 2, 33-40 (Bible Fillion)')).toBeOnTheScreen();
   expect(screen.getByLabelText(FRENCH)).toBeOnTheScreen();
+});
+
+it('s’écoute en français, son annonce d’abord ; la phrase lue se marque ; le latin de la messe se tait', async () => {
+  takeSilentPhone();
+  await openApp(SUNDAY);
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Écouter' }));
+  expect(phoneVoice.said[0]).toMatchObject({ text: writeVerse('fillion', 'lc', 2, 33), language: 'fr' });
+  const listMarked = () =>
+    screen
+      .root!.queryAll(({ type }) => type === 'Text')
+      .filter(({ props }) => StyleSheet.flatten(props.style)?.backgroundColor === COLORS.light.selected)
+      .map((text) => text.children.join(''))
+      .join('');
+  expect(listMarked()).toBe(writeVerse('fillion', 'lc', 2, 33));
+  await act(async () => finishSentence());
+  expect(listSaid().at(-1)).toBe(writeVerse('fillion', 'lc', 2, 34));
+  expect(listMarked()).toBe(writeVerse('fillion', 'lc', 2, 34));
+  await choose('Langue : Français');
+  // Seul, il s'ouvre par une lettrine, dessinée à part.
+  await userEvent.setup().press(screen.getByRole('button', { name: 'Phrase d’avant' }));
+  expect(listMarked()).toBe(writeVerse('fillion', 'lc', 2, 33).slice(1));
+  await choose('Langue : Latin');
+  expect(phoneVoice.current).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Écouter' })).toBeNull();
 });
 
 it('la langue se choisit, et le choix se garde', async () => {

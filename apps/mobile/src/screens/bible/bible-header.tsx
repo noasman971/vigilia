@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, STROKE } from '../../theme/tokens';
@@ -17,6 +18,8 @@ type BibleHeaderProps = {
   /** « Fillion », ou « Fillion et Vulgate ». */
   readonly versionName: string;
   readonly isBookmarked: boolean;
+  /** « Écouter », si ce chapitre peut se lire à voix haute. */
+  readonly listenButton: ReactNode;
   readonly onSearch: () => void;
   readonly onOptions: () => void;
   readonly onChooseChapter: () => void;
@@ -34,6 +37,7 @@ export function BibleHeader(props: BibleHeaderProps) {
         <AppText type="mass" heading style={styles.grow}>
           Bible
         </AppText>
+        {props.listenButton}
         <RoundButton icon="search" label="Chercher dans la Bible" onPress={props.onSearch} />
         <RoundButton icon="menu" label="Options de lecture" onPress={props.onOptions} />
       </View>
