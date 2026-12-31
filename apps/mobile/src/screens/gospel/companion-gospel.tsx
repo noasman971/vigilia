@@ -1,6 +1,10 @@
 import { useRouter } from 'expo-router';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { LanguageChips } from '../../companion/language-chips';
+import { useBookLibrary } from '../../library/library-context';
+import { listBooksOnGospel } from '../../links/gospel-books';
+import type { GospelPlace } from '../../liturgy/gospel-name';
 import { useSettings } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
@@ -10,9 +14,10 @@ import { AppText } from '../../ui/app-text';
 import { ButtonLine, WIDE_BUTTON } from '../../ui/button-line';
 import { formatLongDate } from '../../ui/liturgical-words';
 import { PictureFigure } from '../../ui/picture-cards';
-import { PageText } from '../../ui/page';
+import { PageText, SectionTitle } from '../../ui/page';
 import { Chips, PillButton } from '../../ui/pills';
 import { linkToPassage } from '../bible/bible-address';
+import { CommentingBooks } from '../links/commenting-books';
 import type { GospelContent } from './gospel-content';
 import { GospelWords } from './gospel-words';
 import { useGospelFrench } from './use-gospel-french';
@@ -84,6 +89,20 @@ export function CompanionGospel({ gospel, date, onChooseMass }: CompanionGospelP
           style={WIDE_BUTTON}
         />
       </ButtonLine>
+      {place !== null && <GospelBooks place={place} />}
+    </>
+  );
+}
+
+/** Livres qui commentent cet évangile, quand l'app en a. */
+function GospelBooks({ place }: { readonly place: GospelPlace }) {
+  const library = useBookLibrary();
+  const places = useMemo(() => listBooksOnGospel(library, place), [library, place]);
+  if (places.length === 0) return null;
+  return (
+    <>
+      <SectionTitle>Lire un Père sur cet évangile</SectionTitle>
+      <CommentingBooks places={places} />
     </>
   );
 }

@@ -23,13 +23,15 @@ const SECTIONS: ReadonlySet<string> = new Set<MassLinkPart>([
 /** Chapitre de la Bible, « mt 5 », et ses lectures. */
 export type MassReadings = ReadonlyMap<string, readonly MassReading[]>;
 
-/** Textes d'une messe, chacun sous sa partie. */
-const listParts = ({ prelude, sections, postMissam }: ComposedMass) => [
-  ...sections.flatMap(({ section, text }) =>
-    SECTIONS.has(section) ? [{ part: section as MassLinkPart, text }] : [],
+type SaidPart = { readonly part: MassLinkPart; readonly text: string; readonly source: string };
+
+/** Textes d'une messe, chacun sous sa partie, et le fichier d'où il vient. */
+const listParts = ({ file, prelude, sections, postMissam }: ComposedMass & { file: string }): SaidPart[] => [
+  ...sections.flatMap(({ section, text, sources }) =>
+    SECTIONS.has(section) ? [{ part: section as MassLinkPart, text, source: sources[0]?.file ?? file }] : [],
   ),
-  ...(prelude === null ? [] : [{ part: 'Prelude' as const, text: prelude.text }]),
-  ...(postMissam === null ? [] : [{ part: 'Post Missam' as const, text: postMissam.text }]),
+  ...(prelude === null ? [] : [{ part: 'Prelude' as const, text: prelude.text, source: file }]),
+  ...(postMissam === null ? [] : [{ part: 'Post Missam' as const, text: postMissam.text, source: file }]),
 ];
 
 /**
@@ -50,27 +52,55 @@ function* listDays() {
   }
 }
 
+/** Lecture d'un formulaire, avant le tri des reprises. */
+type FoundReading = { readonly chapter: string; readonly reading: MassReading; readonly source: string };
+
+/**
+ * Une férie redit la messe du dimanche : elle ne se répète pas six fois dans la liste. Quand le dimanche lui-même n'a jamais ce
+ * formulaire (le premier après la Pentecôte cède à la Trinité), la première férie qui le prend reste seule. Un texte pris à un commun
+ * reste sous chaque fête.
+ */
+function dropRepeated(found: readonly FoundReading[]): readonly FoundReading[] {
+  const formularies = new Set(found.map(({ reading: [file] }) => file));
+  const first = new Map<string, string>();
+  return found.filter(({ reading: [file], source }) => {
+    if (source === file || !/^(?:Tempora|Sancti)\//u.test(source)) return true;
+    if (formularies.has(source)) return false;
+    if (!first.has(source)) first.set(source, file);
+    return first.get(source) === file;
+  });
+}
+
+function groupByChapter(found: readonly FoundReading[]): MassReadings {
+  const chapters = new Map<string, Map<string, MassReading>>();
+  for (const { chapter, reading } of found) {
+    chapters.set(chapter, (chapters.get(chapter) ?? new Map()).set(reading.join('|'), reading));
+  }
+  return new Map([...chapters].map(([key, readings]) => [key, [...readings.values()]]));
+}
+
 /** @param path Base publique de contenu (`content/build/public.sqlite`). */
 export function listMassReadings(path: string): MassReadings {
   const database = openContentDatabase(path);
   try {
     const [data, texts] = [readCalendarData(database.rows), createTextLookup(database.rows)];
     const settings = parseEngineSettings({});
-    const readings = new Map<string, Map<string, MassReading>>();
+    const found = new Map<string, FoundReading>();
     for (const date of listDays()) {
       const plan = planMass(date, data, settings);
       for (const { massNumber, file } of plan.masses) {
         if (file === null) continue;
-        for (const { part, text } of listParts(composeMass(plan, massNumber, data, texts, settings))) {
+        const mass = { ...composeMass(plan, massNumber, data, texts, settings), file };
+        for (const { part, text, source } of listParts(mass)) {
           for (const { book, chapter, verse, lastVerse } of listReferences(text)) {
-            const key = `${book} ${chapter}`;
             const reading: MassReading = [file, part, verse, lastVerse];
-            readings.set(key, (readings.get(key) ?? new Map()).set(reading.join('|'), reading));
+            const place = `${book} ${chapter}`;
+            found.set([place, ...reading].join('|'), { chapter: place, reading, source });
           }
         }
       }
     }
-    return new Map([...readings].map(([key, found]) => [key, [...found.values()]]));
+    return groupByChapter(dropRepeated([...found.values()]));
   } finally {
     database.close();
   }

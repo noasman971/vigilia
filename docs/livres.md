@@ -69,6 +69,82 @@ une partie « Livres ». Code : `src/books/search-books.ts` (la recherche), `boo
 - **Le retour ramène à la liste**, à la même place. Regarder un passage trouvé ne déplace pas « Vous en êtes là » dans un livre commencé ; passer au
   chapitre suivant, si.
 
+### Renvois entre la Bible, la messe et les livres
+
+Depuis le 31 décembre 2026. **Un renvoi n'existe que si une source le dit** : une référence écrite dans le missel latin ou dans un livre. Rien par ressemblance,
+rien de mémoire. Une référence qui ne se lit pas avec certitude reste telle quelle dans le texte.
+
+| Où | Ce qui s'ouvre |
+|---|---|
+| Sous un chapitre de la Bible, « Lu à la messe » | Les messes de 1962 qui le lisent ou le chantent, et leur prochain jour ; la messe de ce jour |
+| Sous un chapitre de la Bible, « Chez les Pères » | Les livres qui le commentent, puis ceux qui le citent ; le livre, au passage |
+| La référence au-dessus d'un texte de la messe | La Bible, au premier verset |
+| Une référence écrite dans un livre, en rouge | La Bible, au verset. Avec un lecteur d'écran, elle a sa ligne sous la phrase |
+| Le titre d'une homélie sur saint Matthieu, souligné | Le passage qu'il donne |
+| « L'évangile du jour », « Lire un Père sur cet évangile » | L'homélie dont le titre donne ces versets |
+| Un extrait de la Chaîne d'or, l'œuvre soulignée | Cette œuvre, si elle est dans l'app. Un nom de Père seul n'ouvre rien |
+
+**Rien à montrer, rien d'affiché** : sans la base des livres, aucun de ces liens n'existe, sauf celui de la messe vers la Bible.
+
+**Construction** (`content-builder/src/links/`), à la fin de `contenu:bibliotheque` : des tables `links/…` dans la base des livres, des adresses seulement
+(types : `content-schema/src/link-documents.ts`). `verifier-droits` refuse une table qui aurait une phrase, ou un renvoi vers un livre absent de la base : un
+livre `a_clarifier` n'a donc aucun renvoi dans l'app publique. La commande donne le compte, livre par livre.
+
+- **Numéros** : ceux de la Vulgate, dans le missel comme dans les livres. L'app les traduit par `chapter-match.ts` (psaumes, Joël, Malachie). `src/links/`.
+- **Messes** : composées par le moteur, jour après jour, de 2026 à 2053, et non lues fichier par fichier : seules y sont celles que le missel dit vraiment, avec
+  leurs textes pris à un commun. Une férie qui redit la messe du dimanche ne se répète pas. Le prochain jour se cherche sur le téléphone, dans l'année qui vient.
+- **Contrôle des références d'un livre** (`check-reference.ts`) : ces vieilles éditions se trompent souvent de numéro (« Matth. II, 18 » pour « XI, 18 »). Les
+  mots rares de la phrase citée sont cherchés autour du verset, dans nos trois Bibles. Pas un n'y est, ou presque tous sont ailleurs : la référence est écartée.
+  Le contrôle ne fait qu'écarter ; il ne corrige pas un numéro, et ne crée jamais un lien.
+- **Homélies** (`commented-passage.ts`) : le passage du titre, « Ch. V, 1, jusqu'au verset 17 ». « Jusqu'au » s'arrête juste avant. Trois titres que l'ouverture
+  de l'homélie contredit sont écartés (XXXVIII, XLV, LIII), et la fin d'un quatrième (LXXXIX).
+- **Chaîne d'or** (`named-work.ts`, `named-chapter.ts`) : ses numéros viennent d'autres éditions. Quand un autre chapitre ressemble bien plus à l'extrait, ou quand
+  l'homélie nommée commente d'autres versets, l'extrait n'ouvre que la table du livre.
+
+Compte du 31 décembre 2026 :
+
+| Livre | Trouvées | Reliées | Sans livre sûr | Hors de la Bible | Mal numérotées |
+|---|---|---|---|---|---|
+| *Les Catéchèses* (public) | 1 511 | 1 323 | 176 | 5 | 7 |
+| *Homélies sur l'Hexaéméron* (public) | 83 | 80 | 2 | 0 | 1 |
+| *Vie de saint Antoine* (essai) | 93 | 91 | 1 | 0 | 1 |
+| *Du sacerdoce* (essai) | 92 | 90 | 1 | 0 | 1 |
+| *De la Trinité* (essai) | 801 | 683 | 59 | 4 | 55 |
+| *Homélies sur saint Matthieu* (essai) | 1 051 | 809 | 46 | 34 | 162 |
+
+Les autres livres n'écrivent aucune référence. À quoi s'ajoutent 85 titres d'homélies (essai), 349 extraits de la Chaîne d'or (73 dans l'app publique) et
+3 353 lectures de 380 messes.
+
+**Ce qui reste faux** : le livre imprimé se trompe parfois sans que rien ne le montre (une allusion sans citation). Au dernier tirage, 2 références sur 50 dans
+tous les livres, 1 sur 50 dans les livres publics (*Hexaéméron*, IV : Isaïe 40, 20 pour 40, 22). Le lien va alors où le livre le dit.
+
+**Formes lues**, sans les points ni les virgules ; chapitres en chiffres romains ou arabes :
+
+| Livre | Écrit |
+|---|---|
+| Genèse | Gen, Genes, Genès, Genèse, Gn |
+| Exode, Lévitique, Nombres, Deutéronome | Exod, Ex, Exode ; Levit, Lev, Lévit ; Num, Nomb ; Deut, Deuter |
+| Josué | Josue, Jos |
+| Livres des Rois, à la Vulgate | 1 Reg, I Rois, 1 Rois ; 2 Reg, II Rois ; 3 Reg, III Rois ; 4 Reg, IV Rois, 4. Rois |
+| Chroniques, Néhémie | 2 Paral, II Par ; 2 Esdr |
+| Job, Psaumes, Proverbes | Job, Jb ; Ps, Psal, Psalm ; Prov, Proverb, Pr |
+| Ecclésiaste, Cantique, Sagesse, Ecclésiastique | Eccle, Ecclé ; Cant ; Sag, Sap ; Eccli, Sirach |
+| Isaïe, Jérémie, Lamentations, Baruch | Isaï, Isaïe, Is, Isa ; Jérém, Jerem, Jér, Jer ; Lament ; Bar, Baruch |
+| Ézéchiel, Daniel | Ezéch, Ezech, Ezéchiel ; Dan, Daniel, Dn |
+| Petits prophètes | Osée, Osee ; Joël ; Amos, Am ; Jon, Jonas ; Mich ; Nahum ; Habac, Ha ; Soph ; Agg ; Zach, Zachar ; Malach, Mal |
+| Évangiles | Matth, Matt, Mt, Math ; Marc, Mc ; Luc, Lc ; Jean, Joh, Jn |
+| Actes, Romains | Act, Ac ; Rom, Rm |
+| Corinthiens (I ou 1, II ou 2) | Cor, Co, Corinth |
+| Galates, Éphésiens, Philippiens, Colossiens | Gal, Galat ; Eph, Ephes, Ephés, Ep ; Philipp, Phil, Philip, Ph ; Coloss, Col, Colos |
+| Thessaloniciens, Timothée (I ou 1, II ou 2) | Thess, Thes, Thessal, Th ; Tim, Timot, Timoth |
+| Tite, Hébreux, saint Jacques | Tit, Tt ; Heb, Hebr, Hébr, Héb ; Jac, Jacq, Jacques, Jc |
+| Saint Pierre, saint Jean (I ou 1, II ou 2) | Petr, Pet, Pierre ; Jean, Joh, Joan, Johan |
+| Apocalypse | Apoc, Apocal |
+
+**Rangées à part, jamais reliées** : « Ibid. », « Ib. », « Id. » (259) ; « Eccl. », « Eccles. » (14), l'Ecclésiaste ou l'Ecclésiastique ; « Cor. », « Tim. »,
+« Petr. », « Pierre », « Paralip. » sans numéro (11) ; « Jud. » (1), les Juges ou saint Jude. De même un chapitre sans son livre, « (V, 3) » (64 parenthèses),
+une faute du nom (« LucII », « Phi. I », « I cor. », « P. CXVIII »), un quatrième livre d'Esdras, et les renvois d'un livre à lui-même (« Catéch. VI »).
+
 ## Le format d'un livre
 
 Trois sortes de documents, dans la base des livres. Types : `packages/content-schema/src/book-documents.ts`.

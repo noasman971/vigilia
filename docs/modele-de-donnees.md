@@ -666,7 +666,7 @@ Seconde base, à part ([architecture.md](architecture.md), « La bibliothèque �
 | Privée | `content/private/bibliotheque.sqlite` | `npm run contenu:bibliotheque -- --prive` | Toutes les sources, et les textes du propriétaire (`content/private/bibles`, `chapelets`). **Jamais diffusée** |
 
 **Les livres à lire** ont leur base, au même schéma, écrite par les mêmes commandes : `livres.sqlite`, à côté de chacune. Elle n'a que les
-documents `books`, `book/…` et son document `sources` ; ses pages font 512 octets ([livres.md](livres.md), « Une base à part »).
+documents `books`, `book/…`, les tables de renvois `links/…` (des adresses, d'aucune source) et son document `sources` ; ses pages font 512 octets ([livres.md](livres.md), « Une base à part »).
 
 Une seule construction pour les deux versions (`src/library/library-assembly.ts` du constructeur). Les textes viennent de deux dossiers, un
 sous-dossier par source : `content/bibliotheque/<id>/`, dans le dépôt, pour les sources que le propriétaire y a admises, et

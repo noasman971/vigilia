@@ -254,6 +254,8 @@ avant qu'il soit prêt.
 - L'onglet ouvre le dernier chapitre lu ; la première fois, le premier chapitre de S. Jean.
 - **Changer de passage** : le nom du chapitre, en haut, ouvre les livres et leurs chapitres. En bas de page, le chapitre d'avant et
   celui d'après.
+- **« Lu à la messe » et « Chez les Pères »**, au bas d'un chapitre : les messes qui le lisent, avec leur prochain jour, et les livres qui le citent. Rien à montrer,
+  rien d'affiché ([livres.md](livres.md), « Renvois »).
 - **Changer de Bible** : son nom, en haut, à côté du chapitre. On peut en lire deux ensemble : chaque verset, puis le même dans l'autre.
 - **Introduction du livre** : un mot sous le titre du chapitre, quand un commentateur en a écrit une.
 - **Commentaires** : une petite icône rouge suit le dernier verset de chaque passage commenté. La toucher ouvre la feuille : la

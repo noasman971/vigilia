@@ -24,6 +24,7 @@ import { PictureFigure } from '../../ui/picture-cards';
 import { Row, RowGroup } from '../../ui/rows';
 import { Screen } from '../../ui/screen';
 import { Touchable } from '../../ui/touchable';
+import { ChapterLinks } from '../links/chapter-links';
 import { linkToIntroduction } from './bible-address';
 import { listHighlights, listNotes, type VerseLayout } from './bible-notes';
 import type { SamePlaces } from './chapter-match';
@@ -149,6 +150,7 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
           {isWhole && second !== null && !second.isVerseByVerse && (
             <SecondChapters opening={opening} second={second} />
           )}
+          {isWhole && <ChapterLinks opening={opening} />}
           {isWhole && <Neighbours opening={opening} onOpen={onOpen} />}
         </ScrollView>
         {isChoosing && (
