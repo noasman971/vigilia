@@ -320,7 +320,10 @@ Si l'app a les églises. Règles et sources : [eglises.md](eglises.md).
 - **Aucun lieu de la FSSPX** : ni liste, ni carte, ni recherche, ni proposition (choix du propriétaire).
 - La page d'une église : l'itinéraire, son site, les prochaines confessions, les horaires habituels, d'où ils viennent, et
   « Vérifiez avant de partir ».
-- Les horaires changés viennent de Confessio, une fois par jour ; une mise à jour coupée reprend à l'ouverture suivante. Hors ligne,
+- **Une église dont seul le site parle des confessions** : ses heures si l'app a su les lire avec certitude, avec le jour ; sinon « Les
+  confessions sont annoncées sur le site de la paroisse », et le lien de la page.
+- **« Signaler une erreur d'horaire »** prépare un courriel : ce qui ne va pas, les bonnes heures, où on les a vues. L'app n'envoie rien.
+- Les horaires changés viennent de Confessio et de nos relevés, une fois par jour ; une mise à jour coupée reprend à l'ouverture suivante. Hors ligne,
   l'app garde ceux qu'elle a.
 
 ## Moi

@@ -1,4 +1,4 @@
-/** Seul fichier de l'app qui parle à un serveur : l'API publique de Confessio, en lecture. */
+/** Seul fichier de l'app qui parle à un serveur, en lecture : l'API publique de Confessio, et nos horaires des paroisses. */
 
 const PATIENCE_MS = 15_000;
 /** Une page plus grosse n'est pas un horaire. */
@@ -9,7 +9,7 @@ const MOST_LETTERS = 3_000_000;
  * @param signal Arrêt demandé : l'écran s'est fermé.
  * @returns `null` : hors ligne, erreur, trop long, trop gros ou arrêté.
  */
-export async function askConfessio(address: string, signal: AbortSignal): Promise<string | null> {
+export async function askTimes(address: string, signal: AbortSignal): Promise<string | null> {
   if (signal.aborted) return null;
   const own = new AbortController();
   const stop = () => own.abort();

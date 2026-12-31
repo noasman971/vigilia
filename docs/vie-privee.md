@@ -8,7 +8,7 @@ La pratique religieuse est une donnée sensible (RGPD, article 9). D'où les pri
 
 ## Ce qui existe
 
-Tout reste sur le téléphone. L'app n'appelle qu'un serveur, celui des horaires de Confessio, et ne lui dit rien de la
+Tout reste sur le téléphone. L'app n'appelle que deux serveurs, pour les horaires des églises, et ne leur dit rien de la
 personne (« Horaires des églises »). Une exception, à régler avant tout build iOS : la sauvegarde iCloud. Et un essai à faire avant de diffuser un build Android : le transfert direct entre téléphones (tableau).
 
 | Point | État |
@@ -26,16 +26,17 @@ personne (« Horaires des églises »). Une exception, à régler avant tout bui
 | Détail d'une erreur | Texte technique à copier soi-même, sans rien de la prière |
 | Journal du téléphone | Les avertissements de l'app y vont (`console.warn`). Leur texte ne nomme ni le jour ni la messe |
 | Position | Demandée à la première ouverture d'une messe, pour nommer l'évêque du lieu ([Diocèses](dioceses.md)), ou de « Où se confesser », ou par « Autour de moi » ([Églises](eglises.md)) et « Selon ma position » ; jamais au lancement ni en arrière-plan. Après un refus, l'app ne la redemande pas d'elle-même. Permise, elle se relit à l'ouverture d'une messe, et une réponse sert trente minutes ; l'app n'en garde alors que le diocèse. Elle ne quitte pas le téléphone : les églises et les limites des diocèses sont dans la bibliothèque, et l'app y cherche elle-même. Android et iOS peuvent la calculer par leurs propres services |
-| Horaires des églises | Derniers horaires reçus de Confessio, sous `churches-update.v1` : des églises et des heures, rien de la personne. Dans la base des préférences, hors de la sauvegarde ; « Effacer mes données » les ôte |
+| Horaires des églises | Derniers horaires reçus de Confessio (`churches-update.v1`) et de nos relevés des sites des paroisses (`parish-times.v1`) : des églises et des heures, rien de la personne. Dans la base des préférences, hors de la sauvegarde ; « Effacer mes données » les ôte |
+| Signalement d'un horaire | « Signaler une erreur d'horaire » prépare un courriel dans l'app de courriel du téléphone : l'église, ce que l'app en montre, ce que la personne écrit. L'app n'envoie rien et n'en garde rien ; la personne le relit et l'envoie, et son adresse s'y voit : la feuille le dit. Ni position, ni date de confession, ni identifiant du téléphone |
 | Presse-papiers | L'app y écrit le verset que la personne copie, et ne le lit jamais |
-| Services externes | L'API publique de Confessio (`confessio.fr`), une fois par jour, et seulement si la personne ouvre « Où se confesser » ; interrompue, la demande reprend à l'ouverture suivante. Elle ne porte que la date des derniers horaires connus : ni position, ni ville, ni église, ni identifiant, ni cookie. Confessio voit l'adresse IP, comme tout site. Rien d'autre : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
+| Services externes | L'API publique de Confessio (`confessio.fr`), une fois par jour, et seulement si la personne ouvre « Où se confesser » ; interrompue, la demande reprend à l'ouverture suivante. Elle ne porte que la date des derniers horaires connus : ni position, ni ville, ni église, ni identifiant, ni cookie. Confessio voit l'adresse IP, comme tout site. Au même moment, et une fois par jour aussi, le fichier des horaires des paroisses, sur GitHub (`github.com`) : le même pour tous, sans rien dans la demande ; GitHub voit l'adresse IP. Dans l'app d'essai seulement : la version publique n'a pas ce relevé. Rien d'autre : ni `expo-updates`, ni projet EAS, ni analyse d'audience |
 | Permissions Android | `ACCESS_COARSE_LOCATION` et `ACCESS_FINE_LOCATION` pour trouver le diocèse et l'église la plus proche, `POST_NOTIFICATIONS` pour le rappel de confession : la question ne vient qu'à ce moment-là. `RECEIVE_BOOT_COMPLETED` repose les rappels après un redémarrage. `app.json` bloque celles de Firebase et des pastilles (ADR 0012, section 8). `INTERNET`, et `VIBRATE` pour le chapelet (phase 6) : accordée sans question, elle ne donne accès à aucune donnée. `app.json` bloque `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` et `SYSTEM_ALERT_WINDOW`, que le modèle natif d'Expo ajoute par défaut |
 | Sauvegarde Android | Coupée : `android.allowBackup` vaut `false` dans `app.json` (Expo la met à `true` sinon). Les données de l'app ne partent pas vers Google Drive |
 | Transfert direct entre téléphones Android | Sous Android 12 et suivants, `allowBackup` ne l'empêche pas (lu dans le code d'Android 14 ; sa documentation dit « certains fabricants »). L'app pose donc ses propres règles, qui excluent toutes ses données, en ligne et vers un autre téléphone (`apps/mobile/plugins/with-no-data-transfer.ts`). **Codé, pas essayé sur un téléphone** ([ADR 0013](decisions/0013-carnet-de-confession.md), lot T, essai E9) |
 | Sauvegarde iOS | **Pas coupée** : la base des préférences est dans Documents, que la sauvegarde iCloud copie (lu dans `expo-sqlite`, pas testé). Réglages, noms, places de lecture, intentions, jours de prière, notes de la Bible, lectio, lieu choisi et réglage du rappel de confession partiraient donc dans iCloud. Le coffre de l'examen et du cahier est au même endroit : il partirait chiffré, sans sa clé, qui reste sur cet iPhone (voir la limite notée plus bas pour un iPhone sans code). **À régler avant tout build iOS** : exclure ce dossier de la sauvegarde (aucun module Expo installé ne l'offre), ou changer la phrase « Tout reste sur ce téléphone. » sur iOS. Pas de déplacement dans le cache : iOS peut l'effacer |
 | Vérification du manifeste final | Relu le 25 décembre 2026 après `expo prebuild`, dans une copie : `allowBackup` à `false`, règles de transfert posées, `INTERNET` et `VIBRATE` seules, les trois permissions bloquées marquées à retirer. **Reste à relire** : celui du build, où Gradle ajoute les manifestes des bibliothèques |
 
-`INTERNET` reste nécessaire : horaires de Confessio, et Metro en développement ; plus tard, audio à la demande et mises à jour.
+`INTERNET` reste nécessaire : horaires des églises, et Metro en développement ; plus tard, audio à la demande et mises à jour.
 Les permissions bloquées et `allowBackup` ne s'appliquent qu'aux builds, pas à Expo Go.
 
 ## Phase 6 : décidé, codé en partie
@@ -81,7 +82,7 @@ app ; sur iOS, il part par la feuille de partage.
 - Dedans : réglages, diocèse, noms du pape et de l'évêque, rappels, neuvaines ; depuis le 26 décembre 2026, tout « Moi » (prénom, image,
   favoris, intentions, jours de prière) et toute la Bible (version, dernier chapitre, surlignages, signets, notes) ; depuis le
   28 décembre 2026, la lectio divina et ses notes, le commentaire choisi, le rappel de confession et le lieu d'où l'on cherche une
-  église. Dehors : la place dans la messe, dans l'office et dans le chapelet. Dehors aussi, les horaires reçus de Confessio.
+  église. Dehors : la place dans la messe, dans l'office et dans le chapelet. Dehors aussi, les horaires reçus des églises.
 - **L'examen, le cahier et la date de la dernière confession n'y sont pas**, sauf si la personne le demande : « Y mettre aussi mon
   examen et mon cahier », dans Réglages, sur « Non » à chaque ouverture. Ils sont alors en clair dans le fichier, et l'écran le dit
   avant : qui ouvre le fichier peut les lire. Restaurés, ils retournent dans le coffre. Un fichier qui ne les a pas laisse ceux du

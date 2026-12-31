@@ -30,6 +30,7 @@ const KEPT_DATA: Readonly<Record<string, string>> = {
   'diary.v1': 'Lectio et rappel de confession',
   'vault-erasure.v1': 'Examen et cahier',
   'churches-update.v1': 'Horaires des églises',
+  'parish-times.v1': 'Horaires des églises',
 };
 
 /** Mots de « Effacer mes données » pour chaque clé : effacer une donnée sans la nommer la ferait perdre par surprise. */
@@ -49,6 +50,7 @@ const ERASED_WORDS: Readonly<Record<string, readonly string[]>> = {
     'le lieu d’où vous cherchez une église',
   ],
   'churches-update.v1': ['les horaires de confession mis à jour'],
+  'parish-times.v1': ['les horaires de confession mis à jour'],
   // Ce que garde le coffre.
   'vault-erasure.v1': ['votre examen', 'votre cahier', 'la date de votre dernière confession'],
 };

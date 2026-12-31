@@ -266,6 +266,12 @@ export const isOld = ({ rules, verified }: Church, today: string): boolean =>
 export const writeVerified = ({ verified }: Church): string =>
   verified ? `Horaire vérifié le ${writeDate(verified)}` : 'Date de vérification inconnue';
 
+/** « Horaire lu sur le site de la paroisse le 3 janvier 2027 ». */
+const writeRead = ({ source, isCorrected, verified = '' }: Church): string | null => {
+  if (isCorrected) return `Horaire corrigé le ${writeDate(verified)}, après un signalement`;
+  return source === 'p' ? `Horaire lu sur le site de la paroisse le ${writeDate(verified)}` : null;
+};
+
 /** Jour du relevé de Montréal, fait à la main. */
 const HAND_DATE = '2026-12-23';
 
@@ -276,7 +282,7 @@ const HAND_DATE = '2026-12-23';
 export function writeSurveyDate(church: Church, timesDate: string): string {
   if (church.source === 'c') return timesDate === '' ? '' : `Horaire de Confessio au ${writeDate(timesDate)}`;
   if (church.source === 'm') return `Horaire relevé à la main le ${writeDate(HAND_DATE)}`;
-  return church.rules === undefined ? '' : writeVerified(church);
+  return church.rules === undefined ? '' : (writeRead(church) ?? writeVerified(church));
 }
 
 /** Jours où un horaire ordinaire ne vaut plus guère. */

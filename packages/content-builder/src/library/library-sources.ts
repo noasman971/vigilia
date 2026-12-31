@@ -77,6 +77,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'eglises-confessio', brings: 'les églises de Confessio' },
   { id: 'eglises-localmass', brings: 'les églises de LocalMass' },
   { id: 'eglises-ember', brings: 'les églises d’Ember' },
+  { id: 'eglises-paroisses', brings: 'les confessions lues sur les sites des paroisses' },
   { id: 'dioceses-openstreetmap', brings: 'les limites des diocèses' },
   { id: 'eveques', brings: 'les évêques des diocèses' },
   { id: 'villes-de-france', brings: 'la liste des villes de France' },

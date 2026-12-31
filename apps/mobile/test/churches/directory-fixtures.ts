@@ -119,7 +119,7 @@ export function makeLibrary(sources: Sources): Library {
 }
 
 export function openChurches(sources: Sources, update: ConfessioUpdate | null = null): ChurchDirectory {
-  const directory = readChurchDirectory(makeLibrary(sources), update);
+  const directory = readChurchDirectory(makeLibrary(sources), { confessio: update, parishes: null });
   if (directory === null) throw new Error('Annuaire vide.');
   return directory;
 }

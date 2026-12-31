@@ -1,0 +1,13 @@
+{
+  "id": "eglises-paroisses",
+  "name": "Confessions annoncées par les paroisses",
+  "authors": ["Vigilia, d'après les sites des paroisses"],
+  "edition": "2 237 églises du monde, relevé du 31 décembre 2026 : 275 avec un horaire lu, 1 962 avec la page qui l'annonce.",
+  "url": "https://github.com/noasman971/vigilia/blob/main/docs/eglises.md",
+  "license": "Horaires : des faits, lus sur la page publique de chaque paroisse, avec un lien vers elle. Noms, adresses et sites : annuaire d'Ember, mention demandée « Mass times from Ember » ; sites qui y manquent : © les contributeurs d'OpenStreetMap, ODbL 1.0.",
+  "rightsStatus": "a_clarifier",
+  "proof": "Chaque horaire garde l'adresse de sa page et le jour de sa lecture. Le robots.txt de chaque site est respecté, et une paroisse qui refuse est ôtée. Pour les noms et adresses : voir la fiche eglises-ember.",
+  "digitalFile": "Relevé de « npm run horaires -w @vigilia/parish-times ». Textes : content/private/bibliotheque/eglises-paroisses/, hors du dépôt. Le fichier public du jour n'a ni nom ni adresse d'église.",
+  "toProve": "La même chose que pour eglises-ember : que l'annuaire peut être redonné.",
+  "note": "Aucun nom de personne, téléphone ni courriel n'est gardé."
+}

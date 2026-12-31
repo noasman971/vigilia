@@ -5,12 +5,14 @@ import type { Place } from '../../churches/church-types';
 import { useDiary } from '../../companion/use-diary';
 import { useLibrary } from '../../library/library-context';
 import { useConfessioUpdate } from './confessio-updates';
+import { useParishUpdate } from './parish-updates';
 
 /** Annuaire des églises, avec les derniers horaires reçus ; `null` si la bibliothèque n'en a pas. */
 export function useChurchDirectory() {
   const library = useLibrary();
-  const update = useConfessioUpdate(library);
-  return useMemo(() => readChurchDirectory(library, update), [library, update]);
+  const confessio = useConfessioUpdate(library);
+  const parishes = useParishUpdate(library);
+  return useMemo(() => readChurchDirectory(library, { confessio, parishes }), [library, confessio, parishes]);
 }
 
 /** Lieu d'où l'on cherche : la position du téléphone ou une ville choisie. `null` : aucun, et l'app n'en suppose pas. */

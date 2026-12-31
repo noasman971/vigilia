@@ -5,9 +5,9 @@
 import { foldName, measureDistance, type Point } from './church-geometry.ts';
 import type { Box, Church, ChurchSource } from './church-types.ts';
 
-const RANKS: Readonly<Record<ChurchSource, number>> = { m: 0, c: 1, l: 2, e: 3, i: 4, o: 6 };
-/** Une église de Confessio sans horaire passe après l'annuaire qui en a un. */
-const SILENT_RANK = 5;
+const RANKS: Readonly<Record<ChurchSource, number>> = { m: 0, c: 1, p: 2, l: 3, e: 4, i: 5, o: 8 };
+/** Une église sans horaire passe après l'annuaire qui en a un ; d'abord celle dont le site annonce les confessions. */
+const SILENT_RANKS: Partial<Record<ChurchSource, number>> = { p: 6, c: 7 };
 /** Deux fiches d'une même église : à moins de 90 m, ou de 500 m avec un mot du nom en commun. */
 const SAME = { near: 0.09, named: 0.5, wordLength: 4 } as const;
 /**
@@ -29,8 +29,8 @@ const COMMON_WORDS = new Set(
   ).split(' '),
 );
 
-const readRank = ({ source, sentences = [], dates = [] }: Church): number =>
-  source === 'c' && sentences.length + dates.length === 0 ? SILENT_RANK : RANKS[source];
+const readRank = ({ source, sentences = [], dates = [], rules = [] }: Church): number =>
+  (sentences.length + dates.length + rules.length === 0 ? SILENT_RANKS[source] : undefined) ?? RANKS[source];
 
 const listOwnWords = (name: string): string[] =>
   foldName(name)

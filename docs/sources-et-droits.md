@@ -280,6 +280,7 @@ dans la bibliothèque d'essai seulement (`-- --prive`).
 | `peres-duyck` | La Chaîne d'or, version revue par Charles Duyck | `a_clarifier` | L'accord de Charles Duyck, ou de ses ayants droit |
 | `eglises-montreal` | Quatre églises de Montréal | `a_clarifier` | Les heures, à relever sur les sites des paroisses |
 | `eglises-ember` | Horaires d'Ember | `a_clarifier` | D'où vient l'annuaire, et si une copie figée est permise ; noms de personnes à régler. Les adresses électroniques sont ôtées à l'assemblage |
+| `eglises-paroisses` | Confessions lues sur les sites des paroisses ([eglises.md](eglises.md)) | `a_clarifier` | Comme `eglises-ember`, d'où viennent les noms et les adresses des églises |
 | `villes-de-france` | Villes de France, pour chercher une église | `a_clarifier` | D'où vient cette liste |
 
 - **Scriptura** (relu à la source le 29 décembre 2026, page mise à jour le 6) : « Reprendre les textes, par les EPUB, l’API publique ou le

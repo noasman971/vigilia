@@ -25,8 +25,8 @@ const mockPhone = {
 jest.mock('../src/screens/churches/position-permission', () => ({
   readPositionPermission: () => Promise.resolve(mockPhone.permission),
 }));
-jest.mock('../src/screens/churches/confessio-port', () => ({
-  askConfessio: (address: string) => mockPhone.ask(address),
+jest.mock('../src/screens/churches/times-port', () => ({
+  askTimes: (address: string) => mockPhone.ask(address),
 }));
 
 /** Relevé du 23 décembre 2026, jour de ces tests. */

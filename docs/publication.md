@@ -71,6 +71,7 @@ Rien n'est publié ni soumis sans l'accord explicite du propriétaire.
       il change, et à chaque montée du SDK.
 - [ ] **Coffre essayé sur de vrais téléphones** : iPhone avec et sans code, nouvel iPhone, effacement ; et, avant tout build Android diffusé,
       les huit essais de l'ADR 0013 sur au moins un vrai téléphone Android.
+- [ ] **Horaires des paroisses** : l'app lit un fichier sur GitHub, qui voit l'adresse IP. À dire aux mêmes endroits que Confessio.
 - [ ] **Horaires de Confessio** : l'app appelle `confessio.fr`, qui voit l'adresse IP. À dire dans la page de confidentialité et dans les
       formulaires des stores.
 - [ ] **Firebase**, venu avec `expo-notifications` : capture du réseau faite, choix confirmé par le propriétaire
