@@ -15,6 +15,7 @@ import {
 import type { Church, ChurchSource, Slot } from '../../churches/church-types';
 import { foldName } from '../../churches/church-geometry';
 import { describeRite } from '../../churches/communities';
+import { writeEmberPage } from '../../churches/parish-times';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -27,13 +28,16 @@ import { PillButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { countWords } from '../confession/fault-words';
 import { CreditLink, MAP_COPYRIGHT } from './church-credits';
-import { ASK_THERE } from './church-list';
+import { ASK_THERE, ON_SITE } from './church-list';
+import { ReportTimes } from './report-times';
 import { RouteButton } from './route-button';
+import { isOurs } from './times-report';
 import { useChurchDirectory, useMinute } from './use-churches';
 
 const SOURCE_NAMES: Readonly<Record<ChurchSource, string>> = {
   m: 'relevé à la main',
   c: 'Confessio',
+  p: 'le site de la paroisse',
   l: 'LocalMass',
   e: 'Ember',
   i: 'Ember',
@@ -106,10 +110,11 @@ function ChurchPage({ church, directory }: ChurchPageProps) {
         </NoticeCard>
       )}
       {source !== 'o' && (indication === undefined || slots.length > 0) && (
-        <ComingSlots slots={slots} today={now.date} emptyWords={isSilent ? ASK_THERE : NO_DATE} />
+        <ComingSlots slots={slots} today={now.date} emptyWords={describeAbsence(church, isSilent)} />
       )}
       <UsualHours church={church} />
       <CheckNotice {...{ church, isSilent }} today={now.date} timesDate={directory.timesDate} />
+      {isOurs(church) && <ReportTimes church={church} />}
       {others.length > 0 && (
         <View style={styles.others}>
           <RowGroup>
@@ -131,9 +136,16 @@ function ChurchPage({ church, directory }: ChurchPageProps) {
   );
 }
 
+/** Pourquoi aucune heure ne vient. */
+function describeAbsence({ source, isCorrected }: Church, isSilent: boolean): string {
+  if (!isSilent) return NO_DATE;
+  return source === 'p' && !isCorrected ? ON_SITE : ASK_THERE;
+}
+
 /** Ce que donne la fiche d'un autre relevé. */
-function nameOther({ source, indication }: Church): string {
+function nameOther({ source, indication, rules }: Church): string {
   if (source === 'o') return 'Une fiche de la messe traditionnelle';
+  if (source === 'p' && rules === undefined) return 'Le site de la paroisse les annonce';
   return indication === undefined
     ? 'Un autre horaire de confession est connu'
     : 'Une autre indication est connue';
@@ -259,6 +271,14 @@ type CheckNoticeProps = {
   readonly timesDate: string;
 };
 
+/** Ce que l'app a lu sur le site d'une paroisse. */
+function describeReading(church: Church, isSilent: boolean): string {
+  const date = writeDate(church.verified ?? '');
+  if (!isSilent) return writeSurveyDate(church, '');
+  if (church.isCorrected) return `Plus d’horaire connu depuis un signalement, le ${date}`;
+  return `Le site de la paroisse parle des confessions, au ${date} : l’app n’a pas su en lire les heures avec certitude`;
+}
+
 /** « Vérifiez avant de partir » : l'âge de l'horaire, sa source, et où le corriger. */
 function CheckNotice({ church, today, isSilent, timesDate }: CheckNoticeProps) {
   const { source, page = '', indication, sentences = [] } = church;
@@ -298,6 +318,15 @@ function CheckNotice({ church, today, isSilent, timesDate }: CheckNoticeProps) {
           <CreditLink address={MAP_COPYRIGHT.address}>{`Lieu : ${MAP_COPYRIGHT.words}`}</CreditLink>
           <CreditLink address={`https://www.openstreetmap.org/${page}`}>
             Voir ou corriger sur OpenStreetMap
+          </CreditLink>
+        </>
+      )}
+      {source === 'p' && (
+        <>
+          {words(`${age}${describeReading(church, isSilent)}.`)}
+          {church.url !== '' && <CreditLink address={church.url}>Voir la page de la paroisse</CreditLink>}
+          <CreditLink address={`https://ember.dpgu.me/${writeEmberPage(page)}`}>
+            Mass times from Ember
           </CreditLink>
         </>
       )}

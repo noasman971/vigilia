@@ -763,7 +763,7 @@ Détail des champs : `packages/content-schema/README.md`. Fiches actuelles :
   (`bible-notes.v2`, qui reprend `bible-notes.v1`). La sauvegarde porte les réglages, les rappels, les neuvaines,
   `personal.v1` et `bible-notes.v2` (`apps/mobile/src/backup`) ; un fichier d'avant le 26 décembre 2026 n'a pas ces deux-là.
 - **Lectio, examen, cahier, églises** (28 décembre 2026) : `diary.v1` (lectio, commentaire choisi, rappel de confession, lieu d'où l'on
-  cherche), et `churches-update.v1` (derniers horaires reçus de Confessio). L'examen, le cahier et la date de confession vont dans le
+  cherche), et `churches-update.v1` (derniers horaires reçus de Confessio) et `parish-times.v1` (ceux des sites des paroisses). L'examen, le cahier et la date de confession vont dans le
   coffre chiffré de l'ADR 0013 ; là où l'app n'a pas de quoi garder sa clé (Android sans `device-guard`), ils restent dans `diary.v1`. `vault-erasure.v1`
   retient un effacement du coffre à finir. Ce que la sauvegarde en prend : `docs/vie-privee.md`.
 - **Notes liées aux textes liturgiques, carnet** : autre base SQLite, avec migrations testées depuis chaque version

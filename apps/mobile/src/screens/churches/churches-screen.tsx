@@ -12,6 +12,7 @@ import { SPACE } from '../../theme/tokens';
 import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { Row, RowGroup } from '../../ui/rows';
 import { useConfessioRefresh } from './confessio-updates';
+import { useParishRefresh } from './parish-updates';
 import { locateMe } from './locate-me';
 import { MapAndList } from './map-and-list';
 import { NearestChurchCard } from './next-confession-card';
@@ -41,6 +42,7 @@ function Churches({ library, directory }: ChurchesProps) {
   const place = useChurchPlace();
   const search = useOpeningPosition(place);
   useConfessioRefresh(library);
+  useParishRefresh(library);
   const [typed, setTyped] = useState('');
   const answers = useMemo(
     () => searchPlaces(library, directory, typed, place),

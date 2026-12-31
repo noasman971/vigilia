@@ -2,9 +2,9 @@
 
 /**
  * Relevé d'où vient une église : à la main (`m`), Confessio (`c`), LocalMass (`l`), Ember (`e`), Ember sans heure fixe
- * (`i`), OpenStreetMap (`o`, lieux de la messe traditionnelle). Jamais fondus en un seul : chaque licence reste avec les siens.
+ * (`i`), OpenStreetMap (`o`, lieux de la messe traditionnelle), site de la paroisse (`p`). Jamais fondus en un seul : chaque licence reste avec les siens.
  */
-export type ChurchSource = 'm' | 'c' | 'l' | 'e' | 'i' | 'o';
+export type ChurchSource = 'm' | 'c' | 'p' | 'l' | 'e' | 'i' | 'o';
 
 /** Communauté qui célèbre la messe traditionnelle. La FSSPX n'y est pas : `excluded-places.ts`. */
 export type Community = 'FSSP' | 'ICRSP' | 'IBP';
@@ -45,8 +45,10 @@ export type Church = {
   readonly isTraditional: boolean;
   /** Absente : aucun relevé ne la nomme. */
   readonly community?: Community;
-  /** Date de vérification de l'annuaire ; vide : inconnue. */
+  /** Date de vérification de l'annuaire ; vide : inconnue. Pour `p` : dernier jour où le site le disait. */
   readonly verified?: string;
+  /** Vrai : heures corrigées après un signalement, ce jour-là. */
+  readonly isCorrected?: boolean;
   /** Page de l'église dans son annuaire. */
   readonly page?: string;
   /** Mots de l'annuaire, sans heure fixe. */

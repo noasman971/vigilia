@@ -1,5 +1,5 @@
 /**
- * Églises de la bibliothèque : cinq relevés, les plus gros lus par morceaux du monde. Une église présente dans deux d'entre eux
+ * Églises de la bibliothèque : six relevés, les plus gros lus par morceaux du monde. Une église présente dans deux d'entre eux
  * ne se montre qu'une fois ; l'autre relevé reste ouvert depuis sa fiche.
  */
 import type { Library } from '../library/library-types.ts';
@@ -20,6 +20,7 @@ import type {
 import { COMMUNITY_NAMES, readCommunity } from './communities.ts';
 import { createTimesReader, type ChurchTimes, type ConfessioUpdate } from './confessio-update.ts';
 import { describeExclusion, isNamedExcluded } from './excluded-places.ts';
+import { correctChurch, readParishes, type ParishDocument, type ParishUpdate } from './parish-times.ts';
 
 /** Annuaires du monde. */
 const WORLD = ['l', 'e', 'i'] as const;
@@ -143,19 +144,30 @@ function dropUnlisted(places: TraditionalDocument): TraditionalDocument {
 const listPoints = (churches: readonly Church[]): Float64Array =>
   Float64Array.from(churches.flatMap(({ lat, lon }) => [lat, lon]));
 
+/** Horaires reçus depuis les relevés de la bibliothèque. */
+export type ChurchUpdates = {
+  readonly confessio: ConfessioUpdate | null;
+  readonly parishes: ParishUpdate | null;
+};
+const NO_UPDATE: ChurchUpdates = { confessio: null, parishes: null };
+
 /** Chaque source peut manquer : les autres restent. */
-function openDirectory(library: Library, update: ConfessioUpdate | null): ChurchDirectory | null {
+function openDirectory(
+  library: Library,
+  { confessio: update, parishes }: ChurchUpdates,
+): ChurchDirectory | null {
   const read = <T>(name: string) => library.readDocument(`churches/${name}`) as T | null;
   const ownHand = read<HandDocument>('hand');
   const ownConfessio = read<ConfessioDocument>('confessio');
   const ownTraditional = read<TraditionalDocument>('openstreetmap');
+  const ownParishes = read<ParishDocument>('paroisses');
   const index = read<ChurchIndex>('index') ?? {};
   const tiles: Readonly<Record<TiledSource, TileIndex | undefined>> = {
     ...{ l: index.l, e: index.e, i: index.i },
     c: read<TileIndex>('c-index') ?? undefined,
   };
   const isWhole = ownHand !== null && ownConfessio !== null && WORLD.every((source) => tiles[source]);
-  const isEmpty = [ownHand, ownConfessio, ownTraditional].every((document) => document === null);
+  const isEmpty = [ownHand, ownConfessio, ownTraditional, ownParishes].every((document) => document === null);
   if (isEmpty && !TILED.some((source) => tiles[source])) return null;
   const hand = ownHand ?? NO_HAND;
   const confessio = ownConfessio ?? NO_CONFESSIO;
@@ -167,14 +179,20 @@ function openDirectory(library: Library, update: ConfessioUpdate | null): Church
     churches.filter((church) => !isExcluded(church)).map(addCommunity);
 
   const shelf = createChurchShelf();
-  const timed = admit([...readHandChurches(hand), ...readConfessio(confessio, readTimes)]);
+  const timed = admit([
+    ...readHandChurches(hand),
+    ...readConfessio(confessio, readTimes),
+    ...(ownParishes === null ? [] : readParishes(ownParishes, parishes)),
+  ]);
   const whole = [...timed, ...admit(readTraditional(places))];
   whole.forEach(shelf.add);
   const readChurches = (key: string): Church[] => {
     const source = key.charAt(0) as TiledSource;
     if (source !== 'c') {
       const tile = read<ChurchTile>(key);
-      return tile === null ? [] : readTile(source, key, tile);
+      if (tile === null) return [];
+      const churches = readTile(source, key, tile);
+      return source === 'l' ? churches : churches.map((church) => correctChurch(church, parishes));
     }
     const tile = read<QuietTile>(key);
     return tile === null ? [] : readQuietTile(key, tile, readTimes);
@@ -259,21 +277,22 @@ function listTiledNames(
   });
 }
 
-type Opened = { readonly update: ConfessioUpdate | null; readonly directory: ChurchDirectory | null };
+type Opened = { readonly updates: ChurchUpdates; readonly directory: ChurchDirectory | null };
 const directories = new WeakMap<Library, Opened>();
 
 /**
  * Annuaire de la bibliothèque ouverte ; `null` si elle n'a pas d'églises. Lu une fois par mise à jour.
- * @param update Horaires de Confessio reçus depuis le relevé.
+ * @param updates Horaires reçus depuis les relevés.
  */
 export function readChurchDirectory(
   library: Library | null,
-  update: ConfessioUpdate | null = null,
+  updates: ChurchUpdates = NO_UPDATE,
 ): ChurchDirectory | null {
   if (library === null) return null;
   const known = directories.get(library);
-  if (known !== undefined && known.update === update) return known.directory;
-  const directory = openDirectory(library, update);
-  directories.set(library, { update, directory });
+  const { confessio, parishes } = updates;
+  if (known?.updates.confessio === confessio && known.updates.parishes === parishes) return known.directory;
+  const directory = openDirectory(library, updates);
+  directories.set(library, { updates, directory });
   return directory;
 }

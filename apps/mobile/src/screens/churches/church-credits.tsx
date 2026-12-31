@@ -75,7 +75,12 @@ export function MapSources({ visible, hasMap, sources, timesDate, onClose }: Map
             Data from LocalMass.org contributors and © OpenStreetMap contributors, ODbL
           </CreditLink>
         )}
-        {(sources.has('e') || sources.has('i')) && (
+        {sources.has('p') && (
+          <AppText type="small" family={FONT.text} tone="inkSoft">
+            Horaires lus par Vigilia sur les sites des paroisses ; liste des églises : Ember.
+          </AppText>
+        )}
+        {(['p', 'e', 'i'] as const).some((source) => sources.has(source)) && (
           <CreditLink address="https://ember.dpgu.me/app/">Mass times from Ember</CreditLink>
         )}
         {mapData !== '' && (

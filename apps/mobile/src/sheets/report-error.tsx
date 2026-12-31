@@ -1,19 +1,23 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 import { SpokenStatus } from '../accessibility/spoken-status';
+import { NO_REPORT_ADDRESS, REPORT_ADDRESS, writeReportLink } from '../report/report-address';
 import { SPACE } from '../theme/tokens';
 import { AppText } from '../ui/app-text';
 import { Button } from '../ui/button';
 
-/** Réponse de l'app tant que le propriétaire n'a pas choisi d'adresse. */
-export const NO_REPORT_ADDRESS = 'L’adresse reste à choisir.';
+const REPORT = { subject: 'Une erreur dans Vigilia', body: '' };
 
 /** Bouton « Signaler une erreur » d'une feuille : tant qu'aucune adresse n'est choisie, le bouton le dit et n'ouvre rien. */
 export function ReportError() {
   const [isAsked, setAsked] = useState(false);
+  const report = () => {
+    if (REPORT_ADDRESS === '') setAsked(true);
+    else void Linking.openURL(writeReportLink(REPORT_ADDRESS, REPORT));
+  };
   return (
     <View style={styles.report}>
-      <Button label="Signaler une erreur" onPress={() => setAsked(true)} style={styles.button} />
+      <Button label="Signaler une erreur" onPress={report} style={styles.button} />
       <SpokenStatus sentence={isAsked ? NO_REPORT_ADDRESS : null}>
         {isAsked && <AppText type="ui">{NO_REPORT_ADDRESS}</AppText>}
       </SpokenStatus>

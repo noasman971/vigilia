@@ -20,6 +20,8 @@ const FEW_INDICATIONS = 6;
 const LONGEST_INDICATION = 88;
 /** Une église sans horaire connu, dans la liste, la fiche et la proposition. */
 export const ASK_THERE = 'Heures de confession à demander sur place';
+/** Une église dont le site annonce les confessions, sans que l'app ait su en lire les heures. */
+export const ON_SITE = 'Les confessions sont annoncées sur le site de la paroisse';
 
 type VisitListProps = {
   readonly visits: readonly Visit[];
@@ -100,8 +102,12 @@ const shorten = (words: string): string =>
     : words;
 
 /** Mots de l'annuaire, avec ce dont ils parlent : seuls, ils passeraient pour l'heure d'une messe. */
-const writeIndication = ({ indication }: Church): string =>
-  indication === undefined ? `${ASK_THERE}.` : `Confession : ${shorten(indication)}`;
+const writeIndication = ({ indication, source, isCorrected }: Church): string =>
+  source === 'p' && !isCorrected
+    ? `${ON_SITE}.`
+    : indication === undefined
+      ? `${ASK_THERE}.`
+      : `Confession : ${shorten(indication)}`;
 
 /** Ce qu'il faut savoir d'une heure, ou de son absence. */
 function describeVisit({ church, slot, isOld }: Visit): readonly string[] {

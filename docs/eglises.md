@@ -24,6 +24,7 @@ Où se confesser, et où est la messe traditionnelle. Écrans : `apps/mobile/src
 | LocalMass | États-Unis | ODbL 1.0 | `eglises-localmass.json` |
 | Ember | Monde | voir sa fiche | `eglises-ember.json` |
 | À la main | Montréal | voir sa fiche | `eglises-montreal.json` |
+| Sites des paroisses | Monde : églises dont aucun annuaire ne connaît les confessions (« Lues sur les sites des paroisses ») | voir sa fiche | `eglises-paroisses.json` |
 
 Chaque relevé reste à part, avec sa licence. Une église présente dans deux relevés se montre une fois ; sa fiche mène à l'autre.
 
@@ -34,6 +35,40 @@ Chaque relevé reste à part, avec sa licence. Une église présente dans deux r
 Pas employés, faute de licence ouverte : **Tradiz**, La Porte Latine, le Latin Mass Directory. Les licences que l'app Tradiz
 affiche sont celles des logiciels dont elle est faite, pas celle de sa liste d'églises. S'en servir demande l'accord écrit de
 ses auteurs.
+
+## Lues sur les sites des paroisses
+
+Outil : `tools/parish-times`, avec son [README](../tools/parish-times/README.md). Dans l'app : `parish-times.ts`, source `p`.
+
+```
+annuaire d'Ember + OpenStreetMap ──► églises sans confession connue, et leur site
+   sites des paroisses, bulletins PDF, annuaires des diocèses ──► lecture en dix langues ──► chaque mot est compris ?
+       oui ──► l'horaire, son jour et sa page          non ──► la page seulement
+```
+
+- **Aucune relecture avant de sortir** (décision du 30 décembre 2026) : le doute se règle par une règle, pas par une personne. Après,
+  chacun peut signaler une erreur depuis la fiche de l'église, et la correction part le lendemain.
+- **Un horaire sort seul** si tous les mots autour de lui sont connus, si la page parle d'une seule église, si aucune autre page du site
+  ne le contredit, et s'il a été revu depuis moins de trente jours. Une date, une saison, une exception, « sur rendez-vous » seul, une
+  actualité : l'app donne le lien.
+- **Un site de plusieurs églises** : chacune par sa page, ou par son nom dans le titre ou la phrase. Sur le site d'un diocèse, seule la
+  page de l'église compte, et elle doit dire sa ville ; trouvée par son nom dans l'annuaire, elle doit dire aussi sa rue.
+- **Rang** : après le relevé à la main et Confessio, avant les annuaires. Sans heure, après eux.
+- **Chaque jour**, `.github/workflows/horaires.yml` refait la tournée et remplace un fichier à adresse fixe, sur GitHub. L'app le
+  demande une fois par jour, à l'ouverture de « Où se confesser ». Il n'a ni nom ni adresse d'église : une église nouvelle attend le
+  relevé suivant de la bibliothèque. **Éteint** tant que le propriétaire n'a pas créé la variable `HORAIRES_CONTACT`.
+- **Seulement dans l'app d'essai** : la liste des noms et adresses vient d'Ember (`a_clarifier`).
+
+Première tournée, 30 et 31 décembre 2026 : 14 700 sites utiles à visiter, sur 97 928 églises sans confession connue. 2 237 églises
+en sortent, dans 52 pays : 275 avec un horaire, 1 962 avec la page qui l'annonce. Les 285 horaires d'un passage presque final ont été
+relus un par un face au texte lu ; huit étaient faux ou douteux, et chaque cause est devenue une règle, avec son test. Ce que disent les
+sites, lui, n'a pas été vérifié auprès des paroisses. Un site sur sept ne répond plus. Le reste ne parle pas de confession, ou pas
+lisiblement ; et 68 655 églises n'ont aucun site connu.
+
+**« Signaler une erreur d'horaire »** (`report-times.tsx`) : sur la fiche des églises que nous pouvons corriger, `p`, `e`, `i` et `m`.
+Confessio, LocalMass et OpenStreetMap gardent leur propre lien. L'adresse qui reçoit les courriels est à un seul endroit,
+`apps/mobile/src/report/report-address.ts`, avec le « Signaler une erreur » des feuilles « Source ». **Elle reste à choisir** : d'ici là,
+les boutons le disent et n'ouvrent rien.
 
 ## Refaire les données : `npm run contenu:eglises`
 
@@ -181,8 +216,8 @@ Le lieu est gardé, arrondi à une centaine de mètres. Une ville choisie l'empo
 
 ## Mise à jour des horaires dans l'app
 
-Le seul appel de l'app à un serveur. À l'ouverture de « Où se confesser », une fois par jour, elle demande à Confessio ce qui a
-changé depuis son relevé :
+Deux appels, une fois par jour chacun, à l'ouverture de « Où se confesser ». Celui des sites des paroisses est décrit plus haut.
+L'autre demande à Confessio ce qui a changé depuis son relevé :
 
 `GET https://confessio.fr/api/schedulings?limit=100&offset=…&updated_from=<date du relevé ou de la dernière mise à jour>`
 

@@ -32,7 +32,7 @@ vigilia/
 │   ├── build/               base et bibliothèque publiques, rapport, générés : ignorés par Git
 │   └── private/             textes de la bibliothèque, base et bibliothèque privées : ignorés par Git
 ├── scripts/                 setup-windows.ps1, setup-mac.sh : vérification de l'environnement
-├── .github/workflows/       CI : jobs « Qualité », « Contenu » et « Liturgie »
+├── .github/workflows/       CI : jobs « Qualité », « Contenu » et « Liturgie » ; horaires des paroisses, chaque jour
 └── docs/
 ```
 
@@ -56,6 +56,7 @@ vigilia/
 | `@vigilia/content-reader` | `packages/content-reader` | Node et app | `content-schema` | Lecture synchrone pour le moteur (lot P05) : `readCalendarData`, `createTextLookup` sur un `SqlRows` minimal, versions en mémoire pour les tests ; adaptateur `node:sqlite` dans le sous-chemin `./node` (`openContentDatabase`, lecture seule, version contrôlée, `ContentDatabaseError` ; une transaction de lecture gardée jusqu'à la fermeture, lot P17). Depuis la phase 3 : contrôle du schéma commun aux deux adaptateurs (`checkContentSchema`) ; celui d'`expo-sqlite` est dans l'app. Interface asynchrone `ContentReader` toujours sans implémentation : l'app lit de façon synchrone |
 | `@vigilia/liturgy-cli` | `packages/liturgy-cli` | Node | `liturgy-engine`, `content-reader` (lot P09) | `day` et `mass` (lot P16 : syntaxe de l'ADR 0008, section 9 ; `runCommandLine` pure, base ouverte par l'hôte Node de `cli.ts`) ; `hour`, une heure de l'office et ce qui lui manque (phase 5, lot L17). Tests du moteur avec la base (`test:contenu`, lot P09 ; invariant n. 91 et tableau d'occurrence, lot P10 ; jours des décisions des commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres, lot P13 ; jours des décisions de la couleur, lot P14 ; exemples des décisions de rubriques, une fois par option, lot P15 ; cas limites et ligne de commande, lot P16), car le moteur ne dépend pas du lecteur, même en test |
 | `@vigilia/reference-comparison` | `tools/reference` | Node, Perl | `content-builder`, `content-reader` (instantané `CalendarData`, lot P09 ; lecture des textes `createTextLookup`, lot P13), `content-schema`, `liturgy-engine` (dates, lot P07 ; registre des décisions, lot P08 ; calendrier, lot P09 ; occurrence et classe, lot P10 ; commémoraisons, lot P11 ; plan de la messe, lot P12 ; composition des propres `composeMass`, lot P13 ; couleur, lot P14), `zod` | Scripts `contenu:comparer`, `contenu:non-regression` et, depuis la phase 2, `liturgie:oracle`, `test:oracle` (lot P01) et `liturgie:comparer` (lot P02) ; rapports d'impact de chaque option (`--decision`, un fichier par option) et méta-tests du dossier de validation `docs/validation-des-rubriques.md` (lot P15) ; `liturgie:mesurer`, durée du calcul d'un jour (lot P17), et de ses huit heures (`--hours`, phase 5, lot L17) |
+| `@vigilia/parish-times` | `tools/parish-times` | Node | `pdfjs-dist` | Commande `horaires` : lit les confessions sur les sites des paroisses, chaque jour (`.github/workflows/horaires.yml`), et écrit le fichier que l'app reçoit ; page pour corriger un horaire signalé. Règles : docs/eglises.md, mode d'emploi : son README (31 décembre 2026) |
 | `@vigilia/mobile` | `apps/mobile` | Android, iOS | Expo SDK 58, `liturgy-engine`, `content-reader`, `text-markup`, `content-schema` | Phase 3 : accueil, messe en latin, calendrier, recherche, réglages. Phase 6 commencée : prières, chapelet, neuvaines, rappel de confession ; rappels des prières à venir. Phase 5 : les huit heures de l'office, en latin. Par la bibliothèque : Bibles, chapelet complet, lectio, examen, livres, saints, églises (28 décembre 2026). Français de la messe : trois vieux livres (29 décembre 2026) ; celui de l'office en phase 7. Section « L'app » |
 | `@vigilia/website` | `apps/website` | — | rien | `package.json` minimal, sans script |
 
@@ -269,7 +270,7 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 | Surlignages, signets et notes de la Bible (`bible-notes.v2`), écran « Moi » (`personal.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 26 décembre 2026 |
 | Lectio, commentaire choisi, rappel de confession, lieu d'où l'on cherche une église (`diary.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 28 décembre 2026 |
 | Examen, cahier, date de la dernière confession | Coffre chiffré, `vault/vault.db` dans les documents de l'app ; sa clé est dans le trousseau. App Android compilée : la clé est emballée par le Keystore (`modules/device-guard`) et rangée dans `vault.db` ; essayé à l'émulateur seulement. Sans ce module, tout reste dans `diary.v1`, en clair | La clé d'abord, puis les fichiers. Dans une sauvegarde seulement si la personne le demande |
-| Derniers horaires reçus de Confessio (`churches-update.v1`) | Même base `preferences` | Avec les réglages. Hors de la sauvegarde |
+| Derniers horaires reçus de Confessio (`churches-update.v1`), et ceux des sites des paroisses (`parish-times.v1`) | Même base `preferences` | Avec les réglages. Hors de la sauvegarde |
 | Copie d'une sauvegarde envoyée | Cache de l'app, dossier `sauvegarde` | Au retour dans l'app, après « Je me suis confessé », à l'ouverture suivante, à l'envoi suivant, et par « Effacer mes données » ; aussitôt si l'envoi échoue |
 | Image d'un verset envoyée | Cache de l'app, dossier `images` | À l'envoi suivant, à l'ouverture suivante, et par « Effacer mes données » |
 
@@ -278,9 +279,10 @@ Seule la messe du jour garde une place, ou celle de demain si aucune place du jo
 (`screens/office/hour-place.ts`, `use-hour-place.ts`). Les
 avertissements du journal ne nomment ni le jour, ni la messe, ni l'heure.
 
-L'app n'envoie rien de la personne. Elle ne parle qu'à un serveur, celui de Confessio, une fois par jour et seulement quand « Où se
-confesser » s'ouvre, pour les horaires changés ; interrompue, la demande reprend à l'ouverture suivante. Elle ne porte qu'une date
-(`churches/confessio-update.ts`). Une sauvegarde va dans un dossier choisi (Android) ou part par la feuille de partage, sur un geste de
+L'app n'envoie rien de la personne. Elle ne parle qu'à deux serveurs, une fois par jour chacun et seulement quand « Où se confesser »
+s'ouvre : celui de Confessio, pour les horaires changés (la demande ne porte qu'une date, `churches/confessio-update.ts`), et GitHub,
+pour le fichier des horaires des paroisses, le même pour tous (`churches/parish-times.ts`). Interrompue, la demande reprend à
+l'ouverture suivante. Une sauvegarde va dans un dossier choisi (Android) ou part par la feuille de partage, sur un geste de
 la personne. Reste à couper la sauvegarde iCloud avant tout build iOS : [vie-privee.md](vie-privee.md).
 
 ## Comparaison et non-régression (`tools/reference`)
@@ -354,6 +356,9 @@ sections 6 et 7, et [l'ADR 0008](decisions/0008-moteur-du-calendrier-et-de-la-me
 | Jest (`jest-expo`, préréglage Android) et React Native Testing Library | `apps/mobile/test-ui/` | `npm run test:ui` : écrans et navigation ; exige la base publique. Un écran demande Babel et les simulacres d'Expo, que Vitest n'a pas. Ne voit ni la mise en page, ni les polices, ni la fluidité, ni la voix du lecteur d'écran |
 
 ## Intégration continue
+
+`.github/workflows/horaires.yml` n'est pas un contrôle : il refait chaque jour les horaires des paroisses, une fois allumé par le
+propriétaire (docs/eglises.md).
 
 `.github/workflows/ci.yml`, sur chaque pull request et chaque push sur `main` :
 
