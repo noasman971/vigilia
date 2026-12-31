@@ -145,6 +145,35 @@ tous les livres, 1 sur 50 dans les livres publics (*Hexaéméron*, IV : Isaïe 4
 « Petr. », « Pierre », « Paralip. » sans numéro (11) ; « Jud. » (1), les Juges ou saint Jude. De même un chapitre sans son livre, « (V, 3) » (64 parenthèses),
 une faute du nom (« LucII », « Phi. I », « I cor. », « P. CXVIII »), un quatrième livre d'Esdras, et les renvois d'un livre à lui-même (« Catéch. VI »).
 
+### Parole d'un Père
+
+Depuis le 31 décembre 2026. À l'accueil, une citation par jour de l'année, 366 en tout, 29 février compris : la même pour tous, chaque année, sans connexion.
+La toucher ouvre le livre à cet endroit ; « Partager » l'envoie avec sa source. Elle suit le jour choisi dans le calendrier. Sans la base des livres, rien.
+
+**Pas encore relues par une personne.** Claude les a choisies ; un prêtre doit les relire. La liste avec les textes se garde hors de Git,
+`content/private/citations-a-relire.md`.
+
+- **Le choix** : une à trois phrases entières et voisines, mot pour mot, lues dans leur contexte. Écartées : les mots d'un adversaire que le Père rapporte, une
+  objection, une citation de la Bible seule, une polémique contre un peuple, une phrase qui dit autre chose une fois seule, une faute de copie connue.
+- **Les livres** : ceux des Pères de l'app publique, et eux seuls. L'app d'essai a la même liste. Une citation au plus par chapitre : le nombre de chapitres
+  fait donc la part de chacun. Saint Augustin a plus de la moitié de l'année ; jamais le même livre deux jours de suite.
+
+| Livre | Citations | Livre | Citations |
+|---|---|---|---|
+| *Les Confessions* | 113 | *Dialogue avec Tryphon* | 17 |
+| *La Cité de Dieu* | 101 | *Lettres* de saint Ignace | 7 |
+| *Contre les hérésies* | 56 | *Homélies sur l'Hexaéméron* | 6 |
+| *Les Catéchèses* | 24 | *Épître aux Corinthiens* | 4 |
+| *Dialogues* de saint Grégoire | 19 | *De l'unité de l'Église* | 1 |
+| *Apologies* de saint Justin | 18 | | |
+
+- **Les fêtes à date fixe** : quand un passage convient, il est ce jour-là (saint Joseph le 19 mars, saint Benoît le 21). L'app n'annonce jamais ce lien. Les
+  fêtes mobiles ne comptent pas : la liste ne change pas d'une année à l'autre.
+- **Dans Git, aucune phrase** : `packages/content-builder/daily-quotes.json` donne, pour chaque jour, le livre, le chapitre, l'alinéa, le début, la fin et une
+  empreinte du passage. `contenu:bibliotheque` relit le passage dans le livre et **s'arrête** si l'empreinte ne correspond plus. La base ne reçoit que les adresses
+  (`links/quotes`). Un livre absent du poste laisse ses jours vides, et le compte rendu le nomme.
+- **Changer une citation** : changer sa ligne, avec l'empreinte du nouveau passage (`digestQuote`, `src/links/daily-quotes.ts`), puis reconstruire.
+
 ## Le format d'un livre
 
 Trois sortes de documents, dans la base des livres. Types : `packages/content-schema/src/book-documents.ts`.

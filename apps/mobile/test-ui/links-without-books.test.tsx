@@ -28,3 +28,9 @@ it('l’évangile du jour ne propose aucun livre', async () => {
   expect(screen.getByText('Voir dans la Bible')).toBeOnTheScreen();
   expect(screen.queryByText('Lire un Père sur cet évangile')).toBeNull();
 });
+
+it('l’accueil n’a pas de « Parole d’un Père »', async () => {
+  await openApp('/');
+  expect(screen.getByText('Le lendemain')).toBeOnTheScreen();
+  expect(screen.queryByText('Parole d’un Père')).toBeNull();
+});

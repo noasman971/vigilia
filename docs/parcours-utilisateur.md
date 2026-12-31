@@ -56,7 +56,8 @@ De haut en bas :
 6. **Une phrase de l'évangile du jour**, et « Lire l'évangile du jour ». C'est celle que la bibliothèque a choisie pour ce jour, si
    elle est de l'évangile de la messe montrée ; sinon le premier verset de cet évangile, entier, dans une Bible française : celle que
    lit la personne, si elle a ce passage. La Bible est nommée. Sans Bible française qui ait ce passage, rien ne se montre.
-7. **« Aujourd'hui »**, ou la date du jour choisi : la messe, l'évangile, la fête ou le saint du jour, et la lectio divina. Puis « Le
+7. **« Aujourd'hui »**, ou la date du jour choisi : la messe, l'évangile, la fête ou le saint du jour, et la lectio divina. Puis « Parole
+   d'un Père », la citation du jour, qui ouvre son livre et se partage ; rien sans la base des livres. Puis « Le
    matin » ou « Le soir », avec leurs prières, et le lendemain. Rien n'y dit ce qui a été coché à l'examen. La lectio divina ne se
    montre qu'aujourd'hui : elle suit la personne, pas le jour choisi.
 

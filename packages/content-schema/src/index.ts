@@ -63,9 +63,11 @@ export type {
   CatenaLinksDocument,
   CitingPassage,
   CommentedPassage,
+  DailyQuotesDocument,
   MassLinkPart,
   MassLinksDocument,
   MassReading,
+  QuotedPassage,
   WrittenReference,
 } from './link-documents.ts';
 

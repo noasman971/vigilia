@@ -22,6 +22,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Parole d'un Père** (31 décembre 2026) : à l'accueil, une citation par jour, tirée des livres des Pères de l'app, avec sa source. Elle ouvre le livre au passage, et se
+  partage. 366 passages choisis par Claude, **pas encore relus par une personne** (`docs/livres.md`).
 - **Renvois entre la Bible, la messe et les livres des Pères** (31 décembre 2026) : sous un chapitre de la Bible, « Lu à la messe » et « Chez les Pères ». Une
   référence écrite dans la messe ou dans un livre ouvre la Bible ; un livre qui commente l'évangile du jour se propose ; un extrait de la Chaîne d'or ouvre l'œuvre
   qu'il nomme. Seulement ce qu'une source écrit (`docs/livres.md`).
