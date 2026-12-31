@@ -3,7 +3,7 @@
  * qui a lu la même édition à la machine, sans la relire : Vigilia l'a comparée, mot à mot, aux images du livre imprimé (`docs/livres.md`).
  */
 import { arrangeAugustine } from './augustin-blocks.ts';
-import { repairCopy, type StrayNote } from './augustin-copy.ts';
+import { repairCopy } from './augustin-copy.ts';
 import { CITY_CORRECTIONS } from './augustin-cite-corrections.ts';
 import { CITY_TITLE_WORDS } from './augustin-cite-titles.ts';
 import { listDivisions } from './book-page.ts';
@@ -15,6 +15,7 @@ import { writeRoman } from './roman-numbers.ts';
 import { splitChapters, type ChapteredPart } from './split-chapters.ts';
 import { describeAddresses } from './wikisource-address.ts';
 import type { SourceBlock } from './wikisource-html.ts';
+import type { StrayNote } from './machine-copy.ts';
 
 const VOLUME = 'Augustin - Œuvres complètes, éd. Raulx, tome XIII.djvu';
 const WORK = 'cpl-313/versions/la-cite-de-dieu';

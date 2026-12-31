@@ -32,6 +32,7 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   Dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly (Bibliothek der Kirchenväter, Fribourg) ; « À savoir » dit que sa langue a été rajeunie.
   Et *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin : six livres, 64 passages ; la date de mort du traducteur reste à trouver.
   Et *De la Trinité* de saint Augustin, traduit par MM. Duchassaing et Devoille : quinze livres, 222 chapitres ; la date de mort de M. Duchassaing reste à trouver.
+  Et les *Homélies sur saint Matthieu* de saint Jean Chrysostome, traduites par J.-B. Jeannin : quatre-vingt-dix homélies, 3 478 fautes d'une copie lue à la machine corrigées face aux pages. Dans « À propos », une longue liste de corrections se range par parties.
 - **Une base à part pour les livres à lire** (30 décembre 2026) : un livre ajouté ne réinstalle plus les Bibles sur le téléphone, et prend un
   tiers de place en moins, sans un mot changé. Une installation arrêtée se dit sur l'écran « Livres », avec « Réessayer » (`docs/livres.md`).
 - **Lire un livre entier** (29 décembre 2026, issue 28) : *L'Imitation de Jésus-Christ*, traduite par Lamennais, d'après Wikisource. Table des chapitres,

@@ -72,7 +72,7 @@ export const AUGUSTINE_TRINITY: BookRecipe = {
   id: 'de-la-trinite',
   pages: listDivisions(WORK, 2, 241),
   corrections: TRINITY_CORRECTIONS,
-  digest: '5e50268588ae72dfbfdb7a8e560ade633f4669f5531722ca871474b420c8cf44',
+  digest: '93c1ec821a814886cdac1b0e76ef775a4dccd0911f4251fbe0ab0f1fa584d63e',
   about: {
     title: 'De la Trinité',
     author: AUGUSTINE_OF_HIPPO.name,
