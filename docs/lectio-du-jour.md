@@ -49,7 +49,7 @@ Du 28 décembre 2026 au 27 décembre 2027, le moteur donne **178 évangiles diff
 **Le Jeudi saint** a deux messes. L'app montre d'abord la messe chrismale, que l'évêque célèbre le matin (Marc 6, 7-13). La lectio prend celle du soir,
 la Cène du Seigneur : Jean 13, 1-15, et son oraison (`findLectioMass`, `lectio-mass.ts`).
 
-**Écrites** : du 28 décembre 2026 au 31 juillet 2027, 183 méditations sur 129 évangiles. Aucune n'est relue.
+**Écrites** : du 28 décembre 2026 au 31 août 2027, 201 méditations sur 139 évangiles. Aucune n'est relue.
 
 ## Le format
 
