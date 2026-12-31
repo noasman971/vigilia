@@ -56,6 +56,18 @@ export type {
   BookPart,
   BookSummary,
 } from './book-documents.ts';
+export type {
+  BibleLinksDocument,
+  BiblePlace,
+  BookLinksDocument,
+  CatenaLinksDocument,
+  CitingPassage,
+  CommentedPassage,
+  MassLinkPart,
+  MassLinksDocument,
+  MassReading,
+  WrittenReference,
+} from './link-documents.ts';
 
 export type {
   DioceseBishops,

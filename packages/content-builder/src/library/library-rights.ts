@@ -10,6 +10,7 @@ import {
 import * as z from 'zod';
 import { checkSchemaObjects, checkStorageLayout, readPragmaNumber } from '../database-layout.ts';
 import { describeError } from '../errors.ts';
+import { checkLinkTables, isLinkTable } from '../links/check-link-tables.ts';
 import {
   claimDocument,
   describeSource,
@@ -101,7 +102,7 @@ function checkStoredSources(stored: readonly StoredSource[], sources: readonly T
 function checkDocuments(names: readonly string[], stored: readonly StoredSource[]): string[] {
   const claimed = new Set(stored.flatMap(({ documents }) => documents));
   return names
-    .filter((name) => !claimed.has(claimDocument(name)))
+    .filter((name) => !isLinkTable(name) && !claimed.has(claimDocument(name)))
     .map((name) => `document « ${name} », sans fiche : aucune source ne le nomme`);
 }
 
@@ -155,6 +156,7 @@ function checkOpenLibrary(
         ),
       ...checkStoredSources(stored, sources),
       ...checkDocuments(names, stored),
+      ...checkLinkTables(database),
     ].map((problem) => describeProblem(path, problem)),
     verseCount: verses.reduce((total, { verses: count }) => total + count, 0),
     documentCount: names.length,
