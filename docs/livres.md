@@ -23,6 +23,7 @@ de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* d
 | Pères de l'Église | `/peres` | Chaque Père, du plus ancien au plus récent : nom, siège, dates, et ses livres. À la fin, « Auteur inconnu » : les livres de l'Église ancienne que personne n'a signés |
 | Table | `/livre/imitation` | « Commencer la lecture », puis « Reprendre la lecture » ; les parties se déplient, sauf s'il n'y en a qu'une ; « Vous en êtes là » marque le chapitre |
 | Lecture | `/livre/imitation/3.21` | Un chapitre par page. En bas, le chapitre suivant et le précédent. En haut, la taille du texte, l'interligne et la lumière |
+| Note | `/livre/imitation/note?chapitre=3.21&passages=4.0.120` | Écrire, changer ou ôter la note d'un passage |
 | À propos | `/livre/imitation/a-propos` | Édition, lien, ce qu'il faut savoir du texte avant de s'y fier (« À savoir », `notices`), historique de chaque page de la source (qui a transcrit le texte, `histories`), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source, fautes de copie corrigées par Vigilia ; au-delà de vingt, leur liste se déplie quand on la demande |
 
 - **Reprise** : la place est la première ligne visible, et la part déjà passée de cette ligne. Elle tient donc si la taille du texte change. Une
@@ -35,7 +36,20 @@ de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* d
 - **Livre absent** (un clone, la CI) : il n'est pas dans la liste, et son adresse dit qu'il n'est pas dans cette version. Pendant
   leur installation, l'écran dit que les livres s'installent ; arrêtée, il dit pourquoi, avec « Réessayer ».
 
-Pas encore : surligner, annoter, partager. L'issue 28 les laisse pour une autre demande.
+### Signets, surlignages et notes
+
+Depuis le 31 décembre 2026. Les gestes, les cinq couleurs et les feuilles de la Bible, sur les mêmes pièces (`verse-actions.tsx`, `note-editor.tsx`,
+`passage-share-sheet.tsx`). Code : `src/screens/books/book-notes.ts`, `book-line.tsx`, `chosen-sentences.tsx`.
+
+- **On touche une phrase**, une ou plusieurs dans le même chapitre. La coupe est dans `src/books/sentences.ts` : elle ne tombe ni dans une abréviation
+  (« S. Paul ») ni dans une référence (« Rom. VIII, 3 ») ; dans le doute, deux phrases restent ensemble. Un numéro de paragraphe et une phrase de Vigilia
+  ne se touchent pas. Avec un lecteur d'écran, chaque phrase a sa ligne.
+- **Ce qui se garde** (`book-notes.v1`, à part de la Bible) : des places, jamais un mot du livre. L'empreinte est celle du **chapitre** : une faute corrigée
+  dans un autre chapitre ne fait rien perdre. Dans celui-ci, la marque reste dans « Mes versets », dite « Texte introuvable » ; elle ne se pose pas ailleurs.
+  Un signet tient au chapitre : il ne se perd pas.
+- **Copier, partager** : le passage, puis l'auteur, le titre, le chapitre, le traducteur, et ce que la fiche demande de dire (CC BY-SA, ou la provenance de
+  Fribourg ; `readBookCredit`). « […] » marque une phrase passée.
+- **« Mes versets »** a deux côtés, « Bible » et « Livres ».
 
 ### Chercher dans les livres
 

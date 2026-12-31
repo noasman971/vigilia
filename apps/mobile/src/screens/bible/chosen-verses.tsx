@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { copyText } from '../../device/clipboard-port';
 import { useAppTheme } from '../../theme/app-theme';
 import { say } from '../../ui/brief-notice';
@@ -14,6 +14,7 @@ import {
 } from './bible-notes';
 import { linkToNote } from './bible-address';
 import type { Opening } from './opening';
+import { describePanelMove } from './panel-move';
 import { formatReference, quoteVerses } from './reference';
 import { ShareSheet } from './share-sheet';
 import type { ReadVerse } from './shelf';
@@ -34,9 +35,6 @@ type ChosenVersesProps = {
   readonly onComment?: (verse: number) => void;
   readonly onClose: () => void;
 };
-
-/** Le panneau monte du bas de l'écran, et y retourne plus vite. */
-const PANEL = { arrives: 340, leaves: 220 } as const;
 
 /** Versets choisis dans la page : les surligner, y écrire, les copier, les partager. */
 export function ChosenVerses({ opening, places, verses, onComment, onClose }: ChosenVersesProps) {
@@ -61,10 +59,7 @@ export function ChosenVerses({ opening, places, verses, onComment, onClose }: Ch
   const [first] = numbers;
   return (
     <>
-      <Animated.View
-        entering={duration.page === 0 ? undefined : SlideInDown.duration(PANEL.arrives)}
-        exiting={duration.page === 0 ? undefined : SlideOutDown.duration(PANEL.leaves)}
-      >
+      <Animated.View {...describePanelMove(duration.page > 0)}>
         <VerseActions
           reference={formatReference(book, chapter, numbers)}
           color={findSharedColor(listHighlights(notes, places), numbers)}

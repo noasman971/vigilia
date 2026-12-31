@@ -82,6 +82,19 @@ export const CONTENT: BackupContent<Novena> = {
       { id: 'b-1', kind: 'bookmark', bible: 'latin', book: 'psaumes', chapter: 50, at: 1 },
     ],
   },
+  bookNotes: {
+    marks: [
+      {
+        ...{ id: 'n-2', kind: 'note', book: 'bateau', chapter: '1.1', edition: 'e1', at: 6 },
+        ...{ spans: [{ line: 0, start: 3, end: 24 }], text: 'Une note de lecture.' },
+      },
+      {
+        ...{ id: 'h-2', kind: 'highlight', book: 'bateau', chapter: '1.2', edition: 'e2', at: 5 },
+        ...{ line: 1, start: 0, end: 11, color: 'rose' },
+      },
+      { id: 'b-2', kind: 'bookmark', book: 'bateau', chapter: '2.0', edition: 'e3', at: 4 },
+    ],
+  },
   diary: {
     lectio: {
       ...{ day: 3, read: { 1: '2026-12-20', 2: '2026-12-21' }, kept: { 3: ['essai|1|2'] } },

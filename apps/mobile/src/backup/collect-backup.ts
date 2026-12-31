@@ -9,6 +9,7 @@ import type { AppSettings } from '../preferences/settings.ts';
 import type { PreferencesStore } from '../preferences/store.ts';
 import { parseReminderSettings, REMINDERS_KEY } from '../reminders/stored-reminders.ts';
 import { BIBLE_NOTES_KEY, parseBibleNotes } from '../screens/bible/bible-notes.ts';
+import { BOOK_NOTES_KEY, parseBookNotes } from '../screens/books/book-notes.ts';
 import type { BackupContent } from './backup-file.ts';
 
 /**
@@ -26,7 +27,7 @@ export function readStored(store: Pick<PreferencesStore, 'get'>, key: string): u
 }
 
 /**
- * Réglages, rappels, neuvaines, « Moi », Bible et lectio, tels que l'app les montre : un enregistrement abîmé vaut vide
+ * Réglages, rappels, neuvaines, « Moi », Bible, livres et lectio, tels que l'app les montre : un enregistrement abîmé vaut vide
  * ici aussi. Les marques posées quand l'app n'avait que le psautier (`bible-notes.v1`) se reprennent avant
  * (`takeFormerNotes`).
  * @param settings Réglages vivants : le téléphone a pu refuser d'écrire le dernier changement.
@@ -44,6 +45,7 @@ export function collectBackup(
     novenas: readNovenas(readStored(store, NOVENAS_KEY)).kept,
     personal: parsePersonal(readStored(store, PERSONAL_KEY), isPortrait),
     bibleNotes: parseBibleNotes(readStored(store, BIBLE_NOTES_KEY)),
+    bookNotes: parseBookNotes(readStored(store, BOOK_NOTES_KEY)),
     diary: omitSecrets(parseDiary(readStored(store, DIARY_KEY))),
     confession,
   };

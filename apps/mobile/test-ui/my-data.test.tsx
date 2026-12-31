@@ -18,6 +18,8 @@ import { BIBLE_NOTES_KEY } from '../src/screens/bible/bible-notes';
 import { FORMER_NOTES_KEY } from '../src/screens/bible/former-notes';
 import { PSALMS } from '../src/screens/bible/shelf';
 import { reloadBibleNotes } from '../src/screens/bible/use-bible-notes';
+import { BOOK_NOTES_KEY } from '../src/screens/books/book-notes';
+import { reloadBookNotes } from '../src/screens/books/use-book-notes';
 import { COLORS } from '../src/theme/tokens';
 import { CONFESSION, CONTENT } from '../test/backup/backup-content';
 import { backupPort, openApp, preferences, takeReadyPhone } from './support/phone';
@@ -31,6 +33,7 @@ const BACKUP: BackupContent<Novena> = {
   // Prénom « Anne », deux favoris, deux intentions, trois marques.
   personal: CONTENT.personal,
   bibleNotes: CONTENT.bibleNotes,
+  bookNotes: CONTENT.bookNotes,
   // Lectio, commentaire, rappel de confession et lieu.
   diary: CONTENT.diary,
   confession: null,
@@ -41,6 +44,7 @@ const KEPT = {
   'novenas.v1': JSON.stringify([NOVENA]),
   [PERSONAL_KEY]: JSON.stringify(BACKUP.personal),
   [BIBLE_NOTES_KEY]: JSON.stringify(BACKUP.bibleNotes),
+  [BOOK_NOTES_KEY]: JSON.stringify(BACKUP.bookNotes),
   [DIARY_KEY]: JSON.stringify(BACKUP.diary),
 };
 const REMINDER = {
@@ -66,6 +70,7 @@ const keepLive = (values: Readonly<Record<string, string>>) => {
   keep(values);
   reloadPersonal();
   reloadBibleNotes();
+  reloadBookNotes();
 };
 const getProfile = () => screen.getByRole('button', { name: /^Mon profil/ });
 const getNames = () => screen.getByRole('button', { name: /^Noms au canon/ });
@@ -87,7 +92,7 @@ describe('« Créer une sauvegarde »', () => {
     await openWithData();
     expect(
       screen.getByText(
-        /vos intentions, .*vos versets, leurs notes, votre lectio divina.*n’est pas protégé par un mot de passe/,
+        /vos intentions, .*vos versets, leurs notes, vos passages des livres et leurs notes, votre lectio divina.*n’est pas protégé par un mot de passe/,
       ),
     ).toBeOnTheScreen();
     await press('Créer une sauvegarde');
@@ -224,7 +229,7 @@ describe('« Restaurer une sauvegarde »', () => {
     expect(screen.getByText('Sauvegarde du dimanche 20 décembre 2026.')).toBeOnTheScreen();
     expect(
       screen.getByText(
-        /^Elle remplacera vos réglages, .* vos neuvaines, .* vos versets, leurs notes, votre lectio divina/,
+        /^Elle remplacera vos réglages, .* vos neuvaines, .* vos versets, leurs notes, vos passages des livres et leurs notes, votre lectio divina/,
       ),
     ).toBeOnTheScreen();
     expect(screen.getByText(/^Votre examen, .* ne sont pas dans ce fichier, et restent/)).toBeOnTheScreen();
@@ -242,6 +247,7 @@ describe('« Restaurer une sauvegarde »', () => {
     expect(getProfile()).toHaveAccessibleName('Mon profil Anne');
     expect(JSON.parse(preferences.get(PERSONAL_KEY) ?? 'null')).toEqual(BACKUP.personal);
     expect(JSON.parse(preferences.get(BIBLE_NOTES_KEY) ?? 'null')).toEqual(BACKUP.bibleNotes);
+    expect(JSON.parse(preferences.get(BOOK_NOTES_KEY) ?? 'null')).toEqual(BACKUP.bookNotes);
     expect(JSON.parse(preferences.get(DIARY_KEY) ?? 'null')).toEqual(BACKUP.diary);
     // Les places restent : le fichier n'en parle pas.
     expect(preferences.get('rosary-place.v1')).toBe(PLACES['rosary-place.v1']);
@@ -275,7 +281,10 @@ describe('« Restaurer une sauvegarde »', () => {
     keepLive(KEPT);
     await openApp('/reglages');
     await chooseFile(
-      formatBackup({ ...BACKUP, novenas: [], personal: null, bibleNotes: null, diary: null }, '2026-12-20'),
+      formatBackup(
+        { ...BACKUP, novenas: [], personal: null, bibleNotes: null, bookNotes: null, diary: null },
+        '2026-12-20',
+      ),
     );
     expect(
       screen.getByText(/^Elle remplacera vos réglages, votre diocèse, les noms .* et vos neuvaines\./),
@@ -288,6 +297,7 @@ describe('« Restaurer une sauvegarde »', () => {
     expect(preferences.get('novenas.v1')).toBe('[]');
     expect(preferences.get(PERSONAL_KEY)).toBe(KEPT[PERSONAL_KEY]);
     expect(preferences.get(BIBLE_NOTES_KEY)).toBe(KEPT[BIBLE_NOTES_KEY]);
+    expect(preferences.get(BOOK_NOTES_KEY)).toBe(KEPT[BOOK_NOTES_KEY]);
     expect(JSON.parse(preferences.get(DIARY_KEY) ?? 'null')).toEqual(BACKUP.diary);
     expect(getProfile()).toHaveAccessibleName('Mon profil Anne');
   });
@@ -393,7 +403,7 @@ describe('« Restaurer une sauvegarde »', () => {
 describe('« Effacer mes données »', () => {
   const DONE =
     'Vos réglages, votre prénom, votre image, vos favoris, vos intentions, vos jours de prière, vos versets, ' +
-    'leurs notes, votre lectio divina, le commentaire choisi, votre rappel de confession, le lieu d’où vous ' +
+    'leurs notes, vos passages des livres et leurs notes, votre lectio divina, le commentaire choisi, votre rappel de confession, le lieu d’où vous ' +
     'cherchez une église, votre examen, la date de votre dernière confession, votre cahier, votre diocèse, les ' +
     'noms saisis au canon, vos neuvaines, les horaires de confession mis à jour et votre place dans la messe, ' +
     'dans la Bible, dans l’office, dans le chapelet et dans vos livres sont effacés.';

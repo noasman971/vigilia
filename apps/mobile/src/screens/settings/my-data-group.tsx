@@ -14,6 +14,7 @@ import { SectionTitle } from '../../ui/page';
 import { RowGroup } from '../../ui/rows';
 import { SwitchRow } from '../../ui/switch-row';
 import { reloadBibleNotes } from '../bible/use-bible-notes';
+import { reloadBookNotes } from '../books/use-book-notes';
 import { CreateBackup } from './create-backup';
 import { EraseData } from './erase-data';
 import { DATA_TEXTS, describeBackup } from './my-data-words';
@@ -44,6 +45,7 @@ export function MyDataGroup({ onReplaced }: { readonly onReplaced: () => void })
     setAddingSecrets(false);
     reloadPersonal();
     reloadBibleNotes();
+    reloadBookNotes();
     reloadDiary();
     onReplaced();
   };

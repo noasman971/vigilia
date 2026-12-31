@@ -118,6 +118,7 @@ function BackupSummary({ backup, hasReminders }: BackupSummaryProps) {
   const parts = {
     hasPersonal: content.personal !== null,
     hasBibleNotes: content.bibleNotes !== null,
+    hasBookNotes: content.bookNotes !== null,
     hasDiary: content.diary !== null,
     hasSecrets: content.confession !== null,
   };

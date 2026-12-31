@@ -209,7 +209,7 @@ un script le 28 décembre 2026 ; les autres sont du 26 :
   `devotions/prayer-blocks.ts` ses blocs dans `prayer-text/display-blocks.ts` ; `navigation/latest-place.ts` et
   `launch-address.ts` demandent la place à reprendre à `screens/mass/mass-place.ts` et `screens/office/hour-place.ts` ;
   `companion/public-rosaries.ts` prend les noms des mystères dans `screens/rosary/` ; `backup/` la forme des notes dans
-  `screens/bible/bible-notes.ts` ;
+  `screens/bible/bible-notes.ts` et `screens/books/book-notes.ts` ;
 - vers un composant : `reading/page-lines.tsx` montre l'avis de `screens/installation/previous-version-notice`.
 
 ```
@@ -272,6 +272,7 @@ latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).
 | Index de recherche | Cache de l'app, dossier `recherche` | À tout moment : il se refait |
 | Réglages, neuvaines, dernière place dans la messe, dans l'office, dans le chapelet et dans chaque livre | `expo-sqlite/kv-store`, base `preferences` | Dans les réglages, contenu écrasé (`secure_delete`). Couper « Reprendre » oublie les places |
 | Surlignages, signets et notes de la Bible (`bible-notes.v2`), écran « Moi » (`personal.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 26 décembre 2026 |
+| Signets, surlignages et notes des livres (`book-notes.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 31 décembre 2026 |
 | Lectio, commentaire choisi, rappel de confession, lieu d'où l'on cherche une église (`diary.v1`) | Même base `preferences` | Avec les réglages. Dans la sauvegarde depuis le 28 décembre 2026 |
 | Examen, cahier, date de la dernière confession | Coffre chiffré, `vault/vault.db` dans les documents de l'app ; sa clé est dans le trousseau. Un build Android n'en a pas encore : tout reste dans `diary.v1`, en clair | La clé d'abord, puis les fichiers. Dans une sauvegarde seulement si la personne le demande |
 | Derniers horaires reçus de Confessio (`churches-update.v1`) | Même base `preferences` | Avec les réglages. Hors de la sauvegarde |

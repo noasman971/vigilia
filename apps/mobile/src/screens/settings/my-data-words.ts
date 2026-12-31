@@ -48,17 +48,18 @@ const joinWords = (words: readonly string[]): string =>
 
 /**
  * Parties d'un fichier : une sauvegarde d'avant le 26 décembre 2026 n'a ni « Moi » ni la Bible, une d'avant le 28 n'a pas
- * la lectio. L'examen et le cahier n'y sont que si la personne les y a mis.
+ * la lectio, une d'avant le 31 n'a pas les marques des livres. L'examen et le cahier n'y sont que si la personne les y a mis.
  */
 export type SavedParts = {
   readonly hasPersonal: boolean;
   readonly hasBibleNotes: boolean;
+  readonly hasBookNotes: boolean;
   readonly hasDiary: boolean;
   readonly hasSecrets: boolean;
 };
 
 const USUAL_PARTS: SavedParts = {
-  ...{ hasPersonal: true, hasBibleNotes: true, hasDiary: true },
+  ...{ hasPersonal: true, hasBibleNotes: true, hasBookNotes: true, hasDiary: true },
   hasSecrets: false,
 };
 
@@ -70,6 +71,7 @@ const PERSONAL_WORDS = [
   'vos jours de prière',
 ];
 const BIBLE_WORDS = ['vos versets', 'leurs notes'];
+const BOOK_WORDS = ['vos passages des livres et leurs notes'];
 const DIARY_WORDS = [
   'votre lectio divina',
   'le commentaire choisi',
@@ -80,9 +82,16 @@ const DIARY_WORDS = [
 const SECRET_WORDS = ['votre examen', 'la date de votre dernière confession', 'votre cahier'];
 
 /** Parties facultatives, si elles sont dans le fichier. */
-const nameParts = ({ hasPersonal, hasBibleNotes, hasDiary, hasSecrets }: SavedParts): readonly string[] => [
+const nameParts = ({
+  hasPersonal,
+  hasBibleNotes,
+  hasBookNotes,
+  hasDiary,
+  hasSecrets,
+}: SavedParts): readonly string[] => [
   ...(hasPersonal ? PERSONAL_WORDS : []),
   ...(hasBibleNotes ? BIBLE_WORDS : []),
+  ...(hasBookNotes ? BOOK_WORDS : []),
   ...(hasDiary ? DIARY_WORDS : []),
   ...(hasSecrets ? SECRET_WORDS : []),
 ];
@@ -119,9 +128,15 @@ export const describeReplacement = (hasReminders: boolean, parts: SavedParts = U
   `Elle remplacera ${nameSavedData(hasReminders, parts)}. Ceux que garde ce téléphone seront perdus.`;
 
 /** Ce qu'un fichier plus ancien ne contient pas, et que la restauration laisse tel quel ; `null` s'il a tout. */
-export function describeUntouched({ hasPersonal, hasBibleNotes, hasDiary }: SavedParts): string | null {
+export function describeUntouched({
+  hasPersonal,
+  hasBibleNotes,
+  hasBookNotes,
+  hasDiary,
+}: SavedParts): string | null {
   const words = nameParts({
-    ...{ hasPersonal: !hasPersonal, hasBibleNotes: !hasBibleNotes, hasDiary: !hasDiary },
+    ...{ hasPersonal: !hasPersonal, hasBibleNotes: !hasBibleNotes, hasBookNotes: !hasBookNotes },
+    hasDiary: !hasDiary,
     hasSecrets: false,
   });
   if (words.length === 0) return null;
@@ -147,6 +162,7 @@ export function describeLeftAside(lost: LeftAsideCount): string | null {
     ...count(lost.intentions, 'intention', 'intentions'),
     ...count(lost.prayedDays, 'jour de prière', 'jours de prière'),
     ...count(lost.marks, 'marque de la Bible', 'marques de la Bible'),
+    ...count(lost.bookMarks, 'marque d’un livre', 'marques des livres'),
     ...count(lost.lectio, 'élément de la lectio divina', 'éléments de la lectio divina'),
     ...count(lost.faults, 'point de l’examen', 'points de l’examen'),
     ...count(lost.notes, 'note du cahier', 'notes du cahier'),
@@ -160,7 +176,7 @@ export function describeLeftAside(lost: LeftAsideCount): string | null {
  */
 const nameErasedData = (hasReminders: boolean): string =>
   joinWords([
-    ...nameParts({ hasPersonal: true, hasBibleNotes: true, hasDiary: true, hasSecrets: true }),
+    ...nameParts({ ...USUAL_PARTS, hasSecrets: true }),
     'votre diocèse',
     'les noms saisis au canon',
     ...(hasReminders ? ['vos rappels'] : []),

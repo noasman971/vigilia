@@ -11,8 +11,10 @@ export const FULL_MARKS = `Vous avez déjà 3${String.fromCharCode(0xa0)}000 mar
 /** Le temps de lire cette phrase, en ms. */
 const FULL_MARKS_SHOWN = 5000;
 
+export const sayFullMarks = (): void => say(FULL_MARKS, FULL_MARKS_SHOWN);
+
 /** Une seule session pour toute l'app. L'effacement des données appelle `reloadBibleNotes`. */
-const session = createBibleNotesSession(preferences, () => say(FULL_MARKS, FULL_MARKS_SHOWN));
+const session = createBibleNotesSession(preferences, sayFullMarks);
 
 export const reloadBibleNotes = (): void => session.reload();
 

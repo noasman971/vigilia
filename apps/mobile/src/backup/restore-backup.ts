@@ -7,6 +7,7 @@ import { isRecord } from '../preferences/stored-json.ts';
 import { SETTINGS_KEY } from '../preferences/stored-settings.ts';
 import { REMINDERS_KEY } from '../reminders/stored-reminders.ts';
 import { BIBLE_NOTES_KEY } from '../screens/bible/bible-notes.ts';
+import { BOOK_NOTES_KEY } from '../screens/books/book-notes.ts';
 import type { BackupContent, DiaryRest } from './backup-file.ts';
 import { readStored } from './collect-backup.ts';
 
@@ -22,7 +23,7 @@ function writeDiary(store: RestoringStore, diary: DiaryRest): string {
 }
 
 /**
- * Remplace réglages, rappels, neuvaines, « Moi », marques de la Bible et lectio par ceux de la sauvegarde. Rien n'est
+ * Remplace réglages, rappels, neuvaines, « Moi », marques de la Bible et des livres, et lectio par ceux de la sauvegarde. Rien n'est
  * fusionné. Une partie que le fichier n'a pas (`null`) garde celle du téléphone. Les places dans la messe et le chapelet
  * ne sont pas touchées : la session des réglages les oublie s'il le faut (`reload`).
  *
@@ -31,13 +32,14 @@ function writeDiary(store: RestoringStore, diary: DiaryRest): string {
  * @throws Si l'écriture échoue : rien n'a changé.
  */
 export function restoreBackup<Novena>(content: BackupContent<Novena>, store: RestoringStore): void {
-  const { settings, reminders, novenas, personal, bibleNotes, diary } = content;
+  const { settings, reminders, novenas, personal, bibleNotes, bookNotes, diary } = content;
   store.setAll([
     [SETTINGS_KEY, JSON.stringify(settings)],
     [REMINDERS_KEY, JSON.stringify(reminders)],
     [NOVENAS_KEY, JSON.stringify(novenas)],
     ...(personal === null ? [] : [[PERSONAL_KEY, JSON.stringify(personal)] as const]),
     ...(bibleNotes === null ? [] : [[BIBLE_NOTES_KEY, JSON.stringify(bibleNotes)] as const]),
+    ...(bookNotes === null ? [] : [[BOOK_NOTES_KEY, JSON.stringify(bookNotes)] as const]),
     ...(diary === null ? [] : [[DIARY_KEY, writeDiary(store, diary)] as const]),
   ]);
 }

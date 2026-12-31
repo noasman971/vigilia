@@ -272,7 +272,7 @@ avant qu'il soit prêt.
 - **Une note** commencée se garde quand on quitte la page ; vidée, l'ancienne reste, et seul « Supprimer » l'ôte. Dans le texte, une
   plume marque la note du lecteur, la bulle un commentaire.
 - **À 3 000 marques**, l'app refuse la suivante et le dit ; elle n'en ôte jamais une ancienne.
-- **« Mes versets »** réunit surlignages, signets et notes. Ils restent sur le téléphone, et entrent dans la sauvegarde.
+- **« Mes versets »** réunit surlignages, signets et notes, de la Bible ou des livres (un choix en haut). Ils restent sur le téléphone, et entrent dans la sauvegarde.
 - Quelles Bibles : celles que l'app contient. Leurs droits : [ADR 0011](decisions/0011-choix-de-la-bible-francaise.md).
 
 ## Livres
@@ -288,6 +288,8 @@ Règles et format : [livres.md](livres.md).
   livres ». Chaque résultat dit le livre, le chapitre et l'extrait ; il ouvre le passage, mot marqué. « Retour » ramène à la liste.
 - **On reprend à la même ligne**, app fermée ou non, sans limite de temps : un livre se lit en plusieurs mois. « Reprendre là où j'étais »,
   dans les réglages, l'arrête.
+- **Toucher une phrase** la choisit, comme un verset : cinq couleurs, une note, copier, partager avec l'auteur, le titre, le chapitre et le traducteur. Le signet,
+  en haut, garde le chapitre. Tout se retrouve dans « Mes versets », côté « Livres ».
 - **« À propos de ce livre »**, au bout de la table : édition, licence, source, ce qui n'y est pas.
 
 ## Lectio divina

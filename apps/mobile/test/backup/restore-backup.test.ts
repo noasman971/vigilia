@@ -11,6 +11,7 @@ import { CONFESSION, CONTENT } from './backup-content.ts';
 
 const BEFORE = {
   'bible-notes.v2': '{"bible":"essai","marks":[]}',
+  'book-notes.v1': '{"marks":[]}',
   'diary.v1': '{"isCardDark":false}',
   'novenas.v1': '[{"id":"old","firstDay":"2026-01-01"}]',
   'personal.v1': '{"firstName":"Luc"}',
@@ -74,15 +75,17 @@ describe('restoreBackup', () => {
     expect(readNovenas(JSON.parse(store.get('novenas.v1') ?? 'null')).kept).toEqual(CONTENT.novenas);
     expect(JSON.parse(store.get('personal.v1') ?? 'null')).toEqual(CONTENT.personal);
     expect(JSON.parse(store.get('bible-notes.v2') ?? 'null')).toEqual(CONTENT.bibleNotes);
+    expect(JSON.parse(store.get('book-notes.v1') ?? 'null')).toEqual(CONTENT.bookNotes);
     expect(JSON.parse(store.get('diary.v1') ?? 'null')).toEqual(CONTENT.diary);
     expect(Object.keys(readAll()).sort()).toEqual(Object.keys(BEFORE));
     expect(store.get('reading-position.v1')).toBe(BEFORE['reading-position.v1']);
   });
 
   test('une partie que le fichier n’a pas garde celle du téléphone', () => {
-    restoreBackup({ ...CONTENT, personal: null, bibleNotes: null, diary: null }, store);
+    restoreBackup({ ...CONTENT, personal: null, bibleNotes: null, bookNotes: null, diary: null }, store);
     expect(store.get('personal.v1')).toBe(BEFORE['personal.v1']);
     expect(store.get('bible-notes.v2')).toBe(BEFORE['bible-notes.v2']);
+    expect(store.get('book-notes.v1')).toBe(BEFORE['book-notes.v1']);
     expect(store.get('diary.v1')).toBe(BEFORE['diary.v1']);
     expect(loadSettings(store)).toEqual(CONTENT.settings);
   });
@@ -98,7 +101,7 @@ describe('restoreBackup', () => {
     expect(JSON.stringify(readAll())).not.toMatch(/faults|notebook|lastConfession|Un point neutre/);
   });
 
-  test.each([0, 1, 2, 3, 4, 5])('une panne après %i écriture(s) ne change rien, et se dit', (count) => {
+  test.each([0, 1, 2, 3, 4, 5, 6])('une panne après %i écriture(s) ne change rien, et se dit', (count) => {
     writesBeforeFailure = count;
     expect(() => restoreBackup(CONTENT, store)).toThrow('disk is full');
     expect(readAll()).toEqual(BEFORE);
