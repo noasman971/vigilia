@@ -2,7 +2,8 @@
 // quand on l'abandonne.
 import { describe, expect, it, vi } from 'vitest';
 import type { BibleId } from '../../../src/library/library-types.ts';
-import { markWords, readSearchedWords, searchBible } from '../../../src/screens/bible/search-bible.ts';
+import { searchBible } from '../../../src/screens/bible/search-bible.ts';
+import { markWords, readSearchedWords } from '../../../src/search/word-match.ts';
 import { createShelf, type Reading } from '../../../src/screens/bible/shelf.ts';
 import { createFantasyLibrary, createFantasyPsalter, describeVerse } from './fantasy-bibles.ts';
 import { createNaiveSearch } from './naive-search.ts';

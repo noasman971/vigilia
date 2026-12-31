@@ -18,6 +18,7 @@ import { PillButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { Touchable } from '../../ui/touchable';
 import { isInstallStopped } from '../installation/install-notice';
+import { BookSearchLink } from './book-search-link';
 import { BooksNotice } from './missing-book';
 import { BINDING, describeShelf, LINE, SHELF_GAP, SHELF_MARGIN, type Shelf } from './shelf-sizes';
 
@@ -55,6 +56,7 @@ export function BooksScreen() {
         <CoverHeader title="Livres" gravure="livres" focus={[50, 45]} ground={useSectionGround('red')} />
         <View style={styles.content}>
           <BooksNotice />
+          {readable.length > 0 && <BookSearchLink />}
           {readable.length > 0 && <ReadableBooks books={readable} />}
           {areAbsent && shelf.length === 0 && readable.length === 0 && (
             <PageText>Les livres ne sont pas dans cette version de l’app.</PageText>

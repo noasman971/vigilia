@@ -36,6 +36,11 @@ function BookTable({ id, book }: BookTableProps) {
       header={
         <View style={styles.back}>
           <RoundButton icon="arrowLeft" label="Retour" onPress={goBack} />
+          <RoundButton
+            icon="search"
+            label="Chercher dans ce livre"
+            onPress={() => router.navigate({ pathname: '/livres/recherche', params: { livre: id } })}
+          />
         </View>
       }
     >
@@ -198,7 +203,12 @@ function ChapterRow({ chapter, part, isFirst, isCurrent, onPress }: ChapterRowPr
 }
 
 const styles = StyleSheet.create({
-  back: { paddingHorizontal: SPACE[2], paddingTop: SPACE[2], alignItems: 'flex-start' },
+  back: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: SPACE[2],
+    paddingTop: SPACE[2],
+  },
   titles: { gap: SPACE[1], paddingHorizontal: SPACE[5], paddingBottom: SPACE[5] },
   centered: { textAlign: 'center' },
   read: {

@@ -8,10 +8,12 @@ import {
   nameChapter,
   nameChapterButton,
   nameHands,
+  nameInBook,
   nameNeighbour,
   readBook,
   readBookRights,
   readChapterLines,
+  readLineText,
 } from '../../src/books/book-texts.ts';
 import { FATHER_DOCUMENTS, readBookDocument } from './fantasy-book.ts';
 
@@ -149,5 +151,34 @@ describe('faute d’impression corrigée par la source', () => {
     expect(describeMisprint({ printed: 'or,', shown: '' })).toBe('« or, », ôté');
     expect(describeMisprint({ printed: '', shown: '\u00a0»' })).toBe('Un guillemet fermant, ajouté');
     expect(describeMisprint({ printed: '«', shown: ' ' })).toBe('Un guillemet ouvrant, ôté');
+  });
+});
+
+describe('un passage, loin de son livre', () => {
+  const name = (id: string, chapter: string) => {
+    const book = readBook(fathers, id);
+    return book === null ? null : nameInBook(book, chapter);
+  };
+
+  it('dit le livre, la partie et le chapitre', () => {
+    expect(name('bateau', '1.2')).toBe('Le Bateau, Partie une, chapitre II');
+    expect(name('bateau', '2.0')).toBe('Le Bateau, Partie deux, Appel à la terre');
+  });
+
+  it('un livre d’une seule partie ne se dit pas deux fois', () => {
+    expect(name('lettre', '1.1')).toBe('Lettre au port, partie 1');
+    expect(name('lettre', '1.0')).toBe('Lettre au port');
+    expect(name('lettres', '1.2')).toBe('Lettres, Lettre au large');
+  });
+
+  it('sans ce chapitre, le livre seul', () => {
+    expect(name('bateau', '9.9')).toBe('Le Bateau');
+  });
+
+  it('le texte d’un alinéa se lit sans ses marques ; une phrase de Vigilia n’en est pas un', () => {
+    expect(readLineText('1. Le bateau est ⟦petit⟧.')).toBe('1. Le bateau est petit.');
+    expect(readLineText({ centered: '⟦Voix du phare.⟧' })).toBe('Voix du phare.');
+    expect(readLineText({ missing: 'Il manque une page.' })).toBeNull();
+    expect(readLineText(undefined)).toBeNull();
   });
 });

@@ -22,6 +22,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Chercher dans les livres** (31 décembre 2026) : un titre, un auteur, un traducteur ou un mot, dans tous les livres ou dans celui qu'on lit. Le résultat
+  ouvre le passage, mot marqué ; « Retour » ramène à la liste. Dans « Chercher », une partie « Livres » (`docs/livres.md`).
 - **Les Pères de l'Église** (30 décembre 2026) : un écran les range par auteur, avec leur siège et leurs dates. Premier livre : l'*Épître aux Corinthiens* de saint
   Clément de Rome, traduite par Genoude (Wikisource, CC BY-SA 4.0). Le passage que cette édition n'a pas se dit à sa place (`docs/livres.md`).
   Puis les sept *Lettres* de saint Ignace d'Antioche, *De l'unité de l'Église* de saint Cyprien, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, même traducteur, même source. Une faute de copie corrigée se dit dans « À propos ».

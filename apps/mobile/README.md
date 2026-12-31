@@ -23,7 +23,7 @@ L'app Android et iOS de Vigilia (nom provisoire), en Expo (SDK 58) et Expo Route
 | Lectio divina | La Bible en 260 jours, en quatre temps : lire, méditer, prier, contempler. Le plan de la bibliothèque, sinon celui que l'app calcule. Demande une Bible en français |
 | Confession | L'examen de conscience (avec la bibliothèque), « Se confesser pas à pas », le cahier, le rappel. L'examen, le cahier et la date de la dernière confession sont chiffrés ([vie-privee.md](../../docs/vie-privee.md)) |
 | Où se confesser | Les églises proches et leurs horaires, un filtre pour la messe traditionnelle ([eglises.md](../../docs/eglises.md)). Avec la bibliothèque ; sans fond de carte aujourd'hui, donc la liste seule |
-| Livres | Un livre entier, un chapitre par page, repris à la même ligne ; « À propos de ce livre » ([livres.md](../../docs/livres.md)). « Pères de l'Église » : leurs livres, par auteur (`/peres`). Dessous, l'étagère. Ils ont leur base, à côté de la bibliothèque |
+| Livres | Un livre entier, un chapitre par page, repris à la même ligne ; « À propos de ce livre » ([livres.md](../../docs/livres.md)). « Pères de l'Église » : leurs livres, par auteur (`/peres`). Chercher un titre ou un mot, dans tous ou dans un seul (`/livres/recherche`). Dessous, l'étagère. Ils ont leur base, à côté de la bibliothèque |
 | Les saints | Les vies de saints. Avec la bibliothèque |
 | Réglages | Lumière, texte, langue, messe, chapelet, confort, noms du pape et de l'évêque, diocèse ([dioceses.md](../../docs/dioceses.md)), sources et licences. Données : les garder dans un fichier, les restaurer, tout effacer. Un réglage dont les textes manquent ne se montre pas |
 
@@ -133,7 +133,7 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
 | `confession/` | Carnet de confession : document, ouverture et fermeture, phrases, points du propriétaire (`owner-choices.ts`) ; coffre chiffré et sa clé (`vault.ts`, `device-vault.ts`). Le coffre garde l'examen, le cahier et la date de confession (`companion/diary-store.ts`) ; ni verrou, ni écran ([ADR 0013](../../docs/decisions/0013-carnet-de-confession.md)) |
-| `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte |
+| `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte. Pour la Bible et les livres : règles des mots (`word-match.ts`), recherche par tranches (`use-sliced-search.ts`) |
 | `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations (`haptics.ts`), presse-papiers, position, image à partager |
 | `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
 | `reminders/` | Rappels : formes, plan, heure de la montre, lecture. Seul celui de confession est confié au téléphone (`notification-port.ts`, `reminder-post.ts`) ; ceux des prières n'ont pas d'écran |

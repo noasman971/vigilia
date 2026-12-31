@@ -65,6 +65,15 @@ export const readChapterLines = (
 ): readonly BookLine[] | null =>
   read<BookChapterDocument>(library, `book/${id}/${chapter}`, 'lines')?.lines ?? null;
 
+/**
+ * Texte d'un alinéa tel qu'à l'écran, sans les marques d'italique ⟦ ⟧ : les places d'un passage s'y comptent. `null` pour une
+ * phrase de Vigilia (`missing`) : elle n'est pas du livre.
+ */
+export function readLineText(line: unknown): string | null {
+  const text = isRecord(line) ? line.centered : line;
+  return typeof text === 'string' ? text.replace(/[⟦⟧]/gu, '') : null;
+}
+
 /** Ce que dit la fiche de sa source. */
 export type BookRights = {
   readonly license: string;
@@ -149,6 +158,17 @@ export function nameChapter(book: BookDocument, id: string): string | null {
       ? dropFinalPeriod(entry.title)
       : `${UNITS[part.unit ?? 'chapter'].name} ${entry.number}`;
   return `${part.name}, ${own}`;
+}
+
+/** « La Cité de Dieu, Livre premier, chapitre II » : le livre, puis le chapitre ; le livre seul si le chapitre n'y est pas. */
+export function nameInBook(book: BookDocument, id: string): string {
+  const [name, own] = [nameChapter(book, id), findChapter(book, id)?.entry];
+  if (name === null || own === undefined) return book.title;
+  const [part, ...others] = book.parts;
+  if (part === undefined || others.length > 0) return `${book.title}, ${name}`;
+  // Un livre d'une seule partie : le nom de celle-ci redit le titre.
+  const alone = name.startsWith(`${part.name}, `) ? name.slice(part.name.length + 2) : name;
+  return alone === part.name ? book.title : `${book.title}, ${alone}`;
 }
 
 /** Nom d'un chapitre sur la touche qui y mène : son titre, ou son numéro si le titre est un résumé. `null` : il n'est pas dans ce livre. */

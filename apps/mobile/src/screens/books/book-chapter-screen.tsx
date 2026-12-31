@@ -1,9 +1,16 @@
 import type { BookDocument, BookLine } from '@vigilia/content-schema';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { announce } from '../../accessibility/announce';
+import {
+  linkToNextChapter,
+  placePassage,
+  readAskedPassage,
+  type AskedPassage,
+  type BookPassageParams,
+} from '../../books/book-address';
 import {
   findChapter,
   isSummaryTitle,
@@ -16,6 +23,7 @@ import {
 } from '../../books/book-texts';
 import { useBookLibrary } from '../../library/library-context';
 import { PageTabs } from '../../navigation/page-tabs';
+import { useGoBack } from '../../navigation/use-go-back';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
 import { SPACE } from '../../theme/tokens';
@@ -39,6 +47,9 @@ type BookChapterScreenProps = { readonly id: string; readonly chapter: string };
 /** Lecture d'un livre, un chapitre par page. */
 export function BookChapterScreen({ id, chapter }: BookChapterScreenProps) {
   const { settings } = useSettings();
+  const params = useLocalSearchParams<BookPassageParams>();
+  // Venu d'une liste, « Retour » y ramène, même après le chapitre suivant.
+  const [isFromList] = useState(params.ligne !== undefined);
   const [isSetting, setSetting] = useState(false);
   const book = useBook(id);
   const lines = readChapterLines(useBookLibrary(), id, chapter);
@@ -50,7 +61,8 @@ export function BookChapterScreen({ id, chapter }: BookChapterScreenProps) {
     <>
       <ChapterPage
         key={chapter}
-        {...{ id, book, chapter, lines, found }}
+        {...{ id, book, chapter, lines, found, isFromList }}
+        asked={readAskedPassage(params, lines)}
         onOpenSettings={() => setSetting(true)}
       />
       <BookTextSheet visible={isSetting} onClose={() => setSetting(false)} />
@@ -62,14 +74,22 @@ type ChapterPageProps = BookChapterScreenProps & {
   readonly book: BookDocument;
   readonly lines: readonly BookLine[];
   readonly found: FoundChapter;
+  /** Passage à montrer ; `null` : le chapitre s'ouvre où on l'a laissé. */
+  readonly asked: AskedPassage | null;
+  readonly isFromList: boolean;
   readonly onOpenSettings: () => void;
 };
 
 /** À monter de neuf pour chaque chapitre : la page repart de sa place. */
-function ChapterPage({ id, book, chapter, lines, found, onOpenSettings }: ChapterPageProps) {
+function ChapterPage(props: ChapterPageProps) {
+  const { id, book, chapter, lines, found, asked, isFromList, onOpenSettings } = props;
   const router = useRouter();
+  const goBack = useGoBack();
   const { top } = useSafeAreaInsets();
-  const { places, keep } = useChapterPlace({ id, book, chapter, lineCount: lines.length });
+  const { places, keep } = useChapterPlace({
+    ...{ id, book, chapter, lineCount: lines.length },
+    asked: asked === null ? null : placePassage(asked, lines),
+  });
   const page = useRef<ScrollViewInstance>(null);
   useLayoutEffect(() => places.attach(page.current), [places]);
   return (
@@ -77,8 +97,15 @@ function ChapterPage({ id, book, chapter, lines, found, onOpenSettings }: Chapte
       <View style={[styles.fill, { paddingTop: top }]}>
         <PageHeader
           title={(found.entry.number === null ? null : nameChapter(book, chapter)) ?? found.part.name}
-          onBack={() => router.dismissTo({ pathname: '/livre/[livre]', params: { livre: id } })}
+          onBack={() =>
+            isFromList ? goBack() : router.dismissTo({ pathname: '/livre/[livre]', params: { livre: id } })
+          }
         >
+          <RoundButton
+            icon="search"
+            label="Chercher dans ce livre"
+            onPress={() => router.navigate({ pathname: '/livres/recherche', params: { livre: id } })}
+          />
           <RoundButton icon="settings" label="Réglages de lecture" onPress={onOpenSettings} />
         </PageHeader>
         <ScrollView
@@ -95,12 +122,12 @@ function ChapterPage({ id, book, chapter, lines, found, onOpenSettings }: Chapte
           {found.entry.title !== '' && !repeatsPartName(found.part, found.entry) && (
             <ChapterTitle title={found.entry.title} />
           )}
-          <BookLines lines={lines} places={places} />
+          <BookLines lines={lines} places={places} found={asked} />
           <Neighbours
             book={book}
             found={found}
             onOpen={(next) => {
-              router.setParams({ chapitre: next });
+              router.setParams(linkToNextChapter(next));
               const name = nameChapter(book, next);
               if (name !== null) announce(name);
             }}

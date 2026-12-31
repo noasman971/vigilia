@@ -5,6 +5,7 @@
 import type { TextLookup } from '@vigilia/content-reader';
 import type { Piece } from '@vigilia/text-markup';
 import type { Bible, BibleId, BibleVerse, Book, BookId, Library } from '../../library/library-types.ts';
+import { describeLikePattern, describeWordPattern } from '../../search/letter-patterns.ts';
 import { PSALM_COUNT, readPsalm, readPsalmSources } from './psalter.ts';
 
 /** Verset à lire. */
@@ -87,42 +88,6 @@ const CANDIDATES_SQL = `SELECT chapter, verse, text FROM verses
   WHERE bible = ? AND book = ? AND chapter BETWEEN ? AND ?`;
 /** Au-delà, un mot de plus ne trie presque plus rien. */
 const MAX_FILTERED_WORDS = 6;
-
-/**
- * Motif `LIKE` d'un mot replié. SQLite ne replie que les capitales sans accent : une lettre qui peut en porter un devient
- * « _ » ; « ae » et « oe », qui sont aussi « æ » et « œ », deviennent « _% ».
- */
-export const describeLikePattern = (word: string): string =>
-  `%${word.replace(/[ao]e|æ/g, '_%').replace(/[aceiosuy]|[^%a-z0-9]/g, '_')}%`;
-
-/** « ae », « oe », « æ » ou « œ » : en latin, le repli n'en fait qu'un signe (`search-bible.ts`). */
-const LIGATURE = '(?:[aàáâãäoòóôõö]\\p{M}*[eèéêë]|[æǽœ])';
-
-/** Début de ce signe : un mot cherché peut s'arrêter à son « a » ou à son « o ». */
-const LIGATURE_START = '[æǽœ]|[aàáâãäoòóôõö](?=\\p{M}*[eèéêë])';
-
-/** Lettres du texte que le repli confond : « j » se cherche par « i ». « ś » et « ī » viennent des sources. */
-const FOLDED_LETTERS: Readonly<Record<string, string>> = {
-  ae: LIGATURE,
-  oe: LIGATURE,
-  æ: LIGATURE,
-  a: `(?:[aàáâãä]|${LIGATURE_START})`,
-  c: '[cç]',
-  e: '[eèéêë]',
-  i: '[ijìíîïī]',
-  n: '[nñ]',
-  o: `(?:[oòóôõö]|${LIGATURE_START})`,
-  s: '[sś]',
-  u: '[uùúûü]',
-  y: '[yýÿ]',
-};
-
-/** Motif d'un mot replié dans le texte tel qu'il est : bien moins long que de replier chaque verset. */
-const describeWordPattern = (word: string): RegExp =>
-  new RegExp(
-    word.replace(/[ao]e|./gu, (letters) => `${FOLDED_LETTERS[letters] ?? letters}\\p{M}*`),
-    'iu',
-  );
 
 /** Un chapitre illisible n'arrête pas l'app : la page dit qu'il ne s'ouvre pas. */
 function attempt<Value>(read: () => Value, fallback: Value): Value {
