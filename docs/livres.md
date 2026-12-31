@@ -1,9 +1,9 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Treize livres pour l'instant : *L'Imitation de
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Quatorze livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
 de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, *De l'unité de l'Église* de saint Cyprien et *Contre les hérésies* de saint Irénée, traduits par Genoude, les
-*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, *La Didachè*, d'un auteur inconnu, traduite par Paul Sabatier, et, dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly, et *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, *La Didachè*, d'un auteur inconnu, traduite par Paul Sabatier, *Les Dialogues* de saint Grégoire le Grand, abrégés et traduits par l'abbé Henry, et, dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly, et *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -30,7 +30,7 @@ de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* d
   celle qu'on lit (vu sur l'iPhone simulé, tenu par un test).
 - Couper « Reprendre là où j'étais » oublie les places ; « Effacer mes données » aussi. Elles ne sont pas dans la sauvegarde
   ([vie-privee.md](vie-privee.md)).
-- **Un passage que l'édition n'a pas** se dit à sa place, en rouge : ces mots sont de l'app, pas du livre.
+- **Un passage que l'édition n'a pas** se dit à sa place, en rouge : ces mots sont de l'app, pas du livre. Une partie entière absente (`absent`, le livre quatrième des *Dialogues*) a sa ligne dans la table, « Absent de cette édition ».
 - **Livre absent** (un clone, la CI) : il n'est pas dans la liste, et son adresse dit qu'il n'est pas dans cette version. Pendant
   leur installation, l'écran dit que les livres s'installent ; arrêtée, il dit pourquoi, avec « Réessayer ».
 
@@ -94,6 +94,10 @@ Quatre sources, une requête par page (`src/books/book-page.ts`) :
   faite des images, avec la place de chaque mot (« _djvu.xml »). Son `robots.txt` ne ferme pas ces fichiers (lu le 30 décembre 2026). La recette donne, page par page, la bande où est le texte : le numéro de page, le titre courant et les notes restent
   dehors. La place d'une ligne dit le reste : en retrait, un alinéa ; au milieu, un titre. Un mot coupé au bout d'une ligne se recolle sans trait, sauf ceux que la recette nomme (`hyphenated`) ; les appels de notes, « (1) », s'ôtent.
 
+**Un texte relu** (`src/books/reviewed-text.ts`) : quand la lecture automatique a trop de fautes pour une liste de corrections (1 143 pour *Les Dialogues*), le livre vient d'un fichier,
+`content/private/livres-relus/<livre>.txt`, que Git ne garde pas et qu'aucun site ne donne. Il faut l'y mettre à la main, depuis le `.zip` remis avec la PR du livre ; sans lui, la commande le dit et s'arrête. Un alinéa par ligne, une ligne vide entre deux ;
+« # » ouvre une ligne au milieu ; « [126] » marque le début de la page imprimée 126. La commande contrôle que toutes les pages y sont, dans l'ordre, puis l'empreinte du livre. **Garder ce fichier en lieu sûr** : le perdre oblige à tout relire.
+
 Un seul livre : `npm run contenu:livres -- clement-corinthiens`. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
 
 La commande lit la page, la découpe, et **s'arrête au moindre écart** : balise inconnue, nombre ou ordre des chapitres, titre qui n'a pas les
@@ -141,14 +145,15 @@ octet de texte nu, depuis la base à part).
 | *Contre les hérésies*, 168 chapitres et 4 avant-propos | 1 266 Ko (fichier : 1 335 Ko) | 1 381 Ko, mesuré : la base d'essai passe de 2 591 à 3 972 Ko, la publique de 2 375 à 3 756 Ko |
 | *La Cité de Dieu*, 661 chapitres et 4 préfaces | 2 360 Ko (fichier : 2 556 Ko) | 2 719 Ko, mesuré : la base d'essai passe de 3 972 à 6 691 Ko, la publique de 3 756 à 6 475 Ko |
 | *Du sacerdoce*, 64 passages | 257 Ko (fichier : 277 Ko) | 297 Ko, mesuré : la base d'essai passe de 6 691 à 6 988 Ko, la publique ne change pas |
-| *La Didachè*, 16 chapitres | 18 Ko (fichier : 25 Ko) | 30 Ko, mesuré le 30 décembre 2026 sur une base partielle : la base d'essai passe donc de 6 988 à 7 018 Ko, la publique de 6 475 à 6 505 Ko (**calculé**) |
+| *La Didachè*, 16 chapitres | 18 Ko (fichier : 25 Ko) | 30 Ko, mesuré : la base d'essai passe de 6 988 à 7 017 Ko, la publique de 6 475 à 6 505 Ko |
+| *Les Dialogues*, trois livres, 82 chapitres et 3 préfaces | 309 Ko (fichier : 328 Ko) | 350 Ko, mesuré : la base d'essai passe de 7 017 à 7 367 Ko, la publique de 6 505 à 6 855 Ko |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les treize premiers, ceux que l'app a : 7,0 Mo dans la base d'essai, 6,5 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
-livres des Pères : il en reste environ 1,2 Mo (**calculé**).
+Les quatorze premiers, ceux que l'app a : 7,4 Mo dans la base d'essai, 6,9 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
+livres des Pères : il en reste environ 0,9 Mo (**calculé**).
 
 ## Les Pères de l'Église
 
@@ -166,6 +171,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 | Saint Basile le Grand | Évêque de Césarée | mort vers le 1er janvier 379 | Wikipédia, « Basile de Césarée » ; Wikidata Q44258 dit 378 ou 379 : l'année est discutée |
 | Saint Jean Chrysostome | Évêque de Constantinople | mort le 14 septembre 407 | *Catholic Encyclopedia*, « St. John Chrysostom » ; Wikidata Q43706 |
 | Saint Augustin | Évêque d'Hippone | mort le 28 août 430 | Wikidata Q8018, qui renvoie à la BnF (11889551s) et à IdRef (027280896) |
+| Saint Grégoire le Grand | Évêque de Rome | mort le 12 mars 604 | *Catholic Encyclopedia*, « Pope St. Gregory I » (né vers 540, mort le 12 mars 604) |
 
 **Un livre sans auteur connu** (`ancient`) n'a ni nom, ni siège : l'app écrit « Anonyme », et le range à la fin de l'écran, sous « Auteur inconnu », avec la date où il fut écrit.
 
@@ -332,6 +338,32 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Titres** : ceux du traducteur (sa note 2, page 23), en capitales dans le livre ; l'app les écrit en minuscules, et rend l'accent de « jeûnes ».
 - **Pas pris** : le texte grec, les notes, l'introduction et l'étude.
 
+### *Les Dialogues* de saint Grégoire le Grand
+
+- **Texte** : *Les Dialogues de S. Grégoire le Grand sur la vie et les miracles des Pères d'Italie*, traduits par l'abbé Henry, Mame, Tours, 1855, pages 25 à 283 ; images d'Internet Archive, « les-dialogues-de-saint-gregoire-le-grand-000000165 », pages 33 à 291 du PDF.
+- **Édition abrégée**, et le traducteur le dit (pages 22 et 23) : il écarte des détails de mœurs, des sujets « arides ou abstraits », et le livre quatrième. L'app le dit dans « À savoir », puis à chaque place.
+- **Comment on a trouvé ce qui manque** : chaque chapitre comparé, par sa longueur puis récit par récit, à une traduction anglaise entière (celle de 1608, rééditée par E. G. Gardner, Londres, 1911 ; archive.org, `dialoguesofsaint00greg`, et tertullian.org, lus le 30 décembre 2026) :
+
+| Endroit | Ce qui manque |
+|---|---|
+| Livre I, chapitre IV | Le magicien Basile ; la question de Félix |
+| Livre I, chapitre IX | Les deux Goths et le flacon de vin |
+| Livre III, après le chapitre V | Les chapitres VI à VIII de l'ouvrage entier |
+| Livre III, après le chapitre XIX | Le chapitre XXIII |
+| Livre III, après le chapitre XXIX | Le chapitre XXXIV, sur la componction |
+| Livre III, fin | La fin du chapitre XXXVII et le chapitre XXXVIII |
+| Livre IV | Entier |
+
+- **Un récit adouci** : au livre II, chapitre VIII, « une occasion prochaine de péché » tient lieu du piège de Florent. « À savoir » le dit. D'autres phrases peuvent être resserrées sans qu'on l'ait vu.
+- **Traducteur** : Blaise Henry (1812-1863), notice FRBNF30538023 de la BnF. Statut `libre`.
+- **1855, pas 1862** : la lecture automatique donne à une approbation la date du 28 février 1862. L'image agrandie montre 1852, et les 292 pages du volume sont celles de la notice de 1855.
+- **Relecture** : un texte relu page par page par une première session, puis comparé ici mot à mot à deux lectures automatiques (Internet Archive, Tesseract). Tous les mots, accents et signes qui diffèrent ont été revus sur l'image : huit fautes de plus corrigées,
+  dont « contrastant » pour « contristant ». Guillemets, capitales et titres contrôlés à part.
+- **Laissé tel quel** : « pere » (page 143), « les infestaient les alentours » (page 218), un point pour une virgule (pages 74, 120, 128 et 156), « Intérorine » et « Intérocrine » (pages 86 et 87), les guillemets jamais fermés, « siége », « complétement », « arome ».
+- **Perdu** : les italiques du livre imprimé. « À savoir » le dit.
+- **Pas pris** : l'introduction, les approbations, la table, et les 315 appels de notes avec leurs notes.
+- **Une mention à trancher** : une page du fichier dit « Bibliothèque Saint Libère 2007. Toute reproduction à but non lucratif est autorisée. » Rien de ce que ce site a ajouté n'est pris. Au propriétaire de dire si cela lui suffit.
+
 ### *De l'unité de l'Église* de saint Cyprien
 
 - **Texte** : tome cinquième bis des *Pères de l'Église* de Genoude, 1842, pages 378 à 397. Deux personnes ont relu 19 des 20 pages, une seule la vingtième ; Wikisource
@@ -381,6 +413,6 @@ Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des 
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
 lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ». Puis *Contre les hérésies* : les Pères, la table, un passage absent, « À propos ». Puis *La Cité de Dieu* : les Pères, la table, un chapitre, un passage absent, « À propos ». Puis *Du sacerdoce* : les Pères, la table, un passage, « À propos ».
 
-*La Didachè* n'a pas été vue à l'écran : elle a été faite dans le cloud, sans téléphone simulé. Les tests des écrans couvrent « Auteur inconnu » avec un livre inventé.
+*La Didachè* et *Les Dialogues* n'ont pas été vus à l'écran : ils ont été faits dans le cloud, sans téléphone simulé. Les tests des écrans couvrent « Auteur inconnu » avec un livre inventé.
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.

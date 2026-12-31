@@ -53,6 +53,8 @@ export type ContentPaths = {
   versionedLibraryTexts: string;
   /** Autres textes de la bibliothèque, un dossier par source. Ignorés par Git, jamais versionnés (ADR 0016). */
   privateLibraryTexts: string;
+  /** Livres que personne n'a transcrits, relus face aux images : un fichier de texte chacun. Ignorés par Git (docs/livres.md). */
+  reviewedBooks: string;
   /** Copie partielle de Divinum Officium. Ignorée par Git. */
   divinumOfficiumCache: string;
   /** Lockfile npm : licences des dépendances. */
@@ -79,6 +81,7 @@ export function resolveContentPaths(repositoryRoot: string): ContentPaths {
     privateBooks: join(repositoryRoot, 'content', 'private', 'livres.sqlite'),
     versionedLibraryTexts: join(repositoryRoot, 'content', 'bibliotheque'),
     privateLibraryTexts: join(repositoryRoot, 'content', 'private', 'bibliotheque'),
+    reviewedBooks: join(repositoryRoot, 'content', 'private', 'livres-relus'),
     divinumOfficiumCache: join(repositoryRoot, '.cache', 'divinum-officium'),
     npmLockfile: join(repositoryRoot, 'package-lock.json'),
     divinumOfficiumConfig: join(repositoryRoot, 'packages', 'content-builder', 'divinum-officium.json'),

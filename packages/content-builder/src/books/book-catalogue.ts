@@ -8,6 +8,7 @@ import { CHRYSOSTOM_PRIESTHOOD } from './chrysostome-sacerdoce.ts';
 import { CLEMENT_TO_CORINTH } from './clement-corinthiens.ts';
 import { CYPRIAN_ON_UNITY } from './cyprien-unite.ts';
 import { DIDACHE } from './didache.ts';
+import { GREGORY_DIALOGUES } from './gregoire-dialogues.ts';
 import { IGNATIUS_LETTERS } from './ignace-lettres.ts';
 import { IMITATION } from './imitation.ts';
 import { IRENAEUS_HERESIES } from './irenee-heresies.ts';
@@ -28,6 +29,7 @@ export const BOOKS: readonly BookRecipe[] = [
   AUGUSTINE_CITY,
   CHRYSOSTOM_PRIESTHOOD,
   DIDACHE,
+  GREGORY_DIALOGUES,
 ];
 
 /** Livres nommés sur la ligne de commande ; tous, si elle n'en nomme aucun. @throws Livre inconnu. */

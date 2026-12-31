@@ -1,6 +1,13 @@
 /** Pères de l'Église dont un livre se lit dans l'app. Dates et sièges : sources dans `docs/livres.md`, « Les Pères de l'Église ». */
 import type { ChurchFather } from '@vigilia/content-schema';
 
+export const GREGORY_THE_GREAT: ChurchFather = {
+  name: 'Saint Grégoire le Grand',
+  see: 'Évêque de Rome',
+  dates: 'mort le 12 mars 604',
+  death: 604,
+};
+
 export const JUSTIN_MARTYR: ChurchFather = {
   name: 'Saint Justin',
   see: 'Philosophe',

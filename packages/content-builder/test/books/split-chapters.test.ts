@@ -87,6 +87,18 @@ describe('livre dont le titre de chaque chapitre suit son numéro', () => {
     });
   });
 
+  it('montre dans la table une partie que l’édition n’a pas, et le dit à sa place', () => {
+    const [first, second] = PLAN.parts;
+    if (first === undefined || second === undefined) throw new Error('Deux parties attendues.');
+    const absent = { name: 'Livre troisième', absent: 'Le port manque à cette édition.' };
+    const { parts, chapters } = split(BLOCKS, { ...PLAN, parts: [first, second, absent] });
+    expect(parts[2]).toEqual({
+      ...{ name: 'Livre troisième', title: '' },
+      chapters: [{ id: '3.0', number: null, title: 'Absent de cette édition' }],
+    });
+    expect(chapters['3.0']).toEqual([{ missing: 'Le port manque à cette édition.' }]);
+  });
+
   it('refuse une partie ou un chapitre sauté, en trop ou sans texte', () => {
     expect(() => split(BLOCKS.toSpliced(1, 2))).toThrow(
       'Livre premier : « CHAPITRE PREMIER. » à la place de « AVANT-PROPOS. ».',
