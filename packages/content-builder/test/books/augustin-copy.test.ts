@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { repairCopy } from '../../src/books/augustin-cite-copy.ts';
+import { repairCopy } from '../../src/books/augustin-copy.ts';
 import type { SourceBlock } from '../../src/books/wikisource-html.ts';
 
 const heading = (text: string): SourceBlock => ({ kind: 'heading', text });
@@ -15,8 +15,10 @@ describe('repairCopy', () => {
   });
 
   it('remet l’espace oubliée entre deux phrases, et les lettres que la machine prend pour des chiffres romains', () => {
-    const copied = 'La fin.Un mot,dit ».Et II dit : I’Ecriture, pourquoi?II le dit. Livre II, S.P.';
-    const shown = 'La fin. Un mot, dit ». Et Il dit : l’Ecriture, pourquoi? Il le dit. Livre II, S.P.';
+    const copied =
+      'La fin.Un mot,dit ».Et II dit : I’Ecriture, pourquoi?II le dit. Livre II, S.P., ch. II et suiv.';
+    const shown =
+      'La fin. Un mot, dit ». Et Il dit : l’Ecriture, pourquoi? Il le dit. Livre II, S.P., ch. II et suiv.';
     expect(repair(paragraph(copied))).toEqual([paragraph(shown)]);
   });
 

@@ -1,56 +1,17 @@
 /**
- * Les livres XII à XXII de *La Cité de Dieu* viennent d'une copie lue à la machine : des restes de la page imprimée y sont mêlés au texte, un chapitre
+ * Les livres XII à XXII de *La Cité de Dieu*, et tout *De la Trinité*, viennent d'une copie lue à la machine : des restes de la page imprimée y sont mêlés au texte, un chapitre
  * y est coupé en deux. Ici, le texte du livre imprimé, sans changer un mot : une faute dans un mot se corrige à part, une à une. Pur.
  */
+import { dropLineQuotes, dropNotes, repairSigns, type StrayNote } from './machine-copy.ts';
 import { dropPageNumbers } from './printed-page.ts';
 import { writeRoman } from './roman-numbers.ts';
 import type { SourceBlock } from './wikisource-html.ts';
 
-/** Une note de bas de page que la copie a versée dans le texte : ses premiers et ses derniers mots. */
-export type StrayNote = { readonly from: string; readonly to: string };
-
 const NOTE_CALL = / ?\[\^\d+\]/gu;
-
-/** Les fautes que la machine répète : l'espace après un signe, « l’ » lu « I’ », « Il » lu « II » (devant une minuscule : ce n'est pas un nombre). */
-const repairSigns = (text: string): string =>
-  text
-    .replace(/(?<=[\p{Ll}»][.?!])(?=\p{Lu})|(?<=[\p{Ll}»],)(?=\p{Ll})/gu, ' ')
-    .replace(/(?<!\p{L})I’(?=\p{L})/gu, 'l’')
-    .replace(/(?<!\p{L})II(?= \p{Ll})/gu, 'Il');
-
-const countSigns = (text: string, sign: string): number => text.split(sign).length - 1;
-
-/**
- * Le livre redit « au début de chaque ligne d'une citation, et la copie en garde quelques-uns au milieu des phrases. Là où il s'ouvre plus de guillemets
- * qu'il ne s'en ferme, un « dans une citation ouverte est donc un reste de la page, sauf après deux points : c'est alors une citation dans l'autre.
- */
-function dropLineQuotes(text: string): string {
-  if (countSigns(text, '«') <= countSigns(text, '»')) return text;
-  let depth = 0;
-  return text.replace(/(: ?)?(«) ?|»/gu, (sign: string, colon?: string, opening?: string) => {
-    if (opening === undefined) depth = Math.max(0, depth - 1);
-    else if (depth > 0 && colon === undefined) return '';
-    else depth += 1;
-    return sign;
-  });
-}
 
 const isChapter = ({ kind, text }: SourceBlock): boolean =>
   kind === 'heading' && text.startsWith('CHAPITRE ');
 const isCapitals = ({ text }: SourceBlock): boolean => text === text.toUpperCase();
-
-/** @throws La note n'est pas une fois, et une seule, dans le texte. */
-function dropNote(blocks: readonly SourceBlock[], { from, to }: StrayNote): readonly SourceBlock[] {
-  const holders = blocks.filter(({ text }) => text.includes(from) && text.includes(to));
-  if (holders.length !== 1)
-    throw new Error(`Note « ${from.trim()} » : ${holders.length} fois dans le texte.`);
-  return blocks.map((block) => {
-    if (block !== holders[0]) return block;
-    const { text } = block;
-    const start = text.indexOf(from);
-    return { ...block, text: text.slice(0, start) + text.slice(text.indexOf(to, start) + to.length) };
-  });
-}
 
 /**
  * Ce qui recoud un alinéa au précédent, si la machine en a fait deux ; `null` : ce sont bien deux alinéas. Un alinéa ne commence pas par une minuscule,
@@ -103,7 +64,7 @@ export function repairCopy(
   blocks: readonly SourceBlock[],
   notes: readonly StrayNote[],
 ): readonly SourceBlock[] {
-  const clean = dropPageNumbers(notes.reduce(dropNote, blocks))
+  const clean = dropPageNumbers(dropNotes(blocks, notes))
     .map((block) => ({ ...block, text: dropLineQuotes(repairSigns(block.text.replace(NOTE_CALL, ''))) }))
     .filter(({ text }) => /\p{L}/u.test(text));
   return numberChapters(joinCutBlocks(clean));

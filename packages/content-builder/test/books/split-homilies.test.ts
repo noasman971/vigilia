@@ -46,6 +46,21 @@ describe('livre fait d’homélies', () => {
     expect(misprints).toEqual([{ printed: 'mèr', shown: 'mer' }]);
   });
 
+  it('met le verset expliqué en tête ; sans titre, la table montre les premiers mots', () => {
+    const [sea, wind] = PLAN.homilies;
+    if (sea === undefined || wind === undefined) throw new Error('Deux homélies attendues.');
+    const homilies = [
+      { ...sea, title: '' },
+      { ...wind, verse: '« Le vent souffle où il veut. »' },
+    ];
+    const { parts, chapters } = splitHomilies(BLOCKS, { ...PLAN, homilies });
+    expect(parts[0]?.chapters).toEqual([
+      { id: '1.1', number: 'I', title: '', start: 'La mer est grande' },
+      { id: '1.2', number: 'II', title: 'Sur le vent' },
+    ]);
+    expect(chapters['1.2']).toEqual(['« Le vent souffle où il veut. »', { centered: '1' }, 'Il souffle.']);
+  });
+
   it('refuse un passage sauté, vide, en trop ou en moins', () => {
     expect(() => split(BLOCKS.toSpliced(3, 2))).toThrow('Sur la mer : « 1. » à la place de « 2. ».');
     expect(() => split(BLOCKS.toSpliced(4, 1))).toThrow('Sur la mer, 2 : aucun texte.');

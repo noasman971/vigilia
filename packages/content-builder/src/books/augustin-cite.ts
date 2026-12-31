@@ -2,8 +2,8 @@
  * *La Cité de Dieu* de saint Augustin, traduite par Émile Saisset. Wikisource n'en a transcrit que onze livres ; les onze autres viennent de Fribourg,
  * qui a lu la même édition à la machine, sans la relire : Vigilia l'a comparée, mot à mot, aux images du livre imprimé (`docs/livres.md`).
  */
-import { arrangeCity } from './augustin-cite-blocks.ts';
-import { repairCopy, type StrayNote } from './augustin-cite-copy.ts';
+import { arrangeAugustine } from './augustin-blocks.ts';
+import { repairCopy } from './augustin-copy.ts';
 import { CITY_CORRECTIONS } from './augustin-cite-corrections.ts';
 import { CITY_TITLE_WORDS } from './augustin-cite-titles.ts';
 import { listDivisions } from './book-page.ts';
@@ -15,6 +15,7 @@ import { writeRoman } from './roman-numbers.ts';
 import { splitChapters, type ChapteredPart } from './split-chapters.ts';
 import { describeAddresses } from './wikisource-address.ts';
 import type { SourceBlock } from './wikisource-html.ts';
+import type { StrayNote } from './machine-copy.ts';
 
 const VOLUME = 'Augustin - Œuvres complètes, éd. Raulx, tome XIII.djvu';
 const WORK = 'cpl-313/versions/la-cite-de-dieu';
@@ -104,7 +105,7 @@ function findCopyStart(blocks: readonly SourceBlock[]): number {
 function arrange(blocks: readonly SourceBlock[]): readonly SourceBlock[] {
   const start = findCopyStart(blocks);
   const all = [...blocks.slice(0, start), ...repairCopy(blocks.slice(start), NOTES)];
-  return arrangeCity(joinParagraphs(all, CUT_PARAGRAPHS), CITY_TITLE_WORDS);
+  return arrangeAugustine(joinParagraphs(all, CUT_PARAGRAPHS), CITY_TITLE_WORDS);
 }
 
 export const AUGUSTINE_CITY: BookRecipe = {

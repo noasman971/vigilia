@@ -108,24 +108,35 @@ function SourceLink({ url, children }: { readonly url: string; readonly children
 
 /** Au-delà, la liste attend qu'on la demande : un livre lu à la machine en a cinq cents. */
 const SHORT_LIST = 20;
+/** Autant à la fois, pas plus : un livre en a trois mille, et l'écran se figeait à les montrer ensemble. */
+const SLICE = 200;
 
 function Corrections({ corrections }: { readonly corrections: readonly BookCorrection[] }) {
   const lines = corrections.map(
     ({ copied, shown, page }) => `« ${copied} », corrigé en « ${shown} », page ${page}`,
   );
   if (corrections.length <= SHORT_LIST) return <Lines lines={lines} />;
+  const starts = Array.from({ length: Math.ceil(lines.length / SLICE) }, (_, index) => index * SLICE);
   return (
     <RowGroup>
-      <Fold title={`Les ${corrections.length} corrections`}>
-        <View style={[styles.lines, styles.folded]}>
-          {lines.map((line, index) => (
-            <AppText key={index} type="ui" family={FONT.text}>
-              {line}
-            </AppText>
-          ))}
-        </View>
-      </Fold>
+      {starts.map((start) => (
+        <CorrectionSlice key={start} start={start} lines={lines.slice(start, start + SLICE)} />
+      ))}
     </RowGroup>
+  );
+}
+
+function CorrectionSlice({ start, lines }: { readonly start: number; readonly lines: readonly string[] }) {
+  return (
+    <Fold title={`Corrections ${start + 1} à ${start + lines.length}`}>
+      <View style={[styles.lines, styles.folded]}>
+        {lines.map((line, index) => (
+          <AppText key={index} type="ui" family={FONT.text}>
+            {line}
+          </AppText>
+        ))}
+      </View>
+    </Fold>
   );
 }
 

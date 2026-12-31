@@ -1,9 +1,9 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Quinze livres pour l'instant : *L'Imitation de
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Dix-sept livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
 de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, *De l'unité de l'Église* de saint Cyprien et *Contre les hérésies* de saint Irénée, traduits par Genoude, les
-*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, *La Didachè*, d'un auteur inconnu, traduite par Paul Sabatier, *Les Dialogues* de saint Grégoire le Grand, abrégés et traduits par l'abbé Henry, *Les Catéchèses* de saint Cyrille de Jérusalem, traduites par Antoine Faivre, et, dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly, et *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, *La Didachè*, d'un auteur inconnu, traduite par Paul Sabatier, *Les Dialogues* de saint Grégoire le Grand, abrégés et traduits par l'abbé Henry, *Les Catéchèses* de saint Cyrille de Jérusalem, traduites par Antoine Faivre, et, dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly, *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin, *De la Trinité* de saint Augustin, traduit par MM. Duchassaing et Devoille, et les *Homélies sur saint Matthieu* de saint Jean Chrysostome, traduites par J.-B. Jeannin. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -148,12 +148,14 @@ octet de texte nu, depuis la base à part).
 | *La Didachè*, 16 chapitres | 18 Ko (fichier : 25 Ko) | 30 Ko, mesuré : la base d'essai passe de 6 988 à 7 017 Ko, la publique de 6 475 à 6 505 Ko |
 | *Les Dialogues*, trois livres, 82 chapitres et 3 préfaces | 309 Ko (fichier : 328 Ko) | 350 Ko, mesuré : la base d'essai passe de 7 017 à 7 367 Ko, la publique de 6 505 à 6 855 Ko |
 | *Les Catéchèses*, procatéchèse et 23 catéchèses | 778 Ko (fichier : 789 Ko) | 800 Ko, mesuré : la base d'essai passe de 7 367 à 8 168 Ko, la publique de 6 855 à 7 655 Ko |
+| *De la Trinité*, 222 chapitres et 4 préfaces | 1041 Ko (fichier : 1 122 Ko) | 1 179 Ko, mesuré : la base d'essai passe de 8 168 à 9 347 Ko, la publique ne change pas (rangs **calculés** à la réunion des deux branches) |
+| *Homélies sur saint Matthieu*, 90 homélies | 3 177 Ko (fichier : 3 419 Ko) | 3 468 Ko, mesuré : la base d'essai passe de 9 347 à 12 815 Ko, la publique ne change pas (rangs **calculés** à la réunion des deux branches) |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les quinze premiers, ceux que l'app a : 8,2 Mo dans la base d'essai, 7,7 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
+Les dix-sept premiers, ceux que l'app a : 12,8 Mo dans la base d'essai, 7,7 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
 livres des Pères : il en reste entre 0,1 et 0,3 Mo (**calculé**) : le prochain livre public demandera de le relever.
 
 ## Les Pères de l'Église
@@ -304,7 +306,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **La moitié de Fribourg a été lue à la machine, sans relecture** : « auges » pour « anges », « saris » pour « sans », « de heur propre » pour « de leur propre », des points au milieu des phrases, des alinéas coupés là où le livre change de
   page. 1 040 corrections, chacune face à son image (`augustin-cite-corrections.ts`), dont 42 dans les onze livres de Wikisource, que ce site dit pourtant relus : « cette houle » pour « cette honte », « en révélant la nature humaine » pour « en revêtant ».
 - **Coupures de la copie** : un alinéa qui commence par une minuscule, ou qui suit un alinéa sans ponctuation, se recolle au précédent ; un titre de chapitre tombé au milieu d'une phrase se remet à sa place ; une note du
-  traducteur glissée dans le texte s'ôte (`augustin-cite-copy.ts`). Sept alinéas, coupés au bout d'une page ou dans une citation, se recollent d'après une liste écrite. Chaque numéro de chapitre est contrôlé.
+  traducteur glissée dans le texte s'ôte (`augustin-copy.ts`). Sept alinéas, coupés au bout d'une page ou dans une citation, se recollent d'après une liste écrite. Chaque numéro de chapitre est contrôlé.
 - **Guillemets de ligne** : l'imprimeur en met un au début de chaque ligne d'une citation. La copie en laissait une centaine au milieu des phrases : ils s'ôtent. Un guillemet que le livre ne ferme pas reste ouvert.
 - **Titres** : l'édition les imprime en capitales, souvent sans accents. L'app les écrit en minuscules, avec leurs accents. Les noms propres sont dans une liste (`augustin-cite-titles.ts`) ; les 661 titres ont été relus.
 - **La traduction est libre.** La longueur de chaque chapitre a été comparée à une traduction anglaise entière (Dods, *Nicene and Post-Nicene Fathers*, première série, tome II, ccel.org, lu le 30 décembre 2026) : aucun chapitre ne
@@ -380,6 +382,43 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Pas pris** : sommaires, notes (383 appels ôtés), dissertations, observations, vie du saint, préface, tables, le supplément à la catéchèse XVI, que le traducteur dit d'une autre main (tome II, page 192), l'homélie sur le paralytique, la lettre à l'empereur Constance et l'homélie sur la Présentation.
 - **Perdu** : les italiques du livre imprimé. « À savoir » le dit.
 
+### *De la Trinité* de saint Augustin
+
+- **Texte** : *Œuvres complètes de saint Augustin*, sous la direction de M. Raulx, tome douzième, 1868 (page de titre vue), pages 345 à 573, mis en ligne par Fribourg.
+- **Traducteurs** : M. Duchassaing pour les livres I à V, M. Devoille pour les livres VI à XV ; le livre le dit après le livre V et à la fin. Augustin Devoille est mort le 28 septembre 1870 (IdRef 03361203X). La date de mort de
+  M. Duchassaing est introuvable (IdRef 196551331) : statut `a_clarifier`, app d'essai seulement. La raison proposée au propriétaire est dans la fiche : l'édition est de 1868.
+- **Entier** : quinze livres, 222 chapitres et quatre préfaces ou prologues. Chaque mot a été suivi dans deux lectures des images, et chaque chapitre mesuré face à une traduction anglaise entière (*Nicene and Post-Nicene Fathers*, première
+  série, tome III, ccel.org, lu le 30 décembre 2026). Deux chapitres sont nettement plus courts que l'anglais (VI, 7 ; XIV, 3) : l'édition française met leur début à la fin du chapitre d'avant.
+- **662 corrections** (`augustin-trinite-corrections.ts`), chacune face à son image. Comparer les mots ne suffit pas : cette comparaison ne voit ni les guillemets, ni les capitales, ni les chiffres. Trois contrôles de plus ont trouvé une trentaine
+  de guillemets perdus, une quarantaine de renvois faux sur 772, et une quinzaine de capitales (« des Sons », « Votre Esprit »).
+- **Un chapitre caché** : la copie met le titre du chapitre XII du livre IX en simple alinéa, au milieu du chapitre XI. La recette le remet à sa place.
+- **Notes** : les renvois et une dizaine de mots du traducteur sont au bas des pages ; la copie les met entre parenthèses dans la phrase. L'app fait de même, et « À propos » le dit.
+- **Gardé comme imprimé** : « la parole des homme » (livre XV, chapitre XI), « ns sont qu'un » (livre II, chapitre XIII), un renvoi à l'Ecclésiastique sans numéro, « tout-Puissant » (livre VIII, prologue).
+- **Mots rajeunis par Fribourg** : « assujetti », « avènement ». « Zoé » et « Soter », en lettres grecques dans le livre, y sont en lettres latines.
+- **Pas pris** : l'avertissement du traducteur, l'argument en tête de chaque livre, les numéros des paragraphes.
+
+### *Homélies sur saint Matthieu* de saint Jean Chrysostome
+
+- **Texte** : *Œuvres complètes de saint Jean Chrysostome*, sous la direction de M. Jeannin, tome septième, 1865, pages 5 à 606, et tome huitième, 1865, pages 1 à 89, mis en ligne par Fribourg en 578 pages.
+- **Traducteur** : Jean-Baptiste Jeannin. Son avertissement (tome VII, page 4) dit qu'il a gardé sous les yeux la traduction de 1665, parue sous le nom d'Antoine de Marsilly, qu'il attribue à Le Maistre de Sacy. Sa date de mort est
+  introuvable (voir *Du sacerdoce*) : statut `a_clarifier`, app d'essai seulement. La raison proposée au propriétaire est dans la fiche : l'édition est de 1865.
+- **Entier** : quatre-vingt-dix homélies. Chacune a été mesurée face à une traduction anglaise entière (*Nicene and Post-Nicene Fathers*, première série, tome X) : la française est libre, mais ne saute rien.
+- **Les deux copies du dossier sont la même** : celle de Livres-mystiques et celle de Fribourg ont, sur les trente-deux premières homélies, le même texte et les mêmes fautes (43 différences, toutes de titres, de menus ou de numéros).
+  L'app prend celle de Fribourg, dont l'emploi est permis.
+- **3 478 corrections** (`chrysostome-matthieu-corrections.ts`), la copie la plus abîmée de toutes. Les 90 homélies ont été comparées, mot à mot, à une lecture des images ; chaque écart a été regardé sur la page. Puis des contrôles à part pour les
+  guillemets, les numéros de versets, les renvois, les capitales et la ponctuation.
+- **Un dernier contrôle, au correcteur d'orthographe du Mac**, sur tous les mots des deux livres : la comparaison ne voyait ni « diffIcile » ni « quoi-qu'ils », car elle ne tenait pas compte des capitales ni des traits d'union. Il a aussi trouvé
+  quelques corrections fausses, où une lettre usée de la page avait été mal lue ; chacune a été revue sur l'image. Sept fautes de *De la Trinité* viennent de là. Une faute d'un mot qui fait un autre mot juste peut encore rester.
+- **À reprendre** : le même correcteur, passé sur les autres livres, montre cinq mots abîmés, pas encore vus sur la page ni corrigés : « nécesSaire », « aFfranchissant », « difFicultés », « quel-qu'autre » (*Du sacerdoce*), « omme » (*Les Confessions*).
+- **Ce que la recette fait elle-même** : elle ôte les 664 numéros de page mêlés au texte (`printed-page.ts`), sépare les homélies là où une page de la source en a deux (`split-homilies.ts`), et ôte les « que le livre redit au début de chaque ligne
+  (`dropLineQuotes`). Là où la copie en a gardé, et que le livre ne ferme pas une citation, quatre vraies citations se disent dans une liste écrite (`KEPT_QUOTES`).
+- **Les titres** sont les versets expliqués. Le livre les imprime en capitales, souvent sans accents ; l'app les écrit en minuscules, avec leurs accents. « À propos » le dit.
+- **Gardé comme imprimé** : des fautes du livre dans ses titres (homélies XXII, XLV, LIII, LIV, LVIII, LXXXIX) et dans ses renvois (« Matth. II, 30 »), et une dizaine de citations qu'il ouvre sans les fermer.
+- **Pas confirmé** : cinq coupures d'alinéas (homélies XX, XXXV, LVII, LXIX et LXXIII), laissées comme la copie les a.
+- **Mots rajeunis par Fribourg** : quelques-uns, comme dans *Du sacerdoce*. L'italique du livre n'est pas dans la copie.
+- **Pas pris** : l'avertissement du traducteur, l'analyse en tête de chaque homélie, ses notes de bas de page.
+- **« À propos »** : montrer 3 478 lignes d'un coup figeait l'écran quelques secondes. La liste se range par parties de deux cents, qui se déplient une à une.
+
 ### *De l'unité de l'Église* de saint Cyprien
 
 - **Texte** : tome cinquième bis des *Pères de l'Église* de Genoude, 1842, pages 378 à 397. Deux personnes ont relu 19 des 20 pages, une seule la vingtième ; Wikisource
@@ -427,7 +466,7 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
-lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ». Puis *Contre les hérésies* : les Pères, la table, un passage absent, « À propos ». Puis *La Cité de Dieu* : les Pères, la table, un chapitre, un passage absent, « À propos ». Puis *Du sacerdoce* : les Pères, la table, un passage, « À propos ».
+lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ». Puis *Contre les hérésies* : les Pères, la table, un passage absent, « À propos ». Puis *La Cité de Dieu* : les Pères, la table, un chapitre, un passage absent, « À propos ». Puis *Du sacerdoce* : les Pères, la table, un passage, « À propos ». Puis *De la Trinité* : les Pères, la table, un chapitre, « À propos ». Puis les *Homélies sur saint Matthieu* : les Pères, la table, une homélie, « À propos » et ses corrections, dépliées.
 
 *La Didachè*, *Les Dialogues* et *Les Catéchèses* n'ont pas été vus à l'écran : ils ont été faits dans le cloud, sans téléphone simulé. Les tests des écrans couvrent « Auteur inconnu » avec un livre inventé.
 

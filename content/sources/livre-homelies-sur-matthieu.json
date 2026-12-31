@@ -1,0 +1,17 @@
+{
+  "id": "livre-homelies-sur-matthieu",
+  "name": "Homélies sur saint Matthieu de saint Jean Chrysostome, traduction de Jean-Baptiste Jeannin, d'après la Bibliothek der Kirchenväter",
+  "authors": [
+    "Saint Jean Chrysostome, évêque de Constantinople (mort en 407)",
+    "Jean-Baptiste Jeannin, traducteur, professeur au collège de l'Immaculée-Conception de Saint-Dizier (dates inconnues)",
+    "Bibliothek der Kirchenväter, université de Fribourg (fichier)"
+  ],
+  "edition": "Œuvres complètes de saint Jean Chrysostome, sous la direction de M. Jeannin, tome septième, pages 5 à 606, et tome huitième, pages 1 à 89, L. Guérin et Cie, Bar-le-Duc, 1865, d’après la Bibliothek der Kirchenväter, université de Fribourg ; 90 chapitres, relevé du 30 décembre 2026, texte sha256:42635a2dd2b524771dd8e44ae55940baf1fbdc6ffab1e0d32f58880440c0a353.",
+  "url": "https://bkv.unifr.ch/fr/works/cpg-4424/versions/commentaire-sur-levangile-selon-saint-matthieu",
+  "license": "Texte dit libre d'emploi par la Bibliothek der Kirchenväter, qui demande d'indiquer la provenance (https://bkv.unifr.ch/fr/about/copyrights). Changé ici : la forme du fichier, et 3 478 fautes de copie, corrigées face aux pages imprimées",
+  "rightsStatus": "a_clarifier",
+  "proof": "Fichier : la page « Copyrights » de la Bibliothek der Kirchenväter, lue le 30 décembre 2026, dit que ses textes peuvent s'employer librement et demande d'en indiquer la provenance. Traducteur : l'avertissement du tome septième (page 4) est signé J.-B. Jeannin ; il dit avoir gardé sous les yeux la traduction de 1665, parue sous le nom d'Antoine de Marsilly, qu'il attribue à Le Maistre de Sacy. L'édition est de 1865 : un traducteur encore vivant en 1956 aurait eu plus de cent ans.",
+  "digitalFile": "578 pages de bkv.unifr.ch, prises à dix secondes l'une de l'autre, comme son robots.txt le demande ; les images de pages viennent de Wikimedia Commons (« Chrysostome - Oeuvres complètes, trad Jeannin », tomes 7 et 8). Commande : npm run contenu:livres. Textes : content/private/bibliotheque/livre-homelies-sur-matthieu/, hors du dépôt.",
+  "toProve": "la date de mort de Jean-Baptiste Jeannin. Ni la BnF (cb30649449v) ni IdRef (264612574 et 067067719) ne la donnent (lu le 30 décembre 2026). Au propriétaire : accepter la raison tirée de la date de l'édition.",
+  "note": "Les quatre-vingt-dix homélies, sans l'avertissement, les analyses ni les notes du traducteur. La copie de Fribourg est une lecture automatique, jamais relue : elle a été comparée, mot à mot, aux pages imprimées (docs/livres.md). La copie du site Livres-mystiques, comparée sur les trente-deux premières homélies, est le même texte, avec les mêmes fautes."
+}

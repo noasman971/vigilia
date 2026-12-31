@@ -1,5 +1,5 @@
 /**
- * *La Cité de Dieu* vient de deux sites, qui n'écrivent pas pareil la même édition : ici, une seule forme. Le titre d'un livre, son argument (qui est du
+ * Les œuvres de saint Augustin viennent de deux sites, qui n'écrivent pas pareil la même édition : ici, une seule forme. Le titre d'un livre, son argument (qui est du
  * traducteur, et que l'app ne montre pas), sa préface, puis chaque chapitre, avec son titre au milieu de la page. Pur.
  */
 import { writeTitle, type TitleWords } from './capital-titles.ts';
@@ -34,7 +34,7 @@ function dropArguments(blocks: readonly SourceBlock[]): readonly SourceBlock[] {
 }
 
 /** @param words Noms propres et accents des titres, que le livre imprime en capitales. */
-export function arrangeCity(blocks: readonly SourceBlock[], words: TitleWords): readonly SourceBlock[] {
+export function arrangeAugustine(blocks: readonly SourceBlock[], words: TitleWords): readonly SourceBlock[] {
   const kept = dropArguments(blocks).map((block) => ({ ...block, text: spaceSigns(block.text) }));
   return kept.flatMap((block, index): readonly SourceBlock[] => {
     const { kind, text } = block;
@@ -43,7 +43,8 @@ export function arrangeCity(blocks: readonly SourceBlock[], words: TitleWords): 
     if (before !== undefined && isBook(before) && kind === 'paragraph') {
       return [{ kind: 'heading', text: PREFACE }, block];
     }
-    const isTitle = before?.kind === 'heading' && before.text.startsWith('CHAPITRE') && isCapitals(text);
+    const isTitle =
+      before?.kind === 'heading' && /^(?:CHAPITRE|PROLOGUE)/u.test(before.text) && isCapitals(text);
     return [isTitle ? { ...block, kind: 'centered', text: writeTitle(text, words) } : block];
   });
 }

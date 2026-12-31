@@ -75,6 +75,12 @@ describe('lecture d’une page de Wikisource', () => {
     ]);
   });
 
+  it('lit un mot en gras comme les autres', () => {
+    expect(readBlocks('<p><strong>CHAPITRE XII.</strong></p>')).toEqual([
+      { kind: 'paragraph', text: 'CHAPITRE XII.' },
+    ]);
+  });
+
   it('refuse une balise ou un signe qu’il ne connaît pas : rien ne se perd sans qu’on le sache', () => {
     expect(() => readBlocks('<p>Un <table><tr></tr></table></p>')).toThrow('Balise inconnue : table');
     expect(readBlocks('<p>Il&#xa0;va &#x2014; l&#8217;île</p>')[0]?.text).toBe('Il\u00a0va — l’île');

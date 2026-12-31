@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arrangeCity } from '../../src/books/augustin-cite-blocks.ts';
+import { arrangeAugustine } from '../../src/books/augustin-blocks.ts';
 import type { SourceBlock } from '../../src/books/wikisource-html.ts';
 
 const WORDS = { names: ['Rome'], fixes: [] };
@@ -7,9 +7,9 @@ const heading = (text: string): SourceBlock => ({ kind: 'heading', text });
 const centered = (text: string): SourceBlock => ({ kind: 'centered', text });
 const paragraph = (text: string): SourceBlock => ({ kind: 'paragraph', text });
 
-const arrange = (...blocks: SourceBlock[]) => arrangeCity(blocks, WORDS);
+const arrange = (...blocks: SourceBlock[]) => arrangeAugustine(blocks, WORDS);
 
-describe('arrangeCity', () => {
+describe('arrangeAugustine', () => {
   it('laisse l’argument du traducteur, sous le titre de chaque livre', () => {
     expect(arrange(heading('LIVRE DEUXIÈME.'), paragraph('Argument.'), heading('CHAPITRE PREMIER.'))).toEqual(
       [heading('LIVRE DEUXIÈME.'), heading('CHAPITRE PREMIER.')],
@@ -44,6 +44,14 @@ describe('arrangeCity', () => {
     const expected = [chapter, centered('Le feu à Rome.'), paragraph('Le texte.')];
     expect(arrange(chapter, centered('LE FEU À ROME.'), paragraph('Le texte.'))).toEqual(expected);
     expect(arrange(chapter, paragraph('LE FEU À ROME.'), paragraph('Le texte.'))).toEqual(expected);
+  });
+
+  it('écrit de même le titre que le livre donne à un prologue', () => {
+    expect(arrange(heading('PROLOGUE.'), paragraph('LE FEU À ROME.'), paragraph('Le texte.'))).toEqual([
+      heading('PROLOGUE.'),
+      centered('Le feu à Rome.'),
+      paragraph('Le texte.'),
+    ]);
   });
 
   it('laisse un chapitre sans titre tel qu’il est, et les capitales du texte', () => {
