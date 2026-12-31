@@ -27,7 +27,7 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 - **Diocèse et évêque du lieu** (propriétaire, 29 décembre 2026) : `docs/dioceses.md`. La France d'abord. `bishops.json` se tient à la main et se contrôle avant chaque version : une nomination n'est pas une prise de possession. Un prénom latin garde « N. » tant qu'il n'est pas relu par une personne (`review`). La Rochelle, sièges vacants, administrateurs : au propriétaire.
 - **Lectio du jour** (30 décembre 2026) : `docs/lectio-du-jour.md`. Méditations hors de Git (`content/private/bibliotheque/lectio-du-jour/`, un fichier par mois), rangées par
   évangile et par formulaire de messe, jamais par date. Ne jamais y recopier un verset ni une oraison. Le contrôle des paroles des Pères est dans l'assemblage
-  (`meditation-check.ts`). Sans méditations, `/lectio` est le plan de 260 jours. Écrites jusqu'au 30 juin 2027 ; avant chaque mois, `npm run contenu:lectio -- --mois 2027-07`.
+  (`meditation-check.ts`). Sans méditations, `/lectio` est le plan de 260 jours. Écrites jusqu'au 31 juillet 2027 ; avant chaque mois, `npm run contenu:lectio -- --mois 2027-08`.
 
 **Phase 8 préparée, carnet de confession** (25 décembre 2026), branche `feature/phase-8-carnet` : ADR 0013, proposé ; lots T (règles de transfert d'Android) et C1 (logique pure, `src/confession/`) codés, montrés nulle part, jamais essayés sur un
 téléphone. **Point 1 décidé par le propriétaire le 25 décembre 2026 : chiffrement du téléphone (AES-GCM, `expo-crypto`), plus SQLCipher.** Suite : C2, puis C3 et
