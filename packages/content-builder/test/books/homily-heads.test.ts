@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { takeHomilyHeads } from '../../src/books/homily-heads.ts';
+import { freeParagraphs, takeHomilyHeads } from '../../src/books/homily-heads.ts';
 import { heading, paragraph } from './fake-book.ts';
 
 describe('têtes d’homélies', () => {
@@ -25,5 +25,13 @@ describe('têtes d’homélies', () => {
     expect(() => takeHomilyHeads([heading('HOMÉLIE III'), paragraph('Le roi dort.')])).toThrow(
       'HOMÉLIE III : pas d’analyse.',
     );
+  });
+});
+
+describe('titres trop longs', () => {
+  it('rend à l’alinéa ce que la copie a mis dans le numéro du passage', () => {
+    expect(
+      freeParagraphs([heading('4. La mer est grande.'), heading('5.'), paragraph('2. Le port.')]),
+    ).toEqual([heading('4.'), paragraph('La mer est grande.'), heading('5.'), paragraph('2. Le port.')]);
   });
 });

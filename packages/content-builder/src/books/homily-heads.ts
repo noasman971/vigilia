@@ -35,3 +35,16 @@ export function takeHomilyHeads(blocks: readonly SourceBlock[]): HomilyHeads {
   });
   return { verses, passages };
 }
+
+/** « 4. Il n’y a… » en titre : la copie a mis tout l'alinéa avec le numéro du passage. */
+const SWALLOWED = /^(\d+\.) (?=\S)/u;
+
+export const freeParagraphs = (blocks: readonly SourceBlock[]): readonly SourceBlock[] =>
+  blocks.flatMap((block) => {
+    const [taken, number] = (block.kind === 'heading' && SWALLOWED.exec(block.text)) || [];
+    if (taken === undefined || number === undefined) return [block];
+    return [
+      { ...block, text: number },
+      { ...block, kind: 'paragraph', text: block.text.slice(taken.length) },
+    ];
+  });
