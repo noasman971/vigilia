@@ -83,7 +83,7 @@ Tailles : le texte seul, d'après le dossier.
 | 4 | Augustin, *De la Trinité* | Duchassaing (mort introuvable) et Devoille (1807-1870), 1868 | Fribourg | 1,04 Mo | `a_clarifier` ; **dans l'app d'essai** |
 | 5 | Cyrille de Jérusalem, *Catéchèses* | Antoine Faivre (1768-1844), 1844 | Images de pages, Internet Archive | 0,78 Mo, sans les notes | `libre` ; **dans l'app** |
 | 5 | Grégoire le Grand, *Dialogues*, livres I à III | Blaise Henry (1812-1863), 1855, édition abrégée | Images de pages, Internet Archive | 0,31 Mo | `libre` ; **dans l'app** |
-| 5 | *Didachè*, anonyme | Sabatier (1858-1928), 1885 | Images de pages, Internet Archive | 0,02 Mo | `libre` ; **dans l'app** |
+| 5 | *Didachè*, anonyme | Abbé Auguste Laurent (mort introuvable), 1907 | Wikisource | 0,02 Mo | `a_clarifier` ; **dans l'app d'essai** |
 
 - **Fribourg** : la Bibliothek der Kirchenväter de l'université de Fribourg (`bkv.unifr.ch`). Elle dit ses textes libres d'emploi et demande
   d'en nommer la provenance (lu sur son site le 30 décembre 2026). Elle ne dit pas toujours qui a retouché un texte : chaque livre se compare à une édition imprimée.
