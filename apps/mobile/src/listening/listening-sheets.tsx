@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { LISTENING_RATES } from '../preferences/settings';
 import { useSettings } from '../preferences/settings-context';
@@ -53,7 +54,10 @@ export function ListeningSettingsSheet({ visible, hasNext, onClose }: ListeningS
 
 /** Pourquoi la voix ne lit pas, et comment en installer une. */
 export function ListeningProblemSheet({ problem }: { readonly problem: ListeningProblem['kind'] | null }) {
-  const sentences = describeProblem(problem ?? 'no-voice', Platform.OS === 'ios' ? 'ios' : 'android');
+  // Le contenu reste le même pendant que la feuille s'en va.
+  const [shown, setShown] = useState(problem);
+  if (problem !== null && problem !== shown) setShown(problem);
+  const sentences = describeProblem(shown ?? 'no-voice', Platform.OS === 'ios' ? 'ios' : 'android');
   return (
     <BottomSheet
       visible={problem !== null}

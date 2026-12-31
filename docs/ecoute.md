@@ -24,7 +24,8 @@ Lecture à voix haute d'un texte affiché, par la voix du téléphone. Code : `a
 
 - **Écouter** : dans un livre et dans la Bible, à partir de ce qui est en haut de l'écran ; ailleurs, du début.
 - **Pause** : sur iPhone, au milieu de la phrase. Android ne sait pas mettre une voix en pause : elle s'arrête, et la phrase se redit.
-- **Vitesse**, de 0,8 à 1,5 : la phrase en cours se redit à la nouvelle vitesse. 1 est la vitesse ordinaire du téléphone.
+- **Vitesse**, de 0,8 à 1,5 : la phrase en cours se redit à la nouvelle vitesse. 1 est la vitesse ordinaire du téléphone ; chaque
+  téléphone a son échelle, et 1,5 peut y être plus, ou moins, qu'une fois et demie.
 - **Fin du chapitre** : le suivant s'ouvre et se lit, d'un livre de la Bible à l'autre aussi. Un réglage arrête la voix là.
 - **Une seule lecture à la fois** : un seul lecteur pour toute l'app (`device-player.ts`). Quitter la page l'arrête.
 - **La page suit** la phrase lue tant que la personne ne la fait pas défiler ; une commande la ramène. Dans un livre, la place gardée avance avec la voix.
