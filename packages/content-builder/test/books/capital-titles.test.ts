@@ -24,4 +24,11 @@ describe('writeTitle', () => {
   it('garde l’italique du titre', () => {
     expect(writeTitle('DU ⟦FATUM⟧ DE ROME.', WORDS)).toBe('Du ⟦fatum⟧ de Rome.');
   });
+
+  it('ouvre chaque phrase d’un titre par une capitale, quand le livre y met plusieurs phrases', () => {
+    const words = { names: [], fixes: [], hasSentences: true };
+    expect(writeTitle('LE VENT. — LA MER ? ELLE EST CALME ; LE PORT.', words)).toBe(
+      'Le vent. — La mer ? Elle est calme ; le port.',
+    );
+  });
 });

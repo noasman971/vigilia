@@ -130,6 +130,13 @@ describe('place d’un chapitre dans son livre', () => {
     expect(nameNeighbour(parts[0], 'next')).toBe('Homélie suivante');
     expect(nameNeighbour(parts[0], 'previous')).toBe('Homélie précédente');
   });
+
+  it('une catéchèse aussi', () => {
+    const chapters = [{ id: '1.3', number: 'III', title: 'Sur le vent' }];
+    const parts = [{ name: 'Les Discours', title: '', unit: 'catechesis' as const, chapters }];
+    expect(nameChapter({ ...book, parts }, '1.3')).toBe('Les Discours, catéchèse III');
+    expect(nameNeighbour(parts[0], 'next')).toBe('Catéchèse suivante');
+  });
 });
 
 describe('faute d’impression corrigée par la source', () => {

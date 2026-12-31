@@ -21,7 +21,17 @@ export const CUT = '¬';
 
 const VOID_TAGS: ReadonlySet<string> = new Set(['br', 'hr', 'link', 'meta']);
 const BLOCK_TAGS: ReadonlySet<string> = new Set(['p', 'div', 'h2', 'h3', 'ul', 'ol', 'li']);
-const WORD_TAGS: ReadonlySet<string> = new Set(['span', 'a', 'i', 'b', 'sup', 'abbr', 'time', 'style']);
+const WORD_TAGS: ReadonlySet<string> = new Set([
+  'span',
+  'a',
+  'i',
+  'b',
+  'strong',
+  'sup',
+  'abbr',
+  'time',
+  'style',
+]);
 /** Ce que le site ajoute au texte du livre, et les notes, avec leurs appels. */
 const OUTSIDE_TEXT =
   /\b(?:ws-noexport|headertemplate|pagenum|reference|references|footnote-ref|footnotes|footnote|fnanchor)\b/u;

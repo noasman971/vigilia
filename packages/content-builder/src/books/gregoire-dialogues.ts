@@ -11,8 +11,7 @@ import type { SourceBlock } from './wikisource-html.ts';
 
 const TEXT: ReviewedText = {
   reviewed: 'dialogues.txt',
-  from: 25,
-  to: 283,
+  pages: [[25, 283]],
   heading: /^(?:LIVRE [\p{Lu}]+|PRÉFACE|CHAPITRE [IVXL]+)$/u,
 };
 

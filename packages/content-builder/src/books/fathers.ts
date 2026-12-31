@@ -36,6 +36,13 @@ export const JOHN_CHRYSOSTOM: ChurchFather = {
   death: 407,
 };
 
+export const CYRIL_OF_JERUSALEM: ChurchFather = {
+  name: 'Saint Cyrille de Jérusalem',
+  see: 'Évêque de Jérusalem',
+  dates: 'mort en 386 ou 387',
+  death: 386,
+};
+
 export const BASIL_OF_CAESAREA: ChurchFather = {
   name: 'Saint Basile le Grand',
   see: 'Évêque de Césarée',

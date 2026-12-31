@@ -1,9 +1,9 @@
 # Livres
 
-Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Quatorze livres pour l'instant : *L'Imitation de
+Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Dix-sept livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
 de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, *De l'unité de l'Église* de saint Cyprien et *Contre les hérésies* de saint Irénée, traduits par Genoude, les
-*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, *La Didachè*, d'un auteur inconnu, traduite par Paul Sabatier, *Les Dialogues* de saint Grégoire le Grand, abrégés et traduits par l'abbé Henry, et, dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly, et *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, *La Didachè*, d'un auteur inconnu, traduite par Paul Sabatier, *Les Dialogues* de saint Grégoire le Grand, abrégés et traduits par l'abbé Henry, *Les Catéchèses* de saint Cyrille de Jérusalem, traduites par Antoine Faivre, et, dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly, *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin, *De la Trinité* de saint Augustin, traduit par MM. Duchassaing et Devoille, et les *Homélies sur saint Matthieu* de saint Jean Chrysostome, traduites par J.-B. Jeannin. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -47,7 +47,7 @@ Trois sortes de documents, dans la base des livres. Types : `packages/content-sc
 | `book/<livre>/<chapitre>` | Le texte d'un chapitre, un alinéa par ligne. ⟦ ⟧ : italiques du livre. `{ "centered": … }` : une ligne au milieu. `{ "missing": … }` : une phrase de Vigilia, à la place d'un passage que l'édition n'a pas |
 
 - **Ce que le livre numérote** (`unit`) : des chapitres, sauf mention contraire. `section` : l'app dit « partie 2 », « Partie suivante ». `letter` : une lettre d'un recueil,
-  nommée par son titre, « Lettre suivante ». `homily` : « homélie I », « Homélie suivante ».
+  nommée par son titre, « Lettre suivante ». `homily` : « homélie I », « Homélie suivante ». `catechesis` : « catéchèse I », « Catéchèse suivante ».
 - **Chapitre sans titre** (`title` vide) : le livre ne lui donne qu'un numéro. La table montre ses premiers mots (`start`), et la page le nomme par son numéro.
 - **Repère stable** : livre, chapitre, rang de l'alinéa : `imitation`, `3.21`, 4. Un chapitre sans numéro a le rang 0 de sa partie (`4.0`). Le
   livre est lié à une édition, dont l'empreinte est contrôlée : un rang ne bouge pas sans qu'on le sache. Une autre édition prendrait un
@@ -94,9 +94,9 @@ Quatre sources, une requête par page (`src/books/book-page.ts`) :
   faite des images, avec la place de chaque mot (« _djvu.xml »). Son `robots.txt` ne ferme pas ces fichiers (lu le 30 décembre 2026). La recette donne, page par page, la bande où est le texte : le numéro de page, le titre courant et les notes restent
   dehors. La place d'une ligne dit le reste : en retrait, un alinéa ; au milieu, un titre. Un mot coupé au bout d'une ligne se recolle sans trait, sauf ceux que la recette nomme (`hyphenated`) ; les appels de notes, « (1) », s'ôtent.
 
-**Un texte relu** (`src/books/reviewed-text.ts`) : quand la lecture automatique a trop de fautes pour une liste de corrections (1 143 pour *Les Dialogues*), le livre vient d'un fichier,
+**Un texte relu** (`src/books/reviewed-text.ts`) : quand la lecture automatique a trop de fautes pour une liste de corrections (1 143 pour *Les Dialogues*, davantage pour *Les Catéchèses*), le livre vient d'un fichier,
 `content/private/livres-relus/<livre>.txt`, que Git ne garde pas et qu'aucun site ne donne. Il faut l'y mettre à la main, depuis le `.zip` remis avec la PR du livre ; sans lui, la commande le dit et s'arrête. Un alinéa par ligne, une ligne vide entre deux ;
-« # » ouvre une ligne au milieu ; « [126] » marque le début de la page imprimée 126. La commande contrôle que toutes les pages y sont, dans l'ordre, puis l'empreinte du livre. **Garder ce fichier en lieu sûr** : le perdre oblige à tout relire.
+« # » ouvre une ligne au milieu ; « [126] » marque le début de la page imprimée 126 ; « {démous|démons} » donne une faute de l'imprimeur et le mot que l'app montre : « À propos » les liste. La commande contrôle que toutes les pages de la recette (`pages`) y sont, dans l'ordre, puis l'empreinte du livre. **Garder ce fichier en lieu sûr** : le perdre oblige à tout relire.
 
 Un seul livre : `npm run contenu:livres -- clement-corinthiens`. Relancer ensuite `npm run contenu:bibliotheque`, puis `npm run contenu:app`.
 
@@ -104,7 +104,7 @@ La commande lit la page, la découpe, et **s'arrête au moindre écart** : balis
 mots de la table imprimée, numéros des alinéas, fin du texte non marquée, mot coupé par une page et absent de la liste. Ce que le livre
 imprimé fait de travers est écrit un par un dans la recette, un fichier par livre (`src/books/<livre>.ts`).
 
-- **Neuf découpages.** `splitChapters` : un livre où le titre de chaque chapitre suit son numéro, au milieu de la page ; la recette donne le nombre de chapitres de chaque partie, ceux qui n'ont pas de titre, et la place de chaque passage manquant. `splitTitled` : un livre dont chaque partie a son sommaire, et chaque chapitre son titre ; la recette ne donne que le nom des parties et leur nombre de chapitres, l'empreinte garde les titres. `splitHomilies` : un recueil d'homélies dont la source fait une page par passage numéroté ; la recette donne le titre et le nombre de passages de chacune, et l'app garde leur numéro au milieu de la page. `splitPassages` : la même source, pour un livre sans homélies ; un passage fait un chapitre, ses premiers mots tiennent lieu de titre, et la recette donne leur nombre dans chaque partie. `splitHeaded` : une ouverture, puis des chapitres qui n'ont que leur numéro pour titre (« Chapitre II ») ; la recette donne leur nombre, et les numéros que la source écrit mal. `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
+- **Dix découpages.** `splitDiscourses` : un recueil de discours, chacun avec son nom, son titre et des alinéas numérotés « I. », « II. » ; la recette dit combien, et un numéro absent ou déplacé arrête tout. `splitChapters` : un livre où le titre de chaque chapitre suit son numéro, au milieu de la page ; la recette donne le nombre de chapitres de chaque partie, ceux qui n'ont pas de titre, et la place de chaque passage manquant. `splitTitled` : un livre dont chaque partie a son sommaire, et chaque chapitre son titre ; la recette ne donne que le nom des parties et leur nombre de chapitres, l'empreinte garde les titres. `splitHomilies` : un recueil d'homélies dont la source fait une page par passage numéroté ; la recette donne le titre et le nombre de passages de chacune, et l'app garde leur numéro au milieu de la page. `splitPassages` : la même source, pour un livre sans homélies ; un passage fait un chapitre, ses premiers mots tiennent lieu de titre, et la recette donne leur nombre dans chaque partie. `splitHeaded` : une ouverture, puis des chapitres qui n'ont que leur numéro pour titre (« Chapitre II ») ; la recette donne leur nombre, et les numéros que la source écrit mal. `splitNumbered` : des chapitres qui n'ont qu'un numéro, au début de leur premier alinéa ; les numéros se suivent, et la recette donne le
   dernier, avec ceux que le livre imprimé passe ou écrit mal. `splitLetters` : un recueil, une page et un titre par lettre ; la recette compte les alinéas de l'introduction du traducteur, que l'app ne
   prend pas, pour qu'aucune lettre ne perde ses premiers mots. `splitBook` : un livre aux chapitres numérotés, avec sa table imprimée. `splitSections` : un livre sans table ; la recette donne la
   forme et le nombre des titres, et la place de chaque passage manquant. Un titre absent, en trop ou déplacé arrête tout. Elle ne cite pas leurs mots, car le
@@ -147,13 +147,16 @@ octet de texte nu, depuis la base à part).
 | *Du sacerdoce*, 64 passages | 257 Ko (fichier : 277 Ko) | 297 Ko, mesuré : la base d'essai passe de 6 691 à 6 988 Ko, la publique ne change pas |
 | *La Didachè*, 16 chapitres | 18 Ko (fichier : 25 Ko) | 30 Ko, mesuré : la base d'essai passe de 6 988 à 7 017 Ko, la publique de 6 475 à 6 505 Ko |
 | *Les Dialogues*, trois livres, 82 chapitres et 3 préfaces | 309 Ko (fichier : 328 Ko) | 350 Ko, mesuré : la base d'essai passe de 7 017 à 7 367 Ko, la publique de 6 505 à 6 855 Ko |
+| *Les Catéchèses*, procatéchèse et 23 catéchèses | 778 Ko (fichier : 789 Ko) | 800 Ko, mesuré : la base d'essai passe de 7 367 à 8 168 Ko, la publique de 6 855 à 7 655 Ko |
+| *De la Trinité*, 222 chapitres et 4 préfaces | 1041 Ko (fichier : 1 122 Ko) | 1 179 Ko, mesuré : la base d'essai passe de 8 168 à 9 347 Ko, la publique ne change pas (base entière mesurée à la réunion des deux branches : 12 815 872 octets) |
+| *Homélies sur saint Matthieu*, 90 homélies | 3 177 Ko (fichier : 3 419 Ko) | 3 468 Ko, mesuré : la base d'essai passe de 9 347 à 12 815 Ko, la publique ne change pas (base entière mesurée à la réunion des deux branches : 12 815 872 octets) |
 | *De l'unité de l'Église*, d'un seul tenant | 45 Ko (fichier : 48 Ko) | 50 Ko, mesuré : la base passe de 574 à 624 Ko |
 | *Introduction à la vie dévote* | 612 Ko | environ 0,7 Mo |
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les quatorze premiers, ceux que l'app a : 7,4 Mo dans la base d'essai, 6,9 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
-livres des Pères : il en reste environ 0,9 Mo (**calculé**).
+Les dix-sept premiers, ceux que l'app a : 12,8 Mo dans la base d'essai, 7,7 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
+livres des Pères : il en reste entre 0,1 et 0,3 Mo (**calculé**) : le prochain livre public demandera de le relever.
 
 ## Les Pères de l'Église
 
@@ -169,6 +172,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 | Saint Cyprien | Évêque de Carthage | mort martyr le 14 septembre 258 | Wikipédia, « Cyprien de Carthage » ; Wikidata Q190240 |
 | Saint Athanase | Évêque d'Alexandrie | mort le 2 mai 373 | Wikipédia, « Athanase d'Alexandrie » ; Wikidata Q44024 |
 | Saint Basile le Grand | Évêque de Césarée | mort vers le 1er janvier 379 | Wikipédia, « Basile de Césarée » ; Wikidata Q44258 dit 378 ou 379 : l'année est discutée |
+| Saint Cyrille de Jérusalem | Évêque de Jérusalem | mort en 386 ou 387 | *Catholic Encyclopedia*, « St. Cyril of Jerusalem » (« probablement » le 18 mars 386) ; Wikipédia, « Cyrille de Jérusalem » (387, d'après P. Nautin) |
 | Saint Jean Chrysostome | Évêque de Constantinople | mort le 14 septembre 407 | *Catholic Encyclopedia*, « St. John Chrysostom » ; Wikidata Q43706 |
 | Saint Augustin | Évêque d'Hippone | mort le 28 août 430 | Wikidata Q8018, qui renvoie à la BnF (11889551s) et à IdRef (027280896) |
 | Saint Grégoire le Grand | Évêque de Rome | mort le 12 mars 604 | *Catholic Encyclopedia*, « Pope St. Gregory I » (né vers 540, mort le 12 mars 604) |
@@ -302,7 +306,7 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **La moitié de Fribourg a été lue à la machine, sans relecture** : « auges » pour « anges », « saris » pour « sans », « de heur propre » pour « de leur propre », des points au milieu des phrases, des alinéas coupés là où le livre change de
   page. 1 040 corrections, chacune face à son image (`augustin-cite-corrections.ts`), dont 42 dans les onze livres de Wikisource, que ce site dit pourtant relus : « cette houle » pour « cette honte », « en révélant la nature humaine » pour « en revêtant ».
 - **Coupures de la copie** : un alinéa qui commence par une minuscule, ou qui suit un alinéa sans ponctuation, se recolle au précédent ; un titre de chapitre tombé au milieu d'une phrase se remet à sa place ; une note du
-  traducteur glissée dans le texte s'ôte (`augustin-cite-copy.ts`). Sept alinéas, coupés au bout d'une page ou dans une citation, se recollent d'après une liste écrite. Chaque numéro de chapitre est contrôlé.
+  traducteur glissée dans le texte s'ôte (`augustin-copy.ts`). Sept alinéas, coupés au bout d'une page ou dans une citation, se recollent d'après une liste écrite. Chaque numéro de chapitre est contrôlé.
 - **Guillemets de ligne** : l'imprimeur en met un au début de chaque ligne d'une citation. La copie en laissait une centaine au milieu des phrases : ils s'ôtent. Un guillemet que le livre ne ferme pas reste ouvert.
 - **Titres** : l'édition les imprime en capitales, souvent sans accents. L'app les écrit en minuscules, avec leurs accents. Les noms propres sont dans une liste (`augustin-cite-titles.ts`) ; les 661 titres ont été relus.
 - **La traduction est libre.** La longueur de chaque chapitre a été comparée à une traduction anglaise entière (Dods, *Nicene and Post-Nicene Fathers*, première série, tome II, ccel.org, lu le 30 décembre 2026) : aucun chapitre ne
@@ -364,6 +368,57 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 - **Pas pris** : l'introduction, les approbations, la table, et les 315 appels de notes avec leurs notes.
 - **Une mention à trancher** : une page du fichier dit « Bibliothèque Saint Libère 2007. Toute reproduction à but non lucratif est autorisée. » Rien de ce que ce site a ajouté n'est pris. Au propriétaire de dire si cela lui suffit.
 
+### *Les Catéchèses* de saint Cyrille de Jérusalem
+
+- **Texte** : *Œuvres complètes de saint Cyrille*, traduites par Antoine Faivre, Pélagaud, Lyon, 1844, deux tomes ; images de Google sur Internet Archive, « CyrilleDeJerusalemOeuvresCompletes1 » et « CyrilleDejerusalemOeuvresCompletes2 ». Pages 1 à 406 du premier, 1 à 382 du second.
+- **Entières** : la procatéchèse et vingt-trois catéchèses. Leurs 530 alinéas numérotés se suivent sans trou, avec le compte des éditions savantes ; chacun a été comparé, par sa longueur, à la traduction anglaise d'Oxford (1839 ; archive.org, `a566189200cypruoft`, lu le 30
+  décembre 2026), et les trois plus courts lus face à elle.
+- **Traducteur** : Antoine Faivre (1768-1844), d'après la BnF (data.bnf.fr/10351071). Statut `libre`. Il développe souvent le texte : « À savoir » le dit, comme le passage sur les Manichéens qu'il laisse en latin (tome I, pages 229 et 230).
+- **Les cinq dernières**, dites mystagogiques, sont discutées : des savants les donnent à Jean de Jérusalem. « À savoir » le dit.
+- **Relecture** : le texte relu par une première session, comparé ici mot à mot à deux lectures automatiques (Internet Archive, Tesseract). Dix-neuf fautes de plus corrigées, dont un mot coupé qui perdait sa fin (« l'his- » pour « l'historien ») et quatre « P » pour
+  « ? ». À part : les guillemets, les capitales, les titres, les lignes perdues au bord des pages, les numéros d'alinéa, et les renvois à la Bible (1 353 confrontés à la longueur des chapitres : cinq sont impossibles, deux vus faux sur la page). L'app les laisse.
+- **34 fautes de l'imprimeur**, montrées justes et listées dans « À propos » : lettres retournées (« qni », « vons », « démous »), mots redoublés, une lettre oubliée, un accent que le livre met partout ailleurs, « XVIV » pour XXIV.
+- **Laissé tel quel** : « thrône », « abyme », « phantôme », « contract », « bléreau », « œons » ; les numéros des dogmes de la catéchèse IV ; la catéchèse XII, sans numéro I ; un guillemet jamais fermé en tête de la catéchèse III.
+- **Pas pris** : sommaires, notes (383 appels ôtés), dissertations, observations, vie du saint, préface, tables, le supplément à la catéchèse XVI, que le traducteur dit d'une autre main (tome II, page 192), l'homélie sur le paralytique, la lettre à l'empereur Constance et l'homélie sur la Présentation.
+- **Perdu** : les italiques du livre imprimé. « À savoir » le dit.
+
+### *De la Trinité* de saint Augustin
+
+- **Texte** : *Œuvres complètes de saint Augustin*, sous la direction de M. Raulx, tome douzième, 1868 (page de titre vue), pages 345 à 573, mis en ligne par Fribourg.
+- **Traducteurs** : M. Duchassaing pour les livres I à V, M. Devoille pour les livres VI à XV ; le livre le dit après le livre V et à la fin. Augustin Devoille est mort le 28 septembre 1870 (IdRef 03361203X). La date de mort de
+  M. Duchassaing est introuvable (IdRef 196551331) : statut `a_clarifier`, app d'essai seulement. La raison proposée au propriétaire est dans la fiche : l'édition est de 1868.
+- **Entier** : quinze livres, 222 chapitres et quatre préfaces ou prologues. Chaque mot a été suivi dans deux lectures des images, et chaque chapitre mesuré face à une traduction anglaise entière (*Nicene and Post-Nicene Fathers*, première
+  série, tome III, ccel.org, lu le 30 décembre 2026). Deux chapitres sont nettement plus courts que l'anglais (VI, 7 ; XIV, 3) : l'édition française met leur début à la fin du chapitre d'avant.
+- **662 corrections** (`augustin-trinite-corrections.ts`), chacune face à son image. Comparer les mots ne suffit pas : cette comparaison ne voit ni les guillemets, ni les capitales, ni les chiffres. Trois contrôles de plus ont trouvé une trentaine
+  de guillemets perdus, une quarantaine de renvois faux sur 772, et une quinzaine de capitales (« des Sons », « Votre Esprit »).
+- **Un chapitre caché** : la copie met le titre du chapitre XII du livre IX en simple alinéa, au milieu du chapitre XI. La recette le remet à sa place.
+- **Notes** : les renvois et une dizaine de mots du traducteur sont au bas des pages ; la copie les met entre parenthèses dans la phrase. L'app fait de même, et « À propos » le dit.
+- **Gardé comme imprimé** : « la parole des homme » (livre XV, chapitre XI), « ns sont qu'un » (livre II, chapitre XIII), un renvoi à l'Ecclésiastique sans numéro, « tout-Puissant » (livre VIII, prologue).
+- **Mots rajeunis par Fribourg** : « assujetti », « avènement ». « Zoé » et « Soter », en lettres grecques dans le livre, y sont en lettres latines.
+- **Pas pris** : l'avertissement du traducteur, l'argument en tête de chaque livre, les numéros des paragraphes.
+
+### *Homélies sur saint Matthieu* de saint Jean Chrysostome
+
+- **Texte** : *Œuvres complètes de saint Jean Chrysostome*, sous la direction de M. Jeannin, tome septième, 1865, pages 5 à 606, et tome huitième, 1865, pages 1 à 89, mis en ligne par Fribourg en 578 pages.
+- **Traducteur** : Jean-Baptiste Jeannin. Son avertissement (tome VII, page 4) dit qu'il a gardé sous les yeux la traduction de 1665, parue sous le nom d'Antoine de Marsilly, qu'il attribue à Le Maistre de Sacy. Sa date de mort est
+  introuvable (voir *Du sacerdoce*) : statut `a_clarifier`, app d'essai seulement. La raison proposée au propriétaire est dans la fiche : l'édition est de 1865.
+- **Entier** : quatre-vingt-dix homélies. Chacune a été mesurée face à une traduction anglaise entière (*Nicene and Post-Nicene Fathers*, première série, tome X) : la française est libre, mais ne saute rien.
+- **Les deux copies du dossier sont la même** : celle de Livres-mystiques et celle de Fribourg ont, sur les trente-deux premières homélies, le même texte et les mêmes fautes (43 différences, toutes de titres, de menus ou de numéros).
+  L'app prend celle de Fribourg, dont l'emploi est permis.
+- **3 478 corrections** (`chrysostome-matthieu-corrections.ts`), la copie la plus abîmée de toutes. Les 90 homélies ont été comparées, mot à mot, à une lecture des images ; chaque écart a été regardé sur la page. Puis des contrôles à part pour les
+  guillemets, les numéros de versets, les renvois, les capitales et la ponctuation.
+- **Un dernier contrôle, au correcteur d'orthographe du Mac**, sur tous les mots des deux livres : la comparaison ne voyait ni « diffIcile » ni « quoi-qu'ils », car elle ne tenait pas compte des capitales ni des traits d'union. Il a aussi trouvé
+  quelques corrections fausses, où une lettre usée de la page avait été mal lue ; chacune a été revue sur l'image. Sept fautes de *De la Trinité* viennent de là. Une faute d'un mot qui fait un autre mot juste peut encore rester.
+- **À reprendre** : le même correcteur, passé sur les autres livres, montre cinq mots abîmés, pas encore vus sur la page ni corrigés : « nécesSaire », « aFfranchissant », « difFicultés », « quel-qu'autre » (*Du sacerdoce*), « omme » (*Les Confessions*).
+- **Ce que la recette fait elle-même** : elle ôte les 664 numéros de page mêlés au texte (`printed-page.ts`), sépare les homélies là où une page de la source en a deux (`split-homilies.ts`), et ôte les « que le livre redit au début de chaque ligne
+  (`dropLineQuotes`). Là où la copie en a gardé, et que le livre ne ferme pas une citation, quatre vraies citations se disent dans une liste écrite (`KEPT_QUOTES`).
+- **Les titres** sont les versets expliqués. Le livre les imprime en capitales, souvent sans accents ; l'app les écrit en minuscules, avec leurs accents. « À propos » le dit.
+- **Gardé comme imprimé** : des fautes du livre dans ses titres (homélies XXII, XLV, LIII, LIV, LVIII, LXXXIX) et dans ses renvois (« Matth. II, 30 »), et une dizaine de citations qu'il ouvre sans les fermer.
+- **Pas confirmé** : cinq coupures d'alinéas (homélies XX, XXXV, LVII, LXIX et LXXIII), laissées comme la copie les a.
+- **Mots rajeunis par Fribourg** : quelques-uns, comme dans *Du sacerdoce*. L'italique du livre n'est pas dans la copie.
+- **Pas pris** : l'avertissement du traducteur, l'analyse en tête de chaque homélie, ses notes de bas de page.
+- **« À propos »** : montrer 3 478 lignes d'un coup figeait l'écran quelques secondes. La liste se range par parties de deux cents, qui se déplient une à une.
+
 ### *De l'unité de l'Église* de saint Cyprien
 
 - **Texte** : tome cinquième bis des *Pères de l'Église* de Genoude, 1842, pages 378 à 397. Deux personnes ont relu 19 des 20 pages, une seule la vingtième ; Wikisource
@@ -411,8 +466,8 @@ iPhone 17e simulé, Expo Go 58, le 29 décembre 2026, avec le vrai livre : la li
 
 Le 30 décembre 2026, avec la lettre de saint Clément : la liste, l'écran des Pères, la table, l'ouverture, la partie 5 jusqu'au
 passage perdu, « À propos » ; les trois thèmes ; les Pères et la table en texte très grand. Puis, avec les lettres de saint Ignace : les Pères, la table, une
-lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ». Puis *Contre les hérésies* : les Pères, la table, un passage absent, « À propos ». Puis *La Cité de Dieu* : les Pères, la table, un chapitre, un passage absent, « À propos ». Puis *Du sacerdoce* : les Pères, la table, un passage, « À propos ».
+lettre, « À propos ». Puis le livre de saint Cyprien : la table, la lecture, « À propos ». Puis les *Apologies* de saint Justin : la table, un chapitre, « À propos ». Puis son *Dialogue avec Tryphon* : les Pères, la table, un chapitre, « À propos ». Puis la *Vie de saint Antoine* : les Pères, la table, un chapitre, « À propos » avec « À savoir ». Puis l'*Hexaéméron* : les Pères, la table, la première homélie, « À propos » et ses 517 corrections, dépliées. Puis *Les Confessions* : les Pères, la table et ses résumés, un chapitre, « À propos ». Puis *Contre les hérésies* : les Pères, la table, un passage absent, « À propos ». Puis *La Cité de Dieu* : les Pères, la table, un chapitre, un passage absent, « À propos ». Puis *Du sacerdoce* : les Pères, la table, un passage, « À propos ». Puis *De la Trinité* : les Pères, la table, un chapitre, « À propos ». Puis les *Homélies sur saint Matthieu* : les Pères, la table, une homélie, « À propos » et ses corrections, dépliées.
 
-*La Didachè* et *Les Dialogues* n'ont pas été vus à l'écran : ils ont été faits dans le cloud, sans téléphone simulé. Les tests des écrans couvrent « Auteur inconnu » avec un livre inventé.
+*La Didachè*, *Les Dialogues* et *Les Catéchèses* n'ont pas été vus à l'écran : ils ont été faits dans le cloud, sans téléphone simulé. Les tests des écrans couvrent « Auteur inconnu » avec un livre inventé.
 
 **Pas testé** : un vrai iPhone, Android, VoiceOver et TalkBack à la voix, un livre lu du début à la fin par une personne.

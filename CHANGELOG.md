@@ -33,6 +33,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
   Et *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin : six livres, 64 passages ; la date de mort du traducteur reste à trouver.
   Puis *La Didachè*, traduite par Paul Sabatier (1885) : seize chapitres lus sur les images d'Internet Archive, quatrième source de `contenu:livres`. Son auteur est inconnu : l'écran des Pères la range à la fin, sous « Auteur inconnu ».
   Puis *Les Dialogues* de saint Grégoire le Grand, traduits par l'abbé Henry (1855) : trois livres, 82 chapitres. L'édition est abrégée ; l'app dit à leur place le livre quatrième, les six chapitres et les récits qu'elle n'a pas. Leur texte relu attend hors de Git, dans `content/private/livres-relus/`.
+  Puis *Les Catéchèses* de saint Cyrille de Jérusalem, traduites par Antoine Faivre (1844) : la procatéchèse et vingt-trois catéchèses, texte relu hors de Git. 34 fautes de l'imprimeur y sont montrées justes, et listées dans « À propos ».
+  Et *De la Trinité* de saint Augustin, traduit par MM. Duchassaing et Devoille : quinze livres, 222 chapitres ; la date de mort de M. Duchassaing reste à trouver.
+  Et les *Homélies sur saint Matthieu* de saint Jean Chrysostome, traduites par J.-B. Jeannin : quatre-vingt-dix homélies, 3 478 fautes d'une copie lue à la machine corrigées face aux pages. Dans « À propos », une longue liste de corrections se range par parties.
 - **Une base à part pour les livres à lire** (30 décembre 2026) : un livre ajouté ne réinstalle plus les Bibles sur le téléphone, et prend un
   tiers de place en moins, sans un mot changé. Une installation arrêtée se dit sur l'écran « Livres », avec « Réessayer » (`docs/livres.md`).
 - **Lire un livre entier** (29 décembre 2026, issue 28) : *L'Imitation de Jésus-Christ*, traduite par Lamennais, d'après Wikisource. Table des chapitres,
