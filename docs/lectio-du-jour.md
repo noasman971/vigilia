@@ -28,6 +28,8 @@ dialogue avec le Christ, une résolution. Aucun texte d'un autre site n'y est re
 - Aucune référence au nouveau calendrier.
 - Une méditation se range par évangile et par formulaire de messe (« Tempora/Nat30 »), jamais par date : elle ressert chaque année.
 - Un évangile qui revient souvent a plusieurs méditations.
+- Rien qui dépende de l'année : ni « demain », ni « encore trois jours ». L'Avent, par exemple, n'a pas la même longueur d'une année à l'autre.
+- Un identifiant ne sert qu'une fois, tous mois confondus : l'assemblage s'arrête sinon (« Donné deux fois »). La même messe qui revient (`Commune/C10`, la sainte Vierge le samedi) prend un numéro : `lc-11-27-28-c10-2`.
 - Rien sur le saint du jour dans une méditation : la même servira un autre jour, à une autre fête du même évangile.
 
 **Avant d'écrire un mois**, recompter avec le moteur :
@@ -43,13 +45,13 @@ inconnu, et n'écrit rien. Elle lit la bibliothèque d'essai : la refaire après
 **Laquelle se montre** (`chooseMeditation`, `apps/mobile/src/companion/day-meditations.ts`) : celle écrite pour la messe du jour ; sinon une de
 celles du même évangile, à tour de rôle, d'un jour à l'autre. Sans aucune, l'app propose de lire l'évangile.
 
-Du 28 décembre 2026 au 27 décembre 2027, le moteur donne **178 évangiles différents** ; 113 ne servent qu'une fois, et Matthieu 5, 13-19 revient
+Du 28 décembre 2026 au 27 décembre 2027, le moteur donne **176 évangiles différents** ; 112 ne servent qu'une fois, et Matthieu 5, 13-19 revient
 17 fois. Le Vendredi et le Samedi saints n'ont pas d'évangile à part : leur texte est dans l'office entier du jour. L'app n'y promet pas de méditation.
 
 **Le Jeudi saint** a deux messes. L'app montre d'abord la messe chrismale, que l'évêque célèbre le matin (Marc 6, 7-13). La lectio prend celle du soir,
 la Cène du Seigneur : Jean 13, 1-15, et son oraison (`findLectioMass`, `lectio-mass.ts`).
 
-**Écrites** : du 28 décembre 2026 au 30 novembre 2027, 258 méditations sur 167 évangiles. Aucune n'est relue.
+**Écrites** : du 28 décembre 2026 au 31 décembre 2027, 279 méditations sur 176 évangiles. Aucune n'est relue.
 
 ## Le format
 
