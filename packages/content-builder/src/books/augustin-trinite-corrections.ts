@@ -685,4 +685,11 @@ export const TRINITY_CORRECTIONS: readonly BookCorrection[] = [
   { copied: '« parla, reperta', shown: '« parta, reperta', page: 470 },
   { copied: '(et aussi acquis) »', shown: '(et aussi acquis)) »', page: 470 },
   { copied: '(Eccli., ?)', shown: '(Eccli.)', page: 553 },
+  { copied: 'qui, an baptême', shown: 'qui, au baptême', page: 349 },
+  { copied: 'onde-sire', shown: 'on désire', page: 350 },
+  { copied: 'de to us ces', shown: 'de tous ces', page: 397 },
+  { copied: 'Comme ut donc', shown: 'Comment donc', page: 433 },
+  { copied: 'dé-rive', shown: 'dérive', page: 449 },
+  { copied: 'seront-de', shown: 'seront de', page: 459 },
+  { copied: 'hum-aine', shown: 'humaine', page: 496 },
 ];
