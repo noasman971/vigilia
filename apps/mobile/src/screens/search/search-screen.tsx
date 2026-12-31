@@ -16,6 +16,7 @@ import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { listAppEntries, listFirstEntries, searchEntries, type AppEntry } from './app-index';
+import { BookTitles } from './book-titles';
 import { ResultRow } from './result-row';
 import { SearchField } from './search-field';
 import { describeSearch } from './search-view';
@@ -34,8 +35,8 @@ function useAbsentScreens(): ReadonlySet<Href> {
 }
 
 /**
- * « Chercher » : une prière, un chapelet, une heure, un saint, un livre de la Bible, par leur nom ; dessous, les textes de la
- * messe en latin qui ont ces mots. Rien n'est gardé.
+ * « Chercher » : une prière, un chapelet, une heure, un saint, un livre de la Bible, par leur nom ; dessous, les livres à lire,
+ * puis les textes de la messe en latin qui ont ces mots. Rien n'est gardé.
  */
 export function SearchScreen() {
   const router = useRouter();
@@ -94,6 +95,7 @@ export function SearchScreen() {
                 style={styles.bible}
               />
             )}
+            <BookTitles typed={typed} />
             <LatinResults state={latin} typed={typed} />
           </View>
         )}

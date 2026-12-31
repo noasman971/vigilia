@@ -22,6 +22,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Chercher dans les livres** (31 décembre 2026) : un titre, un auteur, un traducteur ou un mot, dans tous les livres ou dans celui qu'on lit. Le résultat
+  ouvre le passage, mot marqué ; « Retour » ramène à la liste. Dans « Chercher », une partie « Livres » (`docs/livres.md`).
 - **Les Pères de l'Église** (30 décembre 2026) : un écran les range par auteur, avec leur siège et leurs dates. Premier livre : l'*Épître aux Corinthiens* de saint
   Clément de Rome, traduite par Genoude (Wikisource, CC BY-SA 4.0). Le passage que cette édition n'a pas se dit à sa place (`docs/livres.md`).
   Puis les sept *Lettres* de saint Ignace d'Antioche, *De l'unité de l'Église* de saint Cyprien, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, même traducteur, même source. Une faute de copie corrigée se dit dans « À propos ».
@@ -139,6 +141,10 @@ vrai téléphone.
 
 ### Corrigé
 
+- **Alerte de sécurité du paquet `ws`** (30 décembre 2026 ; GHSA-w7p6-25gg-jppr et GHSA-rx28-c24h-x234) : 8.23.1 passe à 8.23.4, et 7.5.14 à 7.5.16. Il ne sert qu'aux outils de
+  développement d'Expo et de React Native. Rien d'autre ne change.
+- **Alerte de sécurité du paquet `js-yaml`** (30 décembre 2026 ; GHSA-2xrw-5p2q-h55j) : 4.3.2 passe à 4.3.3. Il ne sert qu'aux outils d'Expo et à ESLint. Rien d'autre
+  ne change.
 - **Texte au plus grand réglage du téléphone (200 %)**, trente et un écrans vus sur l'émulateur Android le 28 décembre 2026 : les
   cinq onglets gardent leur icône, la date garde sa marge à droite, les cartes « Prière du matin » et « Prière du soir » prennent
   toute la largeur avec leur gravure, les choix en pastilles passent à la ligne au lieu de sortir de l'écran, « 25 » ne se coupe

@@ -19,6 +19,7 @@ de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* d
 | Écran | Adresse | Ce qu'on y fait |
 |---|---|---|
 | Livres | `/livres` | La liste : titre, auteur, traducteur. En tête, « Pères de l'Église », avec leur nombre de livres. Au-dessus de l'étagère de l'app d'essai |
+| Chercher dans les livres | `/livres/recherche` | Un titre ou un mot, dans tous les livres ou dans un seul ; plus bas, « Chercher dans les livres » |
 | Pères de l'Église | `/peres` | Chaque Père, du plus ancien au plus récent : nom, siège, dates, et ses livres. À la fin, « Auteur inconnu » : les livres de l'Église ancienne que personne n'a signés |
 | Table | `/livre/imitation` | « Commencer la lecture », puis « Reprendre la lecture » ; les parties se déplient, sauf s'il n'y en a qu'une ; « Vous en êtes là » marque le chapitre |
 | Lecture | `/livre/imitation/3.21` | Un chapitre par page. En bas, le chapitre suivant et le précédent. En haut, la taille du texte, l'interligne et la lumière |
@@ -34,7 +35,25 @@ de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* d
 - **Livre absent** (un clone, la CI) : il n'est pas dans la liste, et son adresse dit qu'il n'est pas dans cette version. Pendant
   leur installation, l'écran dit que les livres s'installent ; arrêtée, il dit pourquoi, avec « Réessayer ».
 
-Pas encore : surligner, annoter, partager, chercher dans un livre. L'issue 28 les laisse pour une autre demande.
+Pas encore : surligner, annoter, partager. L'issue 28 les laisse pour une autre demande.
+
+### Chercher dans les livres
+
+Depuis le 31 décembre 2026. Un champ en haut de « Livres » et de « Pères de l'Église », une loupe dans la table et dans la lecture, et dans « Chercher »,
+une partie « Livres ». Code : `src/books/search-books.ts` (la recherche), `book-excerpt.ts` (l'extrait), `book-address.ts` (l'adresse d'un passage).
+
+- **Adresse** : `/livres/recherche`, avec `mots`, et `livre` pour un seul livre. Un passage : `/livre/x/3.21?ligne=4&debut=120&fin=180&mots=…` ; les places
+  se comptent dans l'alinéa montré, sans ⟦ ⟧ (`readLineText`).
+- **Titres** : titre du livre, auteur, traducteur, titre d'une partie ou d'un chapitre. **Texte** : tous les livres de l'app, ou celui d'où l'on vient.
+- **Mêmes règles que la Bible, même code** (`src/search/word-match.ts`) : ni accents ni capitales, « œ » vaut « oe », un début de mot suffit, tous les mots
+  dans le même alinéa. Les mots écrits à la suite passent d'abord.
+- **Une phrase de Vigilia (`missing`) ne répond jamais.** Un livre `a_clarifier` n'est pas dans la base publique : il ne peut pas y répondre.
+- **Pas d'index.** SQLite écarte d'abord les chapitres sans le mot, puis l'app lit les autres, un par tranche ; l'écran répond entre deux. Un mot nouveau
+  arrête la recherche d'avant (`src/search/use-sliced-search.ts`, partagé avec la Bible). Mesuré avec Node, sur un ordinateur, dans les dix-sept livres :
+  premiers résultats en 2 à 33 ms, tout en 0,5 à 0,8 s ; sans compilation (`--jitless`, plus proche d'un téléphone), tout en 0,5 à 1,6 s. **Pas mesuré sur
+  un téléphone.** Au-delà de deux secondes pour les premiers résultats : un index à part, construit sur le téléphone (ADR 0009).
+- **Le retour ramène à la liste**, à la même place. Regarder un passage trouvé ne déplace pas « Vous en êtes là » dans un livre commencé ; passer au
+  chapitre suivant, si.
 
 ## Le format d'un livre
 

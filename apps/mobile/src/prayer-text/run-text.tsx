@@ -18,7 +18,7 @@ const FAMILIES: Readonly<Record<FaceName, FontFamily>> = {
 };
 
 /** Style d'un morceau. Jamais d'interligne : sur Android, il s'imposerait à tout le paragraphe. */
-function createRunStyle(run: RunStyle, metrics: PrayerMetrics, colors: ThemeColors): TextStyle {
+export function createRunStyle(run: RunStyle, metrics: PrayerMetrics, colors: ThemeColors): TextStyle {
   const size = metrics.size * (run.sizeRatio ?? 1);
   return {
     color: colors[run.tone],

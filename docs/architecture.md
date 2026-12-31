@@ -151,6 +151,7 @@ src/library/ : useLibrary()             Bible, messe, prières, chapelets, égli
 **Les livres à lire ont leur base** (30 décembre 2026) : `livres.sqlite`, puis `livres.db`, lue par `useBookLibrary()`. Même chemin, même schéma,
 mêmes contrôles, écrite par la même commande. Un livre ajouté ne réinstalle donc pas les Bibles. Raisons et mesures :
 [livres.md](livres.md), « Une base à part ».
+La recherche y lit sans index : les règles des mots (`search/word-match.ts`) et les tranches (`search/use-sliced-search.ts`) servent à la Bible et aux livres.
 
 **Dix sources seulement sont dans le dépôt** (ADR 0016, notes du 28 et du 29 décembre 2026) : les Bibles Fillion, Crampon (1894) et
 Glaire, les deux parts de la Chaîne d'or, les méditations du chapelet, les explications de la messe par Dom Guéranger et le français de la messe, de trois vieux livres. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.

@@ -8,7 +8,7 @@ import { AppText, TextSpan } from '../../ui/app-text';
 import { Touchable } from '../../ui/touchable';
 import type { HighlightColor } from './bible-notes';
 import { describeHighlight } from './highlight-paint';
-import type { MarkedWords } from './search-bible';
+import type { MarkedWords } from '../../search/word-match';
 import { showText } from './verse-runs';
 
 /** Trait de couleur au bord d'un verset surligné. */

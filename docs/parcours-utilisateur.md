@@ -220,8 +220,8 @@ l'office le disent, avec « Réessayer » et « Voir le détail ».
 
 Depuis Découvrir, « Chercher ». D'abord ce que l'app contient, par son nom : une prière, un chapelet, une heure, un saint, un livre
 de la Bible. Dessous, « Dans la messe, en latin » : les textes de la messe qui ont ces mots, s'il y en a. Un écran que l'app n'a pas,
-faute de ses textes, ne se propose pas. La Bible a sa propre recherche, dans son onglet. Ce qui suit vaut pour les textes de la
-messe.
+faute de ses textes, ne se propose pas. La Bible a sa propre recherche, dans son onglet. « Livres » donne les titres trouvés dans les
+livres à lire, puis « Chercher ce mot dans les livres ». Ce qui suit vaut pour les textes de la messe.
 
 - **Ce qu'on écrit** : un mot, un titre de fête ou une référence (« Luc 1, 26 »). Deux lettres au moins. Les accents ne
   comptent pas, ni « j » pour « i », ni « ae » pour « æ ». Le dernier mot peut être incomplet.
@@ -284,6 +284,8 @@ Règles et format : [livres.md](livres.md).
   déplient ; celle qu'on lit est ouverte, et « Vous en êtes là » y marque le chapitre.
 - **La lecture** : un chapitre par page, à la taille de texte de l'app, réglable sans quitter la page. En bas, le chapitre suivant, puis le
   précédent. « Retour » ramène à la table.
+- **Chercher** : en haut de la liste et des « Pères de l'Église », ou par la loupe d'un livre, qui ne cherche que dans ce livre et propose « Tous les
+  livres ». Chaque résultat dit le livre, le chapitre et l'extrait ; il ouvre le passage, mot marqué. « Retour » ramène à la liste.
 - **On reprend à la même ligne**, app fermée ou non, sans limite de temps : un livre se lit en plusieurs mois. « Reprendre là où j'étais »,
   dans les réglages, l'arrête.
 - **« À propos de ce livre »**, au bout de la table : édition, licence, source, ce qui n'y est pas.

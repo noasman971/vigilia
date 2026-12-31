@@ -11,6 +11,7 @@ import { useBookLibrary } from '../../library/library-context';
 import { SPACE } from '../../theme/tokens';
 import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { Row, RowGroup } from '../../ui/rows';
+import { BookSearchLink } from './book-search-link';
 import { MissingBook } from './missing-book';
 
 /** Pères de l'Église, du plus ancien au plus récent : leur nom, leur siège, leurs dates, et leurs livres. À la fin, les livres dont l'auteur est inconnu. */
@@ -22,6 +23,7 @@ export function FathersScreen() {
   }
   return (
     <ScrollPage bottom="alone" header={<PageHeader title="Pères de l’Église" />}>
+      <BookSearchLink />
       {listFathers(books).map((father) => (
         <FatherCard key={father.name} father={father} />
       ))}

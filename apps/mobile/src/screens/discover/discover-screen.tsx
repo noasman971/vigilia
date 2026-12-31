@@ -5,47 +5,30 @@ import { nameDay } from '../../companion/texts';
 import { useDayWords, useDevotions } from '../../companion/use-texts';
 import { useBookLibrary } from '../../library/library-context';
 import { useTodayView } from '../../liturgy/use-today-view';
-import { useAppTheme } from '../../theme/app-theme';
-import { RADIUS, SPACE } from '../../theme/tokens';
-import { FONT } from '../../theme/typography';
+import { SPACE } from '../../theme/tokens';
 import { useDayGround, useSectionGround } from '../../theme/use-ground';
-import { AppText } from '../../ui/app-text';
-import { Icon } from '../../ui/icon';
 import { PAGE_MARGIN, PageTitle, ScrollPage } from '../../ui/page';
 import { PictureTile } from '../../ui/picture-cards';
-import { Touchable } from '../../ui/touchable';
+import { SearchLink } from '../../ui/search-link';
 import { useLectioSummary } from '../lectio/use-lectio';
 import { describeSeason } from './season-page';
 
 /** Découvrir : la recherche, le temps liturgique, puis chaque partie de l'app sous sa gravure. */
 export function DiscoverScreen() {
+  const router = useRouter();
   return (
     <ScrollPage bottom="tabs">
       <PageTitle>Découvrir</PageTitle>
-      <SearchLink />
+      <SearchLink
+        label="Rechercher"
+        hint="Une prière, un livre, un saint"
+        onPress={() => router.navigate('/recherche')}
+      />
       <View style={styles.tiles}>
         <SeasonTile />
         <PartTiles />
       </View>
     </ScrollPage>
-  );
-}
-
-/** Champ qui ouvre la recherche : on écrit là-bas. */
-function SearchLink() {
-  const router = useRouter();
-  const { colors } = useAppTheme();
-  return (
-    <Touchable
-      accessibilityLabel="Rechercher"
-      onPress={() => router.navigate('/recherche')}
-      style={[styles.search, { backgroundColor: colors.block }]}
-    >
-      <Icon name="search" color={colors.inkSoft} />
-      <AppText type="ui" family={FONT.text} tone="inkSoft" style={styles.searchWords}>
-        Une prière, un livre, un saint
-      </AppText>
-    </Touchable>
   );
 }
 
@@ -146,17 +129,5 @@ function PartTiles() {
 }
 
 const styles = StyleSheet.create({
-  search: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: SPACE[3],
-    marginHorizontal: PAGE_MARGIN,
-    marginBottom: SPACE[4],
-    paddingHorizontal: SPACE[4],
-    paddingVertical: SPACE[2],
-    borderRadius: RADIUS.round,
-  },
-  searchWords: { flexGrow: 1, flexShrink: 1 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACE[3], paddingHorizontal: PAGE_MARGIN },
 });
