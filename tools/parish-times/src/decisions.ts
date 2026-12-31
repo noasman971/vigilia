@@ -39,9 +39,9 @@ export function applyDecisions(store: Store, { corrections, refusals, sites }: D
     store.run("UPDATE sites SET refused_at = ''");
     for (const { host, since } of refusals)
       store.run(
-        `INSERT INTO sites (host, start, refused_at) VALUES (?1, 'https://' || ?1 || '/', ?2)
+        `INSERT INTO sites (host, start, refused_at) VALUES (?, ?, ?)
          ON CONFLICT (host) DO UPDATE SET refused_at = excluded.refused_at`,
-        ...[host, since],
+        ...[host, `https://${host}/`, since],
       );
     for (const { place, address } of sites) {
       if (store.run('UPDATE places SET is_wanted = 1 WHERE id = ?', place) > 0)
