@@ -7,7 +7,7 @@
  *
  * Deux bases, au même schéma : les livres à lire (`isBook`) ont la leur. En ajouter un ne réinstalle pas les Bibles.
  *
- * La base des livres reçoit aussi les tables de renvois (`links/…`, src/links) : des adresses, calculées ici.
+ * La base des livres reçoit aussi les tables de renvois et les paroles des Pères (`links/…`, src/links) : des adresses, calculées ici.
  *
  * Ne télécharge rien. Ne change aucun mot ; des annuaires d'églises seuls, ôte les adresses électroniques (church-emails.ts).
  */
@@ -18,6 +18,13 @@ import { isPublishableRightsStatus, type TextSource } from '@vigilia/content-sch
 import type { ContentPaths } from '../paths.ts';
 import { createBibleIndex } from '../links/bible-index.ts';
 import { buildLinks, describeReferences } from '../links/build-links.ts';
+import {
+  DAILY_QUOTES_DOCUMENT,
+  describeQuotes,
+  placeDailyQuotes,
+  readDailyQuotes,
+  type DailyQuotes,
+} from '../links/daily-quotes.ts';
 import { listMassReadings } from '../links/mass-readings.ts';
 import { loadTextSources } from '../text-sources.ts';
 import { removeChurchEmails } from './church-emails.ts';
@@ -51,6 +58,8 @@ export type LibraryAssembly = {
   readonly report: (line: string) => void;
   /** Le vrai catalogue par défaut ; un autre dans les tests. */
   readonly catalogue?: readonly LibrarySource[];
+  /** Paroles des Pères : la vraie liste par défaut ; une autre dans les tests. */
+  readonly quotes?: DailyQuotes;
 };
 
 /** Source qui entre, avec sa fiche et ses textes. */
@@ -303,6 +312,16 @@ function computeLinks(
   return documents;
 }
 
+/** Une parole d'un Père par jour, à son adresse ; aucune table si aucun de ces livres n'est là. */
+function computeQuotes(
+  { report, quotes = readDailyQuotes() }: LibraryAssembly,
+  books: readonly EnteredSource[],
+): BasePlan['computed'] {
+  const placed = placeDailyQuotes(quotes, new Map(collectDocuments(books).documents));
+  report(describeQuotes(placed));
+  return Object.keys(placed.document).length === 0 ? [] : [[DAILY_QUOTES_DOCUMENT, placed.document]];
+}
+
 /** Chemins des deux bases écrites. */
 export type AssembledLibrary = { readonly library: string; readonly books: string };
 
@@ -334,7 +353,7 @@ export function assembleLibrary(assembly: LibraryAssembly): AssembledLibrary {
     ...{
       pageSize: BOOKS_PAGE_SIZE,
       entered: bookTexts,
-      computed: computeLinks(assembly, libraryTexts, bookTexts),
+      computed: [...computeLinks(assembly, libraryTexts, bookTexts), ...computeQuotes(assembly, bookTexts)],
       check: () => undefined,
     },
   };

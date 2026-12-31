@@ -8,6 +8,7 @@
  * | `links/bible/<livre>/<chapitre>` | un chapitre de la Bible, vers les livres qui le citent ou le commentent |
  * | `links/mass/<livre>/<chapitre>` | un chapitre de la Bible, vers les messes où il est lu |
  * | `links/catena/<évangile>/<chapitre>` | un extrait de la Chaîne d'or, vers l'œuvre qu'il nomme |
+ * | `links/quotes` | un jour de l'année, vers un passage d'un Père (`docs/livres.md`, « Parole d'un Père ») |
  *
  * Livres, chapitres et versets de la Bible : aux numéros de la Vulgate.
  */
@@ -70,3 +71,14 @@ export type MassLinksDocument = { readonly readings: readonly MassReading[] };
 
 /** Extraits d'un chapitre de la Chaîne d'or : « verset/rang », et l'œuvre nommée : « cite-de-dieu », ou « cite-de-dieu/20.21 ». */
 export type CatenaLinksDocument = Readonly<Record<string, string>>;
+
+/** Passage d'un livre : livre, chapitre, alinéa, première place et première place après lui, dans le texte montré. */
+export type QuotedPassage = readonly [
+  book: string,
+  chapter: string,
+  line: number,
+  start: number,
+  end: number,
+];
+/** Une parole d'un Père par jour, « 12-25 » : la même pour tous, le 29 février compris. */
+export type DailyQuotesDocument = Readonly<Record<string, QuotedPassage>>;

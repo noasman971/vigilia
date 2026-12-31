@@ -3,7 +3,7 @@
  * vers des livres de cette base. Un livre au statut `a_clarifier` n'y est pas ; l'app publique n'a alors aucun renvoi vers lui.
  */
 import type { DatabaseSync } from 'node:sqlite';
-import type { BibleLinksDocument, CatenaLinksDocument } from '@vigilia/content-schema';
+import type { BibleLinksDocument, CatenaLinksDocument, DailyQuotesDocument } from '@vigilia/content-schema';
 import * as z from 'zod';
 
 export const isLinkTable = (name: string): boolean => name.startsWith('links/');
@@ -23,6 +23,7 @@ function listLinkedBooks(name: string, content: unknown): readonly string[] {
   if (kind === 'book') return [first];
   if (kind === 'catena')
     return Object.values(content as CatenaLinksDocument).map((place) => place.split('/')[0] ?? '');
+  if (kind === 'quotes') return Object.values(content as DailyQuotesDocument).map(([book]) => book);
   if (kind !== 'bible') return [];
   const { comments, citations } = content as BibleLinksDocument;
   return [...comments, ...citations].map(([book]) => book);

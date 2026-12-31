@@ -21,6 +21,7 @@ import { COMMENTED_BOOKS, listCommentedChapters, readCommentedPassage } from './
 import type { MassReadings } from './mass-readings.ts';
 import { createChapterCheck } from './named-chapter.ts';
 import { readNamedWork } from './named-work.ts';
+import { readShownText } from './shown-text.ts';
 
 export type LinkSources = {
   /** Documents de la base des livres : `book/<id>`, `book/<id>/<chapitre>`. */
@@ -58,12 +59,6 @@ type Tally = { linked: number; unsure: number; absent: number; contradicted: num
 
 /** Une homélie cite son évangile dans ses premiers alinéas. */
 const OPENING_LINES = 4;
-
-/** Texte d'un alinéa tel que l'app le montre : les places s'y comptent (`readLineText`, apps/mobile). */
-function readShownText(line: BookChapterDocument['lines'][number]): string | null {
-  const text = typeof line === 'string' ? line : 'centered' in line ? line.centered : null;
-  return text === null ? null : text.replace(/[⟦⟧]/gu, '');
-}
 
 function readChapterReferences(
   lines: BookChapterDocument['lines'],
