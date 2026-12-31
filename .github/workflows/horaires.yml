@@ -1,0 +1,77 @@
+# Horaires de confession, lus chaque jour sur les sites des paroisses (tools/parish-times, docs/eglises.md).
+#
+# Éteint tant que le propriétaire ne l'allume pas : Settings > Secrets and variables > Actions > Variables, créer
+# HORAIRES_CONTACT, une page ou un courriel public. Chaque site visité la reçoit : une paroisse doit pouvoir écrire pour refuser.
+# L'ôter éteint tout.
+name: Horaires des paroisses
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Jamais deux tournées ensemble : elles iraient deux fois trop vite chez les mêmes sites.
+concurrency:
+  group: horaires
+  cancel-in-progress: false
+
+jobs:
+  times:
+    name: Tournée du jour
+    if: vars.HORAIRES_CONTACT != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      # Pour remplacer le fichier de la publication « horaires », et rien d'autre.
+      contents: write
+    env:
+      HORAIRES_CONTACT: ${{ vars.HORAIRES_CONTACT }}
+      HORAIRES_DOSSIER: ${{ github.workspace }}/.cache/horaires
+      HORAIRES_MINUTES: '240'
+      # Assez de place pour chercher l'adresse de 150 sites à la fois.
+      UV_THREADPOOL_SIZE: '64'
+    steps:
+      - name: Récupère le code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installe Node.js (version de .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installe les dépendances
+        run: npm ci
+
+      # Ce que la tournée d'hier savait : sans lui, tout se relit, rien ne se perd.
+      - name: Reprend la base de la dernière tournée
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/horaires
+          key: horaires-${{ github.run_id }}
+          restore-keys: horaires-
+
+      - name: Visite les sites, et écrit les horaires
+        run: npm run horaires -w @vigilia/parish-times -- tout
+
+      - name: Garde la base pour demain
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/horaires
+          key: horaires-${{ github.run_id }}
+
+      # Une seule publication, toujours la même adresse : c'est celle que l'app lit (apps/mobile/src/churches/parish-times.ts).
+      - name: Publie le fichier du jour
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view horaires > /dev/null 2>&1 || gh release create horaires --latest=false \
+            --title 'Horaires de confession' --notes 'Fichier lu chaque jour par l’app. Écrit par .github/workflows/horaires.yml.'
+          gh release upload horaires .cache/horaires/horaires.json --clobber

@@ -9,6 +9,8 @@ content/bibliotheque
 content/private
 node_modules
 package-lock.json
+# Écrit par la page de l'outil des horaires.
+tools/parish-times/decisions.json
 apps/mobile/.expo
 
 # Fichiers générés par Expo (« expo start », « expo prebuild ») : ignorés par apps/mobile/.gitignore,
