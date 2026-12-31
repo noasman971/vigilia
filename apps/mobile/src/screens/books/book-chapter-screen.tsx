@@ -1,6 +1,6 @@
 import type { BookDocument, BookLine } from '@vigilia/content-schema';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { announce } from '../../accessibility/announce';
@@ -28,6 +28,7 @@ import { PageTabs } from '../../navigation/page-tabs';
 import { useGoBack } from '../../navigation/use-go-back';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
+import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { AppText } from '../../ui/app-text';
@@ -137,25 +138,14 @@ function ChapterPage(props: ChapterPageProps) {
   return (
     <Screen>
       <View style={[styles.fill, { paddingTop: top }]}>
-        <PageHeader
+        <ChapterHeader
           title={(found.entry.number === null ? null : nameChapter(book, chapter)) ?? found.part.name}
           onBack={() =>
             isFromList ? goBack() : router.dismissTo({ pathname: '/livre/[livre]', params: { livre: id } })
           }
         >
-          <RoundButton
-            icon="bookmark"
-            label="Signet sur ce chapitre"
-            isActive={marks.isBookmarked}
-            onPress={() => changeBookNotes((notes) => toggleBookBookmark(notes, here, Date.now()))}
-          />
-          <RoundButton
-            icon="search"
-            label="Chercher dans ce livre"
-            onPress={() => router.navigate({ pathname: '/livres/recherche', params: { livre: id } })}
-          />
-          <RoundButton icon="settings" label="Réglages de lecture" onPress={onOpenSettings} />
-        </PageHeader>
+          <ChapterButtons place={here} isBookmarked={marks.isBookmarked} onOpenSettings={onOpenSettings} />
+        </ChapterHeader>
         <ScrollView
           ref={page}
           testID="book-page"
@@ -199,6 +189,56 @@ function ChapterPage(props: ChapterPageProps) {
         <PageTabs />
       </View>
     </Screen>
+  );
+}
+
+type ChapterButtonsProps = {
+  readonly place: EditedChapter;
+  readonly isBookmarked: boolean;
+  readonly onOpenSettings: () => void;
+};
+
+function ChapterButtons({ place, isBookmarked, onOpenSettings }: ChapterButtonsProps) {
+  const router = useRouter();
+  return (
+    <>
+      <RoundButton
+        icon="bookmark"
+        label="Signet sur ce chapitre"
+        isActive={isBookmarked}
+        onPress={() => changeBookNotes((notes) => toggleBookBookmark(notes, place, Date.now()))}
+      />
+      <RoundButton
+        icon="search"
+        label="Chercher dans ce livre"
+        onPress={() => router.navigate({ pathname: '/livres/recherche', params: { livre: place.book } })}
+      />
+      <RoundButton icon="settings" label="Réglages de lecture" onPress={onOpenSettings} />
+    </>
+  );
+}
+
+type ChapterHeaderProps = {
+  readonly title: string;
+  readonly onBack: () => void;
+  readonly children: ReactNode;
+};
+
+/** Titre et boutons ; en très grand texte, les boutons passent dessous : à côté, le titre sortirait de l'écran. */
+function ChapterHeader({ title, onBack, children }: ChapterHeaderProps) {
+  const { shape } = useAppTheme();
+  if (!shape.isNarrow) {
+    return (
+      <PageHeader title={title} onBack={onBack}>
+        {children}
+      </PageHeader>
+    );
+  }
+  return (
+    <>
+      <PageHeader title={title} onBack={onBack} />
+      <View style={styles.buttons}>{children}</View>
+    </>
   );
 }
 
@@ -258,4 +298,5 @@ const styles = StyleSheet.create({
     paddingBottom: SPACE[5],
   },
   summary: { textAlign: 'left' },
+  buttons: { flexDirection: 'row', justifyContent: 'flex-end' },
 });
