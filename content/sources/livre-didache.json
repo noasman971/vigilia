@@ -1,16 +1,18 @@
 {
   "id": "livre-didache",
-  "name": "La Didachè, d'un auteur inconnu, traduction de Paul Sabatier, d'après les images d'Internet Archive",
+  "name": "La Didachè, d'un auteur inconnu, traduction de l'abbé Auguste Laurent, d'après Wikisource",
   "authors": [
     "Anonyme (écrit au Ier siècle, ou au début du IIe)",
-    "Paul Sabatier, traducteur (1858-1928)",
-    "Google et la bibliothèque Bodléienne d'Oxford (images des pages), Internet Archive (lecture automatique)"
+    "Abbé Auguste Laurent, traducteur, curé-doyen de Bourbonne-les-Bains (date de mort inconnue)",
+    "Abbé Hippolyte Hemmer, qui a revu la traduction (1864-1945)",
+    "Contributeurs de Wikisource (transcription)"
   ],
-  "edition": "La Didachè, ou l’Enseignement des douze apôtres, Fischbacher, Paris, 1885, pages 23 à 67 ; 16 chapitres, relevé du 30 décembre 2026, texte sha256:2891616bb7c62d4ae936cb42a69d01f590afdd146f6825744c766be36888ddd6.",
-  "url": "https://archive.org/details/gdidahtnibpostl00didagoog",
-  "license": "Traduction du domaine public. Changé ici : la forme du texte, et 78 fautes de la lecture automatique, corrigées face aux images des pages",
-  "rightsStatus": "libre",
-  "proof": "Œuvre : le traducteur, Paul Sabatier, est mort le 5 mars 1928 (Wikipédia, « Paul Sabatier (theologian) », qui renvoie à la BnF ; Wikidata Q885424 ; Encyclopædia Universalis, « Sabatier Paul (1858-1928) » ; lus le 30 décembre 2026) ; elle est libre. Page de titre : Paris, Librairie Fischbacher, 1885. Images : fiche d'Internet Archive, « NOT_IN_COPYRIGHT », numérisation de Google d'après l'exemplaire d'Oxford. La reproduction fidèle d'un livre du domaine public ne crée pas de droit nouveau ; Vigilia ne reprend que les mots, relus face aux images. À vérifier par le propriétaire.",
-  "digitalFile": "Un fichier d'Internet Archive (gdidahtnibpostl00didagoog_djvu.xml, 2,9 Mo) : la lecture automatique, avec la place de chaque mot. PDF des images : 187 pages, sha256 355ed5722836b6ba02bf04c04754cd660cadbe71fd112ef7e814f3a6ef022091. Commande : npm run contenu:livres -- didache. Textes : content/private/bibliotheque/livre-didache/, hors du dépôt.",
-  "note": "Les seize chapitres de la traduction, pages 23 à 67 du livre (34 à 78 du PDF). Trois lectures comparées mot à mot : celle d'Internet Archive, celle de Tesseract, et celle de l'agent sur l'image de chaque page. Ni le grec, ni les notes, ni l'introduction, ni l'étude du traducteur. L'app dit « Anonyme » et ne donne pas le livre aux apôtres."
+  "edition": "Les Pères apostoliques, I-II, Doctrine des Apôtres, Épître de Barnabé, A. Picard et fils, Paris, 1907, pages 3 à 29 ; 16 chapitres, relevé du 31 décembre 2026, texte sha256:1cc69e230b86d1aab2735057db607b46e785f5d6ef37f90fb4b186b60f54700e.",
+  "url": "https://fr.wikisource.org/wiki/Doctrine_des_Apôtres_-_Épitre_de_Barnabé/5",
+  "license": "CC BY-SA 4.0 pour la transcription de Wikisource (https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Changé ici : la forme du fichier et le choix des parties ; huit renvois aux notes, ôtés ; trois fautes de copie, corrigées face aux images du livre",
+  "rightsStatus": "a_clarifier",
+  "proof": "Traducteur : l'avertissement du livre (page IX, lu sur Wikisource) dit que la traduction est l'œuvre de M. A. Laurent, curé-doyen de Bourbonne-les-Bains, et que M. Hippolyte Hemmer l'a revue. Hemmer est mort en 1945 (Wikisource) : sa part est libre depuis 2016. Laurent : la notice de la BnF (cb130840544) donne « Marie Pierre Auguste », abbé, sans aucune date. Une piste : Geneawiki donne un Marie Pierre Auguste Laurent, curé de Montigny-le-Roi en 1905 et 1906, né le 19 avril 1862 à Montlandon (Haute-Marne), sans date de mort ; sans doute le même. Son acte de naissance, aux archives de la Haute-Marne, peut porter sa mort en marge. Transcription : le pied de page de Wikisource la donne sous CC BY-SA 4.0. Ceux qui l'ont faite sont nommés par l'historique de la page, que l'app ouvre depuis « À propos de ce livre ». Tout lu le 30 décembre 2026.",
+  "digitalFile": "Page « Doctrine des Apôtres - Épitre de Barnabé/5 » de fr.wikisource.org : les pages 3 à 29, impaires, du livre (images 125 à 151). Le livre entier est noté « corrigé » (« C ») ; ces quatorze pages, elles, sont toutes dites validées (lu le 30 décembre 2026). Images du livre : archive.org, DidacheEtEpitreDeBarnabas, pages 115 à 141 du PDF. Commande : npm run contenu:livres -- didache. Textes : content/private/bibliotheque/livre-didache/, hors du dépôt.",
+  "toProve": "la date de mort de l'abbé Auguste Laurent. La BnF (cb130840544) ne la donne pas, et aucune notice d'IdRef n'est à lui (lu le 30 décembre 2026). Sa traduction sera libre si une source prouve une mort en 1955 ou avant.",
+  "note": "Les seize chapitres de la traduction, avec les numéros de versets. Ni l'introduction, ni les notes, ni le grec, ni le vieux texte latin du bas des pages, ni l'Épître de Barnabé. Wikisource saute dix-neuf mots au chapitre II, verset 3, entre les pages 5 et 7 : ils sont remis d'après l'image de la page 7. Les capitales accentuées (« Église », « Évangile », « À ») sont de Wikisource ; le livre n'a pas ces accents. L'app dit « Anonyme » et ne donne pas le livre aux apôtres."
 }

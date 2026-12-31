@@ -102,6 +102,17 @@ describe('livre tiré d’une page de Wikisource', () => {
     );
   });
 
+  it('ôte un renvoi à une note, à sa place, une seule fois', () => {
+    const removed = [{ after: 'Il souffle', removed: ' (⟦Notes⟧)', page: 7 }];
+    const printed = BLOCKS.map((block) =>
+      block.text === 'Il souffle.' ? { ...block, text: 'Il souffle (⟦Notes⟧).' } : block,
+    );
+    const { digest, documents } = build(answerPage(printed), { ...RECIPE, removed });
+    expect(digest).toBe(build(answerPage()).digest);
+    expect(documents['book/bateau']).not.toHaveProperty('removed');
+    expect(() => build(answerPage(), { ...RECIPE, removed })).toThrow('0 fois dans le texte');
+  });
+
   it('dit si le texte est celui qui fut contrôlé : un mot changé change l’empreinte, le jour non', () => {
     const { digest } = build(answerPage());
     expect(buildBook([answerPage()], RECIPE, '2027-01-05').digest).toBe(digest);

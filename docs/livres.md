@@ -3,7 +3,7 @@
 Lire un livre entier, hors ligne, et reprendre où l'on s'est arrêté (issue 28 du dépôt). Dix-sept livres pour l'instant : *L'Imitation de
 Jésus-Christ*, traduite par Lamennais, l'*Épître aux Corinthiens* de saint Clément de Rome, les *Lettres*
 de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* de saint Justin, *De l'unité de l'Église* de saint Cyprien et *Contre les hérésies* de saint Irénée, traduits par Genoude, les
-*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, *La Didachè*, d'un auteur inconnu, traduite par Paul Sabatier, *Les Dialogues* de saint Grégoire le Grand, abrégés et traduits par l'abbé Henry, *Les Catéchèses* de saint Cyrille de Jérusalem, traduites par Antoine Faivre, et, dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly, *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin, *De la Trinité* de saint Augustin, traduit par MM. Duchassaing et Devoille, et les *Homélies sur saint Matthieu* de saint Jean Chrysostome, traduites par J.-B. Jeannin. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
+*Homélies sur l'Hexaéméron* de saint Basile, traduites par l'abbé Auger, *Les Confessions* de saint Augustin, traduites par Louis Moreau, sa *Cité de Dieu*, traduite par Émile Saisset, *Les Dialogues* de saint Grégoire le Grand, abrégés et traduits par l'abbé Henry, *Les Catéchèses* de saint Cyrille de Jérusalem, traduites par Antoine Faivre, et, dans l'app d'essai seulement, la *Vie de saint Antoine* de saint Athanase, d'après Arnauld d'Andilly, *Du sacerdoce* de saint Jean Chrysostome, traduit par J.-B. Jeannin, *De la Trinité* de saint Augustin, traduit par MM. Duchassaing et Devoille, les *Homélies sur saint Matthieu* de saint Jean Chrysostome, traduites par J.-B. Jeannin, et *La Didachè*, d'un auteur inconnu, traduite par l'abbé Auguste Laurent. Code : `apps/mobile/src/books/`, écrans `apps/mobile/src/screens/books/`, commande
 `packages/content-builder/src/books/`. Choix des livres et droits : [etudes/bibliotheque.md](etudes/bibliotheque.md).
 
 ## Règles
@@ -78,7 +78,7 @@ Depuis le 30 décembre 2026, les livres ont leur base : `livres.sqlite`, livrée
 
 ## Aller chercher les livres : `npm run contenu:livres`
 
-Quatre sources, une requête par page (`src/books/book-page.ts`) :
+Trois sites, une requête par page (`src/books/book-page.ts`) :
 
 - **Wikisource**, trois secondes entre deux : il refuse les demandes trop rapprochées. Un livre dont chaque chapitre a sa page (172 pour *Contre les hérésies*) se demande plutôt par images du
   volume, une demande par partie (`volume`, `from`, `to`) : le même texte, par la même API. La lecture contrôle qu'aucune image n'y manque. Cette réponse ne dit pas si les pages sont relues : le lire avant
@@ -90,9 +90,6 @@ Quatre sources, une requête par page (`src/books/book-page.ts`) :
 - **Project Gutenberg** : une seule page porte le livre entier. Son `robots.txt` ne ferme que sa recherche. Un livre du domaine public s'y prend, se change et se diffuse sans payer, à condition
   d'ôter toute mention du site (licence jointe à chaque livre, 1.C, lue le 30 décembre 2026) : **l'app ne le nomme donc jamais**. Elle nomme qui a transcrit le livre, et mène à l'image du livre imprimé. La fiche
   dit d'où vient le fichier, dans les champs que l'app ne lit pas (`proof`, `digitalFile`).
-- **Internet Archive** (`src/books/archive-page.ts`), cinq secondes entre deux : pour un livre dont personne n'a transcrit le texte. Une demande par volume, de 3 à 13 Mo : la lecture automatique que le site a
-  faite des images, avec la place de chaque mot (« _djvu.xml »). Son `robots.txt` ne ferme pas ces fichiers (lu le 30 décembre 2026). La recette donne, page par page, la bande où est le texte : le numéro de page, le titre courant et les notes restent
-  dehors. La place d'une ligne dit le reste : en retrait, un alinéa ; au milieu, un titre. Un mot coupé au bout d'une ligne se recolle sans trait, sauf ceux que la recette nomme (`hyphenated`) ; les appels de notes, « (1) », s'ôtent.
 
 **Un texte relu** (`src/books/reviewed-text.ts`) : quand la lecture automatique a trop de fautes pour une liste de corrections (1 143 pour *Les Dialogues*, davantage pour *Les Catéchèses*), le livre vient d'un fichier,
 `content/private/livres-relus/<livre>.txt`, que Git ne garde pas et qu'aucun site ne donne. Il faut l'y mettre à la main, depuis le `.zip` remis avec la PR du livre ; sans lui, la commande le dit et s'arrête. Un alinéa par ligne, une ligne vide entre deux ;
@@ -112,6 +109,7 @@ imprimé fait de travers est écrit un par un dans la recette, un fichier par li
 
 - **Faute de copie** : elle se corrige sur l'image de la page imprimée, jamais de mémoire. La recette en donne les mots copiés, les mots justes et la page
   (`corrections`) ; le passage doit être une seule fois dans le texte, sinon tout s'arrête. « À propos » la montre.
+- **Renvoi à une note** que l'app ne prend pas, « (Notes critiques) » (*La Didachè*) : la recette l'ôte (`removed`), avec les mots qui le précèdent et sa page. Il doit y être une seule fois, sinon tout s'arrête. « Ce qui n'y est pas » le dit.
 - **Comment on les cherche** : l'image de chaque page est relue par le lecteur de texte de macOS, sur le poste, puis comparée mot à mot à la copie de Wikisource. Une
   personne ou l'agent regarde sur l'image chaque mot qui diffère. Un accent ou une ponctuation mal copiés ne se voient pas ainsi. Fait pour les livres de saint Clément, de saint Ignace,
   de saint Cyprien, de saint Justin, de saint Athanase, de saint Augustin et de saint Irénée (30 décembre 2026) ; pas pour *L'Imitation*. Le livre de saint Athanase a aussi été relu en entier, par
@@ -145,7 +143,7 @@ octet de texte nu, depuis la base à part).
 | *Contre les hérésies*, 168 chapitres et 4 avant-propos | 1 266 Ko (fichier : 1 335 Ko) | 1 381 Ko, mesuré : la base d'essai passe de 2 591 à 3 972 Ko, la publique de 2 375 à 3 756 Ko |
 | *La Cité de Dieu*, 661 chapitres et 4 préfaces | 2 360 Ko (fichier : 2 556 Ko) | 2 719 Ko, mesuré : la base d'essai passe de 3 972 à 6 691 Ko, la publique de 3 756 à 6 475 Ko |
 | *Du sacerdoce*, 64 passages | 257 Ko (fichier : 277 Ko) | 297 Ko, mesuré : la base d'essai passe de 6 691 à 6 988 Ko, la publique ne change pas |
-| *La Didachè*, 16 chapitres | 18 Ko (fichier : 25 Ko) | 30 Ko, mesuré : la base d'essai passe de 6 988 à 7 017 Ko, la publique de 6 475 à 6 505 Ko |
+| *La Didachè*, 16 chapitres | 18 Ko (fichier : 22 Ko) | 27 Ko : la base d'essai entière passe de 12 816 à 12 813 Ko quand cette traduction prend la place de celle de 1885 (30 Ko) ; la publique, qui ne l'a plus, de 7 655 à 7 626 Ko |
 | *Les Dialogues*, trois livres, 82 chapitres et 3 préfaces | 309 Ko (fichier : 328 Ko) | 350 Ko, mesuré : la base d'essai passe de 7 017 à 7 367 Ko, la publique de 6 505 à 6 855 Ko |
 | *Les Catéchèses*, procatéchèse et 23 catéchèses | 778 Ko (fichier : 789 Ko) | 800 Ko, mesuré : la base d'essai passe de 7 367 à 8 168 Ko, la publique de 6 855 à 7 655 Ko |
 | *De la Trinité*, 222 chapitres et 4 préfaces | 1041 Ko (fichier : 1 122 Ko) | 1 179 Ko, mesuré : la base d'essai passe de 8 168 à 9 347 Ko, la publique ne change pas (base entière mesurée à la réunion des deux branches : 12 815 872 octets) |
@@ -155,7 +153,7 @@ octet de texte nu, depuis la base à part).
 | *Le Combat spirituel* | 343 Ko | environ 0,4 Mo |
 | *Traité de la vraie dévotion à la Sainte Vierge* | 277 Ko | environ 0,3 Mo |
 
-Les dix-sept premiers, ceux que l'app a : 12,8 Mo dans la base d'essai, 7,7 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
+Les dix-sept premiers, ceux que l'app a : 12,8 Mo dans la base d'essai, 7,6 Mo dans la publique. Les trois derniers, qui n'y sont pas encore : environ 1,4 Mo. Le plafond des bases (`apps/mobile/export-budget.json`) laissait 7,3 Mo avant les
 livres des Pères : il en reste entre 0,1 et 0,3 Mo (**calculé**) : le prochain livre public demandera de le relever.
 
 ## Les Pères de l'Église
@@ -332,15 +330,18 @@ un siège et une date ne s'y écrivent qu'avec leur source, ici.
 
 ### *La Didachè*
 
-- **Texte** : *La Didachè, ou l'Enseignement des douze apôtres*, par Paul Sabatier, Fischbacher, 1885, pages 23 à 67 ; images d'Internet Archive, « gdidahtnibpostl00didagoog » (exemplaire d'Oxford, numérisé par Google), pages 34 à 78 du PDF.
+- **Texte** : *Les Pères apostoliques, I-II, Doctrine des Apôtres, Épître de Barnabé*, A. Picard et fils, 1907, pages 3 à 29 (les impaires : le grec est en face). Une page de Wikisource, notée « C » ; ses quatorze pages sont toutes dites validées
+  (lu le 30 décembre 2026). Elle a remplacé la traduction de 1885, d'un auteur protestant (demande de Nadleycode, 30 décembre 2026).
 - **Auteur inconnu** : le vieux titre nomme les douze apôtres. L'app écrit « Anonyme », ne leur attribue pas le livre, et « À savoir » dit pourquoi.
-- **Traducteur** : Paul Sabatier (1858-1928), l'historien de saint François, protestant ; sa page de titre le dit « ancien élève de la Faculté de théologie protestante ». Ses notes et son étude restent dehors. Statut `libre`, à vérifier par le propriétaire.
-- **Trois lectures** : celle d'Internet Archive, celle de Tesseract en français (images de 600 points par pouce, lues à 300), et celle de l'agent, faite sur l'image des 45 pages avant toute comparaison. Les deux machines ne contredisent l'agent que par
-  des signes et des lettres mal lus, chacun revu sur l'image : 78 corrections (`didache-corrections.ts`). « Tenfant » pour « l'enfant », « évoques » pour « évêques », « Tune » pour « l'une ».
-- **Entière** : seize chapitres, et tous les numéros du livre à la suite dans chacun. Aucune des 45 pages ne manque.
-- **Laissé tel quel** : « quadrain » (page 27), « l'Evangile » sans accent (page 64), le point qui manque avant « 7. » (page 67), le guillemet jamais fermé du chapitre X, le numéro 1 absent du chapitre XV.
-- **Titres** : ceux du traducteur (sa note 2, page 23), en capitales dans le livre ; l'app les écrit en minuscules, et rend l'accent de « jeûnes ».
-- **Pas pris** : le texte grec, les notes, l'introduction et l'étude.
+- **Traducteur** : l'abbé Auguste Laurent, curé-doyen de Bourbonne-les-Bains ; l'abbé Hippolyte Hemmer (1864-1945) a revu sa traduction. L'avertissement du livre le dit. Wikisource nomme les deux comme traducteurs.
+- **Droits** : `a_clarifier`, donc dans l'app d'essai seulement. La date de mort de Laurent manque : la notice de la BnF (cb130840544) n'a que ses prénoms, « Marie Pierre Auguste ». Geneawiki a un prêtre de ces prénoms, né le 19 avril 1862 à Montlandon, curé de
+  Montigny-le-Roi en 1905 et 1906, sans date de mort : sans doute lui (**supposé**). À demander aux archives de la Haute-Marne. `libre` seulement si une source prouve une mort en 1955 ou avant.
+- **Comparé au livre** : le texte fini, mot à mot, à une lecture automatique (Tesseract) des images de 1907 (archive.org, `DidacheEtEpitreDeBarnabas`, pages 115 à 141 du PDF) ; puis les quatorze pages, regardées une à une.
+- **Trois corrections** : dix-neuf mots du chapitre II, verset 3, que Wikisource saute entre les pages 5 et 7, bien que ces pages soient dites validées ; un point-virgule (page 3) ; le crochet du verset XVI, 5. À corriger aussi sur Wikisource.
+- **Huit renvois ôtés**, « (Notes critiques) », « (Intr. Notes critiques) », « (Notes crit.) » et « (Notes) » : I, 3 ; I, 6 ; II, 7 ; IV, 4 ; IV, 6 ; VI, 3 ; XI, 11 ; XII, 1. Aucun autre mot n'est ôté.
+- **Accents de Wikisource** : « Église », « Évangile », « À » ; le livre imprime « Eglise », « Evangile », « A ». Un « Eglise » reste sans accent (IX, 4). Laissé tel que la source le donne.
+- **Prières des chapitres VIII à X** : en lignes courtes dans le livre ; l'app les met à la suite. Les alinéas que Wikisource coupe au bas d'une page sont recollés ; les versets 3, 5 et 6 du chapitre X commencent à la ligne, comme dans le livre.
+- **Pas pris** : l'introduction, le grec, le vieux texte latin du bas des pages 3 à 15, les notes, l'*Épître de Barnabé*.
 
 ### *Les Dialogues* de saint Grégoire le Grand
 
