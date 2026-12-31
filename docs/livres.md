@@ -22,7 +22,7 @@ de saint Ignace d'Antioche, les deux *Apologies* et le *Dialogue avec Tryphon* d
 | Chercher dans les livres | `/livres/recherche` | Un titre ou un mot, dans tous les livres ou dans un seul ; plus bas, « Chercher dans les livres » |
 | Pères de l'Église | `/peres` | Chaque Père, du plus ancien au plus récent : nom, siège, dates, et ses livres. À la fin, « Auteur inconnu » : les livres de l'Église ancienne que personne n'a signés |
 | Table | `/livre/imitation` | « Commencer la lecture », puis « Reprendre la lecture » ; les parties se déplient, sauf s'il n'y en a qu'une ; « Vous en êtes là » marque le chapitre |
-| Lecture | `/livre/imitation/3.21` | Un chapitre par page. En bas, le chapitre suivant et le précédent. En haut, la taille du texte, l'interligne et la lumière |
+| Lecture | `/livre/imitation/3.21` | Un chapitre par page. En bas, le chapitre suivant et le précédent. En haut, « Écouter » ([ecoute.md](ecoute.md)), la taille du texte, l'interligne et la lumière |
 | Note | `/livre/imitation/note?chapitre=3.21&passages=4.0.120` | Écrire, changer ou ôter la note d'un passage |
 | À propos | `/livre/imitation/a-propos` | Édition, lien, ce qu'il faut savoir du texte avant de s'y fier (« À savoir », `notices`), historique de chaque page de la source (qui a transcrit le texte, `histories`), licence, ce qui reste à vérifier, ce qui n'y est pas, fautes d'impression corrigées par la source, fautes de copie corrigées par Vigilia ; au-delà de vingt, leur liste se déplie quand on la demande |
 

@@ -1,10 +1,12 @@
 import { memo, useState } from 'react';
 import { StyleSheet, Text, View, type TextLayoutEvent, type TextStyle } from 'react-native';
 import type { Bible } from '../../library/library-types';
+import { useFollowedVerse } from '../../listening/read-aloud-context';
 import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
 import { toStyleSize } from '../../prayer-text/prayer-size';
 import { useHeadFit } from '../../prayer-text/use-head-fit';
 import { layoutDropCap } from '../../prayer-text/zoned-layout';
+import { describeRead } from '../../theme/read-mark';
 import { useAppTheme } from '../../theme/app-theme';
 import { FONT } from '../../theme/typography';
 import { Icon } from '../../ui/icon';
@@ -37,6 +39,8 @@ type ChapterFlowProps = FlowLook & {
   /** Vrai : le bloc ouvre le chapitre, avec une lettrine. */
   readonly isFirst: boolean;
   readonly places?: VersePlaces;
+  /** Verset que la voix lit. */
+  readonly readVerse?: number | null;
   readonly onToggle: (verse: number) => void;
   readonly onComment: (verse: number) => void;
 };
@@ -48,6 +52,17 @@ const describeLook = ({ verses, chosen, colors, noted }: ChapterFlowProps): stri
     )
     .join(',');
 
+/** Verset lu, s'il est dans ce bloc. */
+const findReadHere = ({ verses, readVerse = null }: ChapterFlowProps): number | null =>
+  verses.some(({ number }) => number === readVerse) ? readVerse : null;
+
+const countSigns = (verses: readonly ReadVerse[]): number =>
+  verses.reduce((sum, { text }) => sum + text.length, 0);
+
+/** Où commence un verset, en part du bloc ; 0 s'il n'y est pas. */
+const measurePart = (verses: readonly ReadVerse[], verse: number | null): number =>
+  verse === null ? 0 : countSigns(verses.filter(({ number }) => number < verse)) / countSigns(verses);
+
 const isSameFlow = (one: ChapterFlowProps, other: ChapterFlowProps): boolean =>
   one.verses === other.verses &&
   one.language === other.language &&
@@ -55,6 +70,7 @@ const isSameFlow = (one: ChapterFlowProps, other: ChapterFlowProps): boolean =>
   one.marks === other.marks &&
   one.onToggle === other.onToggle &&
   one.onComment === other.onComment &&
+  findReadHere(one) === findReadHere(other) &&
   describeLook(one) === describeLook(other);
 
 /** Versets à la suite ; chacun se choisit, et sa bulle ouvre le commentaire. */
@@ -64,6 +80,8 @@ export const ChapterFlow = memo(function ChapterFlow(props: ChapterFlowProps) {
   const { name: theme, colors } = useAppTheme();
   const { fit, hasGivenUp, checkHeadLine } = useHeadFit();
   const [tops, setTops] = useState<readonly VerseTop[]>([]);
+  const readHere = findReadHere(props);
+  const { view, noteTops } = useFollowedVerse(readHere, measurePart(verses, readHere));
   const key = verses[0]?.number ?? 0;
   const capped = isFirst && key === 1 && metrics.scale !== 'huge' && !hasGivenUp;
   const withCap = buildFlowRuns(verses, language, commented, true, marks);
@@ -73,7 +91,7 @@ export const ChapterFlow = memo(function ChapterFlow(props: ChapterFlowProps) {
     layout === null
       ? buildFlowRuns(verses, language, commented, false, marks)
       : (layout.tail as readonly FlowRun[]);
-  const look = `${theme} ${describeLook(props)}`;
+  const look = `${theme} ${readHere} ${describeLook(props)}`;
 
   const place = ({ nativeEvent }: TextLayoutEvent) => {
     const { lines } = nativeEvent;
@@ -92,10 +110,11 @@ export const ChapterFlow = memo(function ChapterFlow(props: ChapterFlowProps) {
     for (const [verse, top] of [...inHeads, ...inTail]) if (!known.has(verse)) known.set(verse, top);
     const measured = [...known];
     places?.placeVerses(key, measured);
+    noteTops(measured);
     if (verses.some(({ number }) => noted.has(number))) setTops(measured);
   };
   return (
-    <View onLayout={({ nativeEvent }) => places?.placeBlock(key, nativeEvent.layout.y)}>
+    <View ref={view} onLayout={({ nativeEvent }) => places?.placeBlock(key, nativeEvent.layout.y)}>
       {layout !== null && (
         <Text
           key={theme}
@@ -145,7 +164,7 @@ type FlowTextProps = ChapterFlowProps & {
  * iOS couvre de gris le texte sous le doigt.
  */
 function FlowText(props: FlowTextProps) {
-  const { runs, marks, chosen, colors: washes, onToggle, onComment, onTextLayout, style } = props;
+  const { runs, marks, chosen, colors: washes, readVerse, onToggle, onComment, onTextLayout, style } = props;
   const { name: theme, colors } = useAppTheme();
   const metrics = usePrayerMetrics();
   const text: TextStyle = {
@@ -186,6 +205,7 @@ function FlowText(props: FlowTextProps) {
             style={[
               { color: colors[washes.has(verse) ? pickInkOnWash(tone, theme) : tone] },
               describeVerse(verse),
+              verse === readVerse && words.trim() !== '' && describeRead(colors, tone),
             ]}
           >
             {words}

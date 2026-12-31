@@ -33,6 +33,9 @@ jest.mock('../../src/device/position-port', () => ({
 jest.mock('../../src/device/clipboard-port', () => ({
   copyText: (text: string) => jest.requireActual('./companion-ports').copyText(text),
 }));
+jest.mock('../../src/device/speech-port', () => ({
+  speechPort: jest.requireActual('./fake-speech').speechPort,
+}));
 jest.mock('../../src/search/expo-search-folder', () => ({
   createExpoSearchFolder: () => jest.requireActual('../../test/search/fake-folder').createFakeFolder(),
 }));

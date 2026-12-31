@@ -13,8 +13,8 @@ import {
 import { copyText } from '../../device/clipboard-port';
 import { useAppTheme } from '../../theme/app-theme';
 import { say } from '../../ui/brief-notice';
+import { describePanelMove } from '../../ui/panel-move';
 import { PassageShareSheet } from '../bible/passage-share-sheet';
-import { describePanelMove } from '../bible/panel-move';
 import { VerseActions } from '../bible/verse-actions';
 import {
   findBookNote,

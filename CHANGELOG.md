@@ -22,6 +22,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Écouter** (31 décembre 2026) : un chapitre de livre ou de la Bible, l'évangile du jour, la lectio divina et les prières en français, lus par la voix du
+  téléphone. La phrase lue est marquée, la page la suit, et le chapitre suivant s'enchaîne. Dépendance nouvelle : `expo-speech`. **Pas encore essayé sur un vrai
+  téléphone** (`docs/ecoute.md`).
 - **Parole d'un Père** (31 décembre 2026) : à l'accueil, une citation par jour, tirée des livres des Pères de l'app, avec sa source. Elle ouvre le livre au passage, et se
   partage. 366 passages choisis par Claude, **pas encore relus par une personne** (`docs/livres.md`).
 - **Renvois entre la Bible, la messe et les livres des Pères** (31 décembre 2026) : sous un chapitre de la Bible, « Lu à la messe » et « Chez les Pères ». Une

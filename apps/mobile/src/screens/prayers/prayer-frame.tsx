@@ -4,6 +4,9 @@ import { useLightCandle, useFavourite } from '../../personal/use-personal';
 import type { Prayer } from '../../devotions/prayer-catalogue';
 import type { Favourite } from '../../personal/personal';
 import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
+import { ListenButton } from '../../listening/listen-button';
+import { ListenedPage } from '../../listening/listened-page';
+import type { Listening } from '../../listening/use-listening';
 import { useSettings } from '../../preferences/settings-context';
 import { SourceLink } from '../../reading/page-lines';
 import { useReadingColumn } from '../../reading/use-reading-column';
@@ -27,12 +30,14 @@ type PrayerFrameProps = {
   readonly favourite?: Favourite;
   /** Sous la gravure, sur toute la largeur : un choix entre deux textes. */
   readonly choice?: ReactNode;
+  /** Écoute du texte ; sans elle, rien ne s'écoute ici. */
+  readonly listening?: Listening;
   readonly children: ReactNode;
 };
 
 /** Page d'une prière : les réglages et le cœur en haut, une gravure, puis la colonne de lecture de la messe. */
 export function PrayerFrame(props: PrayerFrameProps) {
-  const { title, picture, prayers, favourite, choice, children } = props;
+  const { title, picture, prayers, favourite, choice, listening, children } = props;
   const { settings } = useSettings();
   const { paddingLeft, paddingRight, columnWidth, marginIn } = useReadingColumn();
   const { ink } = useSectionGround(picture.section);
@@ -42,13 +47,14 @@ export function PrayerFrame(props: PrayerFrameProps) {
   useLightCandle();
   const header = (
     <PageHeader title={title}>
+      {listening !== undefined && <ListenButton listening={listening} />}
       <RoundButton icon="settings" label="Réglages de lecture" onPress={() => setSheet('text')} />
       {favourite !== undefined && <HeartButton favourite={favourite} />}
     </PageHeader>
   );
   return (
     <>
-      <ScrollPage bottom="alone" header={header}>
+      <FramePage header={header} listening={listening}>
         {settings.showEngravings && <PictureFigure gravure={picture.gravure} ink={ink} />}
         {choice}
         <View style={[styles.column, { paddingLeft, paddingRight }]}>
@@ -57,7 +63,7 @@ export function PrayerFrame(props: PrayerFrameProps) {
           </PrayerMetricsProvider>
           {prayers.length > 0 && <SourceLink title={title} onPress={() => setSheet('source')} />}
         </View>
-      </ScrollPage>
+      </FramePage>
       <SourceSheet
         visible={sheet === 'source'}
         onClose={close}
@@ -66,6 +72,19 @@ export function PrayerFrame(props: PrayerFrameProps) {
       />
       <TextSettingsSheet visible={sheet === 'text'} onClose={close} />
     </>
+  );
+}
+
+type FramePageProps = Pick<PrayerFrameProps, 'listening' | 'children'> & { readonly header: ReactNode };
+
+/** La page, et ce qui la fait suivre la voix si elle s'écoute. */
+function FramePage({ header, listening, children }: FramePageProps) {
+  return listening === undefined ? (
+    <ScrollPage bottom="alone" header={header}>
+      {children}
+    </ScrollPage>
+  ) : (
+    <ListenedPage {...{ header, listening }}>{children}</ListenedPage>
   );
 }
 

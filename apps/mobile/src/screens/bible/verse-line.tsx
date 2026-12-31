@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type TextStyle } from 'react-native';
 import type { Bible } from '../../library/library-types';
+import { useFollowedView } from '../../listening/read-aloud-context';
 import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
 import { RunText } from '../../prayer-text/run-text';
 import type { PrayerRun } from '../../prayer-text/runs';
@@ -40,6 +41,8 @@ type VerseLineProps = {
   readonly color: HighlightColor | null;
   readonly hasNote: boolean;
   readonly places: VersePlaces;
+  /** Vrai : la voix lit ce verset. */
+  readonly isRead: boolean;
   readonly onToggle: (verse: number) => void;
   /** Commentaire dont l'icône suit ce verset. */
   readonly mark?: CommentMark;
@@ -73,6 +76,7 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
     color,
     hasNote,
     places,
+    isRead,
     onToggle,
     mark,
     onComment,
@@ -82,12 +86,14 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
   const look = `${theme} ${color !== null}`;
   const paint = (runs: readonly PrayerRun[]): readonly PrayerRun[] =>
     color === null ? runs : runs.map((run) => ({ ...run, tone: pickInkOnWash(run.tone, theme) }));
+  const view = useFollowedView(isRead ? 0 : null);
   const place = ({ nativeEvent }: LayoutChangeEvent) => {
     places.placeVerses(verse.number, [[verse.number, 0]]);
     places.placeBlock(verse.number, nativeEvent.layout.y);
   };
   const line = (
     <Touchable
+      ref={view}
       {...describeVerse(props)}
       onPress={() => onToggle(verse.number)}
       onLayout={mark === undefined ? place : undefined}
@@ -99,8 +105,8 @@ export const VerseLine = memo(function VerseLine(props: VerseLineProps) {
     >
       {/* Repeint à sa place, un texte se coupe à sa boîte : une vue neuve (voir `AppText`). */}
       <RunText
-        key={`${look} ${isChosen}`}
-        runs={paint(buildVerseRuns(verse, language))}
+        key={`${look} ${isChosen} ${isRead}`}
+        runs={paint(buildVerseRuns(verse, language)).map((run) => (isRead ? { ...run, isRead } : run))}
         style={isChosen ? describeChosen(colors) : undefined}
       />
       {seconds.map((second) => (

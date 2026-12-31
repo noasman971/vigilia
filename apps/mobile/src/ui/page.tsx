@@ -1,6 +1,13 @@
 /** Charpente d'un écran de la maquette : page qui défile, en-têtes, titres de section. */
 import type { ReactNode, Ref } from 'react';
-import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+  type ScrollViewInstance,
+} from 'react-native';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Engraving } from '../gravures/engraving';
 import type { GravureName } from '../gravures/gravure-names';
@@ -25,7 +32,18 @@ const VEIL = { heightRatio: 1.6, fullFrom: 0.6 } as const;
 /** Marge de côté des écrans, en dp. */
 export const PAGE_MARGIN = SPACE[4];
 
-type ScrollPageProps = {
+/** Pour qui suit le défilement d'une page, et la fait défiler. */
+export type PageScroll = {
+  readonly attach: (page: ScrollViewInstance | null) => void;
+  readonly onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  /** Le doigt de la personne, jamais un défilement demandé par l'app. */
+  readonly onScrollBeginDrag: () => void;
+};
+
+/** Suivi du défilement, en ms : une place, pas un mouvement. */
+const SCROLL_THROTTLE = 64;
+
+export type ScrollPageProps = {
   /** `tabs` : la page est sous la barre d'onglets ; `alone` : elle est posée par-dessus les onglets, et porte la même
    * barre. */
   readonly bottom: 'tabs' | 'alone';
@@ -36,12 +54,14 @@ type ScrollPageProps = {
   /** Barre posée au bas de l'écran, sous la page. */
   readonly footer?: ReactNode;
   readonly scrollRef?: Ref<ScrollViewInstance>;
+  /** Donné, il prend la place de `scrollRef`. */
+  readonly scroll?: PageScroll;
   readonly children: ReactNode;
 };
 
 /** Page qui défile, au fond du thème, avec ses marges du haut et du bas. */
 export function ScrollPage(props: ScrollPageProps) {
-  const { bottom, isFullBleed = false, header, footer, scrollRef, children } = props;
+  const { bottom, isFullBleed = false, header, footer, scrollRef, scroll, children } = props;
   const insets = useSafeAreaInsets();
   const { top } = insets;
   const { tabSpace } = useBottomSpace();
@@ -51,7 +71,10 @@ export function ScrollPage(props: ScrollPageProps) {
       <View style={[styles.fill, { paddingTop: isFullBleed ? 0 : top }]}>
         {header}
         <ScrollView
-          ref={scrollRef}
+          ref={scroll?.attach ?? scrollRef}
+          onScroll={scroll?.onScroll}
+          onScrollBeginDrag={scroll?.onScrollBeginDrag}
+          scrollEventThrottle={scroll === undefined ? undefined : SCROLL_THROTTLE}
           style={styles.fill}
           contentContainerStyle={{ paddingBottom: space }}
           keyboardShouldPersistTaps="handled"

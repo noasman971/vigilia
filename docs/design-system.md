@@ -132,6 +132,8 @@ licence de chacune : `content/sources/assets.json`.
 | Feuille du bas | Un titre, une croix. Moitié d'écran sans voile pour les réglages de lecture, haute et voilée pour une liste, toute la hauteur pour écrire une faute | `bottom-sheet.tsx` |
 | Icône d'un commentaire | Rouge, après le dernier verset du passage, avec le nombre de citations des Pères ; dans la marge si chaque verset a sa ligne. Le dessin est petit, la touche fait 44 dp | `src/screens/bible/comment-icons.tsx` |
 | Signe d'une note du lecteur | Une plume rouge ; la bulle est réservée aux commentaires | `src/screens/bible/chapter-flow.tsx`, `verse-line.tsx` |
+| Commandes de l'écoute | Sur la barre d'onglets et de sa couleur, coins ronds en haut, comme les versets choisis. Cinq touches de 48 dp | `src/listening/listening-panel.tsx` |
+| Phrase que la voix lit | Sur le fond d'un élément choisi (`selected`), à l'encre pleine | `src/theme/read-mark.ts` |
 | Barre de lecture | Une pastille flottante : passage précédent, lieu lu, passage suivant, réglages de lecture. Le lieu lu dit aussi l'attitude du moment (« Debout ») et ce qui suit (« puis Kyrie »), si la place le permet | `src/navigation/reading-row.tsx` |
 
 « Retour » est en haut à gauche, sauf dans le calendrier, où il est en bas, et dans l'office, où il est en haut à droite : la

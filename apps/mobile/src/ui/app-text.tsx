@@ -106,7 +106,7 @@ type TextSpanProps = {
   readonly family?: FontFamily;
   readonly tone?: TextTone;
   /** Corps ou couleur à part, dans une barre d'une seule ligne. */
-  readonly style?: Pick<TextStyle, 'color' | 'fontSize'>;
+  readonly style?: Pick<TextStyle, 'color' | 'fontSize' | 'backgroundColor'>;
   /** Le morceau se touche ; `accessibilityLabel` le nomme alors. */
   readonly onPress?: (() => void) | undefined;
   readonly accessibilityLabel?: string | undefined;

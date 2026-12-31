@@ -17,6 +17,9 @@ import { useDevotions, useLectioPlan } from '../../companion/use-texts';
 import { Engraving } from '../../gravures/engraving';
 import { useLibrary } from '../../library/library-context';
 import type { Book } from '../../library/library-types';
+import { ListenButton } from '../../listening/listen-button';
+import { ListenedPage } from '../../listening/listened-page';
+import { ReadBlock } from '../../listening/read-aloud-context';
 import { useToday } from '../../liturgy/use-today';
 import { useLightCandle } from '../../personal/use-personal';
 import { useScreenAwake } from '../../reading/use-screen-awake';
@@ -49,6 +52,8 @@ import {
   writeMinutes,
   type LectioDay,
 } from './lectio-words';
+import { nameQuestion, quoteVerse } from './lectio-listening';
+import { useMeditationListening, usePassageListening } from './use-lectio-listening';
 import { StepHeader } from './step-header';
 import { useFindBook } from './use-lectio';
 import { useSilence } from './use-silence';
@@ -136,6 +141,7 @@ function ReadStage({
   const findBook = useFindBook();
   const veni = findPrayer(useDevotions(), 'veni');
   const passages = isNew ? [passage.new] : passage.old;
+  const listening = usePassageListening(plan, day, passages);
   const footer = (
     <PageFooter>
       <PillButton
@@ -146,12 +152,13 @@ function ReadStage({
       />
     </PageFooter>
   );
+  const header = (
+    <StepHeader step={0} onStep={(step) => onStage(toStage(step))}>
+      <ListenButton listening={listening} />
+    </StepHeader>
+  );
   return (
-    <ScrollPage
-      bottom="alone"
-      header={<StepHeader step={0} onStep={(step) => onStage(toStage(step))} />}
-      footer={footer}
-    >
+    <ListenedPage {...{ listening, header, footer }}>
       <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.advice}>
         {`${isNew ? 'Nouveau Testament' : `Jour ${day}, Ancien Testament`}. Touchez le verset qui vous arrête, il vous attendra pour la méditation.`}
       </AppText>
@@ -176,7 +183,7 @@ function ReadStage({
           />
         ));
       })}
-    </ScrollPage>
+    </ListenedPage>
   );
 }
 
@@ -195,7 +202,7 @@ function KeptVerses({ plan, day, onComment }: Pick<StageProps, 'plan' | 'day' | 
         if (book === undefined || found === undefined) return null;
         return (
           <View key={kept} style={[styles.kept, { backgroundColor: colors.block }]}>
-            <PrayerWords text={`« ${found.text} »`} />
+            <PrayerWords text={quoteVerse(found.text)} place={kept} />
             <View style={styles.keptLine}>
               <AppText type="small" family={FONT.text} tone="inkSoft" style={styles.grow}>
                 {formatReference(book, chapter, [verse])}
@@ -225,17 +232,19 @@ function MeditateStage({ plan, day, passage, onStage, onComment }: StageProps) {
   const { lectio } = useDiary();
   const findBook = useFindBook();
   const count = (lectio.kept[day] ?? []).length;
+  const listening = useMeditationListening(plan, day);
   const footer = (
     <PageFooter>
       <PillButton isMain label="Prier" onPress={() => onStage(STAGE.pray)} style={WIDE_BUTTON} />
     </PageFooter>
   );
+  const header = (
+    <StepHeader step={1} onStep={(step) => onStage(toStage(step))}>
+      <ListenButton listening={listening} />
+    </StepHeader>
+  );
   return (
-    <ScrollPage
-      bottom="alone"
-      header={<StepHeader step={1} onStep={(step) => onStage(toStage(step))} />}
-      footer={footer}
-    >
+    <ListenedPage {...{ listening, header, footer }}>
       <SectionTitle>{count > 1 ? 'Vos versets' : 'Votre verset'}</SectionTitle>
       <KeptVerses plan={plan} day={day} onComment={onComment} />
       {count === 0 && (
@@ -251,7 +260,10 @@ function MeditateStage({ plan, day, passage, onStage, onComment }: StageProps) {
           </View>
         </>
       )}
-      <NumberedSteps steps={MEDITATION_QUESTIONS} />
+      <NumberedSteps
+        steps={MEDITATION_QUESTIONS}
+        renderWords={(words, index) => <ReadBlock place={nameQuestion(index)}>{words}</ReadBlock>}
+      />
       <View style={styles.note}>
         <InputField
           label="Ce que je veux garder"
@@ -262,7 +274,7 @@ function MeditateStage({ plan, day, passage, onStage, onComment }: StageProps) {
         />
       </View>
       <PageText isSoft>Votre note ira dans Mon cahier.</PageText>
-    </ScrollPage>
+    </ListenedPage>
   );
 }
 
