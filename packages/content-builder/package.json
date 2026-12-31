@@ -22,8 +22,10 @@
     "verifier-droits": "node --experimental-strip-types --disable-warning=ExperimentalWarning src/verify-rights.ts"
   },
   "dependencies": {
+    "@vigilia/content-reader": "0.0.0",
     "@vigilia/content-schema": "0.0.0",
     "@vigilia/liturgy-engine": "0.0.0",
+    "@vigilia/text-markup": "0.0.0",
     "zod": "^4.6.7"
   }
 }

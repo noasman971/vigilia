@@ -72,6 +72,8 @@ export type Citation = {
   readonly work: string;
   /** Alinéas de la citation. */
   readonly paragraphs: readonly (readonly CommentaryPiece[])[];
+  /** Rang de son premier alinéa parmi les notes du passage. */
+  readonly rank: number;
 };
 
 /** Fin d'un alinéa coupé en pleine phrase. Après une parenthèse ou deux points, rien n'est sûr. */
@@ -84,12 +86,12 @@ const QUOTED_START = /^[\s⟦]*[«“"]/u;
  * phrase coupée est la suite de la citation d'avant ; dans le doute, il reste à part.
  */
 export function layoutCitations(notes: readonly CommentaryNote[]): readonly Citation[] {
-  const citations: { author: string; work: string; paragraphs: (readonly CommentaryPiece[])[] }[] = [];
+  const citations: (Omit<Citation, 'paragraphs'> & { paragraphs: (readonly CommentaryPiece[])[] })[] = [];
   let isCut = false;
-  for (const [author = '', work = '', text = ''] of notes) {
+  for (const [rank, [author = '', work = '', text = '']] of notes.entries()) {
     const isContinued = isCut && author === '' && work === '' && !QUOTED_START.test(text);
     if (isContinued) citations.at(-1)?.paragraphs.push(readPieces(text));
-    else citations.push({ author, work, paragraphs: [readPieces(text)] });
+    else citations.push({ author, work, paragraphs: [readPieces(text)], rank });
     isCut = CUT_END.test(text);
   }
   return citations;

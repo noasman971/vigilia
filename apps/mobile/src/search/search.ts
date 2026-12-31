@@ -7,6 +7,7 @@
 import type { CalendarData, SqlRow } from '@vigilia/content-reader';
 import { TITLE_SECTIONS, type FormularyDates } from './date-of-file.ts';
 import { createExcerpt, highlightTitle } from './excerpt.ts';
+import { readFileTitle } from './file-title.ts';
 import { normalizeForMatch } from './fold.ts';
 import { searchOrdinary, type OrdinaryAnswers, type OrdinaryIndex } from './ordinary.ts';
 import type { SearchQuery } from './query.ts';
@@ -100,14 +101,6 @@ async function readContents(database: SearchDatabase, answers: readonly Answer[]
   return new Map(rows.map((row) => [Number(row.id), String(row.content)]));
 }
 
-/** Titre latin d'un fichier : [Officium], sinon le premier champ de [Rank]. */
-function readTitle(data: CalendarData, { domain, file }: Candidate): string | null {
-  const sections = data.headers.get(`${domain}:${file}`)?.sections;
-  const rank = sections?.get('Rank')?.[0]?.text.split(';;')[0];
-  const title = (sections?.get('Officium')?.[0]?.text ?? rank ?? '').trim();
-  return title === '' ? null : title;
-}
-
 /** Résultat à montrer, ou `null` si les mots cherchés ne sont que dans une marque du texte. */
 function createResult(
   candidate: Candidate,
@@ -115,7 +108,7 @@ function createResult(
   query: SearchQuery,
   data: CalendarData,
 ): TextResult | null {
-  const title = readTitle(data, candidate);
+  const title = readFileTitle(data, candidate);
   const excerpt =
     candidate.kind === 'title' ? highlightTitle(title ?? '', query) : createExcerpt(content, query);
   return excerpt === null ? null : { ...candidate, title, excerpt };

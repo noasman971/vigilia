@@ -124,6 +124,41 @@ describe('deux bases', () => {
   });
 });
 
+describe('les renvois d’un livre à la Bible', () => {
+  const REFERENCE = 'Un mot de fantaisie (Gen. I, 1).';
+  beforeEach(() => {
+    write('livre-phare', {
+      parts: { books: { phare: {} } },
+      documents: {
+        'book/phare': { parts: [{ title: '', chapters: [{ id: '1', title: '' }] }] },
+        'book/phare/1': { lines: [REFERENCE] },
+      },
+    });
+    write('prieres', { ...makeBible(), parts: { devotions: { prayers: ['Prière'] } } });
+  });
+  /** Un verset, pour que la référence soit dans la Bible. */
+  const makeBible = () => ({
+    bible: {
+      ...{ id: 'une', position: 1, name: 'Bible Une', detail: 'Français', language: 'fr' },
+      ...{ psalmNumbering: 'vulgate', credit: '' },
+    },
+    verses: { bible: 'une', book: 'gn', chapters: { 1: { 1: 'Verset.' } } },
+  });
+  const listLinks = (kind: LibraryKind) =>
+    read(assemble(kind).books).names.filter((name) => name.startsWith('links/'));
+
+  test('ils entrent avec le livre', () => {
+    expect(listLinks('public')).toEqual(['links/bible/gn/1', 'links/book/phare/1']);
+    expect(lines).toContain('Il manque la base de contenu (npm run contenu) : pas de renvois vers la messe.');
+  });
+
+  test('un livre sans droit de publication n’a aucun renvoi dans la version publique', () => {
+    setSource('livre-phare', 'a_clarifier');
+    expect(listLinks('public')).toEqual([]);
+    expect(listLinks('private')).toHaveLength(2);
+  });
+});
+
 describe('chaque texte dans sa base : l’app ne cherche un livre que dans la sienne', () => {
   test.each([
     ['un livre donné par une autre source', 'prieres', makeBookFile('perdu'), /prieres : « books?.*livres/],
@@ -170,6 +205,28 @@ describe('« npm run verifier-droits » contrôle aussi les livres', () => {
   test('telle que construite : aucun problème, et leur nombre', () => {
     expect(listProblems()).toEqual([]);
     expect(verifyRights(paths.repositoryRoot).publicBooks).toMatchObject({ documentCount: 5 });
+  });
+
+  test.each([
+    [
+      'une phrase dans une table de renvois',
+      ['links/catena/mt/5', { '3/0': 'Une phrase entière.' }],
+      'n’a que des adresses',
+    ],
+    ['un renvoi vers un livre absent', ['links/catena/mt/5', { '3/0': 'barque/1.2' }], '« barque »'],
+    [
+      'une citation d’un livre absent',
+      ['links/bible/mt/5', { comments: [], citations: [['barque', '1', 0, 0, 3, 3]] }],
+      '« barque »',
+    ],
+  ] as const)('%s est refusé', (_, [name, content], words) => {
+    const database = new DatabaseSync(paths.publicBooks);
+    database.prepare('INSERT INTO documents VALUES (?, ?)').run(name, JSON.stringify(content));
+    database.close();
+    const [problem = '', ...others] = listProblems();
+    expect(problem.replace("n'a", 'n’a')).toContain(words);
+    expect(problem).toContain(name);
+    expect(others).toEqual([]);
   });
 
   test('un droit retiré après la construction : il nomme la base des livres', () => {

@@ -1,3 +1,4 @@
+import type { WrittenReference } from '@vigilia/content-schema';
 import { useState } from 'react';
 import { StyleSheet, Text, View, type TextLayoutEvent, type TextStyle } from 'react-native';
 import type { TextSpan } from '../../books/book-passages';
@@ -23,16 +24,17 @@ type BookTextProps = {
   readonly noted?: readonly number[];
   /** Sans lui, rien ne se touche. */
   readonly onToggle?: (sentence: TextSpan) => void;
+  readonly onOpenLink?: (link: WrittenReference) => void;
   readonly style?: TextStyle;
 };
 
 const NO_PLACES: readonly number[] = [];
 
 /**
- * Alinéa d'un livre. Chaque phrase se choisit ; un mot cherché porte le souligné d'une phrase choisie. `suppressHighlighting` : sans
+ * Alinéa d'un livre. Chaque phrase se choisit ; une référence à la Bible s'ouvre ; un mot cherché porte le souligné d'une phrase choisie. `suppressHighlighting` : sans
  * lui, iOS couvre de gris le texte sous le doigt.
  */
-export function BookText({ pieces, chosen, noted = NO_PLACES, onToggle, style }: BookTextProps) {
+export function BookText({ pieces, chosen, noted = NO_PLACES, onToggle, onOpenLink, style }: BookTextProps) {
   const metrics = usePrayerMetrics();
   const { colors } = useAppTheme();
   const [tops, setTops] = useState<readonly number[]>([]);
@@ -55,7 +57,7 @@ export function BookText({ pieces, chosen, noted = NO_PLACES, onToggle, style }:
         ]}
       >
         {pieces.map((piece, index) => (
-          <Piece key={index} piece={piece} chosen={chosen} onToggle={onToggle} />
+          <Piece key={index} {...{ piece, chosen, onToggle, onOpenLink }} />
         ))}
       </Text>
       {noted.length > 0 &&
@@ -68,9 +70,19 @@ export function BookText({ pieces, chosen, noted = NO_PLACES, onToggle, style }:
   );
 }
 
-type PieceProps = Pick<BookTextProps, 'chosen' | 'onToggle'> & { readonly piece: BookPiece };
+type PieceProps = Pick<BookTextProps, 'chosen' | 'onToggle' | 'onOpenLink'> & { readonly piece: BookPiece };
 
-function Piece({ piece: { run, sentence, color }, chosen, onToggle }: PieceProps) {
+/** Ce qu'un appui fait : ouvrir la référence, sinon choisir la phrase. */
+function selectPress({ piece: { sentence, link }, onToggle, onOpenLink }: PieceProps) {
+  if (link !== null && onOpenLink !== undefined) return () => onOpenLink(link);
+  return sentence === null || onToggle === undefined ? undefined : () => onToggle(sentence);
+}
+
+function Piece(props: PieceProps) {
+  const {
+    piece: { run, sentence, color },
+    chosen,
+  } = props;
   const metrics = usePrayerMetrics();
   const { name: theme, colors } = useAppTheme();
   const isChosen = sentence !== null && chosen.has(formatSpan(sentence));
@@ -79,7 +91,7 @@ function Piece({ piece: { run, sentence, color }, chosen, onToggle }: PieceProps
     <Text
       allowFontScaling={false}
       suppressHighlighting
-      onPress={sentence === null || onToggle === undefined ? undefined : () => onToggle(sentence)}
+      onPress={selectPress(props)}
       style={[
         createRunStyle({ ...run, tone }, metrics, colors),
         (isChosen || run.isFound === true) && describeChosen(colors),

@@ -2,6 +2,7 @@
  * Adresses de la Bible. `/bible?livre=jn&chapitre=1&verset=14&version=fillion` : les numéros sont ceux de cette version,
  * ou ceux de la Vulgate si l'adresse n'en nomme pas. `/bible?psaume=109&verset=3` : un psaume, toujours à la Vulgate.
  * `/bible/note?livre=jn&chapitre=1&versets=14,15&version=fillion` : la note de ces versets.
+ * `/bible/messes?livre=jn&chapitre=1&version=fillion` : les messes où ce chapitre est lu. `/bible/peres?…` : les livres qui le citent.
  * `/bible/introduction?livre=jn&auteur=fillion&partie=ev` : l'introduction d'un livre, ou d'une partie de la Bible.
  */
 import type { Commentator } from '../../companion/diary.ts';
@@ -65,10 +66,34 @@ export const describePassage = ({ bible, book, chapter }: ChapterPlace, verse: n
   appel: undefined,
 });
 
+const makeCall = (): string => Date.now().toString(36);
+
 /** Lien vers un passage, depuis une liste. Chaque appui en fait un nouveau (`appel`). */
 export const linkToPassage = (place: ChapterPlace, verse: number | null) => ({
   pathname: '/bible' as const,
-  params: { ...describePassage(place, verse), appel: Date.now().toString(36) },
+  params: { ...describePassage(place, verse), appel: makeCall() },
+});
+
+/** Passage aux numéros de la Vulgate, ceux du missel et des vieux livres : la Bible ouverte le trouve aux siens. */
+export const linkToVulgate = (book: BookId, chapter: number, verse: number | null) => ({
+  pathname: '/bible' as const,
+  params: { ...describePassage({ bible: '', book, chapter }, verse), version: undefined, appel: makeCall() },
+});
+
+const describeChapter = ({ bible, book, chapter }: ChapterPlace) => ({
+  livre: book,
+  chapitre: String(chapter),
+  version: bible,
+});
+
+export const linkToChapterMasses = (place: ChapterPlace) => ({
+  pathname: '/bible/messes' as const,
+  params: describeChapter(place),
+});
+
+export const linkToChapterFathers = (place: ChapterPlace) => ({
+  pathname: '/bible/peres' as const,
+  params: describeChapter(place),
 });
 
 /** Paramètres d'une introduction. Sans `auteur`, celle du commentateur choisi. */

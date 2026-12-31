@@ -20,3 +20,7 @@ export type { ResolvedText, TokenResolver } from './resolve-tokens.ts';
 export { splitInline } from './split-inline.ts';
 export type { InlineOptions } from './split-inline.ts';
 export { isCrossedWord, MISSING_TEXT_WORDS, spokenTextOf } from './spoken-text.ts';
+export { findBibleBook } from './scripture/bible-names.ts';
+export type { BibleBookKey } from './scripture/bible-names.ts';
+export { readReferences, readRoman } from './scripture/read-references.ts';
+export type { ReadReferences, ScriptureReference, UnreadReference } from './scripture/read-references.ts';

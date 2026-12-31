@@ -5,7 +5,8 @@ import type { Commentator } from '../../companion/diary';
 import type { CommentaryNote } from '../../companion/texts';
 import { changeDiary, useDiary } from '../../companion/use-diary';
 import type { BibleId, Book, BookId } from '../../library/library-types';
-import { useLibrary } from '../../library/library-context';
+import { useBookLibrary, useLibrary } from '../../library/library-context';
+import { readCatenaLinks } from '../../links/link-tables';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { BottomSheet } from '../../ui/bottom-sheet';
@@ -102,6 +103,7 @@ export function CommentarySheet(props: CommentarySheetProps) {
         verses={verses}
         onChoose={choose}
         onShow={show}
+        onClose={onClose}
       />
       <IntroductionRow book={book} commentator={commentator} onClose={onClose} />
     </BottomSheet>
@@ -117,6 +119,7 @@ type PassageCommentProps = Pick<CommentarySheetProps, 'book' | 'verses'> & {
   readonly notes: readonly CommentaryNote[] | null;
   readonly onChoose: (commentator: Commentator) => void;
   readonly onShow: (verse: number) => void;
+  readonly onClose: () => void;
 };
 
 /** En tête de la feuille : ce que ce commentateur explique ici, ou pourquoi il n'y a rien. */
@@ -128,7 +131,7 @@ function describeNotes({ commentator, chapter, passage, notes }: PassageCommentP
 
 /** Contenu de la feuille, monté seulement quand elle est ouverte. */
 function PassageComment(props: PassageCommentProps) {
-  const { book, chapter, commentator, passage, notes, verses, onChoose, onShow } = props;
+  const { book, chapter, commentator, passage, notes, verses, onChoose, onShow, onClose } = props;
   const library = useLibrary();
   const { margins } = useAppTheme();
   const offered = useMemo(() => listCommentators(library, book.id), [library, book.id]);
@@ -150,12 +153,40 @@ function PassageComment(props: PassageCommentProps) {
       {notes !== null &&
         chapter !== null &&
         (commentator === 'peres' ? (
-          <FathersCards key={`citations ${passage.first}`} notes={notes} />
+          <CatenaCards key={`citations ${passage.first}`} {...{ book, chapter, passage, notes, onClose }} />
         ) : (
           <Explanation book={book} chapter={chapter} commentator={commentator} notes={notes} />
         ))}
       <Neighbours passage={passage} onShow={onShow} />
     </View>
+  );
+}
+
+type CatenaCardsProps = Pick<PassageCommentProps, 'book' | 'passage' | 'onClose'> & {
+  readonly chapter: number;
+  readonly notes: readonly CommentaryNote[];
+};
+
+/** Extraits de la Chaîne d'or. Quand l'un nomme une œuvre que l'app a, son nom l'ouvre. */
+function CatenaCards({ book, chapter, passage, notes, onClose }: CatenaCardsProps) {
+  const router = useRouter();
+  const library = useBookLibrary();
+  const links = useMemo(() => readCatenaLinks(library, book.id, chapter), [library, book.id, chapter]);
+  const open = (work: string) => {
+    const [livre = '', chapitre] = work.split('/');
+    onClose();
+    router.navigate(
+      chapitre === undefined
+        ? { pathname: '/livre/[livre]', params: { livre } }
+        : { pathname: '/livre/[livre]/[chapitre]', params: { livre, chapitre } },
+    );
+  };
+  return (
+    <FathersCards
+      notes={notes}
+      findWork={(rank) => links?.[`${passage.at ?? ''}/${rank}`]}
+      onOpenWork={open}
+    />
   );
 }
 

@@ -7,6 +7,8 @@
  *
  * Deux bases, au même schéma : les livres à lire (`isBook`) ont la leur. En ajouter un ne réinstalle pas les Bibles.
  *
+ * La base des livres reçoit aussi les tables de renvois (`links/…`, src/links) : des adresses, calculées ici.
+ *
  * Ne télécharge rien. Ne change aucun mot ; des annuaires d'églises seuls, ôte les adresses électroniques (church-emails.ts).
  */
 import type { DatabaseSync } from 'node:sqlite';
@@ -14,6 +16,9 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { isPublishableRightsStatus, type TextSource } from '@vigilia/content-schema';
 import type { ContentPaths } from '../paths.ts';
+import { createBibleIndex } from '../links/bible-index.ts';
+import { buildLinks, describeReferences } from '../links/build-links.ts';
+import { listMassReadings } from '../links/mass-readings.ts';
 import { loadTextSources } from '../text-sources.ts';
 import { removeChurchEmails } from './church-emails.ts';
 import {
@@ -222,6 +227,8 @@ type BasePlan = {
   readonly path: string;
   readonly pageSize: number;
   readonly entered: readonly EnteredSource[];
+  /** Tables calculées, en plus des textes. */
+  readonly computed: readonly (readonly [name: string, content: object])[];
   /** Dernier contrôle, une fois la base écrite. */
   readonly check: (database: DatabaseSync) => void;
 };
@@ -252,7 +259,7 @@ function assertRightBase({ id, files }: EnteredSource, isBook: boolean): void {
 /** Écrit une base, et le dit. */
 function writeBase(
   { kind, report }: LibraryAssembly,
-  { name, path, pageSize, entered, check }: BasePlan,
+  { name, path, pageSize, entered, computed, check }: BasePlan,
 ): void {
   const bibles = collectBibles(entered);
   const { documents, claims } = collectDocuments(entered);
@@ -263,7 +270,7 @@ function writeBase(
     insertBibles(database, bibles);
     insertBooks(database, books);
     verseCounts = insertVerses(database, listBooks(entered, bibles, new Set(books.map(({ id }) => id))));
-    insertDocuments(database, [...documents, [SOURCES_DOCUMENT, sources]]);
+    insertDocuments(database, [...documents, ...computed, [SOURCES_DOCUMENT, sources]]);
   };
   const checkAll = (database: DatabaseSync) => {
     for (const { id } of bibles) {
@@ -275,6 +282,25 @@ function writeBase(
   };
   writeLibraryFile({ path, kind, pageSize, fill, check: checkAll });
   report(describeTotals(name, kind, entered, documents.length));
+}
+
+/** Tables de renvois entre la Bible, la messe, les livres et la Chaîne d'or, et leur compte rendu. */
+function computeLinks(
+  { paths, report }: LibraryAssembly,
+  library: readonly EnteredSource[],
+  books: readonly EnteredSource[],
+): BasePlan['computed'] {
+  const hasContent = existsSync(paths.publicDatabase);
+  if (!hasContent) report('Il manque la base de contenu (npm run contenu) : pas de renvois vers la messe.');
+  const { documents, counts, catena } = buildLinks({
+    books: new Map(collectDocuments(books).documents),
+    library: new Map(collectDocuments(library).documents),
+    bible: createBibleIndex(library.flatMap(({ files }) => files)),
+    mass: hasContent ? listMassReadings(paths.publicDatabase) : new Map(),
+  });
+  for (const line of counts.map(describeReferences)) if (line !== null) report(line);
+  report(`Renvois : ${documents.length} tables ; ${catena} extraits de la Chaîne d'or reliés à leur œuvre.`);
+  return documents;
 }
 
 /** Chemins des deux bases écrites. */
@@ -296,16 +322,19 @@ export function assembleLibrary(assembly: LibraryAssembly): AssembledLibrary {
   }
   const bookIds = new Set(catalogue.filter(({ isBook }) => isBook).map(({ id }) => id));
   for (const source of entered) assertRightBase(source, bookIds.has(source.id));
+  const libraryTexts = entered.filter(({ id }) => !bookIds.has(id));
+  const bookTexts = entered.filter(({ id }) => bookIds.has(id));
   const isPrivate = kind === 'private';
   const library: BasePlan = {
     ...{ name: 'Bibliothèque', path: isPrivate ? paths.privateLibrary : paths.publicLibrary },
-    ...{ pageSize: LIBRARY_PAGE_SIZE, entered: entered.filter(({ id }) => !bookIds.has(id)), check },
+    ...{ pageSize: LIBRARY_PAGE_SIZE, entered: libraryTexts, computed: [], check },
   };
   const books: BasePlan = {
     ...{ name: 'Livres', path: isPrivate ? paths.privateBooks : paths.publicBooks },
     ...{
       pageSize: BOOKS_PAGE_SIZE,
-      entered: entered.filter(({ id }) => bookIds.has(id)),
+      entered: bookTexts,
+      computed: computeLinks(assembly, libraryTexts, bookTexts),
       check: () => undefined,
     },
   };

@@ -1,4 +1,4 @@
-import type { BookDocument, BookLine } from '@vigilia/content-schema';
+import type { BookDocument, BookLine, CommentedPassage, WrittenReference } from '@vigilia/content-schema';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
@@ -24,6 +24,7 @@ import {
   type FoundChapter,
 } from '../../books/book-texts';
 import { useBookLibrary } from '../../library/library-context';
+import { readBookLinks } from '../../links/link-tables';
 import { PageTabs } from '../../navigation/page-tabs';
 import { useGoBack } from '../../navigation/use-go-back';
 import { useSettings } from '../../preferences/settings-context';
@@ -36,6 +37,8 @@ import { PageHeader } from '../../ui/page';
 import { RoundButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { Screen } from '../../ui/screen';
+import { Touchable } from '../../ui/touchable';
+import { linkToVulgate } from '../bible/bible-address';
 import { BookLines } from './book-lines';
 import {
   digestChapter,
@@ -121,6 +124,19 @@ function useChapterMarks(place: EditedChapter) {
   };
 }
 
+const NO_REFERENCE: readonly WrittenReference[] = [];
+
+/** Références à la Bible de ce chapitre, et le passage qu'il commente. */
+function useChapterReferences(book: string, chapter: string) {
+  const router = useRouter();
+  const links = readBookLinks(useBookLibrary(), book, chapter);
+  const open = useCallback(
+    ([, , , place, number, verse]: WrittenReference) => router.dismissTo(linkToVulgate(place, number, verse)),
+    [router],
+  );
+  return { references: links?.references ?? NO_REFERENCE, comments: links?.comments ?? null, open };
+}
+
 /** À monter de neuf pour chaque chapitre : la page repart de sa place, sans phrase choisie. */
 function ChapterPage(props: ChapterPageProps) {
   const { id, book, chapter, lines, found, credit, asked, isFromList, onOpenSettings } = props;
@@ -133,6 +149,7 @@ function ChapterPage(props: ChapterPageProps) {
   });
   const here = useMemo(() => ({ book: id, chapter, edition: digestChapter(lines) }), [id, chapter, lines]);
   const marks = useChapterMarks(here);
+  const links = useChapterReferences(id, chapter);
   const page = useRef<ScrollViewInstance>(null);
   useLayoutEffect(() => places.attach(page.current), [places]);
   return (
@@ -158,7 +175,7 @@ function ChapterPage(props: ChapterPageProps) {
           showsVerticalScrollIndicator={false}
         >
           {found.entry.title !== '' && !repeatsPartName(found.part, found.entry) && (
-            <ChapterTitle title={found.entry.title} />
+            <ChapterTitle title={found.entry.title} comments={links.comments} />
           )}
           <BookLines
             {...{ lines, places }}
@@ -167,6 +184,8 @@ function ChapterPage(props: ChapterPageProps) {
             highlights={marks.highlights}
             notes={marks.notes}
             onToggle={marks.toggle}
+            references={links.references}
+            onOpenLink={links.open}
           />
           <Neighbours
             book={book}
@@ -242,8 +261,32 @@ function ChapterHeader({ title, onBack, children }: ChapterHeaderProps) {
   );
 }
 
+type ChapterTitleProps = {
+  readonly title: string;
+  /** Passage de la Bible que ce titre donne : il l'ouvre. */
+  readonly comments: CommentedPassage | null;
+};
+
+/** Titre du chapitre. Souligné, il ouvre le passage que le chapitre commente. */
+function ChapterTitle({ title, comments }: ChapterTitleProps) {
+  const router = useRouter();
+  if (comments === null) return <TitleText title={title} />;
+  const [chapter, verse] = comments.from;
+  return (
+    <Touchable
+      accessibilityLabel={title}
+      accessibilityHint="Ouvre ce passage dans la Bible"
+      onPress={() => router.dismissTo(linkToVulgate(comments.book, chapter, verse))}
+    >
+      <TitleText title={title} isLink />
+    </Touchable>
+  );
+}
+
+type TitleTextProps = { readonly title: string; readonly isLink?: boolean };
+
 /** Un titre long comme un résumé se lit en petit, aligné à gauche : en grand, il remplirait l'écran. */
-function ChapterTitle({ title }: { readonly title: string }) {
+function TitleText({ title, isLink = false }: TitleTextProps) {
   if (isSummaryTitle(title)) {
     return (
       <AppText
@@ -258,7 +301,7 @@ function ChapterTitle({ title }: { readonly title: string }) {
     );
   }
   return (
-    <AppText type="mass" heading style={styles.title}>
+    <AppText type="mass" heading style={[styles.title, isLink && styles.link]}>
       {title}
     </AppText>
   );
@@ -298,5 +341,6 @@ const styles = StyleSheet.create({
     paddingBottom: SPACE[5],
   },
   summary: { textAlign: 'left' },
+  link: { textDecorationLine: 'underline' },
   buttons: { flexDirection: 'row', justifyContent: 'flex-end' },
 });

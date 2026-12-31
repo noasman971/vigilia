@@ -1,4 +1,5 @@
 /** Alinéa coupé en morceaux à dessiner : chaque phrase se touche, et porte sa couleur. Aucun mot ne change. Pur. */
+import type { WrittenReference } from '@vigilia/content-schema';
 import { joinRuns, sliceRuns } from '../prayer-text/line-breaker.ts';
 import type { TextSpan } from './book-passages.ts';
 import type { BookRun } from './book-text-runs.ts';
@@ -10,6 +11,8 @@ export type LinePiece<Color> = {
   /** Phrase dont il est ; `null` : un numéro, qui ne se choisit pas. */
   readonly sentence: TextSpan | null;
   readonly color: Color | null;
+  /** Référence à la Bible dont il est ; `null` : aucune. */
+  readonly link: WrittenReference | null;
 };
 
 type Stretch<Color> = Omit<LinePiece<Color>, 'run'> & { readonly start: number; readonly end: number };
@@ -23,14 +26,17 @@ function findSentence(sentences: readonly TextSpan[], place: number, text: strin
 
 /**
  * @param painted Passages surlignés de cet alinéa, le plus récent d'abord.
+ * @param links Références à la Bible écrites dans cet alinéa : elles prennent l'encre des références de la messe.
  */
 export function buildLinePieces<Color>(
   runs: readonly BookRun[],
   sentences: readonly TextSpan[],
   painted: readonly PaintedSpan<Color>[],
+  links: readonly WrittenReference[] = [],
 ): readonly LinePiece<Color>[] {
   const text = joinRuns(runs);
-  const edges = [...sentences, ...painted].flatMap(({ start, end }) => [start, end]);
+  const linked = links.map(([, start, end]) => ({ start, end }));
+  const edges = [...sentences, ...painted, ...linked].flatMap(({ start, end }) => [start, end]);
   const cuts = [...new Set([0, ...edges, text.length])]
     .filter((place) => place <= text.length)
     .sort((one, other) => one - other);
@@ -39,10 +45,15 @@ export function buildLinePieces<Color>(
     const sentence = findSentence(sentences, start, text);
     const isGap = /^\s*$/u.test(text.slice(start, end));
     const color = painted.find((span) => span.start <= start && span.end > start)?.color ?? null;
-    return [...known, { start, end, sentence, color: isGap ? (known.at(-1)?.color ?? null) : color }];
+    const link = links.find(([, from, to]) => from <= start && to > start) ?? null;
+    const shown = isGap ? (known.at(-1)?.color ?? null) : color;
+    return [...known, { start, end, sentence, color: shown, link }];
   }, []);
-  return stretches.flatMap(({ start, end, sentence, color }) =>
-    sliceRuns(runs, start, end).map((run) => ({ run, sentence, color })),
+  return stretches.flatMap(({ start, end, sentence, color, link }) =>
+    sliceRuns(runs, start, end).map((run) => ({
+      run: link === null ? run : { ...run, tone: 'rubric' as const },
+      ...{ sentence, color, link },
+    })),
   );
 }
 

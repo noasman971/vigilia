@@ -152,6 +152,8 @@ src/library/ : useLibrary()             Bible, messe, prières, chapelets, égli
 mêmes contrôles, écrite par la même commande. Un livre ajouté ne réinstalle donc pas les Bibles. Raisons et mesures :
 [livres.md](livres.md), « Une base à part ».
 La recherche y lit sans index : les règles des mots (`search/word-match.ts`) et les tranches (`search/use-sliced-search.ts`) servent à la Bible et aux livres.
+Elle a aussi les tables de renvois entre la Bible, la messe, les livres et la Chaîne d'or (`links/…`) : des adresses, calculées à la construction
+(`content-builder/src/links/`), lues par `src/links/` et montrées par `src/screens/links/` ([livres.md](livres.md), « Renvois »).
 
 **Dix sources seulement sont dans le dépôt** (ADR 0016, notes du 28 et du 29 décembre 2026) : les Bibles Fillion, Crampon (1894) et
 Glaire, les deux parts de la Chaîne d'or, les méditations du chapelet, les explications de la messe par Dom Guéranger et le français de la messe, de trois vieux livres. Le propriétaire les admet une par une (`isVersioned`, `library-sources.ts`) ; des autres, le dépôt n'a que les fiches.

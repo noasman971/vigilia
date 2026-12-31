@@ -1,4 +1,4 @@
-import type { BookLine } from '@vigilia/content-schema';
+import type { BookLine, WrittenReference } from '@vigilia/content-schema';
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useAccessibilityFlag } from '../../accessibility/use-accessibility-flag';
@@ -29,6 +29,9 @@ type BookLinesProps = {
   readonly highlights: readonly BookHighlight[];
   readonly notes: readonly BookNote[];
   readonly onToggle: (sentence: TextSpan) => void;
+  /** Références à la Bible écrites dans ce chapitre. */
+  readonly references: readonly WrittenReference[];
+  readonly onOpenLink: (link: WrittenReference) => void;
 };
 
 /** Range par alinéa : un surlignage nouveau ne refait que le sien. */
@@ -38,14 +41,26 @@ function groupByLine<Span extends TextSpan>(spans: readonly Span[]): ReadonlyMap
   return lines;
 }
 
+function groupReferences(
+  references: readonly WrittenReference[],
+): ReadonlyMap<number, readonly WrittenReference[]> {
+  const lines = new Map<number, WrittenReference[]>();
+  for (const reference of references) {
+    lines.set(reference[0], [...(lines.get(reference[0]) ?? []), reference]);
+  }
+  return lines;
+}
+
 /** Texte d'un chapitre : la taille du réglage, et des lignes jamais trop longues. */
 export function BookLines(props: BookLinesProps) {
   const { lines, places, found = null, chosen, highlights, notes, onToggle } = props;
+  const { references, onOpenLink } = props;
   const { settings } = useSettings();
   const { shape } = useAppTheme();
   const isSpoken = useAccessibilityFlag('screenReaderChanged', false);
   const painted = useMemo(() => groupByLine(highlights), [highlights]);
   const noted = useMemo(() => groupByLine(notes.flatMap(({ spans }) => spans)), [notes]);
+  const linked = useMemo(() => groupReferences(references), [references]);
   const longest = resolvePrayerSize(shape, settings.prayerSize) * LONGEST_LINE;
   const width = Math.min(shape.width - 2 * SIDE, longest);
   const listChosen = (line: number) => [...chosen].filter((key) => key.startsWith(`${line}.`)).join();
@@ -59,7 +74,8 @@ export function BookLines(props: BookLinesProps) {
         {lines.map((line, index) => (
           <BookLineView
             key={index}
-            {...{ line, index, places, isSpoken, onToggle }}
+            {...{ line, index, places, isSpoken, onToggle, onOpenLink }}
+            links={linked.get(index) ?? NONE}
             words={found?.line === index ? found.words : NO_WORDS}
             chosen={listChosen(index)}
             highlights={painted.get(index) ?? NONE}

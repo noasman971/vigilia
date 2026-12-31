@@ -1,5 +1,5 @@
-import type { BookLine } from '@vigilia/content-schema';
-import { memo, useMemo } from 'react';
+import type { BookLine, WrittenReference } from '@vigilia/content-schema';
+import { Fragment, memo, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { describeLine } from '../../books/book-line-runs';
 import { formatSpan, listLineSentences, type TextSpan } from '../../books/book-passages';
@@ -11,6 +11,8 @@ import { joinRuns } from '../../prayer-text/line-breaker';
 import { RunText } from '../../prayer-text/run-text';
 import { useAppTheme } from '../../theme/app-theme';
 import { TARGET } from '../../theme/tokens';
+import { FONT } from '../../theme/typography';
+import { AppText } from '../../ui/app-text';
 import { Touchable } from '../../ui/touchable';
 import { HIGHLIGHT_NAMES } from '../bible/highlight-paint';
 import type { BookHighlight } from './book-notes';
@@ -32,17 +34,21 @@ export type BookLineProps = {
   /** Vrai avec un lecteur d'écran : chaque phrase a sa ligne, sinon elle ne s'y touche pas. */
   readonly isSpoken: boolean;
   readonly onToggle: (sentence: TextSpan) => void;
+  /** Références à la Bible écrites dans cet alinéa. */
+  readonly links: readonly WrittenReference[];
+  readonly onOpenLink: (link: WrittenReference) => void;
 };
 
 /** Un alinéa, une ligne au milieu, ou une phrase de Vigilia. */
 export const BookLineView = memo(function BookLineView(props: BookLineProps) {
   const { line, index, places, words, chosen, highlights, noted, isSpoken, onToggle } = props;
+  const { links, onOpenLink } = props;
   const { name: theme } = useAppTheme();
   const { size } = usePrayerMetrics();
   const { isCentered, runs } = describeLine(line);
   const sentences = useMemo(() => listLineSentences(line, index), [line, index]);
   const chosenKeys = useMemo(() => new Set(chosen.split(',')), [chosen]);
-  const pieces = buildLinePieces(markFoundRuns(runs, words), sentences, highlights);
+  const pieces = buildLinePieces(markFoundRuns(runs, words), sentences, highlights, links);
   const style = isCentered ? styles.centered : undefined;
   return (
     <View
@@ -53,12 +59,12 @@ export const BookLineView = memo(function BookLineView(props: BookLineProps) {
       {sentences.length === 0 ? (
         <RunText key={theme} runs={runs} style={style} />
       ) : isSpoken ? (
-        <SpokenSentences {...{ pieces, noted, style, onToggle }} chosen={chosenKeys} />
+        <SpokenSentences {...{ pieces, noted, style, onToggle, onOpenLink }} chosen={chosenKeys} />
       ) : (
         <BookText
           // Repeint à sa place, un texte se coupe à sa boîte : une vue neuve (voir `AppText`).
           key={`${theme} ${chosen} ${highlights.map(({ id, color }) => id + color).join()}`}
-          {...{ pieces, style, onToggle }}
+          {...{ pieces, style, onToggle, onOpenLink }}
           chosen={chosenKeys}
           noted={noted.map(({ start }) => start)}
         />
@@ -67,7 +73,7 @@ export const BookLineView = memo(function BookLineView(props: BookLineProps) {
   );
 });
 
-type SpokenSentencesProps = Pick<BookLineProps, 'noted' | 'onToggle'> & {
+type SpokenSentencesProps = Pick<BookLineProps, 'noted' | 'onToggle' | 'onOpenLink'> & {
   readonly pieces: readonly BookPiece[];
   readonly chosen: ReadonlySet<string>;
   readonly style: { readonly textAlign: 'center' } | undefined;
@@ -86,7 +92,8 @@ function groupPieces(pieces: readonly BookPiece[]): readonly (readonly BookPiece
 }
 
 /** Les phrases d'un alinéa, l'une sous l'autre, comme les versets de la Bible avec un lecteur d'écran. */
-function SpokenSentences({ pieces, chosen, noted, style, onToggle }: SpokenSentencesProps) {
+function SpokenSentences(props: SpokenSentencesProps) {
+  const { pieces, chosen, noted, style, onToggle, onOpenLink } = props;
   return groupPieces(pieces).map((group) => {
     const { sentence = null, color = null } = group.at(-1) ?? {};
     if (sentence === null) return null;
@@ -96,14 +103,37 @@ function SpokenSentences({ pieces, chosen, noted, style, onToggle }: SpokenSente
     const text = joinRuns(group.map(({ run }) => run));
     const key = formatSpan(sentence);
     return (
+      <Fragment key={key}>
+        <Touchable
+          accessibilityLabel={spoken === '' ? text : `${spoken} : ${text}`}
+          accessibilityState={{ selected: chosen.has(key) }}
+          onPress={() => onToggle(sentence)}
+          style={styles.sentence}
+        >
+          <BookText pieces={group} chosen={chosen} noted={hasNote ? [0] : undefined} style={style} />
+        </Touchable>
+        <SpokenLinks pieces={group} onOpenLink={onOpenLink} />
+      </Fragment>
+    );
+  });
+}
+
+/** Références d'une phrase, chacune sur sa ligne : dans la phrase, un lecteur d'écran ne les atteint pas. */
+function SpokenLinks({ pieces, onOpenLink }: Pick<SpokenSentencesProps, 'pieces' | 'onOpenLink'>) {
+  const links = [...new Set(pieces.map(({ link }) => link))].filter((link) => link !== null);
+  return links.map((link) => {
+    const text = joinRuns(pieces.filter((piece) => piece.link === link).map(({ run }) => run));
+    return (
       <Touchable
-        key={key}
-        accessibilityLabel={spoken === '' ? text : `${spoken} : ${text}`}
-        accessibilityState={{ selected: chosen.has(key) }}
-        onPress={() => onToggle(sentence)}
+        key={link[1]}
+        accessibilityLabel={text}
+        accessibilityHint="Ouvre ce passage dans la Bible"
+        onPress={() => onOpenLink(link)}
         style={styles.sentence}
       >
-        <BookText pieces={group} chosen={chosen} noted={hasNote ? [0] : undefined} style={style} />
+        <AppText type="small" family={FONT.textItalic} tone="rubric">
+          {text}
+        </AppText>
       </Touchable>
     );
   });

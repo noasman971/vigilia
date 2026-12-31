@@ -1,6 +1,7 @@
 import type { JSX } from 'react';
 import { PrayerBlockView } from '../../prayer-text/prayer-block-view';
 import { OmissionLine, PageNote, PreviousVersionRow } from '../../reading/page-lines';
+import { MassReference } from '../links/mass-reference';
 import { CompanionBlockView } from './companion-block-view';
 import type { MassScreenBlock } from './mass-blocks';
 import { MassEngraving } from './mass-engraving';
@@ -30,6 +31,8 @@ export function renderMassBlock(block: MassScreenBlock): JSX.Element {
     case 'serverCue':
     case 'addedPrayer':
       return <CompanionBlockView block={block} />;
+    case 'reference':
+      return <MassReference block={block} />;
     default:
       return <PrayerBlockView block={block} />;
   }

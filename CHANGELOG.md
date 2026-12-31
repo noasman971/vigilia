@@ -22,6 +22,9 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Renvois entre la Bible, la messe et les livres des Pères** (31 décembre 2026) : sous un chapitre de la Bible, « Lu à la messe » et « Chez les Pères ». Une
+  référence écrite dans la messe ou dans un livre ouvre la Bible ; un livre qui commente l'évangile du jour se propose ; un extrait de la Chaîne d'or ouvre l'œuvre
+  qu'il nomme. Seulement ce qu'une source écrit (`docs/livres.md`).
 - **Signets, surlignages et notes dans les livres** (31 décembre 2026) : on touche une phrase, comme un verset de la Bible. Copie et partage disent l'auteur, le
   titre, le chapitre, le traducteur et la licence. « Mes versets » a un côté « Livres ». La sauvegarde les prend ; une ancienne se restaure toujours.
 - **Chercher dans les livres** (31 décembre 2026) : un titre, un auteur, un traducteur ou un mot, dans tous les livres ou dans celui qu'on lit. Le résultat
