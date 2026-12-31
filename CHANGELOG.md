@@ -25,7 +25,7 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **La lectio du jour** (30 décembre 2026) : prier chaque jour avec l'évangile de la messe, en cinq temps, de l'oraison à la résolution. Le
   plan de 260 jours reste, sous « Lire toute la Bible ». Dans l'app d'essai seulement : les méditations sont d'une IA et attendent un prêtre. La
   construction de la bibliothèque refuse une parole d'un Père qui n'est pas dans la *Chaîne d'or* mot pour mot (`docs/lectio-du-jour.md`).
-  `npm run contenu:lectio` dit, pour un mois, l'évangile de chaque jour et les méditations qui restent à écrire. Écrites jusqu'au 31 juillet 2027.
+  `npm run contenu:lectio` dit, pour un mois, l'évangile de chaque jour et les méditations qui restent à écrire. Écrites jusqu'au 31 août 2027.
 - **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905, le canon d'un paroissien de 1913 et
   le propre du *Missel des fidèles* de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3320 textes. Restent en
   latin saint Joseph au canon, ajouté en 1962, le *Communicántes* et le *Hanc ígitur* des grandes fêtes et de leurs octaves, et les fêtes
