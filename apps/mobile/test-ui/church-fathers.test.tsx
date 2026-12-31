@@ -91,14 +91,16 @@ it('« À propos » ouvre aussi la page du second site, quand un livre vient de 
   expect(open).toHaveBeenCalledWith('https://exemple.invalid/second');
 });
 
-it('une longue liste de fautes de copie dit leur nombre, et se déplie quand on le demande', async () => {
+it('une longue liste de fautes de copie se range par parties, qui se déplient quand on le demande', async () => {
   await openApp('/livre/discours/a-propos');
   expect(screen.getByRole('header', { name: 'Fautes de copie corrigées' })).toBeOnTheScreen();
   expect(screen.queryByText('« vagne 1 », corrigé en « vague 1 », page 1')).toBeNull();
-  await press('Les 45 corrections');
-  expect(screen.getByText('« vagne 1 », corrigé en « vague 1 », page 1')).toBeOnTheScreen();
-  expect(screen.getByText('« vagne 45 », corrigé en « vague 45 », page 45')).toBeOnTheScreen();
-  await press('Les 45 corrections');
+  await press('Corrections 1 à 200');
+  expect(screen.getByText('« vagne 200 », corrigé en « vague 200 », page 200')).toBeOnTheScreen();
+  expect(screen.queryByText('« vagne 201 », corrigé en « vague 201 », page 201')).toBeNull();
+  await press('Corrections 201 à 245');
+  expect(screen.getByText('« vagne 245 », corrigé en « vague 245 », page 245')).toBeOnTheScreen();
+  await press('Corrections 1 à 200');
   expect(screen.queryByText('« vagne 1 », corrigé en « vague 1 », page 1')).toBeNull();
 });
 
