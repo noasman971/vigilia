@@ -1,40 +1,92 @@
-import { StyleSheet, Text, type TextStyle } from 'react-native';
-import type { BookRun } from '../../books/book-text-runs';
+import { useState } from 'react';
+import { StyleSheet, Text, View, type TextLayoutEvent, type TextStyle } from 'react-native';
+import type { TextSpan } from '../../books/book-passages';
+import { formatSpan } from '../../books/book-passages';
+import { findScreenLine, type LinePiece } from '../../books/line-pieces';
 import { usePrayerMetrics } from '../../prayer-text/prayer-metrics';
 import { toStyleSize } from '../../prayer-text/prayer-size';
-import { createRunStyle, RunText } from '../../prayer-text/run-text';
+import { createRunStyle } from '../../prayer-text/run-text';
 import { RUN_STYLES } from '../../prayer-text/runs';
 import { useAppTheme } from '../../theme/app-theme';
-import { describeChosen } from '../bible/verse-line';
+import { Icon } from '../../ui/icon';
+import type { HighlightColor } from '../bible/bible-notes';
+import { describeWash, pickInkOnWash } from '../bible/highlight-paint';
+import { describeChosen, NOTE_ICON_SIZE } from '../bible/verse-line';
 
-type BookTextProps = { readonly runs: readonly BookRun[]; readonly style?: TextStyle };
+export type BookPiece = LinePiece<HighlightColor>;
 
-/** Alinéa d'un livre. Un mot cherché porte le souligné d'un verset choisi. */
-export function BookText({ runs, style }: BookTextProps) {
+type BookTextProps = {
+  readonly pieces: readonly BookPiece[];
+  /** Clés des phrases choisies (`formatSpan`). */
+  readonly chosen: ReadonlySet<string>;
+  /** Places où commence un passage noté : une plume se met en marge. */
+  readonly noted?: readonly number[];
+  /** Sans lui, rien ne se touche. */
+  readonly onToggle?: (sentence: TextSpan) => void;
+  readonly style?: TextStyle;
+};
+
+const NO_PLACES: readonly number[] = [];
+
+/**
+ * Alinéa d'un livre. Chaque phrase se choisit ; un mot cherché porte le souligné d'une phrase choisie. `suppressHighlighting` : sans
+ * lui, iOS couvre de gris le texte sous le doigt.
+ */
+export function BookText({ pieces, chosen, noted = NO_PLACES, onToggle, style }: BookTextProps) {
   const metrics = usePrayerMetrics();
   const { colors } = useAppTheme();
-  if (runs.every(({ isFound = false }) => !isFound)) return <RunText runs={runs} style={style} />;
+  const [tops, setTops] = useState<readonly number[]>([]);
+  const place = ({ nativeEvent: { lines } }: TextLayoutEvent) => {
+    const lengths = lines.map(({ text }) => text.length);
+    setTops([...new Set(noted.map((start) => lines[findScreenLine(start, lengths)]?.y ?? 0))]);
+  };
+  return (
+    <View>
+      <Text
+        textBreakStrategy="simple"
+        allowFontScaling={false}
+        android_hyphenationFrequency="none"
+        onTextLayout={noted.length === 0 ? undefined : place}
+        style={[
+          styles.text,
+          createRunStyle(RUN_STYLES.text, metrics, colors),
+          { lineHeight: toStyleSize(metrics.lineHeight, metrics) },
+          style,
+        ]}
+      >
+        {pieces.map((piece, index) => (
+          <Piece key={index} piece={piece} chosen={chosen} onToggle={onToggle} />
+        ))}
+      </Text>
+      {noted.length > 0 &&
+        tops.map((top) => (
+          <View key={top} pointerEvents="none" style={[styles.note, { top: top + metrics.size * 0.3 }]}>
+            <Icon name="pen" size={NOTE_ICON_SIZE} color={colors.rubric} />
+          </View>
+        ))}
+    </View>
+  );
+}
+
+type PieceProps = Pick<BookTextProps, 'chosen' | 'onToggle'> & { readonly piece: BookPiece };
+
+function Piece({ piece: { run, sentence, color }, chosen, onToggle }: PieceProps) {
+  const metrics = usePrayerMetrics();
+  const { name: theme, colors } = useAppTheme();
+  const isChosen = sentence !== null && chosen.has(formatSpan(sentence));
+  const tone = color === null ? run.tone : pickInkOnWash(run.tone, theme);
   return (
     <Text
-      textBreakStrategy="simple"
       allowFontScaling={false}
-      android_hyphenationFrequency="none"
+      suppressHighlighting
+      onPress={sentence === null || onToggle === undefined ? undefined : () => onToggle(sentence)}
       style={[
-        styles.text,
-        createRunStyle(RUN_STYLES.text, metrics, colors),
-        { lineHeight: toStyleSize(metrics.lineHeight, metrics) },
-        style,
+        createRunStyle({ ...run, tone }, metrics, colors),
+        (isChosen || run.isFound === true) && describeChosen(colors),
+        color !== null && { backgroundColor: describeWash(color, theme) },
       ]}
     >
-      {runs.map((run, index) => (
-        <Text
-          key={index}
-          allowFontScaling={false}
-          style={[createRunStyle(run, metrics, colors), run.isFound === true && describeChosen(colors)]}
-        >
-          {run.text}
-        </Text>
-      ))}
+      {run.text}
     </Text>
   );
 }
@@ -42,4 +94,5 @@ export function BookText({ runs, style }: BookTextProps) {
 const styles = StyleSheet.create({
   // React Native coupe un texte à sa boîte : les accents et les hastes dépassent un interligne serré.
   text: { includeFontPadding: false, overflow: 'visible' },
+  note: { position: 'absolute', right: -(NOTE_ICON_SIZE + 4) },
 });

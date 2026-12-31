@@ -61,7 +61,7 @@ export const contentSession: ContentSession = {
 };
 
 /**
- * Relit ce que l'app garde en mémoire tant qu'elle vit : prénom, favoris, intentions, marques de la Bible. Sans cela, un
+ * Relit ce que l'app garde en mémoire tant qu'elle vit : prénom, favoris, intentions, marques de la Bible et des livres. Sans cela, un
  * test verrait ceux du test d'avant.
  */
 function forgetSessions(): void {
@@ -73,6 +73,11 @@ function forgetSessions(): void {
       '../../src/screens/bible/use-bible-notes',
     )
     .reloadBibleNotes();
+  jest
+    .requireActual<typeof import('../../src/screens/books/use-book-notes')>(
+      '../../src/screens/books/use-book-notes',
+    )
+    .reloadBookNotes();
   diaryVault.reset();
   jest
     .requireActual<typeof import('../../src/companion/use-diary')>('../../src/companion/use-diary')

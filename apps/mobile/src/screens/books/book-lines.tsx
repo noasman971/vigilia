@@ -1,36 +1,54 @@
 import type { BookLine } from '@vigilia/content-schema';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { describeLine } from '../../books/book-line-runs';
-import { markFoundRuns } from '../../books/book-text-runs';
+import { useAccessibilityFlag } from '../../accessibility/use-accessibility-flag';
+import type { TextSpan } from '../../books/book-passages';
 import type { LinePlaces } from '../../books/line-places';
-import { PrayerMetricsProvider, usePrayerMetrics } from '../../prayer-text/prayer-metrics';
+import { PrayerMetricsProvider } from '../../prayer-text/prayer-metrics';
 import { resolvePrayerSize } from '../../prayer-text/prayer-size';
 import { useSettings } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
-import { BookText } from './book-text';
+import { BookLineView } from './book-line';
+import type { BookHighlight, BookNote } from './book-notes';
 
 const SIDE = SPACE[6];
 /** Ligne la plus longue, en lettres (`em`) : au-delà, l'œil perd la ligne suivante. */
 const LONGEST_LINE = 30;
-/** Blanc après un alinéa, en part du corps. */
-const GAP = 0.55;
 
 const NO_WORDS: readonly string[] = [];
+const NONE: readonly never[] = [];
 
 type BookLinesProps = {
   readonly lines: readonly BookLine[];
   readonly places: LinePlaces;
   /** Alinéa trouvé par une recherche, et ses mots, à marquer. */
   readonly found?: { readonly line: number; readonly words: readonly string[] } | null;
+  /** Clés des phrases choisies (`formatSpan`). */
+  readonly chosen: ReadonlySet<string>;
+  readonly highlights: readonly BookHighlight[];
+  readonly notes: readonly BookNote[];
+  readonly onToggle: (sentence: TextSpan) => void;
 };
 
+/** Range par alinéa : un surlignage nouveau ne refait que le sien. */
+function groupByLine<Span extends TextSpan>(spans: readonly Span[]): ReadonlyMap<number, readonly Span[]> {
+  const lines = new Map<number, Span[]>();
+  for (const span of spans) lines.set(span.line, [...(lines.get(span.line) ?? []), span]);
+  return lines;
+}
+
 /** Texte d'un chapitre : la taille du réglage, et des lignes jamais trop longues. */
-export function BookLines({ lines, places, found = null }: BookLinesProps) {
+export function BookLines(props: BookLinesProps) {
+  const { lines, places, found = null, chosen, highlights, notes, onToggle } = props;
   const { settings } = useSettings();
   const { shape } = useAppTheme();
+  const isSpoken = useAccessibilityFlag('screenReaderChanged', false);
+  const painted = useMemo(() => groupByLine(highlights), [highlights]);
+  const noted = useMemo(() => groupByLine(notes.flatMap(({ spans }) => spans)), [notes]);
   const longest = resolvePrayerSize(shape, settings.prayerSize) * LONGEST_LINE;
   const width = Math.min(shape.width - 2 * SIDE, longest);
+  const listChosen = (line: number) => [...chosen].filter((key) => key.startsWith(`${line}.`)).join();
   return (
     <PrayerMetricsProvider columnWidth={width} marginIn={SIDE}>
       <View
@@ -39,10 +57,13 @@ export function BookLines({ lines, places, found = null }: BookLinesProps) {
         style={[styles.column, { width }]}
       >
         {lines.map((line, index) => (
-          <Line
+          <BookLineView
             key={index}
-            {...{ line, index, places }}
+            {...{ line, index, places, isSpoken, onToggle }}
             words={found?.line === index ? found.words : NO_WORDS}
+            chosen={listChosen(index)}
+            highlights={painted.get(index) ?? NONE}
+            noted={noted.get(index) ?? NONE}
           />
         ))}
       </View>
@@ -50,33 +71,4 @@ export function BookLines({ lines, places, found = null }: BookLinesProps) {
   );
 }
 
-type LineProps = {
-  readonly line: BookLine;
-  readonly index: number;
-  readonly places: LinePlaces;
-  readonly words: readonly string[];
-};
-
-function Line({ line, index, places, words }: LineProps) {
-  const { name: theme } = useAppTheme();
-  const { size } = usePrayerMetrics();
-  const { isCentered, runs } = describeLine(line);
-  return (
-    <View
-      testID={`book-line-${index}`}
-      onLayout={({ nativeEvent }) => places.placeLine(index, nativeEvent.layout)}
-      style={{ paddingBottom: size * GAP }}
-    >
-      <BookText
-        key={theme}
-        runs={markFoundRuns(runs, words)}
-        style={isCentered ? styles.centered : undefined}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  column: { alignSelf: 'center', paddingBottom: SPACE[5] },
-  centered: { textAlign: 'center' },
-});
+const styles = StyleSheet.create({ column: { alignSelf: 'center', paddingBottom: SPACE[5] } });

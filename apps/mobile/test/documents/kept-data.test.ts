@@ -28,6 +28,7 @@ const KEPT_DATA: Readonly<Record<string, string>> = {
   'personal.v1': 'Moi',
   'bible-notes.v1': 'Bible',
   'bible-notes.v2': 'Bible',
+  'book-notes.v1': 'Marques dans les livres',
   'diary.v1': 'Lectio et rappel de confession',
   'vault-erasure.v1': 'Examen et cahier',
   'churches-update.v1': 'Horaires des églises',
@@ -46,6 +47,7 @@ const ERASED_WORDS: Readonly<Record<string, readonly string[]>> = {
   'personal.v1': ['votre prénom', 'votre image', 'vos favoris', 'vos intentions', 'vos jours de prière'],
   'bible-notes.v1': ['vos versets', 'leurs notes'],
   'bible-notes.v2': ['vos versets', 'leurs notes', 'dans la Bible'],
+  'book-notes.v1': ['vos passages des livres et leurs notes'],
   'diary.v1': [
     ...['votre lectio divina', 'le commentaire choisi', 'votre rappel de confession'],
     'le lieu d’où vous cherchez une église',
@@ -99,12 +101,12 @@ describe('la sauvegarde', () => {
     const text = formatBackup(collectBackup(store, DEFAULT_SETTINGS, null), '2026-12-26');
     expect(Object.keys(JSON.parse(text).data)).toEqual([
       ...['settings', 'reminders', 'novenas'],
-      ...['personal', 'bibleNotes', 'diary'],
+      ...['personal', 'bibleNotes', 'bookNotes', 'diary'],
     ]);
     const page = joinWords(readDocument('vie-privee.md'));
     const [, inside = ''] = page.split('- Dedans : ');
     const [kept = '', left = ''] = inside.split('Dehors : ');
-    for (const words of ['réglages', 'rappels', 'neuvaines', '« Moi »', 'Bible', 'notes']) {
+    for (const words of ['réglages', 'rappels', 'neuvaines', '« Moi »', 'Bible', 'livres', 'notes']) {
       expect(kept, words).toContain(words);
     }
     expect(left).toMatch(/^la place dans la messe, dans l'office, dans le chapelet et dans les livres\./u);

@@ -22,6 +22,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Ajouté
 
+- **Signets, surlignages et notes dans les livres** (31 décembre 2026) : on touche une phrase, comme un verset de la Bible. Copie et partage disent l'auteur, le
+  titre, le chapitre, le traducteur et la licence. « Mes versets » a un côté « Livres ». La sauvegarde les prend ; une ancienne se restaure toujours.
 - **Chercher dans les livres** (31 décembre 2026) : un titre, un auteur, un traducteur ou un mot, dans tous les livres ou dans celui qu'on lit. Le résultat
   ouvre le passage, mot marqué ; « Retour » ramène à la liste. Dans « Chercher », une partie « Livres » (`docs/livres.md`).
 - **Les Pères de l'Église** (30 décembre 2026) : un écran les range par auteur, avec leur siège et leurs dates. Premier livre : l'*Épître aux Corinthiens* de saint

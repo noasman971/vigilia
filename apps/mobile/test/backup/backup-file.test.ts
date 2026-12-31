@@ -22,6 +22,7 @@ import {
 } from '../../src/preferences/settings.ts';
 import { DEFAULT_REMINDER_SETTINGS } from '../../src/reminders/reminders.ts';
 import { EMPTY_NOTES, MAX_MARKS, MAX_NOTE } from '../../src/screens/bible/bible-notes.ts';
+import { EMPTY_BOOK_NOTES } from '../../src/screens/books/book-notes.ts';
 import { CONFESSION, CONTENT } from './backup-content.ts';
 
 const EMPTY: BackupContent<Novena> = {
@@ -30,13 +31,14 @@ const EMPTY: BackupContent<Novena> = {
   novenas: [],
   personal: EMPTY_PERSONAL,
   bibleNotes: EMPTY_NOTES,
+  bookNotes: EMPTY_BOOK_NOTES,
   diary: omitSecrets(EMPTY_DIARY),
   confession: null,
 };
 const NOTHING_LEFT_ASIDE = {
   ...{ reminders: 0, novenas: 0, names: 0 },
   ...{ favourites: 0, intentions: 0, prayedDays: 0, marks: 0 },
-  ...{ lectio: 0, faults: 0, notes: 0 },
+  ...{ bookMarks: 0, lectio: 0, faults: 0, notes: 0 },
 };
 const TEXT = formatBackup(CONTENT, '2026-12-25');
 
@@ -67,6 +69,7 @@ describe('formatBackup', () => {
         novenas: CONTENT.novenas,
         personal: CONTENT.personal,
         bibleNotes: CONTENT.bibleNotes,
+        bookNotes: CONTENT.bookNotes,
         diary: CONTENT.diary,
       },
     });
@@ -149,6 +152,7 @@ describe('readBackup : fichiers refusés', () => {
       ['personal', 'intentions'],
       ['personal', 'prayedDays'],
       ['bibleNotes', 'marks'],
+      ['bookNotes', 'marks'],
     ] as const;
     for (const [part, list] of lists) {
       for (const value of [null, 'x', 3, []]) {
@@ -200,6 +204,11 @@ describe('readBackup : fichiers refusés', () => {
       ...{ ...place, id: `${index}`.padStart(64, 'm'), kind: 'note' as const, at: Number.MAX_SAFE_INTEGER },
       ...{ verses: [100, 101, 102], text: 'é'.repeat(MAX_NOTE) },
     }));
+    const bookMarks = Array.from({ length: MAX_MARKS }, (_, index) => ({
+      ...{ id: `${index}`.padStart(64, 'm'), kind: 'note' as const, at: Number.MAX_SAFE_INTEGER },
+      ...{ book: 'l'.repeat(40), chapter: '22.30', edition: 'e'.repeat(11), text: 'é'.repeat(MAX_NOTE) },
+      spans: Array.from({ length: 4 }, (_span, line) => ({ line, start: 10_000, end: 20_000 })),
+    }));
     const intentions = Array.from({ length: 200 }, (_, index) => ({
       ...{ id: `${index}`.padStart(64, 'i'), text: 'é'.repeat(MAX_INTENTION), isGranted: false },
     }));
@@ -215,22 +224,31 @@ describe('readBackup : fichiers refusés', () => {
       reminders: { ...CONTENT.reminders, reminders },
       personal: { ...EMPTY_PERSONAL, intentions },
       bibleNotes: { ...EMPTY_NOTES, marks },
+      bookNotes: { marks: bookMarks },
     };
     const text = formatBackup(content, '2026-12-25');
     const byteCount = new TextEncoder().encode(text).length;
     // Plus que la borne d'avant les notes de la Bible (1 Mo) : l'app aurait refusé son propre fichier.
-    expect(byteCount).toBeGreaterThan(10_000_000);
+    expect(byteCount).toBeGreaterThan(20_000_000);
     expect(isBackupTooLarge(byteCount)).toBe(false);
     expect(read(text)).toMatchObject({ kind: 'ready', content, leftAside: NOTHING_LEFT_ASIDE });
   });
 });
 
 describe('readBackup : fichiers acceptés avec des restes', () => {
-  test('un fichier d’avant « Moi », la Bible et la lectio se lit, et dit qu’il ne les a pas', () => {
+  test('un fichier d’avant « Moi », la Bible, les livres et la lectio se lit, et dit qu’il ne les a pas', () => {
     const { settings, reminders, novenas } = JSON.parse(TEXT).data;
     expect(change({ data: { settings, reminders, novenas } })).toEqual({
       ...{ kind: 'ready', createdOn: '2026-12-25', leftAside: NOTHING_LEFT_ASIDE },
-      content: { ...CONTENT, personal: null, bibleNotes: null, diary: null },
+      content: { ...CONTENT, personal: null, bibleNotes: null, bookNotes: null, diary: null },
+    });
+  });
+
+  test('un fichier d’hier, sans les livres, se lit entier et le dit', () => {
+    const { bookNotes: _, ...data } = JSON.parse(TEXT).data;
+    expect(change({ data })).toEqual({
+      ...{ kind: 'ready', createdOn: '2026-12-25', leftAside: NOTHING_LEFT_ASIDE },
+      content: { ...CONTENT, bookNotes: null },
     });
   });
 
@@ -272,7 +290,7 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
   });
 
   test('favoris, intentions, jours et marques illisibles : laissés de côté et comptés', () => {
-    const { personal, bibleNotes } = CONTENT;
+    const { personal, bibleNotes, bookNotes } = CONTENT;
     const reading = changeData({
       personal: {
         ...personal,
@@ -282,10 +300,18 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
         prayedDays: [...personal!.prayedDays, 'hier'],
       },
       bibleNotes: { ...bibleNotes, marks: [{ ...bibleNotes!.marks[0], verses: [] }, ...bibleNotes!.marks] },
+      bookNotes: { marks: [...bookNotes!.marks, { ...bookNotes!.marks[1], id: 'h-3', end: 0 }, 3] },
     });
     expect(reading).toMatchObject({
-      content: { personal: { ...personal, portrait: EMPTY_PERSONAL.portrait }, bibleNotes },
-      leftAside: { ...NOTHING_LEFT_ASIDE, favourites: 1, intentions: 2, prayedDays: 1, marks: 1 },
+      content: { personal: { ...personal, portrait: EMPTY_PERSONAL.portrait }, bibleNotes, bookNotes },
+      leftAside: {
+        ...NOTHING_LEFT_ASIDE,
+        favourites: 1,
+        intentions: 2,
+        prayedDays: 1,
+        marks: 1,
+        bookMarks: 2,
+      },
     });
   });
 
@@ -378,6 +404,7 @@ describe('readBackup : fichiers acceptés avec des restes', () => {
       novenas: [],
       personal,
       bibleNotes: { marks: [] },
+      bookNotes: { marks: [] },
       diary,
     };
     expect(changeData(empty)).toMatchObject({

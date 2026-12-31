@@ -1,6 +1,6 @@
 import type { BookDocument, BookLine } from '@vigilia/content-schema';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { announce } from '../../accessibility/announce';
@@ -11,12 +11,14 @@ import {
   type AskedPassage,
   type BookPassageParams,
 } from '../../books/book-address';
+import { describeSource, formatSpan, readSpan, sortSpans, type TextSpan } from '../../books/book-passages';
 import {
   findChapter,
   isSummaryTitle,
   nameChapter,
   nameChapterButton,
   nameNeighbour,
+  readBookCredit,
   readChapterLines,
   repeatsPartName,
   type FoundChapter,
@@ -34,9 +36,19 @@ import { RoundButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { Screen } from '../../ui/screen';
 import { BookLines } from './book-lines';
+import {
+  digestChapter,
+  hasBookBookmark,
+  listBookHighlights,
+  listBookNotes,
+  toggleBookBookmark,
+  type EditedChapter,
+} from './book-notes';
 import { BookTextSheet } from './book-text-sheet';
+import { ChosenSentences } from './chosen-sentences';
 import { MISSING, MissingBook } from './missing-book';
 import { useBook } from './use-book';
+import { changeBookNotes, useBookNotes } from './use-book-notes';
 import { useChapterPlace } from './use-chapter-place';
 
 /** Suivi du défilement, en ms : il ne sert qu'à savoir quelle ligne est en haut. */
@@ -52,7 +64,8 @@ export function BookChapterScreen({ id, chapter }: BookChapterScreenProps) {
   const [isFromList] = useState(params.ligne !== undefined);
   const [isSetting, setSetting] = useState(false);
   const book = useBook(id);
-  const lines = readChapterLines(useBookLibrary(), id, chapter);
+  const library = useBookLibrary();
+  const lines = readChapterLines(library, id, chapter);
   const found = book === null ? null : findChapter(book, chapter);
   useScreenAwake(settings.keepAwake, useId());
   if (book === null) return <MissingBook>{MISSING.book}</MissingBook>;
@@ -62,6 +75,7 @@ export function BookChapterScreen({ id, chapter }: BookChapterScreenProps) {
       <ChapterPage
         key={chapter}
         {...{ id, book, chapter, lines, found, isFromList }}
+        credit={readBookCredit(library, id)}
         asked={readAskedPassage(params, lines)}
         onOpenSettings={() => setSetting(true)}
       />
@@ -74,15 +88,41 @@ type ChapterPageProps = BookChapterScreenProps & {
   readonly book: BookDocument;
   readonly lines: readonly BookLine[];
   readonly found: FoundChapter;
+  /** Mention à donner avec un passage copié ou partagé (`readBookCredit`). */
+  readonly credit: string;
   /** Passage à montrer ; `null` : le chapitre s'ouvre où on l'a laissé. */
   readonly asked: AskedPassage | null;
   readonly isFromList: boolean;
   readonly onOpenSettings: () => void;
 };
 
-/** À monter de neuf pour chaque chapitre : la page repart de sa place. */
+const NO_SENTENCE: ReadonlySet<string> = new Set();
+
+/** Ce que le lecteur a gardé dans ce chapitre, et les phrases qu'il vient de choisir. */
+function useChapterMarks(place: EditedChapter) {
+  const notes = useBookNotes();
+  const [chosen, setChosen] = useState(NO_SENTENCE);
+  const toggle = useCallback((sentence: TextSpan) => {
+    setChosen((former) => {
+      const next = new Set(former);
+      const key = formatSpan(sentence);
+      if (!next.delete(key)) next.add(key);
+      return next;
+    });
+  }, []);
+  return {
+    ...{ chosen, toggle },
+    clear: () => setChosen(NO_SENTENCE),
+    spans: sortSpans([...chosen].map(readSpan).filter((span) => span !== null)),
+    isBookmarked: hasBookBookmark(notes, place),
+    highlights: useMemo(() => listBookHighlights(notes, place), [notes, place]),
+    notes: useMemo(() => listBookNotes(notes, place), [notes, place]),
+  };
+}
+
+/** À monter de neuf pour chaque chapitre : la page repart de sa place, sans phrase choisie. */
 function ChapterPage(props: ChapterPageProps) {
-  const { id, book, chapter, lines, found, asked, isFromList, onOpenSettings } = props;
+  const { id, book, chapter, lines, found, credit, asked, isFromList, onOpenSettings } = props;
   const router = useRouter();
   const goBack = useGoBack();
   const { top } = useSafeAreaInsets();
@@ -90,6 +130,8 @@ function ChapterPage(props: ChapterPageProps) {
     ...{ id, book, chapter, lineCount: lines.length },
     asked: asked === null ? null : placePassage(asked, lines),
   });
+  const here = useMemo(() => ({ book: id, chapter, edition: digestChapter(lines) }), [id, chapter, lines]);
+  const marks = useChapterMarks(here);
   const page = useRef<ScrollViewInstance>(null);
   useLayoutEffect(() => places.attach(page.current), [places]);
   return (
@@ -101,6 +143,12 @@ function ChapterPage(props: ChapterPageProps) {
             isFromList ? goBack() : router.dismissTo({ pathname: '/livre/[livre]', params: { livre: id } })
           }
         >
+          <RoundButton
+            icon="bookmark"
+            label="Signet sur ce chapitre"
+            isActive={marks.isBookmarked}
+            onPress={() => changeBookNotes((notes) => toggleBookBookmark(notes, here, Date.now()))}
+          />
           <RoundButton
             icon="search"
             label="Chercher dans ce livre"
@@ -122,7 +170,14 @@ function ChapterPage(props: ChapterPageProps) {
           {found.entry.title !== '' && !repeatsPartName(found.part, found.entry) && (
             <ChapterTitle title={found.entry.title} />
           )}
-          <BookLines lines={lines} places={places} found={asked} />
+          <BookLines
+            {...{ lines, places }}
+            found={asked}
+            chosen={marks.chosen}
+            highlights={marks.highlights}
+            notes={marks.notes}
+            onToggle={marks.toggle}
+          />
           <Neighbours
             book={book}
             found={found}
@@ -133,6 +188,14 @@ function ChapterPage(props: ChapterPageProps) {
             }}
           />
         </ScrollView>
+        {marks.spans.length > 0 && (
+          <ChosenSentences
+            {...{ place: here, lines }}
+            source={describeSource(book, chapter, credit)}
+            spans={marks.spans}
+            onClose={marks.clear}
+          />
+        )}
         <PageTabs />
       </View>
     </Screen>

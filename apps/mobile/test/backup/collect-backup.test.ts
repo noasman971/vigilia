@@ -12,6 +12,7 @@ import { loadSettings } from '../../src/preferences/stored-settings.ts';
 import { DEFAULT_REMINDER_SETTINGS } from '../../src/reminders/reminders.ts';
 import { saveReminders } from '../../src/reminders/stored-reminders.ts';
 import { BIBLE_NOTES_KEY, EMPTY_NOTES } from '../../src/screens/bible/bible-notes.ts';
+import { BOOK_NOTES_KEY, EMPTY_BOOK_NOTES } from '../../src/screens/books/book-notes.ts';
 import { createMemoryStore } from '../preferences/memory-store.ts';
 import { CONFESSION, CONTENT } from './backup-content.ts';
 
@@ -27,6 +28,7 @@ function createFullPhone() {
   saveNovenas(store, CONTENT.novenas);
   store.set(PERSONAL_KEY, JSON.stringify(CONTENT.personal));
   store.set(BIBLE_NOTES_KEY, JSON.stringify(CONTENT.bibleNotes));
+  store.set(BOOK_NOTES_KEY, JSON.stringify(CONTENT.bookNotes));
   // Une ancienne copie de l'examen, que le coffre n'a pas encore reprise.
   store.set(DIARY_KEY, JSON.stringify({ ...CONTENT.diary, ...CONFESSION }));
   return store;
@@ -54,20 +56,28 @@ test('ni la page lue, ni l’heure, ni le grain n’entrent dans le fichier', ()
   expect(text.match(/"place"/g)).toHaveLength(2);
 });
 
-test('un fichier plus ancien, sans « Moi », Bible ni lectio, ne touche pas à ceux du téléphone', () => {
+test('un fichier plus ancien, sans « Moi », Bible, livres ni lectio, ne touche pas à ceux du téléphone', () => {
   const store = createFullPhone();
-  restoreBackup({ ...CONTENT, personal: null, bibleNotes: null, diary: null, novenas: [] }, store);
+  restoreBackup(
+    { ...CONTENT, personal: null, bibleNotes: null, bookNotes: null, diary: null, novenas: [] },
+    store,
+  );
   expect(collectBackup(store, loadSettings(store), null)).toEqual({ ...CONTENT, novenas: [] });
 });
 
 test('un téléphone neuf, ou un enregistrement abîmé : parties vides, comme à l’écran', () => {
   const empty = {
     ...{ settings: DEFAULT_SETTINGS, reminders: DEFAULT_REMINDER_SETTINGS, novenas: [] },
-    ...{ personal: EMPTY_PERSONAL, bibleNotes: EMPTY_NOTES },
+    ...{ personal: EMPTY_PERSONAL, bibleNotes: EMPTY_NOTES, bookNotes: EMPTY_BOOK_NOTES },
     ...{ diary: omitSecrets(EMPTY_DIARY), confession: null },
   };
   expect(collectBackup(createMemoryStore().store, DEFAULT_SETTINGS, null)).toEqual(empty);
-  const broken = { [PERSONAL_KEY]: '{"firstName"', [BIBLE_NOTES_KEY]: '[]', [DIARY_KEY]: '{"lectio":' };
+  const broken = {
+    [PERSONAL_KEY]: '{"firstName"',
+    [BIBLE_NOTES_KEY]: '[]',
+    [BOOK_NOTES_KEY]: '{"marks":3}',
+    [DIARY_KEY]: '{"lectio":',
+  };
   const { store } = createMemoryStore({ 'novenas.v1': '[{', 'reminders.v1': '3', ...broken });
   expect(collectBackup(store, DEFAULT_SETTINGS, null)).toEqual(empty);
 });

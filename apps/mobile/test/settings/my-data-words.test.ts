@@ -16,11 +16,12 @@ import {
 const NOTHING_LEFT_ASIDE = {
   ...{ reminders: 0, novenas: 0, names: 0 },
   ...{ favourites: 0, intentions: 0, prayedDays: 0, marks: 0 },
-  ...{ lectio: 0, faults: 0, notes: 0 },
+  ...{ bookMarks: 0, lectio: 0, faults: 0, notes: 0 },
 };
 /** Ce que l'écran « Moi » et la Bible gardent, dans les mots de l'app. */
 const PERSONAL = ['votre prénom', 'votre image', 'vos favoris', 'vos intentions', 'vos jours de prière'];
 const BIBLE = ['vos versets', 'leurs notes'];
+const BOOKS = ['vos passages des livres et leurs notes'];
 /** Lectio divina, église et rappel : gardés dans les préférences. */
 const DIARY = [
   ...['votre lectio divina', 'le commentaire choisi', 'votre rappel de confession'],
@@ -28,7 +29,13 @@ const DIARY = [
 ];
 /** Gardés dans le coffre chiffré. */
 const SECRETS = ['votre examen', 'la date de votre dernière confession', 'votre cahier'];
-const WHOLE = { hasPersonal: true, hasBibleNotes: true, hasDiary: true, hasSecrets: true };
+const WHOLE = {
+  hasPersonal: true,
+  hasBibleNotes: true,
+  hasBookNotes: true,
+  hasDiary: true,
+  hasSecrets: true,
+};
 
 const BY_REMINDERS = [describeBackup, describeReplacement, describeErasure, describeErased];
 
@@ -50,7 +57,7 @@ describe('phrases de « Mes données »', () => {
 
   test('« Moi », la Bible et la lectio sont nommés partout où ils partent, reviennent ou s’effacent', () => {
     for (const describeWith of BY_REMINDERS) {
-      for (const words of [...PERSONAL, ...BIBLE, ...DIARY]) {
+      for (const words of [...PERSONAL, ...BIBLE, ...BOOKS, ...DIARY]) {
         expect(describeWith(false).toLowerCase(), words).toContain(words);
       }
     }
@@ -76,8 +83,11 @@ describe('phrases de « Mes données »', () => {
   });
 
   test('un fichier plus ancien dit ce qu’il n’a pas, et n’annonce pas le remplacer', () => {
-    const older = { hasPersonal: false, hasBibleNotes: false, hasDiary: false, hasSecrets: false };
-    for (const words of [...PERSONAL, ...BIBLE, ...DIARY]) {
+    const older = {
+      ...{ hasPersonal: false, hasBibleNotes: false, hasBookNotes: false },
+      ...{ hasDiary: false, hasSecrets: false },
+    };
+    for (const words of [...PERSONAL, ...BIBLE, ...BOOKS, ...DIARY]) {
       expect(describeReplacement(false, older)).not.toContain(words);
       expect(describeUntouched(older)).toContain(words);
     }
@@ -85,6 +95,10 @@ describe('phrases de « Mes données »', () => {
     expect(describeUntouched({ ...WHOLE, hasSecrets: false })).toBeNull();
     // Un fichier d'hier, qui a « Moi » et la Bible, mais pas encore la lectio.
     expect(describeUntouched({ ...WHOLE, hasDiary: false })).toMatch(/plus ancien : votre lectio divina, /);
+    // Un fichier d'avant les marques des livres.
+    expect(describeUntouched({ ...WHOLE, hasBookNotes: false })).toMatch(
+      /plus ancien : vos passages des livres et leurs notes n’y sont pas/,
+    );
   });
 
   test('l’effacement nomme les cinq places, les noms du canon, l’examen et le cahier', () => {
@@ -110,9 +124,9 @@ describe('phrases de « Mes données »', () => {
     expect(describeLeftAside({ ...NOTHING_LEFT_ASIDE, reminders: 2, novenas: 1, names: 2 })).toBe(
       'Illisible dans ce fichier, et laissé de côté : 2 rappels, 1 neuvaine et 2 noms saisis au canon.',
     );
-    const mine = { favourites: 1, intentions: 2, prayedDays: 3, marks: 1 };
+    const mine = { favourites: 1, intentions: 2, prayedDays: 3, marks: 1, bookMarks: 2 };
     expect(describeLeftAside({ ...NOTHING_LEFT_ASIDE, ...mine })).toMatch(
-      /: 1 favori, 2 intentions, 3 jours de prière et 1 marque de la Bible\.$/,
+      /: 1 favori, 2 intentions, 3 jours de prière, 1 marque de la Bible et 2 marques des livres\.$/,
     );
     expect(describeLeftAside({ ...NOTHING_LEFT_ASIDE, lectio: 2, faults: 1, notes: 1 })).toMatch(
       /: 2 éléments de la lectio divina, 1 point de l’examen et 1 note du cahier\.$/,

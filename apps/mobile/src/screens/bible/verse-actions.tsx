@@ -24,15 +24,27 @@ type VerseActionsProps = {
   /** Sans lui, pas de commentaire dans cette app. */
   readonly onComment?: () => void;
   readonly onClose: () => void;
+  /** Vrai : l'écran a sa propre barre d'onglets sous le panneau. */
+  readonly hasTabsBelow?: boolean;
 };
 
 /** Panneau des versets choisis, posé sur la barre d'onglets et de la même couleur : surligner, noter, copier, partager. */
 export function VerseActions(props: VerseActionsProps) {
-  const { reference, color, onPaint, onNote, onCopy, onShare, onComment, onClose } = props;
+  const {
+    reference,
+    color,
+    onPaint,
+    onNote,
+    onCopy,
+    onShare,
+    onComment,
+    onClose,
+    hasTabsBelow = false,
+  } = props;
   const { colors } = useAppTheme();
   const { tabSpace } = useBottomSpace();
   return (
-    <View style={[styles.panel, { backgroundColor: colors.rim, paddingBottom: tabSpace }]}>
+    <View style={[styles.panel, { backgroundColor: colors.rim, paddingBottom: hasTabsBelow ? 0 : tabSpace }]}>
       <View style={styles.head}>
         <AppText
           type="label"

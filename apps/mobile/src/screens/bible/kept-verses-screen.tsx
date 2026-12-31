@@ -1,7 +1,9 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactElement } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { listBooks } from '../../books/book-texts';
+import { useBookLibrary } from '../../library/library-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -9,6 +11,8 @@ import { AppText } from '../../ui/app-text';
 import { PageHeader, PageText } from '../../ui/page';
 import { Screen } from '../../ui/screen';
 import { Segments, type Choice } from '../../ui/segments';
+import { isChapterHere, KeptPassage } from '../books/kept-passage';
+import { useBookNotes } from '../books/use-book-notes';
 import { linkToPassage } from './bible-address';
 import type { BibleMark } from './bible-notes';
 import { formatReference, joinVerses, pickVerses } from './reference';
@@ -39,42 +43,109 @@ function describeMissing(count: number): string {
     : `${count} marques sont dans des Bibles qui ne sont pas ouvertes.`;
 }
 
-/** « Mes versets » : surlignés, signets et notes, du plus récent au plus ancien. */
+const describeMissingBooks = (count: number): string =>
+  count === 1
+    ? 'Une marque est dans un livre que cette app n’a pas.'
+    : `${count} marques sont dans des livres que cette app n’a pas.`;
+
+/** Où les marques ont été posées. */
+type Place = 'bible' | 'books';
+
+const PLACES: readonly Choice<Place>[] = [
+  { value: 'bible', label: 'Bible' },
+  { value: 'books', label: 'Livres' },
+];
+
+/** « Mes versets » : surlignés, signets et notes, de la Bible ou des livres, du plus récent au plus ancien. */
 export function KeptVersesScreen() {
+  const [place, setPlace] = useState<Place>('bible');
   const [filter, setFilter] = useState<Filter>('all');
-  const { top, bottom } = useSafeAreaInsets();
-  const shelf = useShelf();
-  const { marks } = useBibleNotes();
-  const wanted = marks.filter(({ kind }) => filter === 'all' || kind === filter);
-  const shown = shelf === null ? [] : wanted.filter((mark) => isReadable(shelf, mark));
-  const missing = wanted.length - shown.length;
+  const { top } = useSafeAreaInsets();
+  const hasBooks = listBooks(useBookLibrary()).length > 0;
+  const hasBookMarks = useBookNotes().marks.length > 0;
+  const head = (
+    <View style={styles.filters}>
+      {(hasBooks || hasBookMarks) && (
+        <Segments label="Marques" value={place} choices={PLACES} onChange={setPlace} isCompact />
+      )}
+      <Segments label="Montrer" value={filter} choices={FILTERS} onChange={setFilter} isCompact />
+    </View>
+  );
   return (
     <Screen>
       <View style={[styles.fill, { paddingTop: top }]}>
         <PageHeader title="Mes versets" />
-        <FlatList
-          data={shown}
-          keyExtractor={({ id }) => id}
-          renderItem={({ item }) => (shelf === null ? null : <KeptMark mark={item} shelf={shelf} />)}
-          ListHeaderComponent={
-            <>
-              <View style={styles.filters}>
-                <Segments label="Montrer" value={filter} choices={FILTERS} onChange={setFilter} isCompact />
-              </View>
-              {wanted.length === 0 && <Empty />}
-            </>
-          }
-          ListFooterComponent={
-            missing === 0 ? undefined : (
-              <View style={styles.missing}>
-                <PageText isSoft>{describeMissing(missing)}</PageText>
-              </View>
-            )
-          }
-          contentContainerStyle={{ paddingBottom: SPACE[7] + bottom }}
-        />
+        {place === 'bible' ? <KeptVerses {...{ filter, head }} /> : <KeptPassages {...{ filter, head }} />}
       </View>
     </Screen>
+  );
+}
+
+type KeptProps = { readonly filter: Filter; readonly head: ReactElement };
+
+function KeptVerses({ filter, head }: KeptProps) {
+  const shelf = useShelf();
+  const wanted = useBibleNotes().marks.filter(({ kind }) => filter === 'all' || kind === filter);
+  const shown = shelf === null ? [] : wanted.filter((mark) => isReadable(shelf, mark));
+  const missing = wanted.length - shown.length;
+  return (
+    <MarkList
+      {...{ head, marks: shown }}
+      render={(mark) => (shelf === null ? null : <KeptMark mark={mark} shelf={shelf} />)}
+      empty={wanted.length === 0 ? 'Rien ici pour le moment. En lisant la Bible, touchez un verset.' : null}
+      missing={missing === 0 ? null : describeMissing(missing)}
+    />
+  );
+}
+
+function KeptPassages({ filter, head }: KeptProps) {
+  const library = useBookLibrary();
+  const wanted = useBookNotes().marks.filter(({ kind }) => filter === 'all' || kind === filter);
+  const shown = wanted.filter((mark) => isChapterHere(library, mark));
+  const missing = wanted.length - shown.length;
+  return (
+    <MarkList
+      {...{ head, marks: shown }}
+      render={(mark) => (library === null ? null : <KeptPassage mark={mark} library={library} />)}
+      empty={wanted.length === 0 ? 'Rien ici pour le moment. En lisant un livre, touchez une phrase.' : null}
+      missing={missing === 0 ? null : describeMissingBooks(missing)}
+    />
+  );
+}
+
+type MarkListProps<Mark> = {
+  readonly head: ReactElement;
+  readonly marks: readonly Mark[];
+  readonly render: (mark: Mark) => ReactElement | null;
+  /** Phrase d'une liste vide ; `null` : elle ne l'est pas. */
+  readonly empty: string | null;
+  /** Ce que l'app ne peut pas montrer ; `null` : rien. */
+  readonly missing: string | null;
+};
+
+function MarkList<Mark extends { readonly id: string }>(props: MarkListProps<Mark>) {
+  const { head, marks, render, empty, missing } = props;
+  const { bottom } = useSafeAreaInsets();
+  return (
+    <FlatList
+      data={marks}
+      keyExtractor={({ id }) => id}
+      renderItem={({ item }) => render(item)}
+      ListHeaderComponent={
+        <>
+          {head}
+          {empty !== null && <Empty>{empty}</Empty>}
+        </>
+      }
+      ListFooterComponent={
+        missing === null ? undefined : (
+          <View style={styles.missing}>
+            <PageText isSoft>{missing}</PageText>
+          </View>
+        )
+      }
+      contentContainerStyle={{ paddingBottom: SPACE[7] + bottom }}
+    />
   );
 }
 
@@ -106,12 +177,12 @@ function KeptMark({ mark, shelf }: KeptMarkProps) {
   );
 }
 
-function Empty() {
+function Empty({ children }: { readonly children: string }) {
   const { colors } = useAppTheme();
   return (
     <View style={[styles.empty, { borderColor: colors.hairline }]}>
       <AppText type="ui" family={FONT.text} tone="inkSoft">
-        Rien ici pour le moment. En lisant la Bible, touchez un verset.
+        {children}
       </AppText>
     </View>
   );
@@ -119,7 +190,7 @@ function Empty() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  filters: { paddingHorizontal: SPACE[4], paddingBottom: SPACE[4] },
+  filters: { gap: SPACE[2], paddingHorizontal: SPACE[4], paddingBottom: SPACE[4] },
   missing: { paddingTop: SPACE[4] },
   empty: {
     marginHorizontal: SPACE[4],

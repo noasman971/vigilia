@@ -91,6 +91,17 @@ export function readBookRights(library: Documents, id: string): BookRights | nul
   return { license: source.license, toProve: typeof source.toProve === 'string' ? source.toProve : null };
 }
 
+/**
+ * Ce que la licence ou la source demande de dire avec un passage : « CC BY-SA 4.0 pour la transcription de Wikisource (…) ». Mots de
+ * la fiche ; vide pour un texte du domaine public qui ne demande rien.
+ */
+export function readBookCredit(library: Documents, id: string): string {
+  const license = readBookRights(library, id)?.license ?? '';
+  const [terms = ''] = license.split(/[.;] Changé ici/u);
+  if (/CC BY/u.test(terms)) return terms.replace(/(?: ;|\.) œuvre du domaine public/iu, '');
+  return /indiquer la provenance/u.test(terms) ? 'Bibliothek der Kirchenväter, université de Fribourg' : '';
+}
+
 export type FoundChapter = {
   readonly part: BookPart;
   readonly entry: BookChapterEntry;
