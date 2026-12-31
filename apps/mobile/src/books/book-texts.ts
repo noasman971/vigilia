@@ -110,6 +110,7 @@ const UNITS: Readonly<
   section: { name: 'partie', next: 'Partie suivante', previous: 'Partie précédente' },
   letter: { name: 'lettre', next: 'Lettre suivante', previous: 'Lettre précédente' },
   homily: { name: 'homélie', next: 'Homélie suivante', previous: 'Homélie précédente' },
+  catechesis: { name: 'catéchèse', next: 'Catéchèse suivante', previous: 'Catéchèse précédente' },
 };
 
 /** « Chapitre II », « Partie 2 ». */

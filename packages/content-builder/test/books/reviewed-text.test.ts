@@ -7,7 +7,7 @@ import { openReviewedText } from '../../src/books/open-reviewed-text.ts';
 import type { ReviewedText } from '../../src/books/reviewed-text.ts';
 import { resolveContentPaths } from '../../src/paths.ts';
 
-const VOLUME: ReviewedText = { reviewed: 'bateau.txt', from: 7, to: 9, heading: /^CHAPITRE [IVX]+$/u };
+const VOLUME: ReviewedText = { reviewed: 'bateau.txt', pages: [[7, 9]], heading: /^CHAPITRE [IVX]+$/u };
 const TEXT = `# [7]CHAPITRE I
 
 # Du vent.
@@ -42,6 +42,28 @@ describe('texte relu d’un livre que personne n’a transcrit', () => {
     expect(() => read(TEXT.replace('[8]', ''))).toThrow('bateau.txt : page 8 absente, ou pas à son rang.');
     expect(() => read(TEXT.replace('[9]', ''))).toThrow('bateau.txt : page 9 absente, ou pas à son rang.');
     expect(() => read(`${TEXT}\n[10]La table.`)).toThrow('bateau.txt : page 10 après la dernière.');
+  });
+
+  it('saute les pages de notes que la recette laisse, et elles seules', () => {
+    const text = TEXT.replace('[9]', '[12]');
+    expect(
+      readPage(text, {
+        ...VOLUME,
+        pages: [
+          [7, 8],
+          [12, 12],
+        ],
+      }),
+    ).toHaveLength(5);
+    expect(() => read(text)).toThrow('bateau.txt : page 9 absente, ou pas à son rang.');
+  });
+
+  it('montre le mot juste à la place d’une faute de l’imprimeur, et garde les deux', () => {
+    const [, , block] = read(TEXT.replace('avance', '{avauce|avance}'));
+    expect(block).toEqual({
+      ...{ kind: 'paragraph', text: 'Le bateau avance.' },
+      misprints: [{ printed: 'avauce', shown: 'avance' }],
+    });
   });
 
   it('se lit sur le poste ; absent, la commande dit où le mettre', () => {

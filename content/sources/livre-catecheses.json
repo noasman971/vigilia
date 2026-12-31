@@ -1,0 +1,16 @@
+{
+  "id": "livre-catecheses",
+  "name": "Les Catéchèses de saint Cyrille de Jérusalem, traduction d'Antoine Faivre, d'après les images d'Internet Archive",
+  "authors": [
+    "Saint Cyrille, évêque de Jérusalem (mort en 386 ou 387)",
+    "Antoine Faivre, traducteur (1768-1844)",
+    "Google (images des pages), Internet Archive ; relecture de Vigilia"
+  ],
+  "edition": "Œuvres complètes de saint Cyrille de Jérusalem, Pélagaud, Lyon, 1844, deux tomes ; 24 chapitres, relevé du 31 décembre 2026, texte sha256:cbc336c4e3986dbe6e3dc41c6f42cb4f24ca9c818b0f101ed95a2d35fe35ae3b.",
+  "url": "https://archive.org/details/CyrilleDeJerusalemOeuvresCompletes1",
+  "license": "Traduction du domaine public. Changé ici : la forme du texte, les fautes de la lecture automatique, corrigées face aux images des pages, et 34 fautes d'impression, que l'app montre corrigées et dit",
+  "rightsStatus": "libre",
+  "proof": "Œuvre : la Bibliothèque nationale de France (https://data.bnf.fr/10351071/antoine_faivre/, lu le 30 décembre 2026) dit Antoine Faivre né à Lyon en 1768 et mort en 1844, et lui donne cette traduction de 1844. Mort depuis plus de 180 ans : elle est libre. Page de titre : Lyon, J. B. Pélagaud et Cie, 1844. Images : numérisation de Google, déposée sur Internet Archive. La reproduction fidèle d'un livre du domaine public ne crée pas de droit nouveau ; Vigilia ne reprend que les mots, relus face aux images. À vérifier par le propriétaire.",
+  "digitalFile": "Deux fichiers de texte relu, hors du dépôt : content/private/livres-relus/catecheses-1.txt, sha256 2809073bb368ba807bcf318412c4c73ba097e97ac132a0363900c4e46f2b52e0 ; catecheses-2.txt, sha256 fd114952d6c536f0226f9bf5bb8ee7ab92582915bdabe5b432f083b1e6454db3. Ils viennent des images d'Internet Archive (PDF de 523 pages, sha256 450242f20414c2704e8b916d73919ba15bf33842dda298979e51c498868bfd52 ; PDF de 514 pages, sha256 abe353ace8b007983a806f18ff56b8c405d6153b3675abeb726734c2f294cc87). Commande : npm run contenu:livres -- catecheses. Textes : content/private/bibliotheque/livre-catecheses/, hors du dépôt.",
+  "note": "La procatéchèse et les vingt-trois catéchèses, pages 1 à 406 du tome I et 1 à 382 du tome II, sans les sommaires, les notes et les dissertations du traducteur, ni le supplément à la seizième. Trois lectures comparées mot à mot : celle d'une session sur le Mac, celle d'Internet Archive et celle de Tesseract ; les écarts qui pouvaient être des fautes revus sur l'image. Les alinéas numérotés sont tous là, et chacun a été comparé, par sa longueur, à la traduction anglaise d'Oxford (1839)."
+}

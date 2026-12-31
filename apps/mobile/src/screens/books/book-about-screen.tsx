@@ -72,9 +72,7 @@ function BookAbout({ id, book }: { readonly id: string; readonly book: BookDocum
         <>
           <SectionTitle>Fautes d’impression corrigées</SectionTitle>
           <View style={styles.lines}>
-            <PageText>
-              La source a corrigé ces mots du livre imprimé. L’app montre les mots corrigés.
-            </PageText>
+            <PageText>Le livre imprimé a ces fautes. L’app montre les mots corrigés.</PageText>
             <Lines lines={misprints.map(describeMisprint)} />
           </View>
         </>

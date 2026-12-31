@@ -81,7 +81,7 @@ Tailles : le texte seul, d'après le dossier.
 | 4 | Jean Chrysostome, *Du sacerdoce* | Jean-Baptiste Jeannin (mort introuvable), 1863 | Fribourg | 0,28 Mo | `a_clarifier` ; **dans l'app d'essai** |
 | 4 | Jean Chrysostome, *Homélies sur Matthieu* | sous la direction de Jeannin, 1865 | Livres-mystiques, à comparer à Fribourg | 3,28 Mo | `a_clarifier` |
 | 4 | Augustin, *De la Trinité* | Duchassaing et Devoille, 1868 | Fribourg | 1,10 Mo | `a_clarifier` |
-| 5 | Cyrille de Jérusalem, *Catéchèses* | Faivre, 1844 | Images de pages, Internet Archive | 1,78 Mo | `a_clarifier` |
+| 5 | Cyrille de Jérusalem, *Catéchèses* | Antoine Faivre (1768-1844), 1844 | Images de pages, Internet Archive | 0,78 Mo, sans les notes | `libre` ; **dans l'app** |
 | 5 | Grégoire le Grand, *Dialogues*, livres I à III | Blaise Henry (1812-1863), 1855, édition abrégée | Images de pages, Internet Archive | 0,31 Mo | `libre` ; **dans l'app** |
 | 5 | *Didachè*, anonyme | Sabatier (1858-1928), 1885 | Images de pages, Internet Archive | 0,02 Mo | `libre` ; **dans l'app** |
 
