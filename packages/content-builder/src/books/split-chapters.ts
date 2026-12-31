@@ -22,8 +22,15 @@ export type ChapteredPart = {
   readonly untitled?: readonly number[];
 };
 
+/** Une partie que l'édition n'a pas : la table la montre à sa place. */
+export type AbsentPart = {
+  readonly name: string;
+  /** Ce que l'app dit à la place du texte : une phrase écrite pour elle. */
+  readonly absent: string;
+};
+
 export type ChapterPlan = {
-  readonly parts: readonly ChapteredPart[];
+  readonly parts: readonly (ChapteredPart | AbsentPart)[];
   readonly gaps: readonly BookGap[];
   /** Mots que la page imprimée coupe, entiers. */
   readonly cutWords: readonly string[];
@@ -103,6 +110,15 @@ function readOpening(
 export function splitChapters(blocks: readonly SourceBlock[], plan: ChapterPlan): SplitBook {
   const reader = openReader(blocks, plan);
   const parts = plan.parts.map((part, index): BookPart => {
+    if ('absent' in part) {
+      const id = `${index + 1}.0`;
+      reader.chapters[id] = [{ missing: part.absent }];
+      return {
+        name: part.name,
+        title: '',
+        chapters: [{ id, number: null, title: 'Absent de cette édition' }],
+      };
+    }
     if (part.heading !== undefined && reader.take(part.heading).length > 0) {
       throw new Error(`${part.name} : un texte suit son titre, et se perdrait.`);
     }

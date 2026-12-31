@@ -70,6 +70,7 @@ export const LIBRARY_SOURCES: readonly LibrarySource[] = [
   { id: 'livre-cite-de-dieu', brings: 'la Cité de Dieu de saint Augustin', isBook: true },
   { id: 'livre-du-sacerdoce', brings: 'Du sacerdoce de saint Jean Chrysostome', isBook: true },
   { id: 'livre-didache', brings: 'la Didachè', isBook: true },
+  { id: 'livre-dialogues', brings: 'les Dialogues de saint Grégoire le Grand', isBook: true },
   { id: 'jours', brings: 'le nom français des jours' },
   { id: 'chapelets', brings: 'les chapelets, pas à pas' },
   { id: 'chapelet-documents', brings: 'les prières du chapelet et les passages des mystères' },

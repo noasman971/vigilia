@@ -1,0 +1,16 @@
+{
+  "id": "livre-dialogues",
+  "name": "Les Dialogues de saint Grégoire le Grand, traduction de l'abbé Henry, d'après les images d'Internet Archive",
+  "authors": [
+    "Saint Grégoire le Grand, évêque de Rome (mort le 12 mars 604)",
+    "L'abbé Blaise Henry, traducteur (1812-1863)",
+    "Un contributeur d'Internet Archive (images des pages) ; relecture de Vigilia"
+  ],
+  "edition": "Les Dialogues de S. Grégoire le Grand sur la vie et les miracles des Pères d’Italie, Mame, Tours, 1855, pages 25 à 283 ; 86 chapitres, relevé du 31 décembre 2026, texte sha256:3144881190b1f670b75354332a7186bc2b4c27482ef203fde1a691561b57b0ed.",
+  "url": "https://archive.org/details/les-dialogues-de-saint-gregoire-le-grand-000000165",
+  "license": "Traduction du domaine public. Changé ici : la forme du texte et les fautes de la lecture automatique, corrigées face aux images des pages",
+  "rightsStatus": "libre",
+  "proof": "Œuvre : la notice FRBNF30538023 de la Bibliothèque nationale de France (https://catalogue.bnf.fr/ark:/12148/cb30538023f, lue le 30 décembre 2026) nomme le traducteur, « Henry, Blaise (1812-1863) », et l'édition : Tours, A. Mame, 1855, in-12, VIII-292 pages. Le fichier du CERL (cnp02040224) donne les mêmes années. Mort depuis plus de 160 ans : la traduction est libre. Date de l'édition : 1855, et non après 1862. Le volume porte bien une approbation du cardinal archevêque de Tours, mais elle est du 28 février 1852 : l'image agrandie montre un 5, que la lecture automatique avait pris pour un 6 ; et la pagination du volume est celle de la notice. Images : une page du fichier porte « Bibliothèque Saint Libère 2007. Toute reproduction à but non lucratif est autorisée. » ; la reproduction fidèle d'un livre du domaine public ne crée pas de droit nouveau, l'app est gratuite, et Vigilia n'emploie que les mots du livre de 1855, rien de ce que ce site a ajouté. À vérifier par le propriétaire : cette mention lui suffit-elle ?",
+  "digitalFile": "Un fichier de texte relu, hors du dépôt : content/private/livres-relus/dialogues.txt, sha256 bfe2e1d5ccd5a5c2183d8a15b1426e872a71d4b1e5e23f2ef5e2a0f77fd2b0f9. Il vient des images d'Internet Archive (PDF de 300 pages, sha256 6350fd01b618198e23c0cefe33963777c2b9e2b21dcd0a7ddfe19b7cafdb0afc), pages 33 à 291. Commande : npm run contenu:livres -- dialogues. Textes : content/private/bibliotheque/livre-dialogues/, hors du dépôt.",
+  "note": "Les trois premiers livres, 82 chapitres et trois préfaces, pages 25 à 283 du livre (33 à 291 du PDF). Édition abrégée : le livre quatrième, six chapitres du troisième et quatre récits y manquent, et l'app le dit à leur place. Trois lectures comparées mot à mot : celle d'une session sur le Mac, celle d'Internet Archive et celle de Tesseract ; chaque écart revu sur l'image. Ni les notes, ni l'introduction."
+}
