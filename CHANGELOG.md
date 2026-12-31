@@ -111,6 +111,10 @@ vrai téléphone.
 
 ### Corrigé
 
+- **Alerte de sécurité du paquet `ws`** (30 décembre 2026 ; GHSA-w7p6-25gg-jppr et GHSA-rx28-c24h-x234) : 8.23.1 passe à 8.23.4, et 7.5.14 à 7.5.16. Il ne sert qu'aux outils de
+  développement d'Expo et de React Native. Rien d'autre ne change.
+- **Alerte de sécurité du paquet `js-yaml`** (30 décembre 2026 ; GHSA-2xrw-5p2q-h55j) : 4.3.2 passe à 4.3.3. Il ne sert qu'aux outils d'Expo et à ESLint. Rien d'autre
+  ne change.
 - **Texte au plus grand réglage du téléphone (200 %)**, trente et un écrans vus sur l'émulateur Android le 28 décembre 2026 : les
   cinq onglets gardent leur icône, la date garde sa marge à droite, les cartes « Prière du matin » et « Prière du soir » prennent
   toute la largeur avec leur gravure, les choix en pastilles passent à la ligne au lieu de sortir de l'écran, « 25 » ne se coupe
