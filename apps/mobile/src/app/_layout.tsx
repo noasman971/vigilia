@@ -1,4 +1,4 @@
-import { useFonts } from 'expo-font';
+import { loadAsync, useFonts } from 'expo-font';
 import { Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
@@ -25,6 +25,9 @@ import { FONT_FILES } from '../ui/font-files';
 
 // Au chargement du module, avant tout rendu : la fenêtre a déjà le fond du thème choisi.
 prepareStartup(startupDevice);
+// Les polices aussi se demandent dès maintenant : le téléphone les prépare pendant que l'app ouvre ses textes. `useFonts` les
+// attend, et dit un échec.
+loadAsync(FONT_FILES).catch(() => undefined);
 
 /** Un lien vers un écran sans onglet garde l'accueil derrière lui. */
 export const unstable_settings = { anchor: '(tabs)' };
