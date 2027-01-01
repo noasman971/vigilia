@@ -67,6 +67,10 @@ Durées en millisecondes.
 - « Chercher » compte l'attente voulue après chaque lettre : 200 ou 220 ms avant, 60 maintenant.
 - Les églises viennent d'un annuaire inventé, aux dimensions du vrai (123 163 églises, 47 000 villes) : le vrai ne se construit pas sur cette
   machine.
+- Un mot tapé dès l'ouverture de l'écran attend que les textes soient prêts, une seule fois : 0,2 s pour la Bible, 0,6 s pour les dix-sept livres de
+  l'app d'essai. Chaque tranche bloque 15 ms au plus.
+- **Une longue page finit plus tard qu'avant**, et c'est voulu : un morceau par image, pour que le doigt passe entre deux. La messe du jour a tous ses
+  textes 0,35 s après l'ouverture (0,17 avant), Matines 0,17 (0,05 avant).
 - **Les autres écrans** montrent leur premier texte en 22 ms au plus. Un grain du chapelet, un verset, une phrase, une feuille qui s'ouvre
   répondaient déjà en 1 à 10 ms.
 
@@ -84,8 +88,12 @@ Durées en millisecondes.
 | Un réglage | Tous les textes ouverts se redessinaient, et la commande ne bougeait qu'après | La commande répond d'abord (`useSettingControls`), la page suit, et seul ce qui change se redessine (`reading/text-block.tsx`) |
 | Écouter | Les phrases et l'empreinte d'un chapitre se calculaient à chaque ouverture | À la première écoute, à la première marque ([ecoute.md](ecoute.md)) |
 
-**Ce que cela coûte** : de la mémoire, tant que l'écran de recherche est ouvert. 5 Mo pour la Bible, 4 pour les livres de l'app publique, 10 pour
-ceux de l'app d'essai (mesuré sous Hermes). Rien ne se garde ensuite.
+**Ce que cela coûte** :
+
+- de la mémoire, tant que l'écran de recherche est ouvert. 5 Mo pour la Bible, 4 pour les livres de l'app publique, 10 pour ceux de l'app d'essai
+  (mesuré sous Hermes). Rien ne se garde ensuite ;
+- 0,04 Mo de code : 7,77 Mo pour l'app Android de la CI, 7,73 avant. **Le plafond est à 7,80** (`apps/mobile/export-budget.json`) : la prochaine fonction
+  le touchera sans doute. Le relever se décide par le propriétaire.
 
 ### Ce qui prouve que rien d'autre n'a changé
 
@@ -101,7 +109,12 @@ Chaque règle réécrite a été comparée à l'ancienne, sur les vrais textes. 
 | Recherches dans la Bible, le psautier et les livres | 2 314 |
 | Villes, églises, cadres et ronds de la carte | 3 960 |
 
-Aucune animation n'est ôtée ni raccourcie, aucun dessin ne change, et le contrôle des bases à l'installation reste.
+**Le dessin non plus.** 35 écrans et réglages, dessinés dans un navigateur par l'ancien et le nouveau code, puis comparés au pixel : en clair et en
+sombre, et la plupart aussi dans le thème Église et à 200 %. Aucune différence visible : quelques dizaines de pixels au bord d'un rond, que le
+navigateur change aussi entre deux dessins du même code. Ce n'est pas le dessin d'un téléphone. Les églises, les diocèses, les saints, l'examen et la
+recherche latine n'ont pas leurs textes dans cet aperçu : leurs écrans n'y sont pas comparés.
+
+Aucune animation n'est ôtée ni raccourcie, et le contrôle des bases à l'installation reste.
 
 ## 3. Ne pas le reperdre
 
@@ -251,8 +264,12 @@ Mots tapés : « sanctus », « berger », « paris ». Première fois ; ensuite
 - **La copie des textes sur un vrai téléphone**, au tout premier lancement.
 - L'annuaire complet des églises, avec OpenStreetMap ; la fiche d'une église. La batterie.
 
-Regardé, et laissé tel quel : geler les onglets cachés (à juger sur un téléphone), un autre journal pour la base des préférences (ce qu'on efface n'y serait
-plus écrasé aussitôt), les images (720 points au plus), le contrôle des bases à l'installation.
+Regardé, et laissé tel quel :
+
+- charger le code au départ : 25 ms pour tous les modules du vrai code Android (2 100), le plus lent 2 ms ;
+- geler les onglets cachés : à juger sur un téléphone ;
+- un autre journal pour la base des préférences : ce qu'on efface n'y serait plus écrasé aussitôt ;
+- les images, 720 points au plus, et le contrôle des bases à l'installation.
 
 ## 6. Mesurer sur un vrai iPhone
 
