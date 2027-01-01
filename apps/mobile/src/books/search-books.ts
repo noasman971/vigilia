@@ -1,12 +1,12 @@
 /**
  * Recherche dans les livres à lire : leurs titres d'abord, puis leurs mots, un alinéa à la fois. Mêmes règles que dans la Bible
- * (`search/word-match.ts`). La base trie les chapitres, l'app relit ceux qui restent, par petits paquets : l'écran garde la main
- * entre deux. Les phrases de Vigilia (`missing`) ne répondent jamais. Pur ; rien n'est gardé des mots cherchés.
+ * (`search/word-match.ts`). Chaque chapitre se lit et se replie une fois, tant que l'écran de recherche est ouvert, un à la fois :
+ * l'écran garde la main entre deux. Les phrases de Vigilia (`missing`) ne répondent jamais. Pur ; rien n'est gardé des mots
+ * cherchés.
  */
 import type { BookDocument } from '@vigilia/content-schema';
 import type { Library } from '../library/library-types.ts';
-import { describeGlobPattern } from '../search/letter-patterns.ts';
-import { answers } from '../search/word-match.ts';
+import { findLines, foldLines, type FoldedLines } from '../search/folded-lines.ts';
 import {
   listBooks,
   nameEntry,
@@ -19,9 +19,19 @@ import {
 
 type SearchedLibrary = Pick<Library, 'readDocument' | 'rows'>;
 
-/** Où l'on cherche. À garder d'un rendu à l'autre : un autre objet est une autre recherche. */
-export type BookScope = {
+/** Chapitre prêt à répondre : une ligne par alinéa. */
+type SearchedChapter = { readonly id: string; readonly lines: FoldedLines };
+
+/** Livres où l'on cherche. À garder d'un rendu à l'autre : d'autres reliraient tout. */
+export type SearchedBooks = {
   readonly library: SearchedLibrary;
+  /** Chapitres d'un livre, dans l'ordre, lus et repliés à mesure, la première fois seulement. */
+  readChapters(book: string): Iterable<SearchedChapter>;
+};
+
+/** Où l'on cherche. À garder aussi : un autre objet est une autre recherche. */
+export type BookScope = {
+  readonly books: SearchedBooks;
   /** Un seul livre ; `null` : tous. */
   readonly book: string | null;
 };
@@ -46,8 +56,9 @@ export type BookPassageHit = {
 const LANGUAGE = 'fr';
 /** Chapitres lus d'un coup : une homélie peut en valoir vingt. */
 const CHAPTERS_PER_PACKET = 8;
-/** Au-delà, un mot de plus ne trie presque plus rien. */
-const MAX_FILTERED_WORDS = 4;
+
+/** Un texte sur une seule ligne. */
+const toLine = (text: string) => text.replaceAll('\n', ' ');
 
 type SearchedTitle = BookTitle & {
   /** Où l'on cherche : le titre, le numéro, l'auteur, le traducteur. */
@@ -68,10 +79,11 @@ function listChapterTitles(id: string, book: BookDocument): readonly SearchedTit
   );
 }
 
-const TITLES = new WeakMap<object, readonly SearchedTitle[]>();
+type SearchedTitles = { readonly titles: readonly SearchedTitle[]; readonly lines: FoldedLines };
+const TITLES = new WeakMap<object, SearchedTitles>();
 
-/** Tous les titres des livres ouverts, relevés une fois : les livres d'abord. */
-function listTitles(library: Pick<Library, 'readDocument'>): readonly SearchedTitle[] {
+/** Tous les titres des livres ouverts, relevés et repliés une fois : les livres d'abord. */
+function listTitles(library: Pick<Library, 'readDocument'>): SearchedTitles {
   const known = TITLES.get(library);
   if (known !== undefined) return known;
   const books = listBooks(library);
@@ -85,8 +97,10 @@ function listTitles(library: Pick<Library, 'readDocument'>): readonly SearchedTi
       return book === null ? [] : listChapterTitles(id, book);
     }),
   ];
-  TITLES.set(library, titles);
-  return titles;
+  const lines = foldLines(titles.map(({ words }) => toLine(words)).join('\n'), LANGUAGE);
+  const found = { titles, lines };
+  TITLES.set(library, found);
+  return found;
 }
 
 /** Livres et chapitres dont le nom a tous ces mots ; aucun sans mot. */
@@ -96,63 +110,81 @@ export function searchBookTitles(
   book: string | null = null,
 ): readonly BookTitle[] {
   if (library === null || words.length === 0) return [];
-  return listTitles(library).filter(
-    (title) =>
+  const { titles, lines } = listTitles(library);
+  return (
+    findLines(lines, words, LANGUAGE)
+      .flatMap((rank) => titles[rank] ?? [])
       // Dans un livre ouvert, son propre titre n'apprend rien.
-      (book === null || (title.book === book && title.chapter !== null)) &&
-      answers(title.words, words, LANGUAGE),
+      .filter((title) => book === null || (title.book === book && title.chapter !== null))
   );
 }
 
 const listChapterIds = (library: Pick<Library, 'readDocument'>, book: string): readonly string[] =>
   readBook(library, book)?.parts.flatMap(({ chapters }) => chapters.map(({ id }) => id)) ?? [];
 
-/** Chapitres de ce paquet que la base n'écarte pas, dans l'ordre du livre. */
-function readCandidates(
-  library: SearchedLibrary,
+/** Textes bruts de ces chapitres, d'un coup ; un chapitre absent de la base n'y est pas. */
+function readPacket(
+  { rows }: SearchedLibrary,
   book: string,
   chapters: readonly string[],
-  words: readonly string[],
-): readonly (readonly [chapter: string, lines: readonly unknown[]])[] {
-  const patterns = words.slice(0, MAX_FILTERED_WORDS).map(describeGlobPattern);
-  const sql = `SELECT name, content FROM documents WHERE name IN (${chapters.map(() => '?').join(', ')})${patterns
-    .map(() => ' AND content GLOB ?')
-    .join('')}`;
+): ReadonlyMap<string, string> {
   const prefix = `book/${book}/`;
-  const names = chapters.map((chapter) => prefix + chapter);
-  const found = new Map(
-    library.rows.all(sql, ...names, ...patterns).map(({ name, content }) => [String(name), String(content)]),
-  );
-  return chapters.flatMap((chapter) => {
-    const content = found.get(prefix + chapter);
-    if (content === undefined) return [];
-    const { lines } = JSON.parse(content) as { readonly lines?: unknown };
-    return Array.isArray(lines) ? [[chapter, lines as readonly unknown[]] as const] : [];
-  });
+  const sql = `SELECT name, content FROM documents WHERE name IN (${chapters.map(() => '?').join(', ')})`;
+  const found = rows.all(sql, ...chapters.map((chapter) => prefix + chapter));
+  return new Map(found.map(({ name, content }) => [String(name).slice(prefix.length), String(content)]));
 }
 
-/** Rangs des alinéas qui ont tous ces mots. */
-const listHits = (lines: readonly unknown[], words: readonly string[]): readonly number[] =>
-  lines.flatMap((stored, line) => {
-    const text = readLineText(stored);
-    return text !== null && answers(text, words, LANGUAGE) ? [line] : [];
-  });
+/** Un alinéa par ligne ; une ligne vide pour une phrase de Vigilia. Un chapitre sans alinéas ne répond pas. */
+function foldChapter(content: string | undefined): FoldedLines {
+  const document = content === undefined ? null : (JSON.parse(content) as { readonly lines?: unknown });
+  const lines: readonly unknown[] = Array.isArray(document?.lines) ? document.lines : [];
+  return foldLines(lines.map((line) => toLine(readLineText(line) ?? '')).join('\n'), LANGUAGE);
+}
 
-/** Alinéas qui ont tous ces mots, un paquet de chapitres après l'autre, dans l'ordre des livres. Un paquet peut être vide. */
+const NOTHING_READ: ReadonlyMap<string, string> = new Map();
+
+export function openSearchedBooks(library: SearchedLibrary): SearchedBooks {
+  const chapterIds = new Map<string, readonly string[]>();
+  /** Chapitres repliés, par « livre/chapitre ». */
+  const folded = new Map<string, FoldedLines>();
+  function* readChapters(book: string): Generator<SearchedChapter> {
+    const ids = chapterIds.get(book) ?? listChapterIds(library, book);
+    chapterIds.set(book, ids);
+    for (let first = 0; first < ids.length; first += CHAPTERS_PER_PACKET) {
+      const packet = ids.slice(first, first + CHAPTERS_PER_PACKET);
+      const missing = packet.filter((id) => !folded.has(`${book}/${id}`));
+      const contents = missing.length === 0 ? NOTHING_READ : readPacket(library, book, missing);
+      // Un chapitre à la fois : replier une homélie prend déjà le temps d'une image.
+      for (const id of packet) {
+        const lines = folded.get(`${book}/${id}`) ?? foldChapter(contents.get(id));
+        folded.set(`${book}/${id}`, lines);
+        yield { id, lines };
+      }
+    }
+  }
+  return { library, readChapters };
+}
+
+/** Chapitres de ces livres, dans l'ordre. */
+function* listSearched({ books, book }: BookScope): Generator<SearchedChapter & { readonly book: string }> {
+  const ids = book === null ? listBooks(books.library).map(({ id }) => id) : [book];
+  for (const id of ids) for (const chapter of books.readChapters(id)) yield { ...chapter, book: id };
+}
+
+/** Lit les titres, puis les chapitres, avant le premier mot : un à la fois. */
+export function* prepareBooks(scope: BookScope): Generator<undefined> {
+  listTitles(scope.books.library);
+  yield undefined;
+  const chapters = listSearched(scope);
+  while (chapters.next().done !== true) yield undefined;
+}
+
+/** Alinéas qui ont tous ces mots, un chapitre après l'autre, dans l'ordre des livres. Un paquet peut être vide. */
 export function* searchBooks(
-  { library, book }: BookScope,
+  scope: BookScope,
   words: readonly string[],
 ): Generator<readonly BookPassageHit[]> {
-  const books = book === null ? listBooks(library).map(({ id }) => id) : [book];
-  for (const id of books) {
-    const chapters = listChapterIds(library, id);
-    for (let first = 0; first < chapters.length; first += CHAPTERS_PER_PACKET) {
-      const packet = chapters.slice(first, first + CHAPTERS_PER_PACKET);
-      // Un chapitre à la fois : relire une homélie prend déjà le temps d'une image.
-      for (const [chapter, lines] of readCandidates(library, id, packet, words)) {
-        yield listHits(lines, words).map((line) => ({ book: id, chapter, line }));
-      }
-      yield [];
-    }
+  for (const { book, id, lines } of listSearched(scope)) {
+    yield findLines(lines, words, LANGUAGE).map((line) => ({ book, chapter: id, line }));
   }
 }

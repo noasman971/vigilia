@@ -71,7 +71,9 @@ export const readChapterLines = (
  */
 export function readLineText(line: unknown): string | null {
   const text = isRecord(line) ? line.centered : line;
-  return typeof text === 'string' ? text.replace(/[⟦⟧]/gu, '') : null;
+  if (typeof text !== 'string') return null;
+  // Presque aucun alinéa n'a d'italique : le voir d'abord coûte moins que de chercher les deux marques dans tous.
+  return text.includes('⟦') || text.includes('⟧') ? text.replace(/[⟦⟧]/gu, '') : text;
 }
 
 /** Ce que dit la fiche de sa source. */
@@ -110,9 +112,30 @@ export type FoundChapter = {
   readonly next: string | null;
 };
 
-export function findChapter({ parts }: BookDocument, id: string): FoundChapter | null {
-  const places = parts.flatMap((part) => part.chapters.map((entry) => ({ part, entry })));
-  const rank = places.findIndex(({ entry }) => entry.id === id);
+type BookPlaces = {
+  readonly places: readonly Pick<FoundChapter, 'part' | 'entry'>[];
+  /** Rang d'un chapitre dans tout le livre. */
+  readonly ranks: ReadonlyMap<string, number>;
+};
+const PLACES = new WeakMap<BookDocument, BookPlaces>();
+
+/** Chapitres d'un livre, dans l'ordre, relevés une fois : nommer tous ceux d'un long livre les relirait sinon autant de fois. */
+function listPlaces(book: BookDocument): BookPlaces {
+  const known = PLACES.get(book);
+  if (known !== undefined) return known;
+  const places = book.parts.flatMap((part) => part.chapters.map((entry) => ({ part, entry })));
+  const ranks = new Map<string, number>();
+  places.forEach(({ entry }, rank) => {
+    if (!ranks.has(entry.id)) ranks.set(entry.id, rank);
+  });
+  const found = { places, ranks };
+  PLACES.set(book, found);
+  return found;
+}
+
+export function findChapter(book: BookDocument, id: string): FoundChapter | null {
+  const { places, ranks } = listPlaces(book);
+  const rank = ranks.get(id) ?? -1;
   const place = places[rank];
   if (place === undefined) return null;
   return {

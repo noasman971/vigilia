@@ -2,7 +2,12 @@
 import type { BookLine } from '@vigilia/content-schema';
 import { describe, expect, it, vi } from 'vitest';
 import { listBooks, readBook, readChapterLines, readLineText } from '../../src/books/book-texts.ts';
-import { searchBooks, searchBookTitles } from '../../src/books/search-books.ts';
+import {
+  openSearchedBooks,
+  prepareBooks,
+  searchBooks,
+  searchBookTitles,
+} from '../../src/books/search-books.ts';
 import type { Library } from '../../src/library/library-types.ts';
 import { answers, readSearchedWords } from '../../src/search/word-match.ts';
 import { createBookLibrary } from './book-library.ts';
@@ -42,7 +47,7 @@ const library = createBookLibrary({
 });
 
 const search = (typed: string, book: string | null = null) =>
-  [...searchBooks({ library, book }, readSearchedWords(typed, 'fr'))]
+  [...searchBooks({ books: openSearchedBooks(library), book }, readSearchedWords(typed, 'fr'))]
     .flat()
     .map((hit) => `${hit.book} ${hit.chapter} ${hit.line}`);
 
@@ -62,7 +67,7 @@ function readAll(typed: string, opened: Library = library): readonly string[] {
 }
 
 describe('dans le texte', () => {
-  it('chaque mot, et chaque début de mot, avec ou sans accents : le premier tri de la base ne perd rien', () => {
+  it('chaque mot, et chaque début de mot, avec ou sans accents : rien ne se perd', () => {
     const texts = LINES.map((line) => readLineText(line) ?? '');
     const words = texts.flatMap((text) => text.match(/[\p{L}\p{N}]+/gu) ?? []);
     const beginnings = words.flatMap((word) => [...word].map((_, index) => word.slice(0, index + 1)));
@@ -102,13 +107,29 @@ describe('dans le texte', () => {
   });
 
   it('avance par petits paquets, et n’en lit pas un de plus une fois abandonnée', () => {
+    const books = openSearchedBooks(library);
     const all = vi.spyOn(library.rows, 'all');
-    const packets = searchBooks({ library, book: 'long' }, ['noix']);
+    const packets = searchBooks({ books, book: 'long' }, ['noix']);
     packets.next();
-    expect(all).toHaveBeenCalledTimes(1);
-    // Vingt chapitres : trois lectures de la base, et un paquet par chapitre retenu.
-    expect([...packets].length).toBeGreaterThan(10);
-    expect(all).toHaveBeenCalledTimes(3);
+    const reads = all.mock.calls.length;
+    packets.return(undefined);
+    expect(packets.next().done).toBe(true);
+    expect(all).toHaveBeenCalledTimes(reads);
+    all.mockRestore();
+  });
+
+  it('chaque chapitre se lit une fois : préparés, les livres répondent sans la base', () => {
+    const scope = { books: openSearchedBooks(library), book: null };
+    const preparing = prepareBooks(scope);
+    // Les titres, un chapitre, puis un mot tapé avant la fin.
+    preparing.next();
+    preparing.next();
+    const all = vi.spyOn(library.rows, 'all');
+    expect([...searchBooks(scope, ['noix'])].flat()).not.toEqual([]);
+    const reads = all.mock.calls.length;
+    expect([...preparing].length).toBeGreaterThan(count);
+    expect([...searchBooks(scope, ['vent'])].flat()).not.toEqual([]);
+    expect(all).toHaveBeenCalledTimes(reads);
     all.mockRestore();
   });
 });
