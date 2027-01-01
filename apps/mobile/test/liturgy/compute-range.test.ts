@@ -39,6 +39,24 @@ describe('computeRange', () => {
     expect(pause).toHaveBeenCalledTimes(4);
   });
 
+  test('un calcul de fond attend aussi pour sa première tranche', async () => {
+    const done: string[] = [];
+    const onDay = (date: string) => void done.push(date);
+    const finished = computeRange(DATES, { signal: { aborted: false }, isBackground: true, onDay });
+    expect(done).toEqual([]);
+    await expect(finished).resolves.toBe(true);
+    expect(done).toEqual(DATES);
+  });
+
+  test('un calcul de fond quitté avant sa première tranche ne calcule rien', async () => {
+    const controller = new AbortController();
+    const onDay = vi.fn();
+    const finished = computeRange(DATES, { signal: controller.signal, isBackground: true, onDay });
+    controller.abort();
+    await expect(finished).resolves.toBe(false);
+    expect(onDay).not.toHaveBeenCalled();
+  });
+
   test('s’arrête dès que l’écran est quitté', async () => {
     const controller = new AbortController();
     const { done, finished } = computeSlowDays(4, controller.signal);

@@ -65,8 +65,13 @@ type SearchedTitle = BookTitle & {
   readonly words: string;
 };
 
+const CHAPTER_TITLES = new WeakMap<BookDocument, readonly SearchedTitle[]>();
+
+/** Titres des chapitres d'un livre, relevés une fois. */
 function listChapterTitles(id: string, book: BookDocument): readonly SearchedTitle[] {
-  return book.parts.flatMap((part) =>
+  const known = CHAPTER_TITLES.get(book);
+  if (known !== undefined) return known;
+  const titles = book.parts.flatMap((part) =>
     part.chapters.map((entry) => ({
       ...{ book: id, chapter: entry.id, title: nameEntry(entry) },
       place: nameInBook(book, entry.id),
@@ -77,6 +82,8 @@ function listChapterTitles(id: string, book: BookDocument): readonly SearchedTit
       ].join(' '),
     })),
   );
+  CHAPTER_TITLES.set(book, titles);
+  return titles;
 }
 
 type SearchedTitles = { readonly titles: readonly SearchedTitle[]; readonly lines: FoldedLines };
@@ -103,8 +110,17 @@ function listTitles(library: Pick<Library, 'readDocument'>): SearchedTitles {
   return found;
 }
 
-/** Relève les titres avant le premier mot : la première lettre tapée n'attend pas. */
-export const prepareBookTitles = (library: Pick<Library, 'readDocument'>): void => void listTitles(library);
+/** Relève les titres avant le premier mot, un livre à la fois : la première lettre tapée n'attend pas. */
+export function* prepareBookTitles(library: Pick<Library, 'readDocument'>): Generator<undefined> {
+  const books = TITLES.has(library) ? [] : listBooks(library);
+  for (const { id } of books) {
+    const book = readBook(library, id);
+    if (book !== null) listChapterTitles(id, book);
+    yield undefined;
+  }
+  listTitles(library);
+  yield undefined;
+}
 
 /** Livres et chapitres dont le nom a tous ces mots ; aucun sans mot. */
 export function searchBookTitles(
@@ -176,8 +192,7 @@ function* listSearched({ books, book }: BookScope): Generator<SearchedChapter & 
 
 /** Lit les titres, puis les chapitres, avant le premier mot : un à la fois. */
 export function* prepareBooks(scope: BookScope): Generator<undefined> {
-  listTitles(scope.books.library);
-  yield undefined;
+  yield* prepareBookTitles(scope.books.library);
   const chapters = listSearched(scope);
   while (chapters.next().done !== true) yield undefined;
 }

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { listBooks, readBook, readChapterLines, readLineText } from '../../src/books/book-texts.ts';
 import {
   openSearchedBooks,
+  prepareBookTitles,
   prepareBooks,
   searchBooks,
   searchBookTitles,
@@ -121,7 +122,7 @@ describe('dans le texte', () => {
   it('chaque chapitre se lit une fois : préparés, les livres répondent sans la base', () => {
     const scope = { books: openSearchedBooks(library), book: null };
     const preparing = prepareBooks(scope);
-    // Les titres, un chapitre, puis un mot tapé avant la fin.
+    // Les titres de deux livres, puis un mot tapé avant la fin.
     preparing.next();
     preparing.next();
     const all = vi.spyOn(library.rows, 'all');
@@ -165,6 +166,25 @@ describe('dans les titres', () => {
     expect(titles('voyage')).toContain('long — Un mousse');
     expect(titles('voyage', 'long')[0]).toBe('long 1.1 Le Long Voyage, chapitre 1');
     expect(titles('ramer', 'long')).toEqual([]);
+  });
+
+  it('relevés d’avance, un livre à la fois, ils répondent sans la base', () => {
+    const asked: string[] = [];
+    const counted = {
+      readDocument: (name: string) => {
+        asked.push(name);
+        return library.readDocument(name);
+      },
+    };
+    const preparing = prepareBookTitles(counted);
+    preparing.next();
+    // La liste des livres, puis le premier.
+    expect(asked).toHaveLength(2);
+    expect([...preparing]).toHaveLength(listBooks(library).length);
+    asked.length = 0;
+    expect(searchBookTitles(counted, ['mousse'])).toEqual(searchBookTitles(library, ['mousse']));
+    expect([...prepareBookTitles(counted)]).toHaveLength(1);
+    expect(asked).toEqual([]);
   });
 
   it('rien sans mot, ni sans la base des livres', () => {

@@ -32,7 +32,7 @@ export function useMassDays(): MassDays | null {
       }
     };
     const compute = async () => {
-      if (!(await computeRange(listComingDates(today), { signal, onDay }))) return;
+      if (!(await computeRange(listComingDates(today), { signal, isBackground: true, onDay }))) return;
       knownDays = { data, today, days };
       setKnown(knownDays);
     };

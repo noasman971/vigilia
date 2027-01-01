@@ -47,7 +47,7 @@ async function computeDates(
       // Un jour que le moteur refuse n'a pas de lien ; l'écran de ce jour, lui, dira l'erreur.
     }
   };
-  return (await computeRange([...known.left], { signal, onDay })) ? known : null;
+  return (await computeRange([...known.left], { signal, isBackground: true, onDay })) ? known : null;
 }
 
 /** Dates des textes, calculées seulement quand un écran de recherche est ouvert. */

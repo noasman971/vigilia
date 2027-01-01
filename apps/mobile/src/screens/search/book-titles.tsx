@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { linkToBookPassage } from '../../books/book-address';
 import { isSummaryTitle, listBooks } from '../../books/book-texts';
 import { prepareBookTitles, searchBookTitles, type BookTitle } from '../../books/search-books';
-import { whenFree } from '../../device/free-time';
+import { prepareWhenFree } from '../../device/free-time';
 import { useBookLibrary } from '../../library/library-context';
 import { readSearchedWords } from '../../search/word-match';
 import { SectionTitle } from '../../ui/page';
@@ -20,7 +20,7 @@ const shorten = (title: string): string =>
 /** Relève les titres des livres dès que l'écran s'ouvre et que le téléphone est libre. */
 export function usePreparedBookTitles(): void {
   const library = useBookLibrary();
-  useEffect(() => (library === null ? undefined : whenFree(() => prepareBookTitles(library))), [library]);
+  useEffect(() => (library === null ? undefined : prepareWhenFree(prepareBookTitles(library))), [library]);
 }
 
 /** « Livres » : les titres qui ont ces mots, puis de quoi les chercher dans le texte. Rien sans la base des livres. */

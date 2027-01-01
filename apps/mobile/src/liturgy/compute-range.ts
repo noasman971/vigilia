@@ -9,21 +9,27 @@ const SLICE_MS = 8;
 /** Arrêt demandé : écran quitté, autre mois choisi. */
 export type SliceSignal = { readonly aborted: boolean };
 
-export type SliceOptions<Item> = {
+type SliceTiming = {
   readonly signal: SliceSignal;
+  /** Vrai : rien à l'écran n'attend ce calcul. Sa première tranche aussi passe alors après les gestes et les rendus. */
+  readonly isBackground?: boolean;
+};
+
+export type SliceOptions<Item> = SliceTiming & {
   /** Calcule un élément et garde son résultat. */
   onItem(item: Item): void;
 };
 
 /**
  * Appelle `onItem` pour chaque élément, dans l'ordre donné : mettre d'abord ce qui est à l'écran. La première
- * tranche est synchrone.
+ * tranche est synchrone, sauf pour un calcul de fond.
  * @returns Vrai si tous les éléments sont passés, faux si l'arrêt a été demandé avant.
  */
 export async function computeInSlices<Item>(
   items: readonly Item[],
-  { signal, onItem }: SliceOptions<Item>,
+  { signal, isBackground = false, onItem }: SliceOptions<Item>,
 ): Promise<boolean> {
+  if (isBackground) await waitForFreeTime();
   let sliceStart = performance.now();
   for (const item of items) {
     if (performance.now() - sliceStart >= SLICE_MS) {
@@ -36,12 +42,13 @@ export async function computeInSlices<Item>(
   return true;
 }
 
-export type RangeOptions = {
-  readonly signal: SliceSignal;
+export type RangeOptions = SliceTiming & {
   /** Calcule un jour et garde son résultat. */
   onDay(date: string): void;
 };
 
 /** `computeInSlices` pour des jours. */
-export const computeRange = (dates: readonly string[], { signal, onDay }: RangeOptions): Promise<boolean> =>
-  computeInSlices(dates, { signal, onItem: onDay });
+export const computeRange = (
+  dates: readonly string[],
+  { onDay, ...timing }: RangeOptions,
+): Promise<boolean> => computeInSlices(dates, { ...timing, onItem: onDay });
