@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useCanonPeople } from '../../dioceses/use-canon-people';
 import { cleanName, MAX_NAME_LENGTH, orReigningPope, type NameForms } from '../../preferences/settings';
-import { useSettings } from '../../preferences/settings-context';
+import { useSettingControls } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
@@ -46,7 +46,7 @@ export function CanonNamesRow() {
 
 /** Ce qui est tapé, enregistré après une pause ou en quittant l'écran. */
 function useNameDraft(key: CanonNameField['key']) {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   const [draft, setDraft] = useState<NameForms>(settings[key]);
   const isPending = useRef(false);
   const save = useEffectEvent(() => {

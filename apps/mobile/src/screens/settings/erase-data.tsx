@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { eraseDiary } from '../../companion/use-diary';
 import { backupPort } from '../../backup/backup-port';
 import { removeSharedImages } from '../../device/share-image';
-import { useSettings } from '../../preferences/settings-context';
+import { useSettingControls } from '../../preferences/settings-context';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
 import { BottomSheet } from '../../ui/bottom-sheet';
@@ -20,7 +20,7 @@ type EraseDataProps = {
 
 /** « Effacer mes données », après confirmation. Rien n'est dit effacé tant que ce n'est pas fait. */
 export function EraseData({ hasReminders, onErased }: EraseDataProps) {
-  const { clearAll } = useSettings();
+  const { clearAll } = useSettingControls();
   const { sentence, forget, hold, showHeld } = useOutcome();
   const [isAsking, setAsking] = useState(false);
   const ask = () => {

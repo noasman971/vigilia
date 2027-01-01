@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { useSettings } from '../preferences/settings-context';
+import { useSettingControls } from '../preferences/settings-context';
 import { useAppTheme } from '../theme/app-theme';
 import { COLORS, RADIUS, SPACE, STROKE, THEME_NAMES, type ThemeName } from '../theme/tokens';
 import { FONT } from '../theme/typography';
@@ -12,7 +12,7 @@ const SAMPLE = { size: 25, leading: 1.15, height: 48 } as const;
 
 /** Lumière de la page : une carte par thème, peinte à ses couleurs. Sous « Système », celle du moment est cerclée. */
 export function LightCards() {
-  const { updateSettings } = useSettings();
+  const { updateSettings } = useSettingControls();
   const { name } = useAppTheme();
   return (
     <View accessibilityRole="radiogroup" style={styles.cards}>

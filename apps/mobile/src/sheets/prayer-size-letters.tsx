@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import type { AppSettings } from '../preferences/settings';
-import { useSettings } from '../preferences/settings-context';
+import { useSettingControls } from '../preferences/settings-context';
 import { useAppTheme } from '../theme/app-theme';
 import { RADIUS } from '../theme/tokens';
 import { FONT } from '../theme/typography';
@@ -22,7 +22,7 @@ const LEADING = 1.25;
  * touche aucun ; le plus proche est alors allumé.
  */
 export function PrayerSizeLetters() {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   const { colors, shape } = useAppTheme();
   const nearest = findNearestSize(settings.prayerSize);
   const choose = (prayerSize: AppSettings['prayerSize']) => updateSettings({ prayerSize });

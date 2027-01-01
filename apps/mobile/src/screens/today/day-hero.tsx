@@ -10,7 +10,7 @@ import { formatCelebrationLink } from '../../liturgy/celebration-name';
 import { describeDayLines } from '../../liturgy/day-line';
 import { usePhoneHour } from '../../liturgy/use-today';
 import { usePersonal } from '../../personal/use-personal';
-import { useSettings } from '../../preferences/settings-context';
+import { useSettingControls } from '../../preferences/settings-context';
 import { preferences } from '../../preferences/store';
 import { useAppTheme } from '../../theme/app-theme';
 import type { Ground } from '../../theme/day-palette';
@@ -78,7 +78,7 @@ export function DayHero({ today }: { readonly today: TodayContent }) {
 function TopLine({ ground }: { readonly ground: Ground }) {
   const { name, colors } = useAppTheme();
   const { top } = useSafeAreaInsets();
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   const { firstName } = usePersonal();
   const router = useRouter();
   const greeting = isEvening(usePhoneHour()) ? 'Bonsoir' : 'Bonjour';
