@@ -1,6 +1,7 @@
 /**
  * Calculs longs sans bloquer l'écran : par tranches courtes, la main rendue entre deux.
  */
+import { waitForFreeTime } from '../device/free-time.ts';
 
 /** Durée d'une tranche : la moitié d'une image à 60 par seconde. */
 const SLICE_MS = 8;
@@ -26,7 +27,7 @@ export async function computeInSlices<Item>(
   let sliceStart = performance.now();
   for (const item of items) {
     if (performance.now() - sliceStart >= SLICE_MS) {
-      await new Promise((resolve) => setTimeout(resolve, 0));
+      await waitForFreeTime();
       sliceStart = performance.now();
     }
     if (signal.aborted) return false;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { whenFree } from '../device/free-time';
 
 export type SlicedSearchState<Hit> = {
   /** `searching` : la liste grandit encore. */
@@ -30,7 +31,8 @@ function runSearch<Source, Hit>(
   const packets = search(source, words);
   const found: Hit[] = [];
   let shownAt = 0;
-  let timer = setTimeout(work, TYPING_PAUSE);
+  const pause = setTimeout(work, TYPING_PAUSE);
+  let giveUp = () => clearTimeout(pause);
   function work() {
     const end = Date.now() + SLICE;
     try {
@@ -47,9 +49,9 @@ function runSearch<Source, Hit>(
       shownAt = Date.now();
       publish({ status: 'searching', hits: [...found] });
     }
-    timer = setTimeout(work, 0);
+    giveUp = whenFree(work);
   }
-  return () => clearTimeout(timer);
+  return () => giveUp();
 }
 
 /** Ce qui répond à tous ces mots, trouvé sans figer l'écran. Une recherche nouvelle abandonne la précédente. */
