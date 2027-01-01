@@ -58,7 +58,7 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
   const { show: showBars, toggle: toggleBars } = useReadingBars();
   const press = useTextPress(toggleBars);
   const column = widenColumn(describeReadingColumn(shape, settings), insets);
-  const { scrollRef, contentRef, scrollY, lampY, light, markIndex, isPlaced, ...handlers } = useReadingPage({
+  const page = useReadingPage({
     blocks,
     marks,
     openingMarks: props.openingMarks,
@@ -70,6 +70,8 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
     onMarkChange: props.onMarkChange,
     onReturnTargetChange: props.onReturnTargetChange,
   });
+  const { scrollRef, contentRef, scrollY, lampY, light, markIndex, isPlaced, isLampPlaced, ...handlers } =
+    page;
   useScreenAwake(settings.keepAwake, KEEP_AWAKE_TAG);
   // Une page qui s'en va barres effacées ne laisse pas l'app sans barres.
   useEffect(() => showBars, [showBars]);
@@ -92,7 +94,7 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
             marks={marks}
             markIndex={markIndex}
             measures={light}
-            isPartLit={settings.lightCurrentPart}
+            isPartLit={settings.lightCurrentPart && isLampPlaced}
             topInset={insets.top}
             scrollY={scrollY}
             lampY={lampY}

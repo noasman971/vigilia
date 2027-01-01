@@ -74,6 +74,8 @@ const measureParts = (ruler: ContentRuler, ranges: ReadonlyMap<string, BlockRang
 /** Mesures, ligne gardée, reprise et sauts d'une page de lecture. */
 export function useReadingPage(options: ReadingPageOptions) {
   const { blocks, marks, bottomBarHeight, onPositionChange, onMarkChange, onReturnTargetChange } = options;
+  /** Faux : seul le début de la page est monté. */
+  const isWhole = marks.length === options.openingMarks.length;
   const contentRef = useRef<HostInstance>(null);
   const viewportHeight = useRef(0);
   const jumps = useRef<readonly Jump[]>([]);
@@ -221,7 +223,7 @@ export function useReadingPage(options: ReadingPageOptions) {
    */
   const noteLeftPlace = () => {
     const [from, arrival] = [leftPlace.current, openedAt.current];
-    if (from === null || arrival === null || marks.length === 0) return;
+    if (from === null || arrival === null || !isWhole) return;
     leftPlace.current = null;
     const markLeft = marks[findReachedMark(marks, blocks, findBlock(blocks, from.blockId))];
     jumps.current = [{ from, fromStepId: findStepOf(marks, markLeft)?.id ?? '', arrow: null, arrival }];
@@ -317,6 +319,8 @@ export function useReadingPage(options: ReadingPageOptions) {
     light,
     markIndex,
     isPlaced,
+    /** Faux : la lampe serait en haut du fil, puis sauterait à sa place avec les repères de la page entière. */
+    isLampPlaced: isWhole || opening.place === null,
     onScroll: scroll.onScroll,
     onContentSizeChange: measure,
     onLayout: (event: LayoutChangeEvent) => {

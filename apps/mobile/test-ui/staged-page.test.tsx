@@ -3,6 +3,7 @@ import { act, userEvent, within } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import { saveBookPlace } from '../src/preferences/book-place';
 import { saveReadingPosition } from '../src/preferences/reading-position';
+import { createSettingsSession } from '../src/preferences/stored-settings';
 import { createBookLibrary } from '../test/books/book-library';
 import { createFantasyLibrary } from '../test/screens/bible/fantasy-bibles';
 import { deliverBooks, deliverLibrary } from './support/library';
@@ -20,6 +21,12 @@ jest.mock(
   '../src/reading/use-reading-scroll',
   () => jest.requireActual<typeof import('./support/reading-page')>('./support/reading-page').scrollModule,
 );
+
+jest.mock('../src/light/lamp-dot', () => {
+  const { createElement } = jest.requireActual<typeof import('react')>('react');
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  return { LampDot: () => createElement(View, { testID: 'lamp' }) };
+});
 
 /** Un chapitre inventé de soixante alinéas, longs de six cents signes. */
 const PARAGRAPHS = Array.from(
@@ -131,6 +138,26 @@ it('rouverte à sa place, la messe se monte d’abord jusqu’à elle, et la lig
   await layOut(700);
   await pass();
   expect(page.scrollY).toBe(line);
+});
+
+it.each([
+  ['en haut : elle est à sa place tout de suite', null, 1],
+  ['au milieu : elle attend la sienne, avec la page entière', 'offertory-title', 0],
+] as const)('la lampe de la partie lue, page ouverte %s', async (_where, blockId, lampCount) => {
+  createSettingsSession(preferences).update({ lightCurrentPart: true });
+  if (blockId !== null)
+    saveReadingPosition(preferences, {
+      ...{ date: '2026-12-23', massNumber: 1, blockId, part: 0 },
+      savedAt: Date.now() - 60_000,
+    });
+  const countLamps = () => screen.queryAllByTestId('lamp', { includeHiddenElements: true }).length;
+  const pass = holdFrames();
+  await openApp('/messe');
+  await layOut();
+  expect(countLamps()).toBe(lampCount);
+  for (let frame = 0; frame < MOST_FRAMES; frame++) await pass();
+  await layOut(700);
+  expect(countLamps()).toBe(1);
 });
 
 it('une partie demandée trop tôt s’ouvre dès que la page est entière', async () => {
