@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useEffectEvent } from 'react';
 import { AppState } from 'react-native';
 import { useDiary } from '../../companion/use-diary';
+import { waitForFreeTime } from '../../device/free-time';
 import { useLibraryState } from '../../library/library-context';
 import { todayInPhoneTimeZone } from '../../liturgy/day-view';
 import { notificationPort } from '../../reminders/notification-port';
@@ -10,7 +11,6 @@ import { useChurchDirectory, useChurchPlace } from '../churches/use-churches';
 import { planConfessionReminders, REMINDER_PREFIX } from './reminder-words';
 
 const inTurn = createQueue();
-const pause = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 const readTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 /** @returns Faux si le téléphone n'a pas suivi : à refaire. */
@@ -75,7 +75,7 @@ function LitReminder() {
       if (moment === done) return;
       done = moment;
       const choice = { directory, place, onlyTraditional };
-      const isPosted = await post(() => planConfessionReminders(reminder, choice, now, pause));
+      const isPosted = await post(() => planConfessionReminders(reminder, choice, now, waitForFreeTime));
       if (!isPosted && done === moment) done = '';
     });
   }, [reminder, directory, place, onlyTraditional, isWaiting]);

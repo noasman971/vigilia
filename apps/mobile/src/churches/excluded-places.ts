@@ -9,14 +9,30 @@ import type { Church } from './church-types.ts';
 const SIGNS =
   /f?sspx|laportelatine\.org|piusx\.org\.pl|(?:fraternit\w*|society|priesterbruderschaft|priesterbroederschap|bractw\w+|hermandad|fraternidad\w*)[^\n]{0,30}\b(?:pie|pius|pio|piusa) (?:x|the tenth)\b/u;
 
+/**
+ * Bouts de mots sans lesquels aucun signe ne se lit : les chercher dans des milliers de fiches coûte dix fois moins que `SIGNS`,
+ * qui reste seul à trancher.
+ */
+const HINTS = {
+  alone: ['sspx', 'laportelatine.org', 'piusx.org.pl'],
+  bodies: ['fraternit', 'society', 'priesterbr', 'bractw', 'hermandad', 'fraternidad'],
+  patrons: ['pie', 'pius', 'pio', 'piusa'].flatMap((name) => [`${name} x`, `${name} the tenth`]),
+} as const;
+const hasOne = (words: string, parts: readonly string[]): boolean =>
+  parts.some((part) => words.includes(part));
+const hasHint = (words: string): boolean =>
+  hasOne(words, HINTS.alone) || (hasOne(words, HINTS.bodies) && hasOne(words, HINTS.patrons));
+
 type Named = Pick<Church, 'name' | 'url' | 'indication' | 'note'>;
 
 const writeWords = ({ name, url, indication = '', note = '' }: Named): string =>
   [name, url, indication, note].join('\n');
 
 /** Vrai si l'une de ces fiches dit elle-même qu'elle est de la FSSPX. Un signe tient sur une ligne : toutes se lisent d'un coup. */
-const isOneNamedExcluded = (places: readonly Named[]): boolean =>
-  SIGNS.test(foldName(places.map(writeWords).join('\n')));
+function isOneNamedExcluded(places: readonly Named[]): boolean {
+  const words = foldName(places.map(writeWords).join('\n'));
+  return hasHint(words) && SIGNS.test(words);
+}
 
 /** Vrai si une fiche dit elle-même qu'elle est de la FSSPX. */
 export const isNamedExcluded = (place: Named): boolean => isOneNamedExcluded([place]);

@@ -9,6 +9,8 @@ describe('la communauté', () => {
     ['Chapelle inventée (FSSPX)', '', undefined],
     ['Chapelle inventée', 'https://fssp.example/lieu', 'FSSP'],
     ['Église inventée', 'https://icrsp-ville.example', 'ICRSP'],
+    ['Église inventée', 'https://www.institute-christ-king.example', 'ICRSP'],
+    ['Église inventée', 'https://institutdubonpasteur.example', 'IBP'],
     ['Église Saint-Pie X', '', undefined],
     ['Église Saint-Pierre', 'https://paroisse.example', undefined],
   ])('%s, %s', (name, url, community) => {

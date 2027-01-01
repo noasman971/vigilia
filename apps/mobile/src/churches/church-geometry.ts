@@ -1,4 +1,6 @@
 /** Distances et points de la carte. Pur. */
+import { dropCommonAccents, dropOtherAccents } from '../search/accents.ts';
+
 export type Point = { readonly lat: number; readonly lon: number };
 
 const RADIAN = Math.PI / 180;
@@ -22,12 +24,10 @@ export function writeDistance(distance: number): string {
 
 /** Nom sans accents ni capitales, pour chercher et comparer. */
 export const foldName = (name: string): string =>
-  name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/gu, '')
+  dropOtherAccents(dropCommonAccents(name.normalize('NFD')))
     .toLowerCase()
-    .replace(/æ/gu, 'ae')
-    .replace(/œ/gu, 'oe');
+    .replaceAll('æ', 'ae')
+    .replaceAll('œ', 'oe');
 
 /** Le même, un seul blanc entre les mots. */
 export const foldWords = (name: string): string =>
@@ -59,7 +59,7 @@ export function decodePoints(text: string): Float64Array {
   const bytes = decodeBytes(text);
   const points = new Float64Array(Math.floor(bytes.length / 4) * 2);
   const readNumber = (at: number) => bytes.charCodeAt(at) | (bytes.charCodeAt(at + 1) << 8);
-  for (let index = 0; index < points.length; index += 2) {
+  for (let index = 0, end = points.length; index < end; index += 2) {
     points[index] = (readNumber(2 * index) / 65535) * 180 - 90;
     points[index + 1] = (readNumber(2 * index + 2) / 65535) * 360 - 180;
   }

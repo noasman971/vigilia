@@ -3,6 +3,7 @@
  * suffit, et tous les mots doivent y être. Pur.
  */
 import type { Bible } from '../library/library-types.ts';
+import { dropCommonAccents, dropOtherAccents } from './accents.ts';
 
 type Language = Bible['language'];
 
@@ -11,10 +12,6 @@ const MINIMUM_LETTERS = 2;
 /** Un paragraphe collé par mégarde ne fait pas une recherche sans fin. */
 const MAXIMUM_WORDS = 12;
 
-/** Accents du français et du latin, détachés de leur lettre. Les ôter un à un va plus vite que par un motif. */
-const COMMON_ACCENTS = ['\u0301', '\u0300', '\u0302', '\u0327', '\u0308'] as const;
-/** Ceux du grec, et les plus rares. */
-const OTHER_ACCENTS = /[\u0300-\u036f]/g;
 /** Autres alphabets : eux seuls peuvent avoir d'autres signes combinants. */
 const OTHER_SCRIPTS = /[\u0483-\u1dff\u20d0-\u20ff\u2c00-\uffff]/;
 /** Guillemets, tirets, points de suspension, espaces insécables. L'apostrophe courbe, la plus fréquente, se prend à part. */
@@ -29,10 +26,9 @@ const SIGNS = /[\u00a0\u00ab\u00bb\u2010-\u203a]/g;
  * Il tient alors dans deux fois moins de mémoire, et un motif qui cherche un signe rare s'arrête aussitôt.
  */
 export function foldText(text: string, language: Language): string {
-  let folded = text.normalize('NFD').toLowerCase();
-  for (const accent of COMMON_ACCENTS) folded = folded.replaceAll(accent, '');
+  let folded = dropCommonAccents(text.normalize('NFD').toLowerCase());
   folded = folded.replaceAll('æ', 'ae').replaceAll('œ', 'oe').replaceAll('j', 'i').replaceAll('’', ' ');
-  folded = folded.replace(SIGNS, ' ').replace(OTHER_ACCENTS, '');
+  folded = dropOtherAccents(folded.replace(SIGNS, ' '));
   // Chercher tous les signes combinants d'Unicode prendrait dix fois plus de temps que tout le reste.
   if (OTHER_SCRIPTS.test(folded)) folded = folded.replace(/\p{M}/gu, '');
   return language === 'la' ? folded.replace(/[ao]e/g, 'æ') : folded;

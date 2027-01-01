@@ -1,8 +1,15 @@
 // La carte : distances, gestes, et regroupement des églises.
 import { describe, expect, it } from 'vitest';
 import { foldWords, measureDistance, projectLat, projectLon } from '../../src/churches/church-geometry.ts';
-import { describeScale, moveCamera, placePoint, readBox, readPoint } from '../../src/churches/map-camera.ts';
-import { clusterPoints, measureClusterRadius, projectEvery } from '../../src/churches/map-clusters.ts';
+import {
+  describeScale,
+  frameChurches,
+  moveCamera,
+  placePoint,
+  readBox,
+  readPoint,
+} from '../../src/churches/map-camera.ts';
+import { clusterEvery, clusterPoints, measureClusterRadius } from '../../src/churches/map-clusters.ts';
 import { hasMapGround } from '../../src/churches/map-tiles.ts';
 import type { Library } from '../../src/library/library-types.ts';
 
@@ -59,11 +66,40 @@ describe('le fond de carte', () => {
   });
 });
 
-it('de loin, seules les églises du cadre se comptent', () => {
-  const lists = [Float64Array.of(45.5, -73.57, NaN, -73.57, 48.86, 2.35)];
-  const box = readBox({ ...MONTREAL, reach: 300 }, SIZE, 1.7);
-  expect([...projectEvery(lists, box)]).toHaveLength(1);
-  expect([...projectEvery(lists, [-90, -180, 90, 180])]).toHaveLength(2);
+describe('de loin', () => {
+  const lists = [Float64Array.of(45.5, -73.57, NaN, -73.57, 48.86, 2.35), Float64Array.of(45.501, -73.571)];
+  const camera = { ...MONTREAL, reach: 300 };
+  const { scale } = describeScale(camera, SIZE);
+
+  it('seules les églises du cadre se comptent', () => {
+    expect(clusterEvery(lists, readBox(camera, SIZE, 1.7), scale).map(({ count }) => count)).toEqual([2]);
+    expect(clusterEvery(lists, [-90, -180, 90, 180], scale).map(({ count }) => count)).toEqual([2, 1]);
+  });
+
+  it('les ronds sont ceux des mêmes églises, ouvertes une à une', () => {
+    const points = [MONTREAL, PARIS, { lat: 45.501, lon: -73.571 }].map(({ lat, lon }) => ({
+      ...{ x: projectLon(lon), y: projectLat(lat), id: null },
+    }));
+    expect(clusterEvery(lists, [-90, -180, 90, 180], scale)).toEqual(clusterPoints(points, scale));
+  });
+});
+
+describe('le cadre de départ', () => {
+  const north = (kilometres: number) => [PARIS.lat + kilometres / 111.195, PARIS.lon];
+  const list = (...distances: readonly number[]) => [Float64Array.from(distances.flatMap(north))];
+
+  it('montre la quatorzième église, d’où qu’elle vienne dans la liste', () => {
+    const near = Array.from({ length: 14 }, (_, rank) => rank + 1);
+    const far = [300, 200, 100, 50, 40];
+    for (const distances of [[...far, ...near], [...near, ...far], [...near].reverse().concat(far)])
+      expect(frameChurches(PARIS, list(...distances)).reach).toBeCloseTo(14 * 1.1, 2);
+  });
+
+  it('s’élargit jusqu’à la troisième si elles sont loin, et ne compte que celles qu’il y a', () => {
+    expect(frameChurches(PARIS, list(150, 60, 70, 200)).reach).toBeCloseTo(150 * 1.25, 1);
+    expect(frameChurches(PARIS, list(3, 2)).reach).toBeCloseTo(3.3, 2);
+    expect(frameChurches(PARIS, [Float64Array.of(NaN, 2.35)]).reach).toBe(240);
+  });
 });
 
 describe('les groupes', () => {

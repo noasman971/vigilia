@@ -9,14 +9,15 @@ export const COMMUNITY_NAMES: Readonly<Record<Community, string>> = {
 };
 const UNKNOWN_COMMUNITY = 'communauté non indiquée';
 
-/** Sigles et adresses qui n'appartiennent qu'à une communauté. */
-const SIGNS: readonly (readonly [Community, RegExp])[] = [
-  ['FSSP', /fssp(?!x)/u],
-  ['ICRSP', /icrsp|icksp|institute-christ-king/u],
-  ['IBP', /institutdubonpasteur|\bibp\b/u],
+/** Sigles et adresses qui n'appartiennent qu'à une communauté, et les bouts de mots sans lesquels ils ne s'y lisent pas. */
+const SIGNS: readonly (readonly [Community, RegExp, hints: readonly string[]])[] = [
+  ['FSSP', /fssp(?!x)/u, ['fssp']],
+  ['ICRSP', /icrsp|icksp|institute-christ-king/u, ['icrsp', 'icksp', 'institute-christ-king']],
+  ['IBP', /institutdubonpasteur|\bibp\b/u, ['institutdubonpasteur', 'ibp']],
 ];
 
-const findSign = (words: string): Community | undefined => SIGNS.find(([, sign]) => sign.test(words))?.[0];
+const findSign = (words: string): Community | undefined =>
+  SIGNS.find(([, sign, hints]) => hints.some((hint) => words.includes(hint)) && sign.test(words))?.[0];
 
 /** Communauté que nomme le nom ou le site d'une église, dans un relevé qui ne la dit pas à part. */
 export const readCommunity = ({ name, url }: Pick<Church, 'name' | 'url'>): Community | undefined =>

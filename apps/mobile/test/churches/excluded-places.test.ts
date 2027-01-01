@@ -48,6 +48,20 @@ describe('une fiche qui le dit', () => {
   });
 });
 
+it('s’écarte sous chaque nom que la règle connaît, dans toutes ses langues', () => {
+  const bodies = ['Fraternité', 'Fraternity', 'Society', 'Priesterbruderschaft', 'Priesterbroederschap'];
+  const others = ['Bractwo', 'Bractwie', 'Hermandad', 'Fraternidad'];
+  for (const body of [...bodies, ...others]) {
+    for (const patron of ['Pie X', 'Pius X', 'Pio X', 'Piusa X', 'Pius the Tenth']) {
+      const place = { ...PLACE, name: 'Chapelle inventée', url: '', note: `${body} St. ${patron}, invent` };
+      expect(describeExclusion([]).admit([place]), place.note).toEqual([]);
+      // Le nom du saint sans celui d'une fraternité, ou l'inverse : une paroisse comme une autre.
+      for (const note of [`${body} Saint-Pierre`, `Paroisse St. ${patron}`])
+        expect(describeExclusion([]).admit([{ ...place, note }]), note).toHaveLength(1);
+    }
+  }
+});
+
 describe('un lieu que seul OpenStreetMap reconnaît', () => {
   /** Point d'un lieu de la FSSPX, à 2 km ; un autre annuaire y donne une chapelle sans dire à qui elle est. */
   const excluded = [[goNorth(2), PLACE.lon]] as const;
