@@ -182,7 +182,9 @@ export function useReadingPage(options: ReadingPageOptions) {
     const heights = readHeights(ruler);
     const markTops = findMarkBlocks(marks, blocks).map((index) => (index < 0 ? 0 : ruler.frame(index).top));
     const trace = computeThreadTrace(markTops, heights);
-    setLight({ trace, parts: measureParts(ruler, findPartRanges(marks, blocks)) });
+    const parts = measureParts(ruler, findPartRanges(marks, blocks));
+    // Une page qui se monte n'a pas encore de repères : chaque morceau ajouté redessinerait pour rien la même lumière.
+    setLight((known) => (known?.parts.size === 0 && parts.size === 0 ? known : { trace, parts }));
     scroll.applyMeasures({
       markTops,
       trace,

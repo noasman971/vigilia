@@ -1,11 +1,9 @@
-import { useDeferredValue, useEffect, useRef } from 'react';
-
-/** Blocs montés d'abord : un écran et demi au moins, même en petit texte. */
-export const FIRST_BLOCKS = 30;
-/** Page montée d'un coup jusqu'à cette longueur. */
-export const SHORT_PAGE_BLOCKS = 60;
+import { startTransition, useEffect, useRef, useState } from 'react';
+import type { Stages } from './page-stages';
 
 type StagedPage = {
+  /** Blocs à monter, depuis le haut ; `Infinity` : tous. */
+  readonly shownCount: number;
   /** Faux : seul le début de la page est monté. */
   readonly isWhole: boolean;
   /** Fait une commande (saut, flèche) tout de suite, ou dès que la page est entière. */
@@ -13,29 +11,34 @@ type StagedPage = {
 };
 
 /**
- * Montage en deux temps : le début de la page paraît d'abord, le reste suit en arrière-plan. Une messe a
- * environ 300 blocs, Matines autant, et le double aux jours les plus longs ; tous d'un coup, ils retarderaient la
- * première image.
- * @param startsWhole Page courte, ou place à reprendre : tout se monte d'un coup, sinon la place manquerait.
+ * Montage par étapes : le début de la page paraît d'abord, le reste s'ajoute par morceaux, un par image. Une messe a environ
+ * 300 blocs, Matines autant, et le double aux jours les plus longs ; tous d'un coup, ils retarderaient la première image, et
+ * figeraient la page sous le doigt le temps de les créer.
+ * @param plan Étapes, lues une seule fois. Aucune pour une place à reprendre : la place manquerait.
  */
-export function useStagedPage(startsWhole: boolean): StagedPage {
-  // React rend d'abord la valeur de départ, puis la vraie, sans bloquer les gestes.
-  const isWhole = useDeferredValue(true, startsWhole);
+export function useStagedPage(plan: () => Stages): StagedPage {
+  const [stages] = useState(plan);
+  const [stage, setStage] = useState(0);
+  const isWhole = stage >= stages.length;
   const waiting = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    if (!isWhole) return undefined;
-    // Une image plus tard : la page entière est alors à l'écran, et le défilement peut y aller.
     const frame = requestAnimationFrame(() => {
+      if (!isWhole) {
+        // Une étape à la fois, sans bloquer les gestes : la suivante attend que celle-ci soit à l'écran.
+        startTransition(() => setStage(stage + 1));
+        return;
+      }
+      // Une image plus tard : la page entière est alors à l'écran, et le défilement peut y aller.
       waiting.current?.();
       waiting.current = null;
     });
     return () => cancelAnimationFrame(frame);
-  }, [isWhole]);
+  }, [isWhole, stage]);
 
   const whenWhole = (command: () => void) => {
     if (isWhole) command();
     else waiting.current = command;
   };
-  return { isWhole, whenWhole };
+  return { shownCount: stages[stage] ?? Infinity, isWhole, whenWhole };
 }

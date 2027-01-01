@@ -17,7 +17,8 @@ import { PageGuideProvider } from '../../listening/read-aloud-context';
 import { findReadVerse } from '../../listening/spoken-text';
 import type { Listening } from '../../listening/use-listening';
 import { useBottomSpace } from '../../navigation/use-bottom-space';
-import { SHORT_PAGE_BLOCKS, useStagedPage } from '../../reading/use-staged-page';
+import { planStages } from '../../reading/page-stages';
+import { useStagedPage } from '../../reading/use-staged-page';
 import { SPACE } from '../../theme/tokens';
 import { FONT } from '../../theme/typography';
 import { useSectionGround } from '../../theme/use-ground';
@@ -111,7 +112,7 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
     scroll.attach(scrollRef.current);
     places.attach(scrollRef.current);
   }, [places, scroll]);
-  const { isWhole } = useStagedPage(target !== null || verses.length <= SHORT_PAGE_BLOCKS);
+  const { shownCount, isWhole } = useStagedPage(() => (target === null ? planStages(verses.length) : []));
   useImperativeHandle(ref, () => ({ readTopVerse: places.readTopVerse }), [places]);
   const comments = useChapterComments({ bible: reading.bible.id, book, chapter }, verses);
   const [commentedVerse, setCommentedVerse] = useState<number | null>(null);
@@ -153,7 +154,7 @@ export function ChapterPage({ ref, header, ...props }: ChapterPageProps) {
               <ChapterText
                 {...props}
                 verses={verses}
-                isWhole={isWhole}
+                shownCount={shownCount}
                 chosen={chosen}
                 colors={listHighlights(notes, samePlaces.verses)}
                 noted={new Set(listNotes(notes, samePlaces.verses).flatMap((note) => note.verses))}

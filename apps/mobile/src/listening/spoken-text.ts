@@ -22,8 +22,12 @@ const LEADING_SIGN = /^\s*(?:[℣℟]\.?\s*)?/u;
 /** Android refuse un texte de plus de 4 000 signes. */
 const LONGEST = 3000;
 
+/** Blanc à changer en une espace simple. Celles qui le sont déjà, entre presque tous les mots, ne se touchent pas. */
+const UNEVEN_SPACE = /\s{2,}|[^\S ]/gu;
+
 /** Ce que dit la voix : les mots du texte, sans ses signes. */
-export const toSpokenWords = (text: string): string => text.replace(SILENT, ' ').replace(/\s+/gu, ' ').trim();
+export const toSpokenWords = (text: string): string =>
+  text.replace(SILENT, ' ').replace(UNEVEN_SPACE, ' ').trim();
 
 const hasWords = (text: string): boolean => /[\p{L}\d]/u.test(text);
 
@@ -86,6 +90,10 @@ export const listBookUnits = (lines: readonly BookLine[]): readonly SpokenUnit[]
       createUnits(formatSpan(span), text.slice(span.start, span.end)),
     );
   });
+
+/** Vrai si un chapitre a de quoi lire : sa première phrase suffit à le dire. */
+export const hasBookUnits = (lines: readonly BookLine[]): boolean =>
+  lines.some((line) => listBookUnits([line]).length > 0);
 
 /** Nom d'un paragraphe français dans sa page. */
 export const nameFrenchParagraph = (block: string, rank: number): string => `${block}/${rank}`;

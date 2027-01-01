@@ -40,6 +40,11 @@ jest.mock('../../src/search/expo-search-folder', () => ({
   createExpoSearchFolder: () => jest.requireActual('../../test/search/fake-folder').createFakeFolder(),
 }));
 
+// Une longue page se monte d'un coup : un test qui cherche ce qui ne doit pas y être n'en regarderait sinon que le début. Ses
+// étapes ont leurs propres tests (`staged-page.test.tsx`).
+jest.mock('../../src/reading/page-stages', () => ({ planStages: () => [] }));
+jest.mock('../../src/books/chapter-stages', () => ({ planChapterStages: () => [] }));
+
 // Avant le premier test, et pas pendant : son délai ne mesure alors que lui.
 beforeAll(() => {
   const routes = getMockContext('./src/app');

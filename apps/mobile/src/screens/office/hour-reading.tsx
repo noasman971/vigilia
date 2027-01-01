@@ -6,7 +6,8 @@ import { findMarkAt } from '../../reading/reading-marks';
 import { ReadingPage } from '../../reading/reading-page';
 import type { ReadingController, ReadingMark } from '../../reading/reading-types';
 import { useReadingColumn } from '../../reading/use-reading-column';
-import { FIRST_BLOCKS, SHORT_PAGE_BLOCKS, useStagedPage } from '../../reading/use-staged-page';
+import { planStages } from '../../reading/page-stages';
+import { useStagedPage } from '../../reading/use-staged-page';
 import { ReadingControls, type OpenSheet } from '../../sheets/reading-controls';
 import { useAppTheme } from '../../theme/app-theme';
 import { HourActionsProvider } from './hour-actions';
@@ -36,11 +37,13 @@ export function HourReading({ hour: { heading, page }, keepsPreviousVersion }: H
     () => buildHourBlocks({ heading, page, showEngravings, keepsPreviousVersion }),
     [heading, page, showEngravings, keepsPreviousVersion],
   );
-  const { isWhole, whenWhole } = useStagedPage(start !== null || whole.blocks.length <= SHORT_PAGE_BLOCKS);
+  const { shownCount, isWhole, whenWhole } = useStagedPage(() =>
+    start === null ? planStages(whole.blocks.length) : [],
+  );
   // Le début de la page n'a pas de repères : le fil ne se dessine qu'avec toutes ses mesures.
   const shown = useMemo(
-    () => (isWhole ? whole : { blocks: whole.blocks.slice(0, FIRST_BLOCKS), marks: [] }),
-    [isWhole, whole],
+    () => (isWhole ? whole : { blocks: whole.blocks.slice(0, shownCount), marks: [] }),
+    [isWhole, whole, shownCount],
   );
   const [markId, setMarkId] = useState(() => findMarkAt(whole, start?.blockId));
   const [returnTarget, setReturnTarget] = useState<ReadingMark | null>(null);

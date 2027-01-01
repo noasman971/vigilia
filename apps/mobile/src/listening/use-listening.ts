@@ -48,6 +48,9 @@ function useLatinVoice(isNeeded: boolean): boolean {
   return isNeeded && hasVoice;
 }
 
+const hasWords = (text: ListenedText | null): boolean =>
+  text !== null && (text.hasUnits ?? text.units.length > 0);
+
 /** Donne au lecteur les réglages en cours. */
 function useListeningOptions(hasScreenReader: boolean): void {
   const { listeningRate: rate, stopsAtChapterEnd } = useSettings().settings;
@@ -84,7 +87,7 @@ export function useListening(text: ListenedText | null, findStart?: () => string
     status: isOpen ? state.status : 'idle',
     readKey: isOpen ? state.readKey : null,
     commands: state.commands,
-    canListen: text !== null && text.units.length > 0 && (text.language === 'fr' || hasLatinVoice),
+    canListen: hasWords(text) && (text?.language === 'fr' || hasLatinVoice),
     startsHere: findStart !== undefined,
     hasNext: text?.next != null,
     problem: state.problem?.textId === id ? (state.problem?.kind ?? null) : null,

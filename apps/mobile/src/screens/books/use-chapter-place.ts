@@ -17,6 +17,8 @@ type OpenedChapter = {
 
 type ChapterPlace = {
   readonly places: LinePlaces;
+  /** Ligne où le chapitre s'ouvre. */
+  readonly startLine: number;
   /** À appeler quand la page s'arrête. */
   readonly keep: () => void;
 };
@@ -53,5 +55,5 @@ export function useChapterPlace({ id, book, chapter, lineCount, asked }: OpenedC
       };
     }, [places, keep, id, chapter, start, isVisit]),
   );
-  return { places, keep };
+  return { places, startLine: start.line, keep };
 }
