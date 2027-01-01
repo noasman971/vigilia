@@ -111,11 +111,12 @@ function isSubUnica(texts: MassTexts): boolean {
   );
 }
 
+/** Appel d'un psaume, devant « _ ». Son motif, sans ce qui l'entoure : le chercher ne relit le texte qu'une fois. */
+const PSALM_CALL = /&psalm\([0-9]+\)\s*_\s*/iu;
+
 /** Triduum (1960, l. 213-216) et *sub unica* (1960, l. 236-238). */
 function finishDayOration(texts: MassTexts, text: string): string {
-  let result = text.replace(/([\s\S]*?)&psalm\([0-9]+\)\s*_\s*([\s\S]*)/iu, (_m, a: string, b: string) => {
-    return `${a}_\n${b}`;
-  });
+  let result = text.replace(PSALM_CALL, '_\n');
   if (isSubUnica(texts)) result = result.replace(/\$(Per|Qui) .*?\n/iu, '');
   return result;
 }
