@@ -249,9 +249,9 @@ describe('openCalendarData : les en-têtes à la demande', () => {
 
   test('le reste de l’instantané est le même', () => {
     const { rows } = open(fixturePath);
-    const { headers: _own, ...onDemand } = openCalendarData(rows);
-    const { headers: _whole, ...eager } = readCalendarData(rows);
-    expect(onDemand).toEqual(eager);
+    // Les en-têtes ont leurs propres tests, ci-dessous.
+    const noHeaders = { headers: null };
+    expect({ ...openCalendarData(rows), ...noHeaders }).toEqual({ ...readCalendarData(rows), ...noHeaders });
   });
 
   test('chaque fichier, lu à la demande, a les mêmes en-têtes', () => {
