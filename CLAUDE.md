@@ -24,6 +24,8 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 - **Examen, cahier et date de confession** : dans le coffre chiffré de l'ADR 0013, par `companion/diary-store.ts`. Les écrans passent par
   `useDiary` et `changeDiary`, jamais par le coffre. Un build Android les garde encore en clair (lot C6).
 - **Églises** : `docs/eglises.md`. Toutes celles de Confessio, même sans horaire, par morceaux (`churches/c<n>`). Un lieu d'OpenStreetMap sans communauté nommée reste dehors. La position ne quitte jamais le téléphone ; aucun lieu de la FSSPX dans l'app, ni carte ni liste (propriétaire, 28 décembre 2026).
+- **Vitesse** (29 décembre 2026) : `docs/performance.md`, chaque écran mesuré, attentes classées. iPhone simulé seulement ; un vrai iPhone en Release reste à
+  mesurer. Le propriétaire choisit par quoi commencer : un gain par PR, avec le temps avant et après sur le même téléphone.
 - **Diocèse et évêque du lieu** (propriétaire, 29 décembre 2026) : `docs/dioceses.md`. La France d'abord. `bishops.json` se tient à la main et se contrôle avant chaque version : une nomination n'est pas une prise de possession. Un prénom latin garde « N. » tant qu'il n'est pas relu par une personne (`review`). La Rochelle, sièges vacants, administrateurs : au propriétaire.
 
 - **Chercher dans les livres** (31 décembre 2026) : `docs/livres.md`. Règles des mots et tranches partagées avec la Bible (`src/search/word-match.ts`,
