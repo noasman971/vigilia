@@ -10,8 +10,10 @@ import {
   createMemoryCalendarData,
   createTextLookup,
   makeHeadersKey,
+  openCalendarData,
   readCalendarData,
   type MemoryText,
+  type SqlRows,
 } from '../../src/index.ts';
 import { openContentDatabase, type OpenedContentDatabase } from '../../src/node/open-content-database.ts';
 import {
@@ -231,6 +233,66 @@ describe('readCalendarData sur une base', () => {
     const { rows } = open(path);
     expect(errorCodeOf(() => readCalendarData(rows))).toBe('corrupt');
     expect(() => readCalendarData(rows)).toThrow(/sans table temporal_substitutions/);
+  });
+});
+
+describe('openCalendarData : les en-têtes à la demande', () => {
+  /** Requêtes sur `texts` : aucune ne doit partir avant la première demande, ni repartir pour un fichier déjà lu. */
+  function countReads({ rows }: OpenedContentDatabase): { rows: SqlRows; count: () => number } {
+    const reads: string[] = [];
+    const all: SqlRows['all'] = (sql, ...params) => {
+      if (/FROM texts/u.test(sql) && !params.includes('Psalterium/Comment')) reads.push(sql);
+      return rows.all(sql, ...params);
+    };
+    return { rows: { all }, count: () => reads.length };
+  }
+
+  test('le reste de l’instantané est le même', () => {
+    const { rows } = open(fixturePath);
+    const { headers: _own, ...onDemand } = openCalendarData(rows);
+    const { headers: _whole, ...eager } = readCalendarData(rows);
+    expect(onDemand).toEqual(eager);
+  });
+
+  test('chaque fichier, lu à la demande, a les mêmes en-têtes', () => {
+    const { rows } = open(fixturePath);
+    const { headers } = openCalendarData(rows);
+    const expected = readCalendarData(rows).headers;
+    expect(expected.size).toBeGreaterThan(0);
+    for (const [key, file] of expected) {
+      expect(headers.get(key), key).toEqual(file);
+      expect([...(headers.get(key)?.sections.keys() ?? [])], key).toEqual([...file.sections.keys()]);
+    }
+  });
+
+  test('fichier absent, fichier sans latin, domaine inconnu : rien', () => {
+    const { headers } = openCalendarData(open(fixturePath).rows);
+    expect(headers.get(makeHeadersKey('missa', 'Sancti/13-45'))).toBeUndefined();
+    expect(headers.has(makeHeadersKey('missa', 'Sancti/gallice'))).toBe(false);
+    expect(headers.get('officium:Sancti/10-07')).toBeUndefined();
+  });
+
+  test('rien ne se lit à l’ouverture ; un fichier ne se lit qu’une fois', () => {
+    const { rows, count } = countReads(open(fixturePath));
+    const { headers } = openCalendarData(rows);
+    expect(count()).toBe(0);
+    const key = makeHeadersKey('horas', 'Sancti/10-07');
+    expect(headers.get(key)).toBe(headers.get(key));
+    expect(headers.has(key)).toBe(true);
+    expect(count()).toBe(1);
+  });
+
+  test('taille et parcours : tous les fichiers, comme la carte entière', () => {
+    const { rows } = open(fixturePath);
+    const { headers } = openCalendarData(rows);
+    const expected = readCalendarData(rows).headers;
+    expect(headers.size).toBe(expected.size);
+    expect([...headers]).toEqual([...expected]);
+    expect([...headers.keys()]).toEqual([...expected.keys()]);
+    expect([...headers.values()]).toEqual([...expected.values()]);
+    const visited: string[] = [];
+    headers.forEach((_file, key) => visited.push(key));
+    expect(visited).toEqual([...expected.keys()]);
   });
 });
 

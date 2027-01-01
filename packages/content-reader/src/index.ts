@@ -3,9 +3,10 @@
  *
  * Deux accès :
  * - synchrone, pour le moteur (phase 2, ADR 0008, sections 4.2 et 4.3) : `readCalendarData` (instantané
- *   du calendrier) et `createTextLookup` (textes de la composition), sur un `SqlRows` minimal ; en
- *   mémoire pour les tests (`createMemoryCalendarData`, `createMemoryTextLookup`). Sans Node : l'adaptateur
- *   `node:sqlite` est dans le sous-chemin `@vigilia/content-reader/node`, celui d'`expo-sqlite` dans l'app
+ *   du calendrier), `openCalendarData` (le même pour l'app, en-têtes lus à la demande) et `createTextLookup`
+ *   (textes de la composition), sur un `SqlRows` minimal ; en mémoire pour les tests
+ *   (`createMemoryCalendarData`, `createMemoryTextLookup`). Sans Node : l'adaptateur `node:sqlite` est dans
+ *   le sous-chemin `@vigilia/content-reader/node`, celui d'`expo-sqlite` dans l'app
  *   (`apps/mobile/src/content/open-content.ts`) ;
  * - asynchrone, pour l'interface de l'app : l'interface `ContentReader`, encore sans implémentation.
  *
@@ -34,6 +35,7 @@ export {
 export { checkContentSchema } from './schema-check.ts';
 export { CONTENT_DATABASE_ERROR_CODES, ContentDatabaseError } from './errors.ts';
 export type { ContentDatabaseErrorCode } from './errors.ts';
+export { openCalendarData } from './headers-on-demand.ts';
 export { createMemoryCalendarData, createMemoryTextLookup, MEMORY_CONTENT_FINGERPRINT } from './memory.ts';
 export type { MemoryCalendarInput, MemoryText } from './memory.ts';
 export type { SqlParameter, SqlRow, SqlRows } from './sql-rows.ts';

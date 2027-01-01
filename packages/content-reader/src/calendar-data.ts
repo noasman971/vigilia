@@ -64,6 +64,9 @@ export interface CalendarDataParts {
   readonly commentTexts: readonly SectionVariant[];
 }
 
+/** Ce dont se tirent les en-têtes des fichiers. */
+export type HeaderParts = Pick<CalendarDataParts, 'sectionLists' | 'headerTexts'>;
+
 /** Clé de `CalendarData.headers` : `${domain}:${file}`. */
 export function makeHeadersKey(domain: TextDomain, file: FileId): string {
   return `${domain}:${file}`;
@@ -96,7 +99,8 @@ function finishHeaders(draft: FileHeadersDraft): FileHeaders {
   return { domain: draft.domain, file: draft.file, sections: draft.sections, sectionNames };
 }
 
-function assembleHeaders(parts: CalendarDataParts): ReadonlyMap<string, FileHeaders> {
+/** En-têtes de chaque fichier nommé dans ces listes. */
+export function assembleHeaders(parts: HeaderParts): ReadonlyMap<string, FileHeaders> {
   const drafts = new Map<string, FileHeadersDraft>();
   for (const list of parts.sectionLists) {
     const draft = draftHeaders(drafts, list);
@@ -159,11 +163,12 @@ const SECTION_LISTS_SQL = `SELECT domain, file, group_concat(section, char(10)) 
 const VARIANT_COLUMNS = 'domain, file, section, variant_condition, content, is_day_dependent';
 /**
  * Sur-ensemble de `CALENDAR_SECTION_PATTERN` en SQL (SQLite n'a pas d'expression régulière). Le motif
- * est appliqué ensuite (`assembleCalendarData`). Le test avec base vérifie que rien ne manque.
+ * est appliqué ensuite (`assembleHeaders`). Le test avec base vérifie que rien ne manque.
  */
+export const IS_HEADER_SECTION_SQL =
+  "(section IN ('Rank', 'Rule', 'Officium', 'Name') OR section GLOB 'Commemoratio*')";
 const HEADER_TEXTS_SQL = `SELECT ${VARIANT_COLUMNS} FROM texts WHERE language = ?
-  AND (section IN ('Rank', 'Rule', 'Officium', 'Name') OR section GLOB 'Commemoratio*')
-  ORDER BY domain, file, position`;
+  AND ${IS_HEADER_SECTION_SQL} ORDER BY domain, file, position`;
 const COMMENT_SQL = `SELECT ${VARIANT_COLUMNS} FROM texts
   WHERE language = ? AND domain = 'horas' AND file = ? ORDER BY position`;
 
@@ -239,6 +244,26 @@ function toSectionVariant(row: SqlRow): SectionVariant {
   return { ...toDomainFile(row), section: readTextColumn(row, 'section'), variant: toStoredVariant(row) };
 }
 
+/** Lit, en deux requêtes, de quoi assembler les en-têtes de tous les fichiers : elles parcourent la base entière. */
+export function readHeaderParts(rows: SqlRows): HeaderParts {
+  return {
+    sectionLists: rows.all(SECTION_LISTS_SQL, CALENDAR_LANGUAGE).map(toSectionList),
+    headerTexts: rows.all(HEADER_TEXTS_SQL, CALENDAR_LANGUAGE).map(toSectionVariant),
+  };
+}
+
+/** Tout l'instantané, sauf les en-têtes des fichiers. */
+export function readPartsWithoutHeaders(rows: SqlRows): Omit<CalendarDataParts, keyof HeaderParts> {
+  const schemaVersion = readSchemaVersion(rows);
+  return {
+    schemaVersion,
+    contentFingerprint: readContentFingerprint(rows),
+    fixedEntries: rows.all(FIXED_ENTRIES_SQL).map(toFixedEntry),
+    temporalSubstitutions: readTemporalSubstitutions(rows, schemaVersion),
+    commentTexts: rows.all(COMMENT_SQL, CALENDAR_LANGUAGE, COMMENT_FILE).map(toSectionVariant),
+  };
+}
+
 /**
  * Lit l'instantané du calendrier dans une base de contenu, en sept requêtes (huit avec la table
  * `temporal_substitutions`).
@@ -247,14 +272,5 @@ function toSectionVariant(row: SqlRow): SectionVariant {
  *   manque, ou si une base au schéma 2 ou plus n'a pas la table `temporal_substitutions`.
  */
 export function readCalendarData(rows: SqlRows): CalendarData {
-  const schemaVersion = readSchemaVersion(rows);
-  return assembleCalendarData({
-    schemaVersion,
-    contentFingerprint: readContentFingerprint(rows),
-    fixedEntries: rows.all(FIXED_ENTRIES_SQL).map(toFixedEntry),
-    temporalSubstitutions: readTemporalSubstitutions(rows, schemaVersion),
-    sectionLists: rows.all(SECTION_LISTS_SQL, CALENDAR_LANGUAGE).map(toSectionList),
-    headerTexts: rows.all(HEADER_TEXTS_SQL, CALENDAR_LANGUAGE).map(toSectionVariant),
-    commentTexts: rows.all(COMMENT_SQL, CALENDAR_LANGUAGE, COMMENT_FILE).map(toSectionVariant),
-  });
+  return assembleCalendarData({ ...readPartsWithoutHeaders(rows), ...readHeaderParts(rows) });
 }
