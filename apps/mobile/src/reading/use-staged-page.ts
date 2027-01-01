@@ -14,7 +14,7 @@ type StagedPage = {
  * Montage par étapes : le début de la page paraît d'abord, le reste s'ajoute par morceaux, un par image. Une messe a environ
  * 300 blocs, Matines autant, et le double aux jours les plus longs ; tous d'un coup, ils retarderaient la première image, et
  * figeraient la page sous le doigt le temps de les créer.
- * @param plan Étapes, lues une seule fois. Aucune pour une place à reprendre : la place manquerait.
+ * @param plan Étapes, lues une seule fois. Pour une place à reprendre, la première va jusqu'à elle.
  */
 export function useStagedPage(plan: () => Stages): StagedPage {
   const [stages] = useState(plan);

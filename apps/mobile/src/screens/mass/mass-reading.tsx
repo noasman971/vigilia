@@ -9,7 +9,7 @@ import { findMarkAt, findMarkBlocks } from '../../reading/reading-marks';
 import type { ReadingController, ReadingMark } from '../../reading/reading-types';
 import { useActiveTabPress } from '../../reading/use-active-tab-press';
 import { useReadingColumn } from '../../reading/use-reading-column';
-import { planStages } from '../../reading/page-stages';
+import { planStagesFrom } from '../../reading/page-stages';
 import { useStagedPage } from '../../reading/use-staged-page';
 import { ReadingControls, type OpenSheet } from '../../sheets/reading-controls';
 import { useAppTheme } from '../../theme/app-theme';
@@ -75,9 +75,7 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   const findShown = (id: string) => whole.standIns.get(id) ?? id;
   const shownOpeningId = openingBlockId == null ? undefined : findShown(openingBlockId);
   const startBlockId = shownOpeningId ?? start?.blockId;
-  const { shownCount, isWhole, whenWhole } = useStagedPage(() =>
-    startBlockId === undefined ? planStages(whole.blocks.length) : [],
-  );
+  const { shownCount, isWhole, whenWhole } = useStagedPage(() => planStagesFrom(whole.blocks, startBlockId));
   const shown = useMemo(() => (isWhole ? whole : takeStart(whole, shownCount)), [isWhole, whole, shownCount]);
   const [markId, setMarkId] = useState(() => findMarkAt(whole, startBlockId));
   const [returnTarget, setReturnTarget] = useState<ReadingMark | null>(null);
@@ -94,6 +92,7 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
       <PrayerMetricsProvider columnWidth={columnWidth} marginIn={marginIn}>
         <ReadingPage
           {...shown}
+          openingMarks={whole.marks}
           color={heading.lampColor}
           renderBlock={renderMassBlock}
           initialPosition={start}

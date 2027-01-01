@@ -22,8 +22,10 @@ import { useTextPress } from './use-text-press';
 export type ReadingPageProps<B extends ReadingBlock> = {
   /** Tous les blocs de la page, dans l'ordre. Une autre messe demande une autre page (`key`). */
   readonly blocks: readonly B[];
-  /** Repères du fil, dans l'ordre du texte. Une partie omise n'en a pas. */
+  /** Repères du fil, dans l'ordre du texte. Une partie omise n'en a pas. Aucun tant que la page n'est pas entière. */
   readonly marks: readonly ReadingMark[];
+  /** Repères de la page entière : elle s'ouvre à sa place avant d'être toute montée. */
+  readonly openingMarks: readonly ReadingMark[];
   readonly color: LiturgicalColor;
   /** Rend un bloc, sans fond : la lumière passe dessous. */
   renderBlock(block: B): JSX.Element;
@@ -59,6 +61,7 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
   const { scrollRef, contentRef, scrollY, lampY, light, markIndex, isPlaced, ...handlers } = useReadingPage({
     blocks,
     marks,
+    openingMarks: props.openingMarks,
     bottomBarHeight: readingSpace,
     initialPosition: settings.resumeReading ? (props.initialPosition ?? null) : null,
     openingBlockId: props.openingBlockId ?? null,

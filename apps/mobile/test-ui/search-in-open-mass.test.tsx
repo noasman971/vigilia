@@ -20,16 +20,32 @@ jest.mock('../src/reading/focus-block', () => ({
   focusBlock: jest.fn(),
 }));
 
+/** Vrai : la page se monte par morceaux, comme dans l'app. Ailleurs dans ces tests, d'un coup (`setup.ts`). */
+let mockIsStaged = false;
+jest.mock('../src/reading/page-stages', () => {
+  const actual = jest.requireActual<typeof import('../src/reading/page-stages')>(
+    '../src/reading/page-stages',
+  );
+  return {
+    planStages: () => [],
+    planStagesFrom: (...page: Parameters<typeof actual.planStagesFrom>) =>
+      mockIsStaged ? actual.planStagesFrom(...page) : [],
+  };
+});
+
+let viewport = VIEWPORT_HEIGHT;
 beforeEach(() => {
   takeReadyPhone();
   resetPage();
+  viewport = VIEWPORT_HEIGHT;
+  mockIsStaged = false;
 });
 
 /**
  * Une mise en page de plus : le simulacre de Reanimated oublie ses valeurs à chaque rendu, et la page redit alors
- * où elle est.
+ * où elle est. Un dp de moins à chaque fois : à la même hauteur, la page n'aurait rien à remesurer.
  */
-const layOutAgain = () => layOut(VIEWPORT_HEIGHT - 1);
+const layOutAgain = () => layOut((viewport -= 1));
 
 const findPartsButton = () => screen.getByRole('button', { name: /^Parties, / });
 
@@ -83,7 +99,20 @@ it('la page va jusqu’aux prières après la messe basse', async () => {
   expect(findPartsButton()).toHaveAccessibleName(/Prières après la messe basse/);
 });
 
-describe('la page n’était pas encore ouverte', () => {
+describe.each([
+  ['montée d’un coup', false],
+  ['montée par morceaux, jusqu’à sa place d’abord', true],
+] as const)('la page n’était pas encore ouverte, %s', (_how, isStaged) => {
+  beforeEach(() => void (mockIsStaged = isStaged));
+
+  /** Première mise en page, puis celle que le téléphone redit quand le dernier morceau est là. */
+  const layOutWhole = async () => {
+    await layOut(VIEWPORT_HEIGHT);
+    if (!isStaged) return;
+    for (let frame = 0; frame < 20; frame++) await act(async () => void jest.advanceTimersByTime(20));
+    await layOutAgain();
+  };
+
   /** Bloc où le lecteur d'écran est envoyé, une seule fois. */
   const readFocusedBlock = () => {
     expect(focusBlock).toHaveBeenCalledTimes(1);
@@ -122,7 +151,7 @@ describe('la page n’était pas encore ouverte', () => {
     keepPlace('offertory-title');
     await openApp('/');
     await openResult('unde et memores', /^Canon, /);
-    await layOut(VIEWPORT_HEIGHT);
+    await layOutWhole();
     expect(findPartsButton()).toHaveAccessibleName(/Unde et memores/);
     await user.press(screen.getByRole('button', { name: /^Revenir à : Offertoire/ }));
     await layOutAgain();
@@ -135,7 +164,7 @@ describe('la page n’était pas encore ouverte', () => {
     keepPlace('leonine-prayers-1');
     await openApp('/');
     await openResult('unde et memores', /^Canon, /);
-    await layOut(VIEWPORT_HEIGHT);
+    await layOutWhole();
     await user.press(screen.getByRole('button', { name: /^Revenir à : Prières après la messe basse/ }));
     await layOutAgain();
     expect(findPartsButton()).toHaveAccessibleName(/Prières après la messe basse/);
@@ -148,5 +177,17 @@ describe('la page n’était pas encore ouverte', () => {
     expect(findPartsButton()).toHaveAccessibleName(/Offertoire/);
     expect(focusBlock).not.toHaveBeenCalled();
     expect(findReturnButton()).toBeNull();
+  });
+
+  it('le doigt reprend la page avant qu’elle soit entière : « Revenir à » se propose quand même', async () => {
+    if (!isStaged) return;
+    keepPlace('offertory-title');
+    await openApp('/');
+    await openResult('unde et memores', /^Canon, /);
+    await layOut(VIEWPORT_HEIGHT);
+    expect(findReturnButton()).toBeNull();
+    await act(async () => page.events.onDrag());
+    await layOutWhole();
+    expect(screen.getByRole('button', { name: /^Revenir à : Offertoire/ })).toBeOnTheScreen();
   });
 });

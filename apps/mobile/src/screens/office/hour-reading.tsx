@@ -6,7 +6,7 @@ import { findMarkAt } from '../../reading/reading-marks';
 import { ReadingPage } from '../../reading/reading-page';
 import type { ReadingController, ReadingMark } from '../../reading/reading-types';
 import { useReadingColumn } from '../../reading/use-reading-column';
-import { planStages } from '../../reading/page-stages';
+import { planStagesFrom } from '../../reading/page-stages';
 import { useStagedPage } from '../../reading/use-staged-page';
 import { ReadingControls, type OpenSheet } from '../../sheets/reading-controls';
 import { useAppTheme } from '../../theme/app-theme';
@@ -38,7 +38,7 @@ export function HourReading({ hour: { heading, page }, keepsPreviousVersion }: H
     [heading, page, showEngravings, keepsPreviousVersion],
   );
   const { shownCount, isWhole, whenWhole } = useStagedPage(() =>
-    start === null ? planStages(whole.blocks.length) : [],
+    planStagesFrom(whole.blocks, start?.blockId),
   );
   // Le début de la page n'a pas de repères : le fil ne se dessine qu'avec toutes ses mesures.
   const shown = useMemo(
@@ -56,6 +56,7 @@ export function HourReading({ hour: { heading, page }, keepsPreviousVersion }: H
       <PrayerMetricsProvider columnWidth={columnWidth} marginIn={marginIn}>
         <ReadingPage
           {...shown}
+          openingMarks={whole.marks}
           color={heading.lampColor}
           renderBlock={renderHourBlock}
           initialPosition={start}

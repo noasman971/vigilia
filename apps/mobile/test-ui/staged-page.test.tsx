@@ -2,6 +2,7 @@
 import { act, userEvent, within } from '@testing-library/react-native';
 import { screen } from 'expo-router/testing-library';
 import { saveBookPlace } from '../src/preferences/book-place';
+import { saveReadingPosition } from '../src/preferences/reading-position';
 import { createBookLibrary } from '../test/books/book-library';
 import { createFantasyLibrary } from '../test/screens/bible/fantasy-bibles';
 import { deliverBooks, deliverLibrary } from './support/library';
@@ -114,6 +115,23 @@ it.each([
     expect(whole - counts.at(-2)!).toBeLessThanOrEqual(30);
   },
 );
+
+it('rouverte à sa place, la messe se monte d’abord jusqu’à elle, et la ligne ne bouge plus', async () => {
+  const place = { date: '2026-12-23', massNumber: 1, blockId: 'offertory-title', part: 0 };
+  saveReadingPosition(preferences, { ...place, savedAt: Date.now() - 60_000 });
+  const pass = holdFrames();
+  await openApp('/messe');
+  await layOut();
+  await pass();
+  const [count, line] = [countPageBlocks(), page.scrollY];
+  const block = listPageBlocks()[Math.floor((line + 12) / page.blockHeight)]!;
+  expect(within(block).getByText('Offertoire', { includeHiddenElements: true })).toBeOnTheScreen();
+  for (let frame = 0; frame < MOST_FRAMES; frame++) await pass();
+  expect(countPageBlocks()).toBeGreaterThan(count + 60);
+  await layOut(700);
+  await pass();
+  expect(page.scrollY).toBe(line);
+});
 
 it('une partie demandée trop tôt s’ouvre dès que la page est entière', async () => {
   const pass = holdFrames();
