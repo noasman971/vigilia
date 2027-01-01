@@ -16,7 +16,12 @@ const CONTINUING_KINDS: ReadonlySet<BlockKind> = new Set([
 ]);
 
 /** Vrai pour une Passion : « J. » (le Christ) et « C. » (le chroniqueur) dans la même section. */
-const isPassionText = (source: string): boolean => /(?:^|\s)J\. /.test(source) && /(?:^|\s)C\. /.test(source);
+const isPassionText = (source: string): boolean =>
+  // Presque aucun texte n'a ces deux mots : les chercher d'abord évite deux motifs sur tout le missel.
+  source.includes('J. ') &&
+  source.includes('C. ') &&
+  /(?:^|\s)J\. /.test(source) &&
+  /(?:^|\s)C\. /.test(source);
 
 const isShown = ({ pieces }: { readonly pieces: readonly Piece[] }): boolean =>
   pieces.some((piece) => piece.kind !== 'mark' && piece.raw.trim() !== '');

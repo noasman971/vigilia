@@ -74,7 +74,7 @@ function createRunRuler(run: StyledRun, faces: Faces) {
   /** Crénage entre le caractère d'avant cette place et le suivant : il ne compte pas au bout d'une ligne. */
   const kerns = [0];
   const measureTo = (place: number) => {
-    for (let at = units.length - 1; at < place; ) {
+    for (let at = units.length - 1; at < place;) {
       const character = String.fromCodePoint(text.codePointAt(at) ?? 0);
       const next = at + character.length;
       const kern = kerning[character]?.[text.charAt(next)] ?? 0;

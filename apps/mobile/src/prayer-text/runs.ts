@@ -97,6 +97,12 @@ function listSpacedRuns(pieces: readonly Piece[], names: PrayerNames, base: RunS
   });
 }
 
+/** Blancs à réunir en une espace. Une espace seule, entre deux mots, ne se touche pas. */
+const UNEVEN_SPACE = /[ \t\n]{2,}|[\t\n]/g;
+
+/** Texte sans son espace de fin. */
+const dropLastSpace = (text: string): string => (text.endsWith(' ') ? text.slice(0, -1) : text);
+
 /**
  * Une pièce ôtée laisse deux espaces de suite, ou deux virgules (« tui, (rubrique), Dómini ») : une seule reste.
  * Les espaces de bord ne se dessinent pas.
@@ -105,7 +111,7 @@ function tidySpaces(runs: readonly PrayerRun[]): PrayerRun[] {
   const tidy: PrayerRun[] = [];
   let endsWithSpace = true;
   for (const run of runs) {
-    const spaced = run.text.replace(/[ \t\n]+/g, ' ');
+    const spaced = run.text.replace(UNEVEN_SPACE, ' ');
     const isCommaDoubled: boolean = tidy.at(-1)?.text.endsWith(', ') ?? false;
     const single = isCommaDoubled ? spaced.replace(/^,(?= )/, '') : spaced;
     const text: string = endsWithSpace ? single.replace(/^ /, '') : single;
@@ -114,7 +120,7 @@ function tidySpaces(runs: readonly PrayerRun[]): PrayerRun[] {
     endsWithSpace = text.endsWith(' ');
   }
   const last = tidy.pop();
-  const lastText = last?.text.replace(/ $/, '') ?? '';
+  const lastText = dropLastSpace(last?.text ?? '');
   return last === undefined || lastText === '' ? tidy : [...tidy, { ...last, text: lastText }];
 }
 
@@ -122,7 +128,7 @@ function tidySpaces(runs: readonly PrayerRun[]): PrayerRun[] {
 const bindPauses = (runs: readonly PrayerRun[]): PrayerRun[] =>
   runs.map((run, index) =>
     PAUSE_SIGNS.has(runs[index + 1]?.text ?? '')
-      ? { ...run, text: run.text.replace(/ $/, NO_BREAK_SPACE) }
+      ? { ...run, text: run.text.endsWith(' ') ? dropLastSpace(run.text) + NO_BREAK_SPACE : run.text }
       : run,
   );
 
