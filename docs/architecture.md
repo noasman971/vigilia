@@ -247,7 +247,8 @@ Native ni Expo. Node le teste sans téléphone.
 4. Sinon, l'écran d'installation : copie depuis l'app vers un fichier « .partiel », contrôle du MD5, renommage,
    ouverture. La version précédente n'est effacée qu'ensuite.
 5. Une fois la base ouverte et le premier écran montré, l'index de recherche se construit par tranches, dans une base
-   à part. Il ne se refait que si les textes changent.
+   à part. Il ne se refait que si les textes changent. L'accueil prépare aussi la messe du jour quand le téléphone est libre
+   (`screens/mass/use-mass-ahead.ts`) : son onglet la trouve prête.
 6. La bibliothèque s'ouvre au même moment si elle est installée ; sinon elle s'installe, de la même façon, sous les
    écrans déjà ouverts. L'onglet Bible montre où elle en est.
 
@@ -255,7 +256,7 @@ Native ni Expo. Node le teste sans téléphone.
 
 | Étape | Code | Ce qui en sort |
 |---|---|---|
-| Ouvrir | `content/open-content.ts` | Connexion en lecture seule (`query_only`), dans une transaction ; schéma contrôlé ; `CalendarData` et `TextLookup` |
+| Ouvrir | `content/open-content.ts` | Connexion en lecture seule (`query_only`), dans une transaction ; schéma contrôlé ; `CalendarData`, dont les en-têtes se lisent à la demande (`openCalendarData`), et `TextLookup` |
 | Calculer | `liturgy/engine.ts`, sur `computeLiturgicalDay`, `planMass`, `composeMass`, `composeOrdinary` | Le jour, le plan, les propres, la messe entière. Derniers résultats gardés en mémoire |
 | Décrire | `liturgy/day-view.ts` | Ce qu'un écran dit du jour : fête, classe, couleur, mémoires, messes |
 | Lire les marques | `screens/mass/mass-passages.ts`, sur `parseMarkup` et `resolveTokens` | Blocs, et place de ce qui est omis. Un appel sans texte devient un bloc « absent » |
@@ -263,9 +264,11 @@ Native ni Expo. Node le teste sans téléphone.
 | Une prière du catalogue | `devotions/prayer-blocks.ts`, sur `read-prayer.ts` et `prayer-catalogue.ts` | Les mêmes blocs, lus à des adresses fixes, sans jour ni messe. Aucun mot latin dans le code |
 | Un chapitre de la Bible | `library/open-library.ts`, puis `screens/bible/shelf.ts`, `chapter-match.ts` et `verse-groups.ts` | Les versets d'une Bible, ou de deux qui se répondent. Pas de marques à lire : le texte est montré tel quel |
 | Couper les lignes | `prayer-text/line-breaker.ts` | Fins de ligne à côté d'une lettrine, d'après les largeurs lues dans les polices |
-| Dessiner | `reading/reading-page.tsx`, `prayer-text/prayer-block-view.tsx` | Un bloc par enfant du défilement ; langue `la` déclarée. Une longue messe se monte en deux temps, son début puis le reste (`screens/mass/use-staged-page.ts`), sauf si une place est à reprendre |
+| Dessiner | `reading/reading-page.tsx`, `prayer-text/prayer-block-view.tsx` | Un bloc par enfant du défilement ; langue `la` déclarée. Une longue page se monte par morceaux de trente blocs, un par image (`reading/page-stages.ts`, `books/chapter-stages.ts`) ; ouverte à une place, elle se monte d'abord jusqu'à elle |
 | Faire écouter | `listening/spoken-text.ts`, `player.ts`, `voices.ts`, puis `device/speech-port.ts` | Les phrases du texte montré, chacune avec sa place : la voix du téléphone les dit une par une, la page les marque ([ecoute.md](ecoute.md)) |
 | Dire la source | `sheets/text-provenance.ts` | Fichier, section, édition, licence et relecture, lus dans la base |
+
+Rester rapide : ce qui a été mesuré, et les pièges, dans [performance.md](performance.md).
 
 Lire les marques ne perd rien : `rawOf` rend le texte reçu, au caractère près. Un test le vérifie sur toute la base
 latine (`packages/liturgy-cli/test-content/text-markup.test.ts`).

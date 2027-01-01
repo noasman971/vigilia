@@ -129,7 +129,11 @@ l'écran n'a que la liste, sans carte ni mention d'un fond. Le fond remis dans l
 
 ### Rester rapide
 
-- Rien n'est lu d'avance : un morceau s'ouvre quand la vue y va, la liste des noms à la première recherche.
+- Un morceau ne s'ouvre que quand la vue y va. Les points de la carte ne se lisent que pour elle.
+- Les noms se préparent par morceaux dès que l'écran s'ouvre et que le téléphone est libre (`staged-list.ts`) ; ils se cherchent ensuite du plus
+  proche au plus lointain, et la recherche s'arrête à la douzième réponse.
+- Les deux règles lourdes, celle des lieux écartés et celle des communautés, ne se lisent que sur une fiche qui a déjà un bout de leurs mots
+  (`hasHint`, `excluded-places.ts`). Sans ce bout de mot, aucune ne peut répondre : la règle reste seule à trancher, et un test le garde.
 - Seules les églises du cadre et de son bord se calculent. Le calcul d'une église s'arrête à sa première heure ; les 35 jours qui
   viennent se comptent une fois pour toutes (`church-times.ts`).
 
@@ -145,6 +149,9 @@ Temps de processeur sous `node --jitless`, mesuré le 28 décembre 2026 sur un p
 | Recherche par nom, ensuite | 99 ms | 63 ms |
 
 « Après » compte 35 564 églises de plus.
+
+Depuis le 1er janvier 2027, sous Hermes, avec un annuaire inventé de 123 163 églises ([performance.md](performance.md)) : ouvrir l'annuaire, 136 ms puis
+13 ; première lettre d'un nom, 150 puis 9 ; quatrième, 305 puis 9 ; un coin de carte jamais ouvert, 93 puis 33.
 
 ## L'église proposée
 

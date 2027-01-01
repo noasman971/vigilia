@@ -1,10 +1,11 @@
 # Vitesse de l'app
 
-But : qu'on n'attende nulle part. Ce document dit où l'on attend aujourd'hui, et combien. Rien n'a été changé dans l'app : on mesure
-d'abord, le propriétaire choisit ensuite par quoi commencer.
+But : qu'on n'attende nulle part. Ce document dit où l'on attendait, ce qui a été accéléré, de combien, et comment ne pas le reperdre.
 
-**État : mesuré le 29 décembre 2026 sur un iPhone simulé seulement. Aucun vrai téléphone.** Ces durées servent à classer les attentes
-entre elles. Elles ne prouvent pas qu'un objectif est tenu : un vrai iPhone, avec l'app compilée, reste à mesurer (section 6).
+**État au 1er janvier 2027 : toute l'app a été mesurée, et chaque attente relevée le 29 décembre 2026 a été reprise.** La première ouverture
+de la Bible et le calendrier y gagnent peu ; les autres, beaucoup (section 2). **Aucun vrai téléphone** : ces temps viennent d'un banc. Ils
+disent ce que l'app gagne, pas qu'un objectif est tenu. Un vrai iPhone et un vrai Android, avec l'app compilée, restent à mesurer
+(sections 5 à 7).
 
 ## 1. Objectifs
 
@@ -18,7 +19,109 @@ Sur un vrai iPhone, app compilée (« Release ») :
 | Chercher, après chaque lettre | moins de 100 ms |
 | Faire défiler la messe, Matines, la Bible, la carte | aucune image perdue |
 
-## 2. Ce qui a été mesuré, et comment
+## 2. Ce qui a été accéléré (1er janvier 2027)
+
+### Comment c'est mesuré
+
+- **Le vrai code de l'app, compilé comme pour un téléphone** : React Compiler, puis Hermes, le moteur des téléphones. Les vrais écrans se
+  montent avec les vraies bases, sur une fausse couche native qui compte les vues créées, les vues changées et les images posées.
+- **Un cœur ARM Cortex-A78**, un modèle qu'ont aussi des téléphones Android. Sa vitesse d'horloge n'est pas connue.
+- « Avant » est la branche `feature/lecture-audio` (`5f97fae`). Les deux versions passent sur la même machine, l'une après l'autre.
+- **« Bloqué »** : le plus long moment où l'app ne répond pas. À 60 images par seconde, une image dure 16 ms.
+- **Le code JavaScript seulement.** Le temps que met le téléphone à placer, dessiner et afficher les vues n'y est pas. Le nombre de vues créées
+  d'un coup en donne une idée : c'est ce qui le fait travailler.
+- Le banc est jetable et n'entre pas dans le dépôt, comme celui du 29 décembre.
+
+### Avant, et maintenant
+
+Durées en millisecondes.
+
+| Ce que fait la personne | Avant | Maintenant |
+|---|---|---|
+| **Ouvrir l'app** : premier dessin de l'accueil | 89 | 17 |
+| dont ouvrir la base de la messe | 73 | 1,4 |
+| **Ouvrir la messe** la première fois, depuis l'accueil : premier texte | 92 | 16 |
+| sans passer par l'accueil | 97 | 39 |
+| la messe du Samedi saint, la première fois, puis ensuite | 108 et 106 | 54 et 12 |
+| **Reprendre la messe** à l'évangile, ou l'ouvrir à une prière trouvée : premier texte | 115 | 31 |
+| **Une longue page** : vues créées d'un coup, messe du jour | 3 028 | 206 |
+| la même, reprise à l'évangile | 3 234 | 1 330 |
+| messe du Samedi saint | 4 279 | 190 |
+| Matines | 1 762 | 272 |
+| **Le plus long chapitre des livres** : premier texte, et bloqué | 75 | 5 |
+| **Chercher dans la Bible** : liste finie, après chaque lettre | 1 100 à 2 180 | 80 |
+| **Chercher dans les livres** : liste finie, après chaque lettre | 2 900 à 4 940 | 85 |
+| **Chercher dans l'app** : premiers résultats | 63 à 67 | 3 à 8 |
+| liste finie | 267 à 309 | 67 à 120 |
+| ouvrir l'écran, bloqué | 29 | 10 |
+| **Chercher une église** : première lettre, bloqué | 150 | 9 |
+| quatrième lettre, bloqué | 305 | 9 |
+| **Ouvrir l'annuaire des églises** | 136 | 13 ; les points de la carte, 16 de plus, à la demande |
+| un coin de carte jamais ouvert, 50 km autour | 93 | 33 |
+| la carte vue de loin, à chaque geste : un pays, le monde | 31 et 75 | 14 et 33 |
+| **Le calendrier** : un mois entier, par tranches de 10 au plus | 42 à 56 | 34 à 40 |
+| **Ouvrir la Bible**, la première fois | 11 | 8 |
+| **Changer un réglage**, messe ouverte : la commande répond | 55 à 114 | 3 |
+| toute la page a suivi | 55 à 114 | 20 à 62 |
+
+- « Chercher » compte l'attente voulue après chaque lettre : 200 ou 220 ms avant, 60 maintenant.
+- Les églises viennent d'un annuaire inventé, aux dimensions du vrai (123 163 églises, 47 000 villes) : le vrai ne se construit pas sur cette
+  machine.
+- **Les autres écrans** montrent leur premier texte en 22 ms au plus. Un grain du chapelet, un verset, une phrase, une feuille qui s'ouvre
+  répondaient déjà en 1 à 10 ms.
+
+### Ce qui a changé, et pourquoi
+
+| Attente | Cause trouvée | Ce qui est fait |
+|---|---|---|
+| Ouvrir l'app | Les en-têtes des 3 215 fichiers se lisaient tous avant la première image ; un jour en demande huit | Ils se lisent un par un, quand le moteur les demande (`openCalendarData`, [modele-de-donnees.md](modele-de-donnees.md)). Les polices se demandent dès le chargement |
+| Ouvrir la messe | La page se préparait deux fois ; des motifs s'essayaient pour rien sur chaque ligne | Une fois, et une ligne n'essaie que les règles que son premier caractère permet. L'accueil prépare la messe du jour quand le téléphone est libre (`screens/mass/prepared-mass.ts`) |
+| Les longues pages | Tout se montait d'un bloc, après les trente premiers textes ; ou d'un seul coup, s'il y avait une place à reprendre | Par morceaux de trente, un par image (`reading/page-stages.ts`), les chapitres des livres et de la Bible aussi. Une page reprise se monte d'abord jusqu'à sa place |
+| Chercher dans la Bible et les livres | Chaque lettre relisait et repliait tous les textes | Ils se replient une fois, par tranches, quand l'écran s'ouvre ; un mot se cherche ensuite dans de longues chaînes (`search/folded-lines.ts`) |
+| Chercher une église | Les noms du monde entier se lisaient à la quatrième lettre, d'un bloc | Ils se préparent par morceaux quand l'écran s'ouvre, et se cherchent du plus proche au plus lointain ([eglises.md](eglises.md)) |
+| La carte | Toutes les églises se triaient pour en garder quatorze ; deux règles lourdes passaient sur chaque fiche | Quatorze se gardent en passant. Un bout de mot écarte d'abord les fiches où la règle ne peut pas se lire ; elle seule tranche |
+| Les longs calculs | Entre deux tranches, l'app dormait jusqu'à l'image suivante | Ils reprennent dès que le téléphone est libre, après les gestes (`device/free-time.ts`) |
+| Un réglage | Tous les textes ouverts se redessinaient, et la commande ne bougeait qu'après | La commande répond d'abord (`useSettingControls`), la page suit, et seul ce qui change se redessine (`reading/text-block.tsx`) |
+| Écouter | Les phrases et l'empreinte d'un chapitre se calculaient à chaque ouverture | À la première écoute, à la première marque ([ecoute.md](ecoute.md)) |
+
+**Ce que cela coûte** : de la mémoire, tant que l'écran de recherche est ouvert. 5 Mo pour la Bible, 4 pour les livres de l'app publique, 10 pour
+ceux de l'app d'essai (mesuré sous Hermes). Rien ne se garde ensuite.
+
+### Ce qui prouve que rien d'autre n'a changé
+
+Chaque règle réécrite a été comparée à l'ancienne, sur les vrais textes. **Aucune différence** :
+
+| Quoi | Réponses comparées |
+|---|---|
+| Messes entières, 400 jours de suite | 2 460 |
+| Heures de l'office, un jour sur trois pendant 400 jours | 2 710 |
+| Marques des 36 667 textes de la base, et de 60 000 lignes tirées au hasard | 620 004 |
+| Lettrines, et lignes coupées à côté | 47 832 |
+| Phrases et morceaux des 2 074 chapitres des livres | 188 296 |
+| Recherches dans la Bible, le psautier et les livres | 2 314 |
+| Villes, églises, cadres et ronds de la carte | 3 960 |
+
+Aucune animation n'est ôtée ni raccourcie, aucun dessin ne change, et le contrôle des bases à l'installation reste.
+
+## 3. Ne pas le reperdre
+
+- **Un long calcul se coupe en tranches** (`device/free-time.ts`, `liturgy/compute-range.ts`), jamais par `setTimeout(…, 0)`, qui attend l'image
+  suivante. Si rien à l'écran ne l'attend, `isBackground` : même sa première tranche passe après les gestes.
+- **Une longue page passe par `useStagedPage`** : un saut demandé trop tôt attend la page entière (`whenWhole`).
+- **Une page lit les réglages par `useSettings`, une commande par `useSettingControls`.** Les confondre ferait attendre la touche.
+- **Un objet neuf donné à trois cents blocs les redessine tous.** Ce que lisent les blocs (mesures du texte, gestes) garde son identité.
+- **Le React Compiler lit d'avance `objet.propriété`** si une fonction du composant s'en sert : une propriété calculée à la demande (`get units()`) le
+  serait à chaque dessin. Passer l'objet entier à une fonction de module.
+- **Sous Hermes, un motif coûte à chaque essai** : `includes` ou `startsWith` d'abord ; `[\u0300-\u036f]` plutôt que `\p{M}`, dix fois plus lent ;
+  `trimEnd` plutôt que `\s*$`.
+- **Les tests des écrans voient la page entière** (`test-ui/support/setup.ts`) ; les morceaux ont les leurs (`staged-page.test.tsx`). Jest n'a pas le React
+  Compiler : un composant s'y redessine plus que dans l'app.
+
+## 4. Premières mesures (29 décembre 2026)
+
+Elles ont dit par quoi commencer. Les durées de cette section sont celles d'avant la section 2, sur un iPhone simulé : les deux bancs ne se comparent pas.
+
+### Ce qui a été mesuré, et comment
 
 - **Appareil** : iPhone 17e simulé, iOS 27.3, sur un Mac M1 de 8 Go. Expo Go 58.0.9.
 - **App** : branche `feature/app-melange` (`6398376`), app d'essai, code en mode rapide (`--no-dev --minify`). Réglages de départ.
@@ -32,7 +135,7 @@ Sur un vrai iPhone, app compilée (« Release ») :
 Il manque sur ce Mac trois sources : les églises d'OpenStreetMap, les diocèses et leurs évêques. L'annuaire mesuré est donc plus petit que
 celui de l'app complète, et la recherche d'une église y est sans doute plus rapide (**supposé**).
 
-## 3. Les attentes, de la plus gênante à la moins gênante
+### Les attentes, de la plus gênante à la moins gênante
 
 Durées en millisecondes. « Lu » : la cause est écrite dans le code. « Supposé » : pas vérifié à part.
 
@@ -55,9 +158,9 @@ Un peu au-dessus de 100 ms, la première fois seulement : office (152), introduc
 **Les deux premières lignes ne peuvent pas passer sous 100 ms tant que la pause après chaque lettre reste.** Elle évite de chercher
 pendant qu'on tape encore. La raccourcir se décide avec la mesure sur un vrai téléphone : trop courte, elle gênerait la frappe.
 
-## 4. Toutes les mesures
+### Toutes les mesures
 
-### Ouvrir l'app
+#### Ouvrir l'app
 
 | | Médiane | Les cinq |
 |---|---|---|
@@ -69,7 +172,7 @@ pendant qu'on tape encore. La raccourcir se décide avec la mesure sur un vrai t
 Compté depuis le début du code de l'app : le temps d'iOS et d'Expo Go avant lui n'y est pas. **La copie ne dit rien d'un téléphone** :
 ici, les bases viennent du Mac et vont sur son disque. L'accueil s'affiche avant la fin de la copie de la bibliothèque.
 
-### Onglets et écrans
+#### Onglets et écrans
 
 | Écran | Lisible, 1re fois | Entier, 1re fois | Bloqué, 1re fois | Lisible, ensuite |
 |---|---|---|---|---|
@@ -107,7 +210,7 @@ ici, les bases viennent du Mac et vont sur son disque. L'accueil s'affiche avant
 
 « Déjà prêt » : un onglet ouvert une fois reste en mémoire. Y revenir donne une première réponse en 4 à 13 ms, sans texte à refaire.
 
-### Messes, heures et chapitres, par leur adresse
+#### Messes, heures et chapitres, par leur adresse
 
 Une seule ouverture par passage.
 
@@ -129,7 +232,7 @@ Une seule ouverture par passage.
 
 L'office est celui du 29 décembre 2026.
 
-### Chercher, lettre après lettre
+#### Chercher, lettre après lettre
 
 Mots tapés : « sanctus », « berger », « paris ». Première fois ; ensuite, les durées sont les mêmes à 40 ms près, sauf les deux pointes des villes.
 
@@ -142,12 +245,14 @@ Mots tapés : « sanctus », « berger », « paris ». Première fois ; ensuite
 
 ## 5. Pas mesuré
 
-- **Un vrai iPhone, et l'app compilée.** Donc aucun objectif n'est encore déclaré tenu.
-- **Le défilement** (messe, Matines, Bible, carte) : un simulateur ne dit pas si un téléphone perd des images.
+- **Un vrai téléphone, et l'app compilée**, iPhone ou Android. Donc aucun objectif n'est encore déclaré tenu.
+- **Le défilement** (messe, Matines, Bible, carte) : ni un simulateur ni le banc ne disent si un téléphone perd des images.
+- **Ce que fait la couche native** : placer, dessiner, afficher. Le banc ne compte que les vues.
 - **La copie des textes sur un vrai téléphone**, au tout premier lancement.
-- **Android.**
-- La carte des églises, un lieu choisi ; l'annuaire complet, avec OpenStreetMap ; la fiche d'une église.
-- L'app publique : l'app d'essai a d'autres textes. La mémoire et la batterie.
+- L'annuaire complet des églises, avec OpenStreetMap ; la fiche d'une église. La batterie.
+
+Regardé, et laissé tel quel : geler les onglets cachés (à juger sur un téléphone), un autre journal pour la base des préférences (ce qu'on efface n'y serait
+plus écrasé aussitôt), les images (720 points au plus), le contrôle des bases à l'installation.
 
 ## 6. Mesurer sur un vrai iPhone
 
@@ -162,12 +267,8 @@ le Mac de Nadley, avec les mesures brutes (`.cache/performance/`, hors de Git).
 
 ## 7. Ensuite
 
-Un gain par PR, avec le temps avant et après sur le même téléphone. Pas de gain mesuré, pas de PR. Le texte affiché reste le même au mot
-près, et aucune animation ne s'enlève pour gagner du temps. Le contrôle des bases à l'installation reste.
+**Mesurer sur un vrai iPhone et un vrai Android**, app compilée : ouvrir l'app, la messe du jour, Matines, un long chapitre ; chercher dans la Bible et dans
+les livres ; faire défiler. C'est ce qui dira si les objectifs de la section 1 sont tenus.
 
-**Au propriétaire de choisir par quoi commencer.** Proposition, dans cet ordre :
-
-1. **la recherche d'une église** (ligne 3) : la plus longue pause où l'app ne répond plus ; elle ne touche ni la messe ni l'office ;
-2. **la pause après chaque lettre** (lignes 1 et 2) : la même attente revient à chaque lettre ;
-3. **le calendrier** (ligne 5) ;
-4. **les pages longues**, messe et Matines (lignes 4, 6 et 7) : à voir avec le propriétaire avant d'y toucher.
+Pour la suite : un gain se mesure avant et après sur la même machine, et s'écrit dans son commit. Pas de gain mesuré, pas de changement. Le texte affiché
+reste le même au mot près, et aucune animation ne s'enlève pour gagner du temps. Le contrôle des bases à l'installation reste.

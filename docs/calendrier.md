@@ -1371,7 +1371,9 @@ Lectures par jour (médiane, 95e centile, maximum) : 72, 159 et 234 appels à `T
 - Sous `--jitless`, sur un poste assez calme, deux jours sont vraiment plus longs : le 25 janvier et le
   22 février (Conversion de S. Paul, Chaire de S. Pierre). Leurs propres prennent environ 8 ms, contre 1
   à 1,5 la veille (**mesuré** en 2025, médiane de 25 calculs). Dans le budget. Le motif de
-  `finishDayOration` en serait la cause (**supposé** ; levier noté dans l'ADR 0008, section 11).
+  `finishDayOration` en était la cause : il relisait toute l'oraison à chaque place. Corrigé le 1er janvier 2027, même
+  texte rendu. Sur 2025, même machine (Cortex-A78, Linux, Node 22.24), textes relus, sous `--jitless` : ces deux jours passent de 5,5 et
+  5,3 ms à moins de 2,6, et la médiane de tous les jours de 2,1 à 1,3.
 - Une mesure bouge d'une fois à l'autre, avec la charge du poste. 2020-2050, cinq mesures le même jour,
   textes relus : médiane de 0,4 à 1,0 ms et 95e centile de 0,9 à 3,5 ms sous Node ; 2,2 à 3,3 et 4,1 à
   7,5 ms sous `--jitless`.

@@ -26,6 +26,7 @@ réexporte. Le moteur ne dépend pas de ce paquet, ni ce paquet du moteur.
 |---|---|
 | `SqlRows` | `all(sql, ...params)` : toutes les lignes d'une requête. Seul point de contact avec SQLite |
 | `readCalendarData(rows)` | Instantané `CalendarData` : version, empreinte, fêtes fixes, remplacements du temporal (table exigée dès le schéma 2, sinon `corrupt` ; vide pour une base au schéma 1 qu'un appelant admet), en-têtes de chaque fichier latin des deux domaines, sections de `horas/Psalterium/Comment`. Latin seulement |
+| `openCalendarData(rows)` | Le même instantané, pour l'app : les en-têtes d'un fichier se lisent à la demande (`headers.get`, `headers.has`), une fois. `size` et le parcours lisent la base entière |
 | `createTextLookup(rows)` | `TextLookup` : `findVariants(domaine, fichier, section, langue)` (par `position`, tableau vide si absente) et `hasFile(domaine, fichier)` (au moins un texte latin du fichier dans ce seul domaine ; ce n'est pas `checklatinfile` de Divinum Officium, qui pour la messe regarde aussi `horas` : voir plus bas). Réponses gardées en mémoire |
 | `createMemoryCalendarData(input)`, `createMemoryTextLookup(texts)` | Les mêmes, depuis des textes en mémoire (tests sans base). `MemoryText` : `language` « la », `variantCondition` « », `isDayDependent` faux par défaut. Deux textes de même clé sont refusés |
 | `readSchemaVersion(rows)` | `PRAGMA user_version` de la base ouverte |
@@ -79,7 +80,7 @@ téléphone : **supposé**, pas mesuré). L'essentiel, tiré de `apps/mobile/src
 connection.execSync('PRAGMA query_only = 1; BEGIN');
 const rows = createStatementRows(connection); // SqlRows : chaque requête préparée une fois
 checkContentSchema(rows, readSchemaVersion(rows), name);
-const data = readCalendarData(rows);
+const data = openCalendarData(rows); // en-têtes lus à la demande : la première image n'attend pas toute la base
 const texts = createTextLookup(rows);
 ```
 

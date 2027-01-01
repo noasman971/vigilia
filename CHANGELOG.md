@@ -53,8 +53,8 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 - **Lire un livre entier** (29 décembre 2026, issue 28) : *L'Imitation de Jésus-Christ*, traduite par Lamennais, d'après Wikisource. Table des chapitres,
   lecture à la taille de texte de l'app, reprise à la même ligne sans limite de temps, « À propos de ce livre ». Le texte n'est pas dans le dépôt :
   `npm run contenu:livres` va le chercher (`docs/livres.md`).
-- **La vitesse de l'app, mesurée écran par écran** (29 décembre 2026) : durées, attentes classées et ce qui n'est pas mesuré, dans
-  `docs/performance.md`. iPhone simulé seulement ; rien n'est changé dans l'app.
+- **La vitesse de l'app, mesurée écran par écran** (29 décembre 2026, puis 1er janvier 2027) : durées avant et après, causes, pièges, et ce qui
+  n'est pas mesuré, dans `docs/performance.md`. Jamais sur un vrai téléphone.
 - **Le français de la messe dans l'app publique** (29 décembre 2026) : l'ordinaire d'un paroissien de 1905, le canon d'un paroissien de 1913 et
   le propre du *Missel des fidèles* de Dom van Caloen (1882), domaine public, sous chaque texte latin. 3320 textes. Restent en
   latin saint Joseph au canon, ajouté en 1962, le *Communicántes* et le *Hanc ígitur* des grandes fêtes et de leurs octaves, et les fêtes
@@ -120,6 +120,12 @@ Phase 3 : design et socle de l'app (en cours). Décision : ADR 0009. La maquette
 
 ### Modifié
 
+- **L'app répond plus vite** (1er janvier 2027) : mesures sous Hermes, avant et après, dans `docs/performance.md`. Aucun texte, aucun dessin et aucune
+  animation ne changent.
+  - **Ouvrir** : l'accueil paraît sans attendre que toute la base soit lue ; la messe du jour se prépare pendant qu'on est à l'accueil.
+  - **Chercher** : dans la Bible, les livres, la messe et les églises, la liste suit chaque lettre d'un dixième de seconde environ, et l'app ne se fige plus.
+  - **Lire** : une longue page se monte par morceaux, sous la ligne lue ; un long chapitre s'ouvre tout de suite.
+  - **Régler** : l'interrupteur bouge dès la touche, la page suit, et seul ce qui change se redessine.
 - Thème clair : fond crème, `RGB(244, 239, 228)`, choisi par le propriétaire le 26 décembre 2026, à la place du gris vert. Les
   blocs, les barres et les filets prennent les mêmes tons chauds. L'encre, le rouge des rubriques et les couleurs liturgiques
   ne changent pas ; chaque texte y est au moins aussi lisible qu'avant.
