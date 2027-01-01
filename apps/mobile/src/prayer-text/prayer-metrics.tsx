@@ -1,5 +1,5 @@
 /** Mesures du texte prié, calculées une fois par page et lues par chaque bloc. */
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 import { useSettings } from '../preferences/settings-context';
 import { useAppTheme } from '../theme/app-theme';
@@ -24,13 +24,18 @@ export function PrayerMetricsProvider({
   sizeRatio = 1,
   children,
 }: PrayerMetricsProviderProps) {
-  const { settings } = useSettings();
+  const { prayerSize, leading } = useSettings().settings;
   const { shape } = useAppTheme();
   const { scale: density } = useWindowDimensions();
-  const metrics = computePrayerMetrics({
-    ...{ shape, settings, sizeRatio, columnWidth, marginIn, density },
-    roundsSizesUp: Platform.OS === 'android',
-  });
+  // Le même objet tant que la taille ne change pas : chaque bloc le lit, et un autre réglage redessinerait tous les textes ouverts.
+  const metrics = useMemo(
+    () =>
+      computePrayerMetrics({
+        ...{ shape, settings: { prayerSize, leading }, sizeRatio, columnWidth, marginIn, density },
+        roundsSizesUp: Platform.OS === 'android',
+      }),
+    [shape, prayerSize, leading, sizeRatio, columnWidth, marginIn, density],
+  );
   return <PrayerMetricsContext.Provider value={metrics}>{children}</PrayerMetricsContext.Provider>;
 }
 

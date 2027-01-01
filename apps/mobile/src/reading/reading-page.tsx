@@ -1,5 +1,5 @@
 import type { LiturgicalColor } from '@vigilia/liturgy-engine';
-import { memo, useEffect, type JSX, type Ref } from 'react';
+import { useEffect, type JSX, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,9 +14,10 @@ import type { RestPlace } from './line-place';
 import { PartBand } from './part-band';
 import { describeReadingColumn, widenColumn } from './reading-column';
 import type { ReadingBlock, ReadingController, ReadingMark } from './reading-types';
+import { TextBlock } from './text-block';
 import { useReadingPage } from './use-reading-page';
 import { useScreenAwake } from './use-screen-awake';
-import { useTextPress, type TextPressHandlers } from './use-text-press';
+import { useTextPress } from './use-text-press';
 
 export type ReadingPageProps<B extends ReadingBlock> = {
   /** Tous les blocs de la page, dans l'ordre. Une autre messe demande une autre page (`key`). */
@@ -113,26 +114,6 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
     </View>
   );
 }
-
-type TextBlockProps<B> = {
-  readonly block: B;
-  render(block: B): JSX.Element;
-  /** Stable : un nouvel objet redessinerait les 300 blocs. */
-  readonly press: TextPressHandlers;
-};
-
-/**
- * Un bloc, une vue, enfant directe du défilement : l'ancrage natif et les mesures ne voient que celles-là.
- * Quoi que rende `render`, le rang de la vue est celui du bloc.
- */
-function PlainTextBlock<B>({ block, render, press }: TextBlockProps<B>) {
-  return (
-    <View {...press} collapsable={false}>
-      {render(block)}
-    </View>
-  );
-}
-const TextBlock = memo(PlainTextBlock) as typeof PlainTextBlock;
 
 const styles = StyleSheet.create({
   screen: { flex: 1, overflow: 'hidden' },
