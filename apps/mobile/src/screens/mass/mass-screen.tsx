@@ -2,18 +2,18 @@ import { useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { ChosenPageProvider } from '../../accessibility/chosen-page';
 import { useContentState, type ContentState } from '../../content/content-context';
-import { useCanonPeople } from '../../dioceses/use-canon-people';
 import { useFollowedDiocese } from '../../dioceses/use-followed-diocese';
 import { useEngine } from '../../liturgy/engine-context';
-import { useSettings } from '../../preferences/settings-context';
 import { Screen } from '../../ui/screen';
-import { readMassContent, type MassContent } from './mass-content';
+import type { MassContent } from './mass-content';
 import { MassFailure } from './mass-failure';
 import { formatMassKey } from './mass-place';
 import { MassReading } from './mass-reading';
 import { readMassRequest, type FollowedMass } from './mass-request';
+import { getMassContent } from './prepared-mass';
 import { readPlaceRequest } from './requested-place';
 import { useFollowedMass } from './use-followed-mass';
+import { useMassSettings } from './use-mass-settings';
 
 type ReadyContent = Extract<ContentState, { status: 'ready' }>;
 
@@ -56,14 +56,9 @@ function FollowedMassPage({ state }: { readonly state: ReadyContent }) {
 /** Messe préparée une fois ; seuls les réglages qui changent les blocs la font refaire. */
 function usePreparedMass({ content }: ReadyContent, followed: FollowedMass): MassContent {
   const engine = useEngine();
-  const { settings } = useSettings();
-  const { showRubrics, showVerseNumbers, showLowMassPrayers } = settings;
-  const { popeName, bishopName } = useCanonPeople();
+  const settings = useMassSettings();
   return useMemo(
-    () =>
-      readMassContent({ engine, data: content.data, texts: content.texts }, followed, {
-        ...{ showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName },
-      }),
-    [engine, content, followed, showRubrics, showVerseNumbers, showLowMassPrayers, popeName, bishopName],
+    () => getMassContent({ engine, data: content.data, texts: content.texts }, followed, settings),
+    [engine, content, followed, settings],
   );
 }
