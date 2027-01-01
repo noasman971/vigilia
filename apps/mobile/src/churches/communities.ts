@@ -16,9 +16,23 @@ const SIGNS: readonly (readonly [Community, RegExp])[] = [
   ['IBP', /institutdubonpasteur|\bibp\b/u],
 ];
 
+const findSign = (words: string): Community | undefined => SIGNS.find(([, sign]) => sign.test(words))?.[0];
+
 /** Communauté que nomme le nom ou le site d'une église, dans un relevé qui ne la dit pas à part. */
 export const readCommunity = ({ name, url }: Pick<Church, 'name' | 'url'>): Community | undefined =>
-  SIGNS.find(([, sign]) => sign.test(`${foldName(name)} ${url.toLowerCase()}`))?.[0];
+  findSign(`${foldName(name)} ${url.toLowerCase()}`);
+
+/** Les mêmes églises, avec la communauté que dit leur relevé, leur nom ou leur site : la messe traditionnelle y est alors connue. */
+export function addCommunities(churches: readonly Church[]): readonly Church[] {
+  // Presque aucune ne nomme la sienne : les lire toutes d'un coup évite de les lire une à une.
+  const names = foldName(churches.map(({ name }) => name).join('\n'));
+  const sites = churches.map(({ url }) => url).join('\n');
+  const mayBeNamed = findSign(`${names}\n${sites.toLowerCase()}`) !== undefined;
+  return churches.map((church) => {
+    const community = church.community ?? (mayBeNamed ? readCommunity(church) : undefined);
+    return community === undefined ? church : { ...church, community, isTraditional: true };
+  });
+}
 
 /** « Messe traditionnelle, Fraternité Saint-Pierre (FSSP) » ; vide si elle n'y est pas connue. */
 export function describeRite({ source, isTraditional, community }: Church): string {

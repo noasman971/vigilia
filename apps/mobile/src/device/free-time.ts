@@ -19,3 +19,33 @@ export function whenFree(run: () => void): () => void {
 
 /** À attendre entre deux tranches d'un calcul. */
 export const waitForFreeTime = (): Promise<void> => new Promise((resolve) => void whenFree(resolve));
+
+/** Travail d'une traite, en ms : moins qu'une image, même à 120 par seconde. */
+const SLICE_MS = 8;
+
+/** Avance un travail le temps d'une tranche. @returns Vrai s'il est fini. */
+export function runSlice<Step>(steps: Iterator<Step, unknown>, onStep?: (step: Step) => void): boolean {
+  const end = Date.now() + SLICE_MS;
+  do {
+    const step = steps.next();
+    if (step.done === true) return true;
+    onStep?.(step.value);
+  } while (Date.now() < end);
+  return false;
+}
+
+/**
+ * Prépare d'avance ce qu'un écran demandera peut-être, tant que le téléphone est libre. Un échec se tait : rien n'est encore
+ * demandé, et l'écran le dira s'il en a besoin. @returns De quoi abandonner.
+ */
+export function prepareWhenFree(steps: Iterator<unknown, unknown>): () => void {
+  let giveUp = whenFree(work);
+  function work() {
+    try {
+      if (!runSlice(steps)) giveUp = whenFree(work);
+    } catch {
+      // L'écran le dira.
+    }
+  }
+  return () => giveUp();
+}

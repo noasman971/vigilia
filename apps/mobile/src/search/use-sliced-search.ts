@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { whenFree } from '../device/free-time';
+import { prepareWhenFree, runSlice, whenFree } from '../device/free-time';
 
 export type SlicedSearchState<Hit> = {
   /** `searching` : la liste grandit encore. */
@@ -18,34 +18,8 @@ export type SlicedSearch<Source, Hit> = {
 
 /** Attente après la dernière lettre tapée, en ms : les lettres d'un mot tapé vite ne cherchent pas chacune. */
 const TYPING_PAUSE = 60;
-/** Travail d'une traite, en ms : moins qu'une image. */
-const SLICE = 9;
 /** Temps entre deux mises à jour de la liste, en ms. */
 const REFRESH = 350;
-
-/** Avance le temps d'une tranche. @returns Vrai si tout est fini. */
-function runSlice<Packet>(packets: Iterator<Packet, unknown>, onPacket: (packet: Packet) => void): boolean {
-  const end = Date.now() + SLICE;
-  do {
-    const packet = packets.next();
-    if (packet.done === true) return true;
-    onPacket(packet.value);
-  } while (Date.now() < end);
-  return false;
-}
-
-/** Prépare la source quand le téléphone est libre. Un échec se tait : la recherche le dira. @returns De quoi abandonner. */
-function runPreparation(packets: Iterator<unknown, unknown>): () => void {
-  let giveUp = whenFree(work);
-  function work() {
-    try {
-      if (!runSlice(packets, () => undefined)) giveUp = whenFree(work);
-    } catch {
-      // Rien à dire tant que rien n'est cherché.
-    }
-  }
-  return () => giveUp();
-}
 
 /** Cherche par tranches ; appelle `publish` de temps en temps, puis à la fin. @returns De quoi abandonner. */
 function runSearch<Source, Hit>(
@@ -89,7 +63,7 @@ export function useSlicedSearch<Source, Hit>(
   } | null>(null);
   const key = words.join(' ');
   useEffect(
-    () => (source === null ? undefined : runPreparation(searching.prepare(source))),
+    () => (source === null ? undefined : prepareWhenFree(searching.prepare(source))),
     [searching, source],
   );
   useEffect(() => {

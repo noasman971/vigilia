@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
-import { readChurchDirectory } from '../../churches/church-directory';
+import { hasChurches, readChurchDirectory } from '../../churches/church-directory';
 import type { Place } from '../../churches/church-types';
 import { useDiary } from '../../companion/use-diary';
 import { useLibrary } from '../../library/library-context';
@@ -11,6 +11,12 @@ export function useChurchDirectory() {
   const library = useLibrary();
   const update = useConfessioUpdate(library);
   return useMemo(() => readChurchDirectory(library, update), [library, update]);
+}
+
+/** Vrai si la bibliothèque a des églises : de quoi montrer un lien, sans ouvrir l'annuaire. */
+export function useHasChurches(): boolean {
+  const library = useLibrary();
+  return useMemo(() => hasChurches(library), [library]);
 }
 
 /** Lieu d'où l'on cherche : la position du téléphone ou une ville choisie. `null` : aucun, et l'app n'en suppose pas. */

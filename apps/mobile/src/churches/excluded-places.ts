@@ -11,9 +11,15 @@ const SIGNS =
 
 type Named = Pick<Church, 'name' | 'url' | 'indication' | 'note'>;
 
+const writeWords = ({ name, url, indication = '', note = '' }: Named): string =>
+  [name, url, indication, note].join('\n');
+
+/** Vrai si l'une de ces fiches dit elle-même qu'elle est de la FSSPX. Un signe tient sur une ligne : toutes se lisent d'un coup. */
+const isOneNamedExcluded = (places: readonly Named[]): boolean =>
+  SIGNS.test(foldName(places.map(writeWords).join('\n')));
+
 /** Vrai si une fiche dit elle-même qu'elle est de la FSSPX. */
-export const isNamedExcluded = ({ name, url, indication = '', note = '' }: Named): boolean =>
-  SIGNS.test(foldName([name, url, indication, note].join('\n')));
+export const isNamedExcluded = (place: Named): boolean => isOneNamedExcluded([place]);
 
 /** Même lieu, en km. Plus loin, une paroisse de la même rue disparaîtrait. */
 const SAME_PLACE = 0.04;
@@ -24,16 +30,17 @@ const CELL = 100;
 const NEIGHBOURS = [-1, 0, 1];
 
 export type ExcludedPlaces = {
-  /** Vrai : cette église n'entre pas dans l'app. */
-  isExcluded(church: Named & Point): boolean;
+  /** Églises qui entrent dans l'app, dans le même ordre. */
+  admit<Place extends Named & Point>(churches: readonly Place[]): readonly Place[];
   /** Vrai : un lieu écarté est tout près. Charger l'église avant de la nommer. */
   isNear(point: Point): boolean;
 };
 
 /** @param places Lieux que le relevé d'OpenStreetMap a reconnus : un autre annuaire ne dit pas toujours à qui est la chapelle. */
 export function describeExclusion(places: readonly (readonly [lat: number, lon: number])[]): ExcludedPlaces {
-  const cells = new Map<string, Point[]>();
-  const nameCell = (row: number, column: number) => `${row},${column}`;
+  const cells = new Map<number, Point[]>();
+  /** Une case, en un seul nombre : une ligne en a moins de cent mille. */
+  const nameCell = (row: number, column: number) => row * 100_000 + column;
   for (const [lat, lon] of places) {
     const cell = nameCell(Math.round(lat * CELL), Math.round(lon * CELL));
     cells.set(cell, [...(cells.get(cell) ?? []), { lat, lon }]);
@@ -49,7 +56,13 @@ export function describeExclusion(places: readonly (readonly [lat: number, lon: 
     );
   };
   return {
-    isExcluded: (church) => isNamedExcluded(church) || isWithin(church, SAME_PLACE),
+    admit: (churches) => {
+      // Presque jamais : un seul regard sur toutes évite de les lire une à une.
+      const mayBeNamed = isOneNamedExcluded(churches);
+      return churches.filter(
+        (church) => !(mayBeNamed && isNamedExcluded(church)) && !isWithin(church, SAME_PLACE),
+      );
+    },
     isNear: (point) => isWithin(point, ROUGH_PLACE),
   };
 }

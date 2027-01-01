@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, StyleSheet, type ScrollViewInstance } from 'react-native';
 import { SpokenStatus } from '../../accessibility/spoken-status';
 import type { ChurchDirectory } from '../../churches/church-directory';
 import type { Place } from '../../churches/church-types';
-import { searchPlaces } from '../../churches/town-search';
+import { prepareSearch, searchPlaces } from '../../churches/town-search';
 import { changeDiary } from '../../companion/use-diary';
+import { prepareWhenFree } from '../../device/free-time';
 import { useLibrary } from '../../library/library-context';
 import type { Library } from '../../library/library-types';
 import { SPACE } from '../../theme/tokens';
@@ -42,6 +43,8 @@ function Churches({ library, directory }: ChurchesProps) {
   const search = useOpeningPosition(place);
   useConfessioRefresh(library);
   const [typed, setTyped] = useState('');
+  // Plus de cent mille noms : lus d'un coup à la première lettre, ils figeraient l'écran.
+  useEffect(() => prepareWhenFree(prepareSearch(library, directory)), [library, directory]);
   const answers = useMemo(
     () => searchPlaces(library, directory, typed, place),
     [library, directory, typed, place],

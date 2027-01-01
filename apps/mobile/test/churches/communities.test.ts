@@ -1,6 +1,6 @@
 // La messe traditionnelle : qui la célèbre, où, et sans confondre une chapelle avec la paroisse d'à côté.
 import { describe, expect, it } from 'vitest';
-import { describeRite, readCommunity } from '../../src/churches/communities.ts';
+import { addCommunities, describeRite, readCommunity } from '../../src/churches/communities.ts';
 import { writeRouteLink } from '../../src/churches/route-link.ts';
 import { confessio, goNorth, openChurches, PLACE, traditional, uuid } from './directory-fixtures.ts';
 
@@ -13,6 +13,29 @@ describe('la communauté', () => {
     ['Église Saint-Pierre', 'https://paroisse.example', undefined],
   ])('%s, %s', (name, url, community) => {
     expect(readCommunity({ name, url })).toBe(community);
+  });
+
+  it('se lit dans une longue liste comme pour une seule église', () => {
+    const [church] = openChurches({ localMass: [{ name: 'Paroisse' }] }).loadAround(PLACE, 1);
+    if (church === undefined) throw new Error('Aucune église.');
+    const names = [
+      'Paroisse',
+      'Chapelle FSSP',
+      'Chapelle FSSPX',
+      'Oratoire ICRSP',
+      'Église du Bibp',
+      'Maison IBP',
+    ];
+    const churches = names.map((name) => ({ ...church, name }));
+    expect(addCommunities(churches).map(({ community }) => community)).toEqual([
+      undefined,
+      'FSSP',
+      undefined,
+      'ICRSP',
+      undefined,
+      'IBP',
+    ]);
+    expect(addCommunities(churches.slice(0, 1))).toEqual([church]);
   });
 
   it('se dit en clair, ou se dit inconnue', () => {

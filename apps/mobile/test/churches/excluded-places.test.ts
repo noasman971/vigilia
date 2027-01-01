@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Community } from '../../src/churches/church-types.ts';
 import type { ConfessioUpdate } from '../../src/churches/confessio-update.ts';
-import { isNamedExcluded } from '../../src/churches/excluded-places.ts';
+import { describeExclusion, isNamedExcluded } from '../../src/churches/excluded-places.ts';
 import { findNextConfession } from '../../src/churches/next-confession.ts';
 import { readChurchDirectory } from '../../src/churches/church-directory.ts';
 import { searchPlaces } from '../../src/churches/town-search.ts';
@@ -30,6 +30,12 @@ describe('une fiche qui le dit', () => {
     ['Chapelle inventée', 'https://fsspx.example/chapelle'],
   ])('« %s » %s : écartée', (name, url) => {
     expect(isNamedExcluded({ name, url })).toBe(true);
+    // Lue avec toutes les autres aussi, où qu'elle soit dans la liste ; et ses voisines restent.
+    const others = Array.from({ length: 40 }, (_, rank) => ({ ...PLACE, name: `Paroisse ${rank}`, url: '' }));
+    for (const rank of [0, 17, 40]) {
+      const all = others.toSpliced(rank, 0, { ...PLACE, name, url });
+      expect(describeExclusion([]).admit(all)).toEqual(others);
+    }
   });
 
   it.each([
