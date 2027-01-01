@@ -16,7 +16,7 @@ import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
 import { listAppEntries, listFirstEntries, searchEntries, type AppEntry } from './app-index';
-import { BookTitles } from './book-titles';
+import { BookTitles, usePreparedBookTitles } from './book-titles';
 import { ResultRow } from './result-row';
 import { SearchField } from './search-field';
 import { describeSearch } from './search-view';
@@ -46,6 +46,7 @@ export function SearchScreen() {
   const absent = useAbsentScreens();
   const [typed, setTyped] = useState('');
   const latin = useSearch(typed, useOrdinary());
+  usePreparedBookTitles();
   const field = useRef<TextInputInstance>(null);
   const entries = useMemo(
     () =>

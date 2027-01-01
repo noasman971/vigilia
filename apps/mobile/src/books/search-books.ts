@@ -103,6 +103,9 @@ function listTitles(library: Pick<Library, 'readDocument'>): SearchedTitles {
   return found;
 }
 
+/** Relève les titres avant le premier mot : la première lettre tapée n'attend pas. */
+export const prepareBookTitles = (library: Pick<Library, 'readDocument'>): void => void listTitles(library);
+
 /** Livres et chapitres dont le nom a tous ces mots ; aucun sans mot. */
 export function searchBookTitles(
   library: Pick<Library, 'readDocument'> | null,

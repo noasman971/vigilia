@@ -12,12 +12,18 @@ import { parseSearchQuery } from './query';
 import { useSearchSession } from './search-context';
 import type { SearchOutcome, SearchState } from './types';
 
-/** Pause dans la frappe avant de chercher. */
-const TYPING_PAUSE_MS = 200;
+/** Pause dans la frappe avant de chercher, comme dans la Bible (`use-sliced-search.ts`). */
+const TYPING_PAUSE_MS = 60;
 
-type KnownDates = { readonly data: CalendarData; readonly today: string; readonly dates: FormularyDates };
+type KnownDates = {
+  readonly data: CalendarData;
+  readonly today: string;
+  readonly dates: FormularyDates;
+  /** Jours pas encore lus, dans l'ordre. */
+  readonly left: string[];
+};
 
-/** Dates déjà calculées : revenir à la recherche le même jour ne les refait pas. */
+/** Dates déjà calculées : revenir à la recherche le même jour ne les refait pas, même si on l'avait quittée en chemin. */
 let knownDates: KnownDates | null = null;
 
 /** Dates des textes pour l'année qui vient, par tranches ; `null` si l'arrêt a été demandé. */
@@ -27,27 +33,28 @@ async function computeDates(
   today: string,
   signal: { readonly aborted: boolean },
 ): Promise<KnownDates | null> {
-  if (knownDates?.data === data && knownDates.today === today) return knownDates;
-  const dates = createFormularyDates();
+  if (knownDates?.data !== data || knownDates.today !== today) {
+    knownDates = { data, today, dates: createFormularyDates(), left: [...listComingDates(today)] };
+  }
+  const known = knownDates;
   const onDay = (date: string) => {
+    known.left.shift();
     try {
       for (const mass of engine.plan(date).masses) {
-        dates.addMass(date, mass, engine.mass(date, mass.massNumber));
+        known.dates.addMass(date, mass, engine.mass(date, mass.massNumber));
       }
     } catch {
       // Un jour que le moteur refuse n'a pas de lien ; l'écran de ce jour, lui, dira l'erreur.
     }
   };
-  if (!(await computeRange(listComingDates(today), { signal, onDay }))) return null;
-  knownDates = { data, today, dates };
-  return knownDates;
+  return (await computeRange([...known.left], { signal, onDay })) ? known : null;
 }
 
 /** Dates des textes, calculées seulement quand un écran de recherche est ouvert. */
 function useFormularyDates(data: CalendarData | null): FormularyDates | null {
   const engine = useEngine();
   const today = useToday();
-  const [known, setKnown] = useState<KnownDates | null>(null);
+  const [known, setKnown] = useState(() => (knownDates?.left.length === 0 ? knownDates : null));
   useEffect(() => {
     if (data === null) return undefined;
     const signal = { aborted: false };
@@ -81,14 +88,14 @@ export function useSearch(typed: string, ordinary: OrdinaryIndex | null): Search
     const query = parseSearchQuery(typed);
     if (status !== 'ready' || data === null || dates === null || ordinary === null || query === null)
       return undefined;
-    let isCurrent = true;
+    const signal = { aborted: false };
     const search = async () => {
-      const outcome = await session.search(query, { data, dates, ordinary });
-      if (isCurrent && outcome !== null) setAnswer({ typed, outcome });
+      const outcome = await session.search(query, { data, dates, ordinary }, signal);
+      if (!signal.aborted && outcome !== null) setAnswer({ typed, outcome });
     };
     const timer = setTimeout(() => void search(), TYPING_PAUSE_MS);
     return () => {
-      isCurrent = false;
+      signal.aborted = true;
       clearTimeout(timer);
     };
   }, [session, status, data, dates, ordinary, typed]);

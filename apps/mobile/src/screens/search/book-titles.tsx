@@ -1,9 +1,10 @@
 import { useRouter } from 'expo-router';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 import { linkToBookPassage } from '../../books/book-address';
 import { isSummaryTitle, listBooks } from '../../books/book-texts';
-import { searchBookTitles, type BookTitle } from '../../books/search-books';
+import { prepareBookTitles, searchBookTitles, type BookTitle } from '../../books/search-books';
+import { whenFree } from '../../device/free-time';
 import { useBookLibrary } from '../../library/library-context';
 import { readSearchedWords } from '../../search/word-match';
 import { SectionTitle } from '../../ui/page';
@@ -15,6 +16,12 @@ const SHOWN = 5;
 /** Un titre qui résume tout un chapitre remplirait l'écran : son début suffit. */
 const shorten = (title: string): string =>
   isSummaryTitle(title) ? `${title.slice(0, title.lastIndexOf(' ', 110))}…` : title;
+
+/** Relève les titres des livres dès que l'écran s'ouvre et que le téléphone est libre. */
+export function usePreparedBookTitles(): void {
+  const library = useBookLibrary();
+  useEffect(() => (library === null ? undefined : whenFree(() => prepareBookTitles(library))), [library]);
+}
 
 /** « Livres » : les titres qui ont ces mots, puis de quoi les chercher dans le texte. Rien sans la base des livres. */
 export function BookTitles({ typed }: { readonly typed: string }) {
