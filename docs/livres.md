@@ -62,10 +62,11 @@ une partie « Livres ». Code : `src/books/search-books.ts` (la recherche), `boo
 - **Mêmes règles que la Bible, même code** (`src/search/word-match.ts`) : ni accents ni capitales, « œ » vaut « oe », un début de mot suffit, tous les mots
   dans le même alinéa. Les mots écrits à la suite passent d'abord.
 - **Une phrase de Vigilia (`missing`) ne répond jamais.** Un livre `a_clarifier` n'est pas dans la base publique : il ne peut pas y répondre.
-- **Pas d'index.** SQLite écarte d'abord les chapitres sans le mot, puis l'app lit les autres, un par tranche ; l'écran répond entre deux. Un mot nouveau
-  arrête la recherche d'avant (`src/search/use-sliced-search.ts`, partagé avec la Bible). Mesuré avec Node, sur un ordinateur, dans les dix-sept livres :
-  premiers résultats en 2 à 33 ms, tout en 0,5 à 0,8 s ; sans compilation (`--jitless`, plus proche d'un téléphone), tout en 0,5 à 1,6 s. **Pas mesuré sur
-  un téléphone.** Au-delà de deux secondes pour les premiers résultats : un index à part, construit sur le téléphone (ADR 0009).
+- **Pas d'index dans la base.** Quand l'écran de recherche s'ouvre, l'app lit chaque chapitre une fois et le garde replié (sans accents ni capitales), un par
+  tranche, tant que le téléphone est libre ; un mot se cherche ensuite dans ces longues chaînes (`src/search/folded-lines.ts`, partagé avec la Bible). Tapé avant la
+  fin, il lit lui-même ce qui manque. Un mot nouveau arrête la recherche d'avant. Tout s'oublie quand l'écran se ferme. Mesuré sous Hermes, dans les
+  dix-sept livres ([performance.md](performance.md)) : préparation, 0,5 s par tranches de 12 ms au plus ; puis tous les résultats d'un mot 85 ms après la lettre, attente
+  voulue de 60 ms comprise ; 10 Mo de mémoire, 4 dans l'app publique. **Pas mesuré sur un téléphone.**
 - **Le retour ramène à la liste**, à la même place. Regarder un passage trouvé ne déplace pas « Vous en êtes là » dans un livre commencé ; passer au
   chapitre suivant, si.
 

@@ -30,7 +30,16 @@ export function readBlockText(block: MassPageBlock): string {
 /** Noms du pape et de l'évêque au Te ígitur : le moteur les écrit dans le texte, la clé n'en garde rien. */
 const CANON_NAMES = /(papanostro).*?(etantistitenostro).*?(etomnibusorthodoxis)/u;
 
-export const keyOf = (block: MassPageBlock): string => {
+function writeKey(block: MassPageBlock): string {
   const words = normalize(readBlockText(block)).replace(CANON_NAMES, '$1$2$3');
   return block.kind === 'text' || block.kind === 'dropCap' ? words : `${block.kind}:${words}`;
-};
+}
+
+const keys = new WeakMap<MassPageBlock, string>();
+
+/** Clé d'un bloc, écrite une fois : la messe accompagnée la demande à plusieurs endroits, et à chaque réglage. */
+export function keyOf(block: MassPageBlock): string {
+  const key = keys.get(block) ?? writeKey(block);
+  keys.set(block, key);
+  return key;
+}

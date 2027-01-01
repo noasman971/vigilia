@@ -72,7 +72,8 @@ export async function listWitnessMasses(
     const plan = readPlan(date);
     if (plan !== null && saysGloria(plan)) gloriaDates.push(date);
   };
-  if (!(await computeInSlices(listGloriaDates(today), { signal, onItem: onGloriaDate }))) return null;
+  if (!(await computeInSlices(listGloriaDates(today), { signal, isBackground: true, onItem: onGloriaDate })))
+    return null;
 
   const { nextSunday, allSouls, easter, holyThursday } = findWitnessDates(today);
   const masses = new Map<string, MassAddress>();
@@ -86,7 +87,7 @@ export async function listWitnessMasses(
     for (const mass of date === holyThursday ? plan.masses : [shown]) add(date, mass.massNumber);
   };
   const dates = [nextSunday, ...gloriaDates, allSouls, easter, holyThursday];
-  if (!(await computeInSlices(dates, { signal, onItem: onDate }))) return null;
+  if (!(await computeInSlices(dates, { signal, isBackground: true, onItem: onDate }))) return null;
   return [...masses.values()];
 }
 
@@ -112,10 +113,10 @@ export async function prepareOrdinary(
   if (masses === null) return null;
   const parts: WitnessPart[] = [];
   const onMass = (mass: MassAddress) => void parts.push(...listWitnessParts(engine, mass));
-  if (!(await computeInSlices(masses, { signal, onItem: onMass }))) return null;
+  if (!(await computeInSlices(masses, { signal, isBackground: true, onItem: onMass }))) return null;
   const prayers: IndexedPrayer[] = [];
   const onPart = ({ part, occurrence }: WitnessPart) =>
     void prayers.push(...listPartPrayers(part, { occurrence, texts, names }).map(indexPrayer));
-  if (!(await computeInSlices(parts, { signal, onItem: onPart }))) return null;
+  if (!(await computeInSlices(parts, { signal, isBackground: true, onItem: onPart }))) return null;
   return createOrdinaryIndex(prayers);
 }

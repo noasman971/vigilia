@@ -11,7 +11,7 @@ import type { Library } from '../../src/library/library-types.ts';
 import { createOpenLibrary } from '../../src/library/open-library.ts';
 import { matchChapter } from '../../src/screens/bible/chapter-match.ts';
 import { readReferenceRequest } from '../../src/screens/bible/reference-request.ts';
-import { searchBible } from '../../src/screens/bible/search-bible.ts';
+import { openSearchedBible, searchBible } from '../../src/screens/bible/search-bible.ts';
 import { readSearchedWords } from '../../src/search/word-match.ts';
 import { createShelf, type Reading, type Shelf } from '../../src/screens/bible/shelf.ts';
 import { groupAnswers } from '../../src/screens/bible/verse-groups.ts';
@@ -72,10 +72,11 @@ function chooseSearches(reading: Reading): readonly string[] {
 /** Rang des recherches dont la réponse n'est pas celle d'une lecture mot à mot. */
 function listWrongSearches(reading: Reading): readonly number[] {
   const naive = createNaiveSearch(reading);
+  const bible = openSearchedBible(reading);
   return chooseSearches(reading).flatMap((typed, rank) => {
     const words = readSearchedWords(typed, reading.bible.language);
     if (words.length === 0) return [];
-    const found = [...searchBible(reading, words)].flat();
+    const found = [...searchBible(bible, words)].flat();
     const keys = found.map(({ book, chapter, verse }) => `${book} ${chapter}:${verse}`);
     return keys.join() === naive(typed).join() ? [] : [rank];
   });

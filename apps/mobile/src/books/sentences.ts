@@ -32,10 +32,12 @@ const ABBREVIATIONS = new Set(
   ].flatMap((line) => line.split(' ')),
 );
 const STARTS = /^[\p{Lu}\d]/u;
+/** Plus longue que toutes ces abréviations : chercher le dernier mot dans la phrase entière coûterait dix fois plus. */
+const WORD_REACH = 24;
 
 /** Vrai si ce point ne ferme pas la phrase. @param rest Ce qui suit, sans espace. */
 function isInside(before: string, rest: string): boolean {
-  const word = /[\p{L}\d]+$/u.exec(before)?.[0] ?? '';
+  const word = /[\p{L}\d]+$/u.exec(before.slice(-WORD_REACH))?.[0] ?? '';
   const next = rest.replace(OPENING, '');
   const isNumeral = /^(?:\d+|[IVXLC]+)(?![\p{L}])/u.test(next) && !/^[ILCD] /u.test(next);
   if (/^\p{Lu}$/u.test(word)) return true;
@@ -44,7 +46,11 @@ function isInside(before: string, rest: string): boolean {
   return isNumeral && !PARAGRAPH_NUMBER.test(rest);
 }
 
-const countSpaces = (text: string, place: number): number => /^\s*/u.exec(text.slice(place))?.[0].length ?? 0;
+const SPACES = /\s*/uy;
+function countSpaces(text: string, place: number): number {
+  SPACES.lastIndex = place;
+  return SPACES.exec(text)?.[0].length ?? 0;
+}
 
 const countNumber = (text: string): number => PARAGRAPH_NUMBER.exec(text)?.[0].length ?? 0;
 

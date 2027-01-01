@@ -67,17 +67,32 @@ export function moveCamera(camera: Camera, size: MapSize, dx: number, dy: number
 /** Église la plus proche comptée dans le cadre de départ, et marge autour. */
 const START = { few: 2, many: 13, lonely: 55, widest: 240, wide: 60, close: 1.6, unknown: 240 } as const;
 
-/** Cadre de départ autour d'un lieu : une douzaine d'églises, ou les deux premières si elles sont loin. */
-export function frameChurches(place: Point, points: readonly Float64Array[]): Camera {
-  const distances: number[] = [];
+/** Un degré de latitude, en km, un peu compté court : aucun lieu n'est plus près que cela ne le dit. */
+const SHORT_DEGREE = 111;
+
+/** Distances des églises les plus proches, de la première à la dernière comptée. Les autres ne se mesurent pas. */
+function measureNearest(place: Point, points: readonly Float64Array[]): readonly number[] {
+  const nearest: number[] = [];
+  /** Écart de latitude au-delà duquel une église ne peut plus compter, en degrés. */
+  let widestGap = 4;
   for (const list of points) {
-    for (let index = 0; index < list.length; index += 2) {
+    for (let index = 0, end = list.length; index < end; index += 2) {
       const lat = list[index] ?? NaN;
-      if (Math.abs(lat - place.lat) < 4)
-        distances.push(measureDistance({ lat, lon: list[index + 1] ?? NaN }, place));
+      if (!(Math.abs(lat - place.lat) < widestGap)) continue;
+      const distance = measureDistance({ lat, lon: list[index + 1] ?? NaN }, place);
+      const rank = nearest.findIndex((known) => distance < known);
+      nearest.splice(rank < 0 ? nearest.length : rank, 0, distance);
+      if (nearest.length <= START.many) continue;
+      nearest.length = START.many + 1;
+      widestGap = Math.min(widestGap, (nearest.at(-1) ?? Infinity) / SHORT_DEGREE);
     }
   }
-  distances.sort((one, other) => one - other);
+  return nearest;
+}
+
+/** Cadre de départ autour d'un lieu : une douzaine d'églises, ou les deux premières si elles sont loin. */
+export function frameChurches(place: Point, points: readonly Float64Array[]): Camera {
+  const distances = measureNearest(place, points);
   const nth = (rank: number) => distances[Math.min(rank, distances.length - 1)] ?? START.unknown;
   const { few, many, lonely, widest, wide, close } = START;
   const reach =

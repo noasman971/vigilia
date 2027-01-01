@@ -1,7 +1,7 @@
 /** Commandes reliées à un réglage : les mêmes dans l'écran Réglages et dans le panneau « Aa ». */
 import type { TextStyle } from 'react-native';
 import { PRAYER_SIZES, type AppSettings } from '../preferences/settings';
-import { useSettings } from '../preferences/settings-context';
+import { useSettingControls } from '../preferences/settings-context';
 import { AppText, type AppTextProps } from '../ui/app-text';
 import { Segments } from '../ui/segments';
 import { Stepper } from '../ui/stepper';
@@ -34,7 +34,7 @@ export function SettingSegments<Key extends ChoiceKey>({
   label,
   isCompact,
 }: SettingSegmentsProps<Key>) {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   return (
     <Segments<AppSettings[Key]>
       label={label}
@@ -48,7 +48,7 @@ export function SettingSegments<Key extends ChoiceKey>({
 
 /** Taille du texte prié, avec « − » et « + ». */
 export function PrayerSizeStepper() {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   return (
     <Stepper
       label="Taille du texte"

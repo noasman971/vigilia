@@ -22,7 +22,7 @@ const createReading = (id: string, chapters: Chapters, language: 'fr' | 'la' = '
   books: [],
   countChapters: () => 0,
   readChapter: (book, chapter) => chapters[`${book} ${chapter}`] ?? [],
-  listCandidates: () => [],
+  readTexts: () => [],
 });
 
 const find = (latin: string, ...readings: readonly Reading[]) =>

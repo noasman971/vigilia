@@ -53,11 +53,13 @@ export function readMassContent(
     const mass = sources.engine.ordinary(heading.date, heading.massNumber);
     const buildPage = (showRubrics: boolean) =>
       buildMassPage(mass, sources.texts, { ...settings, showRubrics }, followed.isToday);
+    const page = buildPage(settings.showRubrics);
     return {
       status: 'ready',
       heading: { ...heading, chants: describeChants(mass) },
-      page: buildPage(settings.showRubrics),
-      companionAnchors: buildPage(true).blocks,
+      page,
+      // Rubriques montrées, c'est la même page : la refaire doublerait l'attente.
+      companionAnchors: settings.showRubrics ? page.blocks : buildPage(true).blocks,
     };
   } catch (error) {
     console.warn('Messe non préparée.', error);

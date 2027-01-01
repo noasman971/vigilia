@@ -75,6 +75,19 @@ describe('createSearchSession', () => {
     ]);
   });
 
+  test('une recherche abandonnée ne lit plus rien, et ne fait pas refaire l’index', async () => {
+    const session = createSearchSession(createFakeFolder());
+    session.open(CONTENT);
+    await vi.waitUntil(() => session.getStatus() === 'ready');
+    const signal = { aborted: false };
+    const abandoned = session.search(query, source, signal);
+    signal.aborted = true;
+    expect(await abandoned).toBeNull();
+    expect(await session.search(query, source, signal)).toBeNull();
+    expect(session.getStatus()).toBe('ready');
+    expect(await session.search(query, source)).toEqual({ results: [], hasMore: false });
+  });
+
   test('ne répond plus une fois fermée', async () => {
     const folder = createFakeFolder();
     const session = createSearchSession(folder);

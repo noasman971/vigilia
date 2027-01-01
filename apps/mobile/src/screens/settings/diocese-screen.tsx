@@ -11,7 +11,7 @@ import {
 import { locateDiocese } from '../../dioceses/locate-diocese';
 import { useLibrary } from '../../library/library-context';
 import { useToday } from '../../liturgy/use-today';
-import { useSettings } from '../../preferences/settings-context';
+import { useSettingControls } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { say } from '../../ui/brief-notice';
@@ -44,7 +44,7 @@ export function DioceseScreen() {
 }
 
 function DioceseChoice({ dioceses }: { readonly dioceses: readonly StoredDiocese[] }) {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   const { colors } = useAppTheme();
   const today = useToday();
   const goBack = useGoBack();
@@ -98,7 +98,7 @@ const NOT_AVAILABLE = { status: 'unavailable' } as const;
 
 /** Cherche le diocèse où l'on est. Le téléphone met parfois neuf secondes : un choix fait entre-temps dans la liste l'emporte. */
 function useDioceseSearch(dioceses: readonly StoredDiocese[]) {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   const library = useLibrary();
   const isSearching = useRef(false);
   const locate = async () => {

@@ -99,7 +99,7 @@ export function countInView(points: readonly Float64Array[], camera: Camera, siz
   const [south, west, north, east] = readBox(camera, size);
   let count = 0;
   for (const list of points) {
-    for (let index = 0; index < list.length; index += 2) {
+    for (let index = 0, end = list.length; index < end; index += 2) {
       const lat = list[index] ?? NaN;
       if (!(lat > south && lat < north)) continue;
       const lon = list[index + 1] ?? NaN;

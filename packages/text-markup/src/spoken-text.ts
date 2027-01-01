@@ -154,6 +154,9 @@ function sayPrefix(block: Block): string {
   return `${prefix?.raw.trim() ?? ''} `;
 }
 
+/** Blanc à changer en une espace simple. Celles qui le sont déjà, entre presque tous les mots, ne se touchent pas. */
+const UNEVEN_SPACE = /\s{2,}|[^\S ]/g;
+
 /**
  * Phrase à dire pour un bloc, tel qu'il est affiché : ôter d'abord les pièces masquées (rubriques,
  * alléluia hors du temps pascal).
@@ -164,5 +167,5 @@ function sayPrefix(block: Block): string {
 export function spokenTextOf(block: Block, names: PrayerNames = {}): string {
   if (block.kind === 'missing' || block.kind === 'token') return MISSING_TEXT_WORDS;
   const text = sayCrosses(sayPieces(block, names));
-  return `${sayPrefix(block)}${text}`.replace(/\s+/g, ' ').trim();
+  return `${sayPrefix(block)}${text}`.replace(UNEVEN_SPACE, ' ').trim();
 }

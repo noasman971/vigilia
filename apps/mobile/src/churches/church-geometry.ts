@@ -1,4 +1,6 @@
 /** Distances et points de la carte. Pur. */
+import { dropCommonAccents, dropOtherAccents } from '../search/accents.ts';
+
 export type Point = { readonly lat: number; readonly lon: number };
 
 const RADIAN = Math.PI / 180;
@@ -22,12 +24,10 @@ export function writeDistance(distance: number): string {
 
 /** Nom sans accents ni capitales, pour chercher et comparer. */
 export const foldName = (name: string): string =>
-  name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/gu, '')
+  dropOtherAccents(dropCommonAccents(name.normalize('NFD')))
     .toLowerCase()
-    .replace(/æ/gu, 'ae')
-    .replace(/œ/gu, 'oe');
+    .replaceAll('æ', 'ae')
+    .replaceAll('œ', 'oe');
 
 /** Le même, un seul blanc entre les mots. */
 export const foldWords = (name: string): string =>
@@ -45,28 +45,23 @@ export function foldEach(names: readonly string[]): string[] {
     .map((name) => name.trim());
 }
 
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-const DIGITS = new Map([...ALPHABET].map((letter, value) => [letter.charCodeAt(0), value]));
-
-/** Points écrits en base64 : latitude puis longitude, sur seize bits chacune. */
-export function decodePoints(text: string): Float64Array {
-  const bytes = new Uint8Array(Math.floor((text.replace(/=+$/u, '').length * 3) / 4));
-  let bits = 0;
-  let held = 0;
-  let at = 0;
-  for (let index = 0; index < text.length && at < bytes.length; index++) {
-    held = (held << 6) | (DIGITS.get(text.charCodeAt(index)) ?? 0);
-    bits += 6;
-    if (bits < 8) continue;
-    bits -= 8;
-    bytes[at++] = (held >> bits) & 255;
-    held &= (1 << bits) - 1;
+/** Octets écrits en base64, un par caractère. Un texte abîmé n'en donne aucun. */
+function decodeBytes(text: string): string {
+  try {
+    return atob(text);
+  } catch {
+    return '';
   }
-  const view = new DataView(bytes.buffer);
+}
+
+/** Points écrits en base64 : latitude puis longitude, sur seize bits chacune, l'octet faible d'abord. */
+export function decodePoints(text: string): Float64Array {
+  const bytes = decodeBytes(text);
   const points = new Float64Array(Math.floor(bytes.length / 4) * 2);
-  for (let index = 0; index < points.length; index += 2) {
-    points[index] = (view.getUint16(2 * index, true) / 65535) * 180 - 90;
-    points[index + 1] = (view.getUint16(2 * index + 2, true) / 65535) * 360 - 180;
+  const readNumber = (at: number) => bytes.charCodeAt(at) | (bytes.charCodeAt(at + 1) << 8);
+  for (let index = 0, end = points.length; index < end; index += 2) {
+    points[index] = (readNumber(2 * index) / 65535) * 180 - 90;
+    points[index + 1] = (readNumber(2 * index + 2) / 65535) * 360 - 180;
   }
   return points;
 }

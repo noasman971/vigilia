@@ -1,8 +1,8 @@
-// Recherche de mots : les mêmes versets qu'une lecture mot à mot, ni un de plus ni un de moins, et rien de lu en trop
-// quand on l'abandonne.
+// Recherche de mots : les mêmes versets qu'une lecture mot à mot, ni un de plus ni un de moins ; chaque livre lu une fois, et
+// rien de lu en trop quand on l'abandonne.
 import { describe, expect, it, vi } from 'vitest';
 import type { BibleId } from '../../../src/library/library-types.ts';
-import { searchBible } from '../../../src/screens/bible/search-bible.ts';
+import { openSearchedBible, prepareBible, searchBible } from '../../../src/screens/bible/search-bible.ts';
 import { markWords, readSearchedWords } from '../../../src/search/word-match.ts';
 import { createShelf, type Reading } from '../../../src/screens/bible/shelf.ts';
 import { createFantasyLibrary, createFantasyPsalter, describeVerse } from './fantasy-bibles.ts';
@@ -57,7 +57,7 @@ const search = (bible: BibleId, typed: string): readonly string[] => {
   const words = readSearchedWords(typed, reading.bible.language);
   // L'écran ne cherche rien sans mot (`useBibleSearch`).
   if (words.length === 0) return [];
-  return [...searchBible(reading, words)]
+  return [...searchBible(openSearchedBible(reading), words)]
     .flat()
     .map(({ book, chapter, verse }) => `${book} ${chapter}:${verse}`);
 };
@@ -167,9 +167,9 @@ describe('mots cherchés', () => {
 
 describe('abandon', () => {
   it('ne lit plus rien dès qu’on cesse de demander', () => {
-    const reading = get('fillion');
+    const bible = openSearchedBible(get('fillion'));
     const read = vi.spyOn(library.rows, 'all');
-    const packets = searchBible(reading, ['verset']);
+    const packets = searchBible(bible, ['verset']);
     expect(packets.next().value).not.toEqual([]);
     const count = read.mock.calls.length;
     packets.return(undefined);
@@ -178,12 +178,53 @@ describe('abandon', () => {
     read.mockRestore();
   });
 
-  it('rend la main souvent : jamais plus de dix chapitres d’un coup', () => {
-    const packets = [...searchBible(get('fillion'), ['verset'])];
-    for (const packet of packets) {
-      expect(new Set(packet.map(({ book, chapter }) => `${book} ${chapter}`)).size).toBeLessThanOrEqual(10);
-    }
-    expect(packets.length).toBeGreaterThan(15);
+  it('rend la main souvent : jamais plus d’un livre d’un coup', () => {
+    const packets = [...searchBible(openSearchedBible(get('fillion')), ['verset'])];
+    for (const packet of packets) expect(new Set(packet.map(({ book }) => book)).size).toBeLessThanOrEqual(1);
+    expect(packets).toHaveLength(library.books.length);
+  });
+});
+
+describe('chaque livre se lit une fois', () => {
+  const countReads = (run: () => void): number => {
+    const read = vi.spyOn(library.rows, 'all');
+    run();
+    const count = read.mock.calls.length;
+    read.mockRestore();
+    return count;
+  };
+
+  it('préparée avant le premier mot, la Bible répond sans rien relire', () => {
+    const bible = openSearchedBible(get('fillion'));
+    expect(countReads(() => void [...prepareBible(bible)])).toBe(library.books.length);
+    expect(countReads(() => void [...searchBible(bible, ['verset'])])).toBe(0);
+    expect(countReads(() => void [...searchBible(bible, ['noe'])])).toBe(0);
+  });
+
+  it('un mot tapé avant la fin de la préparation lit le reste, et rien deux fois', () => {
+    const bible = openSearchedBible(get('fillion'));
+    const preparing = prepareBible(bible);
+    preparing.next();
+    expect(countReads(() => void [...searchBible(bible, ['verset'])])).toBe(library.books.length - 1);
+    expect(countReads(() => void [...preparing])).toBe(0);
+  });
+
+  it('un chapitre sans verset ne décale pas les autres ; une ligne de trop arrête tout', () => {
+    const inMemory = (lines: string): Reading => ({
+      ...get('fillion'),
+      books: library.books.slice(0, 1),
+      readTexts: () => [
+        { chapter: 1, verses: [1, 2], lines },
+        { chapter: 2, verses: [], lines: '' },
+        { chapter: 3, verses: [7], lines: 'la mer' },
+      ],
+    });
+    const find = (lines: string) => [...searchBible(openSearchedBible(inMemory(lines)), ['mer'])].flat();
+    expect(find('le vent\nla mer').map(({ chapter, verse }) => [chapter, verse])).toEqual([
+      [1, 2],
+      [3, 7],
+    ]);
+    expect(() => find('le vent\nla\nmer')).toThrow('4 lignes pour 3 versets');
   });
 });
 

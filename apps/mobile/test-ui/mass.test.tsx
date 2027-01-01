@@ -43,6 +43,18 @@ it('montre la page entière, de sa tête aux prières après la messe basse', as
   expect(screen.getAllByLabelText(/Salve,? Reg[ií]na/i)[0]).toBeOnTheScreen();
 });
 
+it('l’accueil prépare la messe du jour quand le téléphone est libre : l’onglet la montre sans la refaire', async () => {
+  const build = jest.spyOn(massPage, 'buildMassPage');
+  await openApp('/');
+  await act(async () => void jest.advanceTimersByTime(100));
+  expect(build).toHaveBeenCalled();
+  build.mockClear();
+  await userEvent.setup().press(screen.getByRole('tab', { name: 'Messe' }));
+  expect(screen.getByRole('header', { name: /^Introït/ })).toBeOnTheScreen();
+  expect(build).not.toHaveBeenCalled();
+  build.mockRestore();
+});
+
 it('« Parties » dit le propre, l’omis et la partie en cours ; un second appui sur l’onglet l’ouvre aussi', async () => {
   const user = userEvent.setup();
   await openApp('/messe');

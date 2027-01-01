@@ -134,9 +134,9 @@ d'ensemble : [architecture.md](../../docs/architecture.md), « L'app ».
 | `liturgy/` | Le moteur pour l'app : calculs gardés en mémoire, jour décrit en mots français, changement de jour |
 | `devotions/` | Prières hors de la messe : catalogue d'adresses, lecture de leurs textes, pas du chapelet et place gardée, Angélus ou *Regina cæli*, neuvaines ([devotions.md](../../docs/devotions.md)) |
 | `confession/` | Carnet de confession : document, ouverture et fermeture, phrases, points du propriétaire (`owner-choices.ts`) ; coffre chiffré et sa clé (`vault.ts`, `device-vault.ts`). Le coffre garde l'examen, le cahier et la date de confession (`companion/diary-store.ts`) ; ni verrou, ni écran ([ADR 0013](../../docs/decisions/0013-carnet-de-confession.md)) |
-| `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte. Pour la Bible et les livres : règles des mots (`word-match.ts`), recherche par tranches (`use-sliced-search.ts`) |
-| `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations (`haptics.ts`), presse-papiers, position, image à partager |
-| `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
+| `search/` | Index de recherche, dans sa propre base ; recherche en mémoire dans l'ordinaire ; requêtes, extraits, prochain jour d'un texte. Pour la Bible et les livres : règles des mots (`word-match.ts`), textes repliés une fois (`folded-lines.ts`), recherche par tranches (`use-sliced-search.ts`) |
+| `device/` | Ce qui touche le téléphone sans rien dessiner : vibrations (`haptics.ts`), presse-papiers, position, image à partager, temps libre pour un long calcul (`free-time.ts`) |
+| `preferences/` | Réglages et place de lecture, gardés sur le téléphone ; ce qu'on efface est écrasé (`secure_delete`). Une page lit les réglages par `useSettings`, une commande par `useSettingControls` (« Quatre règles »). `set-all.ts` : écrire plusieurs valeurs, tout ou rien |
 | `reminders/` | Rappels : formes, plan, heure de la montre, lecture. Seul celui de confession est confié au téléphone (`notification-port.ts`, `reminder-post.ts`) ; ceux des prières n'ont pas d'écran |
 | `backup/` | Sauvegarde : prendre les données, écrire le fichier, le contrôler, le restaurer ; ménage de l'ouverture. `backup-port.ts` : seul à toucher les fichiers, le dossier choisi et la feuille de partage |
 | `prayer-text/` | Un texte prié à l'écran : appels aux prières communes, blocs, lettrines, coupure des lignes, signes |
@@ -156,8 +156,12 @@ Relire le manifeste sans compiler : copier l'app hors du dépôt, puis, depuis c
 --platform android --no-install`, avec `EXPO_OFFLINE=1` et `EXPO_NO_TELEMETRY=1`. Sous Windows, `node_modules` se place **à côté** de
 la copie, jamais dedans : Expo y chercherait ses fichiers sans fin, par les liens des paquets `@vigilia/*`.
 
-Trois règles :
+Quatre règles :
 
+- **La touche répond d'abord.** Une commande (interrupteur, choix, curseur) lit les réglages par `useSettingControls` et change dans la même image.
+  Une page les lit par `useSettings` : elle suit dans un second dessin, qu'un autre geste peut interrompre (`preferences/settings-context.tsx`). Un
+  long calcul se coupe en tranches, par `device/free-time.ts` ou `liturgy/compute-range.ts`. Mesures et pièges :
+  [performance.md](../../docs/performance.md).
 - **La logique est à part du dessin.** Un module pur est un fichier `.ts` qui n'importe ni `react-native` ni Expo,
   et dont les imports portent l'extension `.ts`. Il reçoit ce dont il a besoin en argument : fichiers, base,
   horloge. Vitest le lit tel quel.
@@ -169,12 +173,15 @@ Une prière hors de la messe : `screens/prayers/prayer-list.ts` donne la liste, 
 lecture et le cœur en haut, la colonne de la messe, « Source » après le texte), `prayer-body.tsx` le texte lu dans la base. Une clé
 inconnue ramène à la liste.
 
-La page de la messe a trois particularités :
+La page de la messe a quatre particularités :
 
 - `screens/mass/mass-place.ts` décide quelle place se garde : celle de la messe du jour, ou de demain (messe de minuit) si
   aucune place du jour n'attend. Couper « Reprendre » l'oublie.
-- `reading/use-staged-page.ts` monte une longue messe en deux temps : 30 blocs, puis la page entière. Un saut demandé
-  entre les deux attend la page entière. Une place à reprendre fait tout monter d'un coup.
+- `reading/use-staged-page.ts` monte une longue messe par morceaux : 30 blocs, puis 30 de plus à chaque image
+  (`page-stages.ts`). Un saut demandé avant la fin attend la page entière. Ouverte à une place, la page se monte d'abord jusqu'à
+  elle, et deux écrans après. Ses repères, son fil et « Revenir à » ne viennent qu'avec la page entière.
+- `screens/mass/prepared-mass.ts` garde la dernière messe préparée. L'accueil prépare celle du jour quand le téléphone est libre
+  (`use-mass-ahead.ts`).
 - `screens/mass/requested-place.ts` lit l'endroit que l'adresse demande : `/messe?date=2026-12-23&messe=1&partie=canon&ligne=35`.
   `partie` est une clé de `MASS_PART_KEYS`, `ligne` le rang d'un bloc dans la partie. Il passe avant la place à reprendre,
   que « Revenir à » garde ; il sert une fois, puis sort de l'adresse. Une partie inconnue, ou que cette messe omet, est
@@ -236,7 +243,7 @@ dans `screens/office/` :
 - `office-screen.tsx` : la tête s'affiche d'abord, l'heure se compose après cette première image. Seule l'heure ouverte se
   compose, jamais les huit d'avance.
 - Longueur des pages en 2026, médiane et maximum : Matines, 291 et 455 blocs (25 décembre) ; la messe, 303 et 587 (4 avril), sans
-  compter sa tête. Le montage en deux temps de la messe sert donc tel quel. Pas mesuré sur un téléphone.
+  compter sa tête. Le montage par morceaux de la messe sert donc tel quel. Pas mesuré sur un téléphone.
 - Durée du 25 décembre 2026, composition et page, sous Node 22, poste partagé : 5 à 6 ms pour Matines, 1,5 à 2,2 ms pour
   chacune des autres (médiane de 15 fois) ; première heure après l'ouverture de la base, environ 50 ms.
 - Complies seules, mesurées sous Node 22, sur un poste chargé à 100 % (25 décembre 2026), composition et page ensemble :

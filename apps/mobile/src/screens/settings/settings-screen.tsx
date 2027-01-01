@@ -9,7 +9,7 @@ import { useDevotions, useMassWords } from '../../companion/use-texts';
 import { readDioceses } from '../../dioceses/diocese-library';
 import { useLibrary } from '../../library/library-context';
 import { usePersonal } from '../../personal/use-personal';
-import { useSettings } from '../../preferences/settings-context';
+import { useSettingControls } from '../../preferences/settings-context';
 import { useAppTheme } from '../../theme/app-theme';
 import { SwitchRow } from '../../ui/switch-row';
 import { KeyboardRoom } from '../../ui/keyboard-room';
@@ -76,7 +76,7 @@ function useSettingTexts(): SettingTexts {
 /** La lumière que le téléphone demande, avant celles qu'on choisit : une fois l'une d'elles prise, c'est le retour. */
 function PhoneLightRow() {
   const { name } = useAppTheme();
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   return (
     <SwitchRow
       label="Clair ou sombre, comme le téléphone"

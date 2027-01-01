@@ -18,6 +18,8 @@ Lecture à voix haute d'un texte affiché, par la voix du téléphone. Code : `a
   rubriques, et les phrases de Vigilia (`missing`). Le titre du chapitre, en haut de la page, ne se lit pas non plus.
 - **Le latin** : un bouton seulement si le téléphone a une voix latine. Une voix française n'en lit jamais. Une prière sans français se tait parmi des prières
   françaises. Le latin de l'évangile du jour ne se lit pas : il est mêlé de rubriques et de signes de croix. Les prières du catalogue, en latin seul, non plus.
+- **Un chapitre ne se coupe en phrases qu'à la première écoute** (`listened-chapter.ts`) : l'ouvrir n'attend pas. Le bouton « Écouter », lui, ne demande que de
+  savoir s'il y a quelque chose à lire (`hasUnits`).
 - Une phrase part à la fois : Android refuse plus de 4 000 signes. Au-delà de 3 000, une phrase se coupe après une ponctuation, et garde sa marque.
 
 ## Ce que font les commandes

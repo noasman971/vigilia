@@ -22,9 +22,29 @@ export type SearchSession = {
   close(): void;
   /** Efface l'index et le refait. */
   retry(): void;
-  /** @returns `null` si l'index n'est pas prêt, a été fermé entre-temps, ou ne répond plus. */
-  search(query: SearchQuery, source: Omit<SearchSource, 'database'>): Promise<SearchOutcome | null>;
+  /**
+   * @param signal Recherche abandonnée : elle ne lit plus rien.
+   * @returns `null` si elle est abandonnée, ou si l'index n'est pas prêt, a été fermé entre-temps, ou ne répond plus.
+   */
+  search(
+    query: SearchQuery,
+    source: Omit<SearchSource, 'database'>,
+    signal?: StopSignal,
+  ): Promise<SearchOutcome | null>;
 };
+
+type StopSignal = { readonly aborted: boolean };
+const STILL_WANTED: StopSignal = { aborted: false };
+
+/** La même base, qui ne répond plus à une recherche abandonnée. */
+const serveWhileWanted = (database: SearchDatabase, signal: StopSignal): SearchDatabase => ({
+  execute: (sql) => database.execute(sql),
+  all: async (sql, parameters) => {
+    if (signal.aborted) throw new Error('Recherche abandonnée.');
+    return database.all(sql, parameters);
+  },
+  close: () => database.close(),
+});
 
 /** Index d'une base : en construction, puis ouvert. `aborted` arrête la construction. */
 type Attempt = { readonly content: SqlRows; aborted: boolean; database: SearchDatabase | null };
@@ -87,14 +107,16 @@ export function createSearchSession(folder: SearchFolder): SearchSession {
     retry() {
       if (current !== null) open(current.content);
     },
-    async search(query, source) {
+    async search(query, source, signal = STILL_WANTED) {
       const attempt = current;
       if (attempt === null || attempt.database === null || attempt.aborted) return null;
       try {
-        const outcome = await searchTexts(query, { ...source, database: attempt.database });
-        return attempt.aborted ? null : outcome;
+        const database = serveWhileWanted(attempt.database, signal);
+        const outcome = await searchTexts(query, { ...source, database });
+        return attempt.aborted || signal.aborted ? null : outcome;
       } catch {
-        fail(attempt);
+        // Abandonnée, elle ne dit rien de l'index.
+        if (!signal.aborted) fail(attempt);
         return null;
       }
     },

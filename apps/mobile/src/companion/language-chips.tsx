@@ -1,4 +1,4 @@
-import { useSettings } from '../preferences/settings-context';
+import { useSettingControls } from '../preferences/settings-context';
 import type { AppSettings } from '../preferences/settings';
 import { Chips, type ChipChoice } from '../ui/pills';
 
@@ -10,7 +10,7 @@ const LANGUAGES: readonly ChipChoice<AppSettings['language']>[] = [
 
 /** Langue d'une prière qui a les deux textes. */
 export function LanguageChips() {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   return (
     <Chips
       label="Langue"

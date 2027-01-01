@@ -8,6 +8,8 @@ import { linkToBookPassage } from '../../books/book-address';
 import { cutExcerpt, findMatchPlace } from '../../books/book-excerpt';
 import { listBooks, nameInBook, readBook, readChapterLines, readLineText } from '../../books/book-texts';
 import {
+  openSearchedBooks,
+  prepareBooks,
   searchBooks,
   searchBookTitles,
   type BookPassageHit,
@@ -30,6 +32,7 @@ import { SearchField } from '../search/search-field';
 import { MissingBook } from './missing-book';
 
 const SEARCH: SlicedSearch<BookScope, BookPassageHit> = {
+  prepare: prepareBooks,
   search: searchBooks,
   failure: 'Recherche dans les livres arrêtée.',
 };
@@ -70,7 +73,8 @@ function BookSearch({ library, opened }: BookSearchProps) {
   const searched = useDeferredValue(typed);
   const words = useMemo(() => readSearchedWords(searched, 'fr'), [searched]);
   const book = reach === 'one' ? opened : null;
-  const scope = useMemo(() => ({ library, book }), [library, book]);
+  const books = useMemo(() => openSearchedBooks(library), [library]);
+  const scope = useMemo(() => ({ books, book }), [books, book]);
   const search = useSlicedSearch(SEARCH, scope, words);
   const titles = useMemo(() => searchBookTitles(library, words, book), [library, words, book]);
   const answers = useMemo(

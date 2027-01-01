@@ -9,7 +9,8 @@ import { findMarkAt, findMarkBlocks } from '../../reading/reading-marks';
 import type { ReadingController, ReadingMark } from '../../reading/reading-types';
 import { useActiveTabPress } from '../../reading/use-active-tab-press';
 import { useReadingColumn } from '../../reading/use-reading-column';
-import { FIRST_BLOCKS, SHORT_PAGE_BLOCKS, useStagedPage } from '../../reading/use-staged-page';
+import { planStagesFrom } from '../../reading/page-stages';
+import { useStagedPage } from '../../reading/use-staged-page';
 import { ReadingControls, type OpenSheet } from '../../sheets/reading-controls';
 import { useAppTheme } from '../../theme/app-theme';
 import { MassActionsProvider, type MassActions } from './mass-actions';
@@ -74,10 +75,8 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
   const findShown = (id: string) => whole.standIns.get(id) ?? id;
   const shownOpeningId = openingBlockId == null ? undefined : findShown(openingBlockId);
   const startBlockId = shownOpeningId ?? start?.blockId;
-  const { isWhole, whenWhole } = useStagedPage(
-    startBlockId !== undefined || whole.blocks.length <= SHORT_PAGE_BLOCKS,
-  );
-  const shown = useMemo(() => (isWhole ? whole : takeStart(whole)), [isWhole, whole]);
+  const { shownCount, isWhole, whenWhole } = useStagedPage(() => planStagesFrom(whole.blocks, startBlockId));
+  const shown = useMemo(() => (isWhole ? whole : takeStart(whole, shownCount)), [isWhole, whole, shownCount]);
   const [markId, setMarkId] = useState(() => findMarkAt(whole, startBlockId));
   const [returnTarget, setReturnTarget] = useState<ReadingMark | null>(null);
   const [sheet, setSheet] = useState<OpenSheet>({ name: null, sourcePartId: null });
@@ -93,6 +92,7 @@ export function MassReading({ mass, keepsPreviousVersion, placeRequest }: MassRe
       <PrayerMetricsProvider columnWidth={columnWidth} marginIn={marginIn}>
         <ReadingPage
           {...shown}
+          openingMarks={whole.marks}
           color={heading.lampColor}
           renderBlock={renderMassBlock}
           initialPosition={start}
@@ -139,9 +139,9 @@ function findPostures({ blocks, marks }: MassBlocks): ReadonlyMap<string, string
 }
 
 /** Début de la page, sans repères : le fil ne se dessine qu'avec toutes ses mesures. */
-const takeStart = ({ blocks, standIns }: MassBlocks): MassBlocks => ({
+const takeStart = ({ blocks, standIns }: MassBlocks, count: number): MassBlocks => ({
   standIns,
-  blocks: blocks.slice(0, FIRST_BLOCKS),
+  blocks: blocks.slice(0, count),
   marks: [],
 });
 

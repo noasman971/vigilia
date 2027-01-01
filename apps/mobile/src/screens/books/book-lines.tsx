@@ -21,6 +21,8 @@ const NONE: readonly never[] = [];
 
 type BookLinesProps = {
   readonly lines: readonly BookLine[];
+  /** Alinéas à montrer, depuis le premier : dans un long chapitre, le reste suit. */
+  readonly shownCount?: number;
   readonly places: LinePlaces;
   /** Alinéa trouvé par une recherche, et ses mots, à marquer. */
   readonly found?: { readonly line: number; readonly words: readonly string[] } | null;
@@ -55,7 +57,7 @@ function groupReferences(
 
 /** Texte d'un chapitre : la taille du réglage, et des lignes jamais trop longues. */
 export function BookLines(props: BookLinesProps) {
-  const { lines, places, found = null, chosen, highlights, notes, onToggle } = props;
+  const { lines, shownCount, places, found = null, chosen, highlights, notes, onToggle } = props;
   const { references, onOpenLink, read = null } = props;
   const { settings } = useSettings();
   const { shape } = useAppTheme();
@@ -73,7 +75,7 @@ export function BookLines(props: BookLinesProps) {
         onLayout={({ nativeEvent }) => places.placeList(nativeEvent.layout.y)}
         style={[styles.column, { width }]}
       >
-        {lines.map((line, index) => (
+        {lines.slice(0, shownCount).map((line, index) => (
           <BookLineView
             key={index}
             {...{ line, index, places, isSpoken, onToggle, onOpenLink }}

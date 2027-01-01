@@ -32,12 +32,12 @@ import {
   repeatsPartName,
   type FoundChapter,
 } from '../../books/book-texts';
+import { planChapterStages } from '../../books/chapter-stages';
 import type { LinePlaces } from '../../books/line-places';
 import { ListenButton } from '../../listening/listen-button';
+import { describeListenedChapter, findListeningStart } from '../../listening/listened-chapter';
 import { ListeningPanel } from '../../listening/listening-panel';
-import type { ListenedText } from '../../listening/player';
 import { PageGuideProvider } from '../../listening/read-aloud-context';
-import { findFirstUnit, listBookUnits } from '../../listening/spoken-text';
 import { useListening } from '../../listening/use-listening';
 import { useBookLibrary } from '../../library/library-context';
 import { readBookLinks } from '../../links/link-tables';
@@ -45,6 +45,7 @@ import { PageTabs } from '../../navigation/page-tabs';
 import { useGoBack } from '../../navigation/use-go-back';
 import { useSettings } from '../../preferences/settings-context';
 import { useScreenAwake } from '../../reading/use-screen-awake';
+import { useStagedPage } from '../../reading/use-staged-page';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE, TARGET } from '../../theme/tokens';
 import { FONT, resolveTypeSize } from '../../theme/typography';
@@ -116,7 +117,13 @@ type ChapterPageProps = BookChapterScreenProps & {
   readonly onOpenSettings: () => void;
 };
 
-const nameListenedChapter = (book: string, chapter: string): string => `livre/${book}/${chapter}`;
+/** Le chapitre ouvert, pour les marques du lecteur. L'empreinte d'un long chapitre ne se calcule que s'il en a une ici. */
+const describeChapter = (book: string, chapter: string, lines: readonly BookLine[]): EditedChapter => ({
+  ...{ book, chapter },
+  get edition() {
+    return digestChapter(lines);
+  },
+});
 
 const NO_SENTENCE: ReadonlySet<string> = new Set();
 
@@ -163,22 +170,15 @@ type ListenedChapter = Pick<ChapterPageProps, 'id' | 'chapter' | 'lines' | 'foun
 function useChapterListening({ id, chapter, lines, found, places }: ListenedChapter) {
   const router = useRouter();
   const { next } = found;
-  const text = useMemo<ListenedText>(
-    () => ({
-      id: nameListenedChapter(id, chapter),
-      language: 'fr',
-      units: listBookUnits(lines),
-      next:
-        next === null
-          ? null
-          : {
-              id: nameListenedChapter(id, next),
-              open: () => router.setParams(linkToNextChapter(next)),
-            },
-    }),
+  const text = useMemo(
+    () =>
+      describeListenedChapter({
+        ...{ book: id, chapter, lines, next },
+        open: (chosen) => router.setParams(linkToNextChapter(chosen)),
+      }),
     [id, chapter, lines, next, router],
   );
-  return useListening(text, () => findFirstUnit(text.units, places.readTop()));
+  return useListening(text, () => findListeningStart(text, places.readTop()));
 }
 
 /** À monter de neuf pour chaque chapitre : la page repart de sa place, sans phrase choisie. */
@@ -187,11 +187,12 @@ function ChapterPage(props: ChapterPageProps) {
   const router = useRouter();
   const goBack = useGoBack();
   const { top } = useSafeAreaInsets();
-  const { places, keep } = useChapterPlace({
+  const { places, startLine, keep } = useChapterPlace({
     ...{ id, book, chapter, lineCount: lines.length },
     asked: asked === null ? null : placePassage(asked, lines),
   });
-  const here = useMemo(() => ({ book: id, chapter, edition: digestChapter(lines) }), [id, chapter, lines]);
+  const { shownCount, isWhole } = useStagedPage(() => planChapterStages(lines, startLine));
+  const here = useMemo(() => describeChapter(id, chapter, lines), [id, chapter, lines]);
   const marks = useChapterMarks(here);
   const links = useChapterReferences(id, chapter);
   const listening = useChapterListening({ id, chapter, lines, found, places });
@@ -237,7 +238,7 @@ function ChapterPage(props: ChapterPageProps) {
               <ChapterTitle title={found.entry.title} comments={links.comments} />
             )}
             <BookLines
-              {...{ lines, places }}
+              {...{ lines, shownCount, places }}
               found={asked}
               chosen={marks.chosen}
               highlights={marks.highlights}
@@ -247,15 +248,17 @@ function ChapterPage(props: ChapterPageProps) {
               onOpenLink={links.open}
               read={listening.readKey}
             />
-            <Neighbours
-              book={book}
-              found={found}
-              onOpen={(next) => {
-                router.setParams(linkToNextChapter(next));
-                const name = nameChapter(book, next);
-                if (name !== null) announce(name);
-              }}
-            />
+            {isWhole && (
+              <Neighbours
+                book={book}
+                found={found}
+                onOpen={(next) => {
+                  router.setParams(linkToNextChapter(next));
+                  const name = nameChapter(book, next);
+                  if (name !== null) announce(name);
+                }}
+              />
+            )}
           </ScrollView>
           {marks.spans.length > 0 && (
             <ChosenSentences

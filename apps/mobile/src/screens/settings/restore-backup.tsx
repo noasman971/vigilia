@@ -9,7 +9,7 @@ import { isDiaryClosed } from '../../companion/diary-store';
 import { changeDiary, useDiaryTrouble } from '../../companion/use-diary';
 import type { Novena } from '../../devotions/novena';
 import { readNovenas } from '../../devotions/stored-novenas';
-import { useSettings } from '../../preferences/settings-context';
+import { useSettingControls } from '../../preferences/settings-context';
 import { preferences } from '../../preferences/store';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
@@ -44,7 +44,7 @@ type RestoreBackupProps = {
 
 /** « Restaurer une sauvegarde » : choisir un fichier, lire ce qu'il remplace, confirmer. Refusé, il ne change rien. */
 export function RestoreBackup({ hasReminders, onRestored }: RestoreBackupProps) {
-  const { reloadSettings } = useSettings();
+  const { reloadSettings } = useSettingControls();
   const takeFormerNotes = useTakeFormerNotes();
   const isClosed = isDiaryClosed(useDiaryTrouble());
   const { sentence, show, forget, hold, showHeld } = useOutcome();

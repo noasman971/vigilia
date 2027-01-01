@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, View, type AccessibilityActionEvent, type GestureResponderEvent } from 'react-native';
 import { PRAYER_SIZES } from '../../preferences/settings';
-import { useSettings } from '../../preferences/settings-context';
+import { useSettingControls } from '../../preferences/settings-context';
 import { describePrayerSize } from '../../sheets/setting-choices';
 import { useAppTheme } from '../../theme/app-theme';
 import { RADIUS, SPACE, STROKE, TARGET } from '../../theme/tokens';
@@ -22,7 +22,7 @@ const STEPS = [
  */
 export function SizeSlider() {
   const { colors } = useAppTheme();
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   const [width, setWidth] = useState(0);
   const start = useRef({ left: 0, x: 0, y: 0 });
   const stop = PRAYER_SIZES.indexOf(settings.prayerSize);

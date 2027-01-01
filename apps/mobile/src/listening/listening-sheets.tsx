@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { LISTENING_RATES } from '../preferences/settings';
-import { useSettings } from '../preferences/settings-context';
+import { useSettingControls } from '../preferences/settings-context';
 import { ControlName } from '../sheets/setting-controls';
 import { SPACE } from '../theme/tokens';
 import { FONT } from '../theme/typography';
@@ -22,7 +22,7 @@ type ListeningSettingsSheetProps = {
 
 /** Feuille « Écoute » : la vitesse, et la fin du chapitre. */
 export function ListeningSettingsSheet({ visible, hasNext, onClose }: ListeningSettingsSheetProps) {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   return (
     <BottomSheet visible={visible} title="Écoute" variant="half" onClose={onClose}>
       <View style={styles.settings}>

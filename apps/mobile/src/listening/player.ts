@@ -10,7 +10,10 @@ import { chooseVoice, type SpokenLanguage } from './voices.ts';
 export type ListenedText = {
   readonly id: string;
   readonly language: SpokenLanguage;
+  /** Ses phrases. Celles d'un long chapitre ne se cherchent qu'à la première écoute. */
   readonly units: readonly SpokenUnit[];
+  /** Vrai s'il a de quoi lire, sans chercher toutes ses phrases ; sans lui, `units` le dit. */
+  readonly hasUnits?: boolean;
   /** Chapitre d'après : la page l'ouvre, et le propose à son tour (`offer`). */
   readonly next?: { readonly id: string; readonly open: () => void } | null;
 };

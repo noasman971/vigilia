@@ -24,11 +24,16 @@ Historique des réflexions : `docs/reflexions-initiales.md`.
 - **Examen, cahier et date de confession** : dans le coffre chiffré de l'ADR 0013, par `companion/diary-store.ts`. Les écrans passent par
   `useDiary` et `changeDiary`, jamais par le coffre. Un build Android les garde encore en clair (lot C6).
 - **Églises** : `docs/eglises.md`. Toutes celles de Confessio, même sans horaire, par morceaux (`churches/c<n>`). Un lieu d'OpenStreetMap sans communauté nommée reste dehors. La position ne quitte jamais le téléphone ; aucun lieu de la FSSPX dans l'app, ni carte ni liste (propriétaire, 28 décembre 2026).
+- **Vitesse** (1er janvier 2027) : `docs/performance.md`, chaque écran mesuré avant et après, causes, pièges (section 3). Jamais sur un vrai téléphone.
+  Une page lit les réglages par `useSettings`, une commande par `useSettingControls` ; une longue page se monte par `useStagedPage` ; un long calcul se coupe par
+  `device/free-time.ts` ou `computeInSlices` (`isBackground` si rien à l'écran ne l'attend). L'accueil prépare la messe du jour (`prepared-mass.ts`).
+  Un gain se mesure avant et après sur la même machine, et s'écrit dans son commit.
 - **Diocèse et évêque du lieu** (propriétaire, 29 décembre 2026) : `docs/dioceses.md`. La France d'abord. `bishops.json` se tient à la main et se contrôle avant chaque version : une nomination n'est pas une prise de possession. Un prénom latin garde « N. » tant qu'il n'est pas relu par une personne (`review`). La Rochelle, sièges vacants, administrateurs : au propriétaire.
 
 - **Chercher dans les livres** (31 décembre 2026) : `docs/livres.md`. Règles des mots et tranches partagées avec la Bible (`src/search/word-match.ts`,
   `use-sliced-search.ts`) : ne pas les recopier. Un passage d'un livre s'adresse par `book-address.ts` ; ses places se comptent dans `readLineText`. Une phrase
-  `missing` ne répond jamais. Pas d'index : la base livrée est presque à sa taille maximale.
+  `missing` ne répond jamais. Pas d'index : la base livrée est presque à sa taille maximale. Les textes se replient une fois, tant que l'écran est
+  ouvert (`folded-lines.ts`).
 - **Marques dans les livres** (31 décembre 2026) : `docs/livres.md`. `book-notes.v1`, à part de `bible-notes.v2`. Une place, jamais un mot du livre ; l'empreinte est
   celle du chapitre (`digestChapter`) : changer `readLineText` ou `digestText` rendrait toutes les marques introuvables. Les phrases (`sentences.ts`) servent
   aussi à la lecture à voix haute.
@@ -727,9 +732,7 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   processeur saturé fait dépasser le budget, quelle que soit la plage (95e centile de 6 ms, contre
   environ 2). Regarder d'abord le départ à froid : 80 à 160 ms d'ordinaire, plus de 180 ms à 100 % de
   charge. Avec les textes gardés, la médiane baisse un peu quand la plage s'allonge. Sous Node,
-  les maximums sont du bruit : les jours changent d'une fois à l'autre. Sous `--jitless`, le 25 janvier
-  et le 22 février sont vraiment plus longs (environ 8 ms de propres ; motif de `finishDayOration`,
-  **supposé**).
+  les maximums sont du bruit : les jours changent d'une fois à l'autre.
 - **Une touche autour d'un défilement (Android)** : jamais de `Pressable` autour d'un `ScrollView`. La vue qui
   tient le geste l'intercepte avant ses enfants (`JSResponderHandler`), et la page ne défile plus une fois sur
   deux. Donner la touche aux blocs, dans le défilement (`apps/mobile/src/reading/use-text-press.ts`).
@@ -814,6 +817,10 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
 - **Adresse d'une prière** : la changer aux deux endroits, `prayer-catalogue.ts` et les tableaux de `docs/devotions.md` ; un test les compare. Sa clé,
   elle, ne change plus : elle est dans les neuvaines et les sauvegardes.
 - **Fuseau changé, app ouverte** : Hermes garde l'ancien décalage (**supposé** ; à prouver au lot D9, ADR 0012, 6.3).
+- **Propriété calculée à la demande et React Compiler** : il lit d'avance `objet.propriété` si une fonction du composant s'en sert, donc à chaque dessin.
+  Passer l'objet entier à une fonction de module. Les autres pièges de vitesse : `docs/performance.md`, section 3.
+- **Étapes d'une page sous Jest** : `test-ui/support/setup.ts` les ôte, chaque page s'y monte d'un coup. Un test qui les veut reprend le vrai module
+  (`staged-page.test.tsx`), et redit la hauteur du texte après le dernier morceau, comme le téléphone.
 - **Port d'un module natif** : le remplacer dans `test-ui/support/setup.ts` par un faux. Le vrai s'essaie à part, sur un module simulé
   (`test-ui/backup-port.test.ts`, `haptics.test.ts`).
 - **Fichier choisi par la personne** (`File.pickFileAsync`) : iOS donne une copie, Android le fichier lui-même. Ne jamais l'effacer sur Android.
@@ -893,9 +900,8 @@ Un seul paquet : `npm run test -w @vigilia/<paquet>`, `npx eslint packages/<paqu
   comparaison.
 - Performance (lot P17) : téléphone non mesuré (phase 3) ; rapport entre `--jitless` et Hermes inconnu.
   `createLiturgicalEngine` et son mémo par année (ADR 0008, section 3.5) non écrits, le budget étant
-  tenu ; à revoir en phase 3. Leviers laissés : motif de `finishDayOration`
-  (`liturgy-engine/src/mass/orations.ts`), index sur `section` pour `readCalendarData` (75 à
-  130 ms à froid, l'essentiel du départ).
+  tenu ; à revoir en phase 3. Levier laissé : index sur `section` pour `readCalendarData` (75 à
+  130 ms à froid, l'essentiel du départ de la ligne de commande ; l'app lit les en-têtes à la demande, `openCalendarData`).
 - Ligne de commande (lot P16) : pas d'option pour `popeName`, `bishopName` ni `papalCoronation` (« N. »
   dans l'oraison) ; une date fausse est redite sans zéro (« 2026-13-1 », message de `parseCivilDate`).
 - Dossier de validation : remarques sur la mesure, dates des lignes d'impact, lignes « Tests » et

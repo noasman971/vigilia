@@ -673,16 +673,35 @@ describe('mes versets', () => {
 describe('chercher', () => {
   const type = (text: string) =>
     userEvent.setup().type(screen.getByLabelText('Chercher dans la Bible'), text);
-  /** Chaque lecture de la base prend dix millisecondes : une tranche de la recherche n'en fait qu'une. */
+  /** Lecture d'un livre entier, pour y chercher. */
+  const readsBook = (sql: string) => sql.includes('group_concat');
+  /** Chaque livre prend dix millisecondes à lire : une tranche n'en lit qu'un. */
   const slowDown = () => {
     const read = fantasy.rows.all.bind(fantasy.rows);
     return jest.spyOn(fantasy.rows, 'all').mockImplementation((sql, ...parameters) => {
-      if (sql.includes('LIKE')) jest.setSystemTime(Date.now() + 10);
+      if (readsBook(sql)) jest.setSystemTime(Date.now() + 10);
       return read(sql, ...parameters);
     });
   };
-  const countSearches = (all: jest.SpyInstance) =>
-    all.mock.calls.filter(([sql]) => String(sql).includes('LIKE')).length;
+  const countBooks = (all: jest.SpyInstance) =>
+    all.mock.calls.filter(([sql]) => readsBook(String(sql))).length;
+  /** Le téléphone n'est libre que quand le test le dit, le temps d'une tranche à la fois. */
+  const holdFreeTime = () => {
+    const waiting: (() => void)[] = [];
+    let given = 0;
+    const phone = {
+      requestIdleCallback: (run: () => void) => waiting.push(run),
+      cancelIdleCallback: (handle: number) => void (waiting[handle - 1] = () => undefined),
+    };
+    Object.assign(globalThis, phone);
+    /** @param slices Tranches données ; sans lui, toutes celles qui se demandent. */
+    return (slices = Infinity) =>
+      act(async () => {
+        for (let count = 0; count < slices && given < waiting.length; count += 1) waiting[given++]?.();
+      });
+  };
+  // L'écran se ferme après : il lui faut encore de quoi renoncer à ce qu'il attend.
+  afterEach(() => void Reflect.deleteProperty(globalThis, 'requestIdleCallback'));
 
   it('une référence tapée s’ouvre au verset, dans la Bible qu’on lit', async () => {
     await openBible('/bible/recherche', { bible: 'tours' });
@@ -711,33 +730,47 @@ describe('chercher', () => {
     expectChapter('Apocalypse 2', 'Fillion');
   });
 
-  it('un mot de plus abandonne la recherche d’avant : elle ne lit plus rien, et ne répond plus', async () => {
-    await openBible('/bible/recherche');
+  it('un mot de plus abandonne la recherche d’avant, qui ne répond plus ; aucun livre ne se lit deux fois', async () => {
+    const giveFreeTime = holdFreeTime();
     const all = slowDown();
+    await openBible('/bible/recherche');
     await type('coeur');
-    await wait(260);
-    const before = countSearches(all);
-    expect(before).toBeGreaterThan(0);
+    await wait(100);
+    await giveFreeTime(4);
+    expect(countBooks(all)).toBeGreaterThan(0);
+    expect(countBooks(all)).toBeLessThan(fantasy.books.length);
     await type('x');
-    await wait(5000);
+    await wait(100);
+    await giveFreeTime();
     expect(screen.getByText('Aucun verset (Fillion)')).toBeOnTheScreen();
-    // Les lectures d'après portent toutes le mot nouveau.
-    const words = all.mock.calls.slice(before).filter(([sql]) => String(sql).includes('LIKE'));
-    expect(words.length).toBeGreaterThan(0);
-    for (const [, , , , , pattern] of words) expect(String(pattern)).toMatch(/x/);
+    expect(screen.queryByText('Genèse 1, 2')).toBeNull();
+    expect(countBooks(all)).toBe(fantasy.books.length);
   });
 
-  it('quitter la page abandonne la recherche', async () => {
-    await openBible('/bible');
-    await press('Chercher dans la Bible');
+  it('prête avant le premier mot, la Bible répond dès la dernière lettre', async () => {
+    await openBible('/bible/recherche');
+    await wait(2000);
     const all = slowDown();
+    await type('coeur');
+    await wait(100);
+    expect(screen.getByText('2 versets (Fillion)')).toBeOnTheScreen();
+    expect(countBooks(all)).toBe(0);
+  });
+
+  it('quitter la page abandonne la lecture de la Bible', async () => {
+    const giveFreeTime = holdFreeTime();
+    await openBible('/bible');
+    const all = slowDown();
+    await press('Chercher dans la Bible');
     await type('verset');
-    await wait(260);
-    expect(countSearches(all)).toBeGreaterThan(0);
+    await wait(100);
+    await giveFreeTime(4);
+    const read = countBooks(all);
+    expect(read).toBeGreaterThan(0);
+    expect(read).toBeLessThan(fantasy.books.length);
     await press('Retour');
-    const after = countSearches(all);
-    await wait(5000);
-    expect(countSearches(all)).toBe(after);
+    await giveFreeTime();
+    expect(countBooks(all)).toBe(read);
   });
 
   it('une panne se dit ; ce qui était trouvé reste', async () => {
@@ -745,7 +778,7 @@ describe('chercher', () => {
     jest.spyOn(console, 'warn').mockImplementation(() => undefined);
     const read = fantasy.rows.all.bind(fantasy.rows);
     jest.spyOn(fantasy.rows, 'all').mockImplementation((sql, ...parameters) => {
-      if (sql.includes('LIKE') && parameters[1] === 'ap') throw new Error('page abîmée');
+      if (readsBook(sql) && parameters[1] === 'ap') throw new Error('page abîmée');
       return read(sql, ...parameters);
     });
     await type('coeur');

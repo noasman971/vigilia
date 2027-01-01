@@ -32,13 +32,20 @@ const UNKNOWN_ADVANCE = 500;
 /** Largeur d'un texte dans le style d'un morceau, en corps du paragraphe. */
 export function measureText(text: string, style: StyledRun, faces: Faces): number {
   const { advances, kerning } = faces[style.face];
-  const characters = [...text];
-  const units = characters.reduce((total, character, index) => {
-    const kern = kerning[character]?.[characters[index + 1] ?? ''] ?? 0;
-    return total + (advances[character] ?? UNKNOWN_ADVANCE) + kern;
-  }, 0);
-  return (units / 1000 + characters.length * (style.letterSpacingEm ?? 0)) * (style.sizeRatio ?? 1);
+  let units = 0;
+  let count = 0;
+  let previous = '';
+  for (const character of text) {
+    units += (kerning[previous]?.[character] ?? 0) + (advances[character] ?? UNKNOWN_ADVANCE);
+    count += 1;
+    previous = character;
+  }
+  return scaleWidth(units, count, style);
 }
+
+/** De la somme des chasses, pour mille, à la largeur en corps du paragraphe. */
+const scaleWidth = (units: number, count: number, { letterSpacingEm = 0, sizeRatio = 1 }: StyledRun) =>
+  (units / 1000 + count * letterSpacingEm) * sizeRatio;
 
 /** Largeur d'une suite de morceaux, en corps du paragraphe ; les espaces de fin ne comptent pas. */
 export function measureRuns(runs: readonly StyledRun[], faces: Faces): number {
@@ -55,6 +62,56 @@ export function joinRuns(runs: readonly StyledRun[]): string {
 }
 
 /**
+ * Règle d'un morceau : la largeur entre deux de ses places. Il se mesure une fois, et pas plus loin qu'on ne le demande : la
+ * tête d'un paragraphe n'a que quelques lignes.
+ */
+function createRunRuler(run: StyledRun, faces: Faces) {
+  const { text } = run;
+  const { advances, kerning } = faces[run.face];
+  /** À chaque place : les chasses d'avant elle, crénage compris, et le nombre de caractères. */
+  const units = [0];
+  const counts = [0];
+  /** Crénage entre le caractère d'avant cette place et le suivant : il ne compte pas au bout d'une ligne. */
+  const kerns = [0];
+  const measureTo = (place: number) => {
+    for (let at = units.length - 1; at < place;) {
+      const character = String.fromCodePoint(text.codePointAt(at) ?? 0);
+      const next = at + character.length;
+      const kern = kerning[character]?.[text.charAt(next)] ?? 0;
+      const width = (units[at] ?? 0) + (advances[character] ?? UNKNOWN_ADVANCE) + kern;
+      const count = (counts[at] ?? 0) + 1;
+      for (; at < next; at += 1) {
+        units.push(width);
+        counts.push(count);
+        kerns.push(kern);
+      }
+    }
+  };
+  return (from: number, to: number): number => {
+    if (to <= from) return 0;
+    measureTo(to);
+    const own = (units[to] ?? 0) - (units[from] ?? 0) - (kerns[to] ?? 0);
+    return scaleWidth(own, (counts[to] ?? 0) - (counts[from] ?? 0), run);
+  };
+}
+
+/** Règle d'un paragraphe : la même largeur que `measureRuns`, entre deux places du texte entier. */
+function createRuler(runs: readonly StyledRun[], faces: Faces) {
+  let start = 0;
+  const rulers = runs.map((run) => {
+    const ruler = { start, length: run.text.length, measure: createRunRuler(run, faces) };
+    start += run.text.length;
+    return ruler;
+  });
+  return (from: number, to: number): number =>
+    rulers.reduce(
+      (total, { start: first, length, measure }) =>
+        total + measure(Math.max(from - first, 0), Math.min(to - first, length)),
+      0,
+    );
+}
+
+/**
  * Fins des premières lignes, une par largeur au plus : index UTF-16, espace finale comprise. La dernière
  * fin est celle du texte s'il tient dans moins de lignes. Un mot plus large que sa ligne y reste seul.
  * Ne coupe qu'à U+0020 : une espace insécable tient les deux mots ensemble.
@@ -66,18 +123,20 @@ export function breakHead(
   faces: Faces,
 ): number[] {
   const text = joinRuns(runs);
+  const measure = createRuler(runs, faces);
   const ends: number[] = [];
   let lineStart = 0;
   let lastFit = 0;
-  for (const word of text.matchAll(/[^ ]+ */g)) {
-    const next = word.index + word[0].length;
+  for (const word of text.matchAll(/([^ ]+) */g)) {
     const width = widths[ends.length];
     if (width === undefined) return ends;
-    if (lastFit > lineStart && measureRuns(sliceRuns(runs, lineStart, next), faces) * size > width) {
+    // Les espaces de fin ne comptent pas.
+    const wordEnd = word.index + (word[1]?.length ?? 0);
+    if (lastFit > lineStart && measure(lineStart, wordEnd) * size > width) {
       ends.push(lastFit);
       lineStart = lastFit;
     }
-    lastFit = next;
+    lastFit = word.index + word[0].length;
   }
   if (ends.length < widths.length && lineStart < text.length) ends.push(text.length);
   return ends;

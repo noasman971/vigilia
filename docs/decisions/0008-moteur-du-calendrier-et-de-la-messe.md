@@ -2627,7 +2627,8 @@ Fait au lot P17 (23 décembre 2026 ; tableau et réserves : [calendrier.md](../c
   qu'un `--jitless` perdu ne passe pas inaperçu.
 - Leviers laissés : ceux de la liste, et le motif de `finishDayOration` (`src/mass/orations.ts`), qui
   relit toute l'oraison. Le moteur n'a pas été changé : le budget est tenu, et chaque changement
-  demande une comparaison complète.
+  demande une comparaison complète. **Motif corrigé le 1er janvier 2027**, après comparaison complète : aucun texte ne
+  change ([performance.md](../performance.md)).
 - `node --jitless` n'a pas WebAssembly : Node ne peut pas y retirer les types. La mesure les retire
   avant, et un chargeur sert ces sources aux deux modes (**vérifié**).
 - `now` est injecté dans `measureEngine` (hôte de la mesure) ; le nom `measureDays` de cette section

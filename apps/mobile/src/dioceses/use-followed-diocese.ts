@@ -3,7 +3,7 @@ import { useEffect, useEffectEvent } from 'react';
 import { AppState } from 'react-native';
 import { useLibrary } from '../library/library-context';
 import type { Library } from '../library/library-types';
-import { useSettings } from '../preferences/settings-context';
+import { useSettingControls } from '../preferences/settings-context';
 import { readPositionPermission } from '../screens/churches/position-permission';
 import { say } from '../ui/brief-notice';
 import { isTyped } from './canon-people';
@@ -36,7 +36,7 @@ async function searchDiocese(library: Library | null): Promise<FollowAnswer> {
  * diocèse choisi dans la liste, ou un nom saisi, arrête la recherche, même en cours.
  */
 export function useFollowedDiocese(): void {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   const library = useLibrary();
   const isFocused = useIsFocused();
 

@@ -4,6 +4,7 @@ import type { ChurchDirectory } from './church-directory.ts';
 import { foldEach, foldWords } from './church-geometry.ts';
 import type { FoundName } from './church-names.ts';
 import type { Place } from './church-types.ts';
+import { createStagedList, type StagedList } from './staged-list.ts';
 
 type Town = Place & {
   readonly postcode: string;
@@ -20,6 +21,8 @@ export type SearchAnswers = {
 };
 
 const LIMITS = { quarters: 7, towns: 8, churches: 12, shortest: 4 } as const;
+/** Villes lues d'un coup : deux ou trois millisecondes. */
+const TOWNS_PER_CHUNK = 1000;
 
 function readTowns(lines: readonly string[], isFrance: boolean): Town[] {
   const folded = foldEach(lines.map((line) => line.slice(0, line.indexOf('|'))));
@@ -34,27 +37,44 @@ function readTowns(lines: readonly string[], isFrance: boolean): Town[] {
   });
 }
 
-let known: { readonly library: Library; readonly towns: readonly Town[] } | null = null;
-
-/** Villes de la bibliothèque. */
-export function listTowns(library: Library, directory: ChurchDirectory): readonly Town[] {
-  if (known?.library === library) return known.towns;
+/** Villes de la bibliothèque, un morceau à la fois. */
+function* readAllTowns(library: Library, { hand }: ChurchDirectory): Generator<readonly Town[]> {
   const read = <T>(name: string) => library.readDocument(`churches/${name}`) as T | null;
-  const home = directory.hand.towns.map(([name, lat, lon]): Town => ({
+  const french = read<{ readonly v: readonly string[] }>('towns')?.v ?? read<string[]>('c-towns') ?? [];
+  const sources = [
+    { lines: french, isFrance: true },
+    { lines: read<readonly string[]>('l-towns') ?? [], isFrance: false },
+    { lines: read<readonly string[]>('e-towns') ?? [], isFrance: false },
+  ];
+  for (const { lines, isFrance } of sources) {
+    for (let first = 0; first < lines.length; first += TOWNS_PER_CHUNK) {
+      yield readTowns(lines.slice(first, first + TOWNS_PER_CHUNK), isFrance);
+    }
+  }
+  yield hand.towns.map(([name, lat, lon]): Town => ({
     ...{ name, lat, lon, churches: 3, folded: foldWords(name) },
     ...{ postcode: '', region: 'Québec', country: 'CA' },
   }));
-  const towns = [
-    ...readTowns(
-      read<{ readonly v: readonly string[] }>('towns')?.v ?? read<string[]>('c-towns') ?? [],
-      true,
-    ),
-    ...readTowns(read<readonly string[]>('l-towns') ?? [], false),
-    ...readTowns(read<readonly string[]>('e-towns') ?? [], false),
-    ...home,
-  ];
+}
+
+let known: { readonly library: Library; readonly towns: StagedList<Town> } | null = null;
+
+function openTowns(library: Library, directory: ChurchDirectory): StagedList<Town> {
+  if (known?.library === library) return known.towns;
+  const towns = createStagedList(() => readAllTowns(library, directory));
   known = { library, towns };
   return towns;
+}
+
+/** Villes de la bibliothèque. */
+export const listTowns = (library: Library, directory: ChurchDirectory): readonly Town[] =>
+  openTowns(library, directory).readAll();
+
+/** Lit les villes, puis les noms des églises, avant la première lettre : un morceau à la fois. */
+export function* prepareSearch(library: Library, directory: ChurchDirectory): Generator<unknown> {
+  yield* openTowns(library, directory).prepare();
+  const names = directory.prepareNames();
+  while (names.next().done !== true) yield undefined;
 }
 
 function searchTowns(towns: readonly Town[], query: string, directory: ChurchDirectory): TownAnswer[] {

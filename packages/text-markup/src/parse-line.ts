@@ -226,32 +226,47 @@ const readBracedLine: LineRule = (body, context) => {
   return { kind: 'text', pieces: [makeMark('delimiter', open), ...pieces, makeMark('delimiter', '}')] };
 };
 
-const LINE_RULES: readonly LineRule[] = [
-  readEmptyLine,
-  readStandInLine,
-  readConditionLine,
-  readHeadingLine,
-  readBangLine,
-  readEnclosedLine,
-  readPrefixedLine,
-  readVerseLine,
-  readOpeningLine,
-  readBracedLine,
+/**
+ * Règles, et les caractères par lesquels une ligne doit s'ouvrir pour que chacune puisse convenir. Presque toutes les lignes
+ * s'ouvrent par une lettre : elles passent ainsi la plupart des règles sans essayer leurs motifs.
+ */
+const LINE_RULES: readonly (readonly [openings: string, LineRule])[] = [
+  ['⟦@#&$', readStandInLine],
+  ['!', readConditionLine],
+  ['!#', readHeadingLine],
+  ['!', readBangLine],
+  ['/(', readEnclosedLine],
+  ['RVABPSMDOC', readPrefixedLine],
+  ['0123456789(', readVerseLine],
+  ['vr', readOpeningLine],
+  ['{', readBracedLine],
 ];
 
 function readBody(body: string, context: LineContext): LineContent {
-  for (const rule of LINE_RULES) {
-    const content = rule(body, context);
+  const empty = readEmptyLine(body, context);
+  if (empty !== null) return empty;
+  const first = body.charAt(0);
+  for (const [openings, rule] of LINE_RULES) {
+    const content = openings.includes(first) ? rule(body, context) : null;
     if (content !== null) return content;
   }
   return { kind: 'text', pieces: splitText(body, context) };
 }
 
+/** Longueur d'un texte sans ses espaces de fin. `trimEnd` ôte les mêmes que `\s`, sans essayer un motif à chaque caractère. */
+const measureWords = (text: string): number => text.trimEnd().length;
+
 /** Espaces de fin ; un « _ » isolé après elles en fait partie, sauf si la ligne n'a rien d'autre. */
 function measureLineEnd(line: string): number {
-  const pattern = /^[_\s]*$/.test(line) ? /\s*$/ : /(?:\s+_)?\s*$/;
-  return pattern.exec(line)![0].length;
+  const length = measureWords(line);
+  if (!line.slice(0, length).endsWith('_') || /^[_\s]*$/.test(line)) return line.length - length;
+  const before = measureWords(line.slice(0, length - 1));
+  return line.length - (before < length - 1 ? before : length);
 }
+
+/** « ~ » final, avec les espaces qui le précèdent. */
+const readFinalJoin = (body: string): string =>
+  body.endsWith('~') ? body.slice(measureWords(body.slice(0, -1))) : '';
 
 /**
  * Analyse une ligne : espaces de bord, « ~ » et chant en marques, puis les règles.
@@ -259,11 +274,11 @@ function measureLineEnd(line: string): number {
  * @param context Sens des signes, et place de la ligne.
  */
 export function parseLine(line: string, context: LineContext): ParsedLine {
-  const start = /^\s*/.exec(line)![0];
-  const trimmed = line.slice(start.length);
+  const trimmed = line.trimStart();
+  const start = line.slice(0, line.length - trimmed.length);
   const end = trimmed.slice(trimmed.length - measureLineEnd(trimmed));
   let body = trimmed.slice(0, trimmed.length - end.length);
-  const finalJoin = /\s*~$/.exec(body)?.[0] ?? '';
+  const finalJoin = readFinalJoin(body);
   body = body.slice(0, body.length - finalJoin.length);
   const initialJoin = body.startsWith('~') ? '~' : '';
   const chant = /^\{:.*?:\}\s*/.exec(body.slice(initialJoin.length))?.[0] ?? '';

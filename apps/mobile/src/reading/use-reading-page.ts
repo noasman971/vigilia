@@ -24,6 +24,7 @@ import { useReadingScroll } from './use-reading-scroll';
 type ReadingPageOptions = {
   readonly blocks: readonly ReadingBlock[];
   readonly marks: readonly ReadingMark[];
+  readonly openingMarks: readonly ReadingMark[];
   readonly bottomBarHeight: number;
   readonly initialPosition: Pick<ReadingPosition, 'blockId' | 'part'> | null;
   readonly openingBlockId: string | null;
@@ -51,11 +52,13 @@ function anchorAtPosition({ blockId, part }: Pick<ReadingPosition, 'blockId' | '
 }
 
 /** Lieu où la page s'ouvre : le bloc demandé, sinon la place à reprendre. */
-function planOpening({ blocks, marks, initialPosition, openingBlockId }: ReadingPageOptions): Opening {
+function planOpening(options: ReadingPageOptions): Opening {
+  const { blocks, openingMarks, initialPosition, openingBlockId } = options;
   const resumed = initialPosition === null ? null : anchorAtPosition(initialPosition);
   if (openingBlockId === null)
     return { place: resumed === null ? null : { anchor: resumed, arrivalIndex: null }, left: null };
-  const arrivalIndex = findReachedMark(marks, blocks, findBlock(blocks, openingBlockId));
+  // Les repères d'après n'ont pas encore de bloc : ils ne comptent pas.
+  const arrivalIndex = findReachedMark(openingMarks, blocks, findBlock(blocks, openingBlockId));
   return { place: { anchor: anchorAtBlock(openingBlockId), arrivalIndex }, left: resumed };
 }
 
@@ -71,6 +74,8 @@ const measureParts = (ruler: ContentRuler, ranges: ReadonlyMap<string, BlockRang
 /** Mesures, ligne gardée, reprise et sauts d'une page de lecture. */
 export function useReadingPage(options: ReadingPageOptions) {
   const { blocks, marks, bottomBarHeight, onPositionChange, onMarkChange, onReturnTargetChange } = options;
+  /** Faux : seul le début de la page est monté. */
+  const isWhole = marks.length === options.openingMarks.length;
   const contentRef = useRef<HostInstance>(null);
   const viewportHeight = useRef(0);
   const jumps = useRef<readonly Jump[]>([]);
@@ -84,8 +89,10 @@ export function useReadingPage(options: ReadingPageOptions) {
   const putBacksLeft = useRef(0);
   /** Vrai : un arrêt est venu avant les mesures de sa page. */
   const isRestMissed = useRef(false);
-  /** Place à reprendre qu'un bloc demandé a devancée : la première mise en page en fait la place quittée. */
+  /** Place à reprendre qu'un bloc demandé a devancée : la page entière en fait la place quittée. */
   const leftPlace = useRef(opening.left);
+  /** Défilement où la page s'est ouverte ; `null` tant qu'elle n'est pas placée. */
+  const openedAt = useRef<number | null>(null);
   /** Bloc demandé pendant que la page ne pouvait pas y aller. */
   const awaitedBlockId = useRef<string | null>(null);
   const [isPlaced, setIsPlaced] = useState(opening.place === null);
@@ -182,7 +189,9 @@ export function useReadingPage(options: ReadingPageOptions) {
     const heights = readHeights(ruler);
     const markTops = findMarkBlocks(marks, blocks).map((index) => (index < 0 ? 0 : ruler.frame(index).top));
     const trace = computeThreadTrace(markTops, heights);
-    setLight({ trace, parts: measureParts(ruler, findPartRanges(marks, blocks)) });
+    const parts = measureParts(ruler, findPartRanges(marks, blocks));
+    // Une page qui se monte n'a pas encore de repères : chaque morceau ajouté redessinerait pour rien la même lumière.
+    setLight((known) => (known?.parts.size === 0 && parts.size === 0 ? known : { trace, parts }));
     scroll.applyMeasures({
       markTops,
       trace,
@@ -195,8 +204,9 @@ export function useReadingPage(options: ReadingPageOptions) {
       const laidOut = openRuler();
       if (held !== null && laidOut !== null) {
         const landed = goToAnchor(laidOut, held.anchor, held.arrivalIndex);
-        if (landed !== null) noteLeftPlace(landed.y);
+        if (landed !== null) openedAt.current = landed.y;
       } else if (isRestMissed.current) scroll.watchRest();
+      noteLeftPlace();
       if (awaitedBlockId.current !== null) goToBlock(awaitedBlockId.current, held?.anchor);
       setIsPlaced(true);
     });
@@ -207,10 +217,13 @@ export function useReadingPage(options: ReadingPageOptions) {
     announceReturn();
   };
 
-  /** Ouvrir la page à un bloc demandé, c'est quitter la place à reprendre : « Revenir à » y ramène. */
-  const noteLeftPlace = (arrival: number) => {
-    const from = leftPlace.current;
-    if (from === null) return;
+  /**
+   * Ouvrir la page à un bloc demandé, c'est quitter la place à reprendre : « Revenir à » y ramène, une fois la page entière. Le
+   * doigt peut l'avoir reprise avant.
+   */
+  const noteLeftPlace = () => {
+    const [from, arrival] = [leftPlace.current, openedAt.current];
+    if (from === null || arrival === null || !isWhole) return;
     leftPlace.current = null;
     const markLeft = marks[findReachedMark(marks, blocks, findBlock(blocks, from.blockId))];
     jumps.current = [{ from, fromStepId: findStepOf(marks, markLeft)?.id ?? '', arrow: null, arrival }];
@@ -306,6 +319,8 @@ export function useReadingPage(options: ReadingPageOptions) {
     light,
     markIndex,
     isPlaced,
+    /** Faux : la lampe serait en haut du fil, puis sauterait à sa place avec les repères de la page entière. */
+    isLampPlaced: isWhole || opening.place === null,
     onScroll: scroll.onScroll,
     onContentSizeChange: measure,
     onLayout: (event: LayoutChangeEvent) => {

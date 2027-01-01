@@ -9,7 +9,9 @@ import {
   COMMENT_FILE,
   createTextLookup,
   makeHeadersKey,
+  openCalendarData,
   readCalendarData,
+  type FileHeaders,
   type SqlRow,
   type StoredVariant,
   type TextDomain,
@@ -77,6 +79,15 @@ function expectSameByFile<T>(read: ReadonlyMap<string, T>, expected: ReadonlyMap
   if (first !== undefined) expect(read.get(first), first).toEqual(expected.get(first));
   expect(different).toEqual([]);
 }
+
+/** Un fichier en entier : noms de ses sections, puis ses en-têtes dans l'ordre. */
+const describeHeaders = (file: FileHeaders | undefined) =>
+  file && [
+    file.domain,
+    file.file,
+    file.sectionNames,
+    [...file.sections].map(([section, variants]) => [section, variants.map(variantFields)]),
+  ];
 
 /**
  * Sections du motif de chaque fichier, lues par une requête directe `ORDER BY position` : sections
@@ -195,6 +206,14 @@ describe('en-têtes de tous les fichiers', () => {
       CALENDAR_LANGUAGE,
     );
     expect([...data.commentSections.values()].flat()).toHaveLength(commentSections);
+  });
+
+  test('lus à la demande, comme dans l’app : les mêmes en-têtes, fichier par fichier', () => {
+    const { headers } = openCalendarData(rows);
+    expectSameByFile(
+      new Map([...data.headers.keys()].map((key) => [key, describeHeaders(headers.get(key))])),
+      new Map([...data.headers].map(([key, file]) => [key, describeHeaders(file)])),
+    );
   });
 
   // Affichée grâce à `--silent=false` (script `test:contenu`) : sans lui, le rapporteur « minimal »,

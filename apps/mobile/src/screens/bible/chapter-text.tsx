@@ -5,7 +5,6 @@ import { PrayerMetricsProvider, usePrayerMetrics } from '../../prayer-text/praye
 import { resolvePrayerSize } from '../../prayer-text/prayer-size';
 import { RunText } from '../../prayer-text/run-text';
 import { useSettings } from '../../preferences/settings-context';
-import { FIRST_BLOCKS } from '../../reading/use-staged-page';
 import { useAppTheme } from '../../theme/app-theme';
 import { SPACE } from '../../theme/tokens';
 import { AppText } from '../../ui/app-text';
@@ -63,8 +62,8 @@ type ChapterTextProps = {
   readonly verses: readonly ReadVerse[];
   readonly second: SecondText | null;
   readonly layout: VerseLayout;
-  /** Faux : le haut de la page seulement, le reste suit. */
-  readonly isWhole: boolean;
+  /** Versets à montrer, depuis le haut : sur une longue page, le reste suit. */
+  readonly shownCount: number;
   readonly chosen: ReadonlySet<number>;
   readonly colors: ReadonlyMap<number, HighlightColor>;
   readonly noted: ReadonlySet<number>;
@@ -86,13 +85,13 @@ function toggleVerse(chosen: ReadonlySet<number>, verse: number): ReadonlySet<nu
 
 /** Versets d'un chapitre. */
 export function ChapterText(props: ChapterTextProps) {
-  const { opening, verses, second, layout, isWhole, places, onChoose } = props;
+  const { opening, verses, second, layout, shownCount, places, onChoose } = props;
   // Un verset au milieu d'un alinéa ne se touche pas avec un lecteur d'écran : chacun a alors sa ligne.
   const isSpoken = useAccessibilityFlag('screenReaderChanged', false);
   const aligned = second !== null && second.isVerseByVerse ? second : null;
   const paragraphs = isSpoken || aligned !== null ? null : listParagraphs(opening.book.id, verses, layout);
   const toggle = useCallback((verse: number) => onChoose((chosen) => toggleVerse(chosen, verse)), [onChoose]);
-  const lastShown = isWhole ? Infinity : (verses[FIRST_BLOCKS - 1]?.number ?? Infinity);
+  const lastShown = verses[shownCount - 1]?.number ?? Infinity;
   return (
     <TextColumn onPlace={places.placeList} entrance={props.entrance}>
       {paragraphs === null ? (

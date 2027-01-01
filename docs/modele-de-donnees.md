@@ -534,6 +534,7 @@ dont les types sont dans `packages/content-schema/src/engine-data.ts`.
 | Objet | Fonction | Ce qui est lu |
 |---|---|---|
 | `CalendarData`, instantané immuable lu une fois | `readCalendarData(rows)` | `PRAGMA user_version` ; `metadata.content_fingerprint` ; tout `calendar_entries`, groupé par `month_day`, par `position` ; `temporal_substitutions`, exigée dès le schéma 2 (sans elle : `corrupt`) ; une base au schéma 1, ouverte par un appelant qui l'admet, rend une carte vide ; pour chaque fichier latin des deux domaines, les noms de ses sections (triés, sans doublon) et le texte des sections `Rank`, `Rule`, `Officium`, `Name`, `Commemoratio…` (`CALENDAR_SECTION_PATTERN`), variantes par `position` ; toutes les sections latines de `horas/Psalterium/Comment` |
+| Le même, pour l'app | `openCalendarData(rows)` | Les en-têtes d'un fichier se lisent quand le moteur les demande (`headers.get`), puis se gardent ; tout le reste à l'ouverture, comme ci-dessus. Un jour en demande une dizaine. Parcourir `headers`, ou demander leur nombre, les lit tous |
 | `TextLookup`, lecture à la demande | `createTextLookup(rows)` | `findVariants(domaine, fichier, section, langue)` : variantes par `position`, tableau vide si absente ; `hasFile(domaine, fichier)` : au moins un texte **latin** du fichier dans ce seul domaine (ce n'est pas `checklatinfile` de Divinum Officium : voir plus bas). Chaque réponse est gardée en mémoire |
 
 - Latin seulement pour l'instantané et `hasFile` : le calendrier ne lit pas les traductions. La base
@@ -559,7 +560,8 @@ dont les types sont dans `packages/content-schema/src/engine-data.ts`.
   l'office, 1 026 de la messe), 36 612 noms de sections, 7 779 sections du motif (7 781 variantes,
   380 530 caractères), 18 sections de `Psalterium/Comment`. `readCalendarData` : 80 à 95 ms au
   premier appel, 60 à 80 ms ensuite. Le texte des sections du motif se lit par un parcours de toute
-  la table : la base n'a pas d'index sur `section`.
+  la table : la base n'a pas d'index sur `section`. L'app ne fait plus ce parcours : 1,4 ms à l'ouverture, au
+  lieu de 73, sous Hermes ([performance.md](performance.md)). Un test compare les deux, fichier par fichier.
 - Les tests sans base utilisent `createMemoryCalendarData` et `createMemoryTextLookup` : mêmes règles,
   textes donnés dans l'ordre de la base.
 

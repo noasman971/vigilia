@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { prepareWhenFree, runSlice, whenFree } from '../device/free-time';
 
 export type SlicedSearchState<Hit> = {
   /** `searching` : la liste grandit encore. */
@@ -6,17 +7,17 @@ export type SlicedSearchState<Hit> = {
   readonly hits: readonly Hit[];
 };
 
-/** Une recherche : ce qu'elle trouve dans une source, un paquet après l'autre. À définir hors du composant. */
+/** Une recherche dans une source, un paquet après l'autre. À définir hors du composant. */
 export type SlicedSearch<Source, Hit> = {
+  /** Lit la source avant le premier mot, dès que l'écran s'ouvre : elle garde ce qu'elle a lu. */
+  readonly prepare: (source: Source) => Iterator<unknown, unknown>;
   readonly search: (source: Source, words: readonly string[]) => Iterator<readonly Hit[], unknown>;
   /** Phrase de la console si elle s'arrête ; jamais les mots cherchés. */
   readonly failure: string;
 };
 
-/** Attente après la dernière lettre tapée, en ms. */
-const TYPING_PAUSE = 220;
-/** Travail d'une traite, en ms : moins qu'une image. */
-const SLICE = 9;
+/** Attente après la dernière lettre tapée, en ms : les lettres d'un mot tapé vite ne cherchent pas chacune. */
+const TYPING_PAUSE = 60;
 /** Temps entre deux mises à jour de la liste, en ms. */
 const REFRESH = 350;
 
@@ -30,15 +31,12 @@ function runSearch<Source, Hit>(
   const packets = search(source, words);
   const found: Hit[] = [];
   let shownAt = 0;
-  let timer = setTimeout(work, TYPING_PAUSE);
+  const pause = setTimeout(work, TYPING_PAUSE);
+  let giveUp = () => clearTimeout(pause);
   function work() {
-    const end = Date.now() + SLICE;
     try {
-      do {
-        const packet = packets.next();
-        if (packet.done === true) return publish({ status: 'done', hits: found });
-        found.push(...packet.value);
-      } while (Date.now() < end);
+      const isDone = runSlice(packets, (packet) => found.push(...packet));
+      if (isDone) return publish({ status: 'done', hits: found });
     } catch (error) {
       console.warn(failure, error);
       return publish({ status: 'failed', hits: [...found] });
@@ -47,9 +45,9 @@ function runSearch<Source, Hit>(
       shownAt = Date.now();
       publish({ status: 'searching', hits: [...found] });
     }
-    timer = setTimeout(work, 0);
+    giveUp = whenFree(work);
   }
-  return () => clearTimeout(timer);
+  return () => giveUp();
 }
 
 /** Ce qui répond à tous ces mots, trouvé sans figer l'écran. Une recherche nouvelle abandonne la précédente. */
@@ -64,6 +62,10 @@ export function useSlicedSearch<Source, Hit>(
     readonly state: SlicedSearchState<Hit>;
   } | null>(null);
   const key = words.join(' ');
+  useEffect(
+    () => (source === null ? undefined : prepareWhenFree(searching.prepare(source))),
+    [searching, source],
+  );
   useEffect(() => {
     if (source === null || key === '') return undefined;
     return runSearch(searching, source, key.split(' '), (state) => setAnswer({ key, source, state }));

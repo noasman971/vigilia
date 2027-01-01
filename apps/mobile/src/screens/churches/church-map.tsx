@@ -20,10 +20,10 @@ import {
   type MapSize,
 } from '../../churches/map-camera';
 import {
+  clusterEvery,
   clusterPoints,
   measureClusterRadius,
   openCluster,
-  projectEvery,
   type Cluster,
 } from '../../churches/map-clusters';
 import { chooseScaleBar, NAME_SIZES, placeNames, type Frame, type MapName } from '../../churches/map-names';
@@ -94,10 +94,10 @@ export function ChurchMap(props: ChurchMapProps) {
   const clusters = useMemo(() => {
     const frame = { width, height: HEIGHT };
     if (!isCrowded({ visits, silent, isFar, camera }, frame)) return null;
-    const points = isFar
-      ? projectEvery(directory.points, readBox(camera, frame, DRAWN))
-      : projectChurches(drawn);
-    return clusterPoints(points, describeScale(camera, frame).scale);
+    const { scale } = describeScale(camera, frame);
+    return isFar
+      ? clusterEvery(directory.points, readBox(camera, frame, DRAWN), scale)
+      : clusterPoints(projectChurches(drawn), scale);
   }, [visits, silent, drawn, isFar, camera, width, directory]);
 
   // Les gestes s'ajoutent les uns aux autres ; la carte n'avance que de ce qu'elle n'a pas encore suivi.

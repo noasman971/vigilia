@@ -17,7 +17,7 @@ import { EmptyCard, NoticeCard } from '../../ui/notice-card';
 import { PageHeader, PageText, ScrollPage, SectionTitle } from '../../ui/page';
 import { PillButton, RoundButton } from '../../ui/pills';
 import { Row, RowGroup } from '../../ui/rows';
-import { useChurchDirectory } from '../churches/use-churches';
+import { useHasChurches } from '../churches/use-churches';
 import { DiaryNotice } from './diary-notice';
 import { FaultCount } from './fault-count';
 import { listFaults, shortenWords, type CheckedFault } from './fault-words';
@@ -27,7 +27,7 @@ import { removeBackupCopies } from './remove-backup-copies';
 /** « Ma liste » : ce que le lecteur a coché, les fautes graves d'abord. */
 export function FaultsScreen() {
   const router = useRouter();
-  const hasChurches = useChurchDirectory() !== null;
+  const hasChurches = useHasChurches();
   const [isAsking, setAsking] = useState(false);
   const faults = listFaults(useExamination(), useDiary().faults);
   const contrition = findPrayer(useDevotions(), 'contr');

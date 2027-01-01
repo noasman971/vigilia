@@ -17,7 +17,7 @@ import type {
   TileIndex,
   TraditionalDocument,
 } from './church-types.ts';
-import { COMMUNITY_NAMES, readCommunity } from './communities.ts';
+import { addCommunities, COMMUNITY_NAMES } from './communities.ts';
 import { createTimesReader, type ChurchTimes, type ConfessioUpdate } from './confessio-update.ts';
 import { describeExclusion, isNamedExcluded } from './excluded-places.ts';
 
@@ -53,6 +53,8 @@ export type ChurchDirectory = {
    * @param near `null` : aucun lieu choisi, donc aucun ordre.
    */
   searchNames(words: readonly string[], near: Point | null, limit: number): readonly FoundName[];
+  /** Lit les noms avant la première recherche, un morceau à la fois. */
+  prepareNames(): Iterator<unknown, unknown>;
 };
 
 function readHandChurches({ churches }: HandDocument): Church[] {
@@ -91,12 +93,6 @@ const readTraditional = ({ e: churches, x: sentences }: TraditionalDocument): Ch
     ...(community === '' ? {} : { community }),
     sentences: own.map((index) => sentences[index] ?? '').filter((sentence) => sentence !== ''),
   }));
-
-/** Nom et site d'une église disent parfois la communauté que son relevé ne donne pas. */
-function addCommunity(church: Church): Church {
-  const community = church.community ?? readCommunity(church);
-  return community === undefined ? church : { ...church, community, isTraditional: true };
-}
 
 const readTile = (
   source: (typeof WORLD)[number],
@@ -143,28 +139,44 @@ function dropUnlisted(places: TraditionalDocument): TraditionalDocument {
 const listPoints = (churches: readonly Church[]): Float64Array =>
   Float64Array.from(churches.flatMap(({ lat, lon }) => [lat, lon]));
 
+type ReadDocument = <T>(name: string) => T | null;
+const openDocuments =
+  (library: Library): ReadDocument =>
+  <T>(name: string) =>
+    library.readDocument(`churches/${name}`) as T | null;
+
+type Tiles = Readonly<Record<TiledSource, TileIndex | undefined>>;
+const readTiles = (read: ReadDocument, { l, e, i }: ChurchIndex): Tiles => ({
+  ...{ l, e, i },
+  c: read<TileIndex>('c-index') ?? undefined,
+});
+
+/** Vrai si cette bibliothèque a des églises. Ne les ouvre pas : de quoi montrer un lien. */
+export function hasChurches(library: Library | null): boolean {
+  if (library === null) return false;
+  const read = openDocuments(library);
+  if (['hand', 'confessio', 'openstreetmap'].some((name) => read(name) !== null)) return true;
+  const tiles = readTiles(read, read<ChurchIndex>('index') ?? {});
+  return TILED.some((source) => tiles[source]);
+}
+
 /** Chaque source peut manquer : les autres restent. */
 function openDirectory(library: Library, update: ConfessioUpdate | null): ChurchDirectory | null {
-  const read = <T>(name: string) => library.readDocument(`churches/${name}`) as T | null;
+  if (!hasChurches(library)) return null;
+  const read = openDocuments(library);
   const ownHand = read<HandDocument>('hand');
   const ownConfessio = read<ConfessioDocument>('confessio');
   const ownTraditional = read<TraditionalDocument>('openstreetmap');
   const index = read<ChurchIndex>('index') ?? {};
-  const tiles: Readonly<Record<TiledSource, TileIndex | undefined>> = {
-    ...{ l: index.l, e: index.e, i: index.i },
-    c: read<TileIndex>('c-index') ?? undefined,
-  };
+  const tiles = readTiles(read, index);
   const isWhole = ownHand !== null && ownConfessio !== null && WORLD.every((source) => tiles[source]);
-  const isEmpty = [ownHand, ownConfessio, ownTraditional].every((document) => document === null);
-  if (isEmpty && !TILED.some((source) => tiles[source])) return null;
   const hand = ownHand ?? NO_HAND;
   const confessio = ownConfessio ?? NO_CONFESSIO;
   const readTimes = createTimesReader(confessio, update);
 
   const places = dropUnlisted(ownTraditional ?? NO_TRADITIONAL);
-  const { isExcluded, isNear } = describeExclusion(places.f ?? []);
-  const admit = (churches: readonly Church[]): Church[] =>
-    churches.filter((church) => !isExcluded(church)).map(addCommunity);
+  const excluded = describeExclusion(places.f ?? []);
+  const admit = (churches: readonly Church[]): readonly Church[] => addCommunities(excluded.admit(churches));
 
   const shelf = createChurchShelf();
   const timed = admit([...readHandChurches(hand), ...readConfessio(confessio, readTimes)]);
@@ -188,17 +200,18 @@ function openDirectory(library: Library, update: ConfessioUpdate | null): Church
     }
   };
   const points = Object.fromEntries(
-    TILED.map((source) => [source, decodePoints(tiles[source]?.p ?? '')]),
-  ) as Record<TiledSource, Float64Array>;
+    TILED.map((source) => [source, once(() => decodePoints(tiles[source]?.p ?? ''))]),
+  ) as ReadPoints;
   // Une église de `l` ou de `e` déjà donnée par un autre relevé ne se compte pas deux fois. La liste vaut pour tous les
   // relevés ensemble : si l'un manque, elle ôterait des églises que plus rien ne donne.
   const countOnce = (source: 'l' | 'e'): Float64Array => {
-    const own = points[source].slice();
+    const own = points[source]().slice();
     for (const place of (isWhole ? index.d?.[source] : null) ?? []) own[2 * place] = NaN;
     return own;
   };
-  const timedPoints = [listPoints(timed), countOnce('l'), countOnce('e')];
-  const search = createNameSearch(() => [listOwnNames(whole), ...listTiledNames(read, points)]);
+  const readTimedPoints = once(() => [listPoints(timed), countOnce('l'), countOnce('e')]);
+  const readAllPoints = once(() => [...readTimedPoints(), points.c()]);
+  const names = createNameSearch(() => listNames(whole, read, points));
   const find = (id: string): Church | null => {
     const tile = /^([leic]\d+)-\d+$/u.exec(id)?.[1];
     if (tile !== undefined) load([tile]);
@@ -207,7 +220,13 @@ function openDirectory(library: Library, update: ConfessioUpdate | null): Church
   return {
     releaseDate: confessio.le,
     timesDate: update?.day || confessio.le,
-    ...{ hand, timedPoints, points: [...timedPoints, points.c], find },
+    ...{ hand, find },
+    get timedPoints() {
+      return readTimedPoints();
+    },
+    get points() {
+      return readAllPoints();
+    },
     loadAround: (place, radius) => {
       const box = describeBox(place, radius);
       load(
@@ -225,9 +244,10 @@ function openDirectory(library: Library, update: ConfessioUpdate | null): Church
     findOthers: shelf.findOthers,
     // Près d'un lieu écarté, un point ne suffit pas à trancher : l'église s'ouvre avant d'être nommée.
     searchNames: (words, near, limit) =>
-      search(words, near, limit, ({ id, name, ...point }) =>
-        isNamedExcluded({ name, url: '' }) ? false : !isNear(point) || find(id) !== null,
+      names.find(words, near, limit, ({ id, name, ...point }) =>
+        isNamedExcluded({ name, url: '' }) ? false : !excluded.isNear(point) || find(id) !== null,
       ),
+    prepareNames: names.prepare,
   };
 }
 
@@ -238,25 +258,27 @@ const listOwnNames = (churches: readonly Church[]): NameList => ({
   writeId: (rank) => churches[rank]?.id ?? '',
 });
 
-/** Noms des relevés lus par morceaux : une liste à part, pour chercher sans ouvrir un seul morceau. */
-function listTiledNames(
-  read: <T>(name: string) => T | null,
-  points: Readonly<Record<TiledSource, Float64Array>>,
-): NameList[] {
-  return TILED.map((source) => {
-    const names = read<readonly (readonly string[])[]>(`${source}-names`) ?? [];
-    const starts: number[] = [];
-    let count = 0;
-    for (const { length } of names) {
-      starts.push(count);
-      count += length;
+/** Points de chaque relevé lu par morceaux : plus de cent mille, lus quand la carte ou la recherche les demande. */
+type ReadPoints = Readonly<Record<TiledSource, () => Float64Array>>;
+
+/** Lit une valeur à la première demande, et la garde. */
+function once<Value>(read: () => Value): () => Value {
+  let kept: { readonly value: Value } | null = null;
+  return () => (kept ??= { value: read() }).value;
+}
+
+/** Tous les noms, un morceau du monde à la fois. Ceux des relevés lus par morceaux ont leur liste, pour chercher sans ouvrir un seul morceau. */
+function* listNames(whole: readonly Church[], read: ReadDocument, points: ReadPoints): Generator<NameList> {
+  yield listOwnNames(whole);
+  for (const source of TILED) {
+    let first = 0;
+    for (const [tile, lines] of (read<readonly (readonly string[])[]>(`${source}-names`) ?? []).entries()) {
+      const end = first + lines.length;
+      const writeId = (rank: number) => `${source}${tile}-${rank}`;
+      yield { lines, points: points[source]().subarray(2 * first, 2 * end), writeId };
+      first = end;
     }
-    const writeId = (rank: number): string => {
-      const tile = starts.findLastIndex((start) => start <= rank);
-      return `${source}${tile}-${rank - (starts[tile] ?? 0)}`;
-    };
-    return { lines: names.flat(), points: points[source], writeId };
-  });
+  }
 }
 
 type Opened = { readonly update: ConfessioUpdate | null; readonly directory: ChurchDirectory | null };

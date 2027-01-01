@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useSettings } from '../../preferences/settings-context';
+import { useSettingControls } from '../../preferences/settings-context';
 import { LightCards } from '../../sheets/light-cards';
 import { ControlName, SettingSegments } from '../../sheets/setting-controls';
 import { useAppTheme } from '../../theme/app-theme';
@@ -24,7 +24,7 @@ type SettingGroupViewProps = {
 
 /** Un groupe : son titre, ses choix posés sur la page, puis ses interrupteurs dans une carte. */
 export function SettingGroupView({ group, texts, children }: SettingGroupViewProps) {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   const fields = listActiveFields(group, texts);
   const controls = fields.filter((field): field is ShownField => field.kind !== 'switch');
   const switches = fields.filter((field): field is SwitchField => field.kind === 'switch');

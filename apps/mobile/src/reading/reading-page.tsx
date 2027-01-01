@@ -1,5 +1,5 @@
 import type { LiturgicalColor } from '@vigilia/liturgy-engine';
-import { memo, useEffect, type JSX, type Ref } from 'react';
+import { useEffect, type JSX, type Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,15 +14,18 @@ import type { RestPlace } from './line-place';
 import { PartBand } from './part-band';
 import { describeReadingColumn, widenColumn } from './reading-column';
 import type { ReadingBlock, ReadingController, ReadingMark } from './reading-types';
+import { TextBlock } from './text-block';
 import { useReadingPage } from './use-reading-page';
 import { useScreenAwake } from './use-screen-awake';
-import { useTextPress, type TextPressHandlers } from './use-text-press';
+import { useTextPress } from './use-text-press';
 
 export type ReadingPageProps<B extends ReadingBlock> = {
   /** Tous les blocs de la page, dans l'ordre. Une autre messe demande une autre page (`key`). */
   readonly blocks: readonly B[];
-  /** Repères du fil, dans l'ordre du texte. Une partie omise n'en a pas. */
+  /** Repères du fil, dans l'ordre du texte. Une partie omise n'en a pas. Aucun tant que la page n'est pas entière. */
   readonly marks: readonly ReadingMark[];
+  /** Repères de la page entière : elle s'ouvre à sa place avant d'être toute montée. */
+  readonly openingMarks: readonly ReadingMark[];
   readonly color: LiturgicalColor;
   /** Rend un bloc, sans fond : la lumière passe dessous. */
   renderBlock(block: B): JSX.Element;
@@ -55,9 +58,10 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
   const { show: showBars, toggle: toggleBars } = useReadingBars();
   const press = useTextPress(toggleBars);
   const column = widenColumn(describeReadingColumn(shape, settings), insets);
-  const { scrollRef, contentRef, scrollY, lampY, light, markIndex, isPlaced, ...handlers } = useReadingPage({
+  const page = useReadingPage({
     blocks,
     marks,
+    openingMarks: props.openingMarks,
     bottomBarHeight: readingSpace,
     initialPosition: settings.resumeReading ? (props.initialPosition ?? null) : null,
     openingBlockId: props.openingBlockId ?? null,
@@ -66,6 +70,8 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
     onMarkChange: props.onMarkChange,
     onReturnTargetChange: props.onReturnTargetChange,
   });
+  const { scrollRef, contentRef, scrollY, lampY, light, markIndex, isPlaced, isLampPlaced, ...handlers } =
+    page;
   useScreenAwake(settings.keepAwake, KEEP_AWAKE_TAG);
   // Une page qui s'en va barres effacées ne laisse pas l'app sans barres.
   useEffect(() => showBars, [showBars]);
@@ -88,7 +94,7 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
             marks={marks}
             markIndex={markIndex}
             measures={light}
-            isPartLit={settings.lightCurrentPart}
+            isPartLit={settings.lightCurrentPart && isLampPlaced}
             topInset={insets.top}
             scrollY={scrollY}
             lampY={lampY}
@@ -113,26 +119,6 @@ export function ReadingPage<B extends ReadingBlock>(props: ReadingPageProps<B>):
     </View>
   );
 }
-
-type TextBlockProps<B> = {
-  readonly block: B;
-  render(block: B): JSX.Element;
-  /** Stable : un nouvel objet redessinerait les 300 blocs. */
-  readonly press: TextPressHandlers;
-};
-
-/**
- * Un bloc, une vue, enfant directe du défilement : l'ancrage natif et les mesures ne voient que celles-là.
- * Quoi que rende `render`, le rang de la vue est celui du bloc.
- */
-function PlainTextBlock<B>({ block, render, press }: TextBlockProps<B>) {
-  return (
-    <View {...press} collapsable={false}>
-      {render(block)}
-    </View>
-  );
-}
-const TextBlock = memo(PlainTextBlock) as typeof PlainTextBlock;
 
 const styles = StyleSheet.create({
   screen: { flex: 1, overflow: 'hidden' },

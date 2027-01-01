@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { hasFrenchMass, hasMassNotes, hasNotesOfKind } from '../companion/mass-words';
 import { useMassWords } from '../companion/use-texts';
-import { useSettings } from '../preferences/settings-context';
+import { useSettingControls } from '../preferences/settings-context';
 import type { ReadingTab } from '../reading/reading-row-presence';
 import { useAppTheme } from '../theme/app-theme';
 import { SPACE } from '../theme/tokens';
@@ -96,7 +96,7 @@ const LATIN_MASS_SWITCHES: readonly SwitchName[] = [...PRAYER_SWITCHES, 'showLow
 const NOTED_MASS_SWITCHES: readonly SwitchName[] = ['showExplanations', ...LATIN_MASS_SWITCHES];
 
 function Switches({ keys }: { readonly keys: readonly SwitchName[] }) {
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings } = useSettingControls();
   const { margins } = useAppTheme();
   return (
     <View style={{ marginHorizontal: -margins.margin }}>

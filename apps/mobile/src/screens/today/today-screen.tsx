@@ -9,6 +9,7 @@ import { PAGE_MARGIN, PageText, PageTitle, ScrollPage } from '../../ui/page';
 import { PillButton } from '../../ui/pills';
 import { Screen } from '../../ui/screen';
 import { PreviousVersionNotice } from '../installation/previous-version-notice';
+import { useMassAhead } from '../mass/use-mass-ahead';
 import { CalendarCard } from './calendar-card';
 import { useCalendarRequest } from './use-calendar-request';
 import { DayChange } from './day-change';
@@ -31,6 +32,7 @@ function TodayPage({ state }: { readonly state: Extract<ContentState, { status: 
   const date = useToday();
   const chosen = useChosenDay();
   const day = readToday(engine, state.content.data, chosen);
+  useMassAhead({ content: state.content, today: date, chosen });
   // Un nouveau jour repart du haut de la page ; un jour choisi dans le calendrier la laisse où elle est.
   return day === null ? <TodayFailure key={date} /> : <DayPage key={date} today={date} day={day} />;
 }
